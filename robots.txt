@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahmat24434.github.io/sitemap.xml
+Sitemap: https://rahmat24434.github.io/alatku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/hitungku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/siapcpns/sitemap.xml
+Sitemap: https://rahmat24434.github.io/cvku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/pasfotoku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/suratku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/psikotesku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/tanahku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/pangkatku/sitemap.xml
+Sitemap: https://rahmat24434.github.io/bendaharaku/sitemap.xml

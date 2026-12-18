@@ -1,0 +1,18 @@
+# rahmat24434.github.io
+
+Halaman induk untuk sepuluh aplikasi web gratis berbahasa Indonesia:
+[Alatku](https://rahmat24434.github.io/alatku/), [Suratku](https://rahmat24434.github.io/suratku/),
+[CVku](https://rahmat24434.github.io/cvku/), [PasFotoku](https://rahmat24434.github.io/pasfotoku/),
+[Hitungku](https://rahmat24434.github.io/hitungku/), [Bendaharaku](https://rahmat24434.github.io/bendaharaku/),
+[Tanahku](https://rahmat24434.github.io/tanahku/), [SiapCPNS](https://rahmat24434.github.io/siapcpns/),
+[Psikotesku](https://rahmat24434.github.io/psikotesku/), dan [Pangkatku](https://rahmat24434.github.io/pangkatku/).
+
+Isi repo ini:
+
+- `index.html`: daftar aplikasi dan kolom pencarian "Saya mau ..." yang mencari di semua aplikasi.
+- `404.html`: halaman untuk alamat yang salah; mengarahkan `/Alatku/` ke `/alatku/` dan menyarankan alat yang mirip.
+- `robots.txt`: berlaku untuk seluruh `rahmat24434.github.io`, berisi peta situs semua aplikasi.
+- `cari.json`: indeks pencarian, dibuat dari `sitemap.xml` tiap aplikasi.
+- `_src/build.py`: membuat ulang semua berkas di atas. Jalankan `python3 _src/build.py <folder-induk>`, dengan folder induk berisi `alatku-repo/` dan `situs/<aplikasi>/`.
+
+Huruf Schibsted Grotesk dan Courier Prime dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`).
