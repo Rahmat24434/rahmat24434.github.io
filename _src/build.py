@@ -59,7 +59,7 @@ APLIKASI = {
                  'Simulasi CAT SKD 110 soal dan latihan TWK, TIU, TKP lengkap dengan pembahasan.',
                  'cpns skd cat twk tiu tkp simulasi passing grade sscasn pppk kedinasan latihan soal asn',
                  [('simulasi/', 'Simulasi CAT'), ('latihan/tiu/', 'Latihan TIU'), ('info/passing-grade-skd-2026/', 'Passing grade'),
-                  ('info/jadwal-cpns-2026/', 'Jadwal CPNS')]),
+                  ('info/jadwal-cpns-2026/', 'Jadwal CPNS 2026'), ('info/cpns-2027/', 'CPNS 2027')]),
     'psikotesku': ('Psikotesku', '/psikotesku/assets/img/favicon.svg',
                    'Latihan psikotes kerja: Kraepelin, Pauli, deret angka, logika, Wartegg, dan simulasi lengkap.',
                    'psikotes kraepelin pauli deret angka hitungan verbal logika wartegg ketelitian tes kerja koran',
