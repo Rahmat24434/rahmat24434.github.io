@@ -16,3 +16,17 @@ Isi repo ini:
 - `_src/build.py`: membuat ulang semua berkas di atas. Jalankan `python3 _src/build.py <folder-induk>`, dengan folder induk berisi `alatku-repo/` dan `situs/<aplikasi>/`.
 
 Huruf Schibsted Grotesk dan Courier Prime dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`).
+
+## IndexNow
+
+Berkas `23246dab313ca091ed0407bf722ca6fe.txt` adalah kunci IndexNow untuk seluruh `rahmat24434.github.io`. Setelah menerbitkan halaman baru, kirim alamatnya ke IndexNow (Bing, Yandex, Seznam, Naver) dengan:
+
+```
+POST https://api.indexnow.org/indexnow
+Content-Type: application/json; charset=utf-8
+
+{"host": "rahmat24434.github.io", "key": "23246dab313ca091ed0407bf722ca6fe", "keyLocation": "https://rahmat24434.github.io/23246dab313ca091ed0407bf722ca6fe.txt", "urlList": ["https://rahmat24434.github.io/..."]}
+```
+
+Jangan hapus atau ubah berkas kunci ini.
+
