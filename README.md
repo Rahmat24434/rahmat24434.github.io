@@ -30,3 +30,10 @@ Content-Type: application/json; charset=utf-8
 
 Jangan hapus atau ubah berkas kunci ini.
 
+## Verifikasi mesin pencari
+
+- `google3ae5c68626703087.html`: verifikasi Google Search Console.
+- `BingSiteAuth.xml`: verifikasi Bing Webmaster Tools.
+
+Kedua berkas ini harus tetap ada di akar situs. Kalau terhapus, verifikasi di Search Console atau Bing Webmaster bisa gugur.
+
