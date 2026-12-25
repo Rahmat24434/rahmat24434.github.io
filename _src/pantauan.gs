@@ -8,15 +8,20 @@
 var SITUS = 'https://urusanku.id';
 var GC = 'https://rahmat24434.goatcounter.com/api/v0/';
 var ZONA = 'Asia/Makassar';
-var ALAMAT = ''; // alamat aplikasi web (.../exec), diisi setelah diterbitkan; dipakai untuk menampilkan alamat webhook
+var ALAMAT = 'https://script.google.com/macros/s/AKfycbyxatUoM5xxk0IE5680m5nX-nSIeG5L8fJA-3bL7lEzKsxYkc8nQaVaeKMOF3EetdLf/exec'; // alamat aplikasi web (.../exec), diisi setelah diterbitkan; dipakai untuk menampilkan alamat webhook
 var KEPALA = {
   Masukan: ['ID', 'Waktu', 'Jenis', 'Isi', 'Kontak', 'Halaman', 'Judul', 'Perangkat', 'Status', 'Catatan'],
   Reaksi: ['Tanggal', 'Halaman', 'Suka', 'Belum'],
   Galat: ['Sidik', 'Pertama', 'Terakhir', 'Jumlah', 'Halaman', 'Pesan', 'Lokasi', 'Peramban', 'Status'],
   Nihil: ['Kata', 'Jumlah', 'Terakhir', 'Status'],
   Sumbangan: ['ID', 'Waktu', 'Nama', 'Jumlah', 'Potongan', 'Bersih', 'Pesan', 'Sumber'],
-  Kas: ['ID', 'Waktu', 'Jenis', 'Jumlah', 'Catatan']
+  Kas: ['ID', 'Waktu', 'Jenis', 'Jumlah', 'Catatan'],
+  Alamat: ['Nama', 'URL'],
+  Server: ['Waktu', 'Normal', 'Total', 'Rincian']
 };
+/** Alamat bawaan yang dipantau kesehatannya. Bisa ditambah dari halaman admin. */
+var DIPANTAU = [['Halaman depan', '/'], ['Alatku', '/alatku/'], ['Hitungku', '/hitungku/'], ['SiapCPNS', '/siapcpns/'], ['CVku', '/cvku/'], ['PasFotoku', '/pasfotoku/'],
+  ['Suratku', '/suratku/'], ['Psikotesku', '/psikotesku/'], ['Tanahku', '/tanahku/'], ['Pangkatku', '/pangkatku/'], ['Bendaharaku', '/bendaharaku/']];
 
 /* ---------- menu dan pengaturan (hanya terlihat oleh pemilik lembar) ---------- */
 
@@ -71,6 +76,7 @@ function siapkan_() {
     s.getRange(1, 1, 1, k.length).setValues([k]).setFontWeight('bold').setBackground('#e8eaf6');
     s.setFrozenRows(1);
     if (s.getMaxColumns() > k.length) s.deleteColumns(k.length + 1, s.getMaxColumns() - k.length);
+    if (n === 'Alamat') s.getRange(2, 1, DIPANTAU.length, 2).setValues(DIPANTAU.map(function (x) { return [x[0], SITUS + x[1]]; }));
   });
   ['Sheet1', 'Lembar1', 'Sheet 1'].forEach(function (n) {
     var kosong = ss.getSheetByName(n);
@@ -95,7 +101,7 @@ function doPost(e) {
     if (k) return kirim_(saweria_(String(k), j));
     var aksi = {
       suka: suka_, tulis: tulis_, galat: galat_, nihil: nihil_,
-      masuk: masuk_, keluar: keluar_, data: data_, ubah: ubah_, kas: kas_, sumbang: sumbang_, hapus: hapus_
+      masuk: masuk_, keluar: keluar_, data: data_, ubah: ubah_, kas: kas_, sumbang: sumbang_, hapus: hapus_, periksa: periksa_, alamat: alamat_
     }[String(j.a || '')];
     return kirim_(aksi ? aksi(j) : { ok: false, pesan: 'Permintaan tidak dikenal.' });
   } catch (err) {
@@ -326,7 +332,7 @@ function data_(j) {
     siap: { token: !!p.getProperty('gc_token') },
     kunjungan: kunjungan,
     masukan: bersih('Masukan', 500), reaksi: bersih('Reaksi', 4000), galat: bersih('Galat', 300),
-    nihil: bersih('Nihil', 400), sumbangan: bersih('Sumbangan', 500), kas: bersih('Kas', 300),
+    server: server_(), nihil: bersih('Nihil', 400), sumbangan: bersih('Sumbangan', 500), kas: bersih('Kas', 300),
     lembar: SpreadsheetApp.getActiveSpreadsheet().getUrl()
   };
 }
@@ -388,6 +394,76 @@ function hapus_(j) {
 }
 
 function tanggal_(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? v + 'T12:00:00' : sekarang_(); }
+
+/* ---------- kesehatan server ---------- */
+
+/** Dijalankan pemicu waktu. Membuka setiap alamat, mencatat kode jawaban dan lamanya. */
+function cekServer() {
+  var daftar = baris_('Alamat').filter(function (r) { return /^https?:\/\//.test(r[1]); }), mulai = Date.now(), hasil = [];
+  for (var i = 0; i < daftar.length && Date.now() - mulai < 240000; i++) {
+    var u = String(daftar[i][1]), t0 = Date.now(), kode = 0;
+    try {
+      var r = UrlFetchApp.fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 'cek=' + Math.floor(t0 / 60000), { muteHttpExceptions: true, followRedirects: true, headers: { 'Cache-Control': 'no-cache' } });
+      kode = r.getResponseCode();
+      if (kode === 200 && u.indexOf(SITUS) === 0 && r.getContentText().indexOf('</html>') < 0) kode = 1; // terbuka tetapi isinya tidak utuh
+    } catch (e) { kode = 0; }
+    hasil.push([String(daftar[i][0]), kode, Date.now() - t0]);
+  }
+  var normal = hasil.filter(function (h) { return h[1] >= 200 && h[1] < 400; }).length;
+  return kunci_(function () {
+    var s = lembar_('Server');
+    tambah_('Server', [sekarang_(), normal, hasil.length, JSON.stringify(hasil)]);
+    if (s.getLastRow() > 1700) s.deleteRows(2, 200);
+    return { ok: true, hasil: hasil };
+  });
+}
+
+function periksa_(j) {
+  if (!sah_(j)) return TOLAK;
+  if (!boleh_('periksa', 4, 60)) return { ok: false, pesan: 'Baru saja diperiksa. Tunggu satu menit.' };
+  cekServer();
+  return { ok: true, server: server_() };
+}
+
+/** Ringkasan 30 hari: per alamat [nama, url, kode terakhir, ms terakhir, {hari: [normal, total]}], dan rata-rata ms per pemeriksaan. */
+function server_() {
+  var semua = baris_('Server'), per = {}, laju = [];
+  baris_('Alamat').forEach(function (r) { per[r[0]] = { url: String(r[1]), kode: null, ms: null, hari: {} }; });
+  semua.forEach(function (r) {
+    var w = waktuTeks_(r[0]), hari = w.slice(0, 10), x;
+    try { x = JSON.parse(r[3]); } catch (e) { return; }
+    var jml = 0, n = 0;
+    x.forEach(function (h) {
+      var p = per[h[0]], ok = h[1] >= 200 && h[1] < 400;
+      if (!p) return;
+      p.kode = h[1]; p.ms = h[2];
+      var d = p.hari[hari] || (p.hari[hari] = [0, 0]);
+      d[1]++; if (ok) { d[0]++; if (p.url.indexOf(SITUS) === 0) { jml += h[2]; n++; } }
+    });
+    if (n) laju.push([w.slice(0, 16), Math.round(jml / n)]);
+  });
+  return {
+    alamat: Object.keys(per).map(function (n) { var p = per[n]; return [n, p.url, p.kode, p.ms, p.hari]; }),
+    laju: laju.slice(-336), terakhir: semua.length ? waktuTeks_(semua[semua.length - 1][0]) : '',
+    baris: Object.keys(KEPALA).reduce(function (t, n) { return t + Math.max(0, lembar_(n).getLastRow() - 1); }, 0)
+  };
+}
+
+function alamat_(j) {
+  if (!sah_(j)) return TOLAK;
+  return kunci_(function () {
+    var s = lembar_('Alamat'), semua = baris_('Alamat'), nama = aman_(j.nama, 40), url = aman_(j.url, 200);
+    if (j.op === 'hapus') {
+      for (var i = 0; i < semua.length; i++) if (semua[i][0] === nama) { s.deleteRow(i + 2); return { ok: true }; }
+      return { ok: false, pesan: 'Alamat tidak ditemukan.' };
+    }
+    if (!nama || !/^https?:\/\/[^\s\/]+\.[^\s]+$/.test(url)) return { ok: false, pesan: 'Isi nama dan alamat lengkap, misalnya https://contoh.id/' };
+    if (semua.length >= 25) return { ok: false, pesan: 'Paling banyak 25 alamat.' };
+    if (semua.some(function (r) { return r[0] === nama; })) return { ok: false, pesan: 'Nama itu sudah dipakai.' };
+    tambah_('Alamat', [nama, url]);
+    return { ok: true };
+  });
+}
 
 /* ---------- GoatCounter ---------- */
 
