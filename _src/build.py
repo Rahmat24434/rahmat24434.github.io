@@ -24,7 +24,7 @@ JUMLAH_ALAT = int(re.search(r'(\d+) alat online gratis', open(os.path.join(_alat
 # kode, nama, ikon, deskripsi, kata kunci pencarian, tautan utama
 APLIKASI = {
     'alatku': ('Alatku', '/alatku/assets/favicon.svg',
-               f'{JUMLAH_ALAT} alat kecil: kompres dan ubah PDF, kurs dolar, kalkulator, tulisan aesthetic, spin undian, sampai tes keyboard.',
+               f'{JUMLAH_ALAT} alat kecil: kompres dan ubah PDF, potong video, ubah video ke MP3, kurs dolar, tulisan aesthetic, spin undian, sampai tes keyboard.',
                'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks',
                [('kompres-pdf.html', 'Kompres PDF'), ('pdf-ke-word.html', 'PDF ke Word'), ('kurs-dollar.html', 'Kurs dolar'),
                 ('huruf-aesthetic.html', 'Tulisan aesthetic'), ('roda-undian.html', 'Spin undian'), ('', 'Semua alat')]),
