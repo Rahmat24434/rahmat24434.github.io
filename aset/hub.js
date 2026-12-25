@@ -341,3 +341,55 @@
     ambil().then(function () { tampil(input.value); });
   }
 })();
+
+// Unggulan: cuplikan template berputar saat terlihat, garis waktunya ikut bergerak, dan bisa diganti lewat gambar kecil di sampingnya.
+(function () {
+  'use strict';
+  var w = window, d = document, ev = d.querySelector('[data-ev]');
+  if (!ev) return;
+  var layar = ev.querySelector('.ev-layar'), gambar = layar.querySelector('img'), garis = ev.querySelector('.ev-garis'), tombol = Array.prototype.slice.call(ev.querySelectorAll('.ev-pilih button'));
+  var diam = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches, hemat = navigator.connection && navigator.connection.saveData, terlihat = false, video = null, kini = tombol[0];
+
+  function putar() {
+    if (diam || hemat || !terlihat) return;
+    if (!video) {
+      video = d.createElement('video');
+      video.muted = true; video.loop = true; video.playsInline = true;
+      video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true'); video.tabIndex = -1;
+      video.style.opacity = '0';
+      video.addEventListener('playing', function () { video.style.opacity = '1'; jarum(); });
+      layar.insertBefore(video, layar.lastElementChild);
+    }
+    var alamat = '/alatku/contoh/tv/' + kini.dataset.t + '.mp4';
+    if (video.getAttribute('src') !== alamat) { video.style.opacity = '0'; video.src = alamat; }
+    var p = video.play(); if (p && p.catch) p.catch(function () { /* cukup gambar diamnya */ });
+  }
+  var jalan = 0;
+  function jarum() {
+    cancelAnimationFrame(jalan);
+    (function gerak() {
+      if (!video || video.paused || !terlihat) return;
+      if (video.duration) garis.style.setProperty('--maju', (0.02 + 0.94 * video.currentTime / video.duration).toFixed(4));
+      jalan = requestAnimationFrame(gerak);
+    })();
+  }
+  function pilih(b) {
+    kini = b;
+    tombol.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var im = b.querySelector('img');
+    gambar.src = im.getAttribute('src'); gambar.alt = 'Contoh video ' + im.alt;
+    layar.href = '/alatku/template-video.html#' + b.dataset.t;
+    garis.querySelector('[data-judul]').textContent = b.dataset.judul;
+    garis.querySelector('[data-efek]').textContent = 'Efek ' + b.dataset.efek;
+    var k = b.dataset.klip.split(' ');
+    Array.prototype.forEach.call(garis.querySelectorAll('.ev-klip i'), function (x, n) { x.style.setProperty('--k', k[n % k.length]); });
+    if (video) video.style.opacity = '0';
+    putar();
+  }
+  tombol.forEach(function (b) { b.addEventListener('click', function () { pilih(b); }); });
+  // cuplikan pembuka mengikuti musim: tahun baru, Ramadan dan Idulfitri tetap relevan tanpa perlu diubah tiap kali
+  var t = new Date(), hari = (t.getMonth() + 1) * 100 + t.getDate();
+  if (hari > 105 && hari < 1215) pilih(tombol[1]);
+  if (w.IntersectionObserver) new IntersectionObserver(function (es) { terlihat = es[0].isIntersecting; if (terlihat) putar(); else if (video) video.pause(); }, { threshold: 0.25 }).observe(ev);
+  else { terlihat = true; putar(); }
+})();

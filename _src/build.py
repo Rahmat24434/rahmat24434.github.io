@@ -24,14 +24,14 @@ JUMLAH_ALAT = int(re.search(r'(\d+) alat online gratis', open(os.path.join(_alat
 # kode, nama, ikon, deskripsi, kata kunci pencarian, tautan utama
 APLIKASI = {
     'alatku': ('Alatku', '/alatku/assets/favicon.svg',
-               f'{JUMLAH_ALAT} alat: edit video, desain gambar, hapus objek di foto, stiker WA, kompres dan ubah PDF, kurs dolar, tulisan aesthetic, sampai spin undian.',
-               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks edit video editor desain poster undangan sertifikat stiker caption hashtag bio konten medsos instagram tiktok youtube subtitle musik efek suara',
-               [('edit-video.html', 'Edit video'), ('desain-gambar.html', 'Desain gambar'), ('kompres-pdf.html', 'Kompres PDF'), ('pdf-ke-word.html', 'PDF ke Word'),
-                ('hapus-objek.html', 'Hapus objek foto'), ('kurs-dollar.html', 'Kurs dolar'), ('', 'Semua alat')]),
+               f'{JUMLAH_ALAT} alat: edit video, template video, desain gambar, hapus objek di foto, stiker WA, kompres dan ubah PDF, kurs dolar, sampai spin undian.',
+               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks edit video editor desain poster undangan sertifikat stiker caption hashtag bio konten medsos instagram tiktok youtube subtitle musik efek suara template capcut jedag jedug transkrip',
+               [('kompres-pdf.html', 'Kompres PDF'), ('word-ke-pdf.html', 'Word ke PDF'), ('edit-video.html', 'Edit video'), ('hapus-objek.html', 'Hapus objek foto'),
+                ('transkrip-audio.html', 'Audio ke teks'), ('kurs-dollar.html', 'Kurs dolar'), ('', 'Semua alat')]),
     'suratku': ('Suratku', '/suratku/assets/img/favicon.svg',
-                'Surat izin, surat kuasa, nota dinas, formulir cuti ASN, kuitansi, dan kalender 2027 siap cetak.',
-                'surat izin kuasa pernyataan pengunduran diri cuti keterangan permohonan undangan kuitansi nota dinas telaahan tugas perjalanan notula daftar hadir kak rab formulir asn kalender libur terbilang meterai',
-                [('surat-izin-tidak-masuk-kerja/', 'Surat izin kerja'), ('surat-kuasa/', 'Surat kuasa'), ('kuitansi/', 'Kuitansi'),
+                'Surat izin, surat kuasa, nota dinas, invoice, kuitansi, cover makalah, label undangan, dan kalender 2027 siap cetak.',
+                'surat izin kuasa pernyataan pengunduran diri cuti keterangan permohonan undangan kuitansi nota dinas telaahan tugas perjalanan notula daftar hadir kak rab formulir asn kalender libur terbilang meterai invoice faktur cover sampul makalah label undangan 103 121',
+                [('surat-izin-tidak-masuk-kerja/', 'Surat izin kerja'), ('surat-kuasa/', 'Surat kuasa'), ('kuitansi/', 'Kuitansi'), ('invoice/', 'Invoice'),
                  ('formulir-cuti-asn/', 'Formulir cuti ASN'), ('kalender-2027/', 'Kalender 2027')]),
     'cvku': ('CVku', '/cvku/assets/img/favicon.svg',
              'CV ramah ATS dan surat lamaran kerja, langsung jadi PDF.',
@@ -81,7 +81,7 @@ KELOMPOK = [
 SERING = [('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
           ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
           ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'),
-          ('alatku/kurs-dollar.html', 'kurs dolar'), ('alatku/edit-video.html', 'edit video'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
+          ('alatku/kurs-dollar.html', 'kurs dolar'), ('alatku/video-tahun-baru.html', 'video tahun baru 2027'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
 UTAMA = {k: {p for p, _ in APLIKASI[k][4] if p} for k in APLIKASI}
 for _p, _ in SERING:
@@ -274,6 +274,72 @@ def papan():
     return '<ul class="papan">\n' + '\n'.join(out) + '\n</ul>'
 
 
+# ---------- unggulan: editor video dengan contoh yang benar-benar jalan, lalu lima alat lain ----------
+EF = json.load(open(os.path.join(_alatku, '_src', 'efek.json'), encoding='utf-8'))
+JUMLAH_TEMPLATE = len(re.findall(r"^  t\('", open(os.path.join(_alatku, 'assets', 'template-video.js'), encoding='utf-8').read(), re.M))
+KLIP = 'pantai gunung kota sawah pasar kopi nasi kue bunga kucing pesawat wisuda nikah masjid produk anak konser hutan sepatu keluarga'.split()
+# id template, nama, tulisan di garis waktu, efek, klip
+CUPLIKAN = [
+    ('tahunbaru', 'Selamat tahun baru', 'Selamat Tahun Baru', 'Kembang api', 'kota konser pantai keluarga'),
+    ('jj-neon', 'JJ neon', 'night vibes', 'Tepi neon', 'konser kota sepatu pantai kucing bunga'),
+    ('kilasbalik', 'Kilas balik setahun', 'Kilas Balik 2026', 'Zoom beat', 'gunung kopi anak sawah kue konser'),
+    ('polaroid', 'Polaroid bertumpuk', 'kenangan manis', 'Cahaya jendela', 'pantai gunung kopi bunga kota sawah'),
+    ('diskonbesar', 'Diskon besar', 'Promo Akhir Tahun', 'Konfeti', 'sepatu produk kopi nasi kue'),
+    ('undangannikah', 'Undangan nikah', 'Siti & Ahmad', 'Kelopak putih', 'nikah bunga pantai produk'),
+    ('pestaultah', 'Pesta ulang tahun', 'Selamat Ulang Tahun', 'Balon dan konfeti', 'kue anak bunga keluarga pantai'),
+    ('kutipanmalam', 'Kutipan malam', 'Tidak apa-apa istirahat', 'Malam berbintang', 'kota pantai gunung'),
+]
+for _c in CUPLIKAN:
+    for _x in ('webp', 'mp4'):
+        assert os.path.exists(os.path.join(_alatku, 'contoh', 'tv', f'{_c[0]}.{_x}')), _c[0]
+
+
+def gelombang(n=150):
+    # batang gelombang suara; tingginya mengikuti pola empat ketukan
+    d = []
+    for i in range(n):
+        k = i % 8
+        t = (0.95, 0.5, 0.34, 0.62, 0.8, 0.42, 0.3, 0.55)[k] * (0.72 + 0.28 * ((i * 37 % 11) / 10))
+        d.append(f'M{i * 6 + 2} {15 - 13 * t:.1f}v{26 * t:.1f}')
+    return f'<svg viewBox="0 0 {n * 6} 30" preserveAspectRatio="none"><path d="{"".join(d)}"/></svg>'
+
+
+def unggulan(v):
+    a = CUPLIKAN[0]
+    pilih = ''.join(
+        f'<li><button type="button" data-t="{i}" data-judul="{e(j)}" data-efek="{e(ef)}" data-klip="{" ".join(str(KLIP.index(x)) for x in kl.split())}" aria-pressed="{"true" if not n else "false"}" title="{e(nm)}">'
+        f'<img src="/alatku/contoh/tv/{i}.webp" alt="{e(nm)}" width="288" height="512" loading="lazy" decoding="async"></button></li>' for n, (i, nm, j, ef, kl) in enumerate(CUPLIKAN))
+    klip = ''.join(f'<i style="--k:{KLIP.index(x)}"></i>' for x in (a[4].split() * 4)[:9])
+    waktu = ''.join(f'<b>00:{n:02d}</b>' for n in range(12))
+    G = '/aset/unggulan/'
+    fan = ''.join(f'<img src="{G}desain-{n}.webp" alt="" width="360" height="450" loading="lazy" decoding="async">' for n in ('q-pastel', 'p-diskon', 'n-tahunbaru', 'i-ramadan', 'm-papan'))
+    belah = ''.join(f'<i style="background-image:url({G}efek-{n}.webp)"></i>' for n in ('asli', 'glitch', 'neon', 'film'))
+    dok = '<div class="hal"><b></b><i></i><i></i><i class="p"></i><u><s></s><s></s><s></s><s></s><s></s><s></s></u><i></i><i class="p"></i><em>PDF</em></div>'
+    return f"""<section class="unggul" id="unggulan" aria-labelledby="unggul-judul">
+  <h2 id="unggul-judul">Coba yang ini dulu</h2>
+  <div class="ev" data-ev>
+    <div class="ev-teks">
+      <h3><a href="/alatku/edit-video.html" data-stat="unggul-editor">Editor video</a></h3>
+      <p>Potong dan gabung klip, beri teks, musik, dan efek langsung di browser. Tidak perlu memasang aplikasi, dan videonya tidak diberi watermark.</p>
+      <div class="ev-tombol"><a class="tombol" href="/alatku/edit-video.html" data-stat="unggul-editor">Buka editor</a><a class="tombol garis" href="/alatku/template-video.html" data-stat="unggul-template">Lihat {JUMLAH_TEMPLATE} template</a></div>
+      <p class="ev-isi">Isinya {EF['efek']['n']} efek, {EF['transisi']['n']} transisi, {EF['filter']['n']} filter, dan {EF['judul']['n']} judul bergerak.</p>
+    </div>
+    <div class="ev-panggung">
+      <a class="ev-layar" href="/alatku/template-video.html#{a[0]}" data-stat="unggul-cuplikan"><img src="/alatku/contoh/tv/{a[0]}.webp" alt="Contoh video {e(a[1])}" width="288" height="512"><span>Pakai template ini</span></a>
+      <ul class="ev-pilih" aria-label="Contoh template lain">{pilih}</ul>
+    </div>
+    <div class="ev-garis" aria-hidden="true"><div class="ev-waktu">{waktu}</div><div class="ev-klip">{klip}</div><div class="ev-lapis"><b data-judul>{e(a[2])}</b><b data-efek>Efek {e(a[3])}</b></div><div class="ev-suara">{gelombang()}</div><span class="ev-jarum"></span></div>
+  </div>
+  <ul class="papan u-papan">
+    <li class="kotak lebar uk-desain"><h3><a href="/alatku/desain-gambar.html" data-stat="unggul-desain">Studio desain gambar</a></h3><p>Poster, feed, undangan, menu, sertifikat, dan logo. Mulai dari template, ganti tulisannya, lalu simpan PNG atau PDF.</p><div class="gbr kipas" aria-hidden="true">{fan}</div></li>
+    <li class="kotak sedang uk-hapus"><h3><a href="/alatku/hapus-background.html" data-stat="unggul-hapus">Hapus background</a></h3><p>Latar foto hilang sendiri, hasilnya PNG transparan.</p><div class="gbr" aria-hidden="true"><div class="geserlat"><img src="{G}potong-asli.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><img class="jadi" src="{G}potong-jadi.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><s></s></div></div></li>
+    <li class="kotak uk-stiker"><h3><a href="/alatku/buat-stiker.html" data-stat="unggul-stiker">Stiker WhatsApp</a></h3><p>Foto kucing, anak, atau wajah teman jadi stiker bergaris putih.</p><div class="gbr obrol" aria-hidden="true"><b>Kamu di mana?</b><img src="{G}stiker.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div></li>
+    <li class="kotak uk-efek"><h3><a href="/alatku/efek-foto.html" data-stat="unggul-efek">Efek foto</a></h3><p>Satu foto, {EF['efek']['n']} efek dan {EF['filter']['n']} filter. Yang bergerak bisa disimpan jadi video.</p><div class="gbr belah" aria-hidden="true">{belah}</div></li>
+    <li class="kotak uk-word"><h3><a href="/alatku/pdf-ke-word.html" data-stat="unggul-word">PDF ke Word</a></h3><p>Susunan halaman, tabel, dan gambarnya dipertahankan, tulisannya bisa diubah lagi.</p><div class="gbr dok" aria-hidden="true">{dok}{dok.replace('<em>PDF</em>', '<em>DOCX</em>').replace('<i></i><i></i>', '<i></i><i class="kursor"></i>', 1)}</div></li>
+  </ul>
+</section>"""
+
+
 KAKI = f"""<footer class="kaki">
   <p class="pembuat">Created by Rahmat Ridhatullah</p>
   <p>Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai. Tombol suka, komentar, kata pencarian yang tidak ketemu, dan catatan galat disimpan di Google Sheets milik pembuat situs, tanpa nama kecuali kamu menulisnya.</p>
@@ -331,6 +397,7 @@ def halaman_induk(v):
 {isian(v['indeks'])}
 <ul class="sering" aria-label="Sering dicari">{sering}</ul>
 {peluncur()}
+{unggulan(v)}
 <section class="daftar" id="daftar" aria-labelledby="daftar-judul">
   <h2 id="daftar-judul">Atau pilih aplikasinya</h2>
 {papan()}
