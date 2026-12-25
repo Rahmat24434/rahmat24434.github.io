@@ -1,4 +1,4 @@
-/* Halaman induk rahmat24434.github.io: pencarian alat dari sepuluh aplikasi, isian "Saya mau" yang
+/* Halaman induk urusanku.id: pencarian alat dari sepuluh aplikasi, isian "Saya mau" yang
    mengetik contoh sendiri, dan bantuan di halaman 404. Indeks (cari.json) baru diambil saat dibutuhkan. */
 (function () {
   'use strict';
