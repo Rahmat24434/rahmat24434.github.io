@@ -1,0 +1,21 @@
+name: Pasang kiriman
+on:
+  push:
+    paths: ['.github/workflows/pasang.yml']
+permissions:
+  contents: write
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'd9704e624c5ace037b8ccc696365ab8d27c7105570496852e310d0ffcc8b71cf  kirim.zip' | sha256sum -c
+          unzip -oq kirim.zip
+          rm kirim.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm 'Pencarian mengenali tes baru Psikotesku, materi SiapCPNS, dan UMK per kota'
+          git push
