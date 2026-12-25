@@ -74,6 +74,7 @@ h1, h2, h3, p, ul { margin: 0; }
 .hasil .h-situs { flex: none; color: var(--redup); font-size: 0.93rem; }
 .hasil mark { background: var(--stabilo); color: #12152b; border-radius: 3px; padding: 0 2px; }
 .hasil-kosong { margin-top: 18px; color: var(--redup); }
+.hasil-kosong button { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--biru); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
 .sering { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 26px; padding: 0; list-style: none; }
 .sering a { display: block; padding: 9px 15px; border-radius: 999px; background: var(--kabut); color: var(--tinta); font-weight: 600; font-size: 0.97rem; text-decoration: none; }

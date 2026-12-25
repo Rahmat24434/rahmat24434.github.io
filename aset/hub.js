@@ -160,11 +160,31 @@
     input.setAttribute('aria-expanded', hasil.length ? 'true' : 'false');
     input.removeAttribute('aria-activedescendant');
     if (adaKata && !hasil.length && data) {
-      kosong.textContent = 'Belum ada alat untuk \u201c' + q.trim() + '\u201d. Coba kata lain, misalnya \u201cpdf\u201d, \u201cgaji\u201d, atau \u201ccpns\u201d.';
+      kosong.textContent = 'Belum ada alat untuk \u201c' + q.trim() + '\u201d. Coba kata lain, atau ';
+      var minta = d.createElement('button');
+      minta.type = 'button'; minta.textContent = 'minta dibuatkan';
+      minta.addEventListener('click', function () { if (w.__rMasukan) w.__rMasukan('usul', 'Saya butuh alat: ' + q.trim()); });
+      kosong.appendChild(minta);
+      kosong.appendChild(d.createTextNode('.'));
       kosong.hidden = false;
+      catatNihil(q);
     } else kosong.hidden = true;
     status.textContent = adaKata && data ? (hasil.length ? hasil.length + ' alat cocok' : 'Tidak ada alat yang cocok') : '';
   }
+
+  // Kata yang tidak menemukan alat dicatat (tanpa identitas) supaya alatnya bisa dibuatkan.
+  var tundaNihil = 0, sudahNihil = {};
+  function catatNihil(q) {
+    clearTimeout(tundaNihil);
+    if (halaman404) return;
+    var k = norm(q);
+    tundaNihil = setTimeout(function () {
+      if (k.length < 4 || sudahNihil[k] || norm(input.value) !== k || !w.__rKirim || lewatiStat()) return;
+      sudahNihil[k] = 1;
+      w.__rKirim({ a: 'nihil', q: k }).catch(function () { /* abaikan */ });
+    }, 2200);
+  }
+  function lewatiStat() { try { return localStorage.getItem('skipgc') === 't'; } catch (e) { return false; } }
 
   // Tombol di ujung isian: ikonnya mengikuti alat yang akan dibuka.
   function arahkan(ikon, url, nama) {
