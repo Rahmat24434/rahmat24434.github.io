@@ -330,6 +330,7 @@ function data_(j) {
   return {
     ok: true, waktu: sekarang_(), hari: hari,
     siap: { token: !!p.getProperty('gc_token') },
+    webhook: infoSetelan_().webhook,
     kunjungan: kunjungan,
     masukan: bersih('Masukan', 500), reaksi: bersih('Reaksi', 4000), galat: bersih('Galat', 300),
     server: server_(), nihil: bersih('Nihil', 400), sumbangan: bersih('Sumbangan', 500), kas: bersih('Kas', 300),
