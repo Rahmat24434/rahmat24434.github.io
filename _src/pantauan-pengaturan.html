@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<style>
+  body { font: 15px/1.5 'Google Sans', Roboto, Arial, sans-serif; color: #1f2333; margin: 0; padding: 4px 6px 12px; }
+  h2 { font-size: 16px; margin: 18px 0 2px; }
+  p { margin: 4px 0 8px; color: #555b75; }
+  label { display: block; margin: 8px 0 4px; font-weight: 500; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 9px 11px; border: 1px solid #b9bfd2; border-radius: 8px; }
+  .baris { display: flex; gap: 8px; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid #3338c9; background: #3338c9; color: #fff; cursor: pointer; }
+  button.tepi { background: #fff; color: #3338c9; white-space: nowrap; }
+  button:disabled { opacity: .55; }
+  .ada { color: #0a6b2f; font-weight: 600; }
+  #pesan { min-height: 24px; margin-top: 12px; font-weight: 600; }
+</style>
+</head>
+<body>
+<h2>1. Kata sandi halaman admin</h2>
+<p>Dipakai untuk membuka urusanku.id/admin. <?= info.sandi ? 'Sudah dibuat. Isi lagi hanya kalau mau mengganti.' : 'Minimal 8 karakter, jangan sama dengan kata sandi email.' ?></p>
+<label for="s1">Kata sandi baru</label><input id="s1" type="password" autocomplete="new-password">
+<label for="s2">Ulangi kata sandi</label><input id="s2" type="password" autocomplete="new-password">
+<h2>2. Token GoatCounter</h2>
+<p><?= info.token ? 'Sudah tersimpan. Isi lagi hanya kalau mau mengganti.' : 'Supaya jumlah pengunjung tampil di halaman admin.' ?> Buat di <a href="https://rahmat24434.goatcounter.com/user/api">GoatCounter, menu API</a>, centang "Read statistics" saja.</p>
+<input id="tok" type="password" autocomplete="off" aria-label="Token GoatCounter">
+<p style="margin-top:14px"><button id="simpan">Simpan</button></p>
+<div id="pesan" role="status"></div>
+<h2>3. Alamat webhook Saweria</h2>
+<p>Tempel di Saweria, menu Integrasi, Webhook. Jangan dibagikan ke orang lain.</p>
+<div class="baris"><input id="wh" readonly aria-label="Alamat webhook" value="<?= info.webhook || 'Muncul setelah aplikasi web diterbitkan' ?>"><button class="tepi" id="salin">Salin</button></div>
+<script>
+  var $ = function (i) { return document.getElementById(i); };
+  $('simpan').onclick = function () {
+    var a = $('s1').value, b = $('s2').value, p = $('pesan');
+    if (a !== b) { p.textContent = 'Kedua kata sandi belum sama.'; return; }
+    $('simpan').disabled = true; p.textContent = 'Menyimpan...';
+    google.script.run.withSuccessHandler(function (t) { p.textContent = t; $('simpan').disabled = false; $('s1').value = $('s2').value = $('tok').value = ''; })
+      .withFailureHandler(function (e) { p.textContent = e.message; $('simpan').disabled = false; })
+      .simpanPengaturan({ sandi: a, token: $('tok').value });
+  };
+  $('salin').onclick = function () { $('wh').select(); document.execCommand('copy'); $('salin').textContent = 'Tersalin'; };
+</script>
+</body>
+</html>
