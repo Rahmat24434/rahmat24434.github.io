@@ -1,5 +1,5 @@
-/* Halaman induk urusanku.id: pencarian alat dari sepuluh aplikasi, isian "Saya mau" yang
-   mengetik contoh sendiri, dan bantuan di halaman 404. Indeks (cari.json) baru diambil saat dibutuhkan. */
+/* Halaman depan urusanku.id: pencarian alat dari sepuluh aplikasi, isian "Saya mau" yang
+   mengetik contoh sendiri, tombol yang menampilkan ikon alat tujuan, dan bantuan di halaman 404. Indeks (cari.json) baru diambil saat dibutuhkan. */
 (function () {
   'use strict';
   var d = document, w = window;
@@ -8,6 +8,7 @@
   var daftar = d.getElementById('hasil');
   var kosong = d.getElementById('hasil-kosong');
   var status = d.getElementById('hasil-status');
+  var tuju = d.getElementById('tuju'), tujuIkon = tuju ? tuju.querySelector('img') : null, tujuUrl = '/alatku/kompres-pdf.html';
   var halaman404 = d.body.getAttribute('data-halaman') === '404';
   var MAKS = 8;
   var data = null, janji = null, pilih = -1, terakhir = [], tokenAkhir = [];
@@ -153,6 +154,7 @@
       li.appendChild(a);
       daftar.appendChild(li);
     });
+    if (hasil.length) arahkan(hasil[0].s[2], hasil[0].url, hasil[0].label);
     var adaKata = tokenAkhir.length > 0;
     daftar.hidden = !hasil.length;
     input.setAttribute('aria-expanded', hasil.length ? 'true' : 'false');
@@ -164,6 +166,23 @@
     status.textContent = adaKata && data ? (hasil.length ? hasil.length + ' alat cocok' : 'Tidak ada alat yang cocok') : '';
   }
 
+  // Tombol di ujung isian: ikonnya mengikuti alat yang akan dibuka.
+  function arahkan(ikon, url, nama) {
+    if (!tuju) return;
+    tujuUrl = url;
+    if (tujuIkon.getAttribute('src') !== ikon) tujuIkon.src = ikon;
+    tuju.setAttribute('aria-label', 'Buka ' + nama);
+  }
+  if (tuju) tuju.addEventListener('click', function () {
+    if (input.value.trim() && !terakhir.length) { input.focus(); jalankan(); return; }
+    location.href = tujuUrl;
+  });
+  function ukur() {
+    var n = input.value.length, k = input.parentNode.classList;
+    k.toggle('panjang', n > 14 && n <= 24);
+    k.toggle('sangat', n > 24);
+  }
+
   var tunda = 0;
   function jalankan() {
     var q = input.value;
@@ -171,7 +190,7 @@
     if (data) { tampil(q); return; }
     ambil().then(function () { if (input.value === q) tampil(q); });
   }
-  input.addEventListener('input', function () { clearTimeout(tunda); tunda = setTimeout(jalankan, 60); });
+  input.addEventListener('input', function () { ukur(); clearTimeout(tunda); tunda = setTimeout(jalankan, 60); });
   input.addEventListener('focus', ambil);
   input.addEventListener('keydown', function (ev) {
     var n = terakhir.length;
@@ -182,24 +201,31 @@
       var e = terakhir[pilih >= 0 ? pilih : 0];
       if (e) location.href = e.url;
       else jalankan();
-    } else if (ev.key === 'Escape' && input.value) { input.value = ''; tampil(''); ev.preventDefault(); }
+    } else if (ev.key === 'Escape' && input.value) { input.value = ''; ukur(); tampil(''); ev.preventDefault(); }
   });
 
   // Isian yang mengetik contoh sendiri, berhenti saat kolom dipakai atau gerak dikurangi.
-  var CONTOH = ['kompres PDF di bawah 200 KB', 'hitung THR 2027', 'latihan tes Kraepelin', 'ganti latar pas foto jadi merah',
-    'simulasi CAT CPNS', 'buat surat izin tidak masuk kerja', 'cetak kalender 2027', 'hitung luas tanah dalam tumbak',
-    'hitung angka kredit PNS', 'buat CV ATS'];
+  var CONTOH = [
+    ['kompres PDF', 'alatku', 'kompres-pdf.html'], ['hitung THR 2027', 'hitungku', 'kalkulator-thr.html'],
+    ['latihan CPNS', 'siapcpns', 'simulasi/'], ['foto latar merah', 'pasfotoku', 'latar-merah/'],
+    ['buat surat izin', 'suratku', 'surat-izin-tidak-masuk-kerja/'], ['tes Kraepelin', 'psikotesku', 'tes-kraepelin/'],
+    ['buat CV', 'cvku', 'buat-cv/'], ['hitung pajak', 'bendaharaku', 'tarif-pajak-bendahara/'],
+    ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
+  ];
+  function ikonApl(k) { return '/' + k + (k === 'alatku' || k === 'hitungku' ? '/assets/favicon.svg' : '/assets/img/favicon.svg'); }
+  function pasangContoh(c) { arahkan(ikonApl(c[1]), '/' + c[1] + '/' + c[2], 'alat ' + c[0]); }
   var DIAM = 'ketik di sini';
   var geraknyaKurang = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!geraknyaKurang && !halaman404) {
     var ke = 0, pos = 0, hapus = false, jeda = 0;
     var ketik = function () {
       if (d.activeElement === input || input.value || d.hidden) { jeda = setTimeout(ketik, 700); return; }
-      var teks = CONTOH[ke];
+      var teks = CONTOH[ke][0];
+      if (!hapus && pos === 0) pasangContoh(CONTOH[ke]);
       if (!hapus) {
         pos++;
         input.placeholder = teks.slice(0, pos);
-        if (pos >= teks.length) { hapus = true; jeda = setTimeout(ketik, 1700); return; }
+        if (pos >= teks.length) { hapus = true; jeda = setTimeout(ketik, 2000); return; }
         jeda = setTimeout(ketik, 55 + Math.random() * 60);
       } else {
         pos--;
@@ -230,6 +256,7 @@
   }
   if (awal) {
     input.value = awal.slice(0, 80);
+    ukur();
     ambil().then(function () { tampil(input.value); });
   }
 })();
