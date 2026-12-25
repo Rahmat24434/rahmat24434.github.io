@@ -29,7 +29,9 @@
     spin: ['roda', 'undian'], undian: ['spin', 'kocok'], motor: ['kendaraan', 'cicilan'], mobil: ['kendaraan', 'cicilan'], hamil: ['kehamilan', 'hpl'],
     potong: ['crop', 'pisah'], crop: ['potong'], lagu: ['musik', 'mp'], musik: ['lagu'], ktp: ['foto'], kartu: ['kartu'], wa: ['whatsapp'], whatsapp: ['wa'],
     mic: ['mikrofon'], mikropon: ['mikrofon'], speaker: ['suara'], wifi: ['internet'], speedtest: ['kecepatan', 'internet'], password: ['sandi'], sandi: ['password'],
-    weton: ['jawa'], primbon: ['weton'], skck: ['surat'], hpl: ['kehamilan'], imt: ['bmi'], bmi: ['imt'], ttd: ['tanda', 'tangan'], barcode: ['qr'], koran: ['kraepelin']
+    weton: ['jawa'], primbon: ['weton'], skck: ['surat'], hpl: ['kehamilan'], imt: ['bmi'], bmi: ['imt'], ttd: ['tanda', 'tangan'], barcode: ['qr'], koran: ['kraepelin'],
+    mbti: ['kepribadian'], introvert: ['kepribadian'], ekstrovert: ['kepribadian'], karakter: ['kepribadian'], sanguinis: ['temperamen'], koleris: ['temperamen'], melankolis: ['temperamen'], plegmatis: ['temperamen'],
+    ishihara: ['warna'], riasec: ['minat'], holland: ['minat'], jurusan: ['minat'], ingatan: ['hafalan'], memori: ['hafalan'], fokus: ['konsentrasi'], raven: ['gambar'], tkd: ['skd'], tpa: ['logika', 'verbal']
   };
 
   function norm(s) {

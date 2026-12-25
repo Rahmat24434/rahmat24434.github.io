@@ -58,15 +58,15 @@ APLIKASI = {
                 [('', 'Hitung luas tanah'), ('konversi-satuan-luas-tanah/', 'Konversi satuan'), ('tumbak/', 'Tumbak'),
                  ('harga-tanah/', 'Harga tanah')]),
     'siapcpns': ('SiapCPNS', '/siapcpns/assets/img/favicon.svg',
-                 'Simulasi CAT SKD 110 soal dan latihan TWK, TIU, TKP lengkap dengan pembahasan.',
-                 'cpns skd cat twk tiu tkp simulasi passing grade sscasn pppk kedinasan latihan soal asn',
-                 [('simulasi/', 'Simulasi CAT'), ('latihan/tiu/', 'Latihan TIU'), ('info/passing-grade-skd-2026/', 'Passing grade'),
+                 'Simulasi CAT SKD 110 soal, latihan TWK, TIU, TKP dengan pembahasan, dan rangkuman materi siap cetak.',
+                 'cpns skd cat twk tiu tkp simulasi passing grade sscasn pppk kedinasan latihan soal asn materi rangkuman pancasila uud 1945 sejarah',
+                 [('simulasi/', 'Simulasi CAT'), ('latihan/tiu/', 'Latihan TIU'), ('materi/', 'Rangkuman materi'), ('info/passing-grade-skd-2026/', 'Passing grade'),
                   ('info/jadwal-cpns-2026/', 'Jadwal CPNS 2026'), ('info/cpns-2027/', 'CPNS 2027')]),
     'psikotesku': ('Psikotesku', '/psikotesku/assets/img/favicon.svg',
-                   'Latihan psikotes kerja: Kraepelin, Pauli, deret angka, logika, Wartegg, dan simulasi lengkap.',
-                   'psikotes kraepelin pauli deret angka hitungan verbal logika wartegg ketelitian tes kerja koran',
-                   [('tes-kraepelin/', 'Tes Kraepelin'), ('tes-pauli/', 'Tes Pauli'), ('deret-angka/', 'Deret angka'),
-                    ('simulasi-psikotes/', 'Simulasi psikotes')]),
+                   '27 latihan psikotes kerja: Kraepelin, IST, IQ, Wartegg, kepribadian, dan simulasi lengkap.',
+                   'psikotes kraepelin pauli deret angka hitungan verbal logika wartegg ketelitian tes kerja koran ist iq gambar kepribadian disc konsentrasi buta warna',
+                   [('tes-kraepelin/', 'Tes Kraepelin'), ('simulasi-psikotes/', 'Simulasi psikotes'), ('tes-ist/', 'Tes IST'),
+                    ('tes-kepribadian/', 'Tes kepribadian'), ('tes-pauli/', 'Tes Pauli'), ('deret-angka/', 'Deret angka')]),
     'pangkatku': ('Pangkatku', '/pangkatku/assets/img/favicon.svg',
                   'Angka kredit jabatan fungsional, kenaikan pangkat, gaji berkala, tabel gaji, dan pensiun PNS.',
                   'angka kredit pak jabatan fungsional pangkat golongan kgb gaji berkala tabel gaji pensiun nip skp e kinerja ukom ujian dinas',
@@ -112,7 +112,47 @@ def kata_alatku():
     return {u: kata(html.unescape(k)) for u, k in re.findall(r'<a class="tool-card" href="([a-z0-9-]+\.html)" data-search="([^"]*)"', isi)}
 
 
+BUANG = set('hitungku siapcpns cvku pasfotoku suratku psikotesku tanahku pangkatku bendaharaku contoh cara cek tabel terbaru praktis mudah cepat otomatis resmi siap'.split())
 UMUM = set('dan atau di ke dari yang untuk dengan jadi satu dua tanpa lengkap sampai bisa ada juga serta lainnya hasil hitung online alat gratis'.split())
+
+
+# Kata yang sering dipakai orang tetapi tidak ada di judul halamannya.
+KUNCI = {
+    'psikotesku': {
+        'tes-verbal/': 'sinonim antonim analogi persamaan lawan padanan hubungan kata kelompok',
+        'tes-logika/': 'silogisme premis kesimpulan penalaran analitis tpa',
+        'tes-gambar/': 'raven matriks pola deret spm apm figural cfit',
+        'tes-spasial/': 'kubus jaring balok rotasi potongan bangun ruang dimensi',
+        'tes-hafalan/': 'memori ingatan angka kata digit span',
+        'tes-ist/': 'se wa an ge ra zr fa wu me intelligenz struktur',
+        'tes-iq/': 'kecerdasan intelegensi inteligensi cfit raven',
+        'tes-konsentrasi/': 'schulte stroop bourdon fokus perhatian',
+        'tes-reaksi/': 'refleks respons milidetik klik',
+        'tes-buta-warna/': 'ishihara parsial total',
+        'tes-gambar-orang-pohon/': 'dap baum htp proyektif',
+        'tes-kepribadian/': 'mbti karakter introvert ekstrovert',
+        'tes-16-kepribadian/': 'mbti introvert ekstrovert karakter infp intj enfp',
+        'tes-disc/': 'dominan intim stabil cermat karakter',
+        'tes-temperamen/': 'sanguinis koleris melankolis plegmatis kepribadian',
+        'tes-gaya-kerja/': 'papi kostick kepribadian',
+        'tes-big-five/': 'ocean kepribadian ekstraversi',
+        'tes-minat-karier/': 'riasec holland bakat kuliah pekerjaan rmib',
+        'tes-gaya-belajar/': 'visual auditori kinestetik vak',
+        'soal-cerita/': 'matematika aritmetika numerik tabel grafik',
+        'lembar-kraepelin/': 'pdf print kertas koran a4',
+    },
+    'suratku': {
+        'surat-izin-tidak-masuk-kerja/': 'sakit absen cuti', 'surat-izin-sekolah/': 'sakit anak murid siswa', 'surat-pengunduran-diri/': 'resign keluar kerja', 'surat-kuasa/': 'bpkb bank pengambilan ijazah',
+        'surat-keterangan/': 'domisili usaha paklaring', 'kuitansi/': 'kwitansi bukti pembayaran invoice tagihan', 'nota/': 'bon toko invoice tagihan faktur', 'notula-rapat/': 'notulen risalah', 'daftar-hadir/': 'absen absensi presensi',
+        'surat-permohonan-cuti/': 'melahirkan tahunan', 'terbilang/': 'angka huruf rupiah', 'kalender-2027/': 'cetak pdf dinding libur',
+    },
+    'siapcpns': {
+        'latihan/twk/': 'wawasan kebangsaan pancasila', 'latihan/tiu/': 'intelegensia umum silogisme deret', 'latihan/tkp/': 'karakteristik pribadi',
+        'materi/uud-1945/': 'pasal amendemen undang undang dasar twk', 'materi/pancasila/': 'sila bpupki ppki', 'materi/sejarah-nasional/': 'proklamasi pahlawan tokoh perjanjian',
+        'materi/rumus-tiu/': 'cara cepat persen silogisme deret', 'materi/kunci-tkp/': 'jawaban tips pelayanan',
+        'simulasi/': 'tryout try out soal ujian', 'latihan/': 'soal kilat pembahasan',
+    },
+}
 
 
 def buat_indeks():
@@ -144,6 +184,10 @@ def buat_indeks():
             if not label or len(label) > 70:
                 label = re.split(r'\s[|—–]\s', bersih(judul.group(1)))[0] if judul else label
             semua = kata(re.sub(r'(index)?\.html$', '', jalur)) | (kunci.get(jalur, set()) - UMUM if k == 'alatku' else set())
+            if jalur.startswith('umk-2027-'):  # nama kabupaten dan kota di tabel UMK
+                semua |= kata(' '.join(re.findall(r'<t[dh][^>]*>\s*(?:<[^>]+>)*\s*(?:Kabupaten|Kota|Kab\.)\s([^<]{3,40})', isi)))
+            if k != 'alatku' and not DAERAH.search(jalur):
+                semua |= (kata(bersih(judul.group(1)) if judul else '') - UMUM - BUANG) | kata(KUNCI.get(k, {}).get(jalur, ''))
             sisa = [w for w in sorted(semua - kata(label)) if w not in ('html', 'info', 'panduan') and (len(w) > 1 or w.isdigit())]
             r = [i, jalur, label, ' '.join(sisa)]
             if DAERAH.search(jalur):
