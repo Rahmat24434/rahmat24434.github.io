@@ -18,14 +18,16 @@ AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
 FOLDER = {'alatku': 'alatku-repo'}
 SAWERIA = 'https://saweria.co/raditsalju'
+_alatku = os.path.join(AKAR_REPO, 'alatku-repo')
+JUMLAH_ALAT = int(re.search(r'(\d+) alat online gratis', open(os.path.join(_alatku, 'README.md'), encoding='utf-8').read()).group(1))
 
 # kode, nama, ikon, deskripsi, kata kunci pencarian, tautan utama
 APLIKASI = {
     'alatku': ('Alatku', '/alatku/assets/favicon.svg',
-               'Kompres PDF dan foto, gabung atau pisah PDF, ubah PDF ke Word, dan tanda tangan online.',
-               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon',
-               [('kompres-pdf.html', 'Kompres PDF'), ('pdf-ke-word.html', 'PDF ke Word'), ('jpg-ke-pdf.html', 'JPG ke PDF'),
-                ('kompres-gambar.html', 'Kompres foto'), ('tanda-tangan.html', 'Tanda tangan')]),
+               f'{JUMLAH_ALAT} alat kecil: kompres dan ubah PDF, kurs dolar, kalkulator, tulisan aesthetic, spin undian, sampai tes keyboard.',
+               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks',
+               [('kompres-pdf.html', 'Kompres PDF'), ('pdf-ke-word.html', 'PDF ke Word'), ('kurs-dollar.html', 'Kurs dolar'),
+                ('huruf-aesthetic.html', 'Tulisan aesthetic'), ('roda-undian.html', 'Spin undian'), ('', 'Semua alat')]),
     'suratku': ('Suratku', '/suratku/assets/img/favicon.svg',
                 'Surat izin, surat kuasa, nota dinas, formulir cuti ASN, kuitansi, dan kalender 2027 siap cetak.',
                 'surat izin kuasa pernyataan pengunduran diri cuti keterangan permohonan undangan kuitansi nota dinas telaahan tugas perjalanan notula daftar hadir kak rab formulir asn kalender libur terbilang meterai',
@@ -78,7 +80,8 @@ KELOMPOK = [
 ]
 SERING = [('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
           ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
-          ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah')]
+          ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'),
+          ('alatku/kurs-dollar.html', 'kurs dolar'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
 UTAMA = {k: {p for p, _ in APLIKASI[k][4] if p} for k in APLIKASI}
 for _p, _ in SERING:
@@ -103,8 +106,18 @@ def kata(t):
     return set(re.sub(r'[^a-z0-9]+', ' ', t).split())
 
 
+def kata_alatku():
+    """Kata kunci tiap alat Alatku, diambil dari kartu di berandanya."""
+    isi = open(os.path.join(_alatku, 'index.html'), encoding='utf-8').read()
+    return {u: kata(html.unescape(k)) for u, k in re.findall(r'<a class="tool-card" href="([a-z0-9-]+\.html)" data-search="([^"]*)"', isi)}
+
+
+UMUM = set('dan atau di ke dari yang untuk dengan jadi satu dua tanpa lengkap sampai bisa ada juga serta lainnya hasil hitung online alat gratis'.split())
+
+
 def buat_indeks():
     situs = [[k, APLIKASI[k][0], APLIKASI[k][1]] for k in URUT]
+    kunci = kata_alatku()
     baris = []
     for i, k in enumerate(URUT):
         folder = os.path.join(AKAR_REPO, FOLDER.get(k, os.path.join('situs', k)))
@@ -121,7 +134,7 @@ def buat_indeks():
                 baris.append([i, '', APLIKASI[k][2], APLIKASI[k][3]])
                 # aplikasi yang alat utamanya ada di beranda (Tanahku, Pangkatku): beri baris alat tersendiri
                 for p, t in APLIKASI[k][4]:
-                    if p == '':
+                    if p == '' and k != 'alatku':
                         baris.append([i, '', t, '', 3])
                 continue
             isi = open(berkas, encoding='utf-8').read()
@@ -130,7 +143,8 @@ def buat_indeks():
             label = bersih(h1.group(1)) if h1 else ''
             if not label or len(label) > 70:
                 label = re.split(r'\s[|—–]\s', bersih(judul.group(1)))[0] if judul else label
-            sisa = [w for w in sorted(kata(re.sub(r'(index)?\.html$', '', jalur)) - kata(label)) if w not in ('html', 'info', 'panduan')]
+            semua = kata(re.sub(r'(index)?\.html$', '', jalur)) | (kunci.get(jalur, set()) - UMUM if k == 'alatku' else set())
+            sisa = [w for w in sorted(semua - kata(label)) if w not in ('html', 'info', 'panduan') and (len(w) > 1 or w.isdigit())]
             r = [i, jalur, label, ' '.join(sisa)]
             if DAERAH.search(jalur):
                 r.append(1)
@@ -218,7 +232,7 @@ def papan():
 
 KAKI = f"""<footer class="kaki">
   <p class="pembuat">Created by Rahmat Ridhatullah</p>
-  <p>Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai.</p>
+  <p>Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai. Tombol suka, komentar, kata pencarian yang tidak ketemu, dan catatan galat disimpan di Google Sheets milik pembuat situs, tanpa nama kecuali kamu menulisnya.</p>
 </footer>"""
 
 STAT = """<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rAlih && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>"""
@@ -244,8 +258,8 @@ def kepala(judul, desk, kanonik, v_css, tambahan=''):
 
 def halaman_induk(v):
     judul = 'Urusanku: Aplikasi Web Gratis untuk PDF, Surat, CV, Gaji, dan CPNS'
-    desk = ('Sepuluh aplikasi web gratis berbahasa Indonesia: kompres PDF, buat surat dan CV, ganti latar pas foto, '
-            'hitung gaji, pajak, dan THR, simulasi CAT CPNS, latihan psikotes, dan angka kredit PNS. Tanpa daftar.')
+    desk = ('Aplikasi web gratis berbahasa Indonesia: kompres PDF, buat surat dan CV, ganti latar pas foto, '
+            'hitung gaji, pajak, dan THR, simulasi CAT CPNS, latihan psikotes, dan ratusan alat lain. Tanpa daftar.')
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', '@id': DASAR + '/#situs', 'url': DASAR + '/', 'name': 'Urusanku', 'alternateName': ['urusanku.id', 'Aplikasi web gratis berbahasa Indonesia'],
          'inLanguage': 'id', 'creator': {'@type': 'Person', 'name': 'Rahmat Ridhatullah'}},

@@ -11,16 +11,25 @@
   var tuju = d.getElementById('tuju'), tujuIkon = tuju ? tuju.querySelector('img') : null, tujuUrl = '/alatku/kompres-pdf.html';
   var halaman404 = d.body.getAttribute('data-halaman') === '404';
   var MAKS = 8;
-  var data = null, janji = null, pilih = -1, terakhir = [], tokenAkhir = [];
+  var data = null, janji = null, pilih = -1, terakhir = [], tokenAkhir = [], sebagian = false;
 
-  var HENTI = { saya: 1, mau: 1, ingin: 1, aku: 1, cara: 1, untuk: 1, dan: 1, yang: 1, di: 1, ke: 1, dari: 1, online: 1, gratis: 1, aplikasi: 1, alat: 1, html: 1 };
+  var HENTI = { saya: 1, mau: 1, ingin: 1, aku: 1, cara: 1, untuk: 1, dan: 1, yang: 1, di: 1, ke: 1, dari: 1, online: 1, gratis: 1, aplikasi: 1, alat: 1, html: 1,
+    tool: 1, tools: 1, web: 1, situs: 1, website: 1, pakai: 1, tolong: 1, jadi: 1, menjadi: 1, dengan: 1, atau: 1, buatkan: 1, terbaru: 1 };
+  // kata yang menambah nilai bila cocok, tetapi tidak menggugurkan alat yang tidak memuatnya
+  var LUNAK = { hitung: 1, menghitung: 1, hitungan: 1, kalkulator: 1, calculator: 1, buat: 1, bikin: 1, membuat: 1, pembuat: 1, cek: 1, tes: 1, test: 1, ubah: 1, mengubah: 1, konversi: 1, convert: 1, converter: 1,
+    cari: 1, lihat: 1, daftar: 1, berapa: 1, hari: 1, ini: 1, sekarang: 1, contoh: 1, rumus: 1, otomatis: 1, cepat: 1, mudah: 1, simulasi: 1, latihan: 1, generator: 1, maker: 1, editor: 1, edit: 1, hp: 1, laptop: 1, my: 1, a: 1 };
   var SINONIM = {
     foto: ['gambar'], gambar: ['foto'], image: ['gambar', 'foto'], jpeg: ['jpg'],
     sholat: ['salat', 'shalat'], salat: ['sholat'], shalat: ['sholat'], solat: ['sholat'],
     ramadhan: ['ramadan', 'imsakiyah'], puasa: ['imsakiyah', 'ramadan'], lebaran: ['thr', 'idulfitri'],
     pns: ['asn'], asn: ['pns'], resume: ['cv'], kecilkan: ['kompres'], perkecil: ['kompres'], compress: ['kompres'],
     background: ['latar'], bg: ['latar'], gaji: ['upah'], upah: ['gaji'], izin: ['ijin'], ijin: ['izin'],
-    kwitansi: ['kuitansi'], kuitansi: ['kwitansi'], pasfoto: ['pas', 'foto'], merge: ['gabung'], split: ['pisah']
+    kwitansi: ['kuitansi'], kuitansi: ['kwitansi'], pasfoto: ['pas', 'foto'], merge: ['gabung'], split: ['pisah'],
+    dolar: ['dollar', 'usd'], dollar: ['dolar', 'usd'], font: ['huruf', 'tulisan'], huruf: ['font', 'tulisan'], keren: ['aesthetic'], estetik: ['aesthetic'],
+    spin: ['roda', 'undian'], undian: ['spin', 'kocok'], motor: ['kendaraan', 'cicilan'], mobil: ['kendaraan', 'cicilan'], hamil: ['kehamilan', 'hpl'],
+    potong: ['crop', 'pisah'], crop: ['potong'], lagu: ['musik', 'mp'], musik: ['lagu'], ktp: ['foto'], kartu: ['kartu'], wa: ['whatsapp'], whatsapp: ['wa'],
+    mic: ['mikrofon'], mikropon: ['mikrofon'], speaker: ['suara'], wifi: ['internet'], speedtest: ['kecepatan', 'internet'], password: ['sandi'], sandi: ['password'],
+    weton: ['jawa'], primbon: ['weton'], skck: ['surat'], hpl: ['kehamilan'], imt: ['bmi'], bmi: ['imt'], ttd: ['tanda', 'tangan'], barcode: ['qr'], koran: ['kraepelin']
   };
 
   function norm(s) {
@@ -56,7 +65,42 @@
     var semua = norm(q).split(' ').filter(Boolean);
     var isi = semua.filter(function (t) { return !HENTI[t]; });
     if (!isi.length) isi = semua.filter(function (t) { return t !== 'html'; });
-    return isi.slice(0, 8).map(function (t) { return [t].concat(SINONIM[t] || []); });
+    var keras = isi.some(function (t) { return !LUNAK[t]; });
+    return isi.slice(0, 8).map(function (t) { var alt = [t].concat(SINONIM[t] || []); alt.lunak = keras && !!LUNAK[t]; return alt; });
+  }
+
+  // jarak ejaan antara dua kata, berhenti bila melebihi batas
+  function jarak(a, b, batas) {
+    if (Math.abs(a.length - b.length) > batas) return batas + 1;
+    var lalu = [], kini, lalu2, i, j;
+    for (j = 0; j <= b.length; j++) lalu[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      kini = [i]; var min = i;
+      for (j = 1; j <= b.length; j++) {
+        var c = Math.min(lalu[j] + 1, kini[j - 1] + 1, lalu[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (lalu2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c = Math.min(c, lalu2[j - 2] + 1);
+        kini[j] = c; if (c < min) min = c;
+      }
+      if (min > batas) return batas + 1;
+      lalu2 = lalu; lalu = kini;
+    }
+    return lalu[b.length];
+  }
+
+  // kata yang tidak dikenal diganti kata terdekat di indeks, misalnya "krapelin" jadi "kraepelin"
+  var kosakata = null;
+  function perbaiki(token) {
+    if (!kosakata) { kosakata = {}; data.forEach(function (e) { e.kata.concat(e.nama.split(' ')).forEach(function (k) { if (k.length > 3) kosakata[k] = (kosakata[k] || 0) + (e.daerah ? 0.01 : 1); }); }); }
+    var daftarKata = Object.keys(kosakata), ada = false;
+    var baru = token.map(function (alt) {
+      var q = alt[0];
+      if (q.length < 4 || daftarKata.some(function (k) { return k.indexOf(q) === 0; })) return alt;
+      var batas = q.length >= 7 ? 2 : 1, terbaik = null, nilaiT = 99;
+      daftarKata.forEach(function (k) { var j = jarak(q, k, batas); if (j <= batas) { var n = j - Math.min(0.5, kosakata[k] / 100); if (n < nilaiT) { nilaiT = n; terbaik = k; } } });
+      if (!terbaik) return alt;
+      ada = true; var x = [terbaik].concat(SINONIM[terbaik] || []); x.lunak = alt.lunak; return x;
+    });
+    return ada ? baru : null;
   }
 
   function nilai(e, token) {
@@ -75,8 +119,8 @@
           if (q.length >= e.nama.length - 1) kenaNama = true;
         }
       }
-      if (!best) return 0;
-      total += best;
+      if (!best) { if (alt.lunak) { total -= 0.6; continue; } return 0; }
+      total += alt.lunak ? best * 0.6 : best;
     }
     // Beranda aplikasi didahulukan hanya bila namanya yang dicari; halaman alat yang tepat lebih berguna.
     if (e.beranda) total += kenaNama ? 2 : -1;
@@ -85,14 +129,29 @@
     return total;
   }
 
-  function cari(q) {
-    var token = tokenDari(q);
-    tokenAkhir = token;
-    if (!token.length || !data) return [];
+  function cocokkan(token) {
     var cocok = [];
     for (var n = 0; n < data.length; n++) {
       var v = nilai(data[n], token);
       if (v > 0) cocok.push({ e: data[n], v: v });
+    }
+    return cocok;
+  }
+
+  function cari(q) {
+    var token = tokenDari(q), n;
+    tokenAkhir = token; sebagian = false;
+    if (!token.length || !data) return [];
+    var cocok = cocokkan(token);
+    if (!cocok.length) {
+      var t2 = perbaiki(token);
+      if (t2) { token = tokenAkhir = t2; cocok = cocokkan(t2); }
+      // masih kosong: cukup sebagian katanya yang cocok
+      if (!cocok.length && token.length > 1) {
+        var satu = token.filter(function (alt) { return !alt.lunak; }).map(function (alt) { return cocokkan([alt]); }).filter(function (c) { return c.length; });
+        satu.sort(function (a, b) { return a.length - b.length; });
+        if (satu.length) { cocok = satu[0]; sebagian = true; }
+      }
     }
     cocok.sort(function (x, y) { return y.v - x.v || x.e.label.length - y.e.label.length || x.e.i - y.e.i; });
     var umum = cocok.some(function (c) { return !c.e.daerah; });
@@ -159,8 +218,8 @@
     daftar.hidden = !hasil.length;
     input.setAttribute('aria-expanded', hasil.length ? 'true' : 'false');
     input.removeAttribute('aria-activedescendant');
-    if (adaKata && !hasil.length && data) {
-      kosong.textContent = 'Belum ada alat untuk \u201c' + q.trim() + '\u201d. Coba kata lain, atau ';
+    if (adaKata && (!hasil.length || sebagian) && data) {
+      kosong.textContent = hasil.length ? 'Belum ada yang persis untuk \u201c' + q.trim() + '\u201d. Di atas yang mendekati. Kamu juga bisa ' : 'Belum ada alat untuk \u201c' + q.trim() + '\u201d. Coba kata lain, atau ';
       var minta = d.createElement('button');
       minta.type = 'button'; minta.textContent = 'minta dibuatkan';
       minta.addEventListener('click', function () { if (w.__rMasukan) w.__rMasukan('usul', 'Saya butuh alat: ' + q.trim()); });
