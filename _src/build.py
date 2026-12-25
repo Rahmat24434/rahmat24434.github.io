@@ -30,8 +30,8 @@ APLIKASI = {
                 ('transkrip-audio.html', 'Audio ke teks'), ('kurs-dollar.html', 'Kurs dolar'), ('', 'Semua alat')]),
     'desainku': ('Desainku', '/alatku/assets/ikon-desainku.svg',
                  'Studio desain grafis untuk presentasi, poster, undangan, dokumen, dan papan tulis, lengkap dengan template Indonesia.',
-                 'desain design grafis gambar canva template poster feed story undangan kartu nama logo spanduk banner infografis presentasi slide ppt powerpoint carousel dokumen proposal planner mockup papan tulis mind map peta pikiran diagram',
-                 [('buat-presentasi.html', 'Presentasi'), ('buat-poster.html', 'Poster'), ('buat-undangan.html', 'Undangan'), ('buat-infografis.html', 'Infografis'),
+                 'desain design grafis gambar canva template poster feed story undangan kartu nama logo spanduk banner infografis presentasi slide edit ppt powerpoint pptx carousel dokumen proposal planner mockup papan tulis mind map peta pikiran diagram',
+                 [('buat-presentasi.html', 'Presentasi'), ('edit-ppt.html', 'Edit PPT'), ('buat-poster.html', 'Poster'), ('buat-undangan.html', 'Undangan'), ('buat-infografis.html', 'Infografis'),
                   ('template-dokumen.html', 'Dokumen'), ('papan-tulis.html', 'Papan tulis'), ('mockup-desain.html', 'Mockup')]),
     'suratku': ('Suratku', '/suratku/assets/img/favicon.svg',
                 'Surat izin, surat kuasa, nota dinas, invoice, kuitansi, cover makalah, label undangan, dan kalender 2027 siap cetak.',
@@ -90,7 +90,7 @@ SERING = [('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.h
 URUT = [k for _, ks in KELOMPOK for k in ks]
 # Desainku tinggal di folder Alatku, tetapi tampil sebagai aplikasi sendiri
 RUMAH = {'desainku': ('alatku', 'desainku.html')}
-HAL_DESAINKU = set('desainku desain-gambar buat-presentasi buat-infografis buat-carousel papan-tulis template-dokumen buat-planner mockup-desain thumbnail-youtube buat-quotes kartu-ucapan buat-poster buat-undangan buat-sertifikat daftar-menu template-story buat-logo kartu-nama buat-spanduk'.split())
+HAL_DESAINKU = set('desainku desain-gambar buat-presentasi edit-ppt buat-infografis buat-carousel papan-tulis template-dokumen buat-planner mockup-desain thumbnail-youtube buat-quotes kartu-ucapan buat-poster buat-undangan buat-sertifikat daftar-menu template-story buat-logo kartu-nama buat-spanduk'.split())
 
 
 def alamat(k, p=''):
@@ -364,7 +364,7 @@ def panel_desainku():
       <h3><a href="/alatku/desainku.html" data-stat="unggul-desain">Desainku</a></h3>
       <p>Bikin presentasi, poster, undangan, dokumen, sampai papan tulis. Pilih template, ganti tulisan dan fotonya, lalu simpan. Tanpa akun dan tanpa watermark.</p>
       <div class="ev-tombol"><a class="tombol" href="/alatku/desainku.html" data-stat="unggul-desain">Mulai desain</a><a class="tombol garis" href="/alatku/desainku.html#template" data-stat="unggul-desain-template">Lihat {JUMLAH_DESAIN} template</a></div>
-      <p class="dk-isi">Simpan jadi PowerPoint, PDF, MP4, GIF, atau gambar. Di dalamnya ada {JUMLAH_HURUF} huruf, lebih dari 5.000 elemen, grafik, dan foto bebas pakai.</p>
+      <p class="dk-isi">Bisa membuka file PowerPoint dan PDF, lalu menyimpannya lagi jadi PowerPoint, PDF, MP4, GIF, atau gambar. Di dalamnya ada {JUMLAH_HURUF} huruf, lebih dari 5.000 elemen, grafik, dan foto bebas pakai.</p>
     </div>
     <ul class="dk-jenis" aria-label="Contoh jenis desain">{jenis}</ul>
   </div>"""
