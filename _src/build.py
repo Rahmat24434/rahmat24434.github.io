@@ -144,55 +144,81 @@ def sidik(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:10]
 
 
+BUST = ('<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice"><rect width="300" height="400" fill="{w}"/>'
+        '<rect x="128" y="226" width="44" height="90" rx="16" fill="#26314a"/><path d="M24 400c4-58 46-92 126-96 80 4 122 38 126 96z" fill="#172033"/>'
+        '<path d="M124 304l26 58 26-58z" fill="#fff"/><ellipse cx="150" cy="146" rx="80" ry="106" fill="#26314a"/></svg>')
+
+# Contoh hasil di tiap kotak. Angkanya sama dengan hasil hitungan aplikasinya.
+GAMBAR = {
+    'alatku': '<div class="gbr g-alatku"><b>laporan.pdf, sebelum</b><i>8,4 MB</i><b>sesudah dikompres</b><i>1,1 MB</i></div>',
+    'hitungku': ('<div class="gbr"><div class="slip"><div><span>Gaji bersih</span><span>Rp7.554.552</span></div>'
+                 '<div><span>BPJS</span><span>-Rp320.000</span></div><div><span>PPh 21</span><span>-Rp125.448</span></div></div></div>'),
+    'siapcpns': ('<div class="gbr"><div class="nilai">'
+                 '<div><span>TWK</span><i style="--n:63.3%;--a:43.3%"></i><span>95</span></div>'
+                 '<div><span>TIU</span><i style="--n:60%;--a:45.7%"></i><span>105</span></div>'
+                 '<div><span>TKP</span><i style="--n:79.1%;--a:73.8%"></i><span>178</span></div><small>ambang batas</small></div></div>'),
+    'pasfotoku': '<div class="gbr"><div class="foto">' + ''.join(f'<span>{BUST.format(w=w)}</span>' for w in ('#db1514', '#0090ff', '#ffffff')) + '</div></div>',
+    'suratku': ('<div class="gbr"><div class="lembar">Yang bertanda tangan di bawah ini:<br>Nama: <em>Siti Rahma</em><br>'
+                'Jabatan: <u></u><br>Alamat: <u></u></div></div>'),
+    # Kraepelin: jumlahkan dua angka bersebelahan dari bawah, tulis angka satuannya (7+2=9, 9+7=16, 6+9=15)
+    'psikotesku': ('<div class="gbr g-psikotesku"><div class="lajur"><div><span>3</span><span>8</span><span class="dua">6</span><span class="dua">9</span><span>7</span><span>2</span></div>'
+                   '<div class="jwb"><span></span><span></span><span class="kini">5</span><span>6</span><span>9</span></div></div></div>'),
+    'cvku': ('<div class="gbr g-cvku"><div class="cv"><b></b><i style="width:82%"></i><i></i><i style="width:90%"></i><i style="width:64%"></i><i></i><i style="width:76%"></i></div>'
+             '<svg class="amplop" viewBox="0 0 280 172" preserveAspectRatio="none"><path d="M0 14 140 96 280 14v158H0z" fill="#c89466"/><path d="M0 172 118 84h44l118 88z" fill="#b98355"/></svg></div>'),
+    'bendaharaku': ('<div class="gbr"><div class="struk"><div><span>Tagihan</span><span>Rp11.100.000</span></div><div><span>PPN dipungut</span><span>-Rp1.100.000</span></div>'
+                    '<div><span>PPh 22</span><span>-Rp150.000</span></div><div><span>Dibayar</span><span>Rp9.850.000</span></div></div></div>'),
+    'pangkatku': ('<div class="gbr"><div class="tangga"><span style="--t:34%">III/a</span><span style="--t:55%">III/b</span>'
+                  '<span style="--t:77%">III/c</span><span style="--t:100%">III/d</span></div></div>'),
+    'tanahku': ('<div class="gbr"><div class="bidang"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet"><path d="M22 128 54 18 262 10 298 138z"/>'
+                '<text x="160" y="74" text-anchor="middle" style="font-size:25px">612 m²</text><text x="160" y="97" text-anchor="middle">43,7 tumbak</text>'
+                '<circle cx="22" cy="128" r="6"/><circle cx="54" cy="18" r="6"/><circle cx="262" cy="10" r="6"/><circle cx="298" cy="138" r="6"/></svg></div></div>'),
+}
+# urutan dan ukuran kotak: 2 + 3 + 2 + 3
+PAPAN = [('alatku', ' lebar'), ('hitungku', ' sedang'), ('siapcpns', ''), ('pasfotoku', ''), ('suratku', ''),
+         ('psikotesku', ' sedang'), ('cvku', ' lebar'), ('bendaharaku', ''), ('pangkatku', ''), ('tanahku', '')]
+
+
 def kop(utama=True):
-    judul = ('<h1>Urusanku</h1>' if utama
-             else '<p class="kop-judul"><a href="/" style="color:inherit;text-decoration:none">Urusanku</a></p>')
-    return f"""<header class="kop">
-  <svg class="kop-logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="11" fill="#3a3c9c"/><rect x="14" y="15" width="36" height="6" rx="3" fill="#fff"/><path d="M14 33h36M14 46h22" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.01 9.3"/></svg>
-  <div class="kop-teks">
-    {judul}
-    <p>Sepuluh aplikasi web gratis berbahasa Indonesia untuk kompres PDF, buat surat dan CV, ganti latar pas foto, hitung gaji dan pajak, serta latihan CPNS dan psikotes. Tanpa daftar.</p>
-  </div>
-  <a class="kop-dukung" href="{SAWERIA}" rel="noopener">Dukung lewat Saweria</a>
+    t = 'h1' if utama else 'p'
+    return f"""<header class="atas">
+  <{t} class="merek"><a href="/"><img src="/favicon.svg?v=2" alt="" width="38" height="38">Urusanku</a></{t}>
+  <nav aria-label="Menu utama"><a href="/#daftar">Semua aplikasi</a><a class="dukung" href="{SAWERIA}" rel="noopener">Dukung</a></nav>
 </header>"""
 
 
 def isian(v_indeks):
     return f"""<form class="isian" role="search" action="/" onsubmit="return false">
-  <div class="isian-baris">
+  <div class="kalimat">
     <label for="cari">Saya mau</label>
-    <input id="cari" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="go"
-      placeholder="kompres PDF, hitung THR, latihan CPNS" data-indeks="/cari.json?v={v_indeks}"
-      role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" aria-describedby="cari-bantu">
+    <div class="kotak-isi"><input id="cari" type="search" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
+      placeholder="kompres PDF" data-indeks="/cari.json?v={v_indeks}"
+      role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" aria-describedby="cari-bantu"><button class="tuju" id="tuju" type="button" aria-label="Buka alatnya"><img src="/alatku/assets/favicon.svg" alt=""></button></div>
   </div>
-  <p class="isian-bantu" id="cari-bantu">Ketik yang ingin kamu kerjakan, lalu pilih alatnya dari daftar.</p>
+  <p class="isian-bantu" id="cari-bantu">Ketik urusanmu, alatnya langsung muncul.</p>
   <ul class="hasil" id="hasil" role="listbox" aria-label="Alat yang cocok" hidden></ul>
   <p class="hasil-kosong" id="hasil-kosong" hidden></p>
   <p class="lompat" id="hasil-status" role="status" aria-live="polite"></p>
 </form>"""
 
 
-def daftar_aplikasi(ringkas=False):
+def peluncur():
+    return '<ul class="peluncur" aria-label="Aplikasi">' + ''.join(
+        f'<li><a href="/{k}/"><img src="{APLIKASI[k][1]}" alt="" width="54" height="54">{e(APLIKASI[k][0])}</a></li>' for k, _ in PAPAN) + '</ul>'
+
+
+def papan():
     out = []
-    for nama_k, kode in KELOMPOK:
-        li = []
-        for k in kode:
-            nama, ikon, desk, _, tautan = APLIKASI[k]
-            dasar = f'/{k}/'
-            bagian = [f'<li class="aplikasi"><img src="{ikon}" alt="" width="40" height="40" loading="lazy">',
-                      f'<div class="ap-teks"><h4><a href="{dasar}">{e(nama)}</a></h4><p>{e(desk)}</p></div>']
-            if not ringkas:
-                bagian.append(f'<ul class="ap-tautan" aria-label="Alat di {e(nama)}">' + ''.join(f'<li><a href="{dasar}{p}">{e(t)}</a></li>' for p, t in tautan) + '</ul>')
-            bagian.append('</li>')
-            li.append(''.join(bagian))
-        out.append(f'<section class="kelompok"><h3>{e(nama_k)}</h3><ul class="aplikasi-daftar">{"".join(li)}</ul></section>')
-    return '\n'.join(out)
+    for k, ukuran in PAPAN:
+        nama, ikon, desk, _, tautan = APLIKASI[k]
+        li = ''.join(f'<li><a href="/{k}/{p}">{e(t)}</a></li>' for p, t in tautan)
+        gbr = GAMBAR[k].replace('<div class="gbr', '<div aria-hidden="true" class="gbr', 1)
+        out.append(f'<li class="kotak k-{k}{ukuran}"><h3><img src="{ikon}" alt="" width="44" height="44" loading="lazy"><a href="/{k}/">{e(nama)}</a></h3><p>{e(desk)}</p>{gbr}<ul aria-label="Alat di {e(nama)}">{li}</ul></li>')
+    return '<ul class="papan">\n' + '\n'.join(out) + '\n</ul>'
 
 
 KAKI = f"""<footer class="kaki">
-  <p>Semua alat gratis dan tanpa daftar. File dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p>
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
   <p>Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai.</p>
-  <p>Kalau bermanfaat, kamu bisa mendukung lewat <a href="{SAWERIA}" rel="noopener">Saweria</a>.</p>
 </footer>"""
 
 STAT = """<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rAlih && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>"""
@@ -206,11 +232,12 @@ def kepala(judul, desk, kanonik, v_css, tambahan=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(judul)}</title>
 <meta name="description" content="{e(desk)}">
-{kanonik}<meta name="theme-color" content="#e7ebf0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/ikon-180.png">
-<link rel="preload" href="/aset/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{kanonik}<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1120" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-180.png?v=2">
+<link rel="preload" href="/aset/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/aset/hub.css?v={v_css}">
 {tambahan}</head>"""
 
@@ -220,7 +247,8 @@ def halaman_induk(v):
     desk = ('Sepuluh aplikasi web gratis berbahasa Indonesia: kompres PDF, buat surat dan CV, ganti latar pas foto, '
             'hitung gaji, pajak, dan THR, simulasi CAT CPNS, latihan psikotes, dan angka kredit PNS. Tanpa daftar.')
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebSite', '@id': DASAR + '/#situs', 'url': DASAR + '/', 'name': 'Urusanku', 'alternateName': ['urusanku.id', 'Aplikasi web gratis berbahasa Indonesia'], 'inLanguage': 'id'},
+        {'@type': 'WebSite', '@id': DASAR + '/#situs', 'url': DASAR + '/', 'name': 'Urusanku', 'alternateName': ['urusanku.id', 'Aplikasi web gratis berbahasa Indonesia'],
+         'inLanguage': 'id', 'creator': {'@type': 'Person', 'name': 'Rahmat Ridhatullah'}},
         {'@type': 'ItemList', 'name': 'Daftar aplikasi', 'itemListElement': [
             {'@type': 'ListItem', 'position': n + 1, 'url': f'{DASAR}/{k}/', 'name': APLIKASI[k][0]} for n, k in enumerate(URUT)]}]}
     og = f"""<meta property="og:type" content="website">
@@ -235,21 +263,25 @@ def halaman_induk(v):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 """
-    sering = ', '.join(f'<a href="/{p}">{e(t)}</a>' for p, t in SERING)
+    sering = ''.join(f'<li><a href="/{p}">{e(t)}</a></li>' for p, t in SERING)
     return kepala(judul, desk, f'<link rel="canonical" href="{DASAR}/">\n', v['css'], og) + f"""
 <body>
 <a class="lompat" href="#daftar">Langsung ke daftar aplikasi</a>
-<main class="lembar">
+<div class="wadah">
 {kop(True)}
+<main>
 {isian(v['indeks'])}
-<p class="sering">Sering dicari: {sering}.</p>
+<ul class="sering" aria-label="Sering dicari">{sering}</ul>
+{peluncur()}
 <section class="daftar" id="daftar" aria-labelledby="daftar-judul">
-  <h2 id="daftar-judul">Semua aplikasi</h2>
-  <p>Setiap aplikasi bisa dipasang di HP seperti aplikasi biasa.</p>
-{daftar_aplikasi()}
+  <h2 id="daftar-judul">Atau pilih aplikasinya</h2>
+{papan()}
 </section>
-{KAKI}
+<p class="janji">Semua gratis dan tanpa daftar. Berkas dan isianmu <mark>diolah di perangkatmu sendiri</mark>, tidak diunggah ke server.</p>
+<p>Setiap aplikasi bisa dipasang di HP: buka aplikasinya, lalu pilih Tambahkan ke layar utama. Kalau terbantu, kamu bisa mendukung lewat <a href="{SAWERIA}" rel="noopener">Saweria</a>.</p>
 </main>
+{KAKI}
+</div>
 <script src="/aset/hub.js?v={v['js']}" defer></script>
 {STAT}
 </body>
@@ -271,19 +303,18 @@ def halaman_404(v):
 """
     return kepala('Halaman tidak ditemukan | Urusanku', 'Halaman yang kamu cari tidak ada. Cari alatnya di sini.', '', v['css'], alih) + f"""
 <body data-halaman="404">
-<main class="lembar">
+<div class="wadah">
 {kop(False)}
+<main>
 <section class="hilang" aria-labelledby="hilang-judul">
   <h1 id="hilang-judul">Halaman tidak ditemukan</h1>
   <p>Alamat <code id="alamat-salah"></code> tidak ada. Mungkin salah ketik atau halamannya sudah pindah. Cari alatnya di bawah, atau buka <a href="/">halaman utama</a>.</p>
 </section>
 {isian(v['indeks'])}
-<section class="daftar ringkas" aria-labelledby="daftar-judul">
-  <h2 id="daftar-judul">Semua aplikasi</h2>
-{daftar_aplikasi(ringkas=True)}
-</section>
-{KAKI}
+{peluncur()}
 </main>
+{KAKI}
+</div>
 <script src="/aset/hub.js?v={v['js']}" defer></script>
 {STAT}
 </body>
