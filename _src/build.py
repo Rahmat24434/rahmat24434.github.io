@@ -24,10 +24,10 @@ JUMLAH_ALAT = int(re.search(r'(\d+) alat online gratis', open(os.path.join(_alat
 # kode, nama, ikon, deskripsi, kata kunci pencarian, tautan utama
 APLIKASI = {
     'alatku': ('Alatku', '/alatku/assets/favicon.svg',
-               f'{JUMLAH_ALAT} alat kecil: kompres dan ubah PDF, potong video, ubah video ke MP3, kurs dolar, tulisan aesthetic, spin undian, sampai tes keyboard.',
-               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks',
-               [('kompres-pdf.html', 'Kompres PDF'), ('pdf-ke-word.html', 'PDF ke Word'), ('kurs-dollar.html', 'Kurs dolar'),
-                ('huruf-aesthetic.html', 'Tulisan aesthetic'), ('roda-undian.html', 'Spin undian'), ('', 'Semua alat')]),
+               f'{JUMLAH_ALAT} alat: edit video, desain gambar, hapus objek di foto, stiker WA, kompres dan ubah PDF, kurs dolar, tulisan aesthetic, sampai spin undian.',
+               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks edit video editor desain poster undangan sertifikat stiker caption hashtag bio konten medsos instagram tiktok youtube subtitle musik efek suara',
+               [('edit-video.html', 'Edit video'), ('desain-gambar.html', 'Desain gambar'), ('kompres-pdf.html', 'Kompres PDF'), ('pdf-ke-word.html', 'PDF ke Word'),
+                ('hapus-objek.html', 'Hapus objek foto'), ('kurs-dollar.html', 'Kurs dolar'), ('', 'Semua alat')]),
     'suratku': ('Suratku', '/suratku/assets/img/favicon.svg',
                 'Surat izin, surat kuasa, nota dinas, formulir cuti ASN, kuitansi, dan kalender 2027 siap cetak.',
                 'surat izin kuasa pernyataan pengunduran diri cuti keterangan permohonan undangan kuitansi nota dinas telaahan tugas perjalanan notula daftar hadir kak rab formulir asn kalender libur terbilang meterai',
@@ -81,7 +81,7 @@ KELOMPOK = [
 SERING = [('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
           ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
           ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'),
-          ('alatku/kurs-dollar.html', 'kurs dolar'), ('alatku/roda-undian.html', 'spin undian')]
+          ('alatku/kurs-dollar.html', 'kurs dolar'), ('alatku/edit-video.html', 'edit video'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
 UTAMA = {k: {p for p, _ in APLIKASI[k][4] if p} for k in APLIKASI}
 for _p, _ in SERING:
