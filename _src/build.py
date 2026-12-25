@@ -277,6 +277,7 @@ def papan():
 # ---------- unggulan: editor video dengan contoh yang benar-benar jalan, lalu lima alat lain ----------
 EF = json.load(open(os.path.join(_alatku, '_src', 'efek.json'), encoding='utf-8'))
 JUMLAH_TEMPLATE = len(re.findall(r"^  t\('", open(os.path.join(_alatku, 'assets', 'template-video.js'), encoding='utf-8').read(), re.M))
+JUMLAH_DESAIN = int(re.search(r'(\d+) template siap ubah', open(os.path.join(_alatku, 'desain-gambar.html'), encoding='utf-8').read()).group(1))
 KLIP = 'pantai gunung kota sawah pasar kopi nasi kue bunga kucing pesawat wisuda nikah masjid produk anak konser hutan sepatu keluarga'.split()
 # id template, nama, tulisan di garis waktu, efek, klip
 CUPLIKAN = [
@@ -331,7 +332,7 @@ def unggulan(v):
     <div class="ev-garis" aria-hidden="true"><div class="ev-waktu">{waktu}</div><div class="ev-klip">{klip}</div><div class="ev-lapis"><b data-judul>{e(a[2])}</b><b data-efek>Efek {e(a[3])}</b></div><div class="ev-suara">{gelombang()}</div><span class="ev-jarum"></span></div>
   </div>
   <ul class="papan u-papan">
-    <li class="kotak lebar uk-desain"><h3><a href="/alatku/desain-gambar.html" data-stat="unggul-desain">Studio desain gambar</a></h3><p>Poster, feed, undangan, menu, sertifikat, dan logo. Mulai dari template, ganti tulisannya, lalu simpan PNG atau PDF.</p><div class="gbr kipas" aria-hidden="true">{fan}</div></li>
+    <li class="kotak lebar uk-desain"><h3><a href="/alatku/desain-gambar.html" data-stat="unggul-desain">Studio desain gambar</a></h3><p>{JUMLAH_DESAIN} template poster, feed, undangan, menu, sertifikat, dan logo. Ganti tulisannya, lalu simpan PNG atau PDF.</p><div class="gbr kipas" aria-hidden="true">{fan}</div></li>
     <li class="kotak sedang uk-hapus"><h3><a href="/alatku/hapus-background.html" data-stat="unggul-hapus">Hapus background</a></h3><p>Latar foto hilang sendiri, hasilnya PNG transparan.</p><div class="gbr" aria-hidden="true"><div class="geserlat"><img src="{G}potong-asli.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><img class="jadi" src="{G}potong-jadi.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><s></s></div></div></li>
     <li class="kotak uk-stiker"><h3><a href="/alatku/buat-stiker.html" data-stat="unggul-stiker">Stiker WhatsApp</a></h3><p>Foto kucing, anak, atau wajah teman jadi stiker bergaris putih.</p><div class="gbr obrol" aria-hidden="true"><b>Kamu di mana?</b><img src="{G}stiker.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div></li>
     <li class="kotak uk-efek"><h3><a href="/alatku/efek-foto.html" data-stat="unggul-efek">Efek foto</a></h3><p>Satu foto, {EF['efek']['n']} efek dan {EF['filter']['n']} filter. Yang bergerak bisa disimpan jadi video.</p><div class="gbr belah" aria-hidden="true">{belah}</div></li>
