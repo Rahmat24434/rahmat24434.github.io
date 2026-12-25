@@ -364,7 +364,7 @@ def panel_desainku():
       <h3><a href="/alatku/desainku.html" data-stat="unggul-desain">Desainku</a></h3>
       <p>Bikin presentasi, poster, undangan, dokumen, sampai papan tulis. Pilih template, ganti tulisan dan fotonya, lalu simpan. Tanpa akun dan tanpa watermark.</p>
       <div class="ev-tombol"><a class="tombol" href="/alatku/desainku.html" data-stat="unggul-desain">Mulai desain</a><a class="tombol garis" href="/alatku/desainku.html#template" data-stat="unggul-desain-template">Lihat {JUMLAH_DESAIN} template</a></div>
-      <p class="dk-isi">Bisa membuka file PowerPoint dan PDF, lalu menyimpannya lagi jadi PowerPoint, PDF, MP4, GIF, atau gambar. Di dalamnya ada {JUMLAH_HURUF} huruf, lebih dari 5.000 elemen, grafik, dan foto bebas pakai.</p>
+      <p class="dk-isi">Bisa membuka file PowerPoint dan PDF, lalu menyimpannya lagi jadi PowerPoint, PDF, MP4, GIF, atau gambar. Di dalamnya ada {JUMLAH_HURUF} huruf, lebih dari 5.000 elemen, grafik, klip video, dan foto bebas pakai.</p>
     </div>
     <ul class="dk-jenis" aria-label="Contoh jenis desain">{jenis}</ul>
   </div>"""
