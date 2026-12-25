@@ -15,7 +15,9 @@ Isi repo ini:
 - `cari.json`: indeks pencarian, dibuat dari `sitemap.xml` tiap aplikasi.
 - `_src/build.py`: membuat ulang semua berkas di atas. Jalankan `python3 _src/build.py <folder-induk>`, dengan folder induk berisi `alatku-repo/` dan `situs/<aplikasi>/`.
 
-Huruf Schibsted Grotesk dan Courier Prime dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`).
+Huruf Plus Jakarta Sans dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`).
+
+Created by Rahmat Ridhatullah.
 
 ## IndexNow
 
