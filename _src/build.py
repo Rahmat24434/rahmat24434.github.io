@@ -1,4 +1,4 @@
-"""Membangun halaman induk rahmat24434.github.io.
+"""Membangun halaman induk urusanku.id (Urusanku).
 
 Menghasilkan index.html, 404.html, cari.json (indeks pencarian lintas situs dari sitemap
 setiap aplikasi), sitemap.xml, dan robots.txt.
@@ -13,7 +13,7 @@ import os
 import re
 import sys
 
-DASAR = 'https://rahmat24434.github.io'
+DASAR = 'https://urusanku.id'
 AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
 FOLDER = {'alatku': 'alatku-repo'}
@@ -145,13 +145,13 @@ def sidik(path):
 
 
 def kop(utama=True):
-    judul = ('<h1>Aplikasi web gratis berbahasa Indonesia</h1>' if utama
-             else '<p class="kop-judul"><a href="/" style="color:inherit;text-decoration:none">Aplikasi web gratis berbahasa Indonesia</a></p>')
+    judul = ('<h1>Urusanku</h1>' if utama
+             else '<p class="kop-judul"><a href="/" style="color:inherit;text-decoration:none">Urusanku</a></p>')
     return f"""<header class="kop">
   <svg class="kop-logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="11" fill="#3a3c9c"/><rect x="14" y="15" width="36" height="6" rx="3" fill="#fff"/><path d="M14 33h36M14 46h22" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.01 9.3"/></svg>
   <div class="kop-teks">
     {judul}
-    <p>Kompres PDF, buat surat dan CV, ganti latar pas foto, hitung gaji dan pajak, serta latihan CPNS dan psikotes. Gratis, tanpa daftar.</p>
+    <p>Sepuluh aplikasi web gratis berbahasa Indonesia untuk kompres PDF, buat surat dan CV, ganti latar pas foto, hitung gaji dan pajak, serta latihan CPNS dan psikotes. Tanpa daftar.</p>
   </div>
   <a class="kop-dukung" href="{SAWERIA}" rel="noopener">Dukung lewat Saweria</a>
 </header>"""
@@ -195,7 +195,7 @@ KAKI = f"""<footer class="kaki">
   <p>Kalau bermanfaat, kamu bisa mendukung lewat <a href="{SAWERIA}" rel="noopener">Saweria</a>.</p>
 </footer>"""
 
-STAT = """<script>(function () { try { if (location.hostname === 'rahmat24434.github.io' && !window.__rAlih && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>"""
+STAT = """<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rAlih && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>"""
 
 
 def kepala(judul, desk, kanonik, v_css, tambahan=''):
@@ -216,17 +216,18 @@ def kepala(judul, desk, kanonik, v_css, tambahan=''):
 
 
 def halaman_induk(v):
-    judul = 'Aplikasi Web Gratis: Kompres PDF, Surat, CV, Pas Foto, Kalkulator Gaji, Latihan CPNS'
+    judul = 'Urusanku: Aplikasi Web Gratis untuk PDF, Surat, CV, Gaji, dan CPNS'
     desk = ('Sepuluh aplikasi web gratis berbahasa Indonesia: kompres PDF, buat surat dan CV, ganti latar pas foto, '
             'hitung gaji, pajak, dan THR, simulasi CAT CPNS, latihan psikotes, dan angka kredit PNS. Tanpa daftar.')
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebSite', '@id': DASAR + '/#situs', 'url': DASAR + '/', 'name': 'Aplikasi web gratis berbahasa Indonesia', 'inLanguage': 'id'},
+        {'@type': 'WebSite', '@id': DASAR + '/#situs', 'url': DASAR + '/', 'name': 'Urusanku', 'alternateName': ['urusanku.id', 'Aplikasi web gratis berbahasa Indonesia'], 'inLanguage': 'id'},
         {'@type': 'ItemList', 'name': 'Daftar aplikasi', 'itemListElement': [
             {'@type': 'ListItem', 'position': n + 1, 'url': f'{DASAR}/{k}/', 'name': APLIKASI[k][0]} for n, k in enumerate(URUT)]}]}
     og = f"""<meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
 <meta property="og:url" content="{DASAR}/">
-<meta property="og:title" content="Aplikasi web gratis berbahasa Indonesia">
+<meta property="og:title" content="Urusanku: aplikasi web gratis berbahasa Indonesia">
 <meta property="og:description" content="{e(desk)}">
 <meta property="og:image" content="{DASAR}/og.png?v={v['og']}">
 <meta property="og:image:width" content="1200">
@@ -268,7 +269,7 @@ def halaman_404(v):
 })();</script>
 <meta name="robots" content="noindex">
 """
-    return kepala('Halaman tidak ditemukan', 'Halaman yang kamu cari tidak ada. Cari alatnya di sini.', '', v['css'], alih) + f"""
+    return kepala('Halaman tidak ditemukan | Urusanku', 'Halaman yang kamu cari tidak ada. Cari alatnya di sini.', '', v['css'], alih) + f"""
 <body data-halaman="404">
 <main class="lembar">
 {kop(False)}
