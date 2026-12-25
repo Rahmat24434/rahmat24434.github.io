@@ -299,6 +299,18 @@ h1, h2, h3, p, ul { margin: 0; }
 .uk-efek { --lat: #ffc2d6; --hrf: #3a0a1e; }
 .uk-word { --lat: #bcd7ff; --hrf: #0b2147; }
 .u-papan .lebar .gbr, .u-papan .sedang .gbr { margin: 0; }
+.uk-ucapan { --lat: #150f3d; --hrf: #fff; --cip: rgba(255, 255, 255, 0.15); }
+.u-papan .kotak.uk-ucapan { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-rows: auto auto 1fr; column-gap: 34px; min-height: 400px; padding: 36px; }
+.uk-ucapan h3 { font-size: 2.1rem; }
+.uk-ucapan ul { align-self: end; }
+.uk-ucapan .gbr { grid-column: 2; grid-row: 1 / -1; align-self: stretch; margin: -36px 0; padding: 0; min-height: 0; height: calc(100% + 72px); display: flex; justify-content: center; align-items: flex-start; gap: 20px; overflow: visible; }
+.uk-ucapan .gbr img { flex: 0 1 200px; min-width: 0; width: 30%; height: auto; border-radius: 26px; border: 6px solid #07051a; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.uk-ucapan .gbr img:nth-child(1) { transform: translateY(74px) rotate(-6deg); }
+.uk-ucapan .gbr img:nth-child(2) { transform: translateY(30px); }
+.uk-ucapan .gbr img:nth-child(3) { transform: translateY(74px) rotate(6deg); }
+.uk-ucapan:hover .gbr img:nth-child(1) { transform: translateY(58px) rotate(-6deg); }
+.uk-ucapan:hover .gbr img:nth-child(2) { transform: translateY(16px); }
+.uk-ucapan:hover .gbr img:nth-child(3) { transform: translateY(58px) rotate(6deg); }
 .uk-roda { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
 .lebar .roda { align-self: stretch; min-height: 268px; }
 .roda svg { position: absolute; left: 50%; top: 50%; width: 372px; height: 372px; transform: translate(-46%, -44%); overflow: visible; filter: drop-shadow(0 16px 18px rgba(80, 50, 0, 0.3)); }
@@ -398,6 +410,12 @@ h1, h2, h3, p, ul { margin: 0; }
   .u-papan .kotak.kotak { display: flex; flex: 0 0 min(80%, 330px); min-height: 392px; scroll-snap-align: start; }
   .u-papan .kotak .gbr { width: 100%; margin-top: auto; }
   .u-papan .roda { flex: 1; min-height: 230px; }
+  .u-papan .uk-ucapan h3 { font-size: 1.5rem; }
+  .u-papan .uk-ucapan.kotak { padding: 26px; }
+  .u-papan .uk-ucapan .gbr { height: 190px; margin: auto 0 -26px; gap: 10px; }
+  .u-papan .uk-ucapan .gbr img { flex-basis: 96px; border-width: 4px; border-radius: 16px; }
+  .u-papan .uk-ucapan .gbr img:nth-child(1), .u-papan .uk-ucapan .gbr img:nth-child(3) { transform: translateY(34px) rotate(0); }
+  .u-papan .uk-ucapan .gbr img:nth-child(2) { transform: translateY(12px); }
   .roda svg { top: 6px; width: 284px; height: 284px; transform: translateX(-50%); }
   .dk { grid-template-columns: minmax(0, 1fr); margin-top: 14px; border-radius: 28px; gap: 24px; }
   .dk-teks { grid-row: auto; grid-column: auto; order: -1; }
