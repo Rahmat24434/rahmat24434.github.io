@@ -169,3 +169,16 @@ td small { display: block; color: var(--redup); font-size: 0.88rem; overflow-wra
 }
 @media (min-width: 821px) { .hanya-hp, .samping nav .hanya-hp { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .roti { animation: muncul 0.2s ease-out; } @keyframes muncul { from { opacity: 0; } } }
+.pasang { margin-bottom: 28px; padding: 20px 22px; border: 1.5px solid var(--garis); border-radius: 16px; background: var(--kabut); }
+.pasang h2 { margin: 0; }
+.pasang ol { margin: 16px 0 14px; padding: 0; list-style: none; counter-reset: l; display: grid; gap: 14px; }
+.pasang li { counter-increment: l; position: relative; padding-left: 40px; display: grid; gap: 8px; justify-items: start; }
+.pasang li::before { content: counter(l); position: absolute; left: 0; top: -2px; width: 27px; height: 27px; border-radius: 50%; background: var(--tinta); color: var(--dasar); display: grid; place-items: center; font-weight: 700; font-size: 0.86rem; }
+.pasang li p { margin: 0; }
+.pasang a.tepi { display: inline-flex; align-items: center; text-decoration: none; color: inherit; background: var(--dasar); }
+.pasang button.tepi { background: var(--dasar); }
+.pasang input[type=text] { width: 100%; }
+details.pasang { padding: 13px 18px; }
+details.pasang summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+details.pasang summary small { color: var(--redup); }
+details.pasang p { margin: 12px 0; }

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var ALAMAT = 'https://script.google.com/macros/s/AKfycbyxatUoM5xxk0IE5680m5nX-nSIeG5L8fJA-3bL7lEzKsxYkc8nQaVaeKMOF3EetdLf/exec';
-  var SAWERIA = 'https://saweria.co/balance';
+  var SAWERIA = 'https://saweria.co/transactions';
   var APP = { alatku: 'Alatku', hitungku: 'Hitungku', siapcpns: 'SiapCPNS', cvku: 'CVku', pasfotoku: 'PasFotoku', suratku: 'Suratku', psikotesku: 'Psikotesku', tanahku: 'Tanahku', pangkatku: 'Pangkatku', bendaharaku: 'Bendaharaku', depan: 'Halaman depan' };
   var d = document, akar = d.getElementById('app');
   var S = { token: '', hari: 30, lihat: 'ringkasan', data: null, saring: 'baru', app: '', cari: '', urut: ['pakai', -1] };
@@ -211,6 +211,35 @@
     fig.appendChild(h('details', { class: 'tabel' }, h('summary', { teks: 'Lihat sebagai tabel' }), h('div', { class: 'gulung' }, tb)));
     return fig;
   }
+  function salin(teks, el) {
+    var asli = el.textContent;
+    function jadi() { el.textContent = 'Tersalin'; setTimeout(function () { el.textContent = asli; }, 2500); }
+    function manual() {
+      var i = h('input', { type: 'text', readonly: true, value: teks, 'aria-label': 'Alamat webhook' });
+      el.replaceWith(i); i.focus(); i.select();
+      try { if (d.execCommand('copy')) roti('Tersalin.'); else roti('Tekan Ctrl + C untuk menyalin.'); } catch (e) { roti('Tekan Ctrl + C untuk menyalin.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(jadi, manual); else manual();
+  }
+  /** Petunjuk memasang webhook Saweria; hilang sendiri setelah kabar pertama masuk. */
+  function sambungSaweria() {
+    var o = S.data, alamat = o.asli.webhook, kabar = o.sumbang.filter(function (x) { return x.src === 'saweria' || x.src === 'tes'; })[0];
+    if (!alamat) return null;
+    var tbSalin = h('button', { class: 'utama', type: 'button', teks: 'Salin alamat', onclick: function () { salin(alamat, tbSalin); } });
+    if (kabar) return h('details', { class: 'pasang' }, h('summary', null, h('span', { class: 'tanda' }, h('i', { gaya: '--t:var(--baik-t)' }), 'Saweria tersambung'), h('small', { teks: 'Kabar terakhir ' + kapan(kabar.w) })), h('p', { teks: 'Kalau suatu saat perlu memasang ulang, salin alamat ini ke kolom Webhook URL di Saweria.' }), tbSalin);
+    var cek = h('button', { class: 'tepi', type: 'button', teks: 'Cek sambungan', onclick: function () {
+      cek.disabled = true; cek.textContent = 'Memeriksa';
+      muat(false).then(function () { if (S.data && !S.data.sumbang.some(function (x) { return x.src === 'saweria' || x.src === 'tes'; })) roti('Belum ada kabar dari Saweria. Pastikan sudah klik Simpan, lalu Munculkan Notifikasi.'); else roti('Saweria sudah tersambung.'); });
+    } });
+    return h('section', { class: 'pasang' }, h('h2', { teks: 'Sambungkan Saweria' }), h('p', { class: 'ket', teks: 'Cukup sekali. Setelah ini setiap sumbangan tercatat sendiri di halaman ini.' }),
+      h('ol', null,
+        h('li', null, h('p', { teks: 'Salin alamat ini.' }), tbSalin),
+        h('li', null, h('p', null, 'Buka Saweria, lalu klik ', h('b', { teks: 'Webhook' }), ' di sebelah kiri.'), h('a', { class: 'tepi', href: 'https://saweria.co/admin/integrations', target: '_blank', rel: 'noopener', teks: 'Buka Saweria' })),
+        h('li', null, h('p', null, 'Klik kolom ', h('b', { teks: 'Webhook URL' }), ', lalu tekan ', h('b', { teks: 'Ctrl + V' }), '. Di HP: tekan lama kolomnya, pilih Tempel.')),
+        h('li', null, h('p', null, 'Geser ', h('b', { teks: 'Nyalakan' }), ' sampai aktif, klik ', h('b', { teks: 'Simpan' }), ', lalu klik ', h('b', { teks: 'Munculkan Notifikasi' }), '.')),
+        h('li', null, h('p', { teks: 'Kembali ke halaman ini dan cek hasilnya.' }), cek)),
+      h('p', { class: 'ket', teks: 'Alamat ini berisi kunci rahasia. Jangan dibagikan ke orang lain.' }));
+  }
   function belumGc() {
     var k = S.data.k;
     if (k.ada) return null;
@@ -317,7 +346,7 @@
       }
       function hapus(lembar, id, el) { el.disabled = true; kirim({ a: 'hapus', token: S.token, lembar: lembar, id: id }).then(function (r) { if (!r.ok) throw new Error(r.pesan); roti('Catatan dihapus.'); return muat(false); }).catch(function (e) { roti(e.message || 'Belum terhapus.'); el.disabled = false; }); }
       var JK = { awal: 'Saldo awal', cair: 'Pencairan', koreksi: 'Koreksi' };
-      return [h('dl', { class: 'angka' },
+      return [sambungSaweria(), h('dl', { class: 'angka' },
           tilik('Perkiraan saldo', rp(o.saldo), null, h('a', { href: SAWERIA, target: '_blank', rel: 'noopener', teks: 'Cocokkan di Saweria' })),
           tilik('Sumbangan masuk', rp(o.kotor), angka(o.penyumbang) + ' sumbangan'),
           tilik('Potongan Saweria', rp(o.kotor - o.masuk), 'diterima bersih ' + rp(o.masuk)),
