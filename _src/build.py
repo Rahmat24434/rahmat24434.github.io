@@ -221,6 +221,10 @@ def buat_indeks():
             elif jalur in UTAMA.get(k, ()):
                 r.append(2)
             baris.append(r)
+    # kategori ikut bisa dicari; alamatnya langsung di akar situs
+    situs.append(['', 'Kategori', '/favicon.svg?v=2'])
+    for u in U.URUSAN:
+        baris.append([len(situs) - 1, u['slug'] + '/', u['nama'], '', 2])
     return {'s': situs, 'h': baris}
 
 
@@ -682,7 +686,7 @@ def sorotan():
 
 KAKI = f"""<footer class="kaki">
   <p class="pembuat">Created by Rahmat Ridhatullah</p>
-  <p>Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai. Tombol suka, komentar, kata pencarian yang tidak ketemu, dan catatan galat disimpan di Google Sheets milik pembuat situs, tanpa nama kecuali kamu menulisnya. Daftar alat yang terakhir dibuka hanya tersimpan di perangkatmu.</p>
+  <p>Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai. Tombol suka, komentar, kata pencarian yang tidak ketemu, dan catatan galat disimpan di Google Sheets milik pembuat situs, tanpa nama kecuali kamu menulisnya. Daftar alat yang terakhir dibuka hanya tersimpan di perangkatmu. Data gempa dari BMKG, cuaca dari MET Norway, kurs dari Bank Sentral Eropa, dan hari libur dari SKB 3 Menteri.</p>
 </footer>"""
 
 STAT = """<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rAlih && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>"""

@@ -48,9 +48,9 @@
       var beranda = r[1] === '' && r[4] !== 3;
       var label = beranda ? s[1] : r[2];
       return {
-        i: i, s: s, url: '/' + s[0] + '/' + r[1], label: label, beranda: beranda, daerah: r[4] === 1, utama: r[4] === 2 || r[4] === 3,
+        i: i, s: s, url: (s[0] ? '/' + s[0] : '') + '/' + r[1], label: label, beranda: beranda, daerah: r[4] === 1, utama: r[4] === 2 || r[4] === 3,
         kata: norm(label + ' ' + (beranda ? r[2] + ' ' : '') + (r[3] || '')).split(' '),
-        nama: norm(s[1])
+        nama: norm(s[1]), judul: ' ' + norm(label) + ' '
       };
     });
   }
@@ -133,17 +133,20 @@
     return total;
   }
 
+  // urutan kata ikut dihitung, supaya "pdf ke word" tidak kalah oleh "Word ke PDF"
+  var frasa = '';
   function cocokkan(token) {
     var cocok = [];
     for (var n = 0; n < data.length; n++) {
-      var v = nilai(data[n], token);
+      var v = nilai(data[n], token), di = frasa ? data[n].judul.indexOf(frasa) : -1;
+      if (v > 0 && di >= 0 && !data[n].beranda) v += di ? 0.6 : 1;
       if (v > 0) cocok.push({ e: data[n], v: v });
     }
     return cocok;
   }
 
   function cari(q) {
-    var token = tokenDari(q), n;
+    var token = tokenDari(q), n; frasa = norm(q) ? ' ' + norm(q) : '';
     tokenAkhir = token; sebagian = false;
     if (!token.length || !data) return [];
     var cocok = cocokkan(token);

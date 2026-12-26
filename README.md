@@ -14,6 +14,7 @@ Isi repo ini:
 - `baru/` dan bagian "Baru minggu ini": diisi otomatis dari `_src/lahir.json`, yang mencatat kapan tiap alat pertama kali dipasang. Lewat 7 hari, alatnya hilang sendiri dari sana tanpa perlu membangun ulang.
 - `manifest.webmanifest`: supaya seluruh situs bisa dipasang sebagai satu aplikasi.
 - `404.html`: halaman untuk alamat yang salah; mengarahkan `/Alatku/` ke `/alatku/` dan menyarankan alat yang mirip.
+- `admin/`: halaman pemilik situs (pakai kata sandi). Menu Kapasitas membandingkan ukuran tiap repo dengan batas GitHub Pages dan memberi tahu apakah masih aman menambah alat. Beban CPU dan RAM tiap halaman ada di `admin/berat.json`, hasil `_src/berat.cjs` lalu `_src/berat_susun.py`; ukur ulang sesekali.
 - `robots.txt`: berlaku untuk seluruh `urusanku.id`, berisi peta situs semua aplikasi.
 - `cari.json`: indeks pencarian, dibuat dari `sitemap.xml` tiap aplikasi.
 - `_src/build.py`: membuat ulang semua berkas di atas. Jalankan `python3 _src/build.py <folder-induk>`, dengan folder induk berisi `alatku-repo/` dan `situs/<aplikasi>/`.

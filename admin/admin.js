@@ -7,7 +7,7 @@
   var APP = { alatku: 'Alatku', hitungku: 'Hitungku', siapcpns: 'SiapCPNS', cvku: 'CVku', pasfotoku: 'PasFotoku', suratku: 'Suratku', psikotesku: 'Psikotesku', tanahku: 'Tanahku', pangkatku: 'Pangkatku', bendaharaku: 'Bendaharaku', depan: 'Halaman depan' };
   var d = document, akar = d.getElementById('app');
   var S = { token: '', hari: 30, lihat: 'ringkasan', data: null, saring: 'baru', app: '', cari: '', urut: ['pakai', -1] };
-  var MENU = [['ringkasan', 'Ringkasan'], ['pengunjung', 'Pengunjung'], ['alat', 'Pemakaian alat'], ['masukan', 'Masukan'], ['saldo', 'Sumbangan dan saldo'], ['error', 'Error'], ['server', 'Kesehatan server']];
+  var MENU = [['ringkasan', 'Ringkasan'], ['pengunjung', 'Pengunjung'], ['alat', 'Pemakaian alat'], ['masukan', 'Masukan'], ['saldo', 'Sumbangan dan saldo'], ['error', 'Error'], ['server', 'Kesehatan server'], ['kapasitas', 'Kapasitas']];
   var DOMAIN_HABIS = '2027-12-25'; // tanggal habis urusanku.id di Rumahweb; ubah setelah diperpanjang
 
   /* ---------- pembantu ---------- */
@@ -380,7 +380,7 @@
     for (i = 29; i >= 0; i--) bulan.push(tglIso(new Date(Date.now() - i * 86400000)));
     sv.alamat.forEach(function (a) { bulan.forEach(function (t) { var x = a[4][t]; if (x) { jumOk += x[0]; jumAll += x[1]; } }); });
     var hariIni = sv.laju.slice(-48), rata = hariIni.length ? hariIni.reduce(function (s, x) { return s + x[1]; }, 0) / hariIni.length : 0;
-    var sisa = Math.ceil((waktu(DOMAIN_HABIS) - Date.now()) / 86400000), telat = sv.terakhir && Date.now() - waktu(sv.terakhir) > 3 * 3600000;
+    var sisa = Math.ceil((waktu(DOMAIN_HABIS) - Date.now()) / 86400000), otomatis = sv.laju.filter(function (x) { return Date.now() - waktu(x[0]) < 4 * 3600000; }).length >= 5;
     var utama = !sv.terakhir ? ['--sumbu', 'Belum pernah diperiksa'] : o.mati.length ? ['--buruk-t', o.mati.length + ' alamat bermasalah: ' + o.mati.map(function (a) { return a[0]; }).join(', ')] : ['--baik-t', 'Semua ' + sv.alamat.length + ' alamat normal'];
     var gh = h('dd', null, 'Memeriksa'), ghKet = h('small', { teks: 'tempat semua situsmu berjalan' }); gh.appendChild(ghKet);
     cekGithub(gh, ghKet);
@@ -405,7 +405,7 @@
     function alamat(isi, el) { el.disabled = true; kirim(Object.assign({ a: 'alamat', token: S.token }, isi)).then(function (r) { if (!r.ok) throw new Error(r.pesan); roti('Tersimpan.'); return muat(false); }).catch(function (e) { roti(e.message || 'Belum tersimpan.'); el.disabled = false; }); }
     var f = h('form', { class: 'formulir', onsubmit: function (e) { e.preventDefault(); alamat({ op: 'tambah', nama: f.elements.nama.value.trim(), url: f.elements.url.value.trim() }, f.querySelector('.utama')); } },
       h('label', { class: 'isian' }, 'Nama', h('input', { type: 'text', name: 'nama', required: true, maxlength: 40, placeholder: 'VPS' })), h('label', { class: 'isian' }, 'Alamat', h('input', { type: 'text', name: 'url', required: true, maxlength: 200, placeholder: 'https://', inputmode: 'url' })), h('button', { class: 'utama', type: 'submit', teks: 'Pantau alamat ini' }));
-    return [h('div', { class: 'sehat' }, h('p', { class: 'besar' }, h('i', { gaya: 'background:var(' + utama[0] + ')' }), utama[1]), h('p', { class: 'ket', teks: sv.terakhir ? 'Pemeriksaan terakhir ' + kapan(sv.terakhir) + (telat ? '. Pemeriksaan otomatisnya sepertinya berhenti.' : ', otomatis setiap 30 menit.') : 'Tekan tombol di bawah untuk pemeriksaan pertama.' }), tombol),
+    return [h('div', { class: 'sehat' }, h('p', { class: 'besar' }, h('i', { gaya: 'background:var(' + utama[0] + ')' }), utama[1]), h('p', { class: 'ket', teks: sv.terakhir ? 'Pemeriksaan terakhir ' + kapan(sv.terakhir) + (otomatis ? ', otomatis setiap 30 menit.' : '. Pemeriksaan otomatis belum berjalan, jadi tekan Periksa sekarang untuk hasil terbaru.') : 'Tekan tombol di samping untuk pemeriksaan pertama.' }), tombol),
       h('dl', { class: 'angka' },
         tilik('Normal dalam 30 hari', jumAll ? persenTepat(jumOk, jumAll) : '-', jumAll ? angka(jumAll - jumOk) + ' kali gagal dari ' + angka(jumAll) + ' pemeriksaan' : 'belum ada data'),
         tilik('Rata-rata waktu buka', rata ? angka(rata) + ' ms' : '-', 'dalam 24 jam, diukur dari server Google'),
@@ -418,8 +418,124 @@
         var t = Object.keys(per).sort(); return grafik(t, [['ms', t.map(function (x) { return per[x][0] / per[x][1]; }), '--seri-1']], 'Grafik waktu buka rata-rata per hari');
       })()) : null,
       h('section', { class: 'bagian' }, h('h2', { teks: 'Pantau alamat lain' }), h('p', { class: 'ket', teks: 'Misalnya VPS atau situs kantor. Yang dicek hanya apakah alamatnya menjawab dan berapa lama.' }), f),
-      h('p', { class: 'ket', gaya: 'color:var(--redup);margin-top:28px', teks: 'Penyimpanan: ' + angka(sv.baris) + ' baris di Google Sheet. Batasnya jauh di atas itu, dan riwayat pemeriksaan lama dibersihkan sendiri.' })];
+      h('p', { class: 'ket', gaya: 'color:var(--redup);margin-top:28px', teks: 'Catatan di Google Sheet: ' + angka(sv.baris) + ' baris. Batasnya jauh di atas itu, dan riwayat pemeriksaan lama dibersihkan sendiri.' }), h('p', { class: 'ket', gaya: 'color:var(--redup);margin-top:8px' }, 'Penyimpanan situs, CPU, dan RAM ada di halaman ', buka('kapasitas', 'Kapasitas'), '.')];
   };
+  /* ---------- kapasitas: masih aman menambah alat atau sudah waktunya berhenti ----------
+     Batasnya dari docs.github.com, halaman "GitHub Pages limits": situs terbit paling besar 1 GB, repo disarankan di bawah 1 GB,
+     kunjungan 100 GB per bulan (batas lunak), dan pemasangan paling lama 10 menit. */
+  var GH = 'Rahmat24434', DEPAN = 'rahmat24434.github.io', GB = 1024 * 1024, REPO = ['alatku', DEPAN, 'hitungku', 'pasfotoku', 'bendaharaku', 'suratku', 'cvku', 'siapcpns', 'psikotesku', 'pangkatku', 'tanahku'], TAHAN = 60, STOP = 80;
+  function api(u) {
+    return fetch('https://api.github.com/' + u, { credentials: 'omit' }).then(function (r) {
+      if (r.status === 403 || r.status === 429) { var t = +r.headers.get('x-ratelimit-reset') * 1000; throw new Error('GitHub membatasi pemeriksaan. Coba lagi ' + (t ? 'pukul ' + new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : 'satu jam lagi') + '.'); }
+      if (!r.ok) throw new Error('GitHub menjawab kode ' + r.status + '.');
+      return r.json();
+    });
+  }
+  // semua angka ukuran dalam KB
+  function ambilKapasitas(paksa) {
+    var simpan = null; try { simpan = JSON.parse(localStorage.getItem('admin-kapasitas') || 'null'); } catch (e) { /* abaikan */ }
+    if (!paksa && simpan && simpan.v === 2 && Date.now() - simpan.w < 36e5) return Promise.resolve(simpan);
+    return Promise.all([api('users/' + GH + '/repos?per_page=100'), api('repos/' + GH + '/alatku/actions/runs?per_page=30')].concat(REPO.map(function (r) { return api('repos/' + GH + '/' + r + '/git/trees/main?recursive=1'); }))).then(function (x) {
+      var o = { v: 2, w: Date.now(), situs: [], pasang: [], alat: 0 };
+      REPO.forEach(function (r, i) {
+        var f = (x[i + 2].tree || []).filter(function (t) { return t.type === 'blob'; }), info = x[0].filter(function (z) { return z.name === r; })[0] || {};
+        var t0 = Math.round(f.reduce(function (s, t) { return s + (t.size || 0); }, 0) / 1024); o.situs.push({ r: r, terbit: t0, riwayat: info.size || 0, isi: Math.max(t0, info.size || 0), n: f.length, besar: f.sort(function (a, b) { return b.size - a.size; }).slice(0, 4).map(function (t) { return [t.path, Math.round(t.size / 1024)]; }) });
+        if (r === 'alatku') o.alat = f.filter(function (t) { return /^[a-z0-9-]+\.html$/.test(t.path) && !/^(index|404|tentang|privasi)\.html$/.test(t.path); }).length;
+      });
+      (x[1].workflow_runs || []).forEach(function (r) { if (/pages/i.test(r.name) && r.conclusion === 'success') o.pasang.push([r.updated_at, Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 1000)]); });
+      try { localStorage.setItem('admin-kapasitas', JSON.stringify(o)); } catch (e) { /* abaikan */ }
+      return o;
+    });
+  }
+  function mb(kb) { return kb >= 1024 * 1000 ? (kb / GB).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' GB' : kb >= 1024 ? (kb / 1024).toLocaleString('id-ID', { maximumFractionDigits: kb < 10240 ? 1 : 0 }) + ' MB' : angka(kb) + ' KB'; }
+  function rona(p) { return p >= STOP ? '--buruk-t' : p >= TAHAN ? '--awas-t' : '--baik-t'; }
+  function meter(nama, ket, p, nilai) {
+    return h('li', null, h('span', { class: 'nm' }, nama), h('span', { class: 'nl', teks: nilai }), h('span', { class: 'jalur', role: 'img', 'aria-label': persen(p, 100) + ' terisi' }, h('i', { gaya: 'width:' + Math.max(0.6, Math.min(100, p)) + '%;background:var(' + rona(p) + ')' })), ket ? h('small', { teks: ket }) : null);
+  }
+  function unduhanBeranda() {
+    // ukuran yang benar-benar diunduh pengunjung (sudah dipadatkan)
+    return Promise.all(['/alatku/', '/cari.json', '/'].map(function (u) {
+      var a = u + '?ukur=' + Date.now();
+      return fetch(a, { credentials: 'omit' }).then(function (r) { return r.arrayBuffer(); }).then(function (b) { var e = performance.getEntriesByName(location.origin + a)[0]; return Math.round(((e && e.encodedBodySize) || b.byteLength) / 1024); });
+    }));
+  }
+  LIHAT.kapasitas = function () {
+    var o = S.data, wadah = h('div', null, h('p', { class: 'kosong', role: 'status', teks: 'Menghitung ukuran sebelas situs di GitHub' }));
+    function tampil(paksa) {
+      Promise.all([ambilKapasitas(paksa), fetch('berat.json').then(function (r) { return r.json(); }), unduhanBeranda()]).then(function (x) { if (S.lihat === 'kapasitas') wadah.replaceChildren.apply(wadah, susun(x[0], x[1], x[2])); })
+        .catch(function (e) { wadah.replaceChildren(h('p', { class: 'kosong', teks: 'Belum bisa dihitung. ' + (e.message || '') }), h('button', { class: 'tepi', type: 'button', teks: 'Coba lagi', onclick: function () { wadah.replaceChildren(h('p', { class: 'kosong', teks: 'Mencoba lagi' })); tampil(true); } })); });
+    }
+    function susun(K, B, U) {
+      var urut = K.situs.slice().sort(function (a, b) { return b.isi - a.isi; }), al = K.situs[0], puncak = urut[0];
+      function nm(r) { return r === DEPAN ? 'Halaman depan' : namaApp(r); }
+      // kuota kunjungan: kunjungan 30 hari x unduhan halaman rata-rata bila semua pengunjung baru pertama kali datang
+      var kali = 30 / S.hari, per = {}, kuota = 0, puncakKuota = ['', 0]; o.hal.forEach(function (x) { per[x.app] = (per[x.app] || 0) + x.kunjung * kali; });
+      Object.keys(per).forEach(function (a) { var kb = per[a] * (B.rata[a] || B.rata.alatku)[0]; kuota += kb; if (kb > puncakKuota[1]) puncakKuota = [a, kb]; });
+      var pasang = K.pasang.length ? K.pasang.slice(0, 5).reduce(function (s, p) { return Math.max(s, p[1]); }, 0) : 0;
+      var p = Math.max(puncak.isi / GB, puncakKuota[1] / (100 * GB), pasang / 600) * 100, perAlat = K.alat ? al.isi / K.alat : 400, muat = Math.max(0, Math.floor((GB * STOP / 100 - al.isi) / perAlat));
+      var putusan = p >= STOP ? ['--buruk-t', 'Hentikan dulu penambahan alat', 'Bagian yang paling penuh sudah lewat ' + STOP + '%. Rapikan dulu berkas besar sebelum menambah lagi.'] : p >= TAHAN ? ['--awas-t', 'Mulai penuh, tambah seperlunya', 'Tambahkan hanya alat yang benar-benar dicari, dan hindari berkas besar seperti video dan model AI.'] : ['--baik-t', 'Masih longgar, aman menambah alat', 'Dengan ukuran rata-rata sekarang, masih muat sekitar ' + angka(Math.floor(muat / 50) * 50) + ' alat lagi sebelum terisi ' + STOP + '%.'];
+      var ulang = h('button', { class: 'tepi', type: 'button', teks: 'Hitung ulang', onclick: function () { ulang.disabled = true; ulang.textContent = 'Menghitung'; tampil(true); } });
+      return [h('div', { class: 'sehat' }, h('p', { class: 'besar' }, h('i', { gaya: 'background:var(' + putusan[0] + ')' }), putusan[1]), h('p', { class: 'ket', teks: putusan[2] + ' Dihitung ' + kapan(tglJam(K.w)) + '.' }), ulang),
+        h('dl', { class: 'angka' },
+          tilik('Penyimpanan', persen(puncak.isi, GB), mb(puncak.isi) + ' dari 1 GB, di ' + nm(puncak.r) + ' yang paling penuh'),
+          tilik('Kuota kunjungan', o.k.ada ? (puncakKuota[1] / GB < 0.1 ? 'di bawah 0,1%' : persen(puncakKuota[1], 100 * GB)) : '-', o.k.ada ? 'paling banyak ' + mb(puncakKuota[1]) + ' dari 100 GB per bulan' : 'data pengunjung belum ada'),
+          tilik('Lama pemasangan', pasang ? angka(pasang) + ' detik' : '-', 'batasnya 10 menit'),
+          tilik('Jumlah alat di Alatku', angka(K.alat), 'rata-rata ' + mb(Math.round(perAlat)) + ' per alat')),
+        h('section', { class: 'bagian' }, h('h2', { teks: 'Penyimpanan tiap situs' }), h('p', { class: 'ket', teks: 'Setiap aplikasi punya jatah 1 GB sendiri di GitHub. Riwayat berkas ikut dihitung, jadi berkas yang sudah dihapus pun masih memakan tempat.' }),
+          h('ul', { class: 'meter' }, urut.map(function (s) { return meter(nm(s.r), mb(s.terbit) + ' tampil di situs (' + angka(s.n) + ' berkas), ' + mb(s.riwayat) + ' tersimpan dengan riwayatnya', s.isi / GB * 100, mb(s.isi)); })),
+          h('details', { class: 'tabel' }, h('summary', { teks: 'Berkas terbesar di Alatku' }), h('table', null, h('tbody', null, al.besar.map(function (b) { return h('tr', null, h('td', { teks: b[0] }), h('td', { class: 'a', teks: mb(b[1]) })); }))))),
+        h('section', { class: 'bagian' }, h('h2', { teks: 'CPU dan RAM' }), h('p', { class: 'ket', teks: 'Situsmu tidak memakai server sendiri. GitHub hanya mengirim berkasnya, lalu semua alat bekerja di HP atau laptop pengunjung. Jadi berapa pun jumlah alatnya, CPU dan RAM server tidak ikut naik. Yang perlu dijaga adalah berat tiap halaman di HP pengunjung.' }),
+          h('dl', { class: 'angka tiga' },
+            tilik('Unduhan per halaman', mb(B.semua[0]), 'rata-rata saat pertama dibuka'),
+            tilik('Kerja CPU', (B.semua[1] / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' detik', 'rata-rata di HP murah'),
+            tilik('RAM', angka(B.semua[2]) + ' MB', 'rata-rata per halaman')),
+          h('p', { class: 'ket', gaya: 'margin:16px 0 0', teks: 'Diukur ' + kapan(B.tgl) + ' dari ' + angka(B.n) + ' halaman, dengan prosesor yang diperlambat empat kali supaya mirip HP murah. Belum termasuk saat alatnya mengolah berkas besar.' })),
+        h('section', { class: 'bagian' }, h('h2', { teks: 'Halaman terberat' }), h('p', { class: 'ket', teks: 'Kalau pengunjung mengeluh lambat, mulai periksa dari sini.' }),
+          h('div', { class: 'gulung' }, h('table', null, h('thead', null, h('tr', null, h('th', { teks: 'Halaman' }), h('th', { class: 'a', teks: 'Unduhan' }), h('th', { class: 'a', teks: 'CPU' }), h('th', { class: 'a', teks: 'RAM' }))), h('tbody', null, B.berat.slice(0, 12).map(function (x) {
+            if (x[4]) judulHal[x[0]] = x[4];
+            return h('tr', null, h('td', null, tautHal(x[0]), h('small', { teks: namaApp(appDari(x[0])) })), h('td', { class: 'a', teks: mb(x[1]) }), h('td', { class: 'a', teks: (x[2] / 1000).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' dtk' }), h('td', { class: 'a', teks: angka(x[3]) + ' MB' }));
+          }))))),
+        ukurPerangkat(),
+        h('section', { class: 'bagian' }, h('h2', { teks: 'Yang ikut membesar bila alat bertambah' }), h('p', { class: 'ket', teks: 'Diunduh setiap pengunjung baru. Batasnya kutetapkan sendiri supaya halamannya tetap cepat di HP.' }),
+          h('ul', { class: 'meter' }, meter('Beranda Alatku', 'batas nyaman 400 KB', U[0] / 400 * 100, mb(U[0])), meter('Halaman depan', 'batas nyaman 100 KB', U[2] / 100 * 100, mb(U[2])), meter('Indeks pencarian', 'batas nyaman 300 KB, baru diunduh saat orang mulai mencari', U[1] / 300 * 100, mb(U[1])), meter('Lama pemasangan', 'batas GitHub 10 menit', pasang / 600 * 100, angka(pasang) + ' detik'))),
+        h('section', { class: 'bagian' }, h('h2', { teks: 'Kapan harus berhenti' }), h('div', { class: 'gulung' }, h('table', null, h('tbody', null,
+          h('tr', null, h('td', null, h('span', { class: 'tanda' }, h('i', { gaya: '--t:var(--baik-t)' }), 'Di bawah ' + TAHAN + '%')), h('td', { teks: 'Bebas menambah alat.' })),
+          h('tr', null, h('td', null, h('span', { class: 'tanda' }, h('i', { gaya: '--t:var(--awas-t)' }), TAHAN + ' sampai ' + STOP + '%')), h('td', { teks: 'Pilih alat yang benar-benar dicari orang, hindari berkas besar.' })),
+          h('tr', null, h('td', null, h('span', { class: 'tanda' }, h('i', { gaya: '--t:var(--buruk-t)' }), 'Di atas ' + STOP + '%')), h('td', { teks: 'Berhenti menambah. Rapikan riwayat, atau pindahkan berkas besar ke tempat lain.' }))))),
+          h('p', { class: 'ket', gaya: 'color:var(--redup);margin-top:12px' }, 'Batas resmi ada di ', h('a', { href: 'https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits', target: '_blank', rel: 'noopener', teks: 'dokumentasi GitHub Pages' }), '.'))];
+    }
+    tampil(false);
+    return [wadah];
+  };
+  function tglJam(t) { return new Date(t - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
+  // membuka beberapa halaman di bingkai tersembunyi, lalu mencatat waktu siap dan macetnya prosesor di perangkat ini
+  function ukurPerangkat() {
+    var UJI = ['/', '/alatku/', '/alatku/edit-video.html', '/alatku/desainku.html', '/alatku/kompres-pdf.html', '/alatku/kasir-gratis.html', '/psikotesku/tes-kraepelin/'];
+    var hasil = h('div'), inti = navigator.hardwareConcurrency, ram = navigator.deviceMemory;
+    var tb = h('button', { class: 'tepi', type: 'button', teks: 'Ukur di perangkat ini', onclick: function () {
+      tb.disabled = true; var rows = [], i = 0;
+      (function lanjut() {
+        if (i >= UJI.length) { tb.disabled = false; tb.textContent = 'Ukur lagi'; return; }
+        tb.textContent = 'Mengukur ' + (i + 1) + ' dari ' + UJI.length;
+        satu(UJI[i++]).then(function (r) { rows.push(r); hasil.replaceChildren(h('div', { class: 'gulung' }, h('table', null, h('thead', null, h('tr', null, h('th', { teks: 'Halaman' }), h('th', { class: 'a', teks: 'Siap dalam' }), h('th', { class: 'a', teks: 'CPU sibuk' }))), h('tbody', null, rows.map(function (x) {
+          return h('tr', null, h('td', null, tautHal(x[0])), h('td', { class: 'a', teks: x[1] == null ? 'gagal' : angka(x[1]) + ' ms' }), h('td', { class: 'a', teks: x[2] == null ? '-' : angka(x[2]) + ' ms' }));
+        }))))); lanjut(); });
+      })();
+    } });
+    function satu(u) {
+      return new Promise(function (selesai) {
+        var f = h('iframe', { src: u, title: 'Pengukuran', 'aria-hidden': 'true', tabindex: '-1', gaya: 'position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0;visibility:hidden' });
+        var t0 = performance.now(), lalu = t0, sibuk = 0, hidup = true, siap = null, ch = new MessageChannel();
+        ch.port1.onmessage = function () { var n = performance.now(); if (n - lalu > 16) sibuk += n - lalu; lalu = n; if (hidup) setTimeout(function () { lalu = performance.now(); ch.port2.postMessage(0); }, 0); };
+        ch.port2.postMessage(0);
+        function beres() { if (!hidup) return; hidup = false; f.remove(); selesai([u, siap, siap == null ? null : sibuk]); }
+        f.addEventListener('load', function () { siap = performance.now() - t0; setTimeout(beres, 900); });
+        setTimeout(beres, 15000);
+        d.body.appendChild(f);
+      });
+    }
+    return h('section', { class: 'bagian' }, h('h2', { teks: 'Coba ukur langsung' }), h('p', { class: 'ket', teks: 'Membuka tujuh halaman di belakang layar untuk melihat bebannya di perangkat yang sedang kamu pakai' + (inti ? ' (' + inti + ' inti prosesor' + (ram ? ', RAM ' + (ram >= 8 ? '8 GB atau lebih' : ram.toLocaleString('id-ID') + ' GB') : '') + ')' : '') + '. Paling tepat dibuka dari HP. Di bawah 1.000 ms tergolong ringan.' }), tb, hasil);
+  }
   function persenTepat(a, b) { var p = a / b * 100; return (p === 100 ? '100' : Math.min(99.99, p).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 2 })) + '%'; }
   function tglIso(t) { return new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   function ukur(url, sel) {

@@ -101,6 +101,17 @@ details.tabel summary { cursor: pointer; color: var(--redup); width: max-content
 .batang .rel i { display: block; height: 100%; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--seri-1); }
 .batang li:hover .rel i { filter: brightness(1.12); }
 
+/* Meter: seberapa penuh dibanding batasnya, garis kecil menandai 80% */
+.meter { display: grid; gap: 16px; }
+.meter li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; align-items: baseline; }
+.meter .nm { font-weight: 600; } .meter .nl { font-weight: 700; font-variant-numeric: tabular-nums; }
+.meter .jalur { position: relative; grid-column: 1 / -1; height: 12px; border-radius: 4px; background: var(--grid); overflow: hidden; }
+.meter .jalur i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.meter .jalur::after { content: ''; position: absolute; left: 80%; top: 0; bottom: 0; width: 2px; background: var(--dasar); }
+.meter small { grid-column: 1 / -1; color: var(--redup); font-size: 0.88rem; }
+.angka.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kosong + .tepi { margin-top: 4px; }
+
 /* Tabel */
 .gulung { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
@@ -145,7 +156,7 @@ td small { display: block; color: var(--redup); font-size: 0.88rem; overflow-wra
 .tserver .tanda-s i { width: 9px; height: 9px; border-radius: 50%; }
 .strip { display: flex; gap: 2px; min-width: 176px; max-width: 420px; }
 .strip i { flex: 1; height: 24px; border-radius: 2px; }
-.angka blockquote button, .surat blockquote button { padding: 0; border: 0; background: none; font: inherit; color: var(--biru); text-decoration: underline; text-underline-offset: 0.2em; }
+.ket button, .angka blockquote button, .surat blockquote button { padding: 0; border: 0; background: none; font: inherit; color: var(--biru); text-decoration: underline; text-underline-offset: 0.2em; }
 
 .roti { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 20; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; background: var(--tinta); color: var(--dasar); font-weight: 600; }
 
@@ -162,6 +173,7 @@ td small { display: block; color: var(--redup); font-size: 0.88rem; overflow-wra
   .hanya-lebar { display: none; }
 }
 @media (max-width: 480px) {
+  .angka.tiga { grid-template-columns: minmax(0, 1fr); }
   .sehat { grid-template-columns: minmax(0, 1fr); } .sehat .tepi { grid-column: 1; grid-row: auto; justify-self: start; }
   .strip { min-width: 128px; gap: 1px; } .strip i { height: 20px; border-radius: 1px; }
   .kepala h1 { width: 100%; font-size: 1.6rem; }
