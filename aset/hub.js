@@ -1,5 +1,6 @@
-/* Halaman depan urusanku.id: pencarian alat dari sebelas aplikasi, isian "Saya mau" yang
-   mengetik contoh sendiri, tombol yang menampilkan ikon alat tujuan, dan bantuan di halaman 404. Indeks (cari.json) baru diambil saat dibutuhkan. */
+/* Dasbor urusanku.id: pencarian alat dari sebelas aplikasi, isian "Saya mau" yang mengetik contoh sendiri,
+   tombol yang menampilkan ikon alat tujuan, daftar alat yang terakhir dibuka, kabar hari ini, dan bantuan di halaman 404.
+   Indeks (cari.json) baru diambil saat dibutuhkan. */
 (function () {
   'use strict';
   var d = document, w = window;
@@ -297,9 +298,9 @@
   ];
   function ikonApl(k) { return '/' + k + (k === 'alatku' || k === 'hitungku' ? '/assets/favicon.svg' : '/assets/img/favicon.svg'); }
   function pasangContoh(c) { arahkan(c[3] || ikonApl(c[1]), '/' + c[1] + '/' + c[2], 'alat ' + c[0]); }
-  var DIAM = 'ketik di sini';
+  var DIAM = 'ketik di sini', isian = input.closest('.isian');
   var geraknyaKurang = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!geraknyaKurang && !halaman404) {
+  if (!geraknyaKurang && !isian.classList.contains('ringkas')) {
     var ke = 0, pos = 0, hapus = false, jeda = 0;
     var ketik = function () {
       if (d.activeElement === input || input.value || d.hidden) { jeda = setTimeout(ketik, 700); return; }
@@ -322,6 +323,14 @@
     input.addEventListener('focus', function () { input.placeholder = DIAM; });
     input.addEventListener('blur', function () { if (!input.value) { pos = 0; hapus = false; input.placeholder = ''; } });
   }
+
+  // Hasil tampil menutupi isi di bawahnya: ditutup bila pengunjung menekan di luar, dibuka lagi saat kolomnya dipilih.
+  d.addEventListener('pointerdown', function (ev) { if (!isian.contains(ev.target)) { daftar.hidden = true; kosong.hidden = true; input.setAttribute('aria-expanded', 'false'); } });
+  input.addEventListener('focus', function () { if (input.value.trim() && terakhir.length) { daftar.hidden = false; input.setAttribute('aria-expanded', 'true'); } });
+  function keCari(ev) { ev.preventDefault(); w.scrollTo({ top: 0, behavior: geraknyaKurang ? 'auto' : 'smooth' }); input.focus({ preventScroll: true }); input.select(); }
+  // tombol / membuka pencarian, seperti di banyak aplikasi laptop
+  d.addEventListener('keydown', function (ev) { if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(input|textarea|select)$/i.test(d.activeElement.tagName) && !d.activeElement.shadowRoot) keCari(ev); });
+  d.querySelectorAll('[data-cari]').forEach(function (b) { b.addEventListener('click', keCari); });
 
   // Isi dari alamat: ?q=... di halaman utama, atau kata-kata dari alamat yang salah di halaman 404.
   var awal = '';
@@ -412,7 +421,7 @@
       var lama = lembar.querySelectorAll('img');
       im.alt = ''; im.className = 'masuk'; lembar.insertBefore(im, ukuran.parentNode.querySelector('s'));
       tombol.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      lembar.style.setProperty('--r', b.dataset.r); lembar.href = '/alatku/desainku.html#' + b.dataset.t; lembar.setAttribute('aria-label', 'Pakai template ' + b.dataset.n); ukuran.textContent = b.dataset.u;
+      lembar.style.setProperty('--r', b.dataset.r); lembar.href = '/alatku/desainku.html#' + b.dataset.t; lembar.setAttribute('aria-label', 'Pakai template ' + b.dataset.n); ukuran.textContent = b.dataset.j + ', ' + b.dataset.u;
       void im.offsetWidth; im.className = '';
       setTimeout(function () { Array.prototype.forEach.call(lama, function (x) { x.remove(); }); }, 420);
     });
@@ -434,4 +443,83 @@
     m.classList.add('siap');
   }
   tulis(); setInterval(function () { if (!document.hidden) tulis(); }, 1000);
+})();
+
+// Terakhir dibuka: dicatat /alatku/assets/stat.js di perangkat ini saja, lalu ditampilkan di sini dengan nama dan ikonnya.
+(function () {
+  'use strict';
+  var d = document, w = d.querySelector('[data-terakhir]'); if (!w) return;
+  var KUNCI = 'urusanku-riwayat', ul = w.querySelector('ul'), r = [];
+  try { r = JSON.parse(localStorage.getItem(KUNCI) || '[]').filter(function (x) { return x && /^\/[a-z]+\/[\w./-]*$/.test(x.p) && x.n; }).slice(0, 6); } catch (e) { r = []; }
+  if (!r.length) return;
+  function gambar(k) {
+    ul.textContent = '';
+    r.forEach(function (x) {
+      var li = d.createElement('li'), a = d.createElement('a'), i = k && k[x.p];
+      a.href = x.p; a.setAttribute('data-stat', 'terakhir-dibuka');
+      if (i) { a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true">' + i[1] + '</svg>'); li.setAttribute('style', '--w:' + i[2] + ';--wg:' + i[3]); }
+      a.appendChild(d.createTextNode(i ? i[0] : x.n)); li.appendChild(a); ul.appendChild(li);
+    });
+    w.hidden = false;
+  }
+  fetch('/aset/katalog.json').then(function (x) { return x.json(); }).then(gambar, function () { gambar(null); });
+  w.querySelector('button').addEventListener('click', function () { try { localStorage.removeItem(KUNCI); } catch (e) { /* abaikan */ } w.hidden = true; });
+})();
+
+// Kabar hari ini: gempa (BMKG), kurs dolar (Bank Sentral Eropa lewat Frankfurter), dan cuaca kota yang pernah dipilih (MET Norway).
+// Diambil setelah halaman tampil dan disimpan sebentar. Bila gagal, tautan ke alatnya tetap ada.
+(function () {
+  'use strict';
+  var d = document, w = window, S = d.querySelector('.hariini'); if (!S) return;
+  function q(s) { return S.querySelector(s); }
+  function baca(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function simpan(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* penyimpanan ditutup */ } }
+  function ambil(u) { return fetch(u, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function sumber(el, s) { el.closest('a').title = 'Sumber: ' + s; }
+
+  function lalu(t) { var m = Math.max(0, Math.floor((Date.now() - t) / 6e4)); return m < 1 ? 'baru saja' : m < 60 ? m + ' menit lalu' : m < 1440 ? Math.floor(m / 60) + ' jam lalu' : Math.floor(m / 1440) + ' hari lalu'; }
+  function gempa(g) { var e = q('[data-gempa]'); e.textContent = 'M ' + String(g.m).replace('.', ',') + ', ' + lalu(g.t); e.closest('a').title = g.w + '. Sumber: BMKG'; }
+  function kurs(v) { var e = q('[data-kurs]'); e.textContent = 'Rp' + Math.round(v).toLocaleString('id-ID'); sumber(e, 'Bank Sentral Eropa'); }
+  function nama(k) { var a = k.replace(/_.*/, ''), p = /thunder/.test(a) ? ' dan petir' : ''; if (/clearsky/.test(a)) return 'cerah'; if (/fair/.test(a)) return 'cerah berawan'; if (/partly/.test(a)) return 'berawan sebagian'; if (/^cloudy/.test(a)) return 'mendung'; if (/fog/.test(a)) return 'berkabut'; if (/rain/.test(a)) return (/heavy/.test(a) ? 'hujan lebat' : /light/.test(a) ? 'gerimis' : 'hujan') + p; return 'berawan' + p; }
+  function cuaca(c) {
+    var T = c.j.properties.timeseries, n = Date.now(), x = T.filter(function (z) { return Date.parse(z.time) > n - 36e5; })[0]; if (!x) return false;
+    var s = (x.data.next_1_hours || x.data.next_6_hours || {}).summary, e = q('[data-cuaca]');
+    e.textContent = Math.round(x.data.instant.details.air_temperature) + '\u00b0C' + (s ? ', ' + nama(s.symbol_code) : '');
+    q('[data-kota]').textContent = 'Cuaca di ' + String(c.t.n).replace(/^(Kabupaten|Kota) (Administrasi )?/, '').replace('Lokasimu', 'lokasimu'); sumber(e, 'MET Norway'); return true;
+  }
+
+  function muat() {
+    var g = baca('urusanku-gempa');
+    if (g && Date.now() - g.d < 5 * 6e4) gempa(g);
+    else ambil('https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json?' + Math.floor(Date.now() / 3e5)).then(function (j) {
+      var x = j.Infogempa.gempa; g = { m: parseFloat(x.Magnitude), t: Date.parse(x.DateTime), w: x.Wilayah, d: Date.now() }; if (!isFinite(g.m) || !g.t) return; simpan('urusanku-gempa', g); gempa(g);
+    }).catch(function () { if (g) gempa(g); });
+    var k = baca('urusanku-kurs');
+    if (k && Date.now() - k.d < 6 * 36e5) kurs(k.v);
+    else ambil('https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR').then(function (j) { k = { v: j.rates.IDR, d: Date.now() }; if (!(k.v > 1000)) return; simpan('urusanku-kurs', k); kurs(k.v); }).catch(function () { if (k) kurs(k.v); });
+    var c = baca('alatku-cuaca');
+    if (c && c.t && c.j) {
+      var ada = cuaca(c);
+      if (!ada || !(c.exp > Date.now())) ambil('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=' + c.t.la + '&lon=' + c.t.lo + (c.t.tg > 0 ? '&altitude=' + c.t.tg : '')).then(function (j) { c.j = j; c.exp = Date.now() + 30 * 6e4; simpan('alatku-cuaca', c); cuaca(c); }).catch(function () { /* yang tersimpan sudah tampil */ });
+    }
+  }
+  if (d.readyState === 'complete') setTimeout(muat, 60); else w.addEventListener('load', function () { setTimeout(muat, 60); });
+})();
+
+// Tombol pasang muncul hanya bila browsernya menawarkan pemasangan.
+(function () {
+  var b = document.querySelector('[data-pasang]'), ev = null; if (!b) return;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; b.hidden = false; });
+  b.addEventListener('click', function () { if (!ev) return; ev.prompt(); ev.userChoice.then(function () { ev = null; b.hidden = true; }); });
+  window.addEventListener('appinstalled', function () { b.hidden = true; });
+})();
+
+// Peralihan halus hanya antarhalaman dasbor. Halaman aplikasi tidak memakainya, jadi dilewati sejak awal.
+(function () {
+  window.addEventListener('pageswap', function (e) {
+    var v = e.viewTransition, u = e.activation && e.activation.entry && e.activation.entry.url;
+    if (!v) return;
+    [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () { /* memang dilewati */ }); });
+    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+  });
 })();

@@ -1,0 +1,65 @@
+{
+ "id": "/",
+ "name": "Urusanku",
+ "short_name": "Urusanku",
+ "description": "Ratusan alat gratis: PDF, foto, video, desain, surat, gaji, dan CPNS.",
+ "lang": "id",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ikon-512-tepi.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Editor video",
+   "url": "/alatku/edit-video.html",
+   "icons": [
+    {
+     "src": "/alatku/assets/ikon-video.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "Desainku",
+   "url": "/alatku/desainku.html",
+   "icons": [
+    {
+     "src": "/alatku/assets/ikon-desainku.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "Kompres PDF",
+   "url": "/alatku/kompres-pdf.html",
+   "icons": [
+    {
+     "src": "/alatku/assets/favicon.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  }
+ ]
+}

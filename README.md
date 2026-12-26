@@ -9,13 +9,16 @@ Halaman induk untuk sebelas aplikasi web gratis berbahasa Indonesia:
 
 Isi repo ini:
 
-- `index.html`: daftar aplikasi dan kolom pencarian "Saya mau ..." yang mencari di semua aplikasi.
+- `index.html`: dasbor dengan kolom pencarian "Saya mau ..." yang mencari di semua aplikasi, kalender harian, dan daftar kategori.
+- `pdf/`, `foto/`, `sekolah/`, dan dua belas folder lain: satu halaman per kategori. Isinya diatur di `_src/urusan.py`.
+- `baru/` dan bagian "Baru minggu ini": diisi otomatis dari `_src/lahir.json`, yang mencatat kapan tiap alat pertama kali dipasang. Lewat 7 hari, alatnya hilang sendiri dari sana tanpa perlu membangun ulang.
+- `manifest.webmanifest`: supaya seluruh situs bisa dipasang sebagai satu aplikasi.
 - `404.html`: halaman untuk alamat yang salah; mengarahkan `/Alatku/` ke `/alatku/` dan menyarankan alat yang mirip.
 - `robots.txt`: berlaku untuk seluruh `urusanku.id`, berisi peta situs semua aplikasi.
 - `cari.json`: indeks pencarian, dibuat dari `sitemap.xml` tiap aplikasi.
 - `_src/build.py`: membuat ulang semua berkas di atas. Jalankan `python3 _src/build.py <folder-induk>`, dengan folder induk berisi `alatku-repo/` dan `situs/<aplikasi>/`.
 
-Huruf Plus Jakarta Sans dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`).
+Huruf Plus Jakarta Sans dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`). Ikon dari Lucide (lisensi ISC).
 
 Created by Rahmat Ridhatullah.
 
