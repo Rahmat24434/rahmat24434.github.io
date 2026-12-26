@@ -24,10 +24,10 @@ JUMLAH_ALAT = int(re.search(r'(\d+) alat online gratis', open(os.path.join(_alat
 # kode, nama, ikon, deskripsi, kata kunci pencarian, tautan utama
 APLIKASI = {
     'alatku': ('Alatku', '/alatku/assets/favicon.svg',
-               f'{JUMLAH_ALAT} alat: edit video, template video, desain gambar, hapus objek di foto, stiker WA, kompres dan ubah PDF, kurs dolar, sampai spin undian.',
-               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks edit video editor desain poster undangan sertifikat stiker caption hashtag bio konten medsos instagram tiktok youtube subtitle musik efek suara template capcut jedag jedug transkrip',
+               f'{JUMLAH_ALAT} alat: edit video, template video, desain gambar, hapus objek di foto, stiker WA, kompres dan ubah PDF, kasir, template Excel, sampai game ringan.',
+               'pdf kompres gabung pisah word jpg foto gambar tanda tangan qr terbilang zip rar 7z watermark kata sandi umur persen diskon alat kalkulator undian waktu tes teks edit video editor desain poster undangan sertifikat stiker caption hashtag bio konten medsos instagram tiktok youtube subtitle musik efek suara template capcut jedag jedug transkrip kasir excel game cuaca gempa catatan koordinat',
                [('kompres-pdf.html', 'Kompres PDF'), ('word-ke-pdf.html', 'Word ke PDF'), ('edit-video.html', 'Edit video'), ('hapus-objek.html', 'Hapus objek foto'),
-                ('transkrip-audio.html', 'Audio ke teks'), ('kurs-dollar.html', 'Kurs dolar'), ('', 'Semua alat')]),
+                ('transkrip-audio.html', 'Audio ke teks'), ('kasir-gratis.html', 'Kasir'), ('game-online.html', 'Game'), ('', 'Semua alat')]),
     'desainku': ('Desainku', '/alatku/assets/ikon-desainku.svg',
                  'Studio desain grafis untuk presentasi, poster, undangan, dokumen, dan papan tulis, lengkap dengan template Indonesia.',
                  'desain design grafis gambar canva template poster feed story undangan kartu nama logo spanduk banner infografis presentasi slide edit ppt powerpoint pptx carousel dokumen proposal planner mockup papan tulis mind map peta pikiran diagram',
@@ -83,10 +83,10 @@ KELOMPOK = [
     ('Gaji, pajak, dan hitungan', ['hitungku', 'bendaharaku', 'tanahku']),
     ('ASN dan seleksi kerja', ['siapcpns', 'psikotesku', 'pangkatku']),
 ]
-SERING = [('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
+SERING = [('alatku/hitung-mundur-tahun-baru.html', 'tahun baru berapa hari lagi'), ('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
           ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
-          ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'),
-          ('alatku/kurs-dollar.html', 'kurs dolar'), ('alatku/video-tahun-baru.html', 'video tahun baru 2027'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
+          ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'), ('alatku/cuaca-hari-ini.html', 'cuaca hari ini'), ('alatku/gempa-terkini.html', 'gempa hari ini'),
+          ('alatku/template-excel.html', 'template Excel'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
 # Desainku tinggal di folder Alatku, tetapi tampil sebagai aplikasi sendiri
 RUMAH = {'desainku': ('alatku', 'desainku.html')}
@@ -416,6 +416,14 @@ def unggulan(v):
     <li class="kotak uk-stiker"><h3><a href="/alatku/buat-stiker.html" data-stat="unggul-stiker">Stiker WhatsApp</a></h3><p>Foto kucing, anak, atau wajah teman jadi stiker bergaris putih.</p><div class="gbr obrol" aria-hidden="true"><b>Kamu di mana?</b><img src="{G}stiker.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div></li>
     <li class="kotak uk-efek"><h3><a href="/alatku/efek-foto.html" data-stat="unggul-efek">Efek foto</a></h3><p>Satu foto, {EF['efek']['n']} efek dan {EF['filter']['n']} filter. Yang bergerak bisa disimpan jadi video.</p><div class="gbr belah" aria-hidden="true">{belah}</div></li>
     <li class="kotak uk-word"><h3><a href="/alatku/pdf-ke-word.html" data-stat="unggul-word">PDF ke Word</a></h3><p>Susunan halaman, tabel, dan gambarnya dipertahankan, tulisannya bisa diubah lagi.</p><div class="gbr dok" aria-hidden="true">{dok}{dok.replace('<em>PDF</em>', '<em>DOCX</em>').replace('<i></i><i></i>', '<i></i><i class="kursor"></i>', 1)}</div></li>
+  </ul>
+  <h2 class="u-baru">Baru ditambahkan</h2>
+  <ul class="papan u-papan">
+    <li class="kotak lebar uk-mundur"><h3><a href="/alatku/hitung-mundur-tahun-baru.html" data-stat="unggul-mundur">Hitung mundur tahun baru</a></h3><p>Tampilkan di TV atau proyektor. Kembang apinya menyala sendiri pukul 00.00.</p><div class="gbr hitung" data-mundur aria-hidden="true"><div><b>0</b><span>hari</span></div><div><b>0</b><span>jam</span></div><div><b>0</b><span>menit</span></div><div><b>0</b><span>detik</span></div></div></li>
+    <li class="kotak sedang uk-motor"><h3><a href="/alatku/game-motor.html" data-stat="unggul-motor">Game motor selap-selip</a></h3><p>Lewati macet sebelum telat kerja.</p><ul><li><a href="/alatku/catur.html" data-stat="unggul-catur">Catur</a></li><li><a href="/alatku/gabung-angka.html" data-stat="unggul-2048">2048</a></li><li><a href="/alatku/game-online.html" data-stat="unggul-game">Semua game</a></li></ul></li>
+    <li class="kotak uk-kasir"><h3><a href="/alatku/kasir-gratis.html" data-stat="unggul-kasir">Kasir gratis</a></h3><p>Untuk warung, kafe, dan toko. Jalan tanpa internet, tanpa batas transaksi.</p><div class="gbr" aria-hidden="true"><div class="struk"><b>Warung Kopi Pojok</b><p><span>2 Kopi susu</span><span>36.000</span></p><p><span>1 Nasi goreng</span><span>22.000</span></p><p class="tot"><span>Total</span><span>58.000</span></p><p><span>Tunai</span><span>100.000</span></p><p class="kem"><span>Kembali</span><span>42.000</span></p></div></div></li>
+    <li class="kotak uk-excel"><h3><a href="/alatku/template-excel.html" data-stat="unggul-excel">Template Excel</a></h3><p>25 file siap isi: keuangan, stok, absensi, slip gaji, dan RAB.</p><div class="gbr tumpuk" aria-hidden="true"><img src="/alatku/assets/excel/pra/stok-barang-1.webp" alt="" width="920" height="622" loading="lazy" decoding="async"><img src="/alatku/assets/excel/pra/keuangan-pribadi-1.webp" alt="" width="920" height="561" loading="lazy" decoding="async"></div></li>
+    <li class="kotak uk-alam"><h3><a href="/alatku/gempa-terkini.html" data-stat="unggul-gempa">Gempa dan cuaca</a></h3><p>Gempa terbaru dari BMKG, dan hujan jam berapa di kotamu.</p><div class="gbr" aria-hidden="true"><img src="{G}gempa.webp" alt="" width="1000" height="385" loading="lazy" decoding="async"></div><ul><li><a href="/alatku/gempa-terkini.html" data-stat="unggul-gempa">Gempa terkini</a></li><li><a href="/alatku/cuaca-hari-ini.html" data-stat="unggul-cuaca">Cuaca hari ini</a></li></ul></li>
   </ul>
 </section>"""
 

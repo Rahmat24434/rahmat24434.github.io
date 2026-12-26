@@ -423,3 +423,15 @@
   lembar.addEventListener('pointerleave', atur);
   if (w.IntersectionObserver) new IntersectionObserver(function (es) { terlihat = es[0].isIntersecting; atur(); }, { threshold: 0.45 }).observe(dk);
 })();
+
+// hitung mundur tahun baru di kotak unggulan
+(function () {
+  var m = document.querySelector('[data-mundur]'); if (!m) return;
+  var b = m.querySelectorAll('b');
+  function tulis() {
+    var n = new Date(), s = Math.max(0, Math.floor((new Date(n.getFullYear() + 1, 0, 1) - n) / 1000));
+    [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach(function (v, i) { b[i].textContent = v; });
+    m.classList.add('siap');
+  }
+  tulis(); setInterval(function () { if (!document.hidden) tulis(); }, 1000);
+})();
