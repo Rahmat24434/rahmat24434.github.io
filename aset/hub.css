@@ -179,7 +179,7 @@ main { max-width: 1320px; margin: 0 auto; }
 
 /* ---------- unggulan ---------- */
 .sandingan { display: grid; gap: 14px; margin-top: 30px; }
-.ev, .dk { --pd: clamp(20px, 2.2vw, 30px); position: relative; overflow: hidden; border-radius: 30px; }
+.ev, .dk, .cp { --pd: clamp(20px, 2.2vw, 30px); position: relative; overflow: hidden; border-radius: 30px; }
 .ev h3, .dk h3 { font-size: clamp(2.2rem, 3vw, 2.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
 .ev h3 a, .dk h3 a { color: inherit; text-decoration: none; }
 .tombol { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--stabilo); color: #12152b; font-weight: 800; font-size: 0.98rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
@@ -244,6 +244,30 @@ main { max-width: 1320px; margin: 0 auto; }
 .dk-jenis button:hover { background: rgba(60, 14, 0, 0.14); }
 .dk-jenis button[aria-pressed='true'] { background: #1c0f08; color: #fff; }
 .dk-jenis button[aria-pressed='true'] i { background: #ffd43b; border-color: #ffd43b; }
+
+/* persiapan CPNS: satu pita selebar dua panel di atasnya, di kanan tiruan layar ujian CAT */
+.cp { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 22px clamp(20px, 3.4vw, 52px); padding: var(--pd); background: #ffd9e4; color: #3a0719; }
+.cp h3 { font-size: clamp(1.9rem, 2.7vw, 2.45rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.06; text-wrap: balance; }
+.cp h3 a { color: inherit; text-decoration: none; }
+.cp-teks > p { margin-top: 13px; max-width: 52ch; font-size: 1.04rem; line-height: 1.5; color: #6a2440; text-wrap: pretty; }
+.cp .tombol { background: #b0124a; color: #fff; }
+.cp .tombol:hover { background: #3a0719; color: #fff; }
+.cp .tombol.garis { background: none; color: #3a0719; box-shadow: inset 0 0 0 1.5px #3a0719; }
+.cp .tombol.garis:hover { background: #3a0719; color: #fff; }
+.cp-taut { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 20px; padding: 0; list-style: none; }
+.cp-taut a { display: inline-block; padding: 5px 0; color: #8d0f3d; font-weight: 700; font-size: 0.97rem; }
+.cp-cat { display: grid; gap: 14px; padding: 18px; border-radius: 20px; background: #fff; color: #1b1430; box-shadow: 0 1px 0 rgba(90, 10, 40, 0.18); }
+.cp-atas { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.95rem; }
+.cp-atas span { padding: 5px 12px; border-radius: 9px; background: #1b1430; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cp-soal p { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.01em; }
+.cp-soal ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 11px 0 0; padding: 0; list-style: none; counter-reset: p; }
+.cp-soal li { padding: 9px 4px; border-radius: 10px; background: #f3f1f9; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cp-soal li.ya { background: #b0124a; color: #fff; }
+.cp-petak { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cp-petak i { padding: 5px 0; border-radius: 7px; background: #fbd3d3; color: #7c1616; text-align: center; font-style: normal; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cp-petak .ya { background: #cdeed6; color: #0f5227; }
+.cp-petak .kini { background: #1b1430; color: #fff; }
+@media (max-width: 760px) { .cp { grid-template-columns: minmax(0, 1fr); } }
 
 @media (min-width: 900px) { .sandingan { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); } }
 @media (max-width: 899px) { .dk { grid-template-rows: auto 250px auto auto; } }

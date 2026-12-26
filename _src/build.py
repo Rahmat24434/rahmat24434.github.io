@@ -592,6 +592,31 @@ def panel_video():
   </div>"""
 
 
+def panel_cpns():
+    """Persiapan CPNS: yang paling banyak dicari pengunjung. Judulnya mengikuti jadwal resmi (SKD 2 sampai 21 Februari 2027)."""
+    R = os.path.join(AKAR_HUB, '..', 'situs', 'siapcpns')
+    m = re.search(r'(\d+) paket tryout, ([\d.]+) soal', open(os.path.join(R, 'index.html'), encoding='utf-8').read())
+    skb = int(re.search(r'(\d+) soal latihan SKB', open(os.path.join(R, 'skb', 'index.html'), encoding='utf-8').read()).group(1))
+    n = f"{int(m[2].replace('.', '')) + skb:,}".replace(',', '.')
+    taut = [('/siapcpns/hafalan/', 'Hafalan TWK', 'hafalan'), ('/siapcpns/skb/', 'Latihan SKB', 'skb'), ('/siapcpns/alat/hitung-nilai-skd/', 'Hitung nilai SKD', 'nilai'), ('/siapcpns/alat/jadwal-belajar-cpns/', 'Jadwal belajar', 'jadwal'), ('/siapcpns/alat/kartu-hafalan/', 'Kartu hafalan', 'kartu'), ('/psikotesku/tes-kecermatan/', 'Tes kecermatan', 'cermat')]
+    li = ''.join(f'<li><a href="{u}" data-stat="cpns-{k}">{e(t)}</a></li>' for u, t, k in taut)
+    petak = ''.join(f'<i{" class=" + chr(34) + "ya" + chr(34) if k not in (7, 13, 16, 17, 18, 19, 20, 21) else " class=" + chr(34) + "kini" + chr(34) if k == 16 else ""}>{k}</i>' for k in range(1, 22))
+    return f"""<div class="cp" data-cp>
+    <div class="cp-teks">
+      <h3><a href="/siapcpns/" data-stat="cpns-judul"><span data-cp-judul>SKD CPNS mulai 2 Februari 2027</span></a></h3>
+      <p>{m[1]} paket tryout dan {n} soal dengan pembahasan. Kerjakan seperti ujian aslinya, nilainya langsung keluar.</p>
+      <div class="ev-tombol"><a class="tombol" href="/siapcpns/simulasi/" data-stat="cpns-simulasi">Mulai simulasi CAT</a><a class="tombol garis" href="/siapcpns/soal/" data-stat="cpns-soal">Kumpulan soal</a></div>
+      <ul class="cp-taut" aria-label="Persiapan CPNS lainnya">{li}</ul>
+    </div>
+    <div class="cp-cat" aria-hidden="true">
+      <div class="cp-atas"><b>Soal 16</b><span>Sisa waktu 01:24:36</span></div>
+      <div class="cp-soal"><p>3, 5, 9, 15, 23, …</p><ol><li>29</li><li>31</li><li class="ya">33</li><li>35</li><li>37</li></ol></div>
+      <div class="cp-petak">{petak}</div>
+    </div>
+  </div>
+<script>(function () {{ var h = Math.ceil((Date.parse('2027-02-02T00:00:00+07:00') - Date.now()) / 864e5), j = document.querySelector('[data-cp-judul]'); j.textContent = h > 1 ? 'SKD CPNS mulai ' + h + ' hari lagi' : h > 0 ? 'SKD CPNS mulai besok' : h > -20 ? 'SKD CPNS sedang berlangsung' : 'Siapkan tes SKB CPNS'; }})();</script>"""
+
+
 def panel_desainku():
     G = '/aset/unggulan/dk-'
     a = JENIS_DESAIN[0]
@@ -777,6 +802,7 @@ def halaman_induk(v):
 <section class="sandingan" aria-label="Unggulan">
   {panel_video()}
   {panel_desainku()}
+  {panel_cpns()}
 </section>
 {bagian_baru()}
 <section class="bagian" data-aplikasi aria-labelledby="apl-judul">
