@@ -541,7 +541,7 @@ function kunjungan_(hari, segar) {
     var k = jenis + '|' + app, deret = harian[k] || (harian[k] = tgl.map(function () { return 0; }));
     (h.stats || []).forEach(function (s) { if (urut[s.day] != null) deret[urut[s.day]] += s.daily || 0; });
   });
-  var ringkas = function (x) { return (x.stats || []).map(function (s) { return [s.name || '(tidak diketahui)', s.count]; }); };
+  var ringkas = function (x) { return (x.stats || []).map(function (s) { return [s.name || s.id || '(tidak diketahui)', s.count]; }); };
   var hasil = {
     ada: true, tanggal: tgl,
     total: (a[0].total || 0) - (a[0].total_events || 0), kejadianTotal: a[0].total_events || 0,
