@@ -1,0 +1,24 @@
+nama: Buat komik
+judul: Buat Komik Online Gratis: Tokoh, Balon Kata, dan Latar Siap Pakai
+desk: Buat komik strip sendiri tanpa bisa menggambar. Pilih tokoh, ekspresi, pose, latar, dan balon kata, atau tulis naskahnya dan panelnya tersusun otomatis. Gratis.
+kategori: DesignApplication
+skrip: umum.js komik-mesin.js komik.js buat-komik.js
+css: komik.css buat-komik.css
+---
+<main id="isi"><div class="lebar">{{remah}}
+<div class="pembuka"><h1>Buat komikmu sendiri</h1><p>Tulis percakapannya, komiknya tersusun sendiri. Setelah itu geser tokoh, ganti ekspresi, dan tambahkan efek suara.</p></div>
+<section class="kotak naskah" id="kt-naskah"><form id="f-naskah"><label class="isian" for="naskah">Naskah komik<span class="bantu">Satu baris satu ucapan. Baris kosong berarti pindah panel. Ekspresi dan latar boleh ditulis dalam kurung.</span></label><textarea id="naskah" rows="11" spellcheck="false"></textarea><div class="baris"><button class="tb isi">{{ik wand-sparkles}}Jadikan komik</button><button type="button" class="tb" id="contoh-naskah">Isi dengan contoh</button><button type="button" class="tb" id="lewati">Mulai dari panel kosong</button></div></form></section>
+</div>
+<div class="lebar" id="studio" hidden>
+<div class="st-atas"><label class="sr" for="jdl-komik">Judul komik</label><input type="text" id="jdl-komik" placeholder="Judul komik" maxlength="60"><button type="button" class="tb kecil" id="urung" aria-label="Urungkan">{{ik undo-2}}</button><button type="button" class="tb kecil" id="ulang" aria-label="Ulangi">{{ik redo-2}}</button><button type="button" class="tb kecil isi" id="unduh">{{ik image-down}}Unduh gambar</button><button type="button" class="tb kecil" id="cetak">{{ik printer}}Cetak atau PDF</button><button type="button" class="tb kecil" id="kirim">{{ik share-2}}Kirim</button></div>
+<div class="st-isi"><div class="st-kiri"><div class="st-panel" id="st-panel"></div>
+<div class="st-aksi" id="st-aksi"></div>
+<ol class="st-film" id="st-film" aria-label="Panel komik"></ol></div>
+<div class="st-kanan"><div class="st-tab" role="tablist" id="st-tab"></div><div class="st-lembar" id="st-lembar"></div></div></div>
+<div class="baris" style="margin-top:22px"><button type="button" class="tb kecil" id="ke-naskah">Tulis naskah baru</button><button type="button" class="tb kecil" id="buka-contoh">Mulai dari komik yang sudah jadi</button><label class="bantu" for="kolom">Kolom di gambar</label><select id="kolom" style="width:auto"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+<div id="lembar-cetak" aria-hidden="true"></div>
+</div>
+<div class="lebar">
+<section class="bagian jgn-cetak"><header><h2>Cara membuat komik 4 panel</h2></header><ol class="langkah"><li><b>Panel pertama memperkenalkan masalah.</b> Tunjukkan siapa tokohnya dan di mana mereka berada. Cukup satu atau dua kalimat.</li><li><b>Panel kedua membuat masalahnya terasa.</b> Tokoh bereaksi, jadi ganti ekspresinya.</li><li><b>Panel ketiga mengubah keadaan.</b> Di sini biasanya ada kejutan, efek suara, atau keputusan.</li><li><b>Panel keempat menutup cerita.</b> Beri punch line yang lucu atau pesan yang ingin diingat pembaca.</li></ol><p>Balon kata paling enak dibaca kalau isinya di bawah lima belas kata. Lihat <a href="/baca/komik/bimo-dan-naya/">sepuluh contoh komik 4 panel menurut tema</a>.</p></section>
+<section class="bagian jgn-cetak sempit" style="margin-inline:0"><header><h2>Pertanyaan yang sering muncul</h2></header><h3>Boleh dipakai untuk tugas sekolah?</h3><p>Boleh. Komik yang kamu susun di sini milikmu, termasuk untuk dicetak, dilombakan, atau diunggah ke media sosial. Tulis saja kalau tokohnya dari Ruang Baca.</p><h3>Bisa memakai foto sendiri?</h3><p>Bisa, sebagai latar panel. Fotonya diolah di perangkatmu dan tidak diunggah.</p><h3>Komikku tersimpan di mana?</h3><p>Otomatis di peramban ini. Unduh gambarnya kalau sudah selesai, karena data peramban bisa terhapus.</p></section>
+</div></main>

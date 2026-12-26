@@ -4,7 +4,7 @@
   'use strict';
   var ALAMAT = 'https://script.google.com/macros/s/AKfycbyxatUoM5xxk0IE5680m5nX-nSIeG5L8fJA-3bL7lEzKsxYkc8nQaVaeKMOF3EetdLf/exec';
   var SAWERIA = 'https://saweria.co/transactions';
-  var APP = { alatku: 'Alatku', hitungku: 'Hitungku', siapcpns: 'SiapCPNS', cvku: 'CVku', pasfotoku: 'PasFotoku', suratku: 'Suratku', psikotesku: 'Psikotesku', tanahku: 'Tanahku', pangkatku: 'Pangkatku', bendaharaku: 'Bendaharaku', depan: 'Halaman depan' };
+  var APP = { alatku: 'Alatku', hitungku: 'Hitungku', siapcpns: 'SiapCPNS', cvku: 'CVku', pasfotoku: 'PasFotoku', suratku: 'Suratku', psikotesku: 'Psikotesku', tanahku: 'Tanahku', pangkatku: 'Pangkatku', bendaharaku: 'Bendaharaku', baca: 'Ruang Baca', depan: 'Halaman depan' };
   var d = document, akar = d.getElementById('app');
   var S = { token: '', hari: 30, lihat: 'ringkasan', data: null, saring: 'baru', app: '', cari: '', urut: ['pakai', -1] };
   var MENU = [['ringkasan', 'Ringkasan'], ['pengunjung', 'Pengunjung'], ['alat', 'Pemakaian alat'], ['masukan', 'Masukan'], ['saldo', 'Sumbangan dan saldo'], ['error', 'Error'], ['server', 'Kesehatan server'], ['kapasitas', 'Kapasitas']];

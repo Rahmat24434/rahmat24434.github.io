@@ -1,0 +1,45 @@
+nama: Pembaca buku
+judul: Pembaca EPUB, PDF, MOBI, dan Komik Online Tanpa Instal
+desk: Buka EPUB, PDF, MOBI, Word, TXT, dan komik CBZ langsung di browser HP atau laptop. Ada stabilo, catatan, daftar isi, dan suara. Bukumu tidak diunggah.
+kategori: ReferenceApplication
+skrip: umum.js buka.js pembaca.js
+css: pembaca.css
+ikon: putar=play jeda=pause mundur=skip-back maju=skip-forward hapus=trash-2
+---
+<main id="isi"><div class="lebar">{{remah}}
+<div class="pembuka"><h1>Pembaca buku digital</h1><p>Pilih berkas bukumu, langsung terbuka seperti buku. Posisi terakhir, stabilo, dan catatanmu diingat di perangkat ini.</p></div>
+<div class="jatuh" id="jatuh">
+<button type="button" class="tb isi" id="pilih">{{ik folder-open}}Pilih berkas buku</button>
+<p class="bantu">EPUB, PDF, MOBI, AZW3, Word, TXT, Markdown, HTML, FB2, dan komik CBZ atau ZIP. Di laptop boleh diseret ke sini.</p>
+<input type="file" id="berkas" multiple hidden>
+<div class="baris" style="justify-content:center"><button type="button" class="tb" id="tb-tempel" aria-expanded="false" aria-controls="f-tempel">{{ik clipboard-paste}}Tempel teks</button><a class="tb" id="contoh" href="/baca/cerita-nusantara.epub">{{ik book-open}}Coba dengan buku contoh</a></div>
+<form id="f-tempel" hidden><label class="isian">Judul (boleh dikosongkan)<input type="text" id="jdl-tempel" maxlength="120"></label><label class="isian">Teks yang mau dibaca<textarea id="isi-tempel" rows="7"></textarea></label><button class="tb isi">Baca teks ini</button></form>
+<p id="proses" role="status" hidden></p>
+</div>
+<section class="bagian" id="milikku" hidden><header><h2>Rakmu</h2></header><ul class="jajar" id="rakku"></ul>
+<p class="bantu" id="ruang" style="margin-top:22px"></p><div class="baris"><button type="button" class="tb kecil" id="cadang">Cadangkan catatan</button><label class="tb kecil unggah-kecil">Pulihkan catatan<input type="file" id="pulih" accept=".json,application/json"></label></div></section>
+
+<section class="bagian"><header><h2>Yang bisa dilakukan</h2></header>
+<div class="gulir"><table class="tb1">
+<tr><td>Teks buku</td><td>Atur ukuran dan bentuk huruf, jarak baris, warna halaman, satu atau dua halaman, atau gulir ke bawah. Tersedia huruf yang ramah untuk pembaca disleksia.</td></tr>
+<tr><td>PDF</td><td>Baca halaman aslinya, atau ubah jadi teks yang mengikuti lebar layar HP. Latar gelapnya ikut membalik warna halaman.</td></tr>
+<tr><td>Komik</td><td>Pas layar, pas lebar, atau gulir panjang seperti webtoon, dengan arah baca kiri ke kanan atau kanan ke kiri untuk manga.</td></tr>
+<tr><td>Stabilo dan catatan</td><td>Blok kalimatnya, pilih warna, tulis catatan. Semua bisa diunduh sebagai teks untuk tugas atau resensi.</td></tr>
+<tr><td>Dibacakan</td><td>Buku dibacakan per kalimat dengan suara di perangkatmu, dan halamannya ikut berpindah.</td></tr>
+<tr><td>Papan ketik</td><td>Panah untuk pindah halaman, B menandai halaman, T daftar isi, garis miring untuk mencari, F layar penuh.</td></tr>
+</table></div></section>
+
+<section class="bagian sempit" style="margin-inline:0"><header><h2>Pertanyaan yang sering muncul</h2></header>
+<h3>Apakah bukuku diunggah ke internet?</h3><p>Tidak. Berkasnya dibaca langsung oleh peramban dan disimpan di perangkatmu. Setelah halaman ini pernah dibuka, bukumu tetap bisa dibaca tanpa internet.</p>
+<h3>Bagaimana cara membuka file EPUB di HP Android?</h3><p>Ketuk Pilih berkas buku, cari berkas berakhiran .epub di folder Download, lalu pilih. Supaya lebih cepat lain kali, buka menu peramban dan pilih Tambahkan ke layar utama.</p>
+<h3>Kenapa buku dari toko tidak bisa dibuka?</h3><p>Buku yang dibeli di Google Play Buku, Gramedia Digital, atau Kindle biasanya dikunci dengan DRM, sehingga hanya bisa dibuka di aplikasi tokonya. Halaman ini tidak membuka kunci itu.</p>
+<h3>Di mana mencari buku digital yang gratis dan resmi?</h3><p>Lihat <a href="/baca/gratis/">daftar tempat baca buku gratis</a>, mulai dari buku sekolah Kemendikdasmen sampai novel klasik yang hak ciptanya sudah habis.</p></section>
+</div></main>
+<div class="bk" id="bk" hidden>
+<div class="bk-atas"><button type="button" id="bk-rak" aria-label="Kembali ke rak">{{ik arrow-left}}<span class="nm">Rak</span></button><b id="bk-judul"></b>
+<button type="button" data-panel="isi" aria-expanded="false" aria-label="Daftar isi">{{ik list}}</button><button type="button" data-panel="cari" aria-expanded="false" aria-label="Cari di buku ini">{{ik search}}</button><button type="button" id="bk-tanda" aria-pressed="false" aria-label="Tandai halaman ini">{{ik bookmark}}</button><button type="button" data-panel="catatan" aria-expanded="false" aria-label="Penanda dan catatan">{{ik highlighter}}</button><button type="button" id="bk-suara" aria-label="Dengarkan buku ini">{{ik volume-2}}</button><button type="button" data-panel="tampilan" aria-expanded="false" aria-label="Tampilan">{{ik a-large-small}}</button></div>
+<div class="bk-tengah"><div class="kertas" id="kertas" tabindex="0" role="document" aria-label="Isi buku"><article class="alir" id="alir"></article></div><aside class="bk-panel" id="bk-panel" hidden></aside></div>
+<div class="bk-pemutar" id="bk-pemutar" hidden><button type="button" class="tb" id="bk-kmundur" aria-label="Kalimat sebelumnya">{{ik skip-back}}</button><button type="button" class="tb isi" id="bk-putar"></button><button type="button" class="tb" id="bk-kmaju" aria-label="Kalimat berikutnya">{{ik skip-forward}}</button><label class="sr" for="bk-laju">Kecepatan suara</label><select id="bk-laju"><option value="0.7">Pelan sekali</option><option value="0.85">Pelan</option><option value="1">Biasa</option><option value="1.2">Cepat</option><option value="1.5">Lebih cepat</option></select><label class="sr" for="bk-suara-pilih">Pilih suara</label><select id="bk-suara-pilih"></select><button type="button" class="tb" id="bk-stop">Selesai</button></div>
+<div class="bk-bawah"><button type="button" id="bk-mundur" aria-label="Halaman sebelumnya">{{ik chevron-left}}</button><input type="range" id="bk-geser" min="0" max="1000" value="0" aria-label="Posisi di buku"><span id="bk-ket"></span><button type="button" id="bk-maju" aria-label="Halaman berikutnya">{{ik chevron-right}}</button></div>
+<div class="bk-pilih" id="bk-pilih" hidden></div>
+</div>

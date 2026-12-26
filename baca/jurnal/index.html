@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jurnal Membaca Harian Online: Catat, Cetak, dan Unduh</title>
+<meta name="description" content="Isi jurnal membaca harian atau jurnal literasi sekolah, lihat berapa hari berturut-turut kamu membaca, lalu cetak dengan kolom paraf guru atau unduh ke Excel.">
+<link rel="canonical" href="https://urusanku.id/baca/jurnal/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182040" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/baca/favicon.svg?v=656338e496" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/baca/ikon-180.png?v=656338e496">
+<link rel="manifest" href="/baca/manifest.webmanifest">
+<link rel="preload" href="/baca/aset/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/baca/aset/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baca/aset/baca.css?v=6feaeed8e9">
+<link rel="stylesheet" href="/baca/aset/alat.css?v=ce88528e4c"><script>(function () { try { var t = JSON.parse(localStorage.getItem('baca-tampilan') || '{}'), r = document.documentElement; if (t.uk) r.style.setProperty('--uk', t.uk / 16 + 'rem'); if (t.jb) r.style.setProperty('--jb', t.jb); if (t.huruf && t.huruf !== 'literata') r.setAttribute('data-huruf', t.huruf); if (t.tema && t.tema !== 'auto') r.setAttribute('data-tema', t.tema); } catch (e) { /* abaikan */ } })();</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Ruang Baca">
+<meta property="og:url" content="https://urusanku.id/baca/jurnal/">
+<meta property="og:title" content="Jurnal Membaca Harian Online: Catat, Cetak, dan Unduh">
+<meta property="og:description" content="Isi jurnal membaca harian atau jurnal literasi sekolah, lihat berapa hari berturut-turut kamu membaca, lalu cetak dengan kolom paraf guru atau unduh ke Excel.">
+<meta property="og:image" content="https://urusanku.id/baca/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Jurnal membaca","url":"https://urusanku.id/baca/jurnal/","applicationCategory":"EducationalApplication","operatingSystem":"Semua","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"description":"Isi jurnal membaca harian atau jurnal literasi sekolah, lihat berapa hari berturut-turut kamu membaca, lalu cetak dengan kolom paraf guru atau unduh ke Excel."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ruang Baca","item":"https://urusanku.id/baca/"},{"@type":"ListItem","position":2,"name":"Jurnal membaca","item":"https://urusanku.id/baca/jurnal/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/baca/"><img src="/baca/favicon.svg?v=656338e496" alt="" width="34" height="34">Ruang Baca</a>
+  <nav aria-label="Menu Ruang Baca"><ul><li><a href="/baca/cerita/">Cerita</a></li><li><a href="/baca/komik/">Komik</a></li><li><a href="/baca/pembaca/">Pembaca buku</a></li><li><a href="/baca/#alat" aria-current=page>Alat baca</a></li><li><a href="/baca/gratis/">Buku gratis</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi"><div class="lebar"><nav class="remah" aria-label="Jejak halaman"><a href="/baca/">Ruang Baca</a> / Jurnal membaca</nav>
+<div class="pembuka"><h1>Jurnal membaca</h1><p>Catat apa yang kamu baca hari ini. Setelah terkumpul, cetak sebagai jurnal literasi lengkap dengan kolom paraf.</p></div>
+<div class="dua-kol lb"><div>
+<form class="form kotak" id="f-jurnal"><h2 id="jf" style="font-size:1.375rem">Tambah catatan</h2><div class="sejajar"><label class="isian">Tanggal<input type="date" id="j-tgl" required></label><label class="isian">Lama membaca (menit)<input type="number" id="j-menit" min="0" max="1440" inputmode="numeric" placeholder="20"></label></div>
+<label class="isian">Judul buku atau bacaan<input type="text" id="j-judul" list="judul-lama" required maxlength="160"></label><datalist id="judul-lama"></datalist>
+<div class="sejajar"><label class="isian">Penulis<input type="text" id="j-penulis" maxlength="120"></label><label class="isian">Dari halaman<input type="number" id="j-dari" min="0" max="20000" inputmode="numeric"></label><label class="isian">Sampai halaman<input type="number" id="j-sampai" min="0" max="20000" inputmode="numeric"></label></div>
+<label class="isian">Ringkasan atau hal menarik<textarea id="j-isi" rows="4" maxlength="2000" placeholder="Apa yang terjadi? Bagian mana yang kamu suka?"></textarea></label>
+<label class="baris" style="gap:10px"><input type="checkbox" id="j-tamat"> Buku ini sudah tamat</label>
+<div class="baris"><button class="tb isi" id="j-simpan">Simpan catatan</button><button type="button" class="tb" id="j-batal" hidden>Batal</button><button type="button" class="tb" id="j-ruang" hidden></button></div></form>
+<section class="bagian" style="margin-top:38px"><header><h2>Catatanmu</h2><label class="baris" style="gap:8px"><span class="bantu">Bulan</span><select id="j-bulan" style="width:auto"></select></label></header><ul class="catatan" id="daftar-jurnal"></ul><p id="j-kosong">Belum ada catatan. Isi formulirnya setelah selesai membaca, cukup satu menit.</p></section>
+</div><div><section><h2 style="font-size:1.375rem;margin-bottom:14px">Kebiasaanmu</h2><dl class="hasil" id="j-angka"></dl><div class="kal" id="j-kal" role="img"></div><p class="bantu" id="j-kalket" style="margin-top:10px"></p>
+<label class="isian" style="margin-top:18px">Target per hari (menit)<input type="number" id="j-target" min="1" max="600" inputmode="numeric"></label><div class="jalur" style="margin-top:12px"><i id="j-maju"></i></div><p id="j-ketmaju" style="margin-top:8px"></p></section>
+<section class="kotak" style="margin-top:26px"><h2 style="font-size:1.375rem;margin-bottom:14px">Cetak jurnal literasi</h2><div class="form"><label class="isian">Nama<input type="text" id="c-nama" maxlength="80"></label><div class="sejajar"><label class="isian">Kelas<input type="text" id="c-kelas" maxlength="40"></label><label class="isian">Sekolah<input type="text" id="c-sekolah" maxlength="80"></label></div><div class="baris"><button type="button" class="tb isi" id="c-isi">Cetak catatan</button><button type="button" class="tb" id="c-kosong">Cetak format kosong</button><button type="button" class="tb" id="c-csv">Unduh untuk Excel</button></div></div></section>
+<p class="bantu" style="margin-top:18px">Jurnal tersimpan di perangkat ini saja. <button type="button" class="tx-tb" id="c-cadang">Cadangkan</button> atau <label class="tx-tb" style="position:relative;overflow:hidden;cursor:pointer">pulihkan<input type="file" id="c-pulih" accept=".json" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></p></div></div>
+<section class="bagian"><header><h2>Isi jurnal membaca yang baik</h2></header><ul style="max-width:66ch"><li><b>Identitas bacaan</b>: judul, penulis, dan halaman yang dibaca hari itu.</li><li><b>Ringkasan pendek</b>: dua atau tiga kalimat dengan kata-katamu sendiri.</li><li><b>Tanggapan</b>: bagian yang disukai, tidak dimengerti, atau mengingatkanmu pada sesuatu.</li></ul><p>Butuh bacaan pendek untuk hari ini? Ambil salah satu dari <a href="/baca/cerita/">kumpulan cerita</a>.</p></section>
+<div class="cetakan" id="cetakan"></div>
+</div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Ruang Baca adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Situs ini hidup dari dukungan pembacanya. Kalau ceritanya terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Buku yang kamu buka, catatan, dan riwayat baca tersimpan di perangkatmu sendiri dan tidak diunggah. Kunjungan dihitung tanpa cookie. <a href="/baca/gratis/#hak-cipta">Tentang cerita dan hak cipta</a></p>
+</div></footer>
+<script src="/baca/aset/umum.js?v=e76d71888c" defer></script><script src="/baca/aset/jurnal.js?v=8faef97053" defer></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('/baca/sw.js', { scope: '/baca/' }).catch(function () { /* abaikan */ }); });</script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

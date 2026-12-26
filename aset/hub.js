@@ -33,6 +33,7 @@
     nikah: ['pernikahan'], pernikahan: ['nikah'], ppt: ['powerpoint', 'presentasi'], slide: ['presentasi'], brosur: ['dokumen'], kaos: ['kaus'],
     weton: ['jawa'], primbon: ['weton'], skck: ['surat'], hpl: ['kehamilan'], imt: ['bmi'], bmi: ['imt'], ttd: ['tanda', 'tangan'], barcode: ['qr'], koran: ['kraepelin'],
     mbti: ['kepribadian'], introvert: ['kepribadian'], ekstrovert: ['kepribadian'], karakter: ['kepribadian'], sanguinis: ['temperamen'], koleris: ['temperamen'], melankolis: ['temperamen'], plegmatis: ['temperamen'],
+    dongeng: ['cerita'], cerita: ['dongeng'], cerpen: ['cerita'], legenda: ['cerita'], hikayat: ['cerita'], novel: ['buku', 'cerita'], manga: ['komik'], manhwa: ['komik'], webtoon: ['komik'], kartun: ['komik'], ebook: ['epub', 'buku'], buku: ['ebook'], bacaan: ['membaca', 'buku'], literasi: ['membaca'], quran: ['khatam', 'juz'],
     ishihara: ['warna'], riasec: ['minat'], holland: ['minat'], jurusan: ['minat'], ingatan: ['hafalan'], memori: ['hafalan'], fokus: ['konsentrasi'], raven: ['gambar'], tkd: ['skd'], tpa: ['logika', 'verbal']
   };
 
@@ -297,7 +298,7 @@
     ['latihan CPNS', 'siapcpns', 'simulasi/'], ['foto latar merah', 'pasfotoku', 'latar-merah/'],
     ['buat surat izin', 'suratku', 'surat-izin-tidak-masuk-kerja/'], ['tes Kraepelin', 'psikotesku', 'tes-kraepelin/'],
     ['buat CV', 'cvku', 'buat-cv/'], ['hitung pajak', 'bendaharaku', 'tarif-pajak-bendahara/'],
-    ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
+    ['baca komik', 'baca', 'komik/', '/baca/favicon.svg'], ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
   ];
   function ikonApl(k) { return '/' + k + (k === 'alatku' || k === 'hitungku' ? '/assets/favicon.svg' : '/assets/img/favicon.svg'); }
   function pasangContoh(c) { arahkan(c[3] || ikonApl(c[1]), '/' + c[1] + '/' + c[2], 'alat ' + c[0]); }
@@ -523,6 +524,6 @@
     var v = e.viewTransition, u = e.activation && e.activation.entry && e.activation.entry.url;
     if (!v) return;
     [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () { /* memang dilewati */ }); });
-    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
   });
 })();

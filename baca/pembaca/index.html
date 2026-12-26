@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pembaca EPUB, PDF, MOBI, dan Komik Online Tanpa Instal</title>
+<meta name="description" content="Buka EPUB, PDF, MOBI, Word, TXT, dan komik CBZ langsung di browser HP atau laptop. Ada stabilo, catatan, daftar isi, dan suara. Bukumu tidak diunggah.">
+<link rel="canonical" href="https://urusanku.id/baca/pembaca/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182040" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/baca/favicon.svg?v=656338e496" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/baca/ikon-180.png?v=656338e496">
+<link rel="manifest" href="/baca/manifest.webmanifest">
+<link rel="preload" href="/baca/aset/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/baca/aset/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baca/aset/baca.css?v=6feaeed8e9">
+<link rel="stylesheet" href="/baca/aset/pembaca.css?v=579ab00c37"><script>(function () { try { var t = JSON.parse(localStorage.getItem('baca-tampilan') || '{}'), r = document.documentElement; if (t.uk) r.style.setProperty('--uk', t.uk / 16 + 'rem'); if (t.jb) r.style.setProperty('--jb', t.jb); if (t.huruf && t.huruf !== 'literata') r.setAttribute('data-huruf', t.huruf); if (t.tema && t.tema !== 'auto') r.setAttribute('data-tema', t.tema); } catch (e) { /* abaikan */ } })();</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Ruang Baca">
+<meta property="og:url" content="https://urusanku.id/baca/pembaca/">
+<meta property="og:title" content="Pembaca EPUB, PDF, MOBI, dan Komik Online Tanpa Instal">
+<meta property="og:description" content="Buka EPUB, PDF, MOBI, Word, TXT, dan komik CBZ langsung di browser HP atau laptop. Ada stabilo, catatan, daftar isi, dan suara. Bukumu tidak diunggah.">
+<meta property="og:image" content="https://urusanku.id/baca/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Pembaca buku","url":"https://urusanku.id/baca/pembaca/","applicationCategory":"ReferenceApplication","operatingSystem":"Semua","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"description":"Buka EPUB, PDF, MOBI, Word, TXT, dan komik CBZ langsung di browser HP atau laptop. Ada stabilo, catatan, daftar isi, dan suara. Bukumu tidak diunggah."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ruang Baca","item":"https://urusanku.id/baca/"},{"@type":"ListItem","position":2,"name":"Pembaca buku","item":"https://urusanku.id/baca/pembaca/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/baca/"><img src="/baca/favicon.svg?v=656338e496" alt="" width="34" height="34">Ruang Baca</a>
+  <nav aria-label="Menu Ruang Baca"><ul><li><a href="/baca/cerita/">Cerita</a></li><li><a href="/baca/komik/">Komik</a></li><li><a href="/baca/pembaca/" aria-current=page>Pembaca buku</a></li><li><a href="/baca/#alat">Alat baca</a></li><li><a href="/baca/gratis/">Buku gratis</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi"><div class="lebar"><nav class="remah" aria-label="Jejak halaman"><a href="/baca/">Ruang Baca</a> / Pembaca buku</nav>
+<div class="pembuka"><h1>Pembaca buku digital</h1><p>Pilih berkas bukumu, langsung terbuka seperti buku. Posisi terakhir, stabilo, dan catatanmu diingat di perangkat ini.</p></div>
+<div class="jatuh" id="jatuh">
+<button type="button" class="tb isi" id="pilih"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Pilih berkas buku</button>
+<p class="bantu">EPUB, PDF, MOBI, AZW3, Word, TXT, Markdown, HTML, FB2, dan komik CBZ atau ZIP. Di laptop boleh diseret ke sini.</p>
+<input type="file" id="berkas" multiple hidden>
+<div class="baris" style="justify-content:center"><button type="button" class="tb" id="tb-tempel" aria-expanded="false" aria-controls="f-tempel"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14h8"/> <path d="M16 4h2a2 2 0 0 1 2 2v2.37"/> <path d="m17 17 3-3-3-3"/> <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/> <rect x="8" y="2" width="8" height="4" rx="1"/></svg>Tempel teks</button><a class="tb" id="contoh" href="/baca/cerita-nusantara.epub"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>Coba dengan buku contoh</a></div>
+<form id="f-tempel" hidden><label class="isian">Judul (boleh dikosongkan)<input type="text" id="jdl-tempel" maxlength="120"></label><label class="isian">Teks yang mau dibaca<textarea id="isi-tempel" rows="7"></textarea></label><button class="tb isi">Baca teks ini</button></form>
+<p id="proses" role="status" hidden></p>
+</div>
+<section class="bagian" id="milikku" hidden><header><h2>Rakmu</h2></header><ul class="jajar" id="rakku"></ul>
+<p class="bantu" id="ruang" style="margin-top:22px"></p><div class="baris"><button type="button" class="tb kecil" id="cadang">Cadangkan catatan</button><label class="tb kecil unggah-kecil">Pulihkan catatan<input type="file" id="pulih" accept=".json,application/json"></label></div></section>
+<section class="bagian"><header><h2>Yang bisa dilakukan</h2></header>
+<div class="gulir"><table class="tb1">
+<tr><td>Teks buku</td><td>Atur ukuran dan bentuk huruf, jarak baris, warna halaman, satu atau dua halaman, atau gulir ke bawah. Tersedia huruf yang ramah untuk pembaca disleksia.</td></tr>
+<tr><td>PDF</td><td>Baca halaman aslinya, atau ubah jadi teks yang mengikuti lebar layar HP. Latar gelapnya ikut membalik warna halaman.</td></tr>
+<tr><td>Komik</td><td>Pas layar, pas lebar, atau gulir panjang seperti webtoon, dengan arah baca kiri ke kanan atau kanan ke kiri untuk manga.</td></tr>
+<tr><td>Stabilo dan catatan</td><td>Blok kalimatnya, pilih warna, tulis catatan. Semua bisa diunduh sebagai teks untuk tugas atau resensi.</td></tr>
+<tr><td>Dibacakan</td><td>Buku dibacakan per kalimat dengan suara di perangkatmu, dan halamannya ikut berpindah.</td></tr>
+<tr><td>Papan ketik</td><td>Panah untuk pindah halaman, B menandai halaman, T daftar isi, garis miring untuk mencari, F layar penuh.</td></tr>
+</table></div></section>
+<section class="bagian sempit" style="margin-inline:0"><header><h2>Pertanyaan yang sering muncul</h2></header>
+<h3>Apakah bukuku diunggah ke internet?</h3><p>Tidak. Berkasnya dibaca langsung oleh peramban dan disimpan di perangkatmu. Setelah halaman ini pernah dibuka, bukumu tetap bisa dibaca tanpa internet.</p>
+<h3>Bagaimana cara membuka file EPUB di HP Android?</h3><p>Ketuk Pilih berkas buku, cari berkas berakhiran .epub di folder Download, lalu pilih. Supaya lebih cepat lain kali, buka menu peramban dan pilih Tambahkan ke layar utama.</p>
+<h3>Kenapa buku dari toko tidak bisa dibuka?</h3><p>Buku yang dibeli di Google Play Buku, Gramedia Digital, atau Kindle biasanya dikunci dengan DRM, sehingga hanya bisa dibuka di aplikasi tokonya. Halaman ini tidak membuka kunci itu.</p>
+<h3>Di mana mencari buku digital yang gratis dan resmi?</h3><p>Lihat <a href="/baca/gratis/">daftar tempat baca buku gratis</a>, mulai dari buku sekolah Kemendikdasmen sampai novel klasik yang hak ciptanya sudah habis.</p></section>
+</div></main>
+<div class="bk" id="bk" hidden>
+<div class="bk-atas"><button type="button" id="bk-rak" aria-label="Kembali ke rak"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/></svg><span class="nm">Rak</span></button><b id="bk-judul"></b>
+<button type="button" data-panel="isi" aria-expanded="false" aria-label="Daftar isi"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01"/> <path d="M3 12h.01"/> <path d="M3 19h.01"/> <path d="M8 5h13"/> <path d="M8 12h13"/> <path d="M8 19h13"/></svg></button><button type="button" data-panel="cari" aria-expanded="false" aria-label="Cari di buku ini"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></svg></button><button type="button" id="bk-tanda" aria-pressed="false" aria-label="Tandai halaman ini"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg></button><button type="button" data-panel="catatan" aria-expanded="false" aria-label="Penanda dan catatan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></button><button type="button" id="bk-suara" aria-label="Dengarkan buku ini"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/> <path d="M16 9a5 5 0 0 1 0 6"/> <path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></button><button type="button" data-panel="tampilan" aria-expanded="false" aria-label="Tampilan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16"/> <path d="M15.697 14h5.606"/> <path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"/> <path d="M3.304 13h6.392"/></svg></button></div>
+<div class="bk-tengah"><div class="kertas" id="kertas" tabindex="0" role="document" aria-label="Isi buku"><article class="alir" id="alir"></article></div><aside class="bk-panel" id="bk-panel" hidden></aside></div>
+<div class="bk-pemutar" id="bk-pemutar" hidden><button type="button" class="tb" id="bk-kmundur" aria-label="Kalimat sebelumnya"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/> <path d="M3 20V4"/></svg></button><button type="button" class="tb isi" id="bk-putar"></button><button type="button" class="tb" id="bk-kmaju" aria-label="Kalimat berikutnya"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v16"/> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button><label class="sr" for="bk-laju">Kecepatan suara</label><select id="bk-laju"><option value="0.7">Pelan sekali</option><option value="0.85">Pelan</option><option value="1">Biasa</option><option value="1.2">Cepat</option><option value="1.5">Lebih cepat</option></select><label class="sr" for="bk-suara-pilih">Pilih suara</label><select id="bk-suara-pilih"></select><button type="button" class="tb" id="bk-stop">Selesai</button></div>
+<div class="bk-bawah"><button type="button" id="bk-mundur" aria-label="Halaman sebelumnya"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><input type="range" id="bk-geser" min="0" max="1000" value="0" aria-label="Posisi di buku"><span id="bk-ket"></span><button type="button" id="bk-maju" aria-label="Halaman berikutnya"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<div class="bk-pilih" id="bk-pilih" hidden></div>
+</div>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Ruang Baca adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Situs ini hidup dari dukungan pembacanya. Kalau ceritanya terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Buku yang kamu buka, catatan, dan riwayat baca tersimpan di perangkatmu sendiri dan tidak diunggah. Kunjungan dihitung tanpa cookie. <a href="/baca/gratis/#hak-cipta">Tentang cerita dan hak cipta</a></p>
+</div></footer>
+<svg hidden aria-hidden="true"><g id="ikon-putar"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></g><g id="ikon-jeda"><rect x="14" y="3" width="5" height="18" rx="1"/> <rect x="5" y="3" width="5" height="18" rx="1"/></g><g id="ikon-mundur"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/> <path d="M3 20V4"/></g><g id="ikon-maju"><path d="M21 4v16"/> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></g><g id="ikon-hapus"><path d="M10 11v6"/> <path d="M14 11v6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/> <path d="M3 6h18"/> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></g></svg>
+<script src="/baca/aset/umum.js?v=e76d71888c" defer></script><script src="/baca/aset/buka.js?v=bfa92023f1" defer></script><script src="/baca/aset/pembaca.js?v=1c6ebfff73" defer></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('/baca/sw.js', { scope: '/baca/' }).catch(function () { /* abaikan */ }); });</script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

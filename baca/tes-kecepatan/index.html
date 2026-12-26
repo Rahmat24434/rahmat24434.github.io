@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tes Kecepatan Membaca Online: Hitung KPM dan KEM</title>
+<meta name="description" content="Ukur kecepatan membaca efektif (KEM) dengan teks SD, SMP, SMA, dan umum plus soal pemahaman. Ada juga penghitung KPM dari jumlah kata dan waktu bacamu.">
+<link rel="canonical" href="https://urusanku.id/baca/tes-kecepatan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182040" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/baca/favicon.svg?v=656338e496" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/baca/ikon-180.png?v=656338e496">
+<link rel="manifest" href="/baca/manifest.webmanifest">
+<link rel="preload" href="/baca/aset/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/baca/aset/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baca/aset/baca.css?v=6feaeed8e9">
+<link rel="stylesheet" href="/baca/aset/alat.css?v=ce88528e4c"><script>(function () { try { var t = JSON.parse(localStorage.getItem('baca-tampilan') || '{}'), r = document.documentElement; if (t.uk) r.style.setProperty('--uk', t.uk / 16 + 'rem'); if (t.jb) r.style.setProperty('--jb', t.jb); if (t.huruf && t.huruf !== 'literata') r.setAttribute('data-huruf', t.huruf); if (t.tema && t.tema !== 'auto') r.setAttribute('data-tema', t.tema); } catch (e) { /* abaikan */ } })();</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Ruang Baca">
+<meta property="og:url" content="https://urusanku.id/baca/tes-kecepatan/">
+<meta property="og:title" content="Tes Kecepatan Membaca Online: Hitung KPM dan KEM">
+<meta property="og:description" content="Ukur kecepatan membaca efektif (KEM) dengan teks SD, SMP, SMA, dan umum plus soal pemahaman. Ada juga penghitung KPM dari jumlah kata dan waktu bacamu.">
+<meta property="og:image" content="https://urusanku.id/baca/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Tes kecepatan membaca","url":"https://urusanku.id/baca/tes-kecepatan/","applicationCategory":"EducationalApplication","operatingSystem":"Semua","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"description":"Ukur kecepatan membaca efektif (KEM) dengan teks SD, SMP, SMA, dan umum plus soal pemahaman. Ada juga penghitung KPM dari jumlah kata dan waktu bacamu."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ruang Baca","item":"https://urusanku.id/baca/"},{"@type":"ListItem","position":2,"name":"Tes kecepatan membaca","item":"https://urusanku.id/baca/tes-kecepatan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/baca/"><img src="/baca/favicon.svg?v=656338e496" alt="" width="34" height="34">Ruang Baca</a>
+  <nav aria-label="Menu Ruang Baca"><ul><li><a href="/baca/cerita/">Cerita</a></li><li><a href="/baca/komik/">Komik</a></li><li><a href="/baca/pembaca/">Pembaca buku</a></li><li><a href="/baca/#alat" aria-current=page>Alat baca</a></li><li><a href="/baca/gratis/">Buku gratis</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi"><div class="lebar"><nav class="remah" aria-label="Jejak halaman"><a href="/baca/">Ruang Baca</a> / Tes kecepatan membaca</nav>
+<div class="pembuka"><h1>Tes kecepatan membaca</h1><p>Pilih satu teks, baca sampai habis, lalu jawab lima soal. Hasilnya bukan cuma seberapa cepat matamu bergerak, tetapi seberapa banyak yang kamu pahami.</p></div>
+<div id="tes"><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="pilih" aria-selected="true">Teks dan soal</button><button type="button" role="tab" data-tab="sendiri" aria-selected="false">Teks sendiri</button><button type="button" role="tab" data-tab="hitung" aria-selected="false">Hitung dari waktu</button></div>
+<section data-isi="pilih"><ul class="bacaan" id="bacaan"></ul></section>
+<section data-isi="sendiri" hidden><form class="form" id="f-sendiri"><label class="isian">Teks yang mau dibaca<textarea id="teks-sendiri" rows="8" placeholder="Tempel artikel atau halaman buku, minimal 60 kata"></textarea></label><div><button class="tb isi">Mulai membaca</button></div></form></section>
+<section data-isi="hitung" hidden><form class="form kotak" id="f-hitung" style="max-width:640px"><div class="sejajar"><label class="isian">Jumlah kata<input type="number" id="h-kata" min="1" max="1000000" inputmode="numeric" placeholder="450"></label><label class="isian">Menit<input type="number" id="h-menit" min="0" max="999" inputmode="numeric" placeholder="2"></label><label class="isian">Detik<input type="number" id="h-detik" min="0" max="59" inputmode="numeric" placeholder="15"></label></div><div class="sejajar"><label class="isian">Jawaban benar<input type="number" id="h-benar" min="0" max="100" inputmode="numeric" placeholder="8"></label><label class="isian">Jumlah soal<input type="number" id="h-soal" min="1" max="100" inputmode="numeric" placeholder="10"></label></div><p class="bantu" style="margin:0">Jawaban boleh dikosongkan kalau hanya ingin tahu kata per menit.</p><output id="h-hasil"></output></form></section></div>
+<div id="layar-tes" hidden></div>
+<section class="bagian" id="riwayat" hidden><header><h2>Hasil sebelumnya</h2><button type="button" class="tx-tb" id="hapus-riwayat">Hapus catatan</button></header><div class="batang" id="grafik"></div></section>
+<section class="bagian"><header><h2>Rumus kecepatan membaca</h2></header><p><b>KPM</b> (kata per menit) = jumlah kata dibagi waktu dalam detik, dikali 60.</p><p><b>KEM</b> (kecepatan efektif membaca) = KPM dikali persentase jawaban yang benar.</p><div class="catat"><p>Contoh: teks 450 kata dibaca dalam 135 detik, dan 8 dari 10 soal benar. KPM = 450 : 135 x 60 = 200. KEM = 200 x 80% = 160 kata per menit.</p></div>
+<h3>Angka acuan yang sering dipakai</h3><div class="gulir"><table class="tb1" style="max-width:560px"><thead><tr><th>Jenjang</th><th>KEM yang diharapkan</th></tr></thead><tbody><tr><td>SMP</td><td>sekitar 200 kata per menit</td></tr><tr><td>SMA</td><td>sekitar 250 kata per menit</td></tr><tr><td>Sarjana</td><td>sekitar 325 kata per menit</td></tr><tr><td>Pascasarjana</td><td>sekitar 400 kata per menit</td></tr></tbody></table></div><p class="bantu">Angka ini dikutip dalam penelitian membaca di Indonesia sebagai gambaran umum, bukan batas lulus. Teks yang sulit wajar dibaca lebih lambat.</p></section>
+<section class="bagian"><header><h2>Supaya hasilnya naik</h2></header><ul style="max-width:66ch"><li>Baca per kelompok kata, bukan kata demi kata.</li><li>Kurangi kebiasaan mengulang kalimat yang sudah lewat. Penunjuk baris membantu.</li><li>Latihan sepuluh menit setiap hari lebih terasa daripada satu jam di akhir pekan.</li></ul><p><a class="tb" href="/baca/baca-cepat/">Latihan baca cepat</a></p></section>
+</div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Ruang Baca adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Situs ini hidup dari dukungan pembacanya. Kalau ceritanya terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Buku yang kamu buka, catatan, dan riwayat baca tersimpan di perangkatmu sendiri dan tidak diunggah. Kunjungan dihitung tanpa cookie. <a href="/baca/gratis/#hak-cipta">Tentang cerita dan hak cipta</a></p>
+</div></footer>
+<script src="/baca/aset/umum.js?v=e76d71888c" defer></script><script src="/baca/aset/tes.js?v=f0033758f2" defer></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('/baca/sw.js', { scope: '/baca/' }).catch(function () { /* abaikan */ }); });</script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

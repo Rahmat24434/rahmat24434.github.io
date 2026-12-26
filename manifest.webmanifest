@@ -2,7 +2,7 @@
  "id": "/",
  "name": "Urusanku",
  "short_name": "Urusanku",
- "description": "Ratusan alat gratis: PDF, foto, video, desain, surat, gaji, dan CPNS.",
+ "description": "Ratusan alat gratis: PDF, foto, video, desain, surat, bacaan, gaji, dan CPNS.",
  "lang": "id",
  "start_url": "/",
  "scope": "/",
@@ -45,6 +45,17 @@
    "icons": [
     {
      "src": "/alatku/assets/ikon-desainku.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "Ruang Baca",
+   "url": "/baca/",
+   "icons": [
+    {
+     "src": "/baca/favicon.svg",
      "sizes": "any",
      "type": "image/svg+xml"
     }

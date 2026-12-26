@@ -225,6 +225,34 @@ HALAMAN = {
         'kalkulator-hps/': ('Kalkulator HPS', 'Harga perkiraan sendiri dari beberapa sumber.', 'badge-dollar-sign'),
         'metode-pengadaan/': ('Metode pengadaan', 'Batas pengadaan langsung dan tender.', 'gavel'),
     },
+    'baca': {
+        '': ('Ruang Baca', 'Rak 72 cerita, komik, dan pembaca buku.', 'library'),
+        'cerita/': ('Semua cerita', 'Cari menurut daerah, usia, atau lama bacanya.', 'search'),
+        'cerita-rakyat/': ('Cerita rakyat', 'Dari Danau Toba sampai Papua.', 'map-pinned'),
+        'fabel/': ('Fabel', 'Kancil, kura-kura, semut, dan kawan-kawan.', 'rabbit'),
+        'dongeng-sebelum-tidur/': ('Dongeng sebelum tidur', 'Bisa dibacakan otomatis dengan suara.', 'moon'),
+        'dongeng-dunia/': ('Dongeng dunia', 'Cinderella, Abu Nawas, dan lainnya.', 'globe'),
+        'cerita-pendek/': ('Cerita pendek', 'Habis dibaca dalam lima menit.', 'feather'),
+        'cerita-bahasa-inggris/': ('Cerita bahasa Inggris', 'Lengkap dengan terjemahan per paragraf.', 'languages'),
+        'cerita-bahasa-jawa/': ('Cerita bahasa Jawa', 'Cerkak dengan arti kata yang sulit.', 'scroll-text'),
+        'dongeng-sunda/': ('Dongeng Sunda', 'Sakadang Kuya, Sakadang Monyet, dan lainnya.', 'scroll'),
+        'cerita-islami/': ('Cerita Islami', 'Kisah nabi dan teladan untuk anak.', 'moon-star'),
+        'cerita-sekolah-minggu/': ('Cerita Sekolah Minggu', 'Kisah Alkitab yang mudah diceritakan ulang.', 'church'),
+        'komik/': ('Baca komik', 'Komik asli yang pas dibaca di layar HP.', 'panels-top-left'),
+        'komik/oyen-kucing-oren/': ('Oyen, Kucing Oren', 'Dua belas komik lucu empat panel.', 'cat'),
+        'komik/bimo-dan-naya/': ('Bimo dan Naya', 'Sepuluh komik untuk bahan ajar SD.', 'users-round'),
+        'komik/kancil-menyeberang-sungai/': ('Komik Kancil', 'Kancil menyeberang sungai penuh buaya.', 'squirrel'),
+        'komik/lomba-lari-kura-kura/': ('Komik kelinci dan kura-kura', 'Lomba lari yang hasilnya tidak terduga.', 'turtle'),
+        'komik/awas-undangan-apk/': ('Awas, Undangan APK!', 'Komik tentang penipuan lewat file APK.', 'shield-alert'),
+        'buat-komik/': ('Pembuat komik', 'Pilih tokoh dan latar, ketik dialognya.', 'message-square-plus'),
+        'pembaca/': ('Pembaca EPUB dan PDF', 'Dengan stabilo, catatan, dan suara.', 'book-open'),
+        'flipbook/': ('PDF jadi flipbook', 'Halamannya dibalik seperti buku.', 'book-copy'),
+        'gratis/': ('Tempat baca buku gratis', 'Buku sekolah, novel, manga, dan jurnal resmi.', 'book-heart'),
+        'tes-kecepatan/': ('Tes kecepatan membaca', 'Hitung KPM dan KEM, lengkap dengan soalnya.', 'gauge'),
+        'baca-cepat/': ('Latihan baca cepat', 'Kata berkedip, penunjuk baris, tabel Schulte.', 'zap'),
+        'jurnal/': ('Jurnal membaca', 'Catatan literasi dengan kolom paraf guru.', 'notebook-pen'),
+        'khatam/': ('Target khatam dan bagi juz', 'Halaman per hari, juga untuk khataman.', 'calendar-check'),
+    },
     'tanahku': {
         '': ('Hitung luas tanah', 'Dari ukuran sisinya, juga yang tidak beraturan.', 'land-plot'),
         'konversi-satuan-luas-tanah/': ('Konversi satuan tanah', 'm², are, hektare, tumbak, dan bata.', 'ruler'),
@@ -352,6 +380,17 @@ URUSAN = [
      ],
      'depan': _a('koreksi-ljk latihan-snbt latihan-tka modul-ajar buat-soal lembar-kerja-anak'),
      'sorot': ['uk-snbt', 'uk-ljk']},
+    {'slug': 'buku-cerita', 'nama': 'Buku dan cerita', 'ikon': 'book-open', 'warna': ('#7d4b2a', '#e3b38d'),
+     'ket': 'Cerita rakyat, dongeng, dan komik yang bisa langsung dibaca, plus pembaca untuk bukumu sendiri.',
+     'judul': 'Cerita, Komik, dan Pembaca Buku Digital Gratis',
+     'kelompok': [
+         ('Komik', _h('baca', 'komik/ komik/oyen-kucing-oren/ komik/bimo-dan-naya/ komik/kancil-menyeberang-sungai/ komik/lomba-lari-kura-kura/ komik/awas-undangan-apk/ buat-komik/')),
+         ('Cerita dan dongeng', _h('baca', '- cerita/ cerita-rakyat/ dongeng-sebelum-tidur/ fabel/ dongeng-dunia/ cerita-pendek/ cerita-bahasa-inggris/ cerita-bahasa-jawa/ dongeng-sunda/ cerita-islami/ cerita-sekolah-minggu/')),
+         ('Buku digital', _h('baca', 'pembaca/ flipbook/ gratis/')),
+         ('Kebiasaan membaca', _h('baca', 'tes-kecepatan/ baca-cepat/ jurnal/ khatam/')),
+     ],
+     'depan': _h('baca', 'komik/ cerita-rakyat/ dongeng-sebelum-tidur/ pembaca/ buat-komik/ tes-kecepatan/'),
+     'sorot': ['k-baca', 'uk-komik']},
     {'slug': 'usaha', 'nama': 'Usaha', 'ikon': 'store', 'warna': ('#8a5a00', '#f2c14e'),
      'ket': 'Kasir, pembukuan, template Excel, dan hitungan harga jual.',
      'judul': 'Aplikasi Usaha Gratis: Kasir, Pembukuan, Template Excel',
@@ -468,5 +507,6 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
+DAHULU = (_h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
+          + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))

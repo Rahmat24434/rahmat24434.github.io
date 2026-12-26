@@ -1,0 +1,40 @@
+{
+ "name": "Ruang Baca",
+ "short_name": "Ruang Baca",
+ "description": "Cerita Nusantara dan pembaca buku EPUB, PDF, serta komik.",
+ "lang": "id",
+ "id": "/baca/",
+ "start_url": "/baca/",
+ "scope": "/baca/",
+ "display": "standalone",
+ "background_color": "#f4f7fc",
+ "theme_color": "#2b3d9b",
+ "icons": [
+  {
+   "src": "/baca/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/baca/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/baca/ikon-512-tepi.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Pembaca buku",
+   "url": "/baca/pembaca/"
+  },
+  {
+   "name": "Semua cerita",
+   "url": "/baca/cerita/"
+  }
+ ]
+}

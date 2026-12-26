@@ -1,0 +1,23 @@
+nama: Jurnal membaca
+judul: Jurnal Membaca Harian Online: Catat, Cetak, dan Unduh
+desk: Isi jurnal membaca harian atau jurnal literasi sekolah, lihat berapa hari berturut-turut kamu membaca, lalu cetak dengan kolom paraf guru atau unduh ke Excel.
+skrip: umum.js jurnal.js
+css: alat.css
+---
+<main id="isi"><div class="lebar">{{remah}}
+<div class="pembuka"><h1>Jurnal membaca</h1><p>Catat apa yang kamu baca hari ini. Setelah terkumpul, cetak sebagai jurnal literasi lengkap dengan kolom paraf.</p></div>
+<div class="dua-kol lb"><div>
+<form class="form kotak" id="f-jurnal"><h2 id="jf" style="font-size:1.375rem">Tambah catatan</h2><div class="sejajar"><label class="isian">Tanggal<input type="date" id="j-tgl" required></label><label class="isian">Lama membaca (menit)<input type="number" id="j-menit" min="0" max="1440" inputmode="numeric" placeholder="20"></label></div>
+<label class="isian">Judul buku atau bacaan<input type="text" id="j-judul" list="judul-lama" required maxlength="160"></label><datalist id="judul-lama"></datalist>
+<div class="sejajar"><label class="isian">Penulis<input type="text" id="j-penulis" maxlength="120"></label><label class="isian">Dari halaman<input type="number" id="j-dari" min="0" max="20000" inputmode="numeric"></label><label class="isian">Sampai halaman<input type="number" id="j-sampai" min="0" max="20000" inputmode="numeric"></label></div>
+<label class="isian">Ringkasan atau hal menarik<textarea id="j-isi" rows="4" maxlength="2000" placeholder="Apa yang terjadi? Bagian mana yang kamu suka?"></textarea></label>
+<label class="baris" style="gap:10px"><input type="checkbox" id="j-tamat"> Buku ini sudah tamat</label>
+<div class="baris"><button class="tb isi" id="j-simpan">Simpan catatan</button><button type="button" class="tb" id="j-batal" hidden>Batal</button><button type="button" class="tb" id="j-ruang" hidden></button></div></form>
+<section class="bagian" style="margin-top:38px"><header><h2>Catatanmu</h2><label class="baris" style="gap:8px"><span class="bantu">Bulan</span><select id="j-bulan" style="width:auto"></select></label></header><ul class="catatan" id="daftar-jurnal"></ul><p id="j-kosong">Belum ada catatan. Isi formulirnya setelah selesai membaca, cukup satu menit.</p></section>
+</div><div><section><h2 style="font-size:1.375rem;margin-bottom:14px">Kebiasaanmu</h2><dl class="hasil" id="j-angka"></dl><div class="kal" id="j-kal" role="img"></div><p class="bantu" id="j-kalket" style="margin-top:10px"></p>
+<label class="isian" style="margin-top:18px">Target per hari (menit)<input type="number" id="j-target" min="1" max="600" inputmode="numeric"></label><div class="jalur" style="margin-top:12px"><i id="j-maju"></i></div><p id="j-ketmaju" style="margin-top:8px"></p></section>
+<section class="kotak" style="margin-top:26px"><h2 style="font-size:1.375rem;margin-bottom:14px">Cetak jurnal literasi</h2><div class="form"><label class="isian">Nama<input type="text" id="c-nama" maxlength="80"></label><div class="sejajar"><label class="isian">Kelas<input type="text" id="c-kelas" maxlength="40"></label><label class="isian">Sekolah<input type="text" id="c-sekolah" maxlength="80"></label></div><div class="baris"><button type="button" class="tb isi" id="c-isi">Cetak catatan</button><button type="button" class="tb" id="c-kosong">Cetak format kosong</button><button type="button" class="tb" id="c-csv">Unduh untuk Excel</button></div></div></section>
+<p class="bantu" style="margin-top:18px">Jurnal tersimpan di perangkat ini saja. <button type="button" class="tx-tb" id="c-cadang">Cadangkan</button> atau <label class="tx-tb" style="position:relative;overflow:hidden;cursor:pointer">pulihkan<input type="file" id="c-pulih" accept=".json" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></p></div></div>
+<section class="bagian"><header><h2>Isi jurnal membaca yang baik</h2></header><ul style="max-width:66ch"><li><b>Identitas bacaan</b>: judul, penulis, dan halaman yang dibaca hari itu.</li><li><b>Ringkasan pendek</b>: dua atau tiga kalimat dengan kata-katamu sendiri.</li><li><b>Tanggapan</b>: bagian yang disukai, tidak dimengerti, atau mengingatkanmu pada sesuatu.</li></ul><p>Butuh bacaan pendek untuk hari ini? Ambil salah satu dari <a href="/baca/cerita/">kumpulan cerita</a>.</p></section>
+<div class="cetakan" id="cetakan"></div>
+</div></main>

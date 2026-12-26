@@ -3,7 +3,8 @@
 Menghasilkan index.html, 404.html, cari.json (indeks pencarian lintas situs dari sitemap
 setiap aplikasi), sitemap.xml, dan robots.txt.
 
-Pakai:  python3 _src/build.py <folder-induk-repo-aplikasi>
+Pakai:  python3 _src/baca/build_baca.py              (Ruang Baca, bagian dari repo ini; jalankan lebih dulu bila isinya berubah)
+        python3 _src/build.py <folder-induk-repo-aplikasi>
         (folder yang berisi alatku-repo/ dan situs/<aplikasi>/)"""
 import datetime
 import hashlib
@@ -19,9 +20,10 @@ import urusan as U
 DASAR = 'https://urusanku.id'
 AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
-FOLDER = {'alatku': 'alatku-repo'}
+FOLDER = {'alatku': 'alatku-repo', 'baca': os.path.join(AKAR_HUB, 'baca')}
 SAWERIA = 'https://saweria.co/raditsalju'
 _alatku = os.path.join(AKAR_REPO, 'alatku-repo')
+_bc = json.load(open(os.path.join(AKAR_HUB, 'baca', 'aset', 'jumlah.json'), encoding='utf-8'))  # {cerita, komik}
 JUMLAH_ALAT = int(re.search(r'(\d+) alat online gratis', open(os.path.join(_alatku, 'README.md'), encoding='utf-8').read()).group(1))
 
 # kode, nama, ikon, deskripsi, kata kunci pencarian, tautan utama
@@ -75,6 +77,11 @@ APLIKASI = {
                    'psikotes kraepelin pauli deret angka hitungan verbal logika wartegg ketelitian tes kerja koran ist iq gambar kepribadian disc konsentrasi buta warna',
                    [('tes-kraepelin/', 'Tes Kraepelin'), ('simulasi-psikotes/', 'Simulasi psikotes'), ('tes-ist/', 'Tes IST'),
                     ('tes-kepribadian/', 'Tes kepribadian'), ('tes-pauli/', 'Tes Pauli'), ('deret-angka/', 'Deret angka')]),
+    'baca': ('Ruang Baca', '/baca/favicon.svg',
+             f'{_bc["cerita"]} cerita rakyat, fabel, dan dongeng yang bisa dibacakan, komik asli, serta pembaca EPUB dan PDF dengan stabilo.',
+             'baca buku membaca bacaan cerita dongeng komik novel ebook epub pdf perpustakaan literasi rak anak cerpen',
+             [('komik/', 'Komik'), ('cerita-rakyat/', 'Cerita rakyat'), ('dongeng-sebelum-tidur/', 'Dongeng sebelum tidur'), ('pembaca/', 'Pembaca buku'),
+              ('buat-komik/', 'Buat komik'), ('tes-kecepatan/', 'Tes kecepatan membaca'), ('jurnal/', 'Jurnal membaca')]),
     'pangkatku': ('Pangkatku', '/pangkatku/assets/img/favicon.svg',
                   'Angka kredit jabatan fungsional, kenaikan pangkat, gaji berkala, tabel gaji, dan pensiun PNS.',
                   'angka kredit pak jabatan fungsional pangkat golongan kgb gaji berkala tabel gaji pensiun nip skp e kinerja ukom ujian dinas',
@@ -83,13 +90,14 @@ APLIKASI = {
 }
 KELOMPOK = [
     ('Dokumen dan berkas', ['alatku', 'desainku', 'suratku', 'cvku', 'pasfotoku']),
+    ('Bacaan', ['baca']),
     ('Gaji, pajak, dan hitungan', ['hitungku', 'bendaharaku', 'tanahku']),
     ('ASN dan seleksi kerja', ['siapcpns', 'psikotesku', 'pangkatku']),
 ]
 SERING = [('alatku/hitung-mundur-tahun-baru.html', 'tahun baru berapa hari lagi'), ('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
-          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
+          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('baca/komik/', 'baca komik'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
           ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'), ('alatku/cuaca-hari-ini.html', 'cuaca hari ini'), ('alatku/gempa-terkini.html', 'gempa hari ini'),
-          ('alatku/latihan-snbt.html', 'latihan UTBK'), ('alatku/cek-desil.html', 'cek desil'), ('alatku/denah-rumah.html', 'denah rumah'), ('alatku/template-excel.html', 'template Excel'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
+          ('baca/dongeng-sebelum-tidur/', 'dongeng sebelum tidur'), ('alatku/latihan-snbt.html', 'latihan UTBK'), ('alatku/cek-desil.html', 'cek desil'), ('alatku/denah-rumah.html', 'denah rumah'), ('alatku/template-excel.html', 'template Excel'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
 # Desainku tinggal di folder Alatku, tetapi tampil sebagai aplikasi sendiri
 RUMAH = {'desainku': ('alatku', 'desainku.html')}
@@ -170,6 +178,16 @@ KUNCI = {
         'materi/uud-1945/': 'pasal amendemen undang undang dasar twk', 'materi/pancasila/': 'sila bpupki ppki', 'materi/sejarah-nasional/': 'proklamasi pahlawan tokoh perjanjian',
         'materi/rumus-tiu/': 'cara cepat persen silogisme deret', 'materi/kunci-tkp/': 'jawaban tips pelayanan',
         'simulasi/': 'tryout try out soal ujian', 'latihan/': 'soal kilat pembahasan',
+    },
+    'baca': {
+        'pembaca/': 'baca buka file ebook novel mobi azw cbz word docx txt reader stabilo catatan membaca buku digital',
+        'komik/': 'buku baca manga manhwa webtoon komik strip lucu bergambar anak', 'buat-komik/': 'bikin membuat kartun strip balon kata dialog tokoh karakter',
+        'tes-kecepatan/': 'kpm kem kata per menit efektif wpm', 'baca-cepat/': 'speed reading rsvp schulte', 'jurnal/': 'literasi harian sekolah paraf guru catatan pagi',
+        'khatam/': 'quran juz ramadan khataman tadarus one day odoj target', 'flipbook/': 'pdf buku balik majalah katalog digital', 'gratis/': 'unduh download pdf novel sibi budi ipusnas perpustakaan digital manga jurnal ilmiah',
+        'cerita-rakyat/': 'legenda nusantara dongeng daerah asal usul', 'fabel/': 'binatang hewan dongeng kancil', 'dongeng-sebelum-tidur/': 'anak bobo pengantar tidur suara', 'dongeng-dunia/': 'putri grimm andersen aesop',
+        'cerita-pendek/': 'cerpen singkat baca', 'cerita-bahasa-inggris/': 'narrative text english story terjemahan', 'cerita-bahasa-jawa/': 'cerkak crita cekak', 'dongeng-sunda/': 'carita sakadang', 'cerita-islami/': 'kisah nabi rasul teladan',
+        'cerita-sekolah-minggu/': 'alkitab kristen kisah yesus', 'cerita/': 'semua daftar dongeng baca buku cerpen', 'komik/awas-undangan-apk/': 'penipuan undangan pernikahan wa hacker', 'komik/bimo-dan-naya/': 'pendidikan karakter lingkungan sd',
+        'komik/oyen-kucing-oren/': 'kucing oren lucu strip', 'komik/kancil-menyeberang-sungai/': 'fabel buaya', 'komik/lomba-lari-kura-kura/': 'fabel kelinci',
     },
 }
 
@@ -264,11 +282,32 @@ GAMBAR = {
 GAMBAR['desainku'] = ('<div class="gbr"><svg class="lembaran" viewBox="0 0 324 150"><g><rect y="44" width="148" height="84" rx="5" fill="#0f3d2e"/><path d="M16 62h58M16 74h38" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M18 114v-14M34 114V92M50 114v-9" stroke="#c9f26b" stroke-width="9"/><circle cx="112" cy="86" r="22" fill="#c9f26b"/></g>'
                       '<g><rect x="168" y="7" width="70" height="122" rx="5" fill="#fff"/><circle cx="203" cy="42" r="19" fill="#ffd43b"/><path d="M168 129V96l22-20 20 18 14-11 14 12v34z" fill="#3338c9"/><rect x="164" y="3" width="78" height="130" fill="none" stroke="#3338c9" stroke-width="2.5"/><g fill="#fff" stroke="#3338c9" stroke-width="2.5"><circle cx="164" cy="3" r="5"/><circle cx="242" cy="3" r="5"/><circle cx="164" cy="133" r="5"/><circle cx="242" cy="133" r="5"/></g></g>'
                       '<g><rect x="260" y="64" width="64" height="64" rx="5" fill="#1c0f08"/><path d="M292 78l19 34h-38z" fill="#ff9fc0"/></g></svg></div>')
-# urutan dan ukuran kotak: 2 + 3 + 3 + 3
+
+
+def punggung(ringkas=False):
+    """Punggung buku yang bisa diketuk, memakai motif kain dari Ruang Baca."""
+    o = []
+    for n, (s, j, k, t) in enumerate(RAK_BUKU[:5] if ringkas else RAK_BUKU):
+        dua = len(j) > 17
+        g = f'--t:{t * 2 + (14 if ringkas else 0)}px;--l:{54 if dua else 46}px'
+        o.append(f'<i class="punggung k-{k}" style="{g}"><span>{e(j)}</span></i>' if ringkas else f'<li><a class="punggung k-{k}" style="{g}" href="/baca/cerita/{s}/" data-stat="unggul-rak"><span>{e(j)}</span></a></li>')
+    return ''.join(o)
+
+
+# slug cerita, tulisan di punggung, motif kain, tinggi (100 = 200 px)
+RAK_BUKU = [('malin-kundang', 'Malin Kundang', 'songket', 88), ('timun-mas', 'Timun Mas', 'kawung', 78), ('kancil-dan-buaya', 'Kancil dan Buaya', 'daun', 96), ('bulan-yang-mengantuk', 'Bulan yang Mengantuk', 'malam', 84),
+            ('danau-toba', 'Asal-usul Danau Toba', 'ulos', 92), ('putri-junjung-buih', 'Putri Junjung Buih', 'sasirangan', 100), ('cinderella', 'Cinderella', 'bintang', 80), ('kisah-nabi-nuh', 'Kisah Nabi Nuh', 'arabes', 90),
+            ('selat-bali', 'Asal-usul Selat Bali', 'poleng', 86), ('kelinci-dan-kura-kura', 'Kelinci dan Kura-Kura', 'daun', 98), ('putri-mandalika', 'Putri Mandalika', 'sasak', 82), ('keong-mas', 'Keong Mas', 'kawung', 74), ('roro-jonggrang', 'Roro Jonggrang', 'songket', 94)]
+for _s, _, _k, _ in RAK_BUKU:
+    assert os.path.exists(os.path.join(AKAR_HUB, 'baca', 'cerita', _s, 'index.html')), _s
+GAMBAR['baca'] = f'<div class="gbr g-baca">{punggung(True)}</div>'
+# urutan dan ukuran kotak: 2 + 3 + 2 + 3 + 2
 PAPAN = [('alatku', ' lebar'), ('hitungku', ' sedang'), ('siapcpns', ''), ('pasfotoku', ''), ('suratku', ''),
-         ('psikotesku', ''), ('cvku', ''), ('desainku', ''), ('bendaharaku', ''), ('pangkatku', ''), ('tanahku', '')]
-# dua alat unggulan didahulukan di peluncur HP: 12 ikon, tiga baris
-PELUNCUR = [('desainku', None), ('video', ('Editor Video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg'))] + [(k, None) for k, _ in PAPAN if k != 'desainku']
+         ('psikotesku', ' sedang'), ('baca', ' lebar'), ('cvku', ''), ('desainku', ''), ('bendaharaku', ''), ('tanahku', ' lebar'), ('pangkatku', ' sedang')]
+# yang unggulan didahulukan: 16 ikon, empat baris di HP dan dua baris di laptop
+PELUNCUR = ([('desainku', None), ('video', ('Editor Video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg')), ('baca', None), ('komik', ('Buat Komik', '/baca/buat-komik/', '/aset/ikon-komik.svg')),
+             ('alatku', None), ('siapcpns', None), ('psikotesku', None), ('game', ('Game', '/alatku/game-online.html', '/aset/ikon-game.svg')), ('kasir', ('Kasir', '/alatku/kasir-gratis.html', '/aset/ikon-kasir.svg'))]
+            + [(k, None) for k, _ in PAPAN if k not in ('desainku', 'baca', 'alatku', 'siapcpns', 'psikotesku')])
 
 
 # ---------- bahan gambar: cuplikan editor video, jenis desain, dan kotak contoh ----------
@@ -374,6 +413,7 @@ def _ubin():
 <li class="kotak uk-ljk"><h3><a href="/alatku/koreksi-ljk.html" data-stat="unggul-ljk">Koreksi LJK dengan HP</a></h3><p>Arahkan kamera ke lembar jawaban, nilainya langsung keluar.</p><ul><li><a href="/alatku/buat-ljk.html" data-stat="unggul-buatljk">Buat LJK</a></li><li><a href="/alatku/buat-soal.html" data-stat="unggul-soal">Acak soal</a></li><li><a href="/alatku/modul-ajar.html" data-stat="unggul-modul">Modul ajar</a></li></ul><div class="gbr" aria-hidden="true">{lembar_ljk()}</div></li>
 <li class="kotak uk-denah"><h3><a href="/alatku/denah-rumah.html" data-stat="unggul-denah">Denah rumah</a></h3><p>Geser dinding dan perabotnya, lalu lihat dalam 3D.</p><div class="gbr" aria-hidden="true"><img src="{G}denah.webp" alt="" width="1000" height="825" loading="lazy" decoding="async"></div></li>
 <li class="kotak uk-akun"><h3><a href="/alatku/jurnal-umum.html" data-stat="unggul-akun">Jurnal umum</a></h3><p>Catat transaksi, lalu laba rugi dan neracanya jadi sendiri.</p><div class="gbr" aria-hidden="true"><div class="buku"><p><span>Kas</span><b>4.350.000</b><b></b></p><p class="k"><span>Pendapatan jasa</span><b></b><b>4.350.000</b></p><p><span>Beban gaji</span><b>3.000.000</b><b></b></p><p class="k"><span>Kas</span><b></b><b>3.000.000</b></p><p class="tot"><span>Laba bersih</span><b></b><b>1.350.000</b></p></div></div></li>
+<li class="kotak uk-komik"><h3><a href="/baca/buat-komik/" data-stat="unggul-buatkomik">Buat komik</a></h3><p>Pilih tokoh dan latarnya, ketik dialognya, lalu bagikan.</p><ul><li><a href="/baca/komik/" data-stat="unggul-komik">Baca komik</a></li><li><a href="/baca/flipbook/" data-stat="unggul-flipbook">PDF jadi flipbook</a></li></ul><div class="gbr" aria-hidden="true"><img src="{G}baca-studio.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></div></li>
 <li class="kotak uk-krama"><h3><a href="/alatku/kamus-krama.html" data-stat="unggul-krama">Kamus Jawa krama</a></h3><p>Dari ngoko sampai krama inggil, plus latihan soalnya.</p><div class="gbr" aria-hidden="true"><b>mangan</b><b>nedha</b><b>dhahar</b></div><ul><li><a href="/alatku/teks-mc.html" data-stat="unggul-mc">Teks MC</a></li><li><a href="/alatku/teks-pidato.html" data-stat="unggul-pidato">Teks pidato</a></li></ul></li>
 """
     return {re.search(r'uk-\w+', x)[0]: x for x in semua.strip().split('\n')}
@@ -477,7 +517,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:60]
 TANDAI = set(TERBARU[:40])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00'}
+LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'komik': '2026-12-27T09:00+08:00'}
 
 
 def warna(u):
@@ -637,6 +677,21 @@ def panel_desainku():
   </div>"""
 
 
+def panel_baca():
+    taut = [('/baca/dongeng-sebelum-tidur/', 'Dongeng sebelum tidur', 'tidur'), ('/baca/cerita-rakyat/', 'Cerita rakyat', 'rakyat'), ('/baca/komik/', 'Komik', 'komik'), ('/baca/tes-kecepatan/', 'Tes kecepatan membaca', 'kpm'), ('/baca/jurnal/', 'Jurnal membaca', 'jurnal')]
+    li = ''.join(f'<li><a href="{u}" data-stat="baca-{k}">{e(t)}</a></li>' for u, t, k in taut)
+    return f"""<div class="rb">
+    <div class="rb-teks">
+      <h3><a href="/baca/" data-stat="unggul-baca">Ruang Baca</a></h3>
+      <p>{_bc['cerita']} cerita rakyat dan dongeng yang bisa dibacakan dengan suara, komik, dan pembaca untuk EPUB atau PDF milikmu.</p>
+      <div class="ev-tombol"><a class="tombol" href="/baca/cerita/" data-stat="baca-cerita">Pilih cerita</a><a class="tombol garis" href="/baca/pembaca/" data-stat="baca-pembaca">Buka buku sendiri</a></div>
+      <ul class="cp-taut" aria-label="Bacaan lainnya">{li}</ul>
+    </div>
+    <a class="rb-komik" href="/baca/komik/oyen-kucing-oren/" data-stat="unggul-oyen" aria-label="Baca komik Oyen, Kucing Oren"><img src="/aset/unggulan/baca-oyen.webp" alt="Komik Oyen: Ibu melarang Oyen menyentuh ikan goreng, tetapi Oyen langsung menggigitnya." width="1000" height="1000" loading="lazy" decoding="async"></a>
+    <ul class="rb-rak" aria-label="Cerita di rak">{punggung()}</ul>
+  </div>"""
+
+
 def peluncur():
     o = ''
     for k, x in PELUNCUR:
@@ -695,7 +750,7 @@ def direktori():
 
 
 # enam kotak di halaman depan; yang pertama hanya tampil menjelang tahun baru, setelah itu digantikan kotak ketujuh
-SOROTAN = ['uk-mundur', 'uk-ucapan', 'uk-snbt', 'uk-hapus', 'uk-kasir', 'uk-ljk', 'uk-stiker']
+SOROTAN = ['uk-mundur', 'uk-ucapan', 'uk-komik', 'uk-snbt', 'uk-hapus', 'uk-kasir', 'uk-ljk']
 
 
 def sorotan():
@@ -719,6 +774,17 @@ STAT = """<script>(function () { try { if (location.hostname === 'urusanku.id' &
 PRA = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>'
 
 
+RAK, RAK_DIPAKAI = '', re.compile(r'urusanku\.id/(aplikasi/|buku-cerita/)?"')
+
+
+def rak_css():
+    """Motif kain untuk punggung buku. Berkas terpisah, hanya dimuat halaman yang menampilkan rak."""
+    sys.path.insert(0, os.path.join(AKAR_HUB, '_src', 'baca'))
+    import kain
+    pakai = {k for _, _, k, _ in RAK_BUKU}
+    return '\n'.join(b for b in kain.css().split('\n') if re.match(r'\.k-([a-z]+)', b) and re.match(r'\.k-([a-z]+)', b)[1] in pakai) + '\n'
+
+
 def kepala(judul, desk, kanonik, v_css, tambahan=''):
     return f"""<!doctype html>
 <html lang="id">
@@ -735,7 +801,7 @@ def kepala(judul, desk, kanonik, v_css, tambahan=''):
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/aset/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/aset/hub.css?v={v_css}">
-<script>if (Date.now() - Date.parse('{ALAT[TERBARU[0]]['lahir']}') > 6048e5) document.documentElement.classList.add('tanpa-baru');</script>
+{RAK if RAK_DIPAKAI.search(kanonik) else ''}<script>if (Date.now() - Date.parse('{ALAT[TERBARU[0]]['lahir']}') > 6048e5) document.documentElement.classList.add('tanpa-baru');</script>
 {UMUR}
 {tambahan}</head>"""
 
@@ -784,7 +850,7 @@ def ld(o):
 def halaman_induk(v):
     judul = 'Urusanku: Aplikasi Web Gratis untuk PDF, Surat, CV, Gaji, dan CPNS'
     desk = ('Aplikasi web gratis: desain grafis, edit video, kompres PDF, surat dan CV, '
-            'hitung gaji dan pajak, simulasi CAT CPNS, psikotes, dan ratusan alat lain. Tanpa daftar.')
+            'hitung gaji dan pajak, simulasi CAT CPNS, psikotes, cerita dan komik. Tanpa daftar.')
     data = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', '@id': DASAR + '/#situs', 'url': DASAR + '/', 'name': 'Urusanku', 'alternateName': ['urusanku.id', 'Aplikasi web gratis berbahasa Indonesia'],
          'inLanguage': 'id', 'creator': {'@type': 'Person', 'name': 'Rahmat Ridhatullah'}},
@@ -803,6 +869,7 @@ def halaman_induk(v):
   {panel_video()}
   {panel_desainku()}
   {panel_cpns()}
+  {panel_baca()}
 </section>
 {bagian_baru()}
 <section class="bagian" data-aplikasi aria-labelledby="apl-judul">
@@ -869,7 +936,7 @@ def halaman_baru(v):
 
 
 def halaman_aplikasi(v):
-    judul, desk = 'Sebelas Aplikasi Gratis di Urusanku', 'Alatku, Desainku, Suratku, CVku, PasFotoku, Hitungku, Bendaharaku, SiapCPNS, Psikotesku, Pangkatku, dan Tanahku. Semua gratis dan tanpa daftar.'
+    judul, desk = 'Dua Belas Aplikasi Gratis di Urusanku', 'Alatku, Desainku, Ruang Baca, Suratku, CVku, PasFotoku, Hitungku, Bendaharaku, SiapCPNS, Psikotesku, Pangkatku, dan Tanahku. Gratis dan tanpa daftar.'
     isi = f"""{isian(v['indeks'], True)}
 <div class="kepala-urusan n0"><div class="ku-teks"><h1>Semua aplikasi</h1><p>Setiap aplikasi bisa dipasang di HP: buka aplikasinya, lalu pilih Tambahkan ke layar utama.</p></div></div>
 {papan()}"""
@@ -878,8 +945,8 @@ def halaman_aplikasi(v):
 
 def halaman_404(v):
     alih = """<script>(function () {
-  var APL = ['alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku'];
-  var ALIAS = {'siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video'};
+  var APL = ['alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca'];
+  var ALIAS = {'siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }
@@ -936,12 +1003,12 @@ def halaman_pendek(k):
 
 # supaya seluruh situs bisa dipasang sebagai satu aplikasi
 MANIFES = {
-    'id': '/', 'name': 'Urusanku', 'short_name': 'Urusanku', 'description': 'Ratusan alat gratis: PDF, foto, video, desain, surat, gaji, dan CPNS.', 'lang': 'id',
+    'id': '/', 'name': 'Urusanku', 'short_name': 'Urusanku', 'description': 'Ratusan alat gratis: PDF, foto, video, desain, surat, bacaan, gaji, dan CPNS.', 'lang': 'id',
     'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#ffffff', 'theme_color': '#ffffff',
     'icons': [{'src': '/ikon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/ikon-512.png', 'sizes': '512x512', 'type': 'image/png'},
               {'src': '/ikon-512-tepi.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
     'shortcuts': [{'name': n, 'url': u, 'icons': [{'src': g, 'sizes': 'any', 'type': 'image/svg+xml'}]} for n, u, g in
-                  [('Editor video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg'), ('Desainku', '/alatku/desainku.html', '/alatku/assets/ikon-desainku.svg'), ('Kompres PDF', '/alatku/kompres-pdf.html', '/alatku/assets/favicon.svg')]],
+                  [('Editor video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg'), ('Desainku', '/alatku/desainku.html', '/alatku/assets/ikon-desainku.svg'), ('Ruang Baca', '/baca/', '/baca/favicon.svg'), ('Kompres PDF', '/alatku/kompres-pdf.html', '/alatku/assets/favicon.svg')]],
 }
 
 
@@ -953,6 +1020,9 @@ def main():
     # nama dan ikon semua alat, dibaca halaman depan hanya bila ada riwayat "Terakhir dibuka"
     with open('aset/katalog.json', 'w', encoding='utf-8') as f:
         json.dump({x['u']: [x['n'], x['i'], *x['ur']['warna']] for x in ALAT.values()}, f, ensure_ascii=False, separators=(',', ':'))
+    global RAK
+    open('aset/rak.css', 'w', encoding='utf-8').write(rak_css())
+    RAK = f'<link rel="stylesheet" href="/aset/rak.css?v={sidik("aset/rak.css")}">\n'
     v = {'css': sidik('aset/hub.css'), 'js': sidik('aset/hub.js'), 'indeks': sidik('cari.json'),
          'og': sidik('og.png') if os.path.exists('og.png') else '1'}
     open('index.html', 'w', encoding='utf-8').write(halaman_induk(v))
@@ -971,7 +1041,7 @@ def main():
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{DASAR}/{k}</loc><lastmod>{hari}</lastmod></url>\n' for k in [''] + [u['slug'] + '/' for u in U.URUSAN] + ['aplikasi/']) + '</urlset>\n')
-    peta = [f'{DASAR}/sitemap.xml'] + [f'{DASAR}/{k}/sitemap.xml' for k in ['alatku', 'hitungku', 'siapcpns', 'cvku', 'pasfotoku', 'suratku', 'psikotesku', 'tanahku', 'pangkatku', 'bendaharaku']]
+    peta = [f'{DASAR}/sitemap.xml'] + [f'{DASAR}/{k}/sitemap.xml' for k in ['alatku', 'hitungku', 'siapcpns', 'cvku', 'pasfotoku', 'suratku', 'psikotesku', 'tanahku', 'pangkatku', 'bendaharaku', 'baca']]
     open('robots.txt', 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\n' + ''.join(f'Sitemap: {u}\n' for u in peta))
     print(f"{len(indeks['h'])} halaman di indeks ({os.path.getsize('cari.json')} byte); css {v['css']}, js {v['js']}, indeks {v['indeks']}")
 
