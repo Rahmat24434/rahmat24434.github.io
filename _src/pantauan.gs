@@ -468,6 +468,18 @@ function alamat_(j) {
 
 /* ---------- GoatCounter ---------- */
 
+/** Nomor semua halaman dan kejadian di GoatCounter. Yang sudah dikenal disimpan enam jam, jadi berikutnya cukup meminta yang baru. */
+function nomorHalaman_(ambil) {
+  var c = CacheService.getScriptCache(), nomor = (c.get('gcnomor') || '').split(',').filter(Boolean), lagi = true, putaran = 0;
+  while (lagi && putaran++ < 60) {
+    var r = ambil(['paths?limit=200' + (nomor.length ? '&after=' + nomor[nomor.length - 1] : '')])[0];
+    (r.paths || []).forEach(function (p) { nomor.push(String(p.id)); });
+    lagi = r.more && r.paths && r.paths.length > 0;
+  }
+  c.put('gcnomor', nomor.join(','), 21600);
+  return nomor;
+}
+
 function kunjungan_(hari, segar) {
   var token = PropertiesService.getScriptProperties().getProperty('gc_token');
   if (!token) return { ada: false };
@@ -494,13 +506,17 @@ function kunjungan_(hari, segar) {
     });
   };
   var a = ambil(['stats/total?' + rentang, 'stats/total?' + lalu, 'stats/hits?limit=100&daily=true&' + rentang, 'stats/toprefs?limit=30&' + rentang]);
-  var hits = a[2].hits || [], lagi = a[2].more, putaran = 0;
-  while (lagi && putaran++ < 7) {
-    var keluarkan = hits.map(function (h) { return 'exclude_paths=' + h.path_id; }).join('&');
-    var b = ambil(['stats/hits?limit=100&daily=true&' + rentang + '&' + keluarkan])[0];
-    if (!b.hits || !b.hits.length) break;
-    hits = hits.concat(b.hits);
-    lagi = b.more;
+  // GoatCounter memberi paling banyak 100 halaman sekali minta, dan Apps Script membatasi panjang alamat 2 KB.
+  // Sisanya diminta per 100 nomor halaman, jadi tetap jalan berapa pun jumlah alatnya.
+  var hits = a[2].hits || [], lagi = false;
+  if (a[2].more) {
+    var sudah = {}, sisa, urls = [], n0;
+    hits.forEach(function (h) { sudah[h.path_id] = 1; });
+    sisa = nomorHalaman_(ambil).filter(function (n) { return !sudah[n]; });
+    for (n0 = 0; n0 < sisa.length; n0 += 100) urls.push('stats/hits?limit=100&daily=true&' + rentang + '&include_paths=' + sisa.slice(n0, n0 + 100).join(','));
+    lagi = urls.length > 80;
+    for (n0 = 0; n0 < urls.length && n0 < 80; n0 += 4) ambil(urls.slice(n0, n0 + 4)).forEach(function (r) { hits = hits.concat(r.hits || []); });
+    hits.sort(function (x, y) { return y.count - x.count; });
   }
   var d = ambil(['stats/locations?limit=12&' + rentang, 'stats/systems?limit=10&' + rentang, 'stats/browsers?limit=10&' + rentang, 'stats/sizes?' + rentang]);
 
