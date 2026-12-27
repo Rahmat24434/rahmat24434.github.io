@@ -712,9 +712,9 @@ main { max-width: 1320px; margin: 0 auto; }
 .ubin .kotak h3 a::after { border-radius: 28px; }
 .ubin .kotak > p { max-width: 34ch; font-size: 1rem; }
 .ubin .kotak .gbr { width: 100%; margin-top: auto; }
-.ubin.enam > li:nth-child(n + 7) { display: none; }
+.ubin.sembilan > li:nth-child(n + 10) { display: none; }
 .ubin .kotak > ul { order: 9; }
-.ubin .uk-ljk > ul, .ubin .uk-snbt > ul, .ubin .uk-kartu > ul, .ubin .uk-drum > ul, .ubin .uk-ucapan > ul { order: 0; }
+.ubin .uk-tas > ul, .ubin .uk-iuran > ul, .ubin .uk-ljk > ul, .ubin .uk-snbt > ul, .ubin .uk-kartu > ul, .ubin .uk-drum > ul, .ubin .uk-ucapan > ul { order: 0; }
 
 .ubin .uk-mundur h3 { max-width: 8em; font-size: 1.5rem; }
 .ubin .uk-mundur .hitung { display: flex; gap: 14px; width: auto; }
@@ -904,3 +904,34 @@ main { max-width: 1320px; margin: 0 auto; }
 .uk-buku .gbr img { position: absolute; bottom: -84px; left: 50%; width: 168px; height: auto; border-radius: 6px; box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.55); }
 .uk-buku .gbr img:first-child { margin-left: -14px; transform: rotate(7deg); }
 .uk-buku .gbr img:last-child { margin-left: -140px; transform: rotate(-5deg); }
+
+/* jendela hujan, iuran warga, pemilihan ketua, tas persalinan */
+.uk-hujan { --lat: #10203d; --hrf: #eef4ff; }
+.ubin .uk-hujan .gbr { margin: auto -10px -24px; padding: 6px 0 0; }
+.uk-hujan svg { display: block; width: 100%; height: auto; fill: none; stroke: none; }
+.uk-hujan .tetes { animation: tetes-hujan 0.9s linear infinite; }
+@keyframes tetes-hujan { from { transform: translate(9px, -75px); } to { transform: translate(-9px, 75px); } }
+.uk-iuran { --lat: #bfe2ff; --hrf: #0a2540; --cip: rgba(10, 37, 64, 0.1); }
+.ubin .uk-iuran .gbr { margin-bottom: -4px; padding: 12px 0 0; }
+.uk-iuran .petak { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 30px); gap: 6px; align-items: center; padding: 14px 16px 16px; border-radius: 16px; background: #fff; font-size: 0.95rem; font-weight: 600; }
+.uk-iuran .petak i { font-style: normal; font-weight: 600; text-align: center; color: #41597a; font-size: 0.85rem; }
+.uk-iuran .petak b { height: 27px; border-radius: 7px; background: #17803d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat; }
+.uk-iuran .petak .k { background: none; border: 2px dashed #d0521b; }
+.uk-pilih { --lat: #c4313b; --hrf: #fff; }
+.ubin .uk-pilih .gbr { margin: auto 0 -26px; padding: 14px 0 0; }
+.uk-pilih .surat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 14px 14px 30px; border-radius: 10px 10px 0 0; background: #fff; color: #1b1d28; transform: rotate(-2deg) translateY(4px); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.uk-pilih:hover .surat { transform: rotate(0) translateY(0); }
+.uk-pilih .surat div { position: relative; display: grid; justify-items: center; gap: 7px; padding: 10px 6px 14px; border: 1.5px solid #1b1d28; }
+.uk-pilih .surat b { font-size: 1.35rem; line-height: 1; }
+.uk-pilih .surat i { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; color: #fff; font-style: normal; font-weight: 700; font-size: 1.2rem; }
+.uk-pilih .surat s { width: 72%; height: 6px; border-radius: 3px; background: #d5d8e2; }
+.uk-pilih .surat s + s { width: 48%; }
+.uk-pilih .ya::after { content: ''; position: absolute; left: 57%; top: 43%; width: 17px; height: 15px; border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%; background: #7a1219; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #c9cdd8; }
+.uk-tas { --lat: #ffe1cf; --hrf: #3d1507; --cip: rgba(61, 21, 7, 0.09); }
+.ubin .uk-tas .gbr { margin: auto 0 -26px; padding: 14px 0 0; }
+.uk-tas .kertas { padding: 18px 20px 30px; border-radius: 14px 14px 0 0; background: #fff; color: #2c2320; transform: rotate(1.6deg) translateY(6px); }
+.uk-tas .kertas p { display: flex; align-items: center; gap: 11px; margin: 0; padding: 7px 0; border-bottom: 1px solid #ecdfd8; font-weight: 600; }
+.uk-tas .kertas p::before { content: ''; flex: none; width: 19px; height: 19px; border: 2px solid #a8431f; border-radius: 5px; }
+.uk-tas .kertas .s::before { background: #a8431f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l5 5 9-11'/%3E%3C/svg%3E") center/15px no-repeat; }
+.uk-tas .kertas b { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .uk-hujan .tetes { animation: none; } }

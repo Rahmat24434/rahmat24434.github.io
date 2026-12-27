@@ -430,6 +430,36 @@ def roda():
     return f'<svg viewBox="-172 -160 332 320"><g class="putar">{d}<circle r="150" fill="none" stroke="#fff" stroke-width="7"/></g><circle r="27" fill="#fff"/><circle r="9" fill="#2b1d00"/><path d="M-172 -17v34l34-17z" fill="#2b1d00" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>'
 
 
+def jendela_hujan():
+    """Kucing duduk di ambang jendela saat hujan malam. Hujannya digerakkan CSS."""
+    import random
+    r = random.Random(11)
+    lampu = ''.join(f'<circle cx="{r.randint(34, 266)}" cy="{r.randint(62, 132)}" r="{r.choice([5, 7, 9, 12])}" fill="{r.choice(["#ffb65c", "#ff8f6b", "#8fd0ff", "#ffd98a"])}" opacity="{r.choice([".28", ".4", ".5"])}"/>' for _ in range(22))
+    garis = lambda: ''.join(f'M{r.randint(26, 272)} {r.randint(-150, 140)}l-3 {r.randint(11, 20)}' for _ in range(74))
+    tetes = ''.join(f'<ellipse cx="{r.randint(34, 266)}" cy="{r.randint(18, 128)}" rx="1.7" ry="2.4" fill="#dcebff" opacity=".7"/>' for _ in range(20))
+    return ('<svg viewBox="0 0 300 186"><defs><linearGradient id="jh-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1730"/><stop offset="1" stop-color="#33527f"/></linearGradient><clipPath id="jh-k"><path d="M30 10h114v132H30zM156 10h114v132H156z"/></clipPath></defs>'
+            '<rect x="20" width="260" height="152" rx="6" fill="#f3e4cf"/><g clip-path="url(#jh-k)"><path d="M30 10h240v132H30z" fill="url(#jh-l)"/>'
+            '<path d="M30 142V104h22V88h20v26h16V76h26v38h18V98h28v22h14V84h22v24h20V92h26v18h28v32z" fill="#0b1426" opacity=".75"/>' + lampu
+            + f'<g class="tetes" stroke="#cfe2ff" stroke-width="1.5" stroke-linecap="round" opacity=".62"><path d="{garis()}"/></g>' + tetes + '</g>'
+            '<rect x="6" y="148" width="288" height="15" rx="4" fill="#d99a58"/><rect x="14" y="163" width="272" height="7" fill="#a96d33"/>'
+            '<path d="M54 122h30v19a7 7 0 0 1-7 7H61a7 7 0 0 1-7-7z" fill="#fff"/><path d="M84 127h5a6 6 0 0 1 0 12h-5" fill="none" stroke="#fff" stroke-width="4"/><path d="M63 115c-4-6 4-8 0-15M74 115c-4-6 4-8 0-15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>'
+            '<path d="M225 145c22 1 30 10 27 22-2 8-11 8-12 1" fill="none" stroke="#f08a32" stroke-width="10" stroke-linecap="round"/><path d="M180 150c-7-31 5-57 26-57s33 26 26 57z" fill="#f08a32"/>'
+            '<path d="M188 74l-4-22 17 10M224 74l4-22-17 10" fill="#f08a32"/><circle cx="206" cy="80" r="22" fill="#f08a32"/>'
+            '<path d="M206 60v11M197 62l1 9M215 62l-1 9M192 112q14 7 28 0M189 126q17 8 34 0" fill="none" stroke="#c4611a" stroke-width="4" stroke-linecap="round"/></svg>')
+
+
+def petak_iuran():
+    """Contoh lima bulan iuran empat rumah. Angka 0 berarti belum bayar."""
+    b = [('Pak Suryadi', '11111'), ('Bu Ratna', '11101'), ('Pak Joko', '11111'), ('Bu Wulan', '10110')]
+    kepala = '<span></span>' + ''.join(f'<i>{x}</i>' for x in ('Jan', 'Feb', 'Mar', 'Apr', 'Mei'))
+    return '<div class="petak">' + kepala + ''.join(f'<span>{n}</span>' + ''.join('<b></b>' if c == '1' else '<b class="k"></b>' for c in p) for n, p in b) + '</div>'
+
+
+def surat_suara():
+    """Tiga calon, nomor dua sudah dicoblos."""
+    return '<div class="surat">' + ''.join(f'<div{" class=ya" if n == 2 else ""}><b>{n}</b><i style="background:{w}">{i}</i><s></s><s></s></div>' for n, i, w in ((1, 'AP', '#1f5cd6'), (2, 'BP', '#0f7a5c'), (3, 'CL', '#8a5a00'))) + '</div>'
+
+
 def _ubin():
     """Kotak bergambar, masing-masing memperlihatkan hasil alatnya. Kunci: kelas uk-nya."""
     G = '/aset/unggulan/'
@@ -459,6 +489,10 @@ def _ubin():
 <li class="kotak uk-akun"><h3><a href="/alatku/jurnal-umum.html" data-stat="unggul-akun">Jurnal umum</a></h3><p>Catat transaksi, lalu laba rugi dan neracanya jadi sendiri.</p><div class="gbr" aria-hidden="true"><div class="buku"><p><span>Kas</span><b>4.350.000</b><b></b></p><p class="k"><span>Pendapatan jasa</span><b></b><b>4.350.000</b></p><p><span>Beban gaji</span><b>3.000.000</b><b></b></p><p class="k"><span>Kas</span><b></b><b>3.000.000</b></p><p class="tot"><span>Laba bersih</span><b></b><b>1.350.000</b></p></div></div></li>
 <li class="kotak uk-komik"><h3><a href="/baca/buat-komik/" data-stat="unggul-buatkomik">Buat komik</a></h3><p>Pilih tokoh dan latarnya, ketik dialognya, lalu bagikan.</p><ul><li><a href="/baca/komik/" data-stat="unggul-komik">Baca komik</a></li><li><a href="/baca/flipbook/" data-stat="unggul-flipbook">PDF jadi flipbook</a></li></ul><div class="gbr" aria-hidden="true"><img src="{G}baca-studio.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></div></li>
 <li class="kotak uk-buku"><h3><a href="/alatku/buku-ramadan.html" data-stat="unggul-buku-ramadan">Buku kegiatan Ramadan</a></h3><p>Catatan puasa, salat, tadarus, dan ceramah untuk TK sampai SMA. Nama siswa sudah tercetak.</p><div class="gbr" aria-hidden="true"><img src="{G}buku-ramadan-2.webp" alt="" width="460" height="650" loading="lazy" decoding="async"><img src="{G}buku-ramadan.webp" alt="" width="460" height="650" loading="lazy" decoding="async"></div></li>
+<li class="kotak uk-hujan"><h3><a href="/alatku/suara-hujan.html" data-stat="unggul-hujan">Suara hujan</a></h3><p>Hujan, ombak, dan kipas angin untuk tidur atau belajar. Tidak putus dan bisa mati sendiri.</p><div class="gbr" aria-hidden="true">{jendela_hujan()}</div></li>
+<li class="kotak uk-iuran"><h3><a href="/alatku/iuran-warga.html" data-stat="unggul-iuran">Iuran warga</a></h3><p>Siapa yang belum bayar langsung kelihatan, lalu salin tagihannya ke WhatsApp.</p><ul><li><a href="/alatku/kas-kelas.html" data-stat="unggul-kas">Kas kelas</a></li><li><a href="/alatku/jadwal-ronda.html" data-stat="unggul-ronda">Jadwal ronda</a></li></ul><div class="gbr" aria-hidden="true">{petak_iuran()}</div></li>
+<li class="kotak uk-pilih"><h3><a href="/alatku/pemilihan-ketua.html" data-stat="unggul-pilih">Pemilihan ketua</a></h3><p>Bilik suara rahasia di satu laptop untuk OSIS, kelas, dan RT.</p><div class="gbr" aria-hidden="true">{surat_suara()}</div></li>
+<li class="kotak uk-tas"><h3><a href="/alatku/tas-persalinan.html" data-stat="unggul-tas">Tas persalinan</a></h3><p>Jumlah barangnya mengikuti lama menginap. Centang sambil berkemas.</p><ul><li><a href="/alatku/barang-bawaan-mudik.html" data-stat="unggul-mudik">Mudik</a></li><li><a href="/alatku/barang-bawaan-umrah.html" data-stat="unggul-umrah">Umrah</a></li><li><a href="/alatku/tas-siaga-bencana.html" data-stat="unggul-siaga">Siaga bencana</a></li></ul><div class="gbr" aria-hidden="true"><div class="kertas"><p class="s">KTP, KK, dan buku KIA</p><p class="s">Baju bayi <b>6</b></p><p>Popok baru lahir <b>24</b></p><p>Kain bedong <b>6</b></p></div></div></li>
 <li class="kotak uk-krama"><h3><a href="/alatku/kamus-krama.html" data-stat="unggul-krama">Kamus Jawa krama</a></h3><p>Dari ngoko sampai krama inggil, plus latihan soalnya.</p><div class="gbr" aria-hidden="true"><b>mangan</b><b>nedha</b><b>dhahar</b></div><ul><li><a href="/alatku/teks-mc.html" data-stat="unggul-mc">Teks MC</a></li><li><a href="/alatku/teks-pidato.html" data-stat="unggul-pidato">Teks pidato</a></li></ul></li>
 """
     return {re.search(r'uk-\w+', x)[0]: x for x in semua.strip().split('\n')}
@@ -560,9 +594,9 @@ catat_lahir()
 JUMLAH_SEMUA = len(ALAT)
 _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
-TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:60]
-TANDAI = set(TERBARU[:40])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T12:40+08:00'}
+TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:100]
+TANDAI = set(TERBARU[:80])  # yang diberi tanda "Baru" di daftar kategori
+LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00'}
 
 
 def warna(u):
@@ -848,16 +882,16 @@ def direktori():
 </section>"""
 
 
-# enam kotak tampil di halaman depan; tiga di antaranya bergantian menurut musim (bulan dan tanggal)
+# sembilan kotak tampil di halaman depan; yang pertama bergantian menurut musim (bulan dan tanggal)
 MUSIM = {'uk-mundur': '1201-0102', 'uk-buku': '0103-0310', 'uk-ljk': '0311-1130'}
-SOROTAN = ['uk-mundur', 'uk-buku', 'uk-ucapan', 'uk-komik', 'uk-snbt', 'uk-hapus', 'uk-kasir', 'uk-ljk']
+SOROTAN = ['uk-mundur', 'uk-buku', 'uk-ljk', 'uk-ucapan', 'uk-komik', 'uk-hujan', 'uk-iuran', 'uk-kasir', 'uk-snbt', 'uk-hapus', 'uk-pilih']
 
 
 def sorotan():
     li = '\n    '.join(UBIN[k].replace('<li ', f'<li data-musim="{MUSIM[k]}" ', 1) if k in MUSIM else UBIN[k] for k in SOROTAN)
     return f"""<section class="bagian" aria-labelledby="sorot-judul">
   <div class="judul"><h2 id="sorot-judul">Coba juga</h2></div>
-  <ul class="ubin enam">
+  <ul class="ubin sembilan">
     {li}
   </ul>
 </section>

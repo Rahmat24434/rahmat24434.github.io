@@ -1,4 +1,4 @@
-"""Isi dasbor urusanku.id: 17 kategori, kelompok di dalamnya, dan keterangan halaman dari sembilan aplikasi selain Alatku.
+"""Isi dasbor urusanku.id: 21 kategori, kelompok di dalamnya, dan keterangan halaman dari sembilan aplikasi selain Alatku.
 
 Alat Alatku tidak ditulis di sini. Nama, keterangan, dan ikonnya diambil build.py dari kartu di beranda Alatku;
 di berkas ini cukup id-nya. Alat Alatku yang belum tercantum otomatis masuk ke kelompok cadangan (CADANGAN) sesuai
@@ -459,7 +459,7 @@ URUSAN = [
          ('Edit video', _a('edit-video perjelas-video gabung-video potong-video foto-jadi-video tambah-musik-video teks-di-video subtitle-video efek-video kecepatan-video slow-motion-video velocity-edit crop-video ubah-ukuran-video video-landscape-ke-portrait putar-video balik-video watermark-video blur-wajah-video sensor-video hapus-background-video green-screen-video stabilizer-video keyframe-video kolase-video pecah-video hapus-jeda-video hapus-suara-video')),
          ('Template video', _a('template-video jedag-jedug video-ramadan video-tahun-baru video-ulang-tahun undangan-video video-promosi video-ucapan intro-video')),
          ('Ubah dan kecilkan video', _a('kompres-video konversi-video-mp4 video-ke-mp3 video-ke-gif gif-ke-mp4 video-ke-jpg mp3-ke-mp4 rekam-video rekam-layar')),
-         ('Audio', ['cat:av'] + _a('efek-suara musik-latar pengubah-suara hapus-noise-suara')),
+         ('Audio', ['cat:av'] + _a('suara-hujan efek-suara musik-latar pengubah-suara hapus-noise-suara')),
          ('Musik', _a('kunci-gitar transpose-chord stem-gitar piano-online drum-online metronom')),
      ],
      'depan': _a('edit-video template-video perjelas-video kompres-video video-ke-mp3 transkrip-audio'),
@@ -476,11 +476,26 @@ URUSAN = [
      ],
      'depan': _a('desainku buat-presentasi buat-poster buat-undangan buat-stiker prompt-foto-ai'),
      'sorot': ['dk']},
+    {'slug': 'rumah-keluarga', 'nama': 'Rumah dan keluarga', 'ikon': 'house-heart', 'warna': ('#a8431f', '#ffb08a'),
+     'ket': 'Daftar bawaan, catatan bayi, tensi, jadwal obat, menu masakan, sampai iuran RT.',
+     'judul': 'Alat untuk Rumah: Daftar Bawaan, Bayi, Kesehatan, Iuran RT',
+     'kelompok': [
+         ('Daftar bawaan', _a('tas-persalinan perlengkapan-bayi barang-bawaan-mudik packing-list-liburan perlengkapan-naik-gunung barang-bawaan-umrah perlengkapan-kemah-pramuka perlengkapan-anak-kos tas-siaga-bencana')),
+         ('Hamil dan bayi', _a('hari-perkiraan-lahir timer-kontraksi catatan-bayi jadwal-imunisasi status-gizi-anak nama-bayi cuti-melahirkan')),
+         ('Kesehatan', _a('catatan-tensi catatan-gula-darah jadwal-minum-obat kalori-makanan jam-tidur suara-hujan')),
+         ('Dapur dan rumah', _a('menu-masakan skala-resep konversi-takaran denah-rumah biaya-bangun-rumah biaya-listrik-alat')),
+         ('RT dan lingkungan', _a('iuran-warga jadwal-ronda pemilihan-ketua kocok-arisan') + _h('suratku', 'surat-undangan/ surat-keterangan/')),
+         ('Kebiasaan dan tugas', _a('habit-tracker daftar-tugas catatan-online hari-penting')),
+     ],
+     'depan': _a('tas-persalinan catatan-tensi iuran-warga menu-masakan jadwal-minum-obat barang-bawaan-mudik'),
+     'sorot': ['uk-tas', 'uk-hujan']},
     {'slug': 'sekolah', 'nama': 'Sekolah dan guru', 'ikon': 'school', 'warna': ('#1a7a3d', '#7fdc9c'),
      'ket': 'Koreksi ulangan, bahan ajar, latihan ujian, dan lembar kerja anak.',
      'judul': 'Alat untuk Guru dan Siswa: Koreksi LJK, Latihan TKA dan UTBK',
      'kelompok': [
-         ('Untuk guru', _a('koreksi-ljk buat-ljk buat-soal modul-ajar catatan-wali-kelas jurnal-7-kebiasaan absensi-qr bel-sekolah jadwal-pelajaran jadwal-piket kartu-pelajar template-nilai-siswa template-absensi')),
+         ('Untuk guru', _a('koreksi-ljk buat-ljk buat-soal modul-ajar catatan-wali-kelas jurnal-7-kebiasaan absensi-qr bel-sekolah jadwal-pelajaran kartu-pelajar template-nilai-siswa template-absensi')),
+         ('Ujian dan nilai', _a('kartu-ujian nomor-meja-ujian nilai-ujian nilai-akhir')),
+         ('Kelas', _a('kas-kelas jadwal-piket pemilihan-ketua bagi-kelompok hari-penting')),
          ('Latihan ujian', _a('latihan-snbt latihan-tka kalkulator-snbp')),
          ('Soal matematika SD', _a('soal-matematika-kelas-1 soal-matematika-kelas-2 soal-matematika-kelas-3 soal-matematika-kelas-4 soal-matematika-kelas-5 soal-matematika-kelas-6 soal-matematika-sd tabel-perkalian game-matematika')),
          ('Belajar anak', _a('lembar-kerja-anak mewarnai-gambar menebalkan-huruf-hijaiyah belajar-membaca belajar-hiragana peta-buta game-edukasi-anak')),
@@ -504,7 +519,7 @@ URUSAN = [
      'ket': 'Kasir, pembukuan, template Excel, dan hitungan harga jual.',
      'judul': 'Aplikasi Usaha Gratis: Kasir, Pembukuan, Template Excel',
      'kelompok': [
-         ('Aplikasi', _a('kasir-gratis catatan-keuangan jurnal-umum buku-tamu nomor-antrian')),
+         ('Aplikasi', _a('kasir-gratis catatan-keuangan jurnal-umum buku-tamu nomor-antrian iuran-warga shu-koperasi')),
          ('Template Excel', ['cat:usaha']),
          ('Harga dan untung', _a('kalkulator-harga-jual hpp-makanan kalkulator-bep biaya-admin-marketplace kalkulator-roas kalkulator-ppn kalkulator-diskon')),
          ('Promosi', _a('nama-usaha link-wa')),
@@ -515,7 +530,7 @@ URUSAN = [
      'ket': 'Aturan terbaru untuk karyawan, pemilik rumah, dan bendahara.',
      'judul': 'Hitung Gaji, PPh 21, THR, dan Pajak Bendahara 2027',
      'kelompok': [
-         ('Gaji karyawan', _h('hitungku', 'kalkulator-gaji-bersih.html kalkulator-pph-21.html kalkulator-thr.html kalkulator-lembur.html kalkulator-bpjs.html kalkulator-pesangon.html ump-2027.html umk-2027.html kalkulator-spt-tahunan.html panduan-lapor-spt-coretax.html')),
+         ('Gaji karyawan', _h('hitungku', 'kalkulator-gaji-bersih.html kalkulator-pph-21.html') + _a('gaji-prorata cuti-melahirkan') + _h('hitungku', 'kalkulator-thr.html kalkulator-lembur.html kalkulator-bpjs.html kalkulator-pesangon.html ump-2027.html umk-2027.html kalkulator-spt-tahunan.html panduan-lapor-spt-coretax.html')),
          ('Rumah dan kendaraan', _h('hitungku', 'kalkulator-kpr.html kalkulator-biaya-beli-rumah.html kalkulator-pajak-kendaraan.html') + _a('simulasi-kredit-motor simulasi-kredit-mobil')),
          ('Bendahara dan perjalanan dinas', _h('bendaharaku', '- honorarium/ perjalanan-dinas/ uang-harian-perjalanan-dinas/ biaya-penginapan-perjalanan-dinas/ taksi-perjalanan-dinas/ pajak-makan-minum/ pajak-jasa-konstruksi/ ppn-bendahara/ tarif-pajak-bendahara/ kalkulator-hps/ metode-pengadaan/')),
          ('Tabungan dan investasi', _a('anggaran-gaji dana-darurat target-menabung kalkulator-cicilan simulasi-kur pelunasan-utang kalkulator-investasi kalkulator-deposito kalkulator-emas average-saham kalkulator-right-issue kalkulator-inflasi kurs-dollar split-bill')),
@@ -557,9 +572,9 @@ URUSAN = [
          ('Matematika dan sekolah', _a('kalkulator-ilmiah kalkulator-pecahan kpk-fpb kalkulator-rata-rata kalkulator-perbandingan persamaan-kuadrat kalkulator-spldv kalkulator-matriks akar-pangkat kalkulator-logaritma kalkulator-trigonometri pythagoras luas-bangun-datar volume-bangun-ruang deret-aritmetika-geometri permutasi-kombinasi bilangan-prima angka-romawi konversi-bilangan grafik-fungsi kalkulator-turunan kalkulator-integral kalkulator-limit skala-peta jarak-kecepatan-waktu')),
          ('Kuliah dan sains', _a('kalkulator-ipk nilai-akhir nilai-ut kalkulator-fisika tabel-periodik massa-molar kalkulator-molaritas penyetaraan-reaksi rumus-slovin uji-validitas tabel-statistik regresi-linear jangka-sorong mikrometer-sekrup')),
          ('Satuan dan ukuran', _a('konversi-panjang konversi-berat konversi-suhu konversi-volume konversi-luas konversi-kecepatan konversi-waktu konversi-data konversi-tekanan konversi-daya konversi-energi ukuran-kertas ukuran-sepatu ukuran-cincin')),
-         ('Bangunan dan teknik', _a('kebutuhan-keramik kebutuhan-cat kebutuhan-bata kebutuhan-beton kebutuhan-atap kebutuhan-gorden kalkulator-kubikasi berat-besi kebutuhan-pk-ac debit-air kalkulator-panel-surya kalkulator-aki kode-warna-resistor kalkulator-subnet kalkulator-cc-motor')),
-         ('Kebun dan ternak', _a('jarak-tanam kalkulator-panen-padi kalkulator-berat-sapi umur-kucing-anjing')),
-         ('Kesehatan', _a('kalkulator-bmi berat-badan-ideal kebutuhan-kalori kalori-makanan lemak-tubuh bentuk-tubuh status-gizi-anak prediksi-tinggi-anak jadwal-imunisasi hari-perkiraan-lahir kalkulator-masa-subur kalkulator-haid kebutuhan-air-minum detak-jantung-olahraga kalkulator-pace kalkulator-gfr kalkulator-tetesan-infus jam-tidur golongan-darah-anak')),
+         ('Bangunan dan teknik', _a('biaya-bangun-rumah kebutuhan-keramik kebutuhan-cat kebutuhan-bata kebutuhan-beton kebutuhan-atap kebutuhan-gorden kalkulator-kubikasi berat-besi kebutuhan-pk-ac debit-air kalkulator-panel-surya kalkulator-aki kode-warna-resistor kalkulator-subnet kalkulator-cc-motor')),
+         ('Kebun dan ternak', _a('panen-sawit kebutuhan-pupuk jarak-tanam kalkulator-panen-padi kalkulator-berat-sapi umur-kucing-anjing')),
+         ('Kesehatan', _a('catatan-tensi catatan-gula-darah kalkulator-bmi berat-badan-ideal kebutuhan-kalori kalori-makanan lemak-tubuh bentuk-tubuh status-gizi-anak prediksi-tinggi-anak jadwal-imunisasi hari-perkiraan-lahir kalkulator-masa-subur kalkulator-haid kebutuhan-air-minum detak-jantung-olahraga kalkulator-pace kalkulator-gfr kalkulator-tetesan-infus jam-tidur golongan-darah-anak')),
          ('Luas tanah', _h('tanahku', '- konversi-satuan-luas-tanah/ harga-tanah/ cara-menghitung-luas-tanah/ tumbak/ bata/ ru/ ubin/ bahu/ rante/ borong/ are/ hektare/')),
          ('Weton, shio, dan lainnya', ['cat:hit']),
      ],
@@ -569,7 +584,7 @@ URUSAN = [
      'ket': 'Kalender 2027, hitung mundur, jadwal sholat, dan doa harian.',
      'judul': 'Kalender 2027, Jadwal Sholat, Doa Harian, dan Timer Online',
      'kelompok': [
-         ('Kalender', _h('hitungku', 'kalender-2027.html') + _h('suratku', 'kalender-2027/') + _a('kalender-jawa-2027 kalender-bali-2027') + _h('hitungku', 'kalender-hijriah-2027.html kalkulator-hari-kerja.html') + _a('hitung-mundur-tahun-baru hitung-mundur tanggal-hari-ini')),
+         ('Kalender', _h('hitungku', 'kalender-2027.html') + _h('suratku', 'kalender-2027/') + _a('kalender-jawa-2027 kalender-bali-2027') + _h('hitungku', 'kalender-hijriah-2027.html kalkulator-hari-kerja.html') + _a('hari-penting hitung-mundur-tahun-baru hitung-mundur tanggal-hari-ini')),
          ('Ibadah', _h('hitungku', 'jadwal-sholat.html jadwal-imsakiyah-2027.html jam-sholat-digital-masjid.html') + ['cat:iba'] + _h('hitungku', 'kalkulator-zakat.html zakat-fitrah-fidyah-2027.html kalkulator-warisan-islam.html')),
          ('Jam dan timer', ['cat:waktu']),
      ],
@@ -616,7 +631,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+DAHULU = (_a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua kartu-ujian hari-penting barang-bawaan-mudik biaya-bangun-rumah jadwal-minum-obat daftar-tugas kas-kelas timer-kontraksi habit-tracker nilai-ujian tas-siaga-bencana kebutuhan-pupuk catatan-bayi gaji-prorata panen-sawit') + _h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
           + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))
