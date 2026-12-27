@@ -620,6 +620,15 @@ main { max-width: 1320px; margin: 0 auto; }
 .ubin .uk-alam .gbr { margin: auto -26px 4px; padding: 0; }
 .uk-alam .gbr img { display: block; width: 100%; height: auto; }
 .uk-alam ul { margin-top: 0; }
+.uk-kumpul { --lat: #123a3a; --hrf: #fff; --cip: rgba(255, 255, 255, 0.15); }
+.ubin .kotak.uk-kumpul { display: flex; }
+.ubin .kotak.uk-kumpul > ul { order: 0; }
+.ubin .kotak.uk-kumpul .gbr { position: relative; width: 100%; height: 132px; margin: auto 0 -26px; padding: 0; }
+.rahasia span { position: absolute; left: 50%; bottom: -52px; display: grid; place-items: start center; width: 112px; height: 156px; margin-left: -56px; padding-top: 20px; border-radius: 14px; background: #fff; color: #15203a; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; box-shadow: 0 8px 20px rgba(0, 18, 18, 0.36); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rahasia span:nth-child(1) { transform: translate(-86px, 12px) rotate(-11deg); }
+.rahasia span:nth-child(2) { transform: translate(86px, 12px) rotate(11deg); }
+.rahasia .beda { background: #ffd166; }
+.uk-kumpul:hover .rahasia .beda { transform: translateY(-14px); }
 .uk-kartu { --lat: #17603f; --hrf: #fff; --cip: rgba(255, 255, 255, 0.17); }
 .ubin .kotak.uk-kartu { display: flex; background: radial-gradient(120% 90% at 50% 100%, #2b8a62, transparent 72%) #17603f; }
 .ubin .kotak.uk-kartu .gbr { position: relative; width: 100%; height: 178px; margin: auto 0 -26px; padding: 0; }
