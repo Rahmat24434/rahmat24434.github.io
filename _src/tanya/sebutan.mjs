@@ -345,4 +345,15 @@ a:denah-tempat-duduk = denah tempat duduk|tempat duduk|acak tempat duduk|denah k
 a:inventaris-ruangan = inventaris|inventaris ruangan|kartu inventaris ruangan|kir|inventaris barang|label inventaris|sarana prasarana|daftar aset
 a:pengingat-dokumen = pengingat dokumen|pengingat masa berlaku|masa berlaku sim|sim habis|kapan sim habis|pengingat pajak motor|ingatkan stnk|jatuh tempo pajak|pengingat garansi|pengingat stnk
 a:catatan-meteran = catatan meteran|meteran listrik|meteran air|kapan token habis|token cepat habis|pemakaian listrik per hari|catat meteran|tagihan air|pdam
+a:main-dam = dam|main dam|checkers|draughts|game dam
+a:reversi = reversi|othello|game balik keping
+a:titik-kotak = titik dan kotak|titik kotak|dots and boxes|game titik garis
+a:perang-kapal = perang kapal|battleship|game kapal perang|tebak kapal
+a:cari-perbedaan = cari perbedaan|mencari perbedaan|perbedaan gambar|temukan perbedaan|spot the difference
+a:cari-benda = cari benda|benda tersembunyi|hidden object|mencari benda|cari barang tersembunyi
+a:rapikan-kode = rapikan kode|html formatter|xml formatter|css minify|minify|sql formatter|beautifier|rapikan html|rapikan xml|rapikan sql|format sql
+a:gradien-css = gradien|gradasi|warna gradasi|gradient css|generator gradien|background gradasi
+a:bayangan-css = box shadow|bayangan css|border radius|generator shadow
+a:meta-tag = meta tag|open graph|og image|meta description|thumbnail link|preview link|seo website
+a:jadwal-cron = cron|crontab|cron job|jadwal cron|cronjob
 `.trim().split('\n').map((b) => b.split(' = ')).map(([p, s]) => [p.trim(), s.trim()]);
