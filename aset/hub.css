@@ -735,6 +735,13 @@ main { max-width: 1320px; margin: 0 auto; }
 .ubin .uk-mundur .hitung { display: flex; gap: 14px; width: auto; }
 .ubin .hitung b { font-size: 2.7rem; }
 .ubin .hitung span { font-size: 0.92rem; }
+.uk-twibbon { --lat: #8a1c4c; --hrf: #fff; --cip: rgba(255, 255, 255, 0.17); }
+.uk-kalfoto { --lat: #cfe2ff; --hrf: #14213d; --cip: rgba(20, 33, 61, 0.09); }
+.ubin .kotak.uk-twibbon > ul, .ubin .kotak.uk-kalfoto > ul { order: 0; }
+.ubin .kotak.uk-twibbon .gbr, .ubin .kotak.uk-kalfoto .gbr { position: relative; flex: 1; width: auto; min-height: 164px; margin: 8px -24px -22px; padding: 0; overflow: hidden; }
+.uk-twibbon .gbr img, .uk-kalfoto .gbr img { position: absolute; left: 50%; top: 0; width: 100%; min-width: 340px; max-width: 440px; height: auto; transform: translateX(-50%); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.uk-twibbon .gbr img { top: auto; bottom: 10px; }
+.uk-twibbon:hover .gbr img, .uk-kalfoto:hover .gbr img { transform: translateX(-50%) translateY(-6px); }
 .ubin .uk-ucapan .gbr { height: 168px; margin: auto 0 -22px; padding: 0; display: flex; justify-content: center; align-items: flex-start; gap: 10px; overflow: visible; }
 .ubin .uk-ucapan .gbr img { flex: 0 1 98px; border-width: 4px; border-radius: 16px; }
 .ubin .uk-ucapan .gbr img:nth-child(1), .ubin .uk-ucapan .gbr img:nth-child(3) { transform: translateY(30px); }
