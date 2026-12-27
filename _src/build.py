@@ -543,7 +543,7 @@ def kartu_alatku():
     return o
 
 
-NAMA_DIRI = set('Word Excel PowerPoint Google WhatsApp Instagram TikTok YouTube Shopee Tokopedia Jawa Bali Sunda Lontara Bugis Minang Batak Toba Madura Aceh Dayak Ngaju Arab Melayu Indonesia Inggris Jepang Unix Kraepelin Hijaiyah Hiragana Ramadan Lebaran Idul Fitri '
+NAMA_DIRI = set('Korea Mandarin Asia Eropa Afrika Amerika Oseania Id Ramadhan Hangul Pancasila Proklamasi Word Excel PowerPoint Google WhatsApp Instagram TikTok YouTube Shopee Tokopedia Jawa Bali Sunda Lontara Bugis Minang Batak Toba Madura Aceh Dayak Ngaju Arab Melayu Indonesia Inggris Jepang Unix Kraepelin Hijaiyah Hiragana Ramadan Lebaran Idul Fitri '
                 'Venn Gantt Fishbone Morse Romawi Imlek Android Windows Markdown Wartegg Pancasila Merdeka Belajar Slovin Fibonacci Pythagoras Canva Photoshop Husna Hijriah Jawi H Mr Hz Shop Katakana'.split())
 
 
