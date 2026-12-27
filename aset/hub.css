@@ -779,6 +779,96 @@ main { max-width: 1320px; margin: 0 auto; }
   .loncat a { flex: none; }
   .kaki { flex-direction: column; }
 }
+/* ---------- Laci, asisten yang bentuknya dari logo: lemari biru, papan putih, dan laci kuning ---------- */
+.laci { --pd: clamp(18px, 2.4vw, 32px); position: relative; scroll-margin-top: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(16px, 2.4vw, 34px); align-items: center; padding: var(--pd); border-radius: 30px; background: #3338c9; color: #fff; }
+.laci-muka { align-self: center; width: clamp(78px, 9.5vw, 132px); }
+.laci-muka svg { display: block; width: 100%; height: auto; overflow: visible; }
+.laci-muka .kotak-laci { transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.laci.buka .kotak-laci { transform: translateY(13px); }
+.laci.mikir .kotak-laci { animation: laci-cari 0.62s ease-in-out infinite; }
+@keyframes laci-cari { 50% { transform: translateY(11px); } }
+.laci h1, .laci h2 { font-size: clamp(1.45rem, 1rem + 1.9vw, 2.25rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; text-wrap: balance; }
+.laci-ket { margin-top: 5px; color: #d9dbff; }
+.laci-isi { min-width: 0; }
+.laci form { display: flex; gap: 8px; margin-top: 16px; padding: 6px; border-radius: 18px; background: #fff; }
+.laci input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: #12152b; font: 600 1.06rem/1.3 var(--huruf); }
+.laci input::placeholder { color: #5b617c; font-weight: 500; opacity: 1; }
+.laci input:focus-visible { outline: none; }
+.laci form:focus-within { box-shadow: 0 0 0 4px #ffe14a; }
+.laci form button { flex: none; min-height: 48px; padding: 0 22px; border: 0; border-radius: 13px; background: #ffe14a; color: #12152b; font-weight: 800; cursor: pointer; }
+.laci form button:hover { background: #12152b; color: #fff; }
+.laci-cip, .laci-lanjut { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.laci-cip { margin-top: 12px; }
+.laci-cip button { min-height: 38px; padding: 0 14px; border: 1.5px solid #8488ee; border-radius: 12px; background: none; color: #fff; font-weight: 600; font-size: 0.94rem; cursor: pointer; }
+.laci-cip button:hover { background: #fff; border-color: #fff; color: #12152b; }
+.laci-kaki { margin-top: 12px; color: #d9dbff; font-size: 0.88rem; }
+.laci-ulang { position: absolute; top: calc(var(--pd) - 4px); right: var(--pd); min-height: 36px; padding: 0 13px; border: 1.5px solid #8488ee; border-radius: 11px; background: none; color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+.laci-ulang:hover { background: #fff; border-color: #fff; color: #12152b; }
+.laci-log { position: relative; max-height: clamp(260px, 100vh - 262px, 720px); max-height: clamp(260px, 100dvh - 262px, 720px); margin-top: 16px; padding: 18px clamp(14px, 1.8vw, 24px) 22px; overflow: auto; overscroll-behavior: contain; border-radius: 20px; background: var(--dasar); color: var(--tinta); scrollbar-width: thin; }
+.laci.aktif { align-items: start; }
+.laci.aktif .laci-muka { align-self: start; width: clamp(58px, 7vw, 96px); }
+.laci-ada, .laci.aktif .laci-diam { display: none; }
+.laci.aktif .laci-ada { display: inline; }
+.laci.aktif .laci-ket, .laci.aktif .laci-cip { display: none; }
+.laci.aktif h1, .laci.aktif h2 { font-size: 1.45rem; padding-right: 120px; }
+.laci-q { display: flex; justify-content: flex-end; margin: 22px 0 14px; }
+.laci-q:first-child { margin-top: 0; }
+.laci-q span { max-width: 80%; padding: 9px 15px; border-radius: 16px 16px 4px 16px; background: #ffe14a; color: #12152b; font-weight: 700; overflow-wrap: anywhere; }
+.laci-j { display: grid; gap: 11px; max-width: 760px; }
+.laci-j > p, .laci-j li { max-width: 66ch; }
+.laci-j ul:not([class]), .laci-j ol { display: grid; gap: 5px; margin: 0; padding-left: 1.35em; }
+.laci-j ol li::marker { font-weight: 800; color: var(--biru); }
+.laci-langkah { color: var(--redup); }
+.laci-alat { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 12px; border-radius: 15px; background: var(--kabut); color: var(--tinta); text-decoration: none; }
+.laci-alat:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.laci-alat > span:last-of-type { flex: 1; min-width: 0; }
+.laci-alat b { display: block; font-weight: 700; line-height: 1.3; }
+.laci-alat small { display: block; color: var(--redup); font-size: 0.9rem; line-height: 1.35; }
+.laci-alat i { flex: none; padding: 9px 17px; border-radius: 11px; background: var(--tinta); color: var(--dasar); font-style: normal; font-weight: 700; font-size: 0.95rem; }
+.laci-alat.utama { padding: 14px 16px; border: 2px solid var(--tinta); background: var(--dasar); }
+.laci-alat.utama b { font-size: 1.1rem; }
+.laci-alat.utama:hover i { background: #ffe14a; color: #12152b; }
+.laci-ikon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--w); background: color-mix(in srgb, var(--w) 13%, transparent); }
+.laci-ikon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.laci-kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 268px), 1fr)); gap: 8px; }
+.laci-juga { margin-top: 4px; color: var(--redup); font-size: 0.92rem; font-weight: 600; }
+.laci-lanjut button { min-height: 38px; padding: 7px 14px; border: 1.5px solid var(--garis); border-radius: 12px; background: none; font-weight: 600; font-size: 0.94rem; text-align: left; line-height: 1.3; cursor: pointer; }
+.laci-lanjut button:hover { border-color: var(--tinta); }
+.laci-tautan { display: flex; flex-wrap: wrap; gap: 8px 18px; font-weight: 700; }
+.laci-tautan button { padding: 0; border: 0; background: none; color: var(--biru); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; cursor: pointer; }
+.laci-tunggu { display: flex; gap: 6px; padding: 8px 2px; }
+.laci-tunggu i { width: 9px; height: 9px; border-radius: 50%; background: var(--redup); animation: laci-titik 0.9s ease-in-out infinite; }
+.laci-tunggu i:nth-of-type(2) { animation-delay: 0.15s; }
+.laci-tunggu i:nth-of-type(3) { animation-delay: 0.3s; }
+@keyframes laci-titik { 50% { transform: translateY(-5px); opacity: 0.45; } }
+@media (prefers-color-scheme: dark) { .laci-ikon { color: var(--wg); background: color-mix(in srgb, var(--wg) 16%, transparent); } }
+@media (min-width: 1000px) { .pembuka > .laci { grid-column: 1 / -1; grid-row: 2; } .pembuka > .hariini { grid-row: 1; grid-column: 2; } }
+@media (max-width: 700px) {
+  .laci { grid-template-columns: minmax(0, 1fr); border-radius: 26px; }
+  .laci-muka { position: absolute; top: 16px; right: 18px; width: 58px; }
+  .laci h1, .laci h2 { padding-right: 74px; min-height: 2.6em; }
+  .laci.aktif .laci-muka { width: 44px; top: 14px; right: auto; left: 16px; }
+  .laci.aktif h1, .laci.aktif h2 { min-height: 44px; display: flex; align-items: center; padding: 0 108px 0 56px; font-size: 1.15rem; line-height: 1.2; }
+  .laci.aktif { padding-inline: 12px; }
+  .laci-ulang { top: 18px; right: 14px; }
+  .laci.aktif { scroll-margin-top: 8px; }
+  .laci.aktif .laci-kaki { display: none; }
+  .laci form button { padding: 0 17px; }
+  .laci-cip { flex-wrap: nowrap; margin-inline: calc(var(--pd) * -1); padding-inline: var(--pd); overflow-x: auto; scrollbar-width: none; }
+  .laci-cip button { white-space: nowrap; }
+  .laci-log { max-height: clamp(240px, 100vh - 262px, 900px); max-height: clamp(240px, 100dvh - 262px, 900px); padding-inline: 13px; }
+  .laci-alat.utama { flex-wrap: wrap; }
+  .laci-alat.utama i { flex: 1 0 100%; text-align: center; }
+}
+.laci[data-penuh] { align-items: start; }
+.tanya-contoh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 26px clamp(20px, 3vw, 44px); margin-top: 40px; }
+.tanya-contoh h2 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
+.tanya-contoh ul { display: grid; gap: 2px; margin-top: 8px; padding: 0; list-style: none; }
+.tanya-contoh a { display: block; padding: 7px 0; color: var(--tinta); text-decoration-color: var(--garis); }
+.tanya-contoh a:hover { text-decoration-color: currentColor; }
+.tanya-tentang { max-width: 68ch; margin-top: 44px; }
+.tanya-tentang h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.tanya-tentang p { margin-top: 10px; color: var(--redup); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

@@ -1,0 +1,3 @@
+Logo Urusanku: huruf U yang sekaligus tanda centang, artinya urusan beres. Berkas utamanya /favicon.svg.
+penuh.svg dipakai untuk ikon iPhone (sudutnya dipotong sistem), tepi.svg untuk ikon Android yang bentuknya berubah-ubah.
+Gambar PNG dan og.png dibuat dengan: node _src/logo/gambar.cjs

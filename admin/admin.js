@@ -85,7 +85,7 @@
         tombol.disabled = false; tombol.textContent = 'Masuk'; sandi.select();
       });
     } },
-      h('img', { src: '/favicon.svg?v=2', alt: '' }),
+      h('img', { src: '/favicon.svg?v=3', alt: '' }),
       h('div', null, h('h1', { teks: 'Admin Urusanku' }), h('p', { teks: 'Pengunjung, masukan, sumbangan, dan error semua aplikasi.' })),
       h('input', { type: 'text', name: 'username', value: 'admin', autocomplete: 'username', hidden: true }),
       h('label', { class: 'isian', for: 'sandi' }, 'Kata sandi', sandi),
@@ -570,7 +570,7 @@
       pakaiRentang ? h('div', { class: 'rentang', role: 'group', 'aria-label': 'Rentang waktu' }, [[7, '7 hari'], [30, '30 hari'], [90, '90 hari']].map(function (r) { return h('button', { type: 'button', 'aria-pressed': String(S.hari === r[0]), teks: r[1], onclick: function () { if (S.hari === r[0]) return; S.hari = r[0]; muat(false); } }); })) : null,
       h('button', { class: 'tepi', id: 'segarkan', type: 'button', teks: 'Segarkan', onclick: function () { muat(true); } }));
     akar.replaceChildren(h('div', { class: 'kerangka' },
-      h('aside', { class: 'samping' }, h('a', { class: 'merek', href: '/', 'aria-label': 'Buka halaman depan Urusanku' }, h('img', { src: '/favicon.svg?v=2', alt: '' }), h('span', { teks: 'Urusanku' })), nav,
+      h('aside', { class: 'samping' }, h('a', { class: 'merek', href: '/', 'aria-label': 'Buka halaman depan Urusanku' }, h('img', { src: '/favicon.svg?v=3', alt: '' }), h('span', { teks: 'Urusanku' })), nav,
         h('div', { class: 'bawah' }, h('span', { teks: 'Data ' + kapan(o.asli.waktu) }), h('a', { href: o.asli.lembar, target: '_blank', rel: 'noopener', teks: 'Buka Google Sheet' }), h('button', { class: 'tepi', type: 'button', teks: 'Keluar', onclick: keluar }))),
       h('main', { class: 'isi' }, kepala, LIHAT[S.lihat]())));
     var aktif = nav.querySelector('[aria-current]');

@@ -12,7 +12,10 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
+from urllib.parse import quote
 
 sys.dont_write_bytecode = True
 import urusan as U
@@ -285,7 +288,7 @@ def buat_indeks():
                 r.append(2)
             baris.append(r)
     # kategori ikut bisa dicari; alamatnya langsung di akar situs
-    situs.append(['', 'Kategori', '/favicon.svg?v=2'])
+    situs.append(['', 'Kategori', '/favicon.svg?v=3'])
     for u in U.URUSAN:
         baris.append([len(situs) - 1, u['slug'] + '/', u['nama'], '', 2])
     return {'s': situs, 'h': baris}
@@ -626,18 +629,18 @@ def rel(aktif='', utama=False):
     def butir(u, ik, nama, kini, ekor='', gaya='', attr=''):
         a = ' aria-current="page"' if kini else ''
         return f'<li{gaya}{attr}><a href="{u}"{a}>{"<i class=penanda></i>" if kini else ""}{svg(ik)}<span>{nama}</span>{ekor}</a></li>'
-    atas = butir('/', 'house', 'Beranda', aktif == '/') + butir('/baru/', 'sparkles', 'Baru', aktif == 'baru', attr=' data-adabaru') + butir('/aplikasi/', 'layout-grid', 'Semua aplikasi', aktif == 'aplikasi')
+    atas = butir('/', 'house', 'Beranda', aktif == '/') + butir('/tanya/', 'message-circle-question-mark', 'Tanya Laci', aktif == 'tanya') + butir('/baru/', 'sparkles', 'Baru', aktif == 'baru', attr=' data-adabaru') + butir('/aplikasi/', 'layout-grid', 'Semua aplikasi', aktif == 'aplikasi')
     kat = ''.join(butir(f'/{u["slug"]}/', u['ikon'], e(u['nama']), aktif == u['slug'], f'<small>{u["n"]}</small>', f' style="{warna(u)}"') for u in U.URUSAN)
     return f"""<header class="rel">
-  <{t} class="merek"><a href="/"><img src="/favicon.svg?v=2" alt="" width="38" height="38">Urusanku</a></{t}>
+  <{t} class="merek"><a href="/"><img src="/favicon.svg?v=3" alt="" width="38" height="38">Urusanku</a></{t}>
   <nav class="menu" aria-label="Menu utama"><ul>{atas}</ul><ul aria-label="Kategori">{kat}</ul></nav>
   <p class="rel-kaki"><button type="button" class="pasang" data-pasang hidden>{svg('download')}<span>Pasang aplikasinya</span></button><a class="dukung" href="{SAWERIA}" rel="noopener">{svg('coffee')}<span>Dukung<i> lewat Saweria</i></span></a></p>
 </header>"""
 
 
 def bawah(aktif=''):
-    b = [('/', 'house', 'Beranda', aktif == '/', ''), ('/#kategori', 'layout-grid', 'Kategori', aktif not in ('/', 'baru', 'aplikasi', '404'), ''), ('#cari', 'search', 'Cari', False, ' data-cari'),
-         ('/baru/', 'sparkles', 'Baru', aktif == 'baru', ' data-adabaru'), (SAWERIA, 'coffee', 'Dukung', False, '')]
+    b = [('/', 'house', 'Beranda', aktif == '/', ''), ('/#kategori', 'layout-grid', 'Kategori', aktif not in ('/', 'baru', 'aplikasi', '404'), ''), ('/tanya/', 'message-circle-question-mark', 'Tanya', aktif == 'tanya', ' data-tanya'), ('#cari', 'search', 'Cari', False, ' data-cari'),
+         (SAWERIA, 'coffee', 'Dukung', False, '')]
     return '<nav class="bawah" aria-label="Menu cepat">' + ''.join(
         f'<a href="{u}"{a}{" aria-current=page" if k else ""}{" rel=noopener" if u == SAWERIA else ""}>{svg(i)}<span>{n}</span></a>' for u, i, n, k, a in b) + '</nav>'
 
@@ -955,8 +958,8 @@ def kepala(judul, desk, kanonik, v_css, tambahan=''):
 {kanonik}<meta name="author" content="Rahmat Ridhatullah">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101326" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/ikon-180.png?v=2">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-180.png?v=3">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/aset/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/aset/hub.css?v={v_css}">
@@ -981,7 +984,7 @@ def badan(aktif, isi, v, attr='', utama=False):
 </div>
 {bawah(aktif)}
 <script src="/aset/hub.js?v={v['js']}" defer></script>
-{STAT}
+{f'<script src="/aset/tanya-ui.js?v={v["ty"]}" defer></script>' if 'data-laci=' in isi else ''}{STAT}
 {PRA}
 </body>
 </html>
@@ -1006,6 +1009,53 @@ def ld(o):
     return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
 
 
+# ---------- Laci: asisten tanya jawab ----------
+MUKA_LACI = ('<svg viewBox="0 0 120 128"><rect x="20" y="112" width="16" height="14" rx="5" fill="#1c1f86"/><rect x="84" y="112" width="16" height="14" rx="5" fill="#1c1f86"/><rect x="4" y="4" width="112" height="114" rx="30" fill="#6a70ff"/>'
+             '<rect x="22" y="21" width="76" height="33" rx="16.5" fill="#fff"/><circle cx="45" cy="37.5" r="6" fill="#12152b"/><circle cx="75" cy="37.5" r="6" fill="#12152b"/>'
+             '<rect x="20" y="66" width="80" height="28" rx="10" fill="#1c1f86"/><rect x="34" y="70" width="52" height="23" rx="4" fill="#fff"/><path d="M42 77h30" stroke="#b9bdf5" stroke-width="3.4" stroke-linecap="round"/>'
+             # mulutnya memakai bentuk logo: huruf U yang juga tanda centang
+             '<g class="kotak-laci"><rect x="14" y="65" width="92" height="42" rx="14" fill="#ffe14a"/><path d="M47.5 78v3.2c0 6.2 4.2 10.2 10 10.2 4.8 0 7.7-2.3 9.3-6.5l3.6-9.4" fill="none" stroke="#12152b" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+CIP_LACI = [('File saya kebesaran', 'file saya kebesaran mau diunggah'), ('Mau melamar kerja', None), ('KTP saya hilang', None), ('Bikin undangan nikah', None), ('Ini website apa?', None)]
+
+
+def panel_laci(judul='h2', penuh=False):
+    v = json.dumps({'mesin': f"/aset/tanya.js?v={sidik('aset/tanya.js')}", 'data': f"/aset/tanya.json?v={sidik('aset/tanya.json')}", 'ikon': f"/aset/katalog.json?v={sidik('aset/katalog.json')}"}, separators=(',', ':'))
+    cip = ''.join(f'<li><button type="button"{f" data-q={chr(34)}{e(q)}{chr(34)}" if q else ""}>{e(t)}</button></li>' for t, q in CIP_LACI)
+    return f"""<section class="laci" id="tanya" aria-labelledby="laci-judul" data-laci='{v}'{' data-penuh' if penuh else ''}>
+  <div class="laci-muka" aria-hidden="true">{MUKA_LACI}</div>
+  <div class="laci-isi">
+    <{judul} id="laci-judul">{'Tanya Laci' if penuh else '<span class="laci-diam">Bingung pakai yang mana? Tanya Laci</span><span class="laci-ada">Laci</span>'}</{judul}>
+    <p class="laci-ket">Tulis kebutuhanmu seperti mengobrol. Laci mencarikan alatnya dan menjelaskan caranya.</p>
+    <div class="laci-log" role="log" aria-label="Percakapan dengan Laci" tabindex="0" hidden></div>
+    <form action="/tanya/" method="get"><label class="lompat" for="laci-q">Pertanyaanmu</label><input id="laci-q" name="q" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Mau cari alat apa?"><button type="submit">Tanya</button></form>
+    <ul class="laci-cip" aria-label="Contoh pertanyaan">{cip}</ul>
+    <p class="laci-kaki">Asisten otomatis. Pertanyaanmu dijawab di perangkatmu dan tidak dikirim ke mana pun.</p>
+  </div>
+  <button type="button" class="laci-ulang" hidden>Mulai ulang</button>
+</section>"""
+
+
+CONTOH_TANYA = [
+    ('Berkas dan foto', ['Mau ngecilin PDF buat daftar kerja', 'Foto jadi PDF gimana?', 'Hapus background foto', 'Pas foto latar merah 3x4', 'Tulisan di foto mau dijadikan teks', 'Tanda tangan di PDF']),
+    ('Kerja dan uang', ['Cari lowongan di Banjarmasin', 'Cek CV saya lolos ATS tidak', 'Gaji bersih dari 7 juta', 'THR kalau baru kerja 6 bulan', 'UMK Surabaya 2027', 'Cicilan motor 24 bulan']),
+    ('Dokumen resmi', ['KTP saya hilang', 'Syarat bikin paspor', 'Balik nama motor', 'Bikin SKCK buat apa saja syaratnya', 'Latihan ujian SIM C', 'Kode pos Mabuun']),
+    ('Sekolah dan keluarga', ['Bikin soal ujian acak', 'Soal matematika kelas 4', 'Latihan SNBT', 'Undangan ulang tahun anak', 'Dongeng sebelum tidur', 'Nama bayi perempuan']),
+    ('Hitung cepat', ['15% dari 250 ribu', 'Diskon 30% dari 199.000', '5 km berapa meter', 'Berapa hari lagi lebaran?', 'Umur kalau lahir 17 Agustus 1999', 'Jam berapa sekarang di Tokyo?']),
+    ('Tentang situs ini', ['Ini website apa?', 'Bisa apa saja?', 'Apa benar gratis?', 'Berkas saya aman?', 'Cara pasang di HP', 'Usul alat baru']),
+]
+
+
+def halaman_tanya(v):
+    judul = 'Tanya Laci: Cari Alat Gratis dengan Bahasa Sehari-hari'
+    desk = f'Tulis kebutuhanmu seperti mengobrol, misalnya "foto saya kebesaran". Laci mencarikan alat yang cocok dari {f'{JUMLAH_SEMUA:,}'.replace(',', '.')} alat gratis dan menjelaskan cara memakainya.'
+    contoh = ''.join(f'<section><h2>{e(j)}</h2><ul>' + ''.join(f'<li><a href="/tanya/?q={quote(t)}" rel="nofollow">{e(t)}</a></li>' for t in l) + '</ul></section>' for j, l in CONTOH_TANYA)
+    isi = f"""{panel_laci('h1', True)}
+<div class="tanya-contoh">{contoh}</div>
+<section class="tanya-tentang"><h2>Siapa Laci?</h2><p>Laci adalah asisten otomatis Urusanku. Tugasnya mencocokkan kalimatmu dengan alat yang ada di situs ini, menjelaskan cara memakainya, dan menjawab hitungan ringan. Laci bukan AI umum, jadi belum bisa mengobrol soal apa saja atau mengerjakan tugasmu.</p><p>Semua prosesnya berjalan di browser perangkatmu. Kalau alat yang kamu cari belum ada, Laci akan menawarkan untuk mengusulkannya ke pembuat situs, dan pesannya baru terkirim setelah kamu menekan tombol kirim.</p></section>"""
+    kn = f'<link rel="canonical" href="{DASAR}/tanya/">\n'
+    return kepala(judul, desk, kn, v['css'], og(judul, desk, '/tanya/', v) + ld({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Laci, asisten Urusanku', 'url': DASAR + '/tanya/', 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Web', 'inLanguage': 'id', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'IDR'}})) + badan('tanya', isi, v)
+
+
 def halaman_induk(v):
     judul = 'Urusanku: Aplikasi Web Gratis untuk PDF, Surat, CV, Gaji, dan CPNS'
     desk = ('Aplikasi web gratis: desain grafis, edit video, kompres PDF, surat dan CV, '
@@ -1022,6 +1072,7 @@ def halaman_induk(v):
 <div class="terakhir" data-terakhir hidden><p>Terakhir dibuka</p><ul></ul><button type="button">Hapus</button></div>
 <ul class="sering" aria-label="Sering dicari">{sering}</ul>
 </div>
+{panel_laci()}
 {hari_ini()}
 </div>
 <section class="sandingan" aria-label="Unggulan">
@@ -1109,7 +1160,7 @@ def halaman_aplikasi(v):
 def halaman_404(v):
     alih = """<script>(function () {
   var APL = ['alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim','dokumen'];
-  var ALIAS = {'urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
+  var ALIAS = {'laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }
@@ -1168,11 +1219,53 @@ def halaman_pendek(k):
 MANIFES = {
     'id': '/', 'name': 'Urusanku', 'short_name': 'Urusanku', 'description': 'Ratusan alat gratis: PDF, foto, video, desain, surat, bacaan, gaji, dan CPNS.', 'lang': 'id',
     'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#ffffff', 'theme_color': '#ffffff',
-    'icons': [{'src': '/ikon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/ikon-512.png', 'sizes': '512x512', 'type': 'image/png'},
-              {'src': '/ikon-512-tepi.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+    'icons': [{'src': '/ikon-192.png?v=3', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/ikon-512.png?v=3', 'sizes': '512x512', 'type': 'image/png'},
+              {'src': '/ikon-512-tepi.png?v=3', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
     'shortcuts': [{'name': n, 'url': u, 'icons': [{'src': g, 'sizes': 'any', 'type': 'image/svg+xml'}]} for n, u, g in
                   [('Editor video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg'), ('Desainku', '/alatku/desainku.html', '/alatku/assets/ikon-desainku.svg'), ('Ruang Baca', '/baca/', '/baca/favicon.svg'), ('Kompres PDF', '/alatku/kompres-pdf.html', '/alatku/assets/favicon.svg')]],
 }
+
+
+def data_tanya(indeks):
+    """Bahan asisten (aset/tanya.json): semua alat beserta kategori, kata kunci, dan langkah pemakaiannya, daftar daerah, dan kalender Hijriah."""
+    kata_u = {}
+    for r in indeks['h']:
+        k = indeks['s'][r[0]][0]
+        kata_u[('/' + k if k else '') + '/' + r[1]] = ' '.join(dict.fromkeys((r[2].lower() + ' ' + re.sub(r'\.html$', '', r[1]).replace('-', ' ').replace('/', ' ') + ' ' + (r[3] or '')).split())) if len(r) < 5 or r[4] != 3 else ''
+    ke = {u['slug']: i for i, u in enumerate(U.URUSAN)}
+    utama = {('/' + indeks['s'][r[0]][0] if indeks['s'][r[0]][0] else '') + '/' + r[1] for r in indeks['h'] if len(r) > 4 and r[4] in (2, 3)} | {'/' + p for u in U.URUSAN for p in u['depan']}
+    alat = []
+    BUANG_T = set('yang dan atau untuk dengan dari pada di ke ini itu apa apakah bagaimana kenapa mengapa berapa bisa bisakah tidak saya kamu mu nya ada adalah harus boleh jika kalau saat lain lainnya juga lebih cara pertanyaan umum lihat semua alat daftar isi contoh catatan memakai pakai penting sebelum sesudah kapan mana siapa supaya agar hasil hasilnya'.split())
+    for p, x in ALAT.items():
+        langkah = None
+        app, jl = p.split('/', 1)
+        berkas = os.path.join(_alatku, jl) if app == 'alatku' else os.path.join(AKAR_HUB, p, 'index.html') if app in CABANG else os.path.join(AKAR_REPO, 'situs', app, jl + 'index.html' if jl == '' or jl.endswith('/') else jl)
+        isi = open(berkas, encoding='utf-8').read() if os.path.exists(berkas) else ''
+        isi = re.sub(r'<(nav|footer|header|aside|script|style)\b.*?</\1>', ' ', isi, flags=re.S)
+        soal = ' '.join(bersih(t) for t in re.findall(r'<dt>(.*?)</dt>|<summary>(.*?)</summary>|<h2[^>]*>(.*?)</h2>|<h3[^>]*>(.*?)</h3>', isi, re.S) for t in t if t)
+        dikenal = set(re.findall(r'[a-z0-9]+', (x['n'] + ' ' + x['k'] + ' ' + kata_u.get(x['u'], '')).lower()))
+        soal = ' '.join([w for w in dict.fromkeys(re.findall(r'[a-z0-9]+', soal.lower())) if w not in dikenal and w not in BUANG_T and len(w) > 2 and not w.isdigit()][:28])
+        if app == 'alatku':
+            m = re.search(r'<ol class="how">(.*?)</ol>', isi, re.S)
+            if m:
+                langkah = [re.sub(r'\b(kotak|area|kolom|formulir|panel|tabel|daftar|pilihan|isian)( [a-z]+)? di (?:atas|bawah|samping|kiri|kanan)\b', r'\1\2', re.sub(r'\s+([.,;:])', r'\1', bersih(re.sub(r'</?(?:strong|b)>', '**', t)))) for t in re.findall(r'<li>(.*?)</li>', m[1], re.S)][:3]
+        alat.append([x['u'], x['n'], x['k'], ke[x['ur']['slug']], kata_u.get(x['u'], ''), langkah, 1 if x['u'] in utama else 0, 0, soal])
+    daerah = []
+    for pv, slug in re.findall(r'/kodepos/([a-z-]+)/((?:kabupaten|kota)-[a-z0-9-]+)/<', open(os.path.join(AKAR_HUB, 'kodepos', 'sitemap.xml'), encoding='utf-8').read()):
+        h = open(os.path.join(AKAR_HUB, 'kodepos', pv, slug, 'index.html'), encoding='utf-8').read()
+        nama = re.search(r'(Kabupaten|Kota(?: Administrasi)?) ([^<|,:]+)', bersih(re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)[1]))
+        jenis = 'Kota' if slug.startswith('kota') else 'Kabupaten'
+        if not os.path.exists(os.path.join(AKAR_REPO, 'situs', 'hitungku', f'jadwal-sholat-{slug}.html')) and slug != 'kabupaten-ogan-komering-ilir':  # di Hitungku alamatnya kabupaten-ogan-komering
+            print('daerah tanpa jadwal sholat:', slug, file=sys.stderr)
+        daerah.append([jenis, nama[2].strip(), pv])
+    hijri = json.loads(data_hari())['b']
+    sementara = os.path.join(tempfile.gettempdir(), 'tanya-alat.json')
+    with open(sementara, 'w', encoding='utf-8') as f:
+        json.dump({'alat': alat, 'kat': [[u['slug'], u['nama']] for u in U.URUSAN], 'daerah': daerah, 'hijri': hijri, 'jumlah': JUMLAH_SEMUA}, f, ensure_ascii=False, separators=(',', ':'))
+    r = subprocess.run(['node', os.path.join(AKAR_HUB, '_src', 'tanya', 'build_tanya.mjs'), sementara], capture_output=True, text=True)
+    print((r.stdout + r.stderr).strip())
+    if r.returncode:
+        raise SystemExit('asisten gagal dirakit')
 
 
 def main():
@@ -1180,17 +1273,18 @@ def main():
     indeks = buat_indeks()
     with open('cari.json', 'w', encoding='utf-8') as f:
         json.dump(indeks, f, ensure_ascii=False, separators=(',', ':'))
+    data_tanya(indeks)
     # nama dan ikon semua alat, dibaca halaman depan hanya bila ada riwayat "Terakhir dibuka"
     with open('aset/katalog.json', 'w', encoding='utf-8') as f:
         json.dump({x['u']: [x['n'], x['i'], *x['ur']['warna']] for x in ALAT.values()}, f, ensure_ascii=False, separators=(',', ':'))
     global RAK
     open('aset/rak.css', 'w', encoding='utf-8').write(rak_css())
     RAK = f'<link rel="stylesheet" href="/aset/rak.css?v={sidik("aset/rak.css")}">\n'
-    v = {'css': sidik('aset/hub.css'), 'js': sidik('aset/hub.js'), 'indeks': sidik('cari.json'),
+    v = {'css': sidik('aset/hub.css'), 'js': sidik('aset/hub.js'), 'ty': sidik('aset/tanya-ui.js'), 'indeks': sidik('cari.json'),
          'og': sidik('og.png') if os.path.exists('og.png') else '1'}
     open('index.html', 'w', encoding='utf-8').write(halaman_induk(v))
     open('404.html', 'w', encoding='utf-8').write(halaman_404(v))
-    for k, isi in [(u['slug'], halaman_kategori(u, v)) for u in U.URUSAN] + [('baru', halaman_baru(v)), ('aplikasi', halaman_aplikasi(v))]:
+    for k, isi in [(u['slug'], halaman_kategori(u, v)) for u in U.URUSAN] + [('baru', halaman_baru(v)), ('aplikasi', halaman_aplikasi(v)), ('tanya', halaman_tanya(v))]:
         os.makedirs(k, exist_ok=True)
         open(os.path.join(k, 'index.html'), 'w', encoding='utf-8').write(isi)
     with open('manifest.webmanifest', 'w', encoding='utf-8') as f:
@@ -1203,7 +1297,7 @@ def main():
     hari = datetime.date.today().isoformat()
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + ''.join(f'  <url><loc>{DASAR}/{k}</loc><lastmod>{hari}</lastmod></url>\n' for k in [''] + [u['slug'] + '/' for u in U.URUSAN] + ['aplikasi/']) + '</urlset>\n')
+        + ''.join(f'  <url><loc>{DASAR}/{k}</loc><lastmod>{hari}</lastmod></url>\n' for k in [''] + [u['slug'] + '/' for u in U.URUSAN] + ['aplikasi/', 'tanya/']) + '</urlset>\n')
     peta = [f'{DASAR}/sitemap.xml'] + [f'{DASAR}/{k}/sitemap.xml' for k in ['alatku', 'hitungku', 'siapcpns', 'cvku', 'pasfotoku', 'suratku', 'psikotesku', 'tanahku', 'pangkatku', 'bendaharaku'] + CABANG]
     open('robots.txt', 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\n' + ''.join(f'Sitemap: {u}\n' for u in peta))
     print(f"{len(indeks['h'])} halaman di indeks ({os.path.getsize('cari.json')} byte); css {v['css']}, js {v['js']}, indeks {v['indeks']}")

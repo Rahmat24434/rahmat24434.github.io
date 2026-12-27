@@ -207,6 +207,13 @@
     } else input.removeAttribute('aria-activedescendant');
   }
 
+  // kalimat panjang atau pertanyaan lebih pas dijawab asisten daripada dicocokkan per kata
+  function kalimat(q) { var n = q.trim().split(/\s+/).length; return n > 5 || n > 2 && /\?|\b(?:di ?mana|gimana|bagaimana|gmn|apa|apakah|kenapa|kapan|berapa|mau|pengen|pengin|tolong|bisa|boleh|harus|saya|aku)\b/i.test(q); }
+  function tanyaLaci(q) { input.value = ''; ukur(); tampil(''); if (w.LaciTanya) w.LaciTanya(q); else location.href = '/tanya/?q=' + encodeURIComponent(q); }
+  function barisLaci(q, n) {
+    var li = d.createElement('li'), a = d.createElement('a'), img = d.createElement('img'), lab = d.createElement('span'); li.id = 'hasil-' + n; li.className = 'h-laci'; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); a.href = '/tanya/?q=' + encodeURIComponent(q); a.tabIndex = -1; img.src = '/favicon.svg?v=3'; img.alt = ''; img.width = 26; img.height = 26; lab.className = 'h-label'; lab.textContent = 'Tanya Laci: ' + q; a.appendChild(img); a.appendChild(lab); a.addEventListener('click', function (ev) { if (ev.ctrlKey || ev.metaKey) return; ev.preventDefault(); tanyaLaci(q); }); li.appendChild(a); return li;
+  }
+
   function tampil(q) {
     var hasil = cari(q);
     terakhir = hasil;
@@ -232,13 +239,15 @@
       li.appendChild(a);
       daftar.appendChild(li);
     });
+    if (hasil.length && data && q.trim().split(/\s+/).length > 2) { var bl = barisLaci(q.trim(), hasil.length); if (kalimat(q)) daftar.insertBefore(bl, daftar.firstChild); else daftar.appendChild(bl); }
     if (hasil.length) arahkan(hasil[0].s[2], hasil[0].url, hasil[0].label);
     var adaKata = tokenAkhir.length > 0;
     daftar.hidden = !hasil.length;
     input.setAttribute('aria-expanded', hasil.length ? 'true' : 'false');
     input.removeAttribute('aria-activedescendant');
     if (adaKata && (!hasil.length || sebagian) && data) {
-      kosong.textContent = hasil.length ? 'Belum ada yang persis untuk \u201c' + q.trim() + '\u201d. Di atas yang mendekati. Kamu juga bisa ' : 'Belum ada alat untuk \u201c' + q.trim() + '\u201d. Coba kata lain, atau ';
+      kosong.textContent = hasil.length ? 'Belum ada yang persis untuk \u201c' + q.trim() + '\u201d. Di atas yang mendekati. Kamu juga bisa ' : 'Belum ada alat untuk \u201c' + q.trim() + '\u201d. Coba kata lain, ';
+      var kl = d.createElement('button'); kl.type = 'button'; kl.textContent = 'tanya Laci'; kl.addEventListener('click', function () { tanyaLaci(q.trim()); }); kosong.appendChild(kl); kosong.appendChild(d.createTextNode(', atau '));
       var minta = d.createElement('button');
       minta.type = 'button'; minta.textContent = 'minta dibuatkan';
       minta.addEventListener('click', function () { if (w.__rMasukan) w.__rMasukan('usul', 'Saya butuh alat: ' + q.trim()); });
@@ -291,13 +300,15 @@
   input.addEventListener('input', function () { ukur(); clearTimeout(tunda); tunda = setTimeout(jalankan, 60); });
   input.addEventListener('focus', ambil);
   input.addEventListener('keydown', function (ev) {
-    var n = terakhir.length;
+    var n = daftar.children.length;
     if (ev.key === 'ArrowDown' && n) { pilih = (pilih + 1) % n; tandai(); ev.preventDefault(); }
     else if (ev.key === 'ArrowUp' && n) { pilih = pilih <= 0 ? n - 1 : pilih - 1; tandai(); ev.preventDefault(); }
     else if (ev.key === 'Enter') {
       ev.preventDefault();
-      var e = terakhir[pilih >= 0 ? pilih : 0];
-      if (e) location.href = e.url;
+      var pl = pilih >= 0 ? daftar.children[pilih] : null, e = terakhir[0];
+      if (pl) pl.querySelector('a').click();
+      else if (kalimat(input.value)) tanyaLaci(input.value.trim());
+      else if (e) location.href = e.url;
       else jalankan();
     } else if (ev.key === 'Escape' && input.value) { input.value = ''; ukur(); tampil(''); ev.preventDefault(); }
   });
@@ -346,6 +357,8 @@
   // tombol / membuka pencarian, seperti di banyak aplikasi laptop
   d.addEventListener('keydown', function (ev) { if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(input|textarea|select)$/i.test(d.activeElement.tagName) && !d.activeElement.shadowRoot) keCari(ev); });
   d.querySelectorAll('[data-cari]').forEach(function (b) { b.addEventListener('click', keCari); });
+  // menu "Tanya" di halaman yang sudah memuat kotak Laci: langsung ke kolomnya
+  d.querySelectorAll('[data-tanya]').forEach(function (b) { b.addEventListener('click', function (ev) { var k = d.getElementById('laci-q'); if (!k) return; ev.preventDefault(); d.getElementById('tanya').scrollIntoView({ block: 'center' }); k.focus({ preventScroll: true }); }); });
 
   // Isi dari alamat: ?q=... di halaman utama, atau kata-kata dari alamat yang salah di halaman 404.
   var awal = '';
