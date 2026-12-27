@@ -506,7 +506,7 @@ def _ubin():
 <li class="kotak uk-iuran"><h3><a href="/alatku/iuran-warga.html" data-stat="unggul-iuran">Iuran warga</a></h3><p>Siapa yang belum bayar langsung kelihatan, lalu salin tagihannya ke WhatsApp.</p><ul><li><a href="/alatku/kas-kelas.html" data-stat="unggul-kas">Kas kelas</a></li><li><a href="/alatku/jadwal-ronda.html" data-stat="unggul-ronda">Jadwal ronda</a></li></ul><div class="gbr" aria-hidden="true">{petak_iuran()}</div></li>
 <li class="kotak uk-pilih"><h3><a href="/alatku/pemilihan-ketua.html" data-stat="unggul-pilih">Pemilihan ketua</a></h3><p>Bilik suara rahasia di satu laptop untuk OSIS, kelas, dan RT.</p><div class="gbr" aria-hidden="true">{surat_suara()}</div></li>
 <li class="kotak uk-tas"><h3><a href="/alatku/tas-persalinan.html" data-stat="unggul-tas">Tas persalinan</a></h3><p>Jumlah barangnya mengikuti lama menginap. Centang sambil berkemas.</p><ul><li><a href="/alatku/barang-bawaan-mudik.html" data-stat="unggul-mudik">Mudik</a></li><li><a href="/alatku/barang-bawaan-umrah.html" data-stat="unggul-umrah">Umrah</a></li><li><a href="/alatku/tas-siaga-bencana.html" data-stat="unggul-siaga">Siaga bencana</a></li></ul><div class="gbr" aria-hidden="true"><div class="kertas"><p class="s">KTP, KK, dan buku KIA</p><p class="s">Baju bayi <b>6</b></p><p>Popok baru lahir <b>24</b></p><p>Kain bedong <b>6</b></p></div></div></li>
-<li class="kotak uk-krama"><h3><a href="/alatku/kamus-krama.html" data-stat="unggul-krama">Kamus Jawa krama</a></h3><p>Dari ngoko sampai krama inggil, plus latihan soalnya.</p><div class="gbr" aria-hidden="true"><b>mangan</b><b>nedha</b><b>dhahar</b></div><ul><li><a href="/alatku/teks-mc.html" data-stat="unggul-mc">Teks MC</a></li><li><a href="/alatku/teks-pidato.html" data-stat="unggul-pidato">Teks pidato</a></li></ul></li>
+<li class="kotak uk-krama"><h3><a href="/alatku/kamus-bahasa-daerah.html" data-stat="unggul-daerah">Sepuluh bahasa daerah</a></h3><p>Satu kalimat langsung ke sepuluh bahasa. Ini kata enak dalam bahasa Sunda, Minang, dan Batak.</p><div class="gbr" aria-hidden="true"><b>raos</b><b>lamak</b><b>tabo</b></div><ul><li><a href="/alatku/kamus-krama.html" data-stat="unggul-krama">Jawa krama</a></li><li><a href="/alatku/kamus-bali.html" data-stat="unggul-bali">Bali</a></li></ul></li>
 """
     return {re.search(r'uk-\w+', x)[0]: x for x in semua.strip().split('\n')}
 
@@ -542,7 +542,7 @@ def kartu_alatku():
     return o
 
 
-NAMA_DIRI = set('Word Excel PowerPoint Google WhatsApp Instagram TikTok YouTube Shopee Tokopedia Jawa Bali Sunda Lontara Bugis Arab Melayu Indonesia Inggris Jepang Unix Kraepelin Hijaiyah Hiragana Ramadan Lebaran Idul Fitri '
+NAMA_DIRI = set('Word Excel PowerPoint Google WhatsApp Instagram TikTok YouTube Shopee Tokopedia Jawa Bali Sunda Lontara Bugis Minang Batak Toba Madura Aceh Dayak Ngaju Arab Melayu Indonesia Inggris Jepang Unix Kraepelin Hijaiyah Hiragana Ramadan Lebaran Idul Fitri '
                 'Venn Gantt Fishbone Morse Romawi Imlek Android Windows Markdown Wartegg Pancasila Merdeka Belajar Slovin Fibonacci Pythagoras Canva Photoshop Husna Hijriah Jawi H Mr Hz Shop Katakana'.split())
 
 
