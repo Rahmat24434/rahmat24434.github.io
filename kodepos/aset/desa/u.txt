@@ -1,0 +1,981 @@
+U Baro	42
+U Gadeng	3g
+U. Bungkok	3k
+UPT Aih Selah	5y
+UPT Karya Bakti	3w7
+UPT Pantan Kela	5x
+UPT Paya Kumer	5x
+UPT Tambak Sari	3aj
+UPT. Prode SP II	399
+UPT. Prode SP III	399
+UPT. Prode SP.I	399
+Ua	3i8
+Uabanga	4qi
+Uabau	3ji
+Uam	5f5
+Uamalingku	49o	94683
+Uase	5f4
+Uat	4ui
+Ubadari	541
+Ubahak	5ed
+Ubalihi	5gp
+Ubalihion	5ei
+Ubar	hf
+Ubedolumolo	3fv
+Ubedolumolo I	3fv
+Ubedolumolo II	3fv
+Ubeisa	55n
+Ubi	5gl
+Ubia Sermuku	559
+Ubit Paya Itek	3s
+Ubiyau	526
+Ubo-Ubo	4zx	97717
+Ubol Alung	40r
+Ubol Sulok	40r
+Ubrug	1l6
+Ubu Pede	3h4
+Ubu Raya	3h4
+Ubud	36x
+Ubung	37s	80116
+Ubung	384
+Ubung	4v3
+Ubung Kaja	37s	80116
+Uburu	5ie
+Udagaga	5jt
+Udak Melomata	3hd
+Udanwuh	2cq
+Udapi Hilir	53i
+Udar	4ua
+Udaugi	59f
+Udaugida	5bl
+Ude	3q
+Ude Gampong	32
+Udek Du’en	3eu
+Udeung	79
+Udiworowatu	3ia
+Udopi	53c
+Ue Mea	466
+Ue rani	49s
+Uebone	49i
+Uedago	489
+Uedele	49m
+Ueesi	4o8
+Uekambuno	49k
+Uekuli	49m
+Uelawa	4lt
+Uelawu	4kf
+Uelene	46r
+Uelincu	474
+Uemakuni	49i
+Uemasi	4ak
+Uematopa	49k
+Uempanapa	4ak
+Uenoma	5ib
+Uentanaga Atas	49o
+Uentanaga Bawah	49o
+Uepai	4k6
+Uepakatu	4al
+Ueralulu	46n
+Ueruru	4ak
+Uete	4kf
+Uete	4o5
+Uevolo	498
+Uewajo	4ak
+Uf	4uj
+Ufung	4zr
+Uganda	5gh
+Ugang Sayu	3pv
+Ugapuga	5b9
+Ugar	53q
+Ugdohop	54g
+Ugem	5e5
+Ugi	4ez
+Ugibaru	4t5
+Ugibutu	597	98714
+Ugida	587
+Ugidimi	59b
+Ugikagouda	5b8
+Ugikebo	5b8
+Ugimba	5bi
+Ugiya	5bk
+Ugjeheg	55q
+Ugo	56t
+Ugutmu	5ah
+Uha Uhangon	46d
+Uhaidaho	4si
+Uhailanu	4si
+Uhaimate	4s8
+Uhak	4wh
+Uhyehebrig	53i
+Uiasa	3b2
+Uiboa	3bj
+Uigwem	5kq
+Uitao	3b2
+Uitiuh Ana	3bj
+Uitiuh Tuan	3bj
+Ujan Mas	12x
+Ujan Mas Atas	17z
+Ujan Mas Baru	zk
+Ujan Mas Bawah	17z
+Ujan Mas Lama	zk
+Ujan Mas Ulu	zk
+Ujan Panas	15h
+Ujang	3zw
+Ujanmas	yh
+Ujin	5dy
+Ujir	4vv
+Ujoeng Kareung	7m
+Ujoh Bilang	3z0
+Ujoh Halang	3xy
+Ujong	3t
+Ujong Baroh	20	23615
+Ujong Baroh	3d
+Ujong Baroh Berghang	3x
+Ujong Baroh SB	3x
+Ujong Batee	9
+Ujong Bayu	54
+Ujong Beusa	26
+Ujong Blang	2m
+Ujong Blang	5b
+Ujong Blang	5e
+Ujong Blang	6b
+Ujong Blang	7p
+Ujong Blang Mesjid	5b
+Ujong Dama	3m
+Ujong Drien	28
+Ujong Gampong	3d
+Ujong Gunong Cut	g
+Ujong Gunung Rayeuk	g
+Ujong Kalak	20	23613
+Ujong Keupula	2f
+Ujong Krueng	6g
+Ujong Kulam	3q
+Ujong Lamie	6c
+Ujong Langgo	3b
+Ujong Leubat	79
+Ujong Mangki	0
+Ujong Mesjid Lampanah	2f
+Ujong Mesjid Tanoh Abee	2f
+Ujong Muloh	65
+Ujong Nga	24
+Ujong Pacu	7r
+Ujong Padang	0
+Ujong Padang	68
+Ujong Pasi	68
+Ujong Patihah	68
+Ujong Pie	37
+Ujong Pulo Cut	e
+Ujong Pulo Rayeuk	e
+Ujong Raja	2b
+Ujong Reuba	3s
+Ujong Rimba	66
+Ujong Sikuneng	68
+Ujong Simpang	26
+Ujong Sudheun	63
+Ujong Tanjong	28
+Ujong Tanjong	6c
+Ujong Tanoh	8
+Ujong Tanoh	g
+Ujong Tanoh Darat	28
+Ujong Tunong	z
+Ujong XII	2l
+Ujumbou	47a
+Ujuna	4ao	94222
+Ujung	1az
+Ujung	2
+Ujung	31e	60155
+Ujung	3sj
+Ujung	3su
+Ujung	4b4
+Ujung	4dk
+Ujung	4et
+Ujung	4p
+Ujung	56m
+Ujung Alih	13l
+Ujung Baji	4c6
+Ujung Bandar	9q
+Ujung Bandar	9r
+Ujung Bandar	d2	21422
+Ujung Barat	l
+Ujung Baru	3sj
+Ujung Baru	4i3
+Ujung Baru	4j9
+Ujung Baru	o
+Ujung Batu	3
+Ujung Batu	3sh
+Ujung Batu	57z
+Ujung Batu	82
+Ujung Batu	hu
+Ujung Batu	ru
+Ujung Batu I	hr
+Ujung Batu II	hr
+Ujung Batu III	hr
+Ujung Batu IV	hr
+Ujung Batu Jae	hm
+Ujung Batu Julu	hm
+Ujung Batu Timur	ru
+Ujung Batu V	hr
+Ujung Batung	pk	25516
+Ujung Bawang	4p
+Ujung Bawang	c5
+Ujung Bayur	3m0
+Ujung Bondar	bs
+Ujung Bulu	4bx
+Ujung Bulu	4j8	91113
+Ujung Deleng	ap
+Ujung Deleng	aw
+Ujung Gading	hy
+Ujung Gading	i7
+Ujung Gading	oj
+Ujung Gading Jae	hi
+Ujung Gading Julu	hi
+Ujung Gele	1p
+Ujung Gele	6y
+Ujung Gunung	1b1
+Ujung Gunung Ilir	1b1	34614
+Ujung Gurun	ov	25114
+Ujung Harapan	4i
+Ujung Jambu	3m4
+Ujung Kampung	5
+Ujung Karang	12
+Ujung Karang	186
+Ujung Karang	6
+Ujung Kempas	3lp
+Ujung Kia	56w
+Ujung Kubu	ha
+Ujung Kuta Batee	3s
+Ujung Labuang	4fp
+Ujung Labuhan	az
+Ujung Ladang	uk
+Ujung Lamuru	4dd
+Ujung Lare	4j9
+Ujung Limus	4o
+Ujung Mariah	ca
+Ujung Marisi	ec
+Ujung Mattajang	4hq
+Ujung Menteng	1jp	13960
+Ujung Meriah	au
+Ujung Murung	3ve
+Ujung Negeri Hulu	gy
+Ujung Negeri Kahan	gy
+Ujung Padang	16x
+Ujung Padang	178	38714
+Ujung Padang	2
+Ujung Padang	4m
+Ujung Padang	5h
+Ujung Padang	5i
+Ujung Padang	6
+Ujung Padang	b
+Ujung Padang	c9
+Ujung Padang	hd
+Ujung Padang	hr
+Ujung Padang	hy
+Ujung Padang	if
+Ujung Padang	ke	22725
+Ujung Padang Asahan	9
+Ujung Padang Rasian	9
+Ujung Pandan	2bj
+Ujung Pandang	3m2
+Ujung Pandang Baru	4iy	90217
+Ujung Pandaran	3p3
+Ujung Pasir	2
+Ujung Pasir	uw
+Ujung Payung	an
+Ujung Piring	2y9	69118
+Ujung Pulau	zx
+Ujung Rambe	b2
+Ujung Rambung	gi
+Ujung Sabbang	4j8	91114
+Ujung Said	3m4
+Ujung Salang	4e
+Ujung Salangketo	4d8
+Ujung Sampun	aq
+Ujung Saribu	ca
+Ujung Serdang	av
+Ujung Sialit	4x
+Ujung Silau	gq
+Ujung Tanah	4d8
+Ujung Tanah	4iz	90164
+Ujung Tanah	5
+Ujung Tanah	5l
+Ujung Tanah	5n
+Ujung Tanduk	dq
+Ujung Tanjung	11g
+Ujung Tanjung	6i
+Ujung Tanjung	sc
+Ujung Tanjung	tb
+Ujung Tanjung	vo
+Ujung Tanjung	we
+Ujung Tanjung	x7
+Ujung Tanjung	yy
+Ujung Tanjung I	17t
+Ujung Tanjung II	17t
+Ujung Tanjung III	17t
+Ujung Teran	9r
+Ujung Teran	ar
+Ujung Teran	dc
+Ujung Tibu	49l
+Ujung Tinggi	4g
+Ujung Tobaku	4nc
+Ujung-ujung	2cf
+Ujungalang	21w
+Ujungaris	1um
+Ujungbarang	21m
+Ujungbaru	4f6
+Ujungbatu	2bm	59416
+Ujungberung	1tk
+Ujunge	4d6
+Ujunggagak	21w
+Ujunggebang	1sm
+Ujunggebang	1v3
+Ujunggede	2f6
+Ujunggenteng	1ln
+Ujunggurap	kf
+Ujungjaya	1ue
+Ujungjaya	1um
+Ujungjaya	31x
+Ujungmanik	21h
+Ujungnegoro	2ea
+Ujungnegoro	2el
+Ujungnge	4f6
+Ujungpero	4ez
+Ujungpondok Jaya	1um
+Ujungrusi	2fk
+Ujungsemi	1so
+Ujungtanah	4f9
+Ujungtebu	351
+Ujungwatu	2bw
+Ukago	59m
+Ukagu	5b4
+Ukauwo	59m
+Uke	3l
+Ukee	3k
+Ukekh Deleng	s
+Ukemboisi	53g
+Ukha	5e9
+Ukhat Peseluk	x
+Ukiara	55a
+Ukir	2ac
+Ukirsari	24g
+Ukirsari	34j
+Uko	3wx
+Ukopti	53g
+Ukui Dua	ri
+Ukui I	ri
+Ulahahan	4u5
+Ulak Agung	16r
+Ulak Agung Ilir	12m
+Ulak Agung Ulu	12m
+Ulak Ata	1a2
+Ulak Aurstanding	13a
+Ulak Balam	yt
+Ulak Banding	135
+Ulak Bandung	103
+Ulak Bandung	108
+Ulak Bandung	16o
+Ulak Bandung	zk
+Ulak Banjir Rambahan	xn
+Ulak Baru	122
+Ulak Batu	3ql
+Ulak Bedil	135
+Ulak Buntar	12h
+Ulak Dabuk	13n
+Ulak Depati	yz
+Ulak Embacang	113
+Ulak Jaya	3lk
+Ulak Jermun	yx
+Ulak Kapal	yt
+Ulak Karang Selatan	ow	25134
+Ulak Karang Utara	ow	25133
+Ulak Kedondong	z4
+Ulak Kemang	yz
+Ulak Kemang Baru	yz
+Ulak Kembahang	13g
+Ulak Kembahang I	13b
+Ulak Kembahang II	13b
+Ulak Kembang	112
+Ulak Kerbau Baru	134
+Ulak Kerbau Lama	134
+Ulak Ketapang	z9
+Ulak Lebar	102
+Ulak Lebar	10d
+Ulak Lebar	14w
+Ulak Lebar	157
+Ulak Lebar	16o
+Ulak Lebar	18c
+Ulak Lebar	yl
+Ulak Makam	vb
+Ulak Mas	102
+Ulak Medang	3lc
+Ulak Mengkudu	13l
+Ulak Muid	3nw
+Ulak Paceh	11b
+Ulak Paceh Jaya	11b
+Ulak Pandan	101
+Ulak Pandan	12s
+Ulak Pandan	16k
+Ulak Pandan	ym
+Ulak Patian	ry
+Ulak Pauk	3m1
+Ulak Petangisan	13b
+Ulak Pianggu	yz
+Ulak Rengas	1aa
+Ulak Segara	13f
+Ulak Segelung	135
+Ulak Surung	14y	31617
+Ulak Tanding	15h
+Ulak Tanding	161
+Ulak Tano	hi
+Ulak Teberau	11b
+Ulak Tembaga	z3
+Ulakan	37a
+Ulakan	md
+Ulakin	57l
+Ulang	3uy
+Ulanta	4qh
+Ulapato A	4pv
+Ulapato B	4pv
+Ular Merah	5bf
+Ularan	37h
+Ulatan	499
+Ulaweng	4js
+Ulaweng Cinnong	4df
+Ulaweng Riaja	4dp
+Uldam	5eb
+Ule	3az
+Ulee Alue	4y
+Ulee Ateung	19
+Ulee Ateung	z
+Ulee Barat	3d
+Ulee Birah	33
+Ulee Blang	10
+Ulee Blang	25
+Ulee Blang	41
+Ulee Blang	49
+Ulee Blang	4z
+Ulee Blang	z
+Ulee Blang Mane	7q
+Ulee Buket	3x
+Ulee Ceu	57
+Ulee Ceubrek	3s
+Ulee Ceue Keulibeut	3b
+Ulee Ceue Teubeng	3b
+Ulee Cot Seupeng	3a
+Ulee Gajah	4z
+Ulee Gampong	3h
+Ulee Gampong	3w
+Ulee Gampong	42
+Ulee Geudong	40
+Ulee Gle	77
+Ulee Glee	1k
+Ulee Glee	3z
+Ulee Glee	53
+Ulee Gunong	3e
+Ulee Gunong	3p
+Ulee Jalan	1c
+Ulee Jalan	5d
+Ulee Jalan	7p
+Ulee Jeumatan	4y
+Ulee Kareung	2e
+Ulee Kareung	58
+Ulee Lhat	2g
+Ulee Lheue	7e
+Ulee Lueng	2i
+Ulee Madon	3r
+Ulee Matang	3u
+Ulee Meuria	3s
+Ulee Meuria	3w
+Ulee Nyeue	4b
+Ulee Pasi Ara	29
+Ulee Pata	7j
+Ulee Paya	2o
+Ulee Pulo	29
+Ulee Pulo	3n
+Ulee Pusong	5e
+Ulee Rabo	4z
+Ulee Reuleung	3n
+Ulee Rubek Barat	3u
+Ulee Rubek Timu	3u
+Ulee Tanoh	3p
+Ulee Tanoh	3y
+Ulee Tanoh	z
+Ulee Titi	3u
+Ulee Tutue	3a
+Ulee Tutue	3b
+Ulee Tutue	3h
+Ulee Tutue Raya	30
+Ulee Tuy	2i
+Ulee Ue	2e
+Ulee Ue	4y
+Uli Uli	56b
+Ulian	377
+Ulidang	4tj
+Ulima	4wo
+Ulin	3uu
+Uling	460
+Ulipia	5ae
+Ulkubi	5cw
+Ullath	4u8
+Ullin	4h7
+Ullong	55i
+Ulo	4di
+Ulo	4x2
+Ulo	5gl
+Ulobua	4ps
+Uloe	4dk
+Ulok Manik	1e4
+Ulok Mukti	1eb
+Ulu Aer	hn
+Ulu Air	yc
+Ulu Baula	4jp
+Ulu Belang	3g7
+Ulu Belu	3fu
+Ulu Benteng	3ua	70513
+Ulu Benua	4kd
+Ulu Danau	12y
+Ulu Galung	4bi	92414
+Ulu Gedong	y2	36261
+Ulu Kalo	4jv
+Ulu Konaweha	4js
+Ulu Krui	1e9
+Ulu Laa	4am
+Ulu Lakara	4lu
+Ulu Lalimbue	4kg
+Ulu Mahuam	i8
+Ulu Mamis Situnggaling	95
+Ulu Maras	1i0
+Ulu Mazo	f8
+Ulu Mowewe	4o4
+Ulu Naron	6u
+Ulu Nuwih	1o
+Ulu Onembute	4ki
+Ulu Pulau	qo
+Ulu Rina	4jo
+Ulu Rurah	14n
+Ulu Sabulakoa	4m4
+Ulu Saddang	4fu
+Ulu Sawa	4lr
+Ulu Sawa	4nl
+Ulu Semong	1bo
+Ulu Wae	3j0
+Ulu Wawo	4n6
+Ulu Wolo	4jo
+Uluale	4ff
+Uluanso	4ag
+Uluao	4kn
+Ulubalang	4d5
+Uludala	3fh
+Uludaya	4dy
+Uluhufuk	5gn
+Uluidanoduo	fg
+Uluindano	45p	95438
+Ulujami	1jj	12250
+Ulujangang	4cp
+Ulukhumi	5gn
+Ulul Mayang	4j
+Ululapao-pao	4jo
+Ululere	48e
+Ululoga	3i8
+Ulum	5gp
+Ulumambi	4sr
+Ulumambi Barat	4sr
+Ulumanda	4ti
+Ulumea	4sx
+Ulumerah	fu
+Ulumeraka	4ki
+Ulun	5gn
+Ulun Tanoh	5p
+Ulunambo	488
+Ulunambo	4nw
+Ulundoro	4o7
+Ulunese	4m3
+Ulung Baras	3iw
+Ulung Peliang	42f
+Ulunggolaka	4jq
+Ulungkura	4ml
+Ulunipa	488
+Ulunmu	5ht	99922
+Ulupohara	4k8
+Ulupulu	3i6
+Ulupulu I	3i6
+Ulusalu	4gn
+Ulusalu	4sk
+Ulusalu Indah	4sk
+Ulusena	4lq
+Ulusena Jaya	4lp
+Ulusi	5gn
+Uluwae	3g0
+Uluwae I	3g0
+Uluwae II	3g0
+Uluway	4h4
+Uluway Barat	4h4
+Uma Beringin	39g
+Uma Sima	394	84317
+Umaga	5f7
+Umaga	5fj
+Umagera	3ew
+Umagi	5fd
+Umah Besi	73
+Umah Taring	12
+Umakatahan	3jb
+Umaklaran	3db
+Umalaoge	4ld
+Umalawain	3je
+Umaleu	3hf
+Umalor	3jc
+Umaloya	4yx
+Umalulu	3go
+Umamanu	3gy
+Uman Agung Mataram	19o
+Umanderu	55v
+Umanen	3dj	85713
+Umanen Lawalu	3jb
+Umang	1m
+Umang	1o
+Umani	51b
+Umap	56f
+Umaq Bekuay	3xc
+Umaq Dian	3xc
+Umaq Tukung	3xc
+Umar	5a5
+Umar	5fp
+Umar	5g1
+Umatoos	3jc
+Umauta	3ex
+Umba	4or
+Umban Sari	u5	28265
+Umbanume	5gr
+Umbar	1bq
+Umbele	487
+Umbele	48a
+Umbele Lama	487
+Umbename	5h7
+Umbron	50m
+Umbu	9h
+Umbu Idanotae	fq
+Umbu Jodu	3id
+Umbu Kawolu	3id
+Umbu Langang	3id
+Umbu Mamijuk	3id
+Umbu Ngedo	3in
+Umbu Orahua	et
+Umbu Pabal	3id
+Umbu Pabal Selatan	3id
+Umbu Riri	3ic
+Umbu Sohahau	fg
+Umbu Wangu	3im
+Umbuasi	fe
+Umbuasi Barat	fe
+Umbubalodano	ik
+Umbul	16n
+Umbul	2nx
+Umbul Buah	1bs
+Umbul Limus	1da
+Umbul Tanjung	355
+Umbul Tengah	360
+Umbulan	2rx
+Umbulan	320
+Umbuldamar	2lo
+Umbulharjo	2j0
+Umbuljaya	334
+Umbulmartani	2iu
+Umbulrejo	2ib
+Umbulrejo	2o7
+Umbulrejo	2v7
+Umbulsari	25v
+Umbulsari	2o7
+Umbunasi	f5
+Umbuy	53a
+Umcen	539
+Umcep	55r
+Umding	5d9
+Ume Lah	5t
+Umeanyar	37h
+Umejero	37i
+Umera	4xd
+Umin Jaya	3lq
+Umiyal	4xd
+Umnum	53g
+Umo Jati	13m
+Umohousi	55f
+Umong Seuribee	2c
+Umpagalo	5bq	99521
+Umpam	yo
+Umpang	3oo
+Umpanga	489
+Umpay	5l9
+Umpeki	518
+Umpliga	5a0
+Umpu Bhakti	1co
+Umpu Kencana	1co
+Umpug	55q
+Umpungeng	4eu
+Umu	47z
+Umung	3g7
+Umuraf	528
+Umutnana	3jh
+Una-Una	49f
+Unaaha	4jx	93418
+Unaasi	4kb	93417
+Unaasi Jaya	4k1
+Unabundoga	5bg
+Unamendaa	4jk
+Unareu	52i
+Undaan	2mt
+Undaan Kidul	2bb
+Undaan Kidul	2c5
+Undaan Lor	2bb
+Undaan Lor	2c5
+Undaan Tengah	2bb
+Undar Andir	34m
+Undi	53b
+Undi	5fo
+Undisan	376
+Undo	5i8
+Undolo	4o5
+Undrusbinangun	1lr
+Undulumo	5c9
+Undur	4vb
+Undurara	54y
+Uner	426
+Uner Satu	41x
+Uneth	4wr
+Ungaran	23z
+Ungaran	2cr	50511
+Ungasan	36r
+Ungga	38d
+Ungga	55q
+Unggahan	37h
+Unggan	lo
+Unggi	5jp
+Unggu	3fm
+Unggulino	4k5
+Ungkal	1tw
+Ungkaya	48c
+Ungkea	4ae
+Uni	56j
+Unikme	5gz	99536
+Unimogom	5ac
+Uning	1p
+Uning	6w
+Uning Berawang Ramung	1u
+Uning Bersah	6y
+Uning Gelung	5v
+Uning Mas	6u
+Uning Pegantungen	1y
+Uning Pune	5u
+Uning Sejuk	6v
+Uning Sepakat	5v
+Uning Sigugur	s
+Uning Teritit	6y
+Unini	3d5	85673
+Unipo	587
+Unipokpok	53r
+Unito	5b6
+Uniwani	5h8
+Unjur	g9
+Unom	5h1
+Unone	482
+Unra	4dh
+Unsongi	48e
+Unsum	3s7
+Untang	3nd
+Unte Boang	8a
+Unte Manis	hb
+Unte Mungkur	90
+Unte Mungkur I	87
+Unte Mungkur II	87
+Unte Mungkur III	87
+Unte Mungkur IV	87
+Unterudang	ho
+Unti	55o
+Untia	4j2
+Untorey	5l8
+Untoro	19b
+Unu	48l
+Unue	5hy
+Unyi	4dk
+Unyur	35v	42111
+Upa	4xs
+Upaga	5ak	98984
+Upah	6j
+Upai	45u
+Upang	11r
+Upang Cemara	11l
+Upang Ceria	11l
+Upang Jaya	11l
+Upang Karya	11l
+Upang Makmur	11m
+Upang Marga	11r
+Upang Mulya	11m
+Upe	3kp
+Uper	55i
+Upfaon	3co	85681
+Upibega	5ba
+Upin	576
+Upit	3nm
+Upkim	56g	99664
+Upomela	4pw
+Upon Batu	3r8
+Upuhupun	4wf
+Upyetetko	56g	99664
+Ur	4uc
+Ur Pulau	4ue
+Uragi	58o	98922
+Urai	162
+Urai	5kj
+Uraiyang	4f3
+Uram Jalan	1c
+Uram Jalan	4a
+Uramburu	5go
+Urang	3gd
+Urang Unsa	3me
+Urangagung	2sa
+Uranggantung	2nw
+Uranosari	46x
+Uraso	4gx
+Uraso	4hq
+Urat	53p
+Urat II	gc
+Urat Timur	gc
+Uratan	8d
+Urato	52o
+Uraur	4vk
+Urbinasopen	5k5
+Ure	55b
+Ureifaisei I/Sanggae	52j
+Ureifaisei III/Paradoi	52j
+Urek-Urek	2mu
+Uren	3wa
+Ureng	4dg
+Ureng	4tz
+Urey	53k
+Urfas II	52j
+Urfu	51k
+Urgele	58q
+Urgelo	5h4
+Uri	52g
+Uriemi	54z
+Urifola	4z4
+Urimessing	4ws	97113
+Urimessing	4ws	97113
+Uring	1p
+Uring	5s
+Uring	6y
+Uring Tutra	4tu
+Urisa	55a
+Uritetu	4wt	97124
+Urongo	423	95619
+Urubika	55b
+Urufu	575
+Urug	1ks
+Urug	20z
+Urugi	5if
+Urugom	5ic
+Uruk Gedang	az
+Uruk Mblin	de
+Urulepe	49g
+Urumb	55w
+Urumusu	585
+Urundaka	49i
+Urung	4vj
+Urung Dora	3j0
+Urung Ganjang	b2
+Urung Kompas	d2	21429
+Urung Pane	bt
+Urung Pane	cv
+Urung Purba	bt
+Urutsewu	25x
+Urwambei	53g
+Urwong	55r
+Us	53v
+Usa	4dg
+Usabini	5f0
+Usabiye	5gn
+Usaha Baru	3li
+Usaha Jaya	5k3
+Usaiwa	52j
+Usapi Sonbai	3bc
+Usapimnasi	3c2
+Usapinonot	3d5
+Usar	399
+Usar Mapin	39b
+Usaregeik	5e2
+Usbar Pantai	4zj
+Userem	5e5
+Usih	3vw
+Usilimo	5c9
+Usir	58h
+Usku	527
+Uskwar	52d
+Usliapan	4ts
+Uso	45y
+Usor Tolang	ec
+Ussu	4hz
+Usti	55k
+Ustutun	4wi
+Usul	qg
+Usun Kataloka	4v7
+Uta	5a6
+Utama	1qb
+Utama	20s	40533
+Utama Jaya Mataram	19h
+Utama Karya	q6
+Utamong	2c
+Utan Kayu Selatan	1jk
+Utan Kayu Utara	1jk
+Utan Panjang	1iq	10650
+Utaurano	42b
+Uteran	2ua
+Utetoto	3i6
+Uteuen Kruet	55
+Uteun Bayi	7p
+Uteun Bayu	77
+Uteun Bunta	52
+Uteun Dama	14
+Uteun Gathom	5d
+Uteun Geulinggang	3n
+Uteun Peupaleh	4z
+Uteun Pulo	6a
+Uteun Raya	5d
+Uteun Reutoh	5a
+Uteun Rungkom	59
+Uteun Sikumbong	59
+Uteunkot	7o
+Utikini Baru	5a3	99968
+Utikini Dua	5a3
+Utikini Tiga	5a3
+Utkolo Satu	5bq
+Utta	4v8
+Uuan	418
+Uwagambur	5hk
+Uwagi	59o
+Uwaiye	59e
+Uwamani	59h
+Uwat	4uh
+Uwat Reyaan	4uh
+Uwat Wear	4uh
+Uwe Daka-Daka	46d
+Uwe Lolu	469
+Uwe Nuni	49s
+Uwe Onagei	5bo
+Uwebutu	59q
+Uwedaka	464
+Uwedikan	468
+Uwemaasi	4p5
+Uwemanje	4a3
+Uwen Pantai	4vt
+Uweth	4vm
+Uwibutu	59j
+Uwie	3vr
+Uwodege	59l
+Uwome	5gy	99587
+Uwoyupi	59d
+Uwung Jaya	35i
+Uwuran I	43f
+Uwuran II	43f
+Uwus	57d
+Uyem Beriring	5x
+Uzuramba	3fa
+Uzuramba Barat	3fa
+Uzuzozo	3f8

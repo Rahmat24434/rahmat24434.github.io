@@ -1,0 +1,24 @@
+{
+ "name": "Kode Pos Urusanku",
+ "short_name": "Kode Pos",
+ "description": "Cari kode pos desa, kelurahan, dan kecamatan di seluruh Indonesia.",
+ "lang": "id",
+ "id": "/kodepos/",
+ "start_url": "/kodepos/",
+ "scope": "/kodepos/",
+ "display": "standalone",
+ "background_color": "#e8eef3",
+ "theme_color": "#e8eef3",
+ "icons": [
+  {
+   "src": "/kodepos/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/kodepos/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

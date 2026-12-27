@@ -61,6 +61,9 @@ HALAMAN = {
         'latihan-interview/': ('Latihan interview kerja', 'Per posisi, dengan waktu dan rekaman.', 'messages-square'),
         'catatan-lamaran/': ('Catatan lamaran kerja', 'Status, jadwal, dan pengingat.', 'clipboard-list'),
     },
+    'kodepos': {
+        '': ('Kode pos Indonesia', 'Dari nama desa, atau dari angkanya.', 'mailbox'),
+    },
     'cvku': {
         'buat-cv/': ('Buat CV ATS', 'Tiga template, langsung jadi PDF.', 'file-user'),
         'surat-lamaran/': ('Surat lamaran kerja', 'Bahasa Indonesia atau Inggris.', 'send'),
@@ -531,11 +534,11 @@ URUSAN = [
      'ket': 'Cuaca, gempa, kode penting, dan pemeriksaan HP atau laptop.',
      'judul': 'Cek Cuaca, Gempa, Internet, Kamera, dan Keyboard Online',
      'kelompok': [
-         ('Info', ['cat:ref']),
+         ('Info', _h('kodepos', '-') + ['cat:ref']),
          ('Cek HP dan laptop', ['cat:uji']),
          ('Keamanan dan kode', ['cat:dev']),
      ],
-     'depan': _a('cuaca-hari-ini gempa-terkini cek-desil tes-kecepatan-internet cek-ip tes-keyboard'),
+     'depan': _a('cuaca-hari-ini gempa-terkini') + _h('kodepos', '-') + _a('cek-desil tes-kecepatan-internet tes-keyboard'),
      'sorot': ['uk-alam']},
 ]
 
@@ -544,7 +547,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+DAHULU = (_h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
           + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))

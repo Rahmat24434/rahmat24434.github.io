@@ -816,3 +816,11 @@ main { max-width: 1320px; margin: 0 auto; }
 .g-loker ul { display: grid; gap: 0; grid-template-columns: 1fr 1fr; margin: 12px 0 0; padding: 0; list-style: none; border-top: 2px solid #17191c; border-left: 1px solid #cfd3cc; background: #fff; font-size: 0.86rem; line-height: 1.35; }
 .g-loker li { position: relative; padding: 9px 11px 11px; border-right: 1px solid #cfd3cc; border-bottom: 1px solid #cfd3cc; }
 .g-loker li b { display: block; font-size: 0.95rem; }
+
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url(/aset/courier-prime-latin-400-normal.woff2) format("woff2"); }
+/* kotak kode pos di halaman Aplikasi: amplop dengan lima kotak jingga */
+.k-kodepos { --lat: #e7edf5; --hrf: #14263d; --cip: rgba(20, 38, 61, 0.09); }
+.g-kodepos { display: grid; gap: 14px; margin-top: auto; padding: 16px 16px 18px; border-radius: 4px; background: #fff; color: #14263d; box-shadow: 0 10px 22px -14px rgba(20, 38, 61, 0.5); font-family: "Courier Prime", ui-monospace, monospace; }
+.g-kodepos p { font-size: 1rem; line-height: 1.5; }
+.g-kodepos div { display: flex; gap: 7px; justify-content: flex-end; }
+.g-kodepos i { display: grid; place-items: center; width: 34px; height: 40px; border: 2px solid #e4570b; font-style: normal; font-size: 1.45rem; }

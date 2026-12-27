@@ -1,0 +1,9362 @@
+P Berayan Bengkel	jj
+P Berayan Darat I	jj
+P Berayan Darat II	jj
+P Bulan Selayang I	jk
+P Bulan Selayang II	jk
+P. Mandangin	2yt
+P. Salak Baru	vm
+P.O. Hurlang	87
+P.O. Manduamas	86
+PB Bengkel Baru	jj
+PB. Beuramo	7t	24414
+PB. Teungoh	7t	24415
+PO Simargarap	8h
+PP. Makmur	ho
+Pa' Amai	40j
+Pa' Api	40h
+Pa' Betung	40u
+Pa' Butal	40v
+Pa' Dalan	40j
+Pa' Delung	40v
+Pa' Ibang	40j
+Pa' Inan	40v
+Pa' Kaber	40j
+Pa' Kebuan	40u
+Pa' Kemut	40v
+Pa' Kidang	40v
+Pa' Lidung	40u
+Pa' Lutut	40v
+Pa' Matung	40h
+Pa' Melade	40u
+Pa' Mering	40v
+Pa' Milau	40t
+Pa' Mulak	40v
+Pa' Nado	40h
+Pa' Padi	40h
+Pa' Pala	40u
+Pa' Pani	40v
+Pa' Pawan	40u
+Pa' Payak	40v
+Pa' Pirit	40v
+Pa' Putuk	40h
+Pa' Rangeb	40u
+Pa' Raye	40u
+Pa' Rupai	40h
+Pa' Sing	40j
+Pa' Sire	40h
+Pa' Tera	40j
+Pa' Terutun	40h
+Pa' Umung	40u
+Pa' Upan	40j
+Pa' Urang	40j
+Pa' Urud	40v
+Pa' Yalau	40t
+Pa'au	3tm
+Pa'awaru	4af
+Pa'baeng-Baeng	4j1	90221
+Pa'batang	4it
+Pa'batangang	4bz
+Pa'bentengan	4bi
+Pa'bentengang	4cc
+Pa'buaran	4ha
+Pa'bumbungang	4bi
+Pa'bundukang	4c1
+Pa'bundukang	4cq
+Pa'jukukang	4bk
+Pa'ladingang	4cp
+Pa'lalakkang	4c7
+Pa'lemumut	40g
+Pa'loo	40g
+Pa'rappunganta	4c2
+Pa'rasangang Beru	4c7
+Pa'tengko	4h4
+Paa	4u2
+Paal	3nn
+Paal Dua	45g
+Paal IV	45a
+Paal Lima	y3
+Paal Merah	y7
+Paal Satu	1fb	33414
+Paan Leleng	3j2
+Paan Waru	3j1
+Paar	57m
+Paas	1oq
+Paba	5gc
+Pabahanan	3sh
+Pabangbon	1k7
+Pabaton	1yv	16121
+Pabatu	k8	20623
+Pabatu I	go
+Pabatu II	go
+Pabatu III	go
+Pabatu VI	go
+Pabaungan Hilir	3uh
+Pabaungan Hulu	3uh
+Pabaungan Pantai	3uh
+Pabbaresseng	4gj
+Pabbentengang	4e0
+Pabean	2r9
+Pabean	2sj
+Pabean	305
+Pabean	35t
+Pabeanilir	1v8
+Pabeanudik	1uu	45219
+Pabedilan Kaler	1rz
+Pabedilan Kidul	1rz
+Pabedilan Kulon	1rz
+Pabedilan Wetan	1rz
+Pabelan	25j
+Pabelan	27j
+Pabelan	2cf
+Pabera Manera	3gs
+Paberasan	21p
+Paberasan	2zi
+Pabeyan	2wl
+Pabian	2zi
+Pabiring	4mc
+Pabiringa	4bq	92316
+Pablengan	28d
+Pabuaran	1ju	16916
+Pabuaran	1k2
+Pabuaran	1k4
+Pabuaran	1k5
+Pabuaran	1k6	16921
+Pabuaran	1ly
+Pabuaran	1vf
+Pabuaran	2f1
+Pabuaran	2fs
+Pabuaran	339
+Pabuaran	33p
+Pabuaran	352
+Pabuaran	35g	15114
+Pabuaran	35x
+Pabuaran Kidul	1ss
+Pabuaran Lor	1ss
+Pabuaran Mekar	1ju	16916
+Pabuaran Tumpeng	35g	15112
+Pabuaran Wetan	1ss
+Pabuma	5cd
+Pabundukang	4ea	90616
+Pabuwaran	22n	53124
+Paca	4xn
+Pacakan	3w1
+Pacalan	2ut
+Pacangan	2ym
+Pacangga an	2z3
+Pacao	4xq
+Pacar	2ai	59213
+Pacar	2er
+Pacar	3i3
+Pacarejo	2i9
+Pacarkeling	2rk
+Pacarkeling	318	60131
+Pacarkembang	318	60132
+Pacarmulyo	250
+Pacarpeluk	2tm
+Paccaramengang	4be
+Paccekke	4en
+Paccellekang	4cn
+Paccerakkang	4gw
+Paccerakkang	4j2
+Paccing	4dh
+Paccing	4ds
+Paccinongang	4ci	92113
+Pacciro	4dj
+Pace	2ow
+Paceda	45i
+Pacekelan	24l
+Pacekulon	2ts
+Pacentan	2yl
+Pacet	2e1
+Pacet	2sn
+Pacewetan	2ts
+Pachas	55t
+Pacinan	2uh
+Pacing	1wz
+Pacing	26k
+Pacing	2ae
+Pacing	2su
+Pacing	2vc
+Pacing	2wb
+Pacing	2wo
+Paciran	2xd
+Pacitan	2ji	63512
+Pacongang	4fy
+Paconne	4gp
+Pacor	24o
+Pacubbe	4dl
+Pacuh	2xs
+Pacul	2fl
+Pacul	2w2	62114
+Pacung	37o
+Pada	3hd
+Pada	46u
+Pada Eweta	3h7
+Pada Eweta	3ik
+Pada Raya Makmur	4ms
+Pada Suka	390
+Padaan	2a8
+Padaan	2cf
+Padaasih	1lq
+Padaasih	1n1
+Padaasih	1o7
+Padaasih	1tw
+Padaasih	1vr
+Padaasih	1y5
+Padabahao	48b
+Padabale	487
+Padabeunghar	1l5
+Padabeunghar	1ri
+Padacenga	4dk
+Padaelo	49d
+Padaelo	4d4
+Padaelo	4d8
+Padaelo	4de
+Padaelo	4dy
+Padaelo	4fa
+Padaelo	4fq
+Padaelo	4n5
+Padahanten	1t7
+Padaharja	2fo
+Padahayu	32m
+Padaherang	1tk
+Padaherang	1yp
+Padaherang	323
+Padahurip	1om
+Padahurip	1re
+Padaidi	40d
+Padaidi	4di
+Padaidi	4fq
+Padaido	51s
+Padajaya	1li
+Padajaya	1mk
+Padak	3nl
+Padak Guar	38o
+Padakaton	2g7
+Padakembang	1py
+Padakkalawa	4fq
+Padala'a	488
+Padalarang	1ya
+Padalembara	46w
+Padalere	4ng
+Padalere Utama	4ng
+Padaleu	4ls
+Padaleu	4nk
+Padaleu	4pf
+Padaluyu	1mj
+Padaluyu	1mr
+Padaluyu	1my
+Padamaju	1mq
+Padamara	232
+Padamara	38k
+Padamatang	1ri
+Padamenak	1rb
+Padamukti	1nr
+Padamukti	1o7
+Padamukti	1ok
+Padamulya	1n4
+Padamulya	1nq
+Padamulya	1o7
+Padamulya	1qe
+Padamulya	1rt
+Padamulya	1vs
+Padamulya	323
+Padan	18v
+Padanaan	1tx
+Padang	10f
+Padang	1g0	33516
+Padang	29s
+Padang	2nv
+Padang	2p9
+Padang	2wa
+Padang	3d
+Padang	3ld
+Padang	3o2
+Padang	3qt
+Padang	3sj
+Padang	44d
+Padang	460
+Padang	463
+Padang	4b6
+Padang	4sz
+Padang	4zr
+Padang	5h
+Padang	5r
+Padang	61
+Padang	69
+Padang	7	23713
+Padang Air Dingin	oe
+Padang Alai Bodi	ph	26236
+Padang Alang	3dp
+Padang Bak Jeumpa	5g
+Padang Bak Jok	5g
+Padang Bakau	3
+Padang Bakung	16x
+Padang Balua	4hn
+Padang Bandung	2xr
+Padang Bangkal	3vd
+Padang Barat	44d
+Padang Baru	16h
+Padang Baru	1fp
+Padang Baru	3
+Padang Baru	5i
+Padang Baruas	hf
+Padang Basar	3vg
+Padang Basar Hilir	3vg
+Padang Batu	176
+Padang Batung	3uq
+Padang Bendar	167
+Padang Berangin	159
+Padang Beriang	15a
+Padang Berunai	18f
+Padang Besi	oz	25233
+Padang Betuah	188
+Padang Beurahan	0
+Padang Bindu	105
+Padang Bindu	10j
+Padang Bindu	12p
+Padang Bindu	12s
+Padang Bindu	13o
+Padang Bindu	13r
+Padang Bindu	15b
+Padang Bindu	ym
+Padang Bindu	zp
+Padang Bindu	zw
+Padang Binjai	16p
+Padang Bintungan	m6
+Padang Birik Birik	pl
+Padang Brahrang	9v
+Padang Bujur	94
+Padang Bujur	hf
+Padang Bujur Baru	hh
+Padang Bulan	d1	21414
+Padang Bulan	ec
+Padang Bulan	jg	20155
+Padang Bulan	ty	28156
+Padang Bulan	z3
+Padang Burnai	13i
+Padang Burnai	15e
+Padang Cahya	1am
+Padang Cakur	pm	25537
+Padang Canduh	om
+Padang Capo Ilir	16z
+Padang Capo Ulu	16z
+Padang Cekur	176
+Padang Cermin	1d7
+Padang Cermin	1db
+Padang Cermin	9v
+Padang Dalam	1ec
+Padang Dalom	1am	34818
+Padang Darat	3ve
+Padang Datar	60
+Padang Gading	17l
+Padang Gantiang	oe
+Padang Ganting	m0
+Padang Garugur	he
+Padang Garugur	hh
+Padang Garugur	ho
+Padang Garugur Jae	hx
+Padang Garugur Julu	hx
+Padang Garugur Tonga	hx
+Padang Gelai	13o
+Padang Gelugur	nn
+Padang Genting	16i
+Padang Genting	173
+Padang Genting	h3
+Padang Geulumpang	5m
+Padang Gumay	10e
+Padang Haluan	1ea
+Padang Hangat	16h
+Padang Harapan	18i	38225
+Padang Harapan	8
+Padang Harapan	os
+Padang Hasior Dolok	hy
+Padang Hasior Lombang	hy
+Padang Hilir	5i
+Padang Jantung	uq
+Padang Jati	16n
+Padang Jati	18n	38227
+Padang Jawa	23
+Padang Jawi	15e
+Padang Jaya	15z
+Padang Jaya	3wv
+Padang Jering	vm
+Padang Kahombu	97
+Padang Kala	168
+Padang Kalua	4gj
+Padang Kalua	4gk
+Padang Kamal	tq
+Padang Kamburi	4gg
+Padang Kandang Pulau Air Padang Bintungan	m6
+Padang Kandis	1fc
+Padang Kapuk	159
+Padang Karambia	pj	26227
+Padang Kasab	59
+Padang Kasah	1b
+Padang Kawa	5g
+Padang Kedeper	18c
+Padang Kedondong	16f
+Padang Kelapa	16x
+Padang Kelapo	w2
+Padang Keulele	5n
+Padang Kleng	5z
+Padang Kuas	16t
+Padang Kunik	te
+Padang Lalow	41b
+Padang Lambe	4ge
+Padang Lambe	4jg
+Padang Lampe	4ee
+Padang Lancat	92
+Padang Langgis	6l
+Padang Langkat	a2
+Padang Laru	e7
+Padang Laweh	ln
+Padang Laweh	lx
+Padang Laweh	mw
+Padang Laweh	o8
+Padang Laweh Malalo	m3
+Padang Laweh Selatan	ln
+Padang Lay	12s
+Padang Leban	16f
+Padang Lebar	156
+Padang Lebar	157
+Padang Lekat	181
+Padang Lengkuas	102
+Padang Limau Sundai	oe
+Padang Loang	4db
+Padang Loang	4f8
+Padang Loang	4fs
+Padang Lua	mq
+Padang Luar	3vg
+Padang Luas	3si
+Padang Luas	pq
+Padang Luas	rm
+Padang Ma'bud	4gg
+Padang Magek	ls
+Padang Mahondang	ci
+Padang Mainu	bw
+Padang Malakka	hb
+Padang Mancang	21
+Padang Mandailing Garugur	95
+Padang Maninjau	ic
+Padang Manis	158
+Padang Manis	16g
+Padang Manis	1bi
+Padang Manis	1d6
+Padang Manjoir	hg
+Padang Mantinggi	nk
+Padang Mantinggi Utara	nk
+Padang Mas	ad	22115
+Padang Masat	104
+Padang Masiang	82
+Padang Matinggi	d1	21411
+Padang Matinggi	hh
+Padang Matinggi	ho
+Padang Matinggi	ke	22727
+Padang Matinggi GNT	hb
+Padang Matinggi Lestari	ke	22727
+Padang Matinggi Simundol	hb
+Padang Mekar	4kj
+Padang Merbau	173
+Padang Merbau	k8
+Padang Meuria	43
+Padang Mulia	1fo
+Padang Mumpo	157
+Padang Mutung	pp
+Padang Nangka	18p
+Padang Nibung	15e
+Padang Niur	159
+Padang Pagun	10b
+Padang Palangeh	xc
+Padang Pandan	158
+Padang Panjang	16l
+Padang Panjang	3dq
+Padang Panjang	3th
+Padang Panjang	3vn
+Padang Panjang	5i
+Padang Panyang	6e
+Padang Parsadaan	8y
+Padang Pasir	5q
+Padang Pasir	ov	25112
+Padang Pelasan	16y
+Padang Pelawi	16t
+Padang Pengrapat	3wu
+Padang Peri	16x
+Padang Perigi	10g
+Padang Petron	16i
+Padang Peulumat	a
+Padang Pio	3nd
+Padang Pulau	cj
+Padang Raharja	565
+Padang Rambun	173
+Padang Ratu	12u
+Padang Ratu	199
+Padang Ratu	1a6
+Padang Ratu	1bi
+Padang Ratu	1bv
+Padang Ratu	1d3
+Padang Raya	1ea
+Padang Raya	3wa
+Padang Raya	4hn
+Padang Rejo	11w
+Padang Rejo	19p
+Padang Rejo	1di
+Padang Rindu	1e6
+Padang Rubek	6e
+Padang Sakti	7r
+Padang Sambian Kaja	37r	80117
+Padang Sanggar	ee
+Padang Sappa	4gm
+Padang Sarai	p3	25173
+Padang Sari	12p
+Padang Sari	3ud
+Padang Sari	cu
+Padang Sawah	pu
+Padang Sepan	16a
+Padang Serai	18l
+Padang Serasan	15a
+Padang Serunaian	16w
+Padang Seurahet	20
+Padang Sialang	15f	38517
+Padang Siandomang	8z
+Padang Sibusuk	lp
+Padang Sikabu	21
+Padang Sikabu	5j
+Padang Sikabu	pi
+Padang Silojongan	em	22982
+Padang Sipirok	d0
+Padang Siring	156
+Padang Siring	18g	38382
+Padang Subur	4gm
+Padang Tambak	157
+Padang Tambak	186
+Padang Tambak	1ap
+Padang Tangah Payobadar	ph	26231
+Padang Tanggul	3ve
+Padang Tanggung	te
+Padang Tarok	ll
+Padang Tarok	ms
+Padang Temu	14q
+Padang Tepong	13k
+Padang Terubuk	ty	28155
+Padang Tiakar	ph	26232
+Padang Tikar Dua	3o7
+Padang Tikar Satu	3o7
+Padang Timur	4sz
+Padang Tinggi	16f
+Padang Tinggi Piliang	pf	26224
+Padang Titiran	13n
+Padang Toboh Ulakan	md
+Padang Tualang	a1
+Padang Tuju	4gg
+Padang Tumbuo	49j
+Padang Ulak Tanjung	187
+Padang Unoi	4e
+Padang XI Punggasan	kx
+Padangan	2aq
+Padangan	2kt
+Padangan	2mi
+Padangan	2w6
+Padangan	36m
+Padangasri	2sl
+Padangbai	37a
+Padangbulia	37k
+Padangdangan	2zu
+Padangdata Tanahmati	pf	26223
+Padangguni	4kj
+Padangguni Utama	4k1
+Padangin	3vn
+Padangin	3vs
+Padangiring	4h3
+Padangjaya	21m
+Padangkerta	37b
+Padangloang	4be
+Padangloang	4fl
+Padangloang Alau	4fl
+Padangmentoyo	2w1
+Padango	44h
+Padangon	467
+Padangsambian	37r	80117
+Padangsambian Kelod	37r	80117
+Padangsari	21m
+Padangsari	2gv	50267
+Padangtongah Balainanduo	pf	26224
+Padarama	1r9
+Padaran	2ai
+Padarangin	282
+Padarek	1r8	45553
+Padarek	1t0
+Padarincang	353
+Padaringan	1qy
+Padarni	53c
+Padas	26z
+Padas	291
+Padas	29a
+Padas	2jt
+Padas	2ub
+Padas	2vc
+Padasan	2pr
+Padasan	2wn
+Padasari	1ub
+Padasari	2fg
+Padasenang	1m5
+Padasugih	2g0	52214
+Padasuka	1km
+Padasuka	1ms
+Padasuka	1n6
+Padasuka	1nz
+Padasuka	1o7
+Padasuka	1ob
+Padasuka	1ol
+Padasuka	1pv
+Padasuka	1u7
+Padasuka	1zj	40125
+Padasuka	20t	40526
+Padasuka	31y
+Padasuka	338
+Padasuka	33a
+Padasuka	34u
+Padasuka	34w
+Padatuo	4d6
+Padaulun	1nq
+Padawaas	1o7
+Padawaras	1p6
+Paddinging	4c6
+Paddumpu	47l
+Paddupa	4f4	90914
+Padebuolo	4rp
+Padeg	2y1
+Padei Darat	488
+Padei Laut	488
+Padek	2f8
+Padelegan	2z6
+Pademangan Barat	1j0	14420
+Pademangan Timur	1j0	14410
+Pademawu Barat	2z6
+Pademawu Timur	2z6
+Pademonegoro	2sg
+Padende	4a4
+Padenganploso	2xc
+Padengo	4q0
+Padengo	4qg
+Padengo	4r4
+Padengo	4r6
+Padengo	4r9
+Paderape	3f9
+Padesa	39n
+Padi	2jo
+Padi	2sm
+Padi Jaya	3o4
+Padi Kaye	3kw
+Padike	2zl
+Padingkian	4aa
+Padira Tana	3if
+Pado-Pado	487
+Padoang Doangan	4ea
+Padolo	3ad
+Padomasan	2e1
+Padomasan	2o3
+Padu Banjar	3ny
+Padu Raksa	106
+Padua	56c	99640
+Padua Mendalam	3ly
+Paduan Rajawali	1bc
+Padukuan	o6
+Padukuhan Kraton	2h3	51146
+Padung Kumang	3lo
+Padung Kumang	3m7
+Padungnyo	46k
+Paduraksa	10q
+Paduraksa	13p
+Paduraksa	2f3
+Paduraksa	zb
+Paduran Mulya	3rp
+Paduran Sebangau	3rp
+Padurenan	1k4
+Padurenan	20f	17156
+Padurenan	2bf
+Padurenan	35l	15159
+Padureso	24d
+Padureso	2d3
+Paduroso	24l	54112
+Padurungan	2yl
+Padusan	2sn
+Padwa	51k
+Padwa Pantai	51k
+Paedam	56y
+Paeng	2yo
+Paenre Lompoe	4b6
+Paepalean	4id
+Paga	3en
+Pagaden	1vh
+Pagadih	mu
+Pagadungan	1x5
+Pagadungan	32l
+Pagagan	2z6
+Pagai	50r
+Pagaitan	47p
+Pagak	237
+Pagak	24h
+Pagak	294
+Pagak	2mm
+Pagak	2rr
+Pagal	3g8
+Pagal Baru	3ll
+Pagale	5gi
+Pagaleme	58h
+Pagaleme	58p
+Pagaluk	5ch
+Pagaluyon	40s
+Pagamba	5bf
+Paganden	2y0
+Pagandon	1tc
+Pagar	175
+Pagar	1al
+Pagar	40f
+Pagar Agung	102	31417
+Pagar Agung	109	31417
+Pagar Agung	10d
+Pagar Agung	12k
+Pagar Agung	170
+Pagar Agung	175
+Pagar Agung	17o
+Pagar Agung	17y
+Pagar Agung	18d
+Pagar Agung	zh
+Pagar Agung	zm
+Pagar Alam	10b
+Pagar Alam	14m
+Pagar Alam	16s
+Pagar Alam Ulu Belu	1bo
+Pagar Ayu	10s
+Pagar Banyu	15b
+Pagar Banyu	169
+Pagar Banyu	175
+Pagar Batu	100
+Pagar Batu	2zn
+Pagar Batu	ds
+Pagar Besi	18d
+Pagar Bosi	c9
+Pagar Buana	1dz
+Pagar Bukit	1ed
+Pagar Bukit Induk	1ed
+Pagar Bulan	11o
+Pagar Dalam	1e4
+Pagar Dalam	1e5
+Pagar Desa	117
+Pagar Dewa	12m
+Pagar Dewa	12v
+Pagar Dewa	159	38513
+Pagar Dewa	16m
+Pagar Dewa	16p
+Pagar Dewa	188
+Pagar Dewa	18h	38211
+Pagar Dewa	1at
+Pagar Dewa	1ax
+Pagar Dewa	1e1
+Pagar Dewa	yo
+Pagar Dewa	yv
+Pagar Dewa	zb
+Pagar Dewa	zp
+Pagar Dewa	zu
+Pagar Dewa	zy
+Pagar Dewa Suka Mulya	1e1
+Pagar Gading	15a
+Pagar Gading	1al
+Pagar Gunung	10b
+Pagar Gunung	15k
+Pagar Gunung	16s
+Pagar Gunung	181
+Pagar Gunung	18g	38382
+Pagar Gunung	ec
+Pagar Gunung	hd
+Pagar Gunung	zl
+Pagar Iman	1cz
+Pagar Jambi	bq
+Pagar Jati	105
+Pagar Jati	10d
+Pagar Jati	13m
+Pagar Jati	13o
+Pagar Jati	18a
+Pagar Jati	18g
+Pagar Jati	bc	20518
+Pagar Jati	zw
+Pagar Jaya	1d8
+Pagar Jaya	1e0
+Pagar Kaya	10i
+Pagar Kaya	111
+Pagar Lebata	3lt
+Pagar Manik	gs
+Pagar Mayang	s2
+Pagar Mentimun	3l8
+Pagar Merbau I	bd
+Pagar Merbau II	bd
+Pagar Merbau III	bc	20515
+Pagar Negara	102
+Pagar Pinang	bl
+Pagar Puding	xn
+Pagar Puding Lamo	xu
+Pagar Ruyung	161
+Pagar Ruyung	169
+Pagar Sari	102
+Pagar Sari	10t
+Pagar Tengah	13j
+Pagar Wangi	14o
+Pagaran	8v
+Pagaran Baringin	ht
+Pagaran Baringin	i3
+Pagaran Baru	86
+Pagaran Batu	hh
+Pagaran Bira Julu	hn
+Pagaran Dolok Pinarik	hv
+Pagaran Dolok Sosa Jae	hr
+Pagaran Gala-Gala	e8
+Pagaran Honas	8g
+Pagaran Jae Batu	hq
+Pagaran Jalu-Jalu	hq
+Pagaran Julu	83
+Pagaran Julu II	hc
+Pagaran Lambung III	8o
+Pagaran Lambung IV	8o
+Pagaran Malaka	hq
+Pagaran Manggis	hv
+Pagaran Mompang	hq
+Pagaran Nauli	86
+Pagaran Silindung	hq
+Pagaran Singkam	he
+Pagaran Siregar	hc
+Pagaran Tapah	s7
+Pagaran Tayas	hv
+Pagaran Tonga	e5
+Pagaran Tonga	he
+Pagaranbira Jae	hn
+Pagarawan	1f5
+Pagarbatu	8p
+Pagardin	105
+Pagardin	16b
+Pagarjati	zp
+Pagarugom	591
+Pagaruyung	3vy
+Pagaruyung	lu
+Pagaruyung	px
+Pagaruyung	zz
+Pagat	3v1
+Pagatan Besar	3sf
+Pagatan Hilir	3qf
+Pagatan Hulu	3qf
+Pagebangan	24a
+Pagedangan	1v9
+Pagedangan	231
+Pagedangan	23w
+Pagedangan	2fk
+Pagedangan	2mt
+Pagedangan	348	15339
+Pagedangan Ilir	33u
+Pagedangan Udik	33u
+Pagedongan	23p
+Pagejugan	2g0
+Pagelak	23d
+Pagelaran	1di
+Pagelaran	1km
+Pagelaran	1lz
+Pagelaran	1mq
+Pagelaran	2ez
+Pagelaran	2nh
+Pagelaran	325
+Pagelaran	32w
+Pagendingan	2z7
+Pagendisan	2aq
+Pagenjahan	33u
+Pagentan	23j
+Pagentan	2n8
+Pagenteran	2ex
+Pager	2cq
+Pager	2jt
+Pager	2rm
+Pager	3se
+Pager Agung	35x
+Pagerageung	1q7
+Pageraji	1t5
+Pageraji	22d
+Pageralam	1pi
+Pageralang	222
+Pagerandong	22r
+Pagerandong	22v
+Pagerbarang	2fe
+Pagerbatu	32u	42215
+Pagerbumi	1ym
+Pagerdawung	2dv
+Pagerejo	253
+Pagerejo	2jp
+Pagergunung	1yr
+Pagergunung	23m
+Pagergunung	25r
+Pagergunung	2cu
+Pagergunung	2cx
+Pagergunung	2df
+Pagergunung	2f8
+Pagergunung	2lr
+Pagerharjo	2b1
+Pagerharjo	2hj
+Pagerjo	2sy
+Pagerjurang	25z
+Pagerkasih	2fb
+Pagerkidul	2jq
+Pagerkukuh	254	56314
+Pagerlor	2jq
+Pagerluyung	2sy
+Pagermaneuh	1mr
+Pagerngumbuk	2sc
+Pagerpelah	23i
+Pagersari	1q7
+Pagersari	25j
+Pagersari	2cn
+Pagersari	2d7
+Pagersari	2dh
+Pagersari	2l3
+Pagersari	2nb
+Pagertanjung	2tg
+Pagertoyo	2dj
+Pagerukir	2k4
+Pagerungan Besar	306
+Pagerungan Kecil	306
+Pageruyung	2df
+Pagerwangi	1y3
+Pagerwangi	2fd
+Pagerwesi	2wa
+Pagerwojo	2dj
+Pagerwojo	2kv
+Pagerwojo	2lr
+Pagerwojo	2sh
+Pagerwojo	2t3
+Pagesangan	31l	60233
+Pagesangan	3as
+Pagesangan Barat	3as
+Pagesangan Timur	3as
+Paghai	572
+Pagimana	464
+Pagindar	fw
+Pagintungan	350
+Pagirikan	1v8	45227
+Pagiyanten	2fk
+Pagojengan	2fv
+Pagolome	58m
+Pagomogo	3i6
+Pagon	1vg
+Pagona	5ff
+Pagongan	2fm
+Pagongga	5fd
+Pagotan	2ua
+Pagowan	2ns
+Pagu	2m0
+Pagu	2m5
+Paguan	2q7
+Pagubugan	21c
+Pagubugan Kulon	21c
+Pagumenganmas	2eu
+Pagundan	1r6
+Pagung	2lv
+Pagur	e7
+Pagur Dotan	8q
+Pagur Satio	hw
+Pagurawan	gz
+Pagutan	27t
+Pagutan	2jk
+Pagutan	385
+Pagutan	3as	83117
+Pagutan Barat	3as
+Pagutan Timur	3as
+Paguyaman	4rq	96129
+Paguyangan	2f1
+Paguyangan	2fv
+Paguyuban	1d6
+Pahae Aek Sagala	94
+Pahalatan	3v3
+Pahaleten	41r
+Pahampangan	3uq
+Pahandut	3sa
+Pahandut Seberang	3sa
+Pahang	h3
+Pahang	k1	21369
+Pahang Asri	123
+Paharangan	3uw
+Pahauman	3n8
+Pahawan	3rl
+Pahayu Jaya	1ax
+Pahepa	44l
+Pahesan	29p
+Pahger Nkindik	53o
+Pahiama	44k
+Pahieme I	8b
+Pahieme II	8b
+Pahirangan	3ov
+Pahlawan	14c
+Pahlawan	15m
+Pahlawan	6i
+Pahlawan	6k
+Pahlawan	h4
+Pahlawan	jh
+Pahlawan	jl	21132
+Pahlawan	k3	20743
+Pahlawan Belui	ur
+Pahlawan Ratu	16i
+Pahlawan Setia	1xg
+Pahmungan	1e3
+Pahokng	3n3
+Pahola	3h5
+Pahoman	1eu	35213
+Pahonjean	21m
+Pai	3a2
+Pai	4j2	90243
+Pai	51j
+Paido	5fe
+Paidori	51j
+Pailelang	3do
+Paima	5e4
+Painan	kt
+Painan Selatan Painan	kt
+Painan Timur Painan	kt
+Painapang	3ei
+Paindoan	dp
+Paisu Buloli	46c
+Paisubatu	48k
+Paisubebe	4a8
+Paisulamo	4aa
+Paisuluno	48p
+Paisumbaos	4yj
+Paisumosoni	4a7
+Paisumusoni	48m
+Pait	2et
+Pait	2nc
+Pait	3ww
+Paitan	24r
+Paitana	4bv
+Paiton	2r2
+Paja	337
+Pajagalan	2zi	69416
+Pajagan	1tu
+Pajagan	337
+Pajahan	36m
+Pajajar	1t8
+Pajajaran	1zb
+Pajala	4om
+Pajalele	4f6
+Pajalele	4fe
+Pajalele	4s1
+Pajalesang	4et
+Pajalesang	4jb
+Pajam	4mx
+Pajambon	1rf
+Pajanangger	305
+Pajang	2gc	57146
+Pajang	35d	15126
+Pajang	4gn
+Pajangan	2xg
+Pajangan	38b
+Pajar	66
+Pajar Baru	162
+Pajar Bulan	103
+Pajar Bulan	104
+Pajar Bulan	10d
+Pajar Bulan	12s
+Pajar Bulan	133
+Pajar Bulan	155
+Pajar Bulan	156
+Pajar Bulan	16h
+Pajar Bulan	16w
+Pajar Bulan	1ap
+Pajar Bulan	1e9
+Pajar Bulan	yo
+Pajar Bulan	zj
+Pajar Indah	ze
+Pajar Menang	13i
+Pajar Tinggi	103
+Pajarakan	2nz
+Pajaran	2mr
+Pajaran	2rt
+Pajaran	2uj
+Pajaten	1ww
+Pajaten	1ys
+Pajawankidul	1r6
+Pajawanlor	1r9
+Pajeko	47v
+Pajeksan	2au
+Pajeng	2wd
+Pajeruan	2yw
+Pajerukan	226
+Paji	2xc
+Pajinian	3eb
+Pajintan	3ok
+Pajjukukang	4dx
+Pajomblangan	2ep
+Paju	2k7	63415
+Pajukungan	3v5
+Pajukungan Hilir	3vc
+Pajukungan Hulu	3vc
+Pajurangan	2r8
+Pak Bulu	3ki
+Pak Laheng	3kd
+Pak Mayam	3n2
+Pak Utan	3kd
+Paka	3g7
+Paka Indah	4nm
+Paka'an Dajah	2yq
+Paka'an Laok	2yq
+Pakacangan	3vg
+Pakadoodan	45n	95512
+Pakah	2vh
+Pakahan	26p
+Pakak	3lr
+Pakal	31s	60196
+Pakala	4h4
+Pakalongan	1ph
+Pakalongan	2yt
+Pakam	gz
+Pakam Raya	gz
+Pakam Raya Selatan	gz
+Pakamban Daya	2zs
+Pakamban Laok	2zs
+Pakan Dalam	3uw
+Pakan Kurai	pc	26112
+Pakan Labuah	pe	26134
+Pakan Rabaa	od
+Pakan Rabaa Tengah	od
+Pakan Rabaa Timur	od
+Pakan Rabaa Utara	od
+Pakan Sinayan	mq
+Pakan Sinayan	pf	26226
+Pakandangan	mk
+Pakandangan Barat	2zm
+Pakandangan Sangra	2zm
+Pakandangan Tengah	2zm
+Pakang	26b
+Pakansari	1ju	16915
+Pakantan Dolok	ep
+Pakantan Lombang	ep
+Pakapasangirang	1rp
+Pakapasanhilir	1rp
+Pakapuran	3vg
+Pakapuran Kecil	3uw
+Pakare	5fz
+Pakasai	pn	25524
+Pakat Jeroh	6x
+Pakatellu	3w7
+Pakatto	4cg
+Pakava	475
+Pakava	4rv
+Pakel	26b
+Pakel	2ke
+Pakel	2kj
+Pakel	2kt
+Pakel	2l7
+Pakel	2nu
+Pakel	2pl
+Pakel	2qr
+Pakel	2t6
+Pakel	2wp
+Pakelan	30a	64123
+Pakelen	23d
+Pakem	24t
+Pakem	2an
+Pakem	2q3
+Pakembangan	1r7	45572
+Pakembangan	1rd
+Pakembaran	2f9
+Pakembaran	2fj	52415
+Pakembinangun	2iz
+Pakemitan	1pa
+Pakemitan	1q5
+Pakemitan	1zy
+Pakemitankidul	1q5
+Pakeng	4fu
+Pakenjeng	1ox
+Pakes	2yp
+Paket Agung	37l	81118
+Paketiban	2fi
+Paketingan	21p
+Pakhda Suka	12u
+Pakijangan	2g5
+Pakijangan	2rl
+Paking	3zy
+Pakintelan	2gw	50227
+Pakiraman	4o
+Pakis	25q
+Pakis	29g
+Pakis	2ac
+Pakis	2ap
+Pakis	2b5
+Pakis	2cm
+Pakis	2dj
+Pakis	2ko
+Pakis	2mf
+Pakis	2og
+Pakis	2pd
+Pakis	2sw
+Pakis	2wz
+Pakis	314	60256
+Pakis Baru	2jl
+Pakisaji	2l3
+Pakisaji	2lc
+Pakisaji	2n3
+Pakisan	26m
+Pakisan	2dh
+Pakisan	2pp
+Pakisan	37n
+Pakisarum	24s
+Pakisjajar	2n2
+Pakiskembar	2n2
+Pakisputih	2ep
+Pakisrejo	24m
+Pakisrejo	2l2
+Pakisrejo	2l8
+Pakisrejo	2lb
+Pakistaji	2pb
+Pakistaji	30l
+Pakit Mulau	3nk
+Pakit Selaba	3l2
+Pakkabba	4c4
+Pakkana	4f6
+Pakkasalo	4d9
+Pakkasalo	4dk
+Pakkat	g4
+Pakkat Hauagong	g7
+Pakning Asal	qp
+Pako	3g
+Pakojan	35k	15142
+Pakondang	2zw
+Pakong	2yo
+Pakong	2zd
+Pakopen	2ct	50661
+Pakowa	45c	95119
+Pakowa	464
+Pakowa Bunta	46a
+Pakpahan	8y
+Pakpahan	ga
+Pakreki	51q
+Paksebali	373
+Paku	1bq
+Paku	1fk
+Paku	3tj
+Paku	44f
+Paku	487
+Paku	4hb
+Paku	4ii
+Paku	4kk
+Paku	4t3	91351
+Paku	58
+Paku	b3
+Paku	yw	30612
+Paku Aji	w0
+Paku Aji	xk
+Paku Alam	342
+Paku Alam	3tf
+Paku Beto	3s8
+Paku Haji	18e
+Paku Jaya	4kk
+Paku Negara	1e4
+Paku Raya	3na
+Paku Selatan	44f
+Paku Sengkunyit	11z	32314
+Paku Ure	43e
+Paku Ure II	43e
+Paku Ure Kinamang	43e
+Paku Ure Tinanian	43e
+Pakualam	1ts
+Pakualam	362
+Pakuan	1yt	16134
+Pakuan	37v
+Pakuan Aji	1c0
+Pakuan Baru	1ct
+Pakuan Baru	xy	36132
+Pakuan Ratu	1ct
+Pakuan Sakti	1ct
+Pakuan Timur	3ur
+Pakubalaho	4b9
+Pakubaun	3bf
+Pakubeureum	1td
+Pakue	4na
+Pakuhaji	1vc
+Pakuhaji	1y8
+Pakuhaji	342
+Pakujati	2fv
+Pakujaya	362	15324
+Pakuk	2r
+Pakukerto	2rn
+Pakuku Jaya	455
+Pakulaut	2fa
+Pakuli	49y
+Pakuli Utara	49y
+Pakulonan	362	15325
+Pakulonan Barat	34b
+Pakuluran	32t
+Pakumbang	3ne
+Pakumbulan	2eq
+Pakuncen	22w
+Pakuncen	251
+Pakuncen	2j7
+Pakuncen	2tw
+Pakuncen	34j
+Pakunden	25d
+Pakunden	2k7	63416
+Pakunden	30b
+Pakunden	30d	66122
+Pakuniran	2pn
+Pakuniran	2r0
+Pakuon	1ml
+Pakuon Agung	1ad
+Pakuran	23r
+Pakuran	243
+Pakurejo	2cu
+Pakusamben	1s0
+Pakusari	2oq
+Pakutandang	1nm
+Pakutik	3tl
+Pakuure Satu	43e
+Pakuure Tiga	43e
+Pakuweru	43e
+Pakuweru Utara	43e
+Pakuwesi	2pt
+Pakuwon	1o0	44117
+Pakuwon	1oj
+Pal 30	160
+Pal Batu	3vj
+Pal Putih	5m5
+Pal Sembilan	3ob
+Pal Seratus	15u
+Pal VII	15u
+Pal VIII	15u
+Pala Kota	3m8
+Pala Moko	3h6
+Pala Pasang	3kz
+Pala Pintas	3m0
+Pala Pulau	3ly
+Palaan	2n4
+Palabatu I	48l
+Palabatu II	48l
+Palabuan	1t7
+Palabuan	1ue
+Palabuhanratu	1ky
+Palabusa	4pn
+Paladan	4so
+Paladang	4g0
+Palae	4cu
+Palaes	43v
+Palagi	5fi
+Palahanaeng	42h
+Palahidu	4mv
+Palahidu Barat	4mv
+Palajau	3v4
+Palajau	4bw
+Palak Aneh	pm
+Palak Bengkerung	15c
+Palak Hilir	5i
+Palak Hulu	5i
+Palak Siring	155
+Palak Tanah	zi
+Palaka Hembi	3gn
+Palakka	4d3	92761
+Palakka	4em
+Palakka	4g0
+Palalang	2zd
+Palalangan	2q1
+Palaluar	ln
+Palam	3wn	70731
+Palam	48r
+Palama	3a3
+Palamaki	49w
+Palamba	422
+Palambarae	4b6
+Palamdua	5eu
+Palamea	4yg
+Palampai	3pd
+Palampang	4bf
+Palampitan Hilir	3vf
+Palampitan Hulu	3vf
+Palandan	4hr
+Palang	2wx
+Palangan	2ql
+Palangan	2xn
+Palangan	3ot
+Palangbesi	2re
+Palangga	4ku
+Palangga	4lk
+Palanggai	3gq
+Palangi'	4ig
+Palangiseng	4et
+Palangka	3sc
+Palangka	4cu
+Palangkai	3pf
+Palangkau Baru	3pg
+Palangkau Lama	3pg
+Palangki	lk
+Palangsari	2rh
+Palanro	4eo
+Palanyar	32b
+Palapa	1ej
+Palapat	48q
+Palapi	3vr
+Palapi	495
+Palar	26n
+Palarahi	4jy
+Palareng	42i
+Palas	rk
+Palas	u5	28264
+Palas Aji	18w
+Palas Jaya	18w
+Palas Pasemah	18w
+Palasa	2zl
+Palasa Lambori	499
+Palasa Tangki	499
+Palasa Tengah	499
+Palasah	1td
+Palasah	1ti
+Palasari	1kl
+Palasari	1n0
+Palasari	1ue
+Palasari	1w3
+Palasari	1zu	40615
+Palasari	347
+Palasari Girang	1lf
+Palasari Hilir	1la
+Palatta	4t4
+Palattae	4d3
+Palau	47k
+Palawa'	4i8
+Palbapang	2hs	55713
+Paldas	11o
+Palding	dc
+Palding Jaya Sumbul	dc
+Pale	4xn
+Palebon	2gq	50246
+Palebon	2xv
+Palece	4t8
+Paledah	1yp
+Paledang	1yv	16122
+Paledang	1zi	40261
+Paleleh	47z
+Paleloan	423	95619
+Palelon	439
+Palem Jaya	3kt
+Palem Raya	138
+Palembang	32j
+Palembapang	18s
+Palembon	2vy
+Palengaan Dajah	2za
+Palengaan Laok	2za
+Palenggian	2yw
+Paleran	2o7
+Paleromon	5ej
+Palesan	4h7
+Palesanggar	2zb
+Palette	4do	92719
+Paleuh Blang	2l
+Paleuh Pulo	2l
+Palewai	4jr
+Pali'	4gz
+Palia Naopat	bs
+Paliat	306
+Paliat	3vm
+Palih Baru	3op
+Palihan	2h9
+Palilolon	3hb
+Palimanan Barat	1sw
+Palimanan Timur	1sc
+Palimbang Sari	3vi
+Palimbangan	3vi
+Palimbangan Gusti	3vi
+Palimbungan	21
+Paling Serumpun	ya
+Palinggihan	1w8
+Palingi	4ob
+Palingi Barat	4ob
+Palingi Timur	4ob
+Palingkau	3ql
+Palingkau	3u5
+Palingkau Asri	3pg
+Palingkau Baru	3pg
+Palingkau Jaya	3pg
+Palingkau Lama	3pg
+Palingkau Sejahtera	3pg
+Palintuma	47f
+Paliorong	4hb
+Palipan	v1
+Palipi	de
+Palipi	gc
+Palipi Soreang	4te
+Palippu	4f6
+Paliptek	5ds
+Palipu	4h4
+Palir	1su
+Paliwara	3vf	71418
+Palkun	qn	28723
+Pall XI	93
+Pallae	4dl
+Pallakawe	47l
+Pallameang	4fo
+Pallangga	4ch
+Pallantikang	4bh
+Pallantikang	4bo
+Pallantikang	4bx
+Pallantikang	4c5
+Pallantikang	4cn
+Pallantikang	4dw	90516
+Pallawa	4dq
+Pallawarukka	4df
+Pallawarukka	4f0
+Palleko	4c2
+Pallengu	4bo
+Pallima	3oe
+Pallimae	4ez
+Pallimae	4m6
+Pallime	4dl
+Pallis	4t9
+Pallombuan	gc
+Palmerah	1j8
+Palmeriam	1jk	13140
+Palo	4xk
+Palo'lo'an	300
+Paloan	3n8
+Paloh	2o
+Paloh	2xd
+Paloh	3b
+Paloh	3y
+Paloh	4y
+Paloh	52
+Paloh Awe	3r
+Paloh Batee	7o
+Paloh Dama	5e
+Paloh Gadeng	3n
+Paloh Igeuh	3n
+Paloh Jeurat Beurabo	39
+Paloh Jeureula	3c
+Paloh Kambuek	38
+Paloh Kaye Kunyet	54
+Paloh Kayee Kunyet	41
+Paloh Lada	3n
+Paloh Mambu	41
+Paloh Mampre	5c
+Paloh Mampree	41
+Paloh Me	54
+Paloh Naleueng	3l
+Paloh Panyang	51
+Paloh Peuradi	5e
+Paloh Punti	7r
+Paloh Pupu	59
+Paloh Raya	3h
+Paloh Raya	3r
+Paloh Raya	5e
+Paloh Seulimeng	51
+Paloh Teungoh	3g
+Paloh Tinggi	3h
+Paloh Tok Due	3d
+Paloh lhok Usi	3h
+Palok	5o
+Palokan Inderapura	l1
+Palon	2a0
+Palong	3k
+Palongaan	4tm
+Palongan	2zm
+Palongki	4di
+Palopat Maria	kg	22704
+Palopat Pijor Koling	kh
+Palopo	4r0
+Palotawo	4lh
+Palowewu	4lt
+Palpam	5i8
+Palrejo	2td
+Palsam	5hu	99542
+Palu	136
+Palu Rejo	3pv
+Paluah Terap	176
+Paluan	40r
+Paluga	5au
+Palugon	21n
+Paluh	t4
+Paluh Kemiri	bc	20513
+Paluh Kurau	b8
+Paluh Manan	b8
+Paluh Manis	a2
+Paluh Pakeh Babussalam	a8
+Paluh Sibaji	be
+Paluhombo	27d
+Palukae	5ej
+Palukahan	3vb
+Paluke	5go
+Palumagi	58y
+Palumbonsari	1xb
+Palumbungan	22w
+Palumbungan Wetan	22w
+Palung Raya	pq
+Palunggame	5gq	99593
+Palupi	4as	94238
+Palur	27f
+Palur	2u8
+Palur Dua	5di
+Palur Satu	5di
+Palurahan	32f
+Pam	5kb
+Pama Salak	zy
+Pamagersari	1kc
+Pamah	df
+Pamah	gs
+Pamah Tambunan	9r
+Pamaha	55i
+Pamait	3pw	73751
+Pamak	1gs
+Pamakayo	3e9
+Pamalayan	1og
+Pamalayan	1ot
+Pamalayan	1oy
+Pamalayan	1qb
+Pamalian	3ot
+Pamandati	4lm
+Pamangka	3pw
+Pamanto	39a
+Pamanuk	34s
+Pamanukan	1vl
+Pamanukan Hilir	1vl
+Pamanukan Sebrang	1vl
+Pamarai	hb
+Pamarangan Kanan	3vn
+Pamarangan Kiwa	3vo
+Pamarayan	32c
+Pamarayan	34y
+Pamarican	1qr
+Pamaroh	2zg
+Pamarunan	3rk
+Pamatan	2rd
+Pamatang Asilom	bh
+Pamatang Gajing	bh
+Pamatang Limau	3r6
+Pamatang Panei	bk
+Pamatang Panombeian	bk
+Pamatang Raya	c8
+Pamatang Sahkuda	bh
+Pamatang Sidamanik	bp
+Pamatang Silampuyang	bg
+Pamatang Simalungun	bg
+Pamatang Sinaman	cb
+Pamatata	4ax
+Pamayahan	1ux
+Pambang Baru	qo
+Pambang Pesisir	qo
+Pambarea	4ah
+Pambe	4sp
+Pamboborang	4te
+Pambotandjara	3gh
+Pamburu	3gq
+Pambusuang	4t9
+Pamebut	5at
+Pamedaran	2g7
+Pamegarsari	1k3
+Pamek	5dp
+Pamekaran	1nu	40912
+Pamekaran	1u5
+Pamekaran	1x9
+Pamekarsari	1o5
+Pamekarsari	1ty
+Pamenang	1di
+Pamenang	v3
+Pamengger	2fy
+Pamengkang	1s7
+Pamengkang	34h
+Pamesi	qx
+Pameungpeuk	1oq
+Pameuntasan	1nz
+Pameutingan	1p6
+Pami	53e
+Pami	5gp
+Pamijahan	1ka
+Pamijahan	1pd
+Pamijahan	1r9
+Pamijahan	1sd
+Pamijen	22f
+Pamijen	22i
+Pamijen	2fu
+Paminggalan	4tg
+Paminggir	1o0	44118
+Paminggir	3vj
+Paminggir Seberang	3vj
+Pamintangan	3vg
+Pamiritan	2fd
+Pammana	4f0
+Pammanu	4gp
+Pammas	4e8
+Pammase	4fw
+Pammesakang	4gj
+Pammulukang	4s8
+Pammusureng	4d2
+Pamokolan	1qe
+Pamola'an	2yu
+Pamolokan	2zi	69412
+Pamona	46p
+Pamong	34l
+Pamongan	2bz
+Pamongan	2lw
+Pamonoran	hb
+Pamorah	2ym
+Pamoroh	2zg
+Pamosean	4sh
+Pamoseang Pangga	4si
+Pamotan	1yq
+Pamotan	2af
+Pamotan	2mp
+Pamotan	2s6
+Pamotan	2xa
+Pamoyanan	1m9
+Pamoyanan	1ms
+Pamoyanan	1q6
+Pamoyanan	1w8
+Pamoyanan	1yt	16136
+Pamoyanan	1zb
+Pampalu	437
+Pampanan	3vt
+Pampang	2i6
+Pampang	4j0
+Pampang Dua	3ky
+Pampang Dua	3ln
+Pampang Harapan	3nx
+Pampang Tangguk Jaya	1ag
+Pampangan	1aq
+Pampangan	1bk
+Pampangan	1d3
+Pampangan	yz
+Pampangan Nan XX	oy	25227
+Pamriyan	24q
+Pamriyan	2do
+Pamuatan	lp
+Pamubulan	32y
+Pamukan Indah	3t2
+Pamulang Barat	366	15417
+Pamulang Timur	366	15417
+Pamulihan	195
+Pamulihan	1oj
+Pamulihan	1r2
+Pamulihan	1rk
+Pamulihan	1tv
+Pamulihan	1u2
+Pamulihan	21k
+Pamulihan	2g6
+Pamumu	5gn
+Pamuntaran	hf
+Pamupukan	1r1
+Pamurus	3w9
+Pamuruyan	1l8
+Pamusian	414
+Pamutaran	gc
+Pamutih	2f8
+Pamutuh	2ef
+Pana	3c8
+Pana	3kl
+Pana	4g4
+Pana	4sk
+Panaan	2za
+Panaan	3vw
+Panaan	3xl
+Panabari Hutatonga	9d
+Panacaran	324
+Panaen	3q3	73881
+Panaga	5fe	99057
+Panagan	300
+Panaguan	2z9
+Panaguan	2zc
+Panahan	3oq
+Panai	113
+Panai Makmur	ym
+Panaikang	4bq
+Panaikang	4cn
+Panaikang	4cv
+Panaikang	4eg	90619
+Panaikang	4j0
+Panaitan	3wd
+Panakkukang	4ch
+Panal	5gp
+Panalulun	5gp
+Panama	3hf
+Panamas	3pa	73514
+Panambangan	1s4
+Panambangan	2pt
+Panambea Barata	4lq
+Panamboang	4yi
+Panambungan	4is
+Panampangan	gg
+Panamparan	ds
+Panamping	358
+Panampuang	mr
+Pananaru	42f
+Panancangan	33d
+Panancangan	35z	42124
+Pananekeng	42n	95811
+Panang Jaya	ze
+Panangan Mata	1p
+Pananggahan	83
+Pananggahan	8i
+Pananggangan	gb
+Pananggangan II	gb
+Pananggapan	1ms
+Pananggungan	2zq
+Panangian	3vg
+Panangkalaan	3vg
+Panangkalaan Hulu	3vg
+Pananjung	1ny
+Pananjung	1o3
+Pananjung	1ox
+Pananjung	1yr
+Pananrang	4fq
+Panantian	12m
+Panaongan	2zu
+Panapat	4a8
+Panaragan	1du
+Panaragan	1qa
+Panaragan	1yv	16125
+Panaragan Jaya	1du
+Panaragan Jaya Indah	1du
+Panaragan Jaya Utama	1du
+Panarian	hw
+Panarukan	3pu
+Panarung	3ph
+Panarung	3sa
+Panas	40w
+Panasakan	47r	94511
+Panasen	425
+Panasibaja	4a5
+Panaungan	94
+Panawa	1ox
+Panawakan	3vi
+Panawangan	1qi
+Panawaren	23c
+Panawu	4at
+Panawuan	1rv
+Panca	2p
+Panca	hc
+Panca Agung	3zq
+Panca Arga	cx
+Panca Bakti	1d5
+Panca Bakti	wb
+Panca Desa	11w
+Panca Jaya	3qk
+Panca Jaya	3xb
+Panca Karsa	4hw
+Panca Karsa Purna Jaya	1be
+Panca Karya	3u0
+Panca Karya	vn
+Panca Kubu	2p
+Panca Makmur	4aj
+Panca Marga	1e2
+Panca Mukti	11l
+Panca Mukti	188
+Panca Mukti	475
+Panca Mukti	sq
+Panca Mulia	1be
+Panca Mulya	11s
+Panca Mulya	11w
+Panca Mulya	wb
+Panca Negeri	1d2
+Panca Tunggal	115
+Panca Tunggal	12f
+Panca Tunggal	192
+Panca Tunggal	1fm
+Panca Tunggal Benawa	z9
+Panca Tunggal Jaya	1ba
+Panca Warna	1dq
+Pancado	4zu
+Pancaitana	4d5
+Pancakarsa I	4r3
+Pancakarsa II	4r3
+Pancakarya	1x5
+Pancakarya	2oj
+Pancakh Iman	k
+Pancaksuji	1tg
+Pancalaksana	35y
+Pancalang	1rl
+Pancana	4el
+Pancanegara	352
+Pancar Jelobok	6u
+Pancaregang	34v
+Pancaroba	3o5
+Pancasan	22a
+Pancasari	37k
+Pancasila	18q
+Pancasila	46q
+Pancasura	1on
+Pancaukan	ht
+Pancawangi	1p9
+Pancawarna	za
+Pancawati	1kk
+Pancawati	1wq
+Panciro	4cc
+Pancor	2z2
+Pancor	301
+Pancor	38l	83611
+Pancoran	1jh	12780
+Pancoran	2px
+Pancoran	4zo
+Pancoran Mas	20h	16436
+Pancuang Taba	l0
+Pancuma	49m
+Pancur	1hn
+Pancur	2aj
+Pancur	2bk
+Pancur	2ri
+Pancur	2w8
+Pancur	360
+Pancur	3k9
+Pancur	r6
+Pancur Batu	ah
+Pancur Ido	9r
+Pancur Jaya	qr
+Pancur Mas	13l
+Pancur Mas	1az
+Pancur Negara	16g
+Pancur Pangko	hf
+Pancur Pungah	12j
+Pancuran	45h	95556
+Pancuran	4qq
+Pancuran Bambu	jw
+Pancuran Bangko	um
+Pancuran Dewa	jw	22532
+Pancuran Gading	px
+Pancuran Gerobak	ju	22524
+Pancuran Kerambil	jw	22531
+Pancuran Pinang	jw	22534
+Pancuran Tiga	ux
+Pancuranmas	25u
+Pancurendang	22a
+Pancurwening	254	56316
+Panda	3ad
+Pandaan	2rp
+Pandahan	3sj
+Pandahan	3uf
+Pandai	39y
+Pandai	3dr
+Pandai	3ec
+Pandai Sikek	lq
+Pandajaya	46r
+Pandak	223
+Pandak	22i
+Pandak	290
+Pandak	2k1
+Pandak	2q0
+Pandak	4hj
+Pandak	53
+Pandak Bandung	36i
+Pandak Daun	3th
+Pandak Daun	3uw
+Pandak Gede	36i
+Pandaluk	48l
+Pandam Gadang	n8
+Pandamaan	3vb
+Pandamaran Jaya	3w0
+Pandan	13w
+Pandan	172
+Pandan	282
+Pandan	2aj
+Pandan	2vo
+Pandan	2yv
+Pandan	2z7
+Pandan	84	22611
+Pandan	dg
+Pandan Agung	124
+Pandan Arang	105
+Pandan Arang	13e
+Pandan Arang Ilir	10g
+Pandan Arang Ulu	zz
+Pandan Dulang	11b
+Pandan Dulang	ym
+Pandan Dulang	zw
+Pandan Duri	38h
+Pandan Enim	zb
+Pandan Indah	38d
+Pandan Jaya	124
+Pandan Jaya	x2
+Pandan Kasturi	4wt
+Pandan Lagan	x2
+Pandan Lanjang	2yd
+Pandan Makmur	x2
+Pandan Sari	11a
+Pandan Sari	1dl
+Pandan Sari	3sl
+Pandan Sari	3tu
+Pandan Sari	3ty
+Pandan Sari	3uv
+Pandan Sari	3w3
+Pandan Sari	3xo
+Pandan Sari	4o
+Pandan Sari	4q
+Pandan Sari	6i
+Pandan Sari	rh
+Pandan Sari I	12g
+Pandan Sari II	12i
+Pandan Sari Selatan	1dl
+Pandan Sejahtera	x2
+Pandan Sembuat	3ku
+Pandan Surat	1dl
+Pandan Tinggang	38d
+Pandan Wangi	38y
+Pandan Wangi	469
+Pandan Wangi	84
+Pandan Wangi	qd
+Pandanagung	2wq
+Pandanajeng	2n0
+Pandanan	26w
+Pandanan	2xv
+Pandanan	2yj
+Pandanaras	2qy
+Pandanarum	23o
+Pandanarum	2er
+Pandanarum	2lk
+Pandanarum	2nm
+Pandanarum	2sn
+Pandanblole	2tg
+Pandang	4j0
+Pandang Pandang	4ci	92115
+Pandanga	4zi
+Pandangan	483
+Pandangan Kulon	2ak
+Pandangan Wetan	2ak
+Pandanharum	29h
+Pandankrajan	2sz
+Pandanlandung	2n5
+Pandanlor	23u
+Pandanmulyo	2mz
+Pandanpancur	2xo
+Pandanrejo	24k
+Pandanrejo	2mm
+Pandanrejo	2n5
+Pandanrejo	2s1
+Pandanrejo	31v	65332
+Pandanretno	25f
+Pandanretno	25m
+Pandansari	1kh
+Pandansari	22a
+Pandansari	22q
+Pandansari	23m
+Pandansari	243
+Pandansari	25m	56414
+Pandansari	2e9
+Pandansari	2fv
+Pandansari	2gl	50139
+Pandansari	2l0
+Pandansari	2m9
+Pandansari	2mr
+Pandansari	2nb
+Pandansari	2nt
+Pandansari	2nx
+Pandansari	2qs
+Pandansari	2v5
+Pandansari Lor	2n1
+Pandantoyo	2m1
+Pandantoyo	2tv
+Pandantoyo	2w8
+Pandanu	3v0
+Pandanwangi	2nm
+Pandanwangi	2ta
+Pandanwangi	2wq
+Pandanwangi	30f	65124
+Pandat	32d
+Pandau	3oq
+Pandau Hilir	jh	20232
+Pandau Hulu I	j0	20211
+Pandau Hulu II	j9	20211
+Pandau Jaya	pt
+Pandauke	4al
+Pandawan	3v4
+Pandawanan	3vg
+Pandawei	3rl
+Pandayora	46r
+Pande	48v
+Pandean	25r
+Pandean	2ai	59211
+Pandean	2kf
+Pandean	2ko
+Pandean	2r2
+Pandean	2rt
+Pandean	2u4
+Pandean	2ui
+Pandean	2vl
+Pandean	30y	63133
+Pandean Lamper	2go	50249
+Pandeglang	32h	42211
+Pandeman	305
+Pandemulyo	2cu
+Pandere	49y
+Panderejo	2pd	68415
+Pandes	26k
+Pandes	2dq
+Pandesari	2na
+Pandeyan	266
+Pandeyan	271
+Pandeyan	27g
+Pandeyan	283
+Pandeyan	28i
+Pandeyan	2jd	55161
+Pandeyan	2ux
+Pandian	2zi	69414
+Pandiangan	dk
+Panding Jaya	3lo
+Pandiri	46o
+Panditan	2ri
+Pandiyangan	2z0
+Pandowan	2hc
+Pandowoharjo	2iw	55512
+Pandrah Janeng	55
+Pandrah Kandeh	55
+Pandran Permai	3q4
+Pandran Raya	3q4
+Pandu	2y1
+Pandu	456	95249
+Pandu Raya	3kt
+Pandu Sanjaya	3or
+Pandua Tana	3ij
+Panduami	510
+Pandulangan	3uf
+Pandulangan	3uq
+Pandulangan	3ur
+Pandulangan	3vd
+Pandulangan	3vh
+Pandumaan	g0
+Panduman	2or
+Panduman	bm
+Pandung Batu	4g2
+Pane	3ax
+Panei Tongah	bj
+Panekan	27r
+Panekan	2uu
+Panekasan	3lt
+Panembahan	1sv
+Panembahan	2j9	55131
+Panembangan	22d
+Panembong	1og
+Panemon	2vu
+Panempan	2z8
+Panenggo Ede	3is
+Panenjoan	1ni
+Panenjoan	34s
+Panerusan	24w
+Panetean	4si
+Pang Wadar	53q
+Pangadaa	4q7
+Pangadegan	1mq
+Pangadegan	1u5
+Pangadegan	33z
+Pangahu	4q4
+Pangala'	4ia
+Pangala' Utara	4ia
+Pangalasiang	47c
+Pangale	4tn
+Pangalengan	1nf
+Pangali Ali	4te	91411
+Pangalli	4gs
+Pangalloang	4bf
+Pangalloang	4tp
+Pangaloan	gb
+Pangambatan	ah
+Pangampelan	35x
+Pangan Jaya	4lm
+Pangandaran	1yr
+Pangandaran	4sl
+Pangaparang	4fu
+Pangarambangan	hd
+Pangaran Julu I	hc
+Pangaran Lambung I	8o
+Pangaran Lambung II	8o
+Pangaran Pisang	8o
+Pangarangan	2zi	69412
+Pangarengan	1vv
+Pangarengan	2z3
+Pangarengan	33y
+Pangarengan	34j
+Pangaribuan	8d
+Pangaribuan	94
+Pangaribuan	9f
+Pangaribuan	dg
+Pangarungan	i6
+Pangasaan	4se
+Pangauban	1nb
+Pangauban	1nn
+Pangauban	1oj
+Pangauban	1uk
+Pangauban	1yb
+Pangaur	1kc
+Pangawaren	21k
+Pangawinan	358
+Pangbatok	2z9
+Pangden	4if
+Pange	24
+Pangean	2x9
+Pangebatan	22e
+Pangebatan	2ft
+Pangek	1fv
+Pangelak	3vu
+Pangelen	2yt
+Pangeleyan	2yl
+Pangempon	22q
+Pangempon	2e2
+Pangenan	1s6
+Pangenjurutengah	24l	54114
+Pangenrejo	24l	54115
+Pangeo	4zk
+Pangeran	3mc
+Pangeran	3wk	70124
+Pangeran	42v
+Pangeran Gadungan	2yn
+Pangeranan	2y9	69115
+Pangereman	2z2
+Pangereman	2zf
+Pangestu	11m
+Pangeureunan	1p1
+Pangeya	4q9
+Pangga	3hu
+Panggak Darat	1hk
+Panggak Laut	1hk
+Panggal Panggang	ym
+Panggalih	1oy
+Panggalo	4ti
+Panggandingan	3uw
+Panggang	272
+Panggang	2bm	59411
+Panggang	2xp
+Panggang Marak	3v2
+Panggangsari	1ry
+Panggarangan	32x
+Panggautan	ek
+Pangge Pilok	3i
+Panggeldlangu	24p
+Panggema	5ea
+Panggi	3b1
+Panggi Agung	3lo
+Panggi Ruguk	3lo
+Panggih	2sw
+Panggisari	238
+Panggong	20	23612
+Panggong	60
+Panggoosi	4lh
+Panggorengan	e5
+Panggreh	2s7
+Panggugunan	g7
+Pangguh	1nt
+Pangguh	p
+Panggul	2kc
+Panggulawu	4k6
+Panggulawu	4nl
+Panggulo	4ql
+Panggulo	4qp
+Panggulo Barat	4ql
+Panggung	2bh
+Panggung	2h6	52122
+Panggung	2uy
+Panggung	2yt
+Panggung	3sh
+Panggung	3v0
+Panggung	3wf
+Panggung Baru	3sh
+Panggung Jaya	1dp
+Panggung Kidul	2gm	50178
+Panggung Lor	2gm	50177
+Panggung Mulyo	1b9
+Panggung Rawi	35r	42412
+Panggung Rejo	1dp
+Panggung Rejo Utara	1dl
+Panggungan	3uy
+Panggungasri	2ll
+Panggungduwet	2lc
+Panggungharjo	2hz
+Panggungjati	360
+Panggungkalak	2l1
+Panggungrejo	1dl
+Panggungrejo	2kq	66214
+Panggungrejo	2ku
+Panggungrejo	2ll
+Panggungrejo	2mu
+Panggungrejo	2mx
+Panggungrejo	30s	67124
+Panggungroyom	2b1
+Panggungsari	2ko
+Panggunguni	2l1
+Pangguruan	db
+Pangi	3rl
+Pangi	417
+Pangi	47r
+Pangi	49a
+Pangi	4gf
+Pangi	4gn
+Pangi	4o
+Pangi	4qa
+Pangi	4qp
+Pangi Timur	417
+Pangi-Pangi	4o1
+Pangia	454
+Pangian	41g
+Pangian	lv
+Pangian Barat	41g
+Pangian Tengah	41g
+Pangiang	4ru
+Pangidaran	vp
+Pangilia	4ow
+Pangirkiran	hd
+Pangirkiran	hj
+Pangirkiran Dolok	ho
+Pangirolong	44l
+Pangkabinanga	4ch
+Pangkah	2eu
+Pangkah	2fi
+Pangkahkulon	2xx
+Pangkahwetan	2xx
+Pangkajene	4fj
+Pangkal	2jv
+Pangkal Baru	3ll
+Pangkal Beras	1fx
+Pangkal Bulian	vp
+Pangkal Buluh	1fk
+Pangkal Dolok Julu	hh
+Pangkal Dolok Lama	hh
+Pangkal Duri	wv
+Pangkal Duri Ilir	wv
+Pangkal Mas	1do
+Pangkal Mas Jaya	1do
+Pangkal Mas Mulya	1do
+Pangkal Niur	1f9
+Pangkalan	13y
+Pangkalan	17w
+Pangkalan	1h4
+Pangkalan	1l3
+Pangkalan	1r9
+Pangkalan	1sv
+Pangkalan	1uz
+Pangkalan	1wf
+Pangkalan	1yn
+Pangkalan	24q
+Pangkalan	29b
+Pangkalan	2al
+Pangkalan	2b2
+Pangkalan	32v
+Pangkalan	340
+Pangkalan	6n
+Pangkalan	ei
+Pangkalan	if
+Pangkalan	n6
+Pangkalan	tk
+Pangkalan Babat	zv
+Pangkalan Balai	11g	30911
+Pangkalan Balai	tq
+Pangkalan Banteng	3os
+Pangkalan Baru	pt
+Pangkalan Batang	qn	28724
+Pangkalan Batang Barat	qn	28725
+Pangkalan Batu	3l3
+Pangkalan Batu	a7
+Pangkalan Bayat	117
+Pangkalan Bemban	3jz
+Pangkalan Benteng	11n
+Pangkalan Bulian	112
+Pangkalan Bunut	rp
+Pangkalan Buton	3nx
+Pangkalan Damai	z1
+Pangkalan Dewa	3or
+Pangkalan Dodek	gz
+Pangkalan Dodek Baru	gz
+Pangkalan Durin	3or
+Pangkalan Gelebak	11j
+Pangkalan Gondai	rm
+Pangkalan Indarung	t8
+Pangkalan Jambi	qp
+Pangkalan Jati	20p
+Pangkalan Jati Baru	20p
+Pangkalan Jaya	114
+Pangkalan Kapas	pw
+Pangkalan Kasai	qe
+Pangkalan Kerinci Barat	rj
+Pangkalan Kerinci Kota	rj
+Pangkalan Kerinci Timur	rj
+Pangkalan Kongsi	3jw
+Pangkalan Lampan	z5
+Pangkalan Lesung	rl
+Pangkalan Libut	qu
+Pangkalan Lunang	ia
+Pangkalan Makmur	sx
+Pangkalan Mansur	ja	20143
+Pangkalan Muntai	3qt
+Pangkalan Nyirih	qr
+Pangkalan Paket	3la
+Pangkalan Panduk	ro
+Pangkalan Panji	11g
+Pangkalan Pinang	qr
+Pangkalan Pisang	t0
+Pangkalan Rekan	3ph
+Pangkalan Sakti	z1
+Pangkalan Sari	3ph
+Pangkalan Sari	3vd
+Pangkalan Satu	3on
+Pangkalan Serai	pw
+Pangkalan Serik	pt
+Pangkalan Sesai	u9
+Pangkalan Siata	a4
+Pangkalan Suka	3l7
+Pangkalan Suka	3la
+Pangkalan Sulampi	4u
+Pangkalan T. Lama	10u
+Pangkalan Tampui	ro
+Pangkalan Telok	3l7
+Pangkalan Terap	rq
+Pangkalan Tiga	3or
+Pangkalan Tujuh	r2
+Pangkalan Tungkal	11a
+Pangkalanpari	1te
+Pangkalaseang	46g
+Pangkalaseang Baru	46g
+Pangkaljaya	1ke
+Pangkallalang	1fb	33412
+Pangkan	3s8
+Pangkat	33p
+Pangkat	ed
+Pangkatan	d6
+Pangkatrejo	2x9
+Pangkatrejo	2xb
+Pangkatrejo	2xl
+Pangke	1gx
+Pangke	3qk
+Pangke Barat	1gx
+Pangkemiri	2sb
+Pangkik	5gl
+Pangkil	1gh	29136
+Pangkoh Hilir	3ri
+Pangkoh Hulu	3ri
+Pangkoh Sari	3ri
+Pangku	48t
+Pangkul	151	31143
+Pangkung	47n
+Pangkung Batu	4ij
+Pangkung Karung	36g
+Pangkung Tibah	36i
+Pangkungparuk	37h
+Pangkur	2vi
+Pangkuri	4m8
+Pangkusa	44c
+Pangkut	3oq
+Panglayungan	20w	46134
+Panglegur	2z5
+Panglemah	2z9
+Pangli	4i8
+Pangli Selatan	4i8
+Pangliaran	1p9
+Panglima Linting	5v
+Panglima Raja	rf
+Panglima Saman	7z
+Panglong	go
+Panglungan	2t7
+Pangmilang	3om
+Pango Deah	7k	23119
+Pango Raya	7k	23119
+Pangoe	30
+Pangolangan	2yb
+Pangolombian	45p	95437
+Pangombusan	e4
+Pangongangan	30x	63121
+Pangongsean	2ys
+Pangorayan	2z9
+Pangpajung	2yo
+Pangpong	2yk
+Pangradin	1kc
+Pangrumasan	1op
+Pangsan	36q
+Pangsor	1w2
+Pangtonggal	2z9
+Pangu	44b
+Pangu Dua	44b
+Pangu Satu	44b
+Pangulah Baru	1xa
+Pangulah Selatan	1xa
+Pangulah Utara	1xa
+Pangumbahan	1ln
+Pangunjungan	ds
+Pangur	5v
+Pangurabaan	94
+Pangurangan	1sk
+Pangurangan Kulon	1sk
+Pangurangan Lor	1sk
+Pangurangan Wetan	1sk
+Pangururan	du
+Pangururan II	du
+Pangururan III	du
+Pangyangan	36a
+Pani'i	476
+Paniaran	8u
+Panibagata	59n
+Paniban Baru	vm
+Panican	22o
+Panigah	3r
+Paniis	1ri
+Paniis	1t5
+Paniis	32t
+Panikel	21w
+Paniki	44j
+Paniki Atas	43y
+Paniki Baru	43y
+Paniki Bawah	45d	95256
+Paniki Dua	45d	95257
+Paniki Satu	45d
+Panilan Jaya	481
+Panimba Raya	3qq
+Panimbaan	3w9
+Panimbang	21l
+Panimbangjaya	322
+Panimbawang	487
+Panimbo	29a
+Panimbul	47v
+Panincong	4ev
+Panindi	dr
+Panindoan	9d
+Paninggahan	le
+Paninggaran	1rg
+Paninggaran	2ee
+Paninggilan	35f	15153
+Paninggilan Utara	35f	15153
+Paningkaban	22b
+Paningkiran	1tg
+Paninjauan	12p
+Paninjauan	ld
+Paninjauan	lq
+Paninjauan	mn
+Panipahan	sf
+Panipahan	sf
+Panipahan Darat	sf
+Panipahan Laut	sf
+Panisihan	21f
+Panjalin Kidul	1tg
+Panjalin Lor	1tg
+Panjalinan	2yn
+Panjalu	1qg
+Panjampang Bahagia	3uu
+Panjang	2be	59326
+Panjang	2ck
+Panjang	2gb	56111
+Panjang	2vv
+Panjang	h3
+Panjang	x4
+Panjang Baru	2h3
+Panjang Baru	5i
+Panjang Jiwo	31m	60299
+Panjang Selatan	1eh	35243
+Panjang Utara	1eh	35241
+Panjang Wetan	2h3
+Panjangjaya	32d
+Panjangrejo	2ho
+Panjangsari	248
+Panjaratan	3sh
+Panjaringan	ee
+Panjatan	249
+Panjatan	2hb
+Panjehang	3se	73228
+Panjeng	2k8
+Panjer	241	54312
+Panjer	2m3
+Panjer	37p	80225
+Panjerejo	1df
+Panjerejo	2l2
+Panji	37k
+Panji	3x6	75514
+Panji	81
+Panji Anom	37k
+Panji Dabutar	do
+Panji Jaya	yi
+Panji Kidul	2qh
+Panji Lor	2qh
+Panji Mulia I	6y
+Panji Mulia II	6y
+Panji Sari	383	83516
+Panjiwangi	1o3
+Panjo	46r
+Panjoe	32
+Panjoe	34
+Panjoka	474
+Panjunan	1zf	40242
+Panjunan	201	45112
+Panjunan	2aw	59116
+Panjunan	2b9	59317
+Panjunan	2f5
+Panjunan	2sg	61216
+Panjunan	2w3
+Panjunan	2xv
+Panjupian	7
+Pannampu	4iy	90213
+Pannulan	42v
+Pannyangkalang	4cc
+Pano	576
+Panobasan	91
+Panobasan Lombang	91
+Panohan	2ab
+Panolan	29w
+Panombean	gy
+Panombean Hutaurung	bl
+Panombeian	bk
+Panombeian Baru	c3
+Panombeian Marjanji	bq
+Panompuan	93
+Panompuan Jae	93
+Panongan	1s4
+Panongan	1sc
+Panongan	1te
+Panongan	346
+Panongan Lor	1s4
+Panorama	18p	38226
+Panosan	v
+Panosogan	34x
+Panrannuangku	4c2
+Panreng	4fg
+Panribuan	c5
+Pansor	3ao
+Pansur Napitu	8n	22419
+Pansurbatu	8o
+Pansurbatu	g0
+Pansurbatu I	8o
+Pansurbatu II	8o
+Pansurnatolu	8y
+Panta Dewa	13s
+Panta Pauah	mo
+Pantae	3co
+Pantai	13x
+Pantai	3pe
+Pantai	3sw
+Pantai	t6
+Pantai	yx
+Pantai Amal	415
+Pantai Bahagia	1xw
+Pantai Bahari	4bo
+Pantai Bakti	1xw
+Pantai Balai	6l
+Pantai Baru	3sw
+Pantai Baru	3t5
+Pantai Batung	3v1
+Pantai Beringin	3b5
+Pantai Besar	3e6	86213
+Pantai Burung	jx	21316
+Pantai Cabe	3un
+Pantai Cempa	6r
+Pantai Cermin	a0
+Pantai Cermin	px
+Pantai Cermin Kanan	gi
+Pantai Cermin Kiri	gi
+Pantai Gading	9y
+Pantai Gading	wq
+Pantai Gelam	1ia	29473
+Pantai Gemi	9w	20812
+Pantai Hambawang	3u1
+Pantai Hambawang Barat	3v2
+Pantai Hambawang Timur	3v2
+Pantai Harapan	1hq
+Pantai Harapan	3hg
+Pantai Harapan	3p5
+Pantai Harapan	3sp
+Pantai Harapan	3xs
+Pantai Harapan	z4
+Pantai Harapanjaya	1xw
+Pantai Johor	k1
+Pantai Ketikal	3lh
+Pantai Labu Baru	be
+Pantai Labu Pekan	be
+Pantai Laga	3rt
+Pantai Lango	3yw	76146
+Pantai Linuh	3sn
+Pantai Makmur	1xg	17212
+Pantai Mekar	1xw
+Pantai Oa	3e4
+Pantai Perak	5i
+Pantai Perlak	6t
+Pantai Raja	q3
+Pantai Sagu	500
+Pantai Sederhana	1xw
+Pantai Timur	4f1
+Pantai Tinjau	6t
+Pantai Ulin	3uu
+Pantaihurip	1xh
+Pantaiseberang Makmur	qz
+Pantama	4bb
+Pantan	4h1	91811
+Pantan Bener	1z
+Pantan Damar	1w
+Pantan Jerik	1t
+Pantan Kemuning	70
+Pantan Kuli	72
+Pantan Lah	6u
+Pantan Lues	5r
+Pantan Lues	73
+Pantan Musara	1p
+Pantan Nangka	1m
+Pantan Pediangan	70
+Pantan Penyo	1r
+Pantan Reduk	1m
+Pantan Reduk	1r
+Pantan Sile	1t
+Pantan Sinaku	6u
+Pantan Tengah	1z
+Pantan Tengah Jaya	6v
+Pantanakan Lolo	4il
+Pantang Baru	3u7
+Pantang Cot Baloi	75
+Pantang Raya	3u7
+Pantangolemba	46w
+Pantap	3ov
+Pantar	3hx
+Pantas Bersatu	3m3
+Pante	3d
+Pante	3p
+Pante	3v
+Pante Ara	52
+Pante Ara	6b
+Pante Baro	56
+Pante Baro Buket Panyang	5c
+Pante Baro Gle Siblah	5c
+Pante Baro Kumbang	5c
+Pante Berghang	3x
+Pante Beureueh	38
+Pante Beureune	78
+Pante Cermen Paloh	39
+Pante Cermin	5h
+Pante Cermin	5k
+Pante Cermin	63
+Pante Ceuremen	27
+Pante Ceureumen	69
+Pante Crueng Tanjong	39
+Pante Cut	52
+Pante Deere	3dv
+Pante Gajah	52
+Pante Gaki Bale	43
+Pante Garot	33
+Pante Geulima	b
+Pante Geulumpang	5g
+Pante Gurah	3r
+Pante Jaloh	40
+Pante Karya	5c
+Pante Karya	73
+Pante Kera	1h
+Pante Keutapang	63
+Pante Krueng	3c
+Pante Kulu	3l
+Pante Kuyun	61
+Pante Labu	18
+Pante Lhok Kaju	33
+Pante Merbo	19
+Pante Mutia	26
+Pante Paku	57
+Pante Panah	18
+Pante Peusangan	56
+Pante Peusangan	57
+Pante Pirak	3q
+Pante Pirak	5h
+Pante Pisang	52
+Pante Piyeu	52
+Pante Raja	5h
+Pante Raja	9
+Pante Rakyat	5k
+Pante Rambong	18
+Pante Ranub	57
+Pante Raya	6z
+Pante Rheng	4y
+Pante Seuleumak	45
+Pante Sikumbong	54
+Pante Siren	3l
+Pante Sukon	57
+Pante Teungoh	35	24114
+Pantee	2l
+Pantee Aree	30
+Pantee Bayam	19
+Pantee Lhong	52
+Pantenan	2xt
+Panterawa	2h
+Panteriek	7g
+Panteu Breuh	53
+Panti	2og
+Panti	ng
+Panti	vo
+Panti Selatan	ng
+Panti Timur	ng
+Panti Utara	ng
+Pantianom	2en
+Pantiharjo	2ah
+Pantik	3ri
+Pantilang	4gx
+Pantirejo	296
+Pantirejo	2ax
+Pantirejo	2el
+Pantis	8q
+Panto Cut	5j
+Pantoan Maju	bg
+Pantok	3nh
+Pantoloan	4at	94143
+Pantoloan Boya	4at	94143
+Pantolobete	475
+Panton	23
+Panton	41
+Panton	55
+Panton	5z
+Panton Bahagia	26
+Panton Bayam	6b
+Panton Bayu	6c
+Panton Beunot	3f
+Panton Bili	55
+Panton Bili	9
+Panton Bilie	8
+Panton Geulima	52
+Panton Kabu	64
+Panton Krueng	64
+Panton Krueng	66
+Panton Lawe	4e
+Panton Luas	6
+Panton Luas	7
+Panton Makmu	26
+Panton Makmur	5h
+Panton Makmur	60
+Panton Makmur	63
+Panton Mesjid	53
+Panton Meurebo	1i
+Panton Pange	6g
+Panton Pawoh	b
+Panton Raya	5f
+Panton Raya	7b
+Panton Rayeuk A	1c
+Panton Rayeuk B	1c
+Panton Rayeuk I	3o
+Panton Rayeuk II	3o
+Panton Rayeuk M	1c
+Panton Rayeuk T	1c
+Panton Rubek	b
+Pantuge	42v
+Pantuge Timur	42v
+Pantulan	3b5
+Pantungo	4pv
+Pantura Jaya	4xg
+Panturabate	4a2
+Panu'ut	3rq
+Panularan	2gc
+Panulisan	21o
+Panulisan Barat	21o
+Panulisan Timur	21o
+Panumbangan	1l5
+Panumbangan	1qf
+Panundaan	1nw
+Panunggalan	233
+Panunggalan	29f
+Panunggalan	2vu
+Panunggangan	35k	15143
+Panunggangan Barat	35i	15139
+Panunggangan Timur	35k	15143
+Panunggangan Utara	35k	15143
+Panunggul	1sn
+Panunggulan	34v
+Panunggulan	el
+Panura	4sk
+Panusupan	22d
+Panusupan	230
+Panutan	1di
+Panyabrangan	34x
+Panyabungan	hb
+Panyabungan	hr
+Panyabungan I	e5
+Panyabungan II	e5	22913
+Panyabungan III	e5	22911
+Panyabungan Jae	e5	22917
+Panyabungan Julu	e5	22916
+Panyabungan Tonga	e5	22916
+Panyadap	1nr
+Panyakalan	lb
+Panyaksagan	2yf
+Panyalaian	lq
+Panyampa	4sz
+Panyanggar	kd	22714
+Panyangkalang	4ca
+Panyaungan	33l
+Panyaungan	3vg
+Panyaungan Jaya	351
+Panyiaran	1p8
+Panyili	4dg
+Panyili	4dk
+Panyindangan	1ms
+Panyindangan	1or
+Panyindangan	1ow
+Panyindangan	1tl
+Panyindangan	1tz
+Panyindangan	1w9
+Panyindangan Kulon	1uv	45225
+Panyindangan Wetan	1uv	45225
+Panyingkiran	1q9
+Panyingkiran	1te
+Panyingkiran	1th
+Panyingkiran	1vg
+Panyingkiran	1x3
+Panyingkiran	20y	46411
+Panyingkiran Kidul	1uw
+Panyingkiran Lor	1uw
+Panyipatan	3sk
+Panyirangan	2z3
+Panyirapan	1nu	40915
+Panyirapan	34w
+Panyiuran	3tk
+Panyiuran	3ve
+Panyiwi	4dl
+Panyocokan	1nw
+Panyoke	5e5
+Panyosogan	1r5
+Panyubarangan	o5
+Panyula	4do	92717
+Panyumpa	3qk
+Panyuran	2wx
+Panyusuhan	1mh
+Panyutran	1yp
+Pao	4by
+Pao	4ck
+Pao	4ho
+Pao Pao	4el
+Pao-pao	4tc
+Paoh Benua	3lm
+Paoh Concong	3l6
+Paoh Desa	3lr
+Paojepe	4fc
+Paok Lombok	38r
+Paok Pampang	38k
+Paokmotong	38j
+Paolan	hd
+Paomacang	4ht
+Paoman	1uu	45211
+Paonganan	4ij
+Paopale Daya	2z2
+Paopale Laok	2z2
+Paoran	2yj
+Paowan	2qf
+Papa Garang	3hx
+Papaan	3t1
+Papaceda	4y5
+Papagan Makmur	3uf
+Papahan	16e
+Papahan	28i
+Papak	592
+Papakaju	4ge
+Papakelan	41n
+Papakula	4vx
+Papalang	4sa
+Papaloang	4yi
+Papan Asri	1ab
+Papan Loe	4bk
+Papan Rejo	1a3
+Papan Tembawang	3n0
+Papan Uduk	3n0
+Papande	90
+Papang	3g7
+Papanggo	1ix	14340
+Papani	5hm
+Papanrejo	29q
+Papar	2m8
+Papar Pujung	3q5
+Papasan	2bo
+Papasena I	52x
+Papasena II	52x
+Papaso	i3
+Papato	597
+Papawu	4m5	93813
+Papayan	1po
+Pape	3fv
+Papedari	5fy	99442
+Papela	3hn
+Paperu	4tw
+Papeun	37
+Papeun Nicah	3g
+Papit	va
+Paponan	2da
+Pappa	4c5
+Pappalluang	4bt
+Pappandangan	4ta
+Pappang	4sz
+Pappolo	4dm	92721
+Papringan	227
+Papringan	2b8
+Papringan	2cq
+Papringan	2o0
+Papringan	2w8
+Papua	58o
+Papualangi	4re
+Papuama	50w
+Papung	3nc
+Papungan	2li
+Papungan	2vk
+Papusungan	45h	95554
+Paputungan	43v
+Papuyu I Sei Pasaman	3rj
+Papuyu II Sei. Barunai	3rj
+Papuyu III Sei. Pudak	3rj
+Para	42e
+Para I	42e
+Para Lando	3ge
+Para Napa Dolok	i2
+Para Napa Jae	i2
+Parabu	4s5
+Parabubu	3eo
+Paradoi	52j
+Paradorato	3ab
+Paradowane	3ab
+Paraduan	gf
+Parage	33c
+Parahangan	3rk
+Parahau	3ry
+Parahu	34a
+Parai	51c	98529
+Paraikatte	4cc
+Paraili	4tp
+Parak	4ay
+Parak Batuang	pf	26222
+Parak Gadang Timur	ou	25123
+Parak Laweh Pulau Aia Nan XX	oy	25223
+Parakan	1km
+Parakan	1o6
+Parakan	1rt
+Parakan	1t9
+Parakan	1x1
+Parakan	239
+Parakan	29b
+Parakan	2dt
+Parakan	2km	66317
+Parakan	350
+Parakan Kauman	2d1
+Parakan Wetan	2d1
+Parakanbeusi	332
+Parakancanggah	23b	53412
+Parakangarokgek	1wl
+Parakanhonje	1pd
+Parakanjaya	1k5
+Parakanlima	1l7
+Parakanlima	1w7
+Parakanlima	33m
+Parakanmanggu	1yj
+Parakanmulya	1x1
+Parakanmuncang	1ke
+Parakannyasag	20y
+Parakansalak	1lc
+Parakansalam	1wk
+Parakansebaran	2df
+Parakantugu	1n1
+Paralo	58o
+Paramaian	3uw
+Paramasan Atas	3ts
+Paramasan Bawah	3ts
+Parambahan	l9
+Parambahan	lt
+Parambahan	pi
+Parambambe	4c7	92254
+Paran	3we
+Paran Batu	hs
+Paran Dolok	hy
+Paran Dolok Mardomu	94
+Paran Gadung	hf
+Paran Honas	hd
+Paran Julu	94
+Paran Julu	hx
+Paran Nangka	hf
+Paran Padang	94
+Paran Padang	he
+Paran Padang	hi
+Paran Tonga	hp
+Paran Tonga	hx
+Paran Tonga Sim	hi
+Paranda	3gr
+Parandakan	3um
+Parandangan	4ij
+Parang	2bq
+Parang	2mg
+Parang	2uo
+Parang	3m5
+Parang	4it	90133
+Parang Baddo	4c9
+Parang Batang	3qm
+Parang Layang	4ix	90155
+Parang Loe	4bi
+Parang Loe	4j5
+Parang Luara	4c2
+Parang Sikureung	3q
+Parang Sikureung	5e
+Parang Tambung	4j1
+Parangargo	2n5
+Parangbanoa	4ch
+Parangbatu	2wo
+Parangen	42s
+Paranggi	48t
+Parangguam	9r
+Paranggupito	287
+Parangharjo	2pg
+Parangina	3a1
+Paranginan Selatan	g2
+Paranginan Utara	g2
+Parangisi	4al
+Parangjoro	27g
+Parangloe	4cl
+Paranglompoa	4cp
+Parangmata	4c7	92254
+Parangtritis	2hn
+Paranonge	49k
+Parapat	bv
+Parapat	i0
+Parapatan	1tg
+Parappe	4sz
+Pararain	3vb
+Pararapak	3pw	73751
+Pararra	4hk
+Pararungan	ds
+Paras	25y
+Paras	2ra
+Paras	2vi
+Parasanganberu	4bv
+Parasi	4lu
+Parasrejo	2rv
+Paratina	4yy
+Parau Sorat	94
+Parau Sorat	hh
+Parau Sorat	hu
+Parau Sorat Sitabo-tabo	95
+Parauna	4kb	93417
+Parauto	58b
+Parbaba Dolok	gg
+Parbagasan Janji Matogu	dy
+Parbaju Julu	8m
+Parbaju Tonga	8m	22416
+Parbaju Toruan	8m	22416
+Parbalogan	bq
+Parbalohan	g9
+Parbotihan	g6
+Parbubu Dolok	8m	22414
+Parbubu I	8m	22414
+Parbubu II	8m	22414
+Parbubu Pea	8m	22414
+Parbulu	4v0
+Parbuluan I	dj
+Parbuluan II	dj
+Parbuluan III	dj
+Parbuluan IV	dj
+Parbuluan V	dj
+Parbuluan VI	dj
+Parbutaran	bn
+Parda Haga	1e5	34883
+Parda Suka	16j
+Parda Suka	1ec
+Pardamaian	s
+Pardamean	83
+Pardamean	9c
+Pardamean	d2	21426
+Pardamean	jp	21128
+Pardamean	n
+Pardamean Ajibata	dw
+Pardamean Asih	bq
+Pardamean Baru	ek
+Pardamean Nainggolan	8r
+Pardamean Sibisa	dw
+Pardasuka	18u
+Pardasuka	1bg
+Pardasuka	1bi
+Pardasuka	1dh
+Pardasuka Selatan	1dh
+Pardasuka Timur	1dh
+Pardawaras	1bm
+Pardede Onan	dp	22313
+Pardinggaran	dq
+Pardolok Lumban Lobu	e3
+Pardomuan	8c
+Pardomuan	8s
+Pardomuan	96
+Pardomuan	98
+Pardomuan	dh
+Pardomuan	dr
+Pardomuan	e7
+Pardomuan	fs
+Pardomuan	fu
+Pardomuan	g0
+Pardomuan	g9
+Pardomuan	ga
+Pardomuan	gq
+Pardomuan	jl	21131
+Pardomuan Ajibata	dw
+Pardomuan Bandar	c6
+Pardomuan I	gg
+Pardomuan I	n
+Pardomuan II	n
+Pardomuan J.Angkola	8t
+Pardomuan Motung	dw
+Pardomuan Nainggolan	8r
+Pardomuan Nauli	8o
+Pardomuan Nauli	c0
+Pardomuan Nauli	dq
+Pardomuan Nauli	du
+Pardomuan Nauli	gc
+Pardomuan Nauli	gg
+Pardomuan Tongah	c6
+Pardugul	gg
+Pare	27u
+Pare	295
+Pare	2d6
+Pare	2mb	64211
+Pare Mas	38y
+Pareang	32q
+Pareangirang	1v0
+Parebok	3p3
+Parek	3n6
+Parekaju	4gm
+Parela	5dr
+Parelor	2mf
+Parema	5cs
+Paremono	25j
+Parempei	3ra
+Paren	2bk
+Paren	3ql
+Parengan	2t0
+Parengan	2x9
+Parenggan	2aw
+Parenggean	3ow
+Parenreng	4ef
+Parenring	4et
+Parentas	1pw
+Parentek	41q
+Parepei	41t
+Parereja	2g8
+Parerejo	1df
+Parerejo	2rf
+Paret	44t
+Paret Timur	44t
+Pargambiran	db
+Pargaringan	87
+Pargarutan	83
+Pargarutan	94
+Pargarutan Dolok	93
+Pargarutan Jae	93
+Pargarutan Julu	93
+Pargarutan Tonga	93
+Pargaulan	g3
+Pargumbangan	9f
+Parhabinsaran Janji Matogu	dy
+Parhorasan	gg
+Parhorasan Nauli	jp
+Parhorboan	8v
+Parhundalian Jawa Dipar	br
+Parhusip III	gb
+Pari	32d
+Pari Rara	3h5
+Paria	495
+Paria	4f3
+Paria	4ft
+Paria	4mo
+Pariama	4nh
+Pariaman	1bu
+Pariaman	1bv
+Pariangan	ly
+Paribang Baru	3ll
+Paribun	af
+Parida	4kr
+Parigi	1yj
+Parigi	32a
+Parigi	34q
+Parigi	363	15227
+Parigi	3n3
+Parigi	3uj
+Parigi	3uv
+Parigi	4ce
+Parigi	4f1
+Parigi	4l0
+Parigi	4zs
+Parigi	hc
+Parigi Baru	363	15228
+Parigi Kecil	3uj
+Parigi Mekar	1kq
+Parigimpu'u	497
+Parigimulya	1vs
+Parijatah Kulon	2p5
+Parijatah Wetan	2p5
+Parik	dy
+Parik Panjang	mo
+Parik Rantang	pf	26222
+Parik Sabungan	8u
+Parik Sabungan	bz
+Parik Sinomba	8i
+Parik Sinomba	g4
+Parikesit	258
+Parilangke	48a
+Parim	5d7
+Parimata	3u3
+Parimbalang	ai
+Parimburan	i7
+Parinding	4g2
+Parinding	4i8
+Parinding	4ii
+Parinding	4st
+Paring Agung	3up
+Paring Guling	3ul
+Paring Lahung	3px
+Paring Raya	3qm
+Paring Tali	3tj
+Paringan	2k8
+Paringgonan	hs
+Paringgonan Julu	hs
+Paringin Kota	3we
+Paringin Timur	3we
+Parinsoran	8z
+Pariok	3ui
+Paripi	5ab
+Parippung	4da
+Paripurno	25b
+Paris	4py	96153
+Paris	5if
+Parisan Agung	476
+Parit	11j
+Parit	138
+Parit	1fb
+Parit	1h0
+Parit	3p5
+Parit	op
+Parit	wc
+Parit Aman	sb	28914
+Parit Antang	pe	26132
+Parit Banjar	3kk	78919
+Parit Baru	3jz
+Parit Baru	3ka
+Parit Baru	3o3
+Parit Baru	pq
+Parit Benut	1gr
+Parit Bilal	wi
+Parit Bindu	9s
+Parit Bugis	3kh
+Parit Culum I	wz
+Parit Culum II	wz
+Parit I Api-Api	qv
+Parit I/II	st
+Parit Kebumen	qr
+Parit Keladi	3ob
+Parit Kongsi	3jz
+Parit Lalang	1ga	33137
+Parit Malintang	mk
+Parit Muko Aie	pi
+Parit Padang	1f3	33215
+Parit Pudin	wi
+Parit Raja	3jy
+Parit Raya	z4
+Parit Setia	3jv
+Parit Sidang	wi
+Parit Teratak Air Hitam	tj
+Parit Ujung Tanjung	vd
+Pariti	3b5
+Paritmayor	3od	78231
+Paritokan	go
+Parittokaya	3oc
+Pariwang	4g0
+Parjalangan	cb
+Parjalihotan Baru	85
+Parlambean	gp
+Parlimbatan	he
+Parlombuan	8y
+Parlondut	gg
+Parmainan	hr
+Parmanuhan	8z
+Parmeraan	hc
+Parmeraan	hj
+Parmompang	e7
+Parmonangan	bl
+Parmonangan	g7
+Parmonangan	g9
+Parmonangan	gg
+Parnapa	g6
+Paro	5i3
+Parom	69
+Parombean	4g7
+Paron	2mj
+Paron	2u1
+Paron	2ve
+Parondobulawan	4sp
+Parongil	de
+Paropo	4j0	90233
+Paropo	dn
+Paropo I	dn
+Paroto	4et
+Paroy	2c
+Parparean I	dv
+Parparean II	dv
+Parparean III	dv
+Parparean IV	dv
+Parpaudangan	i9
+Parratusan	8y
+Parsalakan	91
+Parsambilan	dr
+Parsanga	2zi
+Parsaoran	gh
+Parsaoran Ajibata	dw
+Parsaoran I	gg
+Parsaoran J. Angkola	8t
+Parsaoran Nainggolan	8r
+Parsaoran Samosir	8r
+Parsaoran Sibisa	dw
+Parsaoran Urat	gc
+Parsarmaan	hg
+Parseba	4y0
+Parseh	2ya
+Parsibarungan	8y
+Parsihotangan	86
+Parsingguran I	g0
+Parsingguran II	g0
+Parsoburan Barat	ds
+Parsoburan Tengah	ds
+Parsombaan	hq
+Parsorminan I	8y
+Parsosoran	8z
+Parsuratan	dp
+Partali Julu	8m	22416
+Partawangunan	1rq
+Parteker	2z8	69311
+Partibi Lama	ah
+Partibi Tembe	ah
+Partihaman Saroha	kg	22705
+Partimbalan	c3
+Partoli Toruan	8m	22416
+Partor Janji Matogu	dy
+Partoruan Janji Matogu	dy
+Partoruan Lumban Lobu	e3
+Partuahan	cb
+Partungkonaginjang	gd
+Paru	5hy	99546
+Paru	lj
+Paru Abang	3zw
+Paru Cot	79
+Paru Keude	79
+Paruarem	5i9
+Parudongka	4ka
+Paruga	3ax	84111
+Parulohan	g3
+Parumahan	3v3
+Parumasan	1ph
+Parumasan	32b
+Parumpanai	4i6
+Parung	1k3
+Parung	1pb
+Parung	1rg
+Parung	1vd
+Parung Jaya	35l	15159
+Parung Lampe	4n2
+Parung Serab	35f	15153
+Parungbanteng	1wj
+Parunggalih	2f0
+Parungi	4pu
+Parungjaya	1t9
+Parungkamal	21x
+Parungkokosan	320
+Parungkuda	1la
+Parungkujang	335
+Parungmulya	1wp
+Parungpanjang	1kd
+Parungpanjang	33g
+Parungponteng	1pc
+Parungsari	1xc
+Parungsari	337
+Parungsari	33g
+Parungseah	1lt
+Parungserab	1nu
+Parupuk	3q6
+Parupuk Jae	hf
+Parupuk Julu	hf
+Parupuk Tabing	p3
+Parupukan	3vc
+Parura Jaya	4ol
+Paruttellang	4n5
+Parwata	1ew	35237
+Pas Ipa	4yz
+Pasa Gadang	ot	25213
+Pasa Kubang	p6
+Pasabu	4se
+Pasahari	4tt
+Pasak	3o5
+Pasak Piang	3o5
+Pasaka	4d3
+Pasaka	4d9
+Pasaka	4ez
+Pasakiat Taileleu	nv
+Pasalae	4rf
+Pasalakan	1sa
+Pasale	4i7	91831
+Pasaleman	1sr
+Pasalulu	4x7
+Pasamai	4gi
+Pasamai	54e
+Pasampang	4n9
+Pasanea	4u2
+Pasang	4g0
+Pasang	4ha
+Pasang	4ii
+Pasang Lela	hb
+Pasang Lela	ie
+Pasangan	2fl
+Pasanggar	2zb
+Pasanggrahan	1m2
+Pasanggrahan	1oe
+Pasanggrahan	1oi
+Pasanggrahan	1sd
+Pasanggrahan	1t5
+Pasanggrahan	1w0
+Pasanggrahan	1wc
+Pasanggrahan	1wf
+Pasanggrahan	1zv	40617
+Pasanggrahan	324
+Pasanggrahan	34e
+Pasanggrahan	352
+Pasanggrahan Baru	1u6	45313
+Pasangkayu	4rv
+Pasangsari	25v
+Pasapa	4to
+Pasar	4p
+Pasar	7
+Pasar	p6	27411
+Pasar Aceh	20	23612
+Pasar Ambacang	p1	25152
+Pasar Atas	uz	37312
+Pasar Banggi	2ai
+Pasar Bangko	uz
+Pasar Banjit	1cq
+Pasar Bantal	17e
+Pasar Baru	102	31411
+Pasar Baru	156
+Pasar Baru	159	38512
+Pasar Baru	15j	39113
+Pasar Baru	16i
+Pasar Baru	16k
+Pasar Baru	17b
+Pasar Baru	18j	38114
+Pasar Baru	1d9
+Pasar Baru	1ip	10710
+Pasar Baru	35g	15112
+Pasar Baru	3tr
+Pasar Baru	3vy
+Pasar Baru	84
+Pasar Baru	aj
+Pasar Baru	gk
+Pasar Baru	j0	20212
+Pasar Baru	ju	22522
+Pasar Baru	jz	21341
+Pasar Baru	kc	20627
+Pasar Baru	ku
+Pasar Baru	pb	27113
+Pasar Baru	t9
+Pasar Baru	vz
+Pasar Baru	y8
+Pasar Baru	yk	32116
+Pasar Baru Batahan	ej
+Pasar Baru Malintang	eb
+Pasar Baru Pangean	te
+Pasar Baru Rantau	v2
+Pasar Batahan	ej
+Pasar Batang	1ba
+Pasar Batu	3vr
+Pasar Batu Gerigis	82
+Pasar Bawah	102	31412
+Pasar Bawah	15f	38515
+Pasar Belakang	ju	22523
+Pasar Bembah	166
+Pasar Bengkulu	18o
+Pasar Bhayangkara	13s
+Pasar Binanga	ho
+Pasar Blangpidie	5f
+Pasar Borbor	du
+Pasar Bukit Air Haji	kx
+Pasar Cerenti	ta
+Pasar Dolok Sanggul	g4
+Pasar Gambir	kc	20628
+Pasar Gunung Tua	he
+Pasar Gunungsitoli	kj
+Pasar Hilir	e5	22916
+Pasar Huristak	hp
+Pasar Huta Bargot	en
+Pasar I Muara Enim	zc
+Pasar I Natal	ek
+Pasar II Muara Enim	zc	31315
+Pasar II Natal	ek
+Pasar III Muara Enim	zc	31314
+Pasar III Natal	ek
+Pasar IV.Namo Terasi	9t
+Pasar Indrapuri	2e
+Pasar Inuman	tg
+Pasar Ipuh	17b
+Pasar Ipuh	hs
+Pasar Jambi	y0	36133
+Pasar Jati	3ti
+Pasar Jujun	um
+Pasar Jum'at	16k
+Pasar Kamis	3td
+Pasar Kembang	r6
+Pasar Kemis	33z
+Pasar Keong	33d
+Pasar Kepahiangan	181
+Pasar Kerkap	166
+Pasar Kerman	uu
+Pasar Ketahun	162
+Pasar Kota	q9	29311
+Pasar Kota Bahagia	5j
+Pasar Kota Bakti	3c
+Pasar Kota Krui	1e3
+Pasar Kotanopan	ec
+Pasar Krui	1e3
+Pasar Laguboti	dq
+Pasar Lahewa	iq
+Pasar Lais	160
+Pasar Lama	102	31413
+Pasar Lama	16i
+Pasar Lama	3
+Pasar Lama	3th
+Pasar Lama	3tj
+Pasar Lama	3wl	70115
+Pasar Lama	97
+Pasar Lama Muara Air Haji	kx
+Pasar Lamno	63
+Pasar Lampaku	2r
+Pasar Lapan	h1
+Pasar Laru	ee
+Pasar Latong	hq
+Pasar Lembu	cd
+Pasar Liwa	1am	34814
+Pasar Lubuk Jambi	t6
+Pasar Lubuk Landai	x8
+Pasar Lumban Julu	dx
+Pasar Madang	1bg
+Pasar Maga	ed
+Pasar Manggis	1jb	12970
+Pasar Martapura	11z	32312
+Pasar Masurai	v6
+Pasar Matanggor	hh
+Pasar Melayu	3jt
+Pasar Melintang	18j	38115
+Pasar Melintang	bc	20518
+Pasar Merah Barat	j0
+Pasar Merah Timur	j9	20217
+Pasar Minggu	1jd
+Pasar Minggu	ut
+Pasar Muara Aman	17m
+Pasar Muara Beliti	10p
+Pasar Muara Labuh	oc
+Pasar Muara Siau	v0
+Pasar Muara Sipongi	eg
+Pasar Muara Tembesi	vy
+Pasar Muaradua	12j
+Pasar Mukomuko	178	38711
+Pasar Mulia	15f
+Pasar Ngalam	16y
+Pasar PU Tanding	15h
+Pasar Padi	1gd	33142
+Pasar Pagi	3zj	75111
+Pasar Palik	166
+Pasar Paloh	39
+Pasar Panas	3vm
+Pasar Panas/Taniran	3s1
+Pasar Pandan Air Mati	p5	27322
+Pasar Pangururan	gg
+Pasar Panjang	7x
+Pasar Panyabungan	hr
+Pasar Pargarutan	93
+Pasar Pedati	188
+Pasar Pelawan	vq
+Pasar Permiri	14w
+Pasar Pino	15a
+Pasar Porsea	dv
+Pasar Prabumulih I	153
+Pasar Prabumulih II	153
+Pasar Pulau Pisang	1e8
+Pasar Pulau Tello	ew
+Pasar Puntung	r
+Pasar Rantau Embacang	x8
+Pasar Rantau Panjang	v2
+Pasar Rawa	a2
+Pasar Rundeng	7z
+Pasar Sabtu	3vk
+Pasar Saoh	16i
+Pasar Sarolangun	vo
+Pasar Satelit	14y
+Pasar Sayur Matinggi	hb
+Pasar Sebelah	178	38716
+Pasar Sebelat	164
+Pasar Sejantung	181
+Pasar Seluma	173
+Pasar Semerap	ux
+Pasar Sempurna	99
+Pasar Semurup	uj
+Pasar Senen	uq
+Pasar Senin	3vf
+Pasar Senin	wi
+Pasar Sentral	59v
+Pasar Sibuhuan	ht
+Pasar Simpang Tiga	6y
+Pasar Simundol	hb
+Pasar Singkuang I	el
+Pasar Singkuang II	el
+Pasar Singkut	vu
+Pasar Sipagimbar	95
+Pasar Sipiongot	hc
+Pasar Sipirok	94
+Pasar Siulak Gedang	uq
+Pasar Sore Seleman	uh
+Pasar Sorkam	8b
+Pasar Sukadana	1c0
+Pasar Sungai Penuh	y8	37113
+Pasar Sungai Tanduk	un
+Pasar Surulangun	13y
+Pasar Tais	16u
+Pasar Talo	176
+Pasar Tamiai	ul
+Pasar Tanjung Enim	zg	31712
+Pasar Tapan	kz
+Pasar Tebat	166
+Pasar Teluk	t7
+Pasar Teluk Dalam	ex
+Pasar Tengah	15j	39117
+Pasar Terandam	82
+Pasar Terusan	vz
+Pasar Tiga	d7
+Pasar Tl. Padang	13n
+Pasar Ujung	181
+Pasar Ujung Batu	hu
+Pasar Usang	pb	27116
+Pasar Usang	t9
+Pasar V Kebun Kelapa	bf
+Pasar V Natal	ek
+Pasar VI Kuala Namu	bf
+Pasar VI Kwala Mencirim	9t
+Pasar VI Natal	ek
+Pasar VIII.Namo Terasi	9t
+Pasar X	ax
+Pasaran I	gb
+Pasaran Parsaoran	gb
+Pasaranom	24g
+Pasarbatang	2g0	52211
+Pasare Apua	4mq
+Pasarean	1ka
+Pasarejo	2pv
+Pasarenan	2yw
+Pasaribu	g4
+Pasaribu Tobing	8h
+Pasaribu Tobing Jae	8b
+Pasarkliwon	2ge	57118
+Pasarlegi	2xa
+Pasarsenen	23w
+Pasarwajo	4la
+Pasauran	355
+Pasawahan	1ld
+Pasawahan	1mo
+Pasawahan	1nc	40256
+Pasawahan	1o3
+Pasawahan	1qz
+Pasawahan	1ri
+Pasawahan	1s3
+Pasawahan	1we
+Pasawahananyar	1we
+Pasawahankidul	1we
+Pasayangan	1r6
+Pasayangan	3tg
+Pasayangan Barat	3tg
+Pasayangan Selatan	3tg
+Pasayangan Utara	3tg
+Pase Sentosa	47
+Paseban	1ir	10440
+Paseban	26l
+Paseban	28b
+Paseban	2o4
+Paseban	xv
+Pasebem	5ib
+Pasedan	2aa
+Pasegeran	23o
+Paseh	23e
+Paseh	56
+Paseh Kaler	1tx
+Paseh Kidul	1tx
+Pasekan	1v8	45228
+Pasekan	27r
+Pasekan	2ck
+Pasekaran	2e8
+Paselloreng	4fb
+Pasema	5e3
+Pasembon	2r1
+Pasempe	4dg
+Pasenan	10q
+Paseng	44j
+Pasenggerahan	rh
+Paseraman	305
+Paseseh	2yh
+Paseyan	2wh
+Paseyan	2yt
+Pasheu Beutong	2i
+Pasi	2c
+Pasi	2xp
+Pasi	51s
+Pasi	dm
+Pasi Aceh	23
+Pasi Aceh Baroh	28
+Pasi Aceh Tunong	28
+Pasi Ara	21
+Pasi Ara	23
+Pasi Ara WT	2a
+Pasi Beurandeh	2z
+Pasi Birah	23
+Pasi Geulima	5z
+Pasi Jambu	21
+Pasi Janeng	2a
+Pasi Janeng	2o
+Pasi Jeumpa	21
+Pasi Jeut	29
+Pasi Kuala Asahan	1
+Pasi Kuala Ba'u	1
+Pasi Kumbang	21
+Pasi Lhok	34
+Pasi Lunak	23
+Pasi Malee	29
+Pasi Mali	29
+Pasi Mesjid	28
+Pasi Meugat	21
+Pasi Meurapat	2
+Pasi Pandan	23
+Pasi Panyang	29
+Pasi Pawang	5z
+Pasi Peukan Baro	35	24113
+Pasi Pinang	28
+Pasi Puteh	17
+Pasi Rawa	35	24116
+Pasi Teubee	67
+Pasi Teungoh	21
+Pasi Timon	5z
+Pasi Tulak Bala	5z
+Pasi ie Leubeue	34
+Pasi-Pasi	4hz
+Pasia	mr
+Pasia Laweh	mu
+Pasia Pelangai	kq
+Pasiang	4tb
+Pasie Keube Dom	6g
+Pasie Lamgarot	2l
+Pasie Laweh	lx
+Pasie Laweh Lubuk Alung	m4
+Pasie Lembang	2
+Pasie Luah	6f
+Pasie Lubuk	2l
+Pasie Nan Tigo	p3
+Pasie Rasian	9
+Pasie Seubadeh	e
+Pasigaran	1u0
+Pasigitan	2dk
+Pasikh Nunang	i
+Pasikh Pehkmate	i
+Pasikuta	4l5
+Pasilian	33u
+Pasilihan	ld
+Pasimarannu	4cv
+Pasimbolo	5gl
+Pasinalo	4vm
+Pasinan	2s0
+Pasinan	2vx
+Pasinanlemahputih	2xw
+Pasindangan	1sg
+Pasindangan	1te
+Pasindangan	335
+Pasinggangan	227
+Pasipadanga	4om
+Pasipalele	4yo
+Pasir	1ti
+Pasir	20
+Pasir	23q
+Pasir	2c6
+Pasir	2f0
+Pasir	33u
+Pasir	3kc
+Pasir	5x
+Pasir	pk	25513
+Pasir Agung	s3
+Pasir Ampo	33t
+Pasir Ampolu Hopong	hh
+Pasir Angin	1kj
+Pasir Bangun	i
+Pasir Bara	hl
+Pasir Barat	33r
+Pasir Baru	rw
+Pasir Batu Mandi	qj
+Pasir Belengkong	3wt
+Pasir Belo	80
+Pasir Beringin	qb
+Pasir Bidang	8l	22611
+Pasir Binjai	l3
+Pasir Biru	1zu	40615
+Pasir Bolang	33q
+Pasir Bongkal	qj
+Pasir Datar Indah	1ls
+Pasir Emas	r8
+Pasir Emas	t8
+Pasir Endah	1zv	40619
+Pasir Eurih	1ko
+Pasir Gadung	345
+Pasir Gala	p
+Pasir Garam	1fr
+Pasir Garam	1g9	33115
+Pasir Gintung	1ej	35113
+Pasir Gintung	33p
+Pasir Gunung Selatan	20i	16451
+Pasir Hitam	50v	98625
+Pasir Impun	1zz
+Pasir Indah	rz
+Pasir Intan	s3
+Pasir Jae	i1
+Pasir Jaya	1yw	16119
+Pasir Jaya	345
+Pasir Jaya	35b	15135
+Pasir Jaya	s1
+Pasir Jaya	us
+Pasir Julu	i1
+Pasir Kelampaian	qj
+Pasir Kembang	34y
+Pasir Kemilu	q9	29316
+Pasir Keranji	qc
+Pasir Kidul	22l	53135
+Pasir Kuda	1yw	16119
+Pasir Kulon	22e
+Pasir Lamba	469
+Pasir Lancat Baru	hp
+Pasir Lancat Lama	hp
+Pasir Lancat UB	hm
+Pasir Limau Kapas	sf
+Pasir Lor	22e
+Pasir Luhur	rz
+Pasir Madang	1ks
+Pasir Maju	rw
+Pasir Makmur	s0
+Pasir Matogu	9f
+Pasir Mayang	3la
+Pasir Mayang	3wv
+Pasir Mayang	xv
+Pasir Mbelang	df
+Pasir Mukti	1jw
+Pasir Mulya	1yw	16118
+Pasir Muncang	33p
+Pasir Nangka	33q
+Pasir Nunggul	i
+Pasir Palembang	3kk	78916
+Pasir Panjang	1gx
+Pasir Panjang	1hv
+Pasir Panjang	3hx
+Pasir Panjang	3js	85227
+Pasir Panjang	3kk	78915
+Pasir Panjang	3oo
+Pasir Panjang	45h	95553
+Pasir Panjang	y2	36265
+Pasir Pengarayan	rw
+Pasir Penjengakan	p
+Pasir Permit	h7
+Pasir Pinang	hg
+Pasir Pinang	hp
+Pasir Putih	14
+Pasir Putih	1fl
+Pasir Putih	1g7
+Pasir Putih	20j
+Pasir Putih	2qq
+Pasir Putih	3al
+Pasir Putih	3h9
+Pasir Putih	3hx
+Pasir Putih	3oa
+Pasir Putih	3oy	74322
+Pasir Putih	3sl
+Pasir Putih	417
+Pasir Putih	46r
+Pasir Putih	4a6
+Pasir Putih	4cz
+Pasir Putih	4f9
+Pasir Putih	4nk
+Pasir Putih	4oa
+Pasir Putih	4wp
+Pasir Putih	4y1
+Pasir Putih	4yd
+Pasir Putih	4yv
+Pasir Putih	50v	98626
+Pasir Putih	53d
+Pasir Putih	53r
+Pasir Putih	59g
+Pasir Putih	5a0	99966
+Pasir Putih	5ai	98977
+Pasir Putih	5io
+Pasir Putih	5jv
+Pasir Putih	5s
+Pasir Putih	6w
+Pasir Putih	eq
+Pasir Putih	sr
+Pasir Putih	xg
+Pasir Putih	xy
+Pasir Putih Barat	sr
+Pasir Putih Utara	sr
+Pasir Ringgit	qh
+Pasir Sakti	1ci
+Pasir Selabau	qj
+Pasir Sialang	q2
+Pasir Sialang Jaya	qh
+Pasir Sunur	pm	25538
+Pasir Talang	oc
+Pasir Talang Barat	oc
+Pasir Talang Selatan	oc
+Pasir Talang Timur	oc
+Pasir Tangkil	33a
+Pasir Tengah	df
+Pasir Tinggi	4j
+Pasir Tuntung	i4
+Pasir Ukir	1di
+Pasir Utama	s1
+Pasir Wan Salim	3kk	78915
+Pasir Wetan	22e
+Pasiragung	1rp
+Pasiraman	2lg
+Pasiraman	3tn
+Pasiraman Kidul	22c
+Pasiraman Lor	22c
+Pasiran	3oj	79123
+Pasiran	a2
+Pasiran	cr
+Pasiran	qo
+Pasiran Jaya	1bb
+Pasirangin	1k0
+Pasirangin	1wa
+Pasiranji	1xz
+Pasirawi	1x3
+Pasirawi	32g
+Pasirayu	1to
+Pasirbaru	1l2
+Pasirbaru	1mq
+Pasirbatang	1pr
+Pasirbiru	1u5
+Pasirbitung	332
+Pasirbuncir	1kk
+Pasirbungur	1vg
+Pasirbungur	33f
+Pasirbuyut	350
+Pasirdalem	1mp
+Pasirdoton	1le
+Pasirdurung	32r
+Pasireungit	1tx
+Pasireurih	32b
+Pasireurih	32j
+Pasireurih	330
+Pasirgadung	32k
+Pasirgaok	1kr
+Pasirgeulis	1yp
+Pasirgintung	33c
+Pasirgombong	1xo
+Pasirgombong	32y
+Pasirhalang	1lu
+Pasirhalang	1y5
+Pasirharjo	2lm
+Pasirhaur	32z
+Pasirhuni	1nh
+Pasirhuni	1q5
+Pasirian	2nl
+Pasiripis	1ll
+Pasiripis	1td
+Pasirjaksa	32t
+Pasirjambu	1jx
+Pasirjambu	1mr
+Pasirjambu	1nv
+Pasirjambu	1wb
+Pasirjati	1zv	40616
+Pasirjaya	1kv
+Pasirjaya	1x8
+Pasirjengkol	1x6
+Pasirkadu	32p
+Pasirkaliki	1x3
+Pasirkaliki	1zb	40171
+Pasirkaliki	20u	40514
+Pasirkamuning	1x2
+Pasirkarag	32t
+Pasirkareumbi	1vd
+Pasirkecapi	338
+Pasirkembang	338
+Pasirkiamis	1o7
+Pasirkratonkramat	2h1	51117
+Pasirkupa	33j
+Pasirlaja	1jx
+Pasirlancar	32r
+Pasirlangu	1ow
+Pasirlangu	1y5
+Pasirlawang	1qy
+Pasirlayung	1zj	40192
+Pasirlimus	34y
+Pasirloa	32r
+Pasirluyu	1zg
+Pasirmae	32b
+Pasirmalati	1tb
+Pasirmukti	1pp
+Pasirmukti	1x2
+Pasirmulya	1nd
+Pasirmulya	1x6
+Pasirmuncang	1kk
+Pasirmuncang	1th
+Pasirmuncang	1vw
+Pasirmuncang	22l	53137
+Pasirmunjul	1w9
+Pasirnagara	1qr
+Pasirnangka	330
+Pasirnanjung	1u3
+Pasirpanjang	1ln
+Pasirpanjang	1pr
+Pasirpanjang	2fs
+Pasirpanjang	327
+Pasirpeuteuy	32i
+Pasirpogor	1yg
+Pasirsalam	1pu
+Pasirsari	1xy
+Pasirsedang	327
+Pasirsuren	1ky
+Pasirtalaga	1x2
+Pasirtamiang	1qe
+Pasirtanjung	1kt
+Pasirtanjung	1x4
+Pasirtanjung	1xz
+Pasirtanjung	339
+Pasirtenjo	32r
+Pasirukem	1x8
+Pasirwangi	1o7
+Pasirwangi	1zv	40618
+Pasirwaru	1p1
+Pasirwaru	356
+Paslal	4z4
+Paslaten	41r
+Paslaten	41t
+Paslaten	41v
+Paslaten	43m
+Paslaten	43r
+Paslaten	43z
+Paslaten Dua	45t	95446
+Paslaten Satu	43m
+Paslaten Satu	45t	95446
+Pasma Mambu	4sn
+Pasokan	49n
+Pasongsongan	2zu
+Paspan	2pc
+Pasrepan	2rj
+Pasrujambe	2ns
+Passembuk	4sx
+Passeno	4fg
+Passi	3bo
+Passi	41e
+Passi II	41e
+Passippo	4dg
+Passo	425
+Passo	4wu	97232
+Passue/Taim	575
+Pastabulu	4z6
+Pastap	ee
+Pastap Julu	ee
+Pasteur	1zc	40161
+Pasti Jaya	3mm
+Pastina	4yx
+Pasting	3v8
+Pasucen	2ab
+Pasucen	2b7
+Pasui	4g9
+Pasuluhan	35x
+Pasung	26k
+Pasungan	26s
+Pasunggingan	233
+Pasungkan	3uw
+Pasurenan	23l
+Pasuruan	18v
+Pasuruan	1rz
+Pasuruan	2cu
+Pasuruhan	21c
+Pasuruhan	23i
+Pasuruhan	255
+Pasuruhan	25k
+Pasuruhan	2ao
+Pasuruhan Kidul	2ba
+Pasuruhan Lor	2ba
+Pasusukan	2e2
+Pata'padang	4id
+Pataan	2xa
+Patahajang	ef
+Patahuwe	4vm
+Patai	3ou
+Patakaharja	1qn
+Patakbanteng	258
+Patal I	40g
+Patal II	40g
+Patala	1ro
+Patalagan	1rl
+Patalan	2a1
+Patalan	2ht
+Patalan	2rc
+Patalan	2v8
+Patallassang	4ed
+Patam Lestari	1i8	29427
+Patamawai	3h2
+Patambanua	4td
+Patampanua	4ev
+Patande	4oc
+Patane I	dv
+Patane II	dv
+Patane III	dv
+Patane IV	dv
+Patane V	dv
+Patang	4xo
+Patangkai	4dd
+Patangnga	4di
+Patangpuluhan	2j7	55251
+Patani	4bz
+Patanyamang	4du
+Patapan	1s8
+Patapan	2ys
+Patarikan	3vh
+Pataro	4ba
+Patarongan	2ys
+Patarselamat	2y7
+Pataruman	1o4
+Pataruman	1yc
+Pataruman	216
+Patas	37g
+Patas I	3pv
+Patas II	3pv
+Patawang	3go
+Patean	307
+Patebon	2rk
+Pategalan	2qa
+Pateguhan	2rw
+Pateh Benteng	3l7
+Patehan	2j9	55133
+Patek	66
+Pateken	2dc
+Patekke	4ha
+Patemon	231
+Patemon	248
+Patemon	2cc
+Patemon	2gw	50228
+Patemon	2o8
+Patemon	2oq
+Patemon	2pp
+Patemon	2q3
+Patemon	2qa
+Patemon	2qq
+Patemon	2r5
+Patemon	2yl
+Patemon	2z8	69312
+Patemon	37h
+Patempuran	2ot
+Paten	25g
+Pateng	4x2
+Pateng Lesuh	3i0
+Patengan	1nx
+Patengteng	2yo
+Patereman	2yo
+Paterongan	2yq
+Pateten Dua	45k	95524
+Pateten Satu	45k	95524
+Pateten Tiga	45n	95512
+Pathau	3bg
+Pati Kidul	2aw	59114
+Pati Lor	2aw	59111
+Pati Wetan	2aw	59115
+Pati'di	4sd
+Patia	32k
+Patiala Bawa	3h6
+Patiala Dete	3h8
+Patialo	ec
+Patianrowo	2tw
+Patih Galung	14z
+Patih Jepara	3lu
+Patih Muhur	3tz
+Patih Muhur Baru	3tz
+Patih Selera	3u3
+Patihan	290
+Patihan	2tr
+Patihan	2uz
+Patihan	2wy
+Patihan	2x4
+Patihan	30x	63123
+Patihan Kidul	2k0
+Patihan Wetan	2k6
+Patik	2jx
+Patika	4rx
+Patikal Baru	106
+Patikal Lama	106
+Patikala	4ne
+Patikalain	3v8
+Patikarya	4az
+Patikraja	228
+Patila	4f0
+Patila	4hs
+Patilereng	4az
+Patiluban Hilir	ek
+Patiluban Mudik	ek
+Patimban	1vk
+Patimbe	49s
+Patimburak	53q
+Patimpeng	4ds
+Patimuan	21r
+Patin	5dy
+Patingalloang	4iz	90161
+Patingalloang Baru	4iz	90161
+Patingke	48u
+Patingko	49o	94683
+Pationgi	4ds
+Patipelong	4my
+Patipi	57l
+Patipi Pasir	53v
+Patipi Pulau	53v
+Patisirawalang	3e8
+Patiwunga	46w
+Patlean	4zg
+Patlean Jaya	4zg
+Patoa	4qv
+Patoameme	4qd
+Patoan Daja	2za
+Patobong	4fo
+Patok Empat	ut
+Patokaan	43y
+Patokan	2qg	68312
+Patokan	2qu
+Patokan	2r4
+Patokpicis	2ms
+Patoloan	4hi
+Patoman	1di
+Patoman	2pm
+Patongloan	4gb
+Patongloan	4gz
+Patowonua	4n0
+Patoyan	49p	94690
+Patra Tani	zr
+Patramanggala	33w
+Patrang	2om	68111
+Patranrejo	2tq
+Patrasana	33t
+Patriot	56m
+Patrol	1va
+Patrol Baru	1va
+Patrol Lor	1va
+Patrolsari	1ng
+Pattalassang	4cv
+Pattallassang	4bj
+Pattallassang	4c5
+Pattallassang	4cn
+Pattallikang	4co
+Pattan Ulusalu	4gy
+Pattaneteang	4bj
+Pattangngae	4f9
+Pattapang	4ce
+Pattappa	4ep
+Pattedong	4gw
+Pattedong Selatan	4gw
+Pattene	4c1
+Pattene	4jc	91912
+Pattengko	4i4
+Patti	4w5
+Pattimang	4hh
+Pattimpa	4dc
+Pattinoang	4c7
+Pattiro	4bt
+Pattiro	4d8
+Pattiro	4dk
+Pattiro Bajo	4d9
+Pattiro Deceng	4du
+Pattiro Riolo	4d9
+Pattiro Sompe	4d9
+Pattiroang	4bb
+Pattirolokka	4fc
+Pattirosompe	4f4	90913
+Pattojo	4es
+Pattondon Salu	4g0
+Pattongko	4cw
+Pattongko	4d0
+Pattontongang	4dt
+Pattopakang	4ca
+Pattukar	541
+Pattuku	4d2
+Pattuku Limpoe	4dd
+Pattunuang	4iw	90174
+Patua	4mu
+Patua II	4mu
+Patuanan	1t9
+Patuguran	2s1
+Patuhu	4qz
+Patuk	2i5
+Patukangan	2ds	51311
+Patukgawemulyo	23x
+Patukrejo	24c
+Patukrejomulyo	23x
+Patukuki	48o
+Patumbak I	b5
+Patumbak II	b5
+Patumbak Kampung	b5
+Patunas	wh
+Patung	3s8
+Patuno	4ms
+Patupangan	82
+Patutrejo	24g
+Pau	3ga	86516
+Pau	57p
+Pauah	nf
+Paubekor	3f2
+Paubokol	3hd
+Paudean	45h
+Pauh	140
+Pauh	1go
+Pauh	3ne
+Pauh	3va
+Pauh	s6
+Pauh	vp
+Pauh Agung	xa
+Pauh Angit	te
+Pauh Angit Hulu	te
+Pauh Barat	pk	25512
+Pauh Duo Nan Batigo	og
+Pauh I	140
+Pauh Kamang Mudiak	mz
+Pauh Kambar	m6
+Pauh Kurai Taji	pm	25532
+Pauh Menang	v3
+Pauh Ranap	qd
+Pauh Sangik	nd
+Pauh Tanjung Iman	18s
+Pauh Terenja	17h
+Pauh Timur	pk	25512
+Pauh Tinggi	up
+Paul	3uj
+Paulan	28k
+Paumali	3ia
+Paune	5dd
+Paupaga	3g4
+Paupanda	3fb	86315
+Paupire	3fq
+Pautola	3ia
+Pautu	49q
+Pauwo	4qg
+Pawalutan	3vh
+Pawangi	3mv
+Paweden	23i
+Paweden	2eq
+Pawekama	5cn
+Pawenang	1l9
+Pawenang	1tr
+Pawenang	1wf
+Pawidean	1us
+Pawindan	1q9	46218
+Pawis Hilir	3nc
+Pawod	37
+Pawoh	3
+Pawoh	5i
+Paya	1d7
+Paya	3b
+Paya	3i
+Paya	3v6
+Paya	3x
+Paya	5h
+Paya	6a
+Paya	7b
+Paya	7n	23529
+Paya Aboe	52
+Paya Angus	zn
+Paya Ateuk	9
+Paya Awe	6k
+Paya Awee	1b
+Paya Bagas	gu
+Paya Bahung UB	hm
+Paya Bakong	z
+Paya Bakung	b8
+Paya Baning	6x
+Paya Barat	50
+Paya Baro	2a
+Paya Baro	54
+Paya Baro	5z
+Paya Baro Meuko	2b
+Paya Baro Ranto P	28
+Paya Baroh	77
+Paya Baru	6i
+Paya Bateung	44
+Paya Bedi	6p
+Paya Beke	1n
+Paya Bengkuang	a2
+Paya Benua	1f6
+Paya Besar	13h
+Paya Besar	3v1
+Paya Beunot	50
+Paya Beunyot	4b
+Paya Beurandang	3x
+Paya Biek	1f
+Paya Bieng	57
+Paya Bili	3s
+Paya Bili	4z
+Paya Bili	7o
+Paya Bili Dua	11
+Paya Bili Dua	1d
+Paya Bili Sa	11
+Paya Bili Sa	1d
+Paya Bujing	hp
+Paya Bujok Blang Pase	7u	24414
+Paya Bujok Seuleumak	7w
+Paya Bujok Tunong	7w
+Paya Crot	5d
+Paya Cut	52
+Paya Cut	56
+Paya Dapur	d
+Paya Dedep	1x
+Paya Demam Dua	18
+Paya Demam Lhee	18
+Paya Demam Peut	19
+Paya Demam Sa	18
+Paya Dua	1d
+Paya Dua	23
+Paya Dua	4b
+Paya Dua	53
+Paya Dua Ujong	3u
+Paya Dua Uram	3u
+Paya Enjee	13
+Paya Gaboh	1b
+Paya Gaboh	40
+Paya Gajah	1f
+Paya Gajah	6y
+Paya Gambar	bb
+Paya Geli	b7
+Paya Guci	3e
+Paya Itik	b3
+Paya Jeget	1p
+Paya Kalui	14
+Paya Kambuk	3s
+Paya Kameng	2k
+Paya Kareung	54
+Paya Ketenggar	6i
+Paya Keureuleh	2p
+Paya Keutapang	1g
+Paya Kolak	1u
+Paya Kruep	1j
+Paya Kuda	b3
+Paya Kulbi	6k
+Paya Kumang	3lb
+Paya Laba	d
+Paya Laman	1c
+Paya Laot	61
+Paya Leupah	47
+Paya Linteung	3b
+Paya Lipah	14
+Paya Lipah	52
+Paya Lombang	gu
+Paya Luah	23
+Paya Lueng Jalo	49
+Paya Lumpat	24
+Paya Mabar	9w	20816
+Paya Mabar	gu
+Paya Meta	6k
+Paya Meudru	45
+Paya Meugendrang	2a
+Paya Meuligou	14
+Paya Meuneng	52
+Paya Naden	19
+Paya Ombik	hc
+Paya Ombur	hr
+Paya Palas	17
+Paya Pasi	z
+Paya Pasir	gx
+Paya Pasir	jb	20250
+Paya Pelu	1n
+Paya Perupuk	a0
+Paya Peulawi	11
+Paya Peulumat	a
+Paya Peunaga	28
+Paya Pinang	gx
+Paya Pisang Klat	77
+Paya Punteuet	7o
+Paya Rabo Lhok	40
+Paya Rabo Timu	40
+Paya Rahat	6q
+Paya Rambong	11
+Paya Rangkuluh	5e
+Paya Reje Tami Delem	1s
+Paya Rengas	9z
+Paya Reuhat	52
+Paya Roba	k5	20718
+Paya Rumbai	qe
+Paya Sampir	b3
+Paya Santeut	66
+Paya Seturan	403
+Paya Seumantok	60
+Paya Seunara	7n	23516
+Paya Seungat	1f
+Paya Seupat	54
+Paya Sutra	3s
+Paya Tampah	11
+Paya Tampah	6k
+Paya Tampak	a4
+Paya Tampu	1z
+Paya Terbang	3t
+Paya Terbang	46
+Paya Teungoh	47
+Paya Tiba	38
+Paya Tieng	2j
+Paya Timu	50
+Paya Tukai	43
+Paya Tumpi	1s
+Paya Tumpi Baru	1s
+Paya Tumpi I	1s
+Paya Tungel	1x
+Paya Tunong	77
+Paya Tusam	9x
+Paya Udang	6l
+Paya Udeung	69
+Paya Ue	2y
+Paya Uleue	4b
+Paya Undan	69
+Paya Unou	17
+Paya bahung	hx
+Payabakal	zf
+Payahe	506
+Payak	1hd
+Payak	2b4
+Payakabung	138	30812
+Payalaman	1i5
+Payalingkung	13g
+Payaman	25u
+Payaman	2bc
+Payaman	2ma
+Payaman	2u0	64418
+Payaman	2vo
+Payaman	2xe
+Payamaram	1i5
+Payang	2aw
+Payang	3pz
+Payang	3y2
+Payang	40r
+Payang Ara	3py
+Payangan	36j
+Payapop	5iy
+Payaraman Barat	13h
+Payaraman Timur	13h
+Payaroh	2i
+Paye Khambung	q
+Paye Munje	i
+Payo	101
+Payo	4x2
+Payo Lebar	vu
+Payo Lebar	y4	36135
+Payo Selincah	y7	36148
+Payobasung	ph
+Payogei	59n
+Payol Masumkon	5d3
+Payola Umbu	3ii
+Payolansek	pf
+Payonan Gadang	5
+Payu	4py	96154
+Payudan Daleman	2zq
+Payudan Dundang	2zq
+Payudan Karangsokon	2zq
+Payudan Nangger	2zq
+Payung	1br
+Payung	1fk
+Payung	1t8
+Payung	2dp
+Payung	2f0
+Payung	6w
+Payung	an
+Payung Batu	19p
+Payung Dadi	19p
+Payung Makmur	19p
+Payung Mulya	19p
+Payung Rejo	19p
+Payung Sekaki	s2
+Payung-Payung	3xv
+Payunga	4pr
+Payungagung	1qf
+Payungan	2cq
+Payungrejo	2sr
+Payungsari	1qf
+Payungsari	1wv
+Payuputat	14z	31141
+Pea Bumbung	4p
+Pea Jambu	4v
+Pea Raja	83
+Peadungdung	g7
+Peana	49x
+Pearung	g2
+Pearung Silali	g2
+Peatoa	4nz
+Pebadaran	t5
+Pebaloran	4g7
+Pebaoa	4nw
+Pebassian	4sj
+Pebatae	48a
+Pebatan	2fz	52222
+Pebatuan	u7
+Pebaun Hilir	t6
+Pebaun Hulu	t6
+Pebenaan	r6
+Pebihingan	3li
+Peboa	4ae
+Pebotoa	48a
+Pebounang	499
+Pebuar	1fw
+Pebunooha	4k9
+Pebunooha Dalam	4k9
+Peburru	4t2
+Pecabean	2fi
+Pecah Pinggan	12x
+Pecakaran	2ev
+Pecalongan	2pq
+Pecalukan	2ro
+Pecalungan	2eb
+Pecangaan	2at
+Pecangaan Kulon	2bi
+Pecangaan Wetan	2bi
+Pecangakan	2f7
+Pecangakan	2fk
+Pecarikan	23y
+Pecatu	36r
+Pecekelan	24y
+Pecong	1i6	29414
+Pecoro	2of
+Pecuk	2c6
+Pecuk	2l7
+Pecuk	2tw
+Ped	370
+Pedada	3ju
+Pedagangan	2fr
+Pedagangan	2qx
+Pedagangan	2xw
+Pedagung	2f1
+Pedak	2ag
+Pedalaman	3kv
+Pedalangan	2gv	50268
+Pedaleman	34p
+Pedam	5dh
+Pedamaran	sn
+Pedamaran I	yu
+Pedamaran II	yu
+Pedamaran III	yu
+Pedamaran IV	yu
+Pedamaran V	yu
+Pedamaran VI	yu
+Pedanda	4s2
+Pedang	10p
+Pedangkamulyan	1pg
+Pedarro	3j9
+Pedasong	21b
+Pedataran	yl
+Pedataran	zf
+Pedawa	37j
+Pedawang	2be	59324
+Pedawang	2ej
+Pedekik	qn	28726
+Pedekok	1p
+Pedemun One One	1v	24515
+Pedesi	k
+Pedeslohor	2fk
+Pedeslohor	2fy
+Pedindang	1fp
+Pediwang	4xz
+Pedongatan	3r1
+Pedu	z3
+Pedukun	x4
+Pedungan	37p	80222
+Pedurungan	2f4
+Pedurungan Kidul	2gq
+Pedurungan Lor	2gq
+Pedurungan Tengah	2gq
+Pegadingan	21q
+Pegadingan	34h
+Pegadungan	1j7	11830
+Pegadungan	37k
+Pegagan	1sc
+Pegagan	1uz
+Pegagan Julu I	db
+Pegagan Julu II	db
+Pegagan Julu III	db
+Pegagan Julu IV	db
+Pegagan Julu IX	db
+Pegagan Julu V	db
+Pegagan Julu VI	db
+Pegagan Julu VII	db
+Pegagan Julu VIII	db
+Pegagan Julu X	db
+Pegagan Kidul	1sh
+Pegagan Lor	1sh
+Pegajahan	gv
+Pegajahan Hulu	gy
+Pegajahan Kahan	gy
+Pegalangan Kidul	2r7
+Pegalongan	228
+Pegambiran	201	45113
+Pegambiran Ampalu Nan XX	oy	25226
+Pegandan	2ay
+Pegandekan	22o
+Pegandikan	359
+Pegandon	2dn
+Pegandon	2eu
+Pegangsaan	1it	10320
+Pegangsaan Dua	1j1	14250
+Peganjaran	2be
+Pegantenan	2zb
+Pegantungan	1ff
+Pegasing	1p
+Pegat Batumbuk	3xr
+Pegat Bukur	3xn
+Pegayaman	37k
+Pegayo	7x
+Pegayut	136
+Pegirian	31e	60153
+Pegirikan	2fl
+Pegiringan	2f1
+Pegonak	388
+Pegongsoran	2f3
+Pegulon	2ds	51313
+Pegundan	2f5
+Pegundan	2y2
+Pegundungan	23k
+Peguyangan	37s
+Peguyangan Kaja	37s
+Peguyangan Kangin	37s
+Pehanggo	4o5
+Pehe	44j
+Pehkulon	2m8
+Pehserut	2tz
+Pehwetan	2m8
+Pejagalan	1iw
+Pejagan	2g4
+Pejagan	2q9	68261
+Pejagan	2y9	69112
+Pejagatan	23z
+Pejagoan	242
+Pejagran	24h
+Pejajaran	1br
+Pejala	3vy
+Pejala	3yw
+Pejalin	3zo
+Pejamben	32o
+Pejambon	1d4
+Pejambon	1sa
+Pejambon	2e9
+Pejambon	2vz
+Pejambuan	3tf
+Pejangganan	2y0
+Pejanggik	38c
+Pejanggik	3as
+Pejangki	qf
+Pejangkungan	2rt
+Pejangkungan	2s4
+Pejarakan	37g
+Pejarakan Karya	3ar
+Pejarakan Kulon	2r6
+Pejaring	38x
+Pejaten	2px	68218
+Pejaten	34h
+Pejaten	36i
+Pejaten Barat	1jd	12510
+Pejaten Timur	1jd	12510
+Pejawaran	23k
+Pejeng	36w
+Pejeng Kaja	36w
+Pejeng Kangin	36w
+Pejeng Kawan	36w
+Pejeng Kelod	36w
+Pejengkolan	24d
+Pejeruk	3ar	83113
+Pejogol	22d
+Pejok	2vv
+Pejok	2vw
+Pejuang	20a	17131
+Pejuang	q
+Pejukutan	370
+Pekacangan	24q
+Pekacangan	24v
+Pekadan	2yq
+Pekaitan	sn
+Pekaja	226
+Pekajang	1hk
+Pekajangan	2ep
+Pekaka	1hp
+Pekalangan	203	45118
+Pekalangan	2pu
+Pekaleme	5gf
+Pekalipan	203	45117
+Pekaloa	4hy
+Pekalobean	4g3
+Pekalongan	17z
+Pekalongan	1c3
+Pekalongan	231
+Pekalongan	2aq
+Pekalongan	2bl
+Pekalongan	2y8
+Pekan Arba	r1
+Pekan Bahorok	9q
+Pekan Bandar Khalipah	gn
+Pekan Besitang	a5
+Pekan Binjai	k4	20711
+Pekan Dolok Masihul	gq
+Pekan Gebang	a2
+Pekan Gedang	vm
+Pekan Gunung Mariah	au
+Pekan Heran	qa
+Pekan Hilisimaetano	f1
+Pekan Jum'at	xb
+Pekan Kamis	gq
+Pekan Kamis	ra
+Pekan Kuala	9s
+Pekan Labuhan	jc	20253
+Pekan Sabtu	18h	38213
+Pekan Sawah	9t
+Pekan Selesai	9v
+Pekan Seruway	6l
+Pekan Sialang Buah	gk
+Pekan Tanjung Beringin	gm
+Pekan Tanjung Morawa	av
+Pekan Tanjung Pura	a0
+Pekan Tebih	s8
+Pekan Tua	rg
+Pekandangan	19p
+Pekandangan	1uu	45216
+Pekandangan	23e
+Pekandangan Jaya	1uu	45211
+Pekangkungan	2rw
+Pekantingan	1si
+Pekapuran Laut	3wl	70235
+Pekapuran Raya	3wi	70234
+Pekaroa	4nl
+Pekarungan	2sg
+Pekasiran	23l
+Pekat	394	84315
+Pekat	39t
+Pekaulang	4z9
+Pekauman	23d
+Pekauman	2ds
+Pekauman	2g3
+Pekauman	2h5	52125
+Pekauman	2ps
+Pekauman	2sa	61213
+Pekauman	2y6	61114
+Pekauman	3tq
+Pekauman	3wh	70243
+Pekauman Dalam	3tq
+Pekauman Kulon	2fm
+Pekauman Ulu	3tq
+Pekawai	3nq
+Pekayon	1jo	13710
+Pekayon	33x
+Pekayonjaya	208	17148
+Pekege	59m
+Pekelingan	2y6	61115
+Peken Belayu	36j
+Pekepa	5bl
+Pekhapat Sepakat	l
+Pekhapat Titi Panjang	l
+Pekhapet Timur	p
+Pekik Nyaring	188
+Pekikiran	236
+Pekiringan	204
+Pekiringan	22z
+Pekiringan	2fl
+Pekiringanageng	2ek
+Pekiringanalit	2ek
+Pekkabata	4ft
+Pekkabata	4t1
+Peko	5fa
+Peko	5gy
+Pekojan	1j5	11240
+Pekon Ampai	1bv
+Pekon Ampai	1da
+Pekon Balak	1as
+Pekon Balak	1bi
+Pekon Lok	1e8
+Pekon Mon	1eb
+Pekon Susuk	1bq
+Pekon Unggak	1bq
+Pekondoh	1bk
+Pekondoh	1d6
+Pekondoh Gedung	1d6
+Pekorea	4o7
+Pekoren	2rt
+Peku	5bk
+Pekubuan	a0
+Pekukuhan	2ss
+Pekulai Bersatu	3ll
+Pekuncen	21e
+Pekuncen	21z
+Pekuncen	22c
+Pekuncen	247
+Pekuncen	2dn
+Pekuncen	2es
+Pekuncen	30s
+Pekunden	227
+Pekunden	23z
+Pekunden	2gl	50241
+Pekuolan	131
+Pekurun	1ah
+Pekurun Barat	1a9
+Pekurun Selatan	1a9
+Pekurun Tengah	1ah
+Pekurun Udik	1ah
+Pekurun Utara	1a9
+Pekutan	23x
+Pekutan	24n
+Pekutatan	36a
+Pekuwon	244
+Pekuwon	2au
+Pekuwon	2su
+Pekuwon	2vz
+Pekuwon	2wt
+Pela	39w
+Pela	3x8
+Pela	4uy
+Pela Mampang	1jc	12720
+Pelabai	17u
+Pelabuhan	3zj	75112
+Pelabuhan Baru	15p	39115
+Pelabuhan Dagang	wg
+Pelabuhan Dalam	136
+Pelabuhan Talang Liak	17s
+Pelaci	3rs
+Peladangan	qm
+Pelaga	36q
+Pelaihari	3sh
+Pelaik	3lr
+Pelaik Keruap	3np
+Pelajaran	16f
+Pelajaran	zy
+Pelajaran II	16f
+Pelajau	11g
+Pelajau	186
+Pelajau	3wc
+Pelajau Baru	3t6
+Pelajau Ilir	11g
+Pelaju	11j
+Pelaju	40f
+Pelak Gedang	uq
+Pelakak	1ho
+Pelakar Jaya	v3
+Pelakat	zj
+Pelalan	4gt
+Pelalangan	2pv
+Pelalawan	rn
+Pelalo	15i
+Pelambaian	px
+Pelambane	4qz
+Pelambik	38d
+Pelambua	4jm
+Pelambuan	3wj	70118
+Pelamunan	34h
+Pelandia	4lx	93812
+Pelanduk	r4
+Pelang	2ad
+Pelang	2bk
+Pelang	2xi
+Pelang Kenidai	14q
+Pelang Kidul	2vf
+Pelang Lor	2vf
+Pelangai	kq
+Pelangai Gadang	kq
+Pelangai Kaciak	kq
+Pelangan	37w
+Pelangas	1fv
+Pelanggiran Laut Tador	h6
+Pelangiran	rc
+Pelangki	12j
+Pelangki	v9
+Pelangkian	181
+Pelangko	qb
+Pelangsian	3oy
+Pelangwot	2x7
+Pelanjau Jaya	3l1
+Pelanjungan Sari	3vh
+Pelanme	5gh
+Pelantai	tp
+Pelantaran	3p5
+Pelapis	3o2
+Pelapuan	37i
+Pelari	3py
+Pelas	2lx
+Pelat	39g
+Pelauw	4tx
+Pelawa	49b
+Pelawa Baru	49b
+Pelawad	34l
+Pelawan	3yi
+Pelawan	vq
+Pelawan Jaya	vq
+Pelawe	10u
+Pelawi	131
+Pelawi Selatan	a3
+Pelawi Utara	a3
+Pelayang	xi
+Pelayang	xl
+Pelayang Raya	yf
+Pelayangan	vy
+Pelayangan	vz
+Pelebib	5cu
+Pelehu	4q6
+Pelek	5h6
+Pelelangen	42h
+Pelem	268
+Pelem	283
+Pelem	29h
+Pelem	29t
+Pelem	2a1
+Pelem	2jg
+Pelem	2jt
+Pelem	2l5
+Pelem	2mb	64213
+Pelem	2tv	64314
+Pelem	2uz
+Pelem	2vd	63212
+Pelem	2w5
+Peleman	292
+Pelemgadung	28y
+Pelemgede	2ar
+Pelemkerep	2bk
+Pelempai Jaya	3no
+Pelempang	w9
+Pelempang	zq
+Pelempangan	3l2
+Pelempea	49x
+Pelemrejo	26b
+Pelemsari	2a9
+Pelemsengir	2a6
+Pelemwatu	2y3
+Pelencau	403
+Peleng	4zv
+Pelentum	5eh
+Pelepak Pute	1fe
+Peleri	4xp
+Peleru	4ai
+Peley	48n
+Peleyan	2qf
+Peleyan	2qj
+Peliatan	36x
+Pelibaler	3f6
+Pelima	5bs	99552
+Pelimbangan	z4
+Pelimpaan	3jv
+Pelimping	3lv
+Pelindung Hewan	1zf	40243
+Pelindung Jaya	1ch
+Peling	44j
+Peling Lalomo	48k
+Peling Sawang	44j
+Pelinggang	3nu
+Pelingseasa	48j
+Pelintung	ud
+Pelita	1eu	35117
+Pelita	3ze	75117
+Pelita	4xw
+Pelita	4yl
+Pelita	4yz
+Pelita	83
+Pelita	kb	20621
+Pelita	se
+Pelita Hijau	4qi
+Pelita Jaya	10m
+Pelita Jaya	12g
+Pelita Jaya	14s
+Pelita Jaya	1e4
+Pelita Jaya	3nw
+Pelita Jaya	3o8
+Pelita Jaya	4qo
+Pelita Jaya	4z3
+Pelita Kanaan	3zz
+Pelita Kenaya	3nr
+Pelita Sagop Jaya	1a
+Pelitaasih	1p2
+Pelitakan	4t4
+Pelompek	up
+Pelompek Pasar Baru	up
+Peltong	2zc
+Pelukahan	ti
+Pelumutan	22o
+Pelutan	24t
+Pelutan	2f3	52311
+Pem Kerasaan Rejo	c2
+Pemakuan	3tf
+Pemali	1f7
+Pemalongan	3so
+Pemaluan	3yz
+Pemana	3er
+Pemancar	1e6
+Pemandang	rv
+Pemanggilan	18q
+Pemangkat	3ny
+Pemangkat Kota	3jx
+Pemangkih	3v3
+Pemangkih Baru	3tu
+Pemangkih Darat	3tu
+Pemangkih Seberang	3v3
+Pemangkih Tengah	3tu
+Pemango	6v
+Pemantang	3ov
+Pemanukan	4h6
+Pemaron	2g0
+Pemaron	37l
+Pemasar	39i
+Pematang	18s
+Pematang	33q
+Pematang	34m
+Pematang	3pd
+Pematang	3vl
+Pematang	3wb
+Pematang	ie
+Pematang	qm
+Pematang Balam	167
+Pematang Balam	wo
+Pematang Bandar	c0
+Pematang Bangsal	13a
+Pematang Baru	18w
+Pematang Baru	3tq
+Pematang Benteng	3vk
+Pematang Benteng	qm
+Pematang Benteng Hilir	3vk
+Pematang Berangan	rw
+Pematang Biara	be
+Pematang Binatani	z6
+Pematang Botam	sd
+Pematang Buluh	wj
+Pematang Buluran	yx
+Pematang Bungur	13a
+Pematang Cengal	a0
+Pematang Cengal Barat	a0
+Pematang Cengkering	gz
+Pematang Cermai	gm
+Pematang Damar	sj
+Pematang Danau	12y
+Pematang Danau	3tn
+Pematang Dolok Kahean	c7
+Pematang Donok	183
+Pematang Duku	qn	28727
+Pematang Duku Timur	qn	28728
+Pematang Durian	6t
+Pematang Gadung	3l8
+Pematang Gadung	vx
+Pematang Gajah	w5
+Pematang Ganjang	gl
+Pematang Gubernur	18k	38125
+Pematang Guntung	gk
+Pematang Hambawang	3ti
+Pematang Ibul	sj
+Pematang Jaya	qa
+Pematang Jaya	z6
+Pematang Jering	h0
+Pematang Jering	w5
+Pematang Johar	b9
+Pematang Kabau	vs
+Pematang Kancil	v3
+Pematang Kandis	uz	37314
+Pematang Karangan	3uf
+Pematang Karangan Hilir	3uf
+Pematang Karangan Hulu	3uf
+Pematang Kasih	1a4
+Pematang Kasih	gi
+Pematang Kasih	yv
+Pematang Kerasaan	c2
+Pematang Kijang	z3
+Pematang Kuala	gk
+Pematang Kulim	vq
+Pematang Kuning	h0
+Pematang Lalang	ba
+Pematang Lima Suku	vy
+Pematang Limau	3qj	74213
+Pematang Lingkung	ul
+Pematang Lumut	wj
+Pematang Manggis	qf
+Pematang Marihat	js	21127
+Pematang Mayan	ww
+Pematang Nebak	1by
+Pematang Nibung	gz
+Pematang Obar	12k
+Pematang Obo	qx
+Pematang Palas	11e
+Pematang Panggang	yv
+Pematang Panjang	3qo	74213
+Pematang Panjang	3tf
+Pematang Panjang	h1
+Pematang Panjang	h7
+Pematang Panjang	lj
+Pematang Panjang	op
+Pematang Panjang	xk
+Pematang Pasir	18y
+Pematang Pasir	k0	21333
+Pematang Pauh	vf
+Pematang Pauh	wg
+Pematang Pelintahan	gl
+Pematang Pudu	qq
+Pematang Pulai	w6
+Pematang Purba	bt
+Pematang Rahim	x1
+Pematang Raman	w7
+Pematang Rambai	ha
+Pematang Reba	qa
+Pematang Riding	16x
+Pematang Sapang	169
+Pematang Sapat	xo
+Pematang Sari	z6
+Pematang Sei Baru	ce
+Pematang Seleng	d5
+Pematang Serai	a0
+Pematang Setrak	gk
+Pematang Sijonam	gj
+Pematang Sikek	sd
+Pematang Sukaramah	z6
+Pematang Sukatani	z6
+Pematang Sulur	xx
+Pematang Tahalo	1c2
+Pematang Tambun Raya	bp
+Pematang Tanah Jawa	bq
+Pematang Tatal	gj
+Pematang Tebih	ru
+Pematang Tembesu	wg
+Pematang Tengah	a0
+Pematang Tengah	ac
+Pematang Tengah	h7
+Pematang Terang	gm
+Pematang Tiga	189
+Pematang Tiga Lama	189
+Pematang Tinggi	ro
+Pematang Tujuh	3o9
+Pematang Ulin	3w3
+Pematang Wangi	1eo
+Pematangkapau	u7	28289
+Pematung	38x
+Pemawan	3mg
+Pemayungan	xp
+Pembaharuan	1g3
+Pembakulan	3v9
+Pembalowo	48s
+Pembantanan	3tf
+Pembataan	3vq
+Pembatang	te
+Pembedilan	3l3
+Pembelacanan	3sw
+Pembeliangan	40i
+Pembengis	wq
+Pembri	56d
+Pembuang Hulu I	3qm
+Pembuang Hulu II	3qm
+Pembuniang	4ho
+Pemecutan	37r
+Pemecutan Kaja	37s	80118
+Pemecutan Kelod	37r
+Pemenang Barat	3aq
+Pemenang Timur	3aq
+Pemepek	38a
+Pemerihan	1ea
+Pemerihan	1ed
+Pemetung Besuki	123
+Pemo	3fl
+Pemogan	37p	80221
+Pemongkong	38y
+Pempalaraeng	42j
+Pempaning	3qv
+Pempatan	378
+Pempen	1ch
+Pemping	1i6	29412
+Pemuar	3nm
+Pemuatan Jaya	3l9
+Pemuda	3sh
+Pemuka	4p
+Pemulutan Ilir	136
+Pemulutan Ulu	136
+Pemuncak	vv
+Pemunduran	wa
+Pemunyian	xa
+Pemurus	3tc
+Pemurus Baru	3wh	70249
+Pemurus Dalam	3wh	70248
+Pemurus Luar	3wi
+Pemusiran	vr
+Pemusiran	wu
+Pemuteran	37g
+Penaah	1hl
+Penadaran	29q
+Penaga	1gh	29134
+Penagan	1f6
+Penagan Ratu	1a3
+Penago Baru	176
+Penago I	176
+Penago II	176
+Penai	3mc
+Penajam	3yw	76141
+Penakalan	3jy
+Penakir	2ex
+Penambangan	2r6
+Penambangan	2se
+Penambangan	2wu
+Penambongan	22s	53314
+Penambuhan	2ay
+Penampaan	5o
+Penampaan	u
+Penampaan Uken	5o
+Penampen	af
+Penampen	at
+Penampi	qn	28729
+PenanaE	3b0
+Penanding	186
+Penandingan	109
+Penandingan	10d
+Penandingan	10j
+Penandingan	11o
+Penandingan	15c
+Penandingan	16e
+Penandingan	zn
+Penang	2q8	68285
+Penanggal	2nk
+Penanggalan	7y
+Penanggalan Barat	7y
+Penanggalan Binanga Boang	ft
+Penanggalan Timur	7y
+Penanggapan	2g8
+Penanggiran	ze
+Penanggo Jaya	4o2
+Penanggoan Duren	yy
+Penanggoosi	4o2
+Penanggootu	4o2
+Penanggulan	2dn
+Penanggungan	12w
+Penanggungan	1bg
+Penanggungan	1bu
+Penanggungan	23m
+Penanggungan	2ax
+Penanggungan	2pn
+Penanggungan	2so
+Penanggungan	30g	65113
+Penangkan	2dy
+Penanian	4i7
+Penanjung Panjang	180
+Penanjung Panjang Atas	180
+Penantian	108
+Penantian	10b
+Penantian	12l
+Penantian	13o
+Penantian	16m
+Penantian	1bj
+Penantian	yg
+Penantian	zy
+Penantian Ulu Belu	1bo
+Penapalan	xt
+Penapali	39y
+Penara Kebun	av
+Penaraga	3b0	84115
+Penarah	1gz
+Penarik	17g
+Penarikan	rm
+Penaruban	22p
+Penaruban	22r	53331
+Penaruban	2dp
+Penarukan	2fk
+Penarukan	2mx
+Penarukan	36g
+Penarukan	37l
+Penarun	1m
+Penarun	vt
+Penarung	3y7
+Penarungan	36o
+Penarusan Kulon	236
+Penarusan Wetan	236
+Penataan	2rx
+Penataban	2pe	68422
+Penatahan	36k
+Penatangan	4sw
+Penataran	2lh
+Penatarsewu	2s8
+Penatih	37q	80238
+Penatih Dangin Puri	37q	80238
+Penatoi	3b1	84115
+Penawai	3y5
+Penawang	3ya
+Penawangan	23d
+Penawangan	29c
+Penawangan	2co	50513
+Penawar	1b2
+Penawar Baru	1b2
+Penawar Jaya	1b8
+Penawar Rejo	1b8
+Penawar Tinggi	ui
+Penawungan	2o1
+Pencil	24f
+Pencing Bekulo	t1
+Pencol	2v1
+Pencong	4cl
+Penda Asam	3pw	73751
+Penda Barania	3rk
+Penda Durian	3ov
+Penda Katapi	3pe
+Penda Muntei	3pk
+Penda Nange	3qi
+Penda Pilang	3r7
+Penda Rangas	3r9
+Penda Siron	3rs
+Penda Tanggaring Baru	3qd
+Penda Tanggaring Lama	3qd
+Pendabah	2yc
+Pendagan	12j
+Pendahara	3q8
+Pendalaman	3u9
+Pendalaman Baru	3u9
+Pendalian	s9
+Pendamar Indah	3l4
+Pendang	3pu
+Pendarungan	2pb
+Pendawa	2ff
+Pendawan	3jt
+Pende	2g2
+Pende	2g8
+Pendelalap	48v
+Pendem	28n
+Pendem	294
+Pendem	29i
+Pendem	2bu
+Pendem	2v2
+Pendem	31w	65324
+Pendem	36c	82211
+Pendem	389
+Pendere Saril	1o
+Pendil	2qw
+Pendingan	10m
+Pendingin	3xf	75256
+Pendolo	46r
+Pendopo	13j
+Pendosawalan	2bt
+Pendowo	2d6
+Pendowo	2f0
+Pendowo Asri	1bb
+Pendowo Harjo	11m
+Pendowoharjo	2hz	55185
+Pendowokumpul	2x0
+Pendowolimo	2xn
+Pendoworejo	2hh
+Pendreh	3q1
+Pendua	3ao
+Pendulangan	4t8
+Pendung Hiang	yb
+Pendung Hilir	ui
+Pendung Hilir	uj
+Pendung Mudik	uj
+Pendung Talang Genting	uh
+Pendung Tengah	ui
+Pendung Tengah	uj
+Pene	38y
+Pene Selatan	3c8
+Pene Utara	3c7
+Penebal	qn	28730
+Penebel	36k
+Peneda Gandor	38v	83617
+Penegah	vq
+Peneket	23w
+Peneki	4f1
+Peneleh	315	60274
+Peneli	5dh
+Penembang	18c
+Penen	b0
+Penengahan	18v
+Penengahan	1cu
+Penengahan	1db
+Penengahan	1e5
+Penengahan	1e7
+Penengahan	1ee
+Penengahan Raya	1ee
+Penepian Raya	3m4
+Pener	2f4
+Pener	2fi
+Penerokan	w3
+Penfui	3jo
+Penfui Timur	3b6
+Pengabean	2fm
+Pengabean	2g3
+Pengabuan	13v
+Pengabuan Timur	13v
+Pengadah	1ha
+Pengadan	3yt
+Pengadan Baru	3ys
+Pengadang	38c
+Pengadang	3kr
+Pengadangan	38q
+Pengadangan Barat	38q
+Pengadegan	1jh
+Pengadegan	21m
+Pengadegan	21y
+Pengadegan	233
+Pengadentengah	2eo
+Pengajaran	1em	35215
+Pengalangan	2y3
+Pengalihan	qz
+Pengalihan	r6
+Pengalihan	ti
+Pengalusan	22v
+Pengambang	15r
+Pengambangan	3wi	70237
+Pengambau Hilir Dalam	3v0
+Pengambau Hilir Luar	3v0
+Pengambau Hulu	3v0
+Pengambengan	368
+Pengampon	2ti
+Pengandonan	12a
+Pengandonan	12t
+Pengandonan	yh
+Pengangsalan	2xj
+Penganjang	1uv	45221
+Penganjuran	2pd	68416
+Penganten	29o
+Penganten	2w0
+Pengantigan	2pd	68414
+Pengantungan	18n	38221
+Pengaradan	2g4
+Pengaraian	yt
+Pengarang	2q9	68271
+Pengarasan	2fm
+Pengarasan	2ft
+Pengarengan	1s6
+Pengarengan	25a
+Pengarengan	25n
+Pengaringan	1a4
+Pengaringan	242
+Pengaringan	ym
+Pengaron	3tk
+Pengasi Baru	uu
+Pengasi Lama	uu
+Pengasih	2hf
+Pengasinan	1k4
+Pengasinan	209	17115
+Pengasinan	20j	16518
+Pengastulan	37h
+Pengatapan Raya	3l9
+Pengatigan	2pa
+Pengaturan	112
+Pengawu	4as	94239
+Pengejaran	377
+Pengembur	386
+Pengempon	243
+Pengengat	386
+Pengenjek	384
+Pengentaan	104
+Pengeragoan	36a
+Penggage	113
+Penggajawa	3f8
+Penggalaman	3tp
+Penggalang	21b
+Penggalang	34l
+Penggalangan	5o
+Penggalangan	gw
+Penggalangan	gx
+Penggalian	gx
+Penggarit	2f4
+Penggaron	2t9
+Penggaron Kidul	2gq	50194
+Penggaron Lor	2gp	50113
+Penggarutan	2fu
+Penggawa Lima	1e9
+Penggawa V Ilir	1e9
+Penggawa V Tengah	1e7
+Penggawa V Ulu	1e7
+Penggilingan	1jp	13940
+Penggima	5hg
+Penggoli	4jc	91914
+Penggung	260
+Penggung	2jl
+Pengguren Jaya	3wz
+Penghidupan	q6
+Penghulu	3ua
+Pengiangan	374
+Pengidam	6r
+Pengikik	1gi
+Pengilon	2cu
+Pengka	3hz
+Pengkadan Baru	3lq
+Pengkadan Hilir	3mi
+Pengkadan Sungai Rupa	3lq
+Pengkajoang	4ho
+Pengkaroan Manuk	4ij
+Pengkelak Mas	38x
+Pengkendekan	4hk
+Pengkendekan	4hl
+Pengkok	28t
+Pengkok	2i5
+Pengkol	269
+Pengkol	27c
+Pengkol	27y
+Pengkol	291
+Pengkol	29c
+Pengkol	2ah
+Pengkol	2bm	59415
+Pengkol	2i3
+Pengkol	2k2
+Pengkol	2vh
+Pengkol	2vp
+Pengkoljagong	29t
+Pengkolrejo	2a8
+Penglatan	37l
+Penglumbaran	374
+Pengodua	3hn
+Pengotan	375
+Pengubaian	16i
+Pengudang	1gj
+Penguhapan	s
+Pengujan	1gh	29135
+Pengulon	37g
+Pengulu	2xz
+Pengumbulanadi	2xm
+Pengurung	16e
+Peniangan	1cn
+Penibung	3kc
+Penibut	55r
+Penidon	2ww
+Penigik	5dy
+Penikenek	3h9
+Penilikan	yi
+Penimbun	24a
+Penimbung	37y
+Penindaian	15b
+Penindaian	zh
+Penindayan	104
+Peninggalan	11a
+Peninggiran	130
+Peningka	48z
+Peninjau	161
+Peninjau	xi
+Peninjauan	w2
+Peninjauan	yi
+Peninjoan	376
+Peninsung	3lm
+Peniraman	3ke
+Peniron	242
+Peniti	3nf	79516
+Peniti	4xk
+Peniti Besar	3kh
+Peniti Dalam I	3kh
+Peniti Dalam II	3kh
+Peniti Luar	3kf
+Peniung	3mf
+Peniwen	2nf
+Penjahitan	4q
+Penjajap	3jx
+Penjalaan	3ny
+Penjalang	14p
+Penjalin	2dm
+Penjaringan	1iw	14440
+Penjaringansari	311	60297
+Penjawaan	3l4
+Penjernang	3lw
+Penjernang Hulu	3lw
+Penjor	2kv
+Penjuru	r5
+Penkase Oeleta	3jn
+Penolih	22r
+Penomon Jaya	5q
+Penompo	2t0
+Penonggol	gu
+Penopa	3qy
+Penosan	5w
+Penosan Jaya	6v
+Penosan Sepakat	5w
+Penpen	1s7
+Penrang	4fa
+Penrang	4fr	91219
+Pensale	5go
+Pensiunan	181
+Pentadio Barat	4pv
+Pentadio Timur	4pv
+Pentadu	4r1
+Pentadu Barat	4qb
+Pentadu Timur	4qb
+Pentat	3y4
+Pentek	3kj
+Pentian	3zw
+Pentiro	4ko
+Pentojangan	4je
+Pentur	268
+Penu	4zs
+Penuba	1hq
+Penuba Timur	1hq
+Penuguan	11y
+Penujah	2fh
+Penujak	387
+Penuktukan	37o
+Penum	18b
+Penumangan	1du
+Penumangan Baru	1du
+Penumping	2gc	57141
+Penundan	2ec	51281
+Penunggul	2rz
+Penungkiren	b1
+Penungkulan	24t
+Penungkunen	t
+Penuntungan	7y
+Penurunan	18n	38223
+Penusupan	23k
+Penusupan	243
+Penusupan	2f2
+Penusupan	2fi
+Penutuk	1fh
+Penyabangan	37g
+Penyabungan	wk
+Penyaguan	3p1
+Penyaguan	qg
+Penyagun	tn
+Penyaho Dangku	3n2
+Penyak	1fo
+Penyak Lalang	3lq
+Penyalahan	2fg
+Penyalimau	3kl
+Penyalimau Jaya	3kl
+Penyambaran	3th
+Penyampak	1fy
+Penyamun	1f7	33251
+Penyandingan	12m
+Penyandingan	135
+Penyandingan	13d
+Penyandingan	16h
+Penyandingan	16j
+Penyandingan	1bq
+Penyandingan	1da
+Penyandingan	1ed
+Penyandingan	yg
+Penyandingan	yx
+Penyandingan	yy
+Penyandingan	z9
+Penyandingan	zb
+Penyandingan	zh
+Penyang	3p6
+Penyang	3rq
+Penyangkak	15w
+Penyangkak	165
+Penyangkringan	2dp
+Penyarang	21j
+Penyarang	3la
+Penyaring	39h
+Penyaringan	369
+Penyasawan	pp
+Penyeberangan Cingkam	t
+Penyeladi	3kl
+Penyeluang	3lz
+Penyengat	1ik	29114
+Penyengat	st
+Penyengat Olak	w5
+Penyengat Rendah	xx	36124
+Penyengkuang	3ns
+Penyepen	2yx
+Penyinggahan Ilir	3y6
+Penyinggahan Ulu	3y6
+Penyolongan	3vy
+Penyombaan	3oq
+Penyombaan	3qz
+Penyuguk	3no
+Peo Indah	4lr
+Peoho	4jn
+Peonea	4ah
+Peot	4x5
+Peozakaramba	3fa
+Pepageka	3ee
+Pepalang	1p
+Pepandungan	4g2
+Pepara	3wu
+Peparik Dekat	5w
+Peparik Gaib	5w
+Pepas	3px
+Pepas Asa	3y0
+Pepas Eheng	3y0
+Pepayungen Angkup	1n
+Pepe	24q
+Pepe	273
+Pepe	29r
+Pepe	2sj
+Pepedan	22z
+Pepedan	2ew
+Pepedan	2fm
+Pepedan	2fx
+Pepelah	5s
+Pepelegi	2sk
+Pepera	57l
+Pepera	58h
+Pepera	5d1
+Pepera	5go
+Pepuro Barat	4i1
+Per	57d
+Perabaga	5cj
+Perabumenang	10r
+Peracak	129
+Peracak Jaya	12e
+Peradong	1fv
+Peraduan Binjai	180
+Peraduan Waras	1a3
+Peradun Temeras	v0
+Peragime	5ho
+Perajen	11e
+Perajen Jaya	11f
+Perak	2t3
+Perak	3g8
+Perak Barat	31d	60177
+Peramasan Dua Kali Sanga	3t3
+Perambahan	11e
+Perambahan Baru	11e
+Perampuan	37x
+Peranap	qd
+Perancak	36c
+Perangai	10f
+Perangian	4g2
+Peranginan	m
+Perangusan	4q
+Perante	2qm
+Perapakan	3jx
+Perapat Hilir	l
+Perapat Hulu	l
+Perapau	zh
+Perapen	383	83519
+Perasmian	c5
+Perawang	sv
+Perawang Barat	sv
+Perawas	1fb	33413
+Perayun	1gu
+Perbahingan	gr
+Perbaji	at
+Perbangunan	cf
+Perbangunan	e5
+Perbarakan	bd
+Perbatasan	ei
+Perbaungan	d5
+Perbawati	1lt
+Perbesi	ak
+Perbo	15m
+Perbo	15w
+Perbon	2wv
+Perboto	252
+Perbulan	al
+Perbutulan	1sa	45613
+Percut	ba
+Perdagangan I	c2
+Perdagangan II	c2
+Perdagangan III	c2
+Perdamaian	6m
+Perdamaian	6u
+Perdamaian	9u
+Perdamaian	9w	20815
+Perdamaian	vu
+Perdamean	av
+Perdana	32p
+Perdana	3xa
+Perdopo	2b3
+Perduhapen	fs
+Pere'an	12q
+Perea	51b
+Perean	36l
+Perean Kangin	36l
+Perean Tengah	36l
+Pereki	5i4
+Perem	5d2
+Perembang	3lw
+Perembang Nyuruh	3no
+Pereng	26i
+Pereng	28n
+Pereng Taliq	3y5
+Perenti Luweh	x4
+Pereoa	4kg
+Perepat	3wu
+Pererenan	36o
+Peresak	37v
+Peresak	385
+Peresak	38g
+Peret	42y
+Pereya	594
+Pergam	1fi
+Pergam	qr
+Pergendangen	ak
+Pergulaan	gl
+Pergung	369
+Perguroan	b2
+Perhentian Luas	tf
+Perhentian Sungkai	tk
+Perhentianmarpoyan	u2
+Perhiasan	9v
+Perhutaan Silau	cy
+Peria-ria	b0
+Perian	38p
+Perian	3x1
+Periang	15t
+Periangan	3la
+Periangan	4sl
+Peridan	3yi
+Perigi	100
+Perigi	38u
+Perigi	3la
+Perigi	3mc
+Perigi	3qe
+Perigi	yw
+Perigi	z5
+Perigi Landu	3jy
+Perigi Limus	3jy
+Perigi Raja	r0
+Perigi Raya	3r0
+Perigiq	3y4
+Perik Basaranggi	4vc
+Perikan Tengah	ug
+Perime	5h9
+Perina	384
+Perincit	t5
+Perindingan	4h6
+Pering	36u
+Pering Baru	174
+Peringsari	37e
+Perintis	59v
+Perintis	jj	20231
+Perintis	xo
+Perintis Jaya	xo
+Perintis Makmur	xo
+Perintis Raya	3ug
+Periuk	35h	15131
+Periuk	411
+Periuk Jaya	35h	15131
+Perjaga	fr
+Perjaya	11z	32318
+Perjaya Barat	11z	32317
+Perjito	ze
+Perjiwa	3xg
+Perjuangan	453
+Perjuangan	db
+Perjuangan	fi
+Perjuangan	h5
+Perjuangan	k0	21332
+Perjuk	3md
+Perk. Aek Pamienke	if
+Perk. Batang Saponggol	i5
+Perk. Gedung Biara	6l
+Perk. Marbau Selatan	id
+Perk. Padang Halaban	ic
+Perk. Perlabian	i5
+Perk. Sei Rumbia	i4
+Perk. Simpang Gambir	ei
+Perk. Teluk Panji	i5
+Perk. Tolan	i5
+Perk. Tolan I/II	i5
+Perkamil	45g
+Perkebunan	9e
+Perkebunan Aek Nagaga	cq
+Perkebunan Aek Tarum	cj
+Perkebunan Air Batu I/II	ch
+Perkebunan Air Batu III/IX	ch
+Perkebunan Ajamu	d9
+Perkebunan Alur Jambu	6r
+Perkebunan Amal Tani	aa
+Perkebunan B. Lawang	9q
+Perkebunan Bandar Pulau	cp
+Perkebunan Bandar Selamat	cp
+Perkebunan Bandar Telu	9r
+Perkebunan Batang Toru	92
+Perkebunan Bekiun	9s
+Perkebunan Berangir	ie
+Perkebunan Bilah	d4
+Perkebunan Brussel	id
+Perkebunan Bungara	9q
+Perkebunan Damar Condong	ac
+Perkebunan Dolok	h2
+Perkebunan Gelugur Langkat	9r
+Perkebunan Gunung Melayu	cq
+Perkebunan Halimbe	if
+Perkebunan Hanna	i9
+Perkebunan Hapesong	92
+Perkebunan Hessa	cg
+Perkebunan Julok Rayeuk Selatan	1a
+Perkebunan Julok Rayeuk Utara	1a
+Perkebunan Kanopan Ulu	i9
+Perkebunan Kwala Gunung	h2
+Perkebunan Labuhan Haji	i9
+Perkebunan Lima Puluh	h2
+Perkebunan Limau Manis	h2
+Perkebunan Marike	ab
+Perkebunan Marpinggan	96
+Perkebunan Membang Muda	i9
+Perkebunan Milano	id
+Perkebunan Nagodang	i4
+Perkebunan Negeri Lama	d4
+Perkebunan Nomark	i4
+Perkebunan Padang Pulau	cj
+Perkebunan Pangkatan	d6
+Perkebunan Panigoran	ic
+Perkebunan Patiluban	ek
+Perkebunan Perapen	ac
+Perkebunan Pernantian	id
+Perkebunan Petatal	h9
+Perkebunan Pijor Koling	kh
+Perkebunan Pulahan	ch
+Perkebunan Pulau Tiga	6o
+Perkebunan Pulo Rambung	9q
+Perkebunan Ramunia	be
+Perkebunan Sei Balai	cc
+Perkebunan Sei Balai	h5
+Perkebunan Sei Bejangkar	h5
+Perkebunan Sei Dadap I/II	cr
+Perkebunan Sei Dadap III/IV	cr
+Perkebunan Sei Musam	9q
+Perkebunan Sei Silau	ck
+Perkebunan Sennah	d4
+Perkebunan Seruway	6l
+Perkebunan Siarang-arang	sh
+Perkebunan Sigala-Gala	92
+Perkebunan Sipare pare	h0
+Perkebunan Suka Raja	cg
+Perkebunan Sungai Iyu	6j
+Perkebunan Sungai Lala	qj
+Perkebunan Sungai Parit	qj
+Perkebunan Tambunan	9r
+Perkebunan Tanah Datar	h9
+Perkebunan Tanah Gambus	h2
+Perkebunan Tanah Itam Ulu	h8
+Perkebunan Tanjung Beringin	9z
+Perkebunan Tanjung Kasau	h6
+Perkebunan Tanjung Keliling	9r
+Perkebunan Tanjung Medan	sp
+Perkebunan Teluk Dalam	cz
+Perkebunan Turangi	9q
+Perkebunan Upah	6j
+Perkotaan	9y
+Perkotaan	h1
+Perkuwen	3wy
+Perlak	5x
+Perlak Asan	3c
+Perlak Baroh	3c
+Perlak Peudaya	39
+Perlanaan	c2
+Perlang	1ft
+Perlis	a7
+Perluasan	86
+Permai	tm
+Permai Baru	ux
+Permai Indah	ye
+Permanti	yd
+Permanu	2n3
+Permata	3mi
+Permata	3o6
+Permata	4q8
+Permata	4qk
+Permata	4qn
+Permata Baru	138
+Permata Jaya	3o3
+Permata Musara	x
+Permiit	3na
+Permis	1fj
+Permisan	2s7
+Permu	181
+Permu bawah	181
+Pernajuh	2ya
+Pernaluk	58z
+Pernantin	aj
+Pernasidi	22d
+Pernek	396
+Perning	2t0
+Perning	2u7
+Pernyah	17e
+Pero	3il
+Pero Batang	3io
+Pero Konda	3io
+Perolihen	fr
+Peromaan	2y8
+Peron	2dg
+Peron	2dj
+Perongkan	3ng
+Peropa	4mx
+Perpanden	ax
+Perpat	1fc
+Perpulungen	fs
+Perreng	2yb
+Perrik Mbue	di
+Persada Tongra	5r
+Persadanta	af
+Persatuan	4r9
+Persatuan	56e
+Persatuan	ci
+Persatuan Sejati	49d
+Persatuan Utara	49d
+Persiakan	k8
+Persil Raya	3qj
+Persing	1ho
+Pertabas	4o
+Pertahanan	cf
+Pertambatan	gq
+Pertamina	17
+Pertamina	6p
+Pertampakan	4q
+Pertampilen	ay
+Pertapaan	gu
+Pertapanmaduretno	2sf
+Pertasi Kencana	4i5
+Perteguhen	ao
+Pertengahan	8w
+Pertik	5s
+Pertima	37b
+Pertumbukan	9x
+Pertumbuken	af
+Pertumbuken	ak
+Pertumbungen	ai
+Peruan Dalam	3ku
+Perugaian	16g
+Perum Bersatu	500
+Perumaan	3f1
+Perumnas Rahmah	14t
+Perumnas Simalingkar	ay
+Perumnas Way Halim	1es	35141
+Perumnas Way Kandis	1eo
+Perumpaken Benjadi	72
+Perumpung Raya	119
+Perung	390
+Perupuk	3yi
+Perupuk	6r
+Perupuk	h7
+Perupus Blambangan	12p
+Perwira	207	17122
+Perwira	jx	21313
+Pesa	3a0
+Pesaban	378
+Pesagen	2b3
+Pesagi	2ao
+Pesagi	36k
+Pesaguan	rl
+Pesaguan Kanan	3l8
+Pesaguan Kiri	3l8
+Pesahangan	21l
+Pesajian	qm
+Pesaku	4a1
+Pesalakan	23z
+Pesalakan	2dz
+Pesanggaran	2oy
+Pesanggrahan	1jj	12320
+Pesanggrahan	21a
+Pesanggrahan	21e
+Pesanggrahan	2ev
+Pesanggrahan	2ql
+Pesanggrahan	2sr
+Pesanggrahan	2t4
+Pesanggrahan	2x7
+Pesanggrahan	2yj
+Pesanggrahan	31u	65313
+Pesanggrahan	38p
+Pesangkalan	23p
+Pesanguan	1bp
+Pesantren	224
+Pesantren	23m
+Pesantren	2dc
+Pesantren	2e0
+Pesantren	2f8
+Pesantren	2gy	50212
+Pesantren	2tf
+Pesantren	30b	64131
+Pesantunan	2fz	52221
+Pesarean	2fe
+Pesarean	2fk
+Pesaren	2dg
+Pesaren	2e9
+Pesat	5i1
+Pesawahan	1ek	35223
+Pesawahan	21c
+Pesawahan	220
+Pesawahan	2dn
+Pesawahan	2qx
+Pesawahan	2s6
+Pesawaran Indah	1d9
+Pesawaran Indah	1dd
+Pesayan	3xn
+Pesayangan	2fl
+Pesedahan	37a
+Peseluk Pesimbe	u
+Pesen	2vy
+Pesidi	25s
+Pesido	27y
+Pesiga	5bc
+Pesik	47j
+Pesikaian	ta
+Pesing	2m9
+Pesinggahan	373
+Pesisir	2qb
+Pesisir	2r8
+Pesisir	2rb
+Pesisir	tx
+Pesisir Bukit	up
+Pesisir Timur	1hw
+Pesodongan	24z
+Pesouha	4jm
+Pesse	4ew
+Pesu	26k
+Pesu	2ux
+Pesucen	2f5
+Pesucen	2pi
+Pesudukuh	2u1
+Pesue	4og
+Pesuloang	4tf
+Pesuningan	23y
+Pesuruhan	23s
+Pesurungan Kidul	2h5
+Pesurungan Lor	2h8
+Peta	4jh
+Petahunan	22c
+Petahunan	2o2
+Petahunan	30p	67136
+Petai	td
+Petai Baru	t8
+Petai Kayu	16w
+Petai Patah	3l4
+Petajen	w3
+Petak	2sn
+Petak	2u1
+Petak	2w4
+Petak	36v
+Petak	46a
+Petak Bahandang	3qg
+Petak Bahandang	3r7
+Petak Batuah	3pp
+Petak Kaja	36v
+Petak Puti	3pj
+Petak Puti	3qa
+Petala Bumi	qe
+Petaling	110
+Petaling	11g
+Petaling	1f6
+Petaling	1fd
+Petaling	yy
+Petaling Banjar	1f6
+Petaling Jaya	qf
+Petaling Jaya	wc
+Petalongan	qc
+Petalongan	r6
+Petamanan	30s
+Petambakan	23d
+Petamburan	1iu	10260
+Petampanua	4tb
+Petanahan	23t
+Petanang	w7
+Petanang	zo
+Petanang Ilir	14u	31618
+Petanang Ulu	14u	31618
+Petandakan	37l
+Petang	36q
+Petanggan	12h
+Petangguhan	b3
+Petangis	3wz
+Petani	qx
+Petani	rp
+Petanjungan	2f5
+Petaonan	2ya
+Petapa	49b
+Petapahan	bc	20514
+Petapahan	px
+Petapahan	tc
+Petapahan Jaya	px
+Petapan	2yk
+Petar Dalam	zn
+Petar Luar	zn
+Petarangan	222
+Petarangan	2da
+Petarikan	3qt
+Petarikan	3r4
+Petarukan	2f5
+Petatal	h9
+Petay Kayu	1bo
+Pete	33q
+Petebang Jaya	3l9
+Petekeyan	2br	59423
+Peteley	4za
+Peteluan Indah	37z
+Petemon	314	60252
+Petemon Kulon	2r0
+Peteng	5cx	99442
+Peterongan	2gr	50242
+Peterongan	2su
+Peterongan	2tc
+Petetea'a	4nw
+Petewi	52a
+Petiduran Baru	vw
+Petiga	36j
+Petiken	2y5
+Petiku	3wy
+Petir	1kn
+Petir	226
+Petir	239
+Petir	2ic
+Petir	34u
+Petir	35e	15147
+Petirejo	2d2
+Petirhilir	1qv
+Petiro	46q
+Petirodongi	474
+Petirsari	27k
+Petisah Hulu	jg	20153
+Petisah Tengah	ji	20112
+Petisbenem	2xv
+Petiyin Tunggal	2xr
+Petleng	3ds
+Petoaha	4pg
+Petobo	4ap	94232
+Petodaan	rq
+Petogogan	1jg	12170
+Petojo Selatan	1io	10160
+Petojo Utara	1io	10130
+Petok	2lw
+Petompon	2gt	50237
+Petonggan	ql
+Petoosang	4tc
+Petrah	2yl
+Petrans Jaya	10n
+Petta	42b
+Petta Barat	42b
+Petta Selatan	42b
+Petta Timur	42b
+Pettalandung	4hh
+Pettong	2yl
+Pettuadae	4e6
+Petuaran Hilir	gv
+Petuaran Hulu	gv
+Petudua	4jr
+Petuguran	23h
+Petuguran	24q
+Petuk Barunai	3se
+Petuk Bukit	3se	73227
+Petuk Katimpun	3sc	73118
+Petuk Liti	3rk
+Petukangan	2es
+Petukangan Selatan	1jj	12270
+Petukangan Utara	1jj	12260
+Petulu	36x
+Petumbea	4af
+Petumbukan	b3
+Petunang	10x
+Petunasugi	48y
+Petung	25q
+Petung	28a
+Petung	2db
+Petung	2df
+Petung	2kf
+Petung	2ob
+Petung	2pt
+Petung	2q3
+Petung	2rj
+Petung	2xt
+Petung	3yw	76144
+Petungasri	2rp
+Petungrejo	2v3
+Petungroto	2lw
+Petungsewu	2n5
+Petungsewu	2n6
+Petungsinarang	2jm
+Petunjungan	2g5
+Petunjungan	2r2
+Petuntawa	3hb
+Peu'	4sl
+Peub Lueng Nibong	79
+Peucangpari	33n
+Peudari	4a
+Peukan Baro	3b
+Peukan Idi Cut	y
+Peukan Langsa	7u	24412
+Peukan Seulimeum	2f
+Peukan Sot	3d
+Peukan Tuha	3d
+Peulakan Cibrek	77
+Peulakan Tambo	77
+Peulakan Tunong	77
+Peulalu	16
+Peulandok Teungoh	7b
+Peulandok Tunong	7b
+Peulanggahan	7h	23129
+Peulanteu LB	26
+Peulanteu SP	25
+Peulawi	13
+Peuleukueng	29
+Peuleukung	6a
+Peulokan	b
+Peunadok	3f
+Peunaga Cut Ujong	28
+Peunaga Pasi	28
+Peunaga Rayeuk	28
+Peunalom I	3e
+Peunalom II	3e
+Peunaron Baru	1l
+Peunaron Lama	1l
+Peunayan	41
+Peunayong	3a
+Peunayong	7d	23122
+Peundeuy	1op
+Peuneulet Baroh	58
+Peuneulet Tunong	58
+Peuneulop	a
+Peunia	21
+Peuniti	7c	23241
+Peunyerat	7i
+Peura	46p
+Peurada	7f
+Peurade	7a
+Peureulak	38
+Peureulak	69
+Peureupok	45
+Peuribu	26
+Peurumping	2g
+Peurupok	3v
+Peusar	346
+Peusawa	3he
+Peusing	1rb
+Peuteuycondong	1mb
+Peutoe	33
+Peutow	11
+Pewesiga	5bj
+Pewisoa Jaya	4jr
+Pewunu	4a1
+Pewutaa	4jp
+Pewutaa	4li
+Peya-Peya	5i2
+Peyola	5g9
+Phoy	5er
+Piabung	1hx
+Piai	56y	99871
+Piai Tangah	p0	25162
+Piala Kunyet	39
+Pian Raya	10m
+Pianggu	3s3
+Pianggu	la
+Piansak	3lj
+Piantengah	1h3
+Piantus	3jy
+Piasa Kulon	225
+Piasa Ulu	cu
+Piasa Wetan	236
+Piasak Hilir	3m6
+Piasak Hulu	3m6
+Piasan	1i3
+Piawas	3nv
+Pibombo	46a
+Picisan	2kw
+Picuan	43o
+Picuan Baru	43c
+Picuan Satu	43o
+Picungpugur	1s2
+Pidada	1eh	35241
+Pidara	4ss
+Pidekso	27m
+Pido	3dt
+Pidodo	2c1
+Pidodo Kulon	2dr
+Pidodo Wetan	2dr
+Pidoli Dolok	e5	22915
+Pidoli Lombang	e5	22915
+Pidpid	37c
+Pidung	453
+Pidung	um
+Pie	3t
+Pier	57c
+Pies	577	99854
+Piga	3fw
+Piga I	3fw
+Pigabu	5bi
+Pigapu	5a9
+Pigaraja	4ym
+Pigo	557
+Pihanin Raya	3uv
+Pihaung	3vi
+Pihel	5gl
+Pija	5ij
+Pijama	5ik
+Pijemae	5ii
+Pijeran	2k0
+Piji	24j
+Piji	2bg
+Pijiharjo	27t
+Pijoan	w5
+Pijor Koling	hc
+Pijor Koling	hk
+Pijor Koling	kh
+Pijot	38f
+Pijot Utara	38f
+Pika	3cj
+Pikat	373
+Pikatan	2l9
+Pikatan	2r8
+Pikhe	5cd
+Pikohofari	5gp
+Pikokebo	59p
+Pikpik	53u
+Pilang	28s
+Pilang	29u
+Pilang	2sc
+Pilang	2vy
+Pilang	30k	67221
+Pilang	3ro
+Pilang Munduk	3r7
+Pilangbango	30w
+Pilanggede	2w0
+Pilangkenceng	2uk
+Pilangpayung	29d
+Pilangrejo	26e
+Pilangrejo	2c2
+Pilangrejo	2i3
+Pilangrejo	2ue
+Pilangsari	1sf
+Pilangsari	1te
+Pilangsari	1us
+Pilangsari	28x
+Pilangsari	297
+Pilangsari	2c0
+Pilangsari	2w3
+Pilangwetan	2ca
+Pilanjau	3xn
+Pilar	1z
+Pilar Jaya	1z
+Pilar Jaya	6y
+Pilar Wih Kiri	1z
+Pilasue	3hp
+Pilia	58q
+Piliam	5ee
+Piliana	4tv
+Pilibaga	5ck
+Pilibur	58y
+Pilik Ogom	5a0
+Pilimakujawa	49w
+Pilimo	5bz
+Pilini	5hw
+Pilla	12v
+Pilli	3bz
+Pilobuhuta	4pr
+Pilohayanga	4pq
+Pilohayanga Barat	4pq
+Pilohulata	4ri
+Pilokoma	5an
+Pilolaheya	4qs
+Pilolahunga	450
+Pilolalenga	4q7
+Piloliyanga	4qb
+Pilolodaa	4rl	96132
+Pilomonu	4py	96155
+Pilong	5ds
+Pilowo	4zi
+Pilubang	mb
+Pilubang	n5
+Piluwolu	5ax
+Pimpi	44d
+Pimping	3vg
+Pimping	3wd
+Pimping	3zq
+Pinabetengan	42a
+Pinabetengan Selatan	42a
+Pinabetengan Utara	42a
+Pinaesaan	42a
+Pinaesaan	43a
+Pinaesaan	459	95122
+Pinaga Aua Kuniang	ok
+Pinagar	98
+Pinaling	43l
+Piname	5hj
+Pinamorongan	43h
+Pinamula	47v
+Pinamula Baru	47v
+Pinang	35k	15145
+Pinang	4g6
+Pinang	5i
+Pinang Agung	53t
+Pinang Banjar	115
+Pinang Banjar	zf
+Pinang Belai	xu
+Pinang Belarik	zk
+Pinang Dalam	3o8
+Pinang Damai	i6
+Pinang Gading	wk
+Pinang Habang	3ub
+Pinang Habang	3vf
+Pinang Indah	z2
+Pinang Jatus	3wy
+Pinang Jawa	16e
+Pinang Jawa II	16e
+Pinang Jaya	13d
+Pinang Jaya	1eq
+Pinang Jaya	rc
+Pinang Kencana	1ij
+Pinang Laka	3mi
+Pinang Luar	3o8
+Pinang Mancung	kb
+Pinang Mas	13d
+Pinang Merah	va
+Pinang Merah	y5
+Pinang Ratus	bl
+Pinang Rugub	5q
+Pinang Sebatang	1fr
+Pinang Sebatang	sv
+Pinang Sebatang Barat	sv
+Pinang Sebatang Timur	sv
+Pinang Tinggi	wd
+Pinang Tunggal	3s5
+Pinangan	1s
+Pinangbaru	85
+Pinanggiripan	ch
+Pinangkara	3vf
+Pinangraja	1ta
+Pinangranti	1jr	13560
+Pinangsari	1vj
+Pinangsia	1j4	11110
+Pinangsori	85
+Pinangunian	45k	95529
+Pinapa	5aw
+Pinapalangkow	43p
+Pinapuan	464
+Pinara	1r1
+Pinaras	45p	95434
+Pinarik	hb
+Pinarik	hv
+Pinasungkulan	420
+Pinasungkulan	439
+Pinasungkulan	45j
+Pinasungkulan Utara	439
+Pinayungan	1wo
+Pincara	4fs
+Pincara	4hj
+Pince Pute	4hh
+Pinceng Pute	4dj
+Pincengpute	4f6
+Pinda	5du
+Pindahan Baru	3to
+Pindahan Baru	3u2
+Pindak	5fb
+Pindalo	5hp
+Pindang	42d
+Pindanggun	5fe
+Pinde	5fu
+Pindebaga	58i
+Pindelo	5g7
+Pinding	k
+Pindoak	5h3
+Pindol	41b
+Pindolili	41b
+Pindrikan Kidul	2gl	50131
+Pindrikan Lor	2gl	50131
+Pindu Hurani	3gl
+Pinebentengang	42g
+Pinedapa	46n
+Pineleng Dua Indah	41y
+Pineleng I	41y
+Pineleng II	41y
+Pineleng Satu Timur	41y
+Pinem	24
+Pinenek	43w
+Pineung	7f
+Pineung Siribee	4y
+Pingaran Ilir	3ti
+Pingaran Ulu	3ti
+Pinggan	2aa
+Pinggan	377
+Pinggan Mbelang	s
+Pinggang	3g8
+Pinggap	112
+Pinggil/Eronggobak	5aw
+Pinggir	269
+Pinggir	2u6
+Pinggir	2xs
+Pinggir	qu
+Pinggir Air	yc
+Pinggirpapas	2zj
+Pinggirsari	1ng
+Pinggirsari	2k7
+Pinggirsari	2kt
+Pinggon	5dp
+Pingit	23g
+Pingit	2cx
+Pingit Lor	23o
+Pingku	1kd
+Pingkuk	27y
+Pingkuk	2uw
+Pini	5ed
+Pinilih	43u
+Pining	5s
+Pinjan	47t
+Pinju Layang	16w
+Pino Baru	15c
+Pinogaluman	41b
+Pinogaluman Timur	41b
+Pinogu	4qw
+Pinogu Permai	4qw
+Pinokalan	45j	95531
+Pinolantungan	44z
+Pinole	4k4
+Pinolosian	451
+Pinolosian Selatan	451
+Pinomotiga	4qv
+Pinonobatuan	419
+Pinonobatuan	44w
+Pinonobatuan Barat	419
+Pinontoyonga	4ra
+Pinotu	494
+Pintadia	44z
+Pintareng	42m
+Pintas Tuo	xw
+Pintasan	r9
+Pintatu	4zb
+Pinto Khop	2f
+Pinto Makmur	3r
+Pinto Rimba	50
+Pinto Rimba	f
+Pintu	2k8
+Pintu Air	1ga	33133
+Pintu Air	a4
+Pintu Alas	n
+Pintu Angin	al
+Pintu Batu	18j	38115
+Pintu Batu	dr
+Pintu Besi	ao
+Pintu Bosi	dq
+Pintu Bosi	hj
+Pintu Gobang	t7
+Pintu Khimbe	i
+Pintu Langit Jae	ki
+Pintu Padang	96
+Pintu Padang	hh
+Pintu Padang	hs
+Pintu Padang	nh
+Pintu Padang I	97
+Pintu Padang II	97
+Pintu Padang Jae	ea
+Pintu Padang Julu	ea
+Pintu Padang Mandalasena	95
+Pintu Padang Merdeka	hc
+Pintu Pohan	dt
+Pintu Pohan Dolok	dt
+Pintu Rime	5s
+Pintu Sona	gg
+Pintukota	45o	95557
+Pintumas	3do
+Pinyausi	55q
+Piobang	n3
+Piondo	46l
+Piong	3a4
+Piongan	4ii
+Pionoto	47z
+Pipa Putih	136
+Pipal	5d0
+Pipareja	14c
+Pipilogot Paipaisu	48l
+Pipisim	5gm
+Pipit Teja	3ju
+Pipitak Jaya	3uk
+Pipitan	35x
+Pipitmo	5c3
+Pipukmo	5bs
+Pir Adb Besitang	a5
+Pir Trans Sosa I A	i3	22776
+Pir Trans Sosa I B	i3	22776
+Pir Trans Sosa II	hr
+Pir Trans Sosa III A	hr
+Pir Trans Sosa III B	hr
+Pir Trans Sosa IV	hr
+Pir Trans Sosa V	hr
+Pir Trans Sosa VI	hr
+Pirabanak	57l
+Pirage	5fr
+Piragi	5hc
+Piraleme	5ga
+Piramat	57x
+Pirambor	5hi
+Pirambot	5bw
+Piramid	5cj
+Pirang	5gp
+Pirare	52n
+Pirawun	5gt
+Piriang Tapiko	4t2
+Pirien	57h
+Pirikalem	5gn
+Pirikan	25u
+Piriluk	5fd	99418
+Pirim-Pirim	5if
+Pirime	5hr
+Piringsina	3du
+Pirip	5gl
+Pirma	53r
+Pirpis	57v
+Piru	4vl
+Pisa	444
+Pisak	3n1
+Pisan	3bt
+Pisang	18v
+Pisang	2tw
+Pisang	3
+Pisang	3ko
+Pisang	5l
+Pisang	p0
+Pisang Baru	1d1
+Pisang Berebus	tc
+Pisang Indah	1d1
+Pisang Jaya	120
+Pisang Pala	b3
+Pisang Selatan	4iv	90114
+Pisang Utara	4iv	90115
+Pisangan	365	15419
+Pisangan Baru	1jk	13110
+Pisangan Jaya	343
+Pisangan Timur	1jl	13230
+Pisangcandi	30i	65146
+Pisanggo	5gp
+Pisangsambo	1wu
+Pise	3fk
+Pising	4ew
+Pisireg	5gl
+Pisou	464
+Pispis	gp
+Pisugi	5cd
+Pitadi	5bf
+Pitago	4y0
+Pitai	3b5
+Pitak	3ga	86513
+Pitalah	lr
+Piton	2jh
+Pitor	5lq
+Pitra	36k
+Pitrosari	2dc
+Pitu	2vk
+Pitu	4xs
+Pitue	4ee
+Pitulua	4n0	93915
+Pitumpidange	4d7
+Pitung Penanian	4io
+Pituruh	24q
+Pitusunggu	4ee
+Pius	12t
+Piwugun	5hn
+Piyabigimbut	58z
+Piyait	3wb
+Piyak	2vy
+Piyakunu	5ba
+Piyaman	2i2
+Piyanggang	2cj
+Piyapigi	590
+Piyekedimi	5bn
+Piyeung Datu	2g
+Piyeung Lhang	2g
+Piyeung Manee	2g
+Piyono	24h
+Plabuhan	2th
+Plabuhanrejo	2xf
+Pladen	2bd
+Plajan	2bv
+Plajan	2wl
+Plajau Mulia	3w2
+Plaju Darat	14h	30267
+Plaju Ilir	14h
+Plaju Ulu	14h	30266
+Plak Naneh	uq
+Plakaran	2ew
+Plakaran	2yd
+Plakaran	2yx
+Plakpak	2zb
+Plalangan	2gw	50225
+Plalangan	2k8
+Plalangan	2ot	68113
+Plalangan	2qo
+Plamongansari	2gq	50199
+Plampa'an	2yu
+Plampang	2r2
+Plampang	399
+Plampangrejo	2p3
+Plana	225
+Plancungan	2jr
+Plandaan	2ks
+Plandaan	2th
+Plandi	24i
+Plandi	2ng
+Plandi	2tb	61412
+Plandirejo	2ld
+Plandirejo	2ww
+Planggaran Barat	2yz
+Planggaran Timur	2yz
+Planggiran	2yh
+Planggu	26n
+Plangitan	2aw	59113
+Plangkapan	224
+Plangkrongan	2un
+Planjan	21a
+Planjan	2ig
+Plantaran	2dx
+Plantungan	2a1
+Plaosan	2b4
+Plaosan	2m0
+Plaosan	2ng
+Plaosan	2qy
+Plaosan	2sc
+Plaosan	2ut
+Plaosan	2x4
+Plarangan	249
+Plasah	2yr
+Plasma Jaya	4ju
+Plasma Mondang	hu
+Platar	2br	59423
+Platarejo	27m
+Plau	5e1
+Plawad	1xb
+Plawangan	1v1
+Plawangan	2ak
+Plawikan	26p
+Playangan	1sp
+Playen	2i4
+Pleburan	2gr	50241
+Pledo	3ef
+Pledokan	2cj
+Plelen	2e4
+Plemahan	2ma
+Plemahan	2td
+Plembutan	2i4
+Plempukankembaran	23w
+Plerean	2ox
+Plered	1w8
+Pleret	2hb
+Pleret	2hx
+Pleret	2rv
+Plesan	27c
+Pleset	2vi
+Plesungan	28l	57181
+Plesungan	2w1
+Pliken	22g
+Plinggisan	2ru
+Plintahan	2rp
+Plipir	24l
+Plipiran	24s
+Pliwetan	2wx
+Plobangan	251
+Plodongan	259
+Ploili	4y2
+Plombokan	2gm	50171
+Plompong	2fw
+Plorengan	23n
+Ploso	280
+Ploso	28b
+Ploso	2ba	59348
+Ploso	2c1
+Ploso	2jh
+Ploso	2ji	63515
+Ploso	2jn
+Ploso	2lu
+Ploso	2lw
+Ploso	2s5
+Ploso	2sc
+Ploso	2tg
+Ploso	2u0	64417
+Ploso	2v8
+Ploso	318	60133
+Ploso Kidul	2m3
+Ploso Lor	2m3
+Plosoarang	2lf
+Plosobuden	2xo
+Plosogaden	2d5
+Plosogede	25d
+Plosogeneng	2tb	61416
+Plosogenuk	2t3
+Plosoharjo	29d
+Plosoharjo	2ts
+Plosojenar	2av
+Plosojenar	2k2
+Plosokandang	2ks	66221
+Plosokerep	1v5
+Plosokerep	28y
+Plosokerep	2td
+Plosokerep	30e	66134
+Plosolor	2vb
+Plosorejo	27z
+Plosorejo	28d
+Plosorejo	28o
+Plosorejo	28v
+Plosorejo	29k
+Plosorejo	29u
+Plosorejo	2a3
+Plosorejo	2ar
+Plosorejo	2lc
+Plosorejo	2m6
+Plososari	2dh
+Plososari	2ry
+Plososari	2sv
+Plososetro	2xc
+Plosowahyu	2xl
+Plosowangi	26m
+Plosowangi	2e3
+Plu Pakam	3x
+Pluit	1iw
+Plukaran	2az
+Plumbangan	2lq
+Plumbon	1sd
+Plumbon	1uu
+Plumbon	24f
+Plumbon	27f
+Plumbon	28e
+Plumbon	28w
+Plumbon	2a4
+Plumbon	2ce	50186
+Plumbon	2d8
+Plumbon	2e5
+Plumbon	2h9
+Plumbon	2s6
+Plumbon Gambang	2t4
+Plumbungan	23j
+Plumbungan	28y
+Plumbungan	2ax
+Plumbungan	2fo
+Plumbungan	2jj
+Plumbungan	2sg
+Plumpang	2ww
+Plumpang	2xg
+Plumpung	2ut
+Plumpungrejo	2lc
+Plumpungrejo	2um
+Plumutan	2cp
+Pluneng	26o
+Plunjaran	24w
+Plunturan	2jx
+Plupuh	28r
+Po'o	487
+Po'ona	4af
+Po-Epe	567
+Poanaha	4k5	93411
+Poaro	487
+Poaroha	4l5
+Poasia	4pb	93235
+Pobaim	50i
+Pobiatma	5co
+Poboya	4au	94115
+Pobundayan	45w
+Pocanan	30a	64123
+Pocangan	2ov
+Poco	3g5
+Poco Dedeng	3hv
+Poco Golo Kempo	3hw
+Poco Lia	3iu
+Poco Likang	3g6
+Poco Mal	3ga	86518
+Poco Rii	3it
+Poco Rutang	3hv
+Pocol	2v5
+Pocong	2ym
+Pocong	3iu
+Poda-Poda	4t2
+Podenura	3i6
+Podi	49m
+Podimor Padange	4zk
+Podo	2ep
+Pododadi	2ej
+Podok	3tc
+Podokkelor	2r2
+Podokoyo	2s2
+Podol	4x7
+Podol	4xq
+Podoluhur	23u
+Podomoro	1de
+Podong	40g
+Podorejo	2gz
+Podorejo	2kz
+Podoroto	2te
+Podorukun	3o1
+Podosari	1de
+Podosari	2dq
+Podosari	2el
+Podosoko	25h
+Podosoko	25p
+Podosugih	2h1
+Podourip	23t
+Poduwoma	4qp
+Poea	4mn
+Poga	5gz	99536
+Pogalan	25q
+Pogalan	2kn
+Pogapa	5bd
+Pogar	2rs
+Pogeidimi	59t
+Pogo Tena	3ii
+Pogoma	5ah
+Pogon	3ev
+Pogung	26m
+Pogungjurutengah	24n
+Pogungkalangan	24n
+Pogungrejo	24n
+Poh	464
+Poh Bergong	37l
+Pohan Jae	8u
+Pohan Julu	8u
+Pohan Tonga	8u
+Pohara	4k0
+Pohbogo	2w0
+Pohe	4rt
+Pohea	4z7
+Pohgading	2aq
+Pohgading	2az
+Pohgading	2rj
+Pohgading	38m
+Pohgading Timur	38m
+Pohgajih	2lt
+Pohgedang	2rj
+Pohi	468
+Pohijo	2b2
+Pohijo	2k4
+Pohjejer	2sm
+Pohjentrek	30q	67171
+Pohkecik	2st
+Pohkonyal	2vi
+Pohkumbang	249
+Pohlandak	2aj
+Poholanggen	5gp
+Pohon Bao	3e6
+Pohon Batu	4wn
+Pohon Sirih	3e6	86214
+Pohorua	4kp
+Pohroh	74
+Pohroh	77
+Pohsangit Kidul	30k	67226
+Pohsangit Leres	2rb
+Pohsangit Lor	2rc
+Pohsangit Ngisor	2rc
+Pohsangit Tengah	2rc
+Pohsanten	369
+Pohu	4n3
+Pohuwato	4r0
+Pohuwato Timur	4r0
+Pohwates	2vw
+Poi	49z
+Poigar I	41f
+Poigar I	43d
+Poigar II	41f
+Poigar II	43d
+Poigar III	41f
+Poik	5gp
+Poitmos	5bt
+Poiwai	533
+Poja	300
+Poja	3a1
+Pojok	267
+Pojok	27a
+Pojok	28n
+Pojok	29f
+Pojok	29k
+Pojok	2kt
+Pojok	2l5
+Pojok	2le
+Pojok	2lj
+Pojok	2m0
+Pojok	2mp
+Pojok	2ur
+Pojok	2va
+Pojok	2w5
+Pojok	309	64115
+Pojokkulon	2te
+Pojokrejo	2te
+Pojoksari	2ck
+Pojoksari	2dt
+Pojoksari	2uv
+Pojokwatu	29y
+Poka	4wv	97233
+Pokaan	2qj
+Pokak	26s
+Pokan Baru	bx
+Pokeang	4ak
+Pokegi	5fb
+Pokkang	4s8
+Poko	2jg
+Poko	2ka
+Pokobo	47y
+Pokohkidul	27v
+Pokol	42f
+Pokurumba	4m6
+Pola	4l3
+Pola Tebu	ap
+Polagan	2yt	69215
+Polagan	2z7
+Polak Pisang	qb
+Polaman	2gy	50217
+Polan	26y
+Polandangi	4k7
+Polando Jaya	475
+Polanto Jaya	475
+Polara	4oe
+Polassi	4az
+Polbayem	2a9
+Poldung	if
+Pole Maju Jaya	4o1
+Polebunging	4ay
+Poleganyara	46q
+Polehan	30f	65121
+Polejiwa	4ho
+Poleng	297
+Polenga	4jn
+Polenga Jaya	4o1
+Polengan	25f
+Poleondro	4mo
+Poleonro	4d7
+Poleonro	4dc
+Poleonro	4de
+Poleonro	4e7
+Poleonro	4fb
+Poleroa Makuhi	49v
+Polewali	487
+Polewali	4b6
+Polewali	4cu
+Polewali	4d4
+Polewali	4d7
+Polewali	4d9
+Polewali	4dn
+Polewali	4dq
+Polewali	4fe
+Polewali	4fp
+Polewali	4hu
+Polewali	4lm
+Polewali	4ru
+Polewali	4t1
+Polewali Marajae	3vx	72218
+Polewalie	4fb
+Poli	3ce
+Poli-Polia	4o1
+Polin	4va
+Polindu	4ov
+Polinggona	4ju
+Polio	4s9
+Pollewani	4t2
+Polling Anak-Anak	de
+Pollo	3bv
+Pollung	g0
+Polo	45z
+Polo Camba	4tn
+Polo Lereng	4tn
+Polo Padang	4iq
+Polo Pangale	4tn
+Polo Pololi	4m1
+Polo-polora	4nr
+Polobogo	2cb
+Polodoro	2e1
+Pologengga	58i	98935
+Polohungo	4pp
+Polohungo	4px
+Polohungo	4qa
+Polokarto	27e
+Polomarto	24p
+Polongan	2yf
+Polonia	jf
+Polora Indah	4nh
+Polorejo	2k6
+Polosiri	2cl
+Polowangi	24q
+Polowijen	30f
+Polsam	5ct
+Polua	4k0
+Poluroa	49x
+Poly	491
+Poma	3f3
+Pomah	270
+Pomahan	2ag
+Pomahan	2jx
+Pomahan	2vx
+Pomahanjanggan	2xk
+Pomalaa	4jm
+Pomayagon	47v
+Pombakka	4hj
+Pombakka	4ho
+Pombewe	49r
+Pombeyoha	4o0
+Pombula Jaya	4ln
+Pomburea	4o2
+Pomding	5cu
+Pomdori	51f
+Pomdori Sup	51f
+Pomolulu	47k
+Pomoman	41f
+Pomontoro	4md
+Pompa Air	w3
+Pompaniki	4hv
+Pompanua	4dj
+Pompanua Riattang	4dj
+Pompengan	4gt	91951
+Pompengan Tengah	4gt
+Pompengan Utara	4gt
+Pompengan pantai	4gt	91951
+Pon	gw
+Pona	5bb
+Pona	5dv
+Ponain	3b7
+Ponalo	5h6
+Ponco Kresno	1d4
+Ponco Warno	197
+Ponco Warno	9r
+Poncogati	2pt
+Poncoharjo	2c8
+Poncokusumo	2mr
+Poncol	2h2
+Poncol	2un
+Poncorejo	1dd
+Poncorejo	2do
+Poncoruso	2cl
+Poncosari	2hl
+Poncowarno	24e
+Poncowati	19d
+Pondambea	4pd
+Pondan	46j
+Pondang	43l
+Pondidaha	4jz
+Ponding-ponding	48r
+Pondingao'	4hb
+Pondo	3hv
+Pondoa	4ng
+Pondoh	1uq
+Pondok	26z
+Pondok	27c
+Pondok	27g
+Pondok	27w
+Pondok	2k6
+Pondok	3id
+Pondok	uu
+Pondok Agung	yd
+Pondok Aren	363	15224
+Pondok Babaris	3vd
+Pondok Bahar	35l	15159
+Pondok Bakil	16b
+Pondok Balik	1r
+Pondok Bambu	1jq	13430
+Pondok Baru	17e
+Pondok Baru	17f
+Pondok Baru	6x
+Pondok Batu	178	38713
+Pondok Batu	8l
+Pondok Batu	d5
+Pondok Benda	366	15416
+Pondok Beringin	uw	37171
+Pondok Besi	18j	38117
+Pondok Betung	363	15221
+Pondok Buluh	bs
+Pondok Bungur	cx
+Pondok Cabe Ilir	366
+Pondok Cabe Udik	366
+Pondok Cina	20m	16424
+Pondok Damar	3oz
+Pondok Gajah	6x
+Pondok Gelugur	qk
+Pondok II	pk	25512
+Pondok Jagung	362	15326
+Pondok Jagung Timur	362	15326
+Pondok Jaya	20n	16438
+Pondok Jaya	343
+Pondok Jaya	363	15220
+Pondok Kacang Barat	363
+Pondok Kacang Timur	363
+Pondok Kahuru	351
+Pondok Kandang	17a
+Pondok Karya	363	15225
+Pondok Kelapa	188
+Pondok Kelapa	1jq	13450
+Pondok Kelapa	7w
+Pondok Kelor	34d
+Pondok Kemuning	7v
+Pondok Kopi	179
+Pondok Kopi	1jq
+Pondok Kresek	sp
+Pondok Kubang	18e
+Pondok Labu	1jf	12450
+Pondok Labu	3t0
+Pondok Lunang	17k
+Pondok Makmur	17j
+Pondok Meja	w9
+Pondok Pabrik	7v
+Pondok Panjang	17i
+Pondok Parian Lunang	ky
+Pondok Petir	20r
+Pondok Pinang	1je	12310
+Pondok Pucung	35l	15158
+Pondok Pucung	363	15229
+Pondok Rajeg	1ju
+Pondok Ranggon	1jt	13860
+Pondok Ranji	365
+Pondok Sayur	jq
+Pondok Siguang	ux
+Pondok Suguh	17a
+Pondok Sungaiabu	uo
+Pondok Tengah	17i
+Pondok Tengah	gv
+Pondok Tinggi	yd	37114
+Pondok Udik	1k5
+Pondok Ulung	6x
+Pondok Wuluh	2qv
+Pondokagung	2nc
+Pondokbungur	1wk
+Pondokdalem	2o9
+Pondokgebangsari	245
+Pondokjoyo	2o9
+Pondokkaso Landeuh	1la
+Pondokkaso Tengah	1le
+Pondokkaso Tonggoh	1le
+Pondoknongko	2pb
+Pondokpanjang	33l
+Pondokrejo	2aa
+Pondokrejo	2ix
+Pondokrejo	2ok
+Pondoksari	27p
+Pondong Baru	3wv
+Pondos	43k
+Pondowae	4ju
+Pondowan	2b5
+Pone	4q0	96215
+Ponelo	4rh
+Pong	5gm
+Pong Kolong	3i3
+Pong Lale	3g6
+Pong Lao	3g6
+Pong Leko	3g6
+Pong Lengor	3gc
+Pong Majok	3hv
+Pong Murung	3g6
+Pong Narang	3i0
+Pong Ruan	3iy
+Pong Umpu	3gd
+Pong Welak	3hz
+Pongangan	2gw
+Pongangan	2y0
+Pongbembe	4h2
+Ponggang	1vx
+Ponggeok	3g7
+Ponggerang	476
+Ponggi	4nb
+Ponggiha	4n0	93912
+Ponggok	26y
+Ponggok	2ji
+Ponggok	2le
+Ponggok	2lw
+Ponggoname	58z
+Pongian	45z
+Pongka	4di
+Pongkai	q8
+Pongkai Istiqomah	pr
+Pongkalaero	4mi
+Pongkar	1gs
+Pongkeru	4hz
+Pongko	4gr
+Pongko	4hi
+Pongkor	3g7
+Pongkowulu	4nt
+Ponglu	4ij
+Pongo	4hj
+Pongo	4ms
+Pongok	1fn
+Pongok	3n5
+Pongongaila	4pz	96167
+Pongpongan	2ws
+PongrangaE	4fm
+Pongsamelung	4gk
+Poni Poniki	4no
+Poni-Poniki	4ny
+Poniki	44a
+Ponipingan	47y
+Ponite	3c9
+Ponjalae	4jf
+Ponjanan Barat	2zf
+Ponjanan Timur	2zf
+Ponjen	22y
+Ponjong	2ib
+Ponokawan	2sd
+Ponolawen	2el
+Ponom	4w1
+Ponompiaan	41j
+Ponoragan	3x2
+Ponorogo	14y
+Ponosakan Belang	442
+Ponosakan Indah	442
+Ponowaren	27a
+Ponowareng	2e7
+Ponre Ponre	4d7
+Pontak	43b
+Pontak	44g
+Pontak Satu	43b
+Pontanakayang	4to
+Pontang	2oe
+Pontang	34n
+Pontang Legon	34o
+Pontangoa	4af
+Pontap	4jf
+Ponteh	2z7
+Pontenikma	5ea
+Pontenpilik	5ee
+Pontian Mekar	qk
+Pontianak	3hy
+Ponto Ara	3hv
+Pontodon	45u
+Pontodon Timur	45u
+Pontoh	43t
+Pontolo	4qc
+Pontolo	4rb
+Pontolo Atas	4rb
+Ponu	3cs	85683
+Ponuma	5gx
+Poo	55y
+Poogalampa	4oz
+Pookambua	4ms
+Poom I	50z
+Poom II	50z
+Poongan	47x
+Poopo	41g
+Poopo	43b
+Poopo Barat	41g
+Poopo Barat	43b
+Poopo Selatan	41g
+Poopo Utara	43b
+Poopoh	420
+Poowo	4qg
+Poowo Barat	4qg
+Popaga	5fd
+Popai	3no
+Popalia	4jr
+Popalia	4mz
+Popalo	4rc
+Popareng	43m
+Popaya	4r4
+Popayato	4qx
+Popenga	4ti
+Popidolon	48i
+Popilo	4xr
+Popilo Utara	4xr
+Popisi	48o
+Popisi	4a7
+Popjetur	4vw
+Popnam	3cp
+Popo	3gg
+Popo	4c3
+Popodu	44z
+Popodu	4qu
+Popoh	2lu
+Popoh	2sc
+Popolii	49h
+Popome	5h5
+Popon	4xo
+Popongan	24m
+Popongan	28h	57715
+Popongan	2cm
+Popontolen	43g
+Pora	3fg
+Porabua	4o8
+Porame	4a3
+Porang	5o
+Porang Ayu	5t
+Porangparing	2an
+Porara	4kk
+Pordapor	2zq
+Poreang	4hs
+Poreh	2z4
+Poreh	2zo
+Porehu	4nb
+Porelea	49x
+Porelea II	49x
+Poring	3nn
+Poringan	4gu
+Poris Gaga	35c
+Poris Gaga Baru	35c
+Poris Jaya	35c
+Poris Plawad	35e	15141
+Poris Plawad Indah	35e	15141
+Poris Plawad Utara	35e	15141
+Pornity	4x2
+Poroan	462
+Porodeso	2x8
+Porome	5cf
+Porong	2s6
+Portibi Jae	hg
+Portibi Julu	hg
+Porto	4tw
+Porum	53o
+Posa	5iu
+Posalu	4ms
+Posangke	4ak
+Posek	1hs
+Posi	4gj
+Posi Posi	4yp
+Posi- Posi	4xq
+Posi-Posi	4yd
+Posi-Posi	4zn
+Posilagon	453
+Posiwatu	3hg
+Posman	5gb
+Posokan	45o
+Posona	48z
+Posona Atas	48z
+Posong	2e7
+Posono	4ra
+Pososlalongo	4ac
+Possi Tanah	4bb
+Posso	4rb
+Postoh	3e6	86216
+Pota	3iw
+Pota Besar	4wf
+Pota Kecil	4wf
+Pota Wangka	3hy
+Potanga	4pu
+Potanga	4qd
+Potanga	4rj
+Potangoan	482
+Poter	2yl
+Poteran	2zl
+Poteran	303
+Potil Pololoba	4a6
+Poto	395
+Poto	3bn
+Poto Tano	3aj
+Potoan Laok	2za
+Potok Ullin	4g9
+Poton	4h0
+Potoro	4lj	93811
+Potorono	2hw	55196
+Potowai Buru	5a5
+Potoya	4a2
+Potrobangsan	2ga	56116
+Potronayan	267
+Potroyudan	2bm	59412
+Potu	39o	84214
+Potugu	47v
+Potuho Jaya	4ls
+Potulando	3fq	86312
+Poumako	59x
+Pouwouda	5b8
+Povokek Ania	5kw
+Powalaa	4n9
+Powalutan	43b
+Powelua	47i
+Powetsy/Amborep	57p
+Poyang	46f
+Poyowa Besar Dua	45w
+Poyowa Besar Satu	45w
+Poyowa Kecil	45w
+Poyuyanan	41e
+Prabu	386
+Prabu Jaya	150	31111
+Prabu Menang	10c
+Prabu Menang	13t
+Prabugantungan	335
+Prabumenang	zu
+Prabumulih	14z	31123
+Prabumulih I	10m
+Prabumulih II	10m
+Pracimantoro	27k
+Pradah Kalikendal	31j	60226
+Prafi Barat	53k
+Prafi Mulya	53a
+Pragaan Daya	2zs
+Pragaan Laok	2zs
+Pragak	2uo
+Pragelan	2wd
+Pragen	2af
+Pragu	2ag
+Prahu Dipo	14p
+Prai Bakul	3gv
+Prai Meke	38c
+Praibakul	3gi
+Praibakul	3gz
+Praibakul	3h5
+Praihambuli	3gk
+Praikalala	3h2
+Praikarang	3gk
+Praikoruku Jangga	3if
+Prailiu	3gw	87113
+Praimadeta	3id
+Praimadita	3gt
+Praimbana	3gs
+Praing Kareha	3gl
+Praipaha	3gk
+Praisalura	3gt
+Praiwitu	3h1
+Praja Maju	4dk
+Prajawinangun Kulon	1so
+Prajawinangun Wetan	1so
+Prajegan	2k5
+Prajekan Kidul	2q2
+Prajekan Lor	2q2
+Prajeksari	25l
+Prajjan	2yu
+Prajuritkulon	30t	61326
+Prako	389
+Prambanan	301
+Prambangan	2y4
+Prambatan	13v
+Prambatan	2w0
+Prambatan Kidul	2b8
+Prambatan Lor	2b8
+Prambon	2kg
+Prambon	2s4
+Prambon	2ub
+Prambontergayang	2wq
+Prambonwetan	2wt
+Prampelan	2c0
+Prampelan	2uz
+Pranan	27e
+Prancak	2yg
+Prancak	2zu
+Prangat Baru	3xh
+Prangat Selatan	3xh
+Pranggang	2m3
+Pranggong	1uy
+Pranggong	26b
+Prangi	2w6
+Prangkokan	2db
+Prantaan	2a7
+Pranten	29q
+Pranten	2e2
+Pranti	1v0
+Pranti	2ag
+Pranti	2sj
+Pranti	2y3
+Prapag Kidul	2g3
+Prapag Lor	2g3
+Prapagan	21g
+Prapagkidul	24q
+Prapaglor	24q
+Prapakanda	4yj
+Prapat Batu Nunggul	i
+Prapat Janji	ck
+Prapat Tunggal	qn	28731
+Prapatan	1vg
+Prapatan	3za
+Prasi	2qz
+Prasung	2sh
+Prasutan	23w
+Prauraming	3h1
+Prawa	5fz	99443
+Prawatan	26p
+Prawirodirjan	2ja	55121
+Prawoto	2an
+Praya	383
+Prayon	3wx
+Prayungan	2jv
+Prayungan	2u6
+Prayungan	2vz
+Prekbun	2z6
+Prembun	224
+Prembun	23y
+Prendengan	23e
+Prenduan	2zs
+Prenggan	2je
+Pretek	2eb
+Pri Keutapang	3s
+Priangan Baru	1a2
+Prianganjaya	1lx
+Prie	3y
+Prigelan	24q
+Prigen	2ro
+Prigi	232
+Prigi	23c
+Prigi	242
+Prigi	29a
+Prigi	2a6
+Prigi	2ca
+Prigi	2kj
+Prigi	2vy
+Prijekngablak	2xh
+Prima	4q4
+Primapun	57s
+Primpen	2x1
+Pringamba	23c
+Pringamba	23o
+Pringanom	28s
+Pringapus	2co
+Pringapus	2d2
+Pringapus	2kf
+Pringga Jurang	38p
+Pringgabaya	38m
+Pringgabaya Utara	38m
+Pringgacala	1up
+Pringgajurang Utara	38p
+Pringgarata	38a
+Pringgasela	38q
+Pringgasela Selatan	38q
+Pringgasela Timur	38q
+Pringgoboyo	2x9
+Pringgodani	2mn
+Pringgokusuman	2j5
+Pringgondani	2ox
+Pringgowijayan	24o
+Pringgowirawan	2o5
+Pringkasap	1vf
+Pringkuku	2jg
+Pringombo	25l
+Pringombo	2ic
+Pringrejo	2h1	51116
+Pringsari	2co
+Pringsewu Barat	1de
+Pringsewu Selatan	1de
+Pringsewu Timur	1de
+Pringsewu Utara	1de
+Pringsurat	2cx
+Pringsurat	2ek
+Pringtulis	2bs
+Pringtutul	246
+Pringu	2my
+Pringwulung	358
+Pris	52b
+Priyoso	2xn
+Probur	3do
+Probur Utara	3do
+Procot	2fj	52412
+Prodo	2rx
+Progowati	25j
+Proklamasi	jm	21117
+Pronggo	5a6
+Pronggoli	5ee
+Prongil	fx
+Pronojiwo	2nj
+Proppo	2z9
+Proto	2ep
+Protomulyo	2dx
+Proyonanggan Selatan	2e8	51211
+Proyonanggan Tengah	2e8	51211
+Proyonanggan Utara	2e8	51211
+Pruda	3ez
+Pruleme	58h	98915
+Prumben	24t
+Prunggahan Kulon	2wu
+Prunggahan Wetan	2wu
+Prupuh	2xt
+Prupuk Selatan	2fa
+Prupuk Utara	2fa
+Pruwatan	2fu
+Ps. Tebing Tinggi	13l
+Psr Siborong Borong	8u
+Pu'u Waeya	4md
+Puahun	5ex
+Puai	50d
+Puain Kanan	3vn
+Puain Kiwa	3vo
+Pualam Sari	3ud
+Puan Cepak	3xb
+Puangaja	aw
+Puangbembe Mesakada	4h2
+Puao	4li
+Puao	4zc
+Puar	53v
+Puasana	4lw
+Pubasu	3ck
+Pubayasa	2fi
+Pubuan	5ld
+Pucak	4e3
+Pucaksari	37i
+Pucakwangi	2df
+Pucakwangi	2x4
+Pucang	23a
+Pucang	25u
+Pucang	2sa	61219
+Pucang Sewu	316	60283
+Pucangagung	24n
+Pucangan	23w
+Pucangan	24b
+Pucangan	27j	57168
+Pucangan	2ku
+Pucangan	2v6
+Pucangan	2wp
+Pucangan	2wx
+Pucanganak	2kg
+Pucanganom	25f
+Pucanganom	27l
+Pucanganom	2ic
+Pucanganom	2q9
+Pucanganom	2sa	61217
+Pucanganom	2u8
+Pucangarum	2vx
+Pucanglaban	2l1
+Pucangmiliran	270
+Pucangombo	2jn
+Pucangrejo	2dn
+Pucangrejo	2do
+Pucangrejo	2ul
+Pucangro	2t4
+Pucangro	2xj
+Pucangsari	2rf
+Pucangsari	2rm
+Pucangsawit	2gf	57125
+Pucangsewu	2ji	63513
+Pucangsimo	2tk
+Pucangsongo	2n2
+Pucangtelu	2xj
+Puccadi	4t7
+Pucok	31
+Pucok Alue	3m
+Pucok Alue	3z
+Pucok Alue	42
+Pucok Alue	49
+Pucok Alue Barat	16
+Pucok Alue Buket	44
+Pucok Alue Dua	16
+Pucok Alue Sa	16
+Pucok Alue Seuleumak	45
+Pucok Krueng	9
+Pucok Lueng	24
+Pucok Pungkie	21
+Pucok Reudeup	28
+Pucuk	2t1
+Pucuk	2xc
+Pucuk Deku	1y
+Pucuk Lembang	d
+Pucuksari	2dp
+Pucung	1xa
+Pucung	27r
+Pucung	27z
+Pucung	2cp
+Pucung	2er
+Pucung	2ih
+Pucung	2xs
+Pucung Kidul	21e
+Pucung Kidul	2kr
+Pucung Lor	21e
+Pucung Lor	2kt
+Pucungbedug	239
+Pucungkerep	24z
+Pucungrejo	25i	56414
+Pucungroto	24k
+Pucungroto	25m
+Pucungsari	25s
+Pucungwetan	259
+Pudahoa	4lv
+Pudak	3wb
+Pudak	wa
+Pudak Kulon	2kb
+Pudak Setegal	3vm
+Pudak Wetan	2kb
+Pudakitbarat	2y7
+Pudakittimur	2y7
+Pudakpayung	2gv	50265
+Pudambu	4li
+Pudar	34y
+Pudaria Jaya	4lq
+Pudau Bersatu	3ll
+Puday	4km
+Puday	4pb
+Pude	4d4
+Pudeng	2c
+Pudi	3sz
+Pudi Seberang	3sz
+Puding	157
+Puding	w7
+Puding Besar	1fa
+Pudonggala	4nl
+Pudonggala Utama	4nl
+Pudotadi	597	98714
+Pudu	3qt
+Pudun Jae	kf
+Pudun Julu	kf
+Pue	5eh
+Pugaan	3vt
+Pugaida	59n
+Pugatadi I	5b5
+Pugatadi II	5b5
+Pugeran	26u
+Pugeran	2sm
+Pugerkulon	2oa
+Pugerwetan	2oa
+Pugima	5bu	99510
+Pugisiga	5bh
+Pugo	59j
+Pugoh	2wj
+Pugu	uv
+Puguh	2dk
+Puguh	2dn
+Puguk	172
+Puguk	3o5
+Pugul	1f9
+Pugun	5dy
+Pugung Raharjo	1cb
+Puhgogor	27d
+Puhjajar	2m8
+Puhjarak	2ma
+Puhkerep	2u3
+Puhpelem	288
+Puhrubuh	2lv
+Puhsarang	2lv
+Puhti	2vb
+Puhu	36z
+Puhu	3ed
+Puhun Pintu Kabun	pd	26123
+Puhun Tembok	pd	26124
+Puja Mulia	6x
+Pujananting	4ep
+Pujer Baru	2pn
+Puji Harjo	1di
+Puji Mulyo	b7
+Puji Rahayu	192
+Pujidadi	k7	20727
+Pujiharjo	2ne
+Pujimulyo	47v
+Pujo Asri	19b
+Pujo Basuki	19b
+Pujo Dadi	19b
+Pujo Kerto	19b
+Pujo Rahayu	121
+Pujo Rahayu	1d4
+Pujodadi	1d4
+Pujodadi	1dh
+Pujodadi	24c
+Pujon	3pk
+Pujon Kidul	2na
+Pujon Lor	2na
+Pujorahayu	or
+Pujotirto	24f
+Pujud	sh
+Pujud Selatan	sh
+Pujud Utara	sh
+Pujungan	36m
+Pujut	2e3
+Pukat	392
+Pukdale	3b4
+Pukentobi Wangin Bao	3e6
+Pukle	5i9
+Pukuafu	3hr
+Pukul	2ru
+Pukur	166
+Puky paky	58i
+Pulai Anak Air	pd	26125
+Pulai Gading	117
+Pulai Payung	17b
+Pulakek Koto Baru	oc
+Pulang Pisau	3rm	74841
+Pulanggun	5f6
+Pulantan	3tc
+Pulantan	3wb
+Pulantani	3vi
+Pulasan	li
+Pulasaren	203	45116
+Pulau	103
+Pulau	3vm
+Pulau	q2
+Pulau	vy
+Pulau Abang	1id	29487
+Pulau Alalak	3u0
+Pulau Armo	51v
+Pulau Aro	v4
+Pulau Atas	3zh
+Pulau Ay	4tu
+Pulau Baguk	4n
+Pulau Balai	4n
+Pulau Bangkalak	4j
+Pulau Banyak	a0
+Pulau Baru	17b
+Pulau Baru	t7
+Pulau Baru	v9
+Pulau Batang	1hu
+Pulau Batu	1cu
+Pulau Batu	xj
+Pulau Bayur	vh
+Pulau Benawang	1br
+Pulau Beringin	105
+Pulau Beringin	12k
+Pulau Beringin Utara	12k
+Pulau Beruang	yy
+Pulau Besing	3xq
+Pulau Betung	w1
+Pulau Betung	yz
+Pulau Birandang	q4
+Pulau Bogi	it
+Pulau Borang	11e
+Pulau Buaya	3dn
+Pulau Buayo	vt
+Pulau Buhung Pitue	4d1
+Pulau Bukit	1ht
+Pulau Buluh	1ia	29472
+Pulau Bungin	391
+Pulau Burung	3w2
+Pulau Damar	3vh
+Pulau Derawan	3xr
+Pulau Dua	46g
+Pulau Dua	487
+Pulau Dua Darat	48f	94941
+Pulau Duku	12q
+Pulau Duyung	1ht
+Pulau Enam	49g
+Pulau Gadang	pr
+Pulau Gajah	q9	29313
+Pulau Gala	4yq
+Pulau Gambar	gt
+Pulau Gelang	qi
+Pulau Gemantung	yt
+Pulau Gemantung Darat	yt
+Pulau Gemantung Ilir	yt
+Pulau Gemantung Ulu	yt
+Pulau Geronggang	za
+Pulau Gersik	1fd
+Pulau Godang Kari	t7
+Pulau Harapan	11u
+Pulau Harapan	1im
+Pulau Harapan	3x1
+Pulau Harapan	4d1
+Pulau Hatta	4tu
+Pulau Jambu	3o3
+Pulau Jambu	pp
+Pulau Jambu	ps
+Pulau Jaya	18w
+Pulau Jaya	3ll
+Pulau Jelmu	x7
+Pulau Jelmu	xn
+Pulau Jum'at	qi
+Pulau Kabai	138
+Pulau Kaladan	3pi
+Pulau Kampai	a4
+Pulau Karam Ampang Pulai	kv
+Pulau Karomah	tu	28127
+Pulau Kasim	5is
+Pulau Kaung	39e
+Pulau Kayu	5i
+Pulau Kayu Aro	w6
+Pulau Kelapa	1im
+Pulau Kemang	13k
+Pulau Kemiling	12t
+Pulau Kemuning	12x
+Pulau Kerakap	xi
+Pulau Keras	40s
+Pulau Kerasian	3t9
+Pulau Kerayaan	3t9
+Pulau Kerdau	1hh
+Pulau Kerumputan	3t9
+Pulau Kidak	143
+Pulau Kijang	t9
+Pulau Ku'u	3vn
+Pulau Kumbang	3ny
+Pulau Kupang	3pq	73511
+Pulau Lalang	1hr
+Pulau Lanting	3y4
+Pulau Lawas	q2
+Pulau Layang	v9
+Pulau Layang	yz
+Pulau Lebar	13y
+Pulau Lebar	vk
+Pulau Legundi	1d8
+Pulau Lemukutan	3mz
+Pulau Limbung	3o3
+Pulau Lintang	vt
+Pulau Mainan	o6
+Pulau Majang	3mb
+Pulau Makmur	17b
+Pulau Mambulau	3pq
+Pulau Manak	3m1
+Pulau Maria	cz
+Pulau Maringkik	38f
+Pulau Medang	1ht
+Pulau Melako	vt
+Pulau Mentaro	w7
+Pulau Mentebung	1gi
+Pulau Miang	3yi
+Pulau Miangas	432
+Pulau Moro	1go
+Pulau Muda	rq
+Pulau Muning	11u
+Pulau Negara	123
+Pulau Negara	13b
+Pulau Nibung	3qu
+Pulau Nuncung	3hw
+Pulau Nyiur	3th
+Pulau Padaelo	4d1
+Pulau Padang	3s2
+Pulau Pahawang	1da
+Pulau Panas	10d
+Pulau Panci	3t6
+Pulau Pandan	vn
+Pulau Panggang	1im	14530
+Pulau Panggung	103
+Pulau Panggung	10d
+Pulau Panggung	10n
+Pulau Panggung	12s
+Pulau Panggung	16n
+Pulau Panggung	16r
+Pulau Panggung	187
+Pulau Panggung	1aa
+Pulau Panggung	1bj
+Pulau Panggung	zb
+Pulau Panggung	zh
+Pulau Panjang	1hh
+Pulau Panjang	4vc
+Pulau Panjang	xn
+Pulau Panjang Cerenti	ta
+Pulau Parang	11j
+Pulau Pari	1in
+Pulau Patai	3s0
+Pulau Pauh	wn
+Pulau Payung	q1
+Pulau Pedalaman	3kk
+Pulau Pekan	xf
+Pulau Permai	pq
+Pulau Persatuan	4d1
+Pulau Pinang	100
+Pulau Pinang	1gi
+Pulau Pinang	3ud
+Pulau Pinang	3xa
+Pulau Pinang Utara	3ud
+Pulau Pule	ch
+Pulau Rajak	11i
+Pulau Rajo Inderapura	l1
+Pulau Rakyat Pekan	ci
+Pulau Rakyat Tua	ci
+Pulau Raman	v0
+Pulau Raman	w1
+Pulau Rambai	q4
+Pulau Rantau	3wu
+Pulau Rengas	v7
+Pulau Rengas Ulu	v7
+Pulau Rhun	4tu
+Pulau Salak	3vy
+Pulau Sapi	3zy
+Pulau Sarak	pp
+Pulau Sari	3sm
+Pulau Satu	3vy
+Pulau Sejuk	h8
+Pulau Seliu	1fc
+Pulau Semambu	138
+Pulau Sembilan	a4
+Pulau Semikat	aa
+Pulau Sengkilo	qb
+Pulau Setokok	1ia	29476
+Pulau Sewangi	3u0
+Pulau Simardan	k2	21366
+Pulau Siumat	4g
+Pulau Sugara	3u0
+Pulau Sumedang	1fc
+Pulau Tagor	gt
+Pulau Tamang	ej
+Pulau Tambak	3ve
+Pulau Tambako	4md
+Pulau Tanjung	3w7
+Pulau Tanjung	cz
+Pulau Tayan Utara	3kv
+Pulau Tebakar	vk
+Pulau Telo	3pa
+Pulau Telo Baru	3pa
+Pulau Temiang	xn
+Pulau Tengah	18w
+Pulau Tengah	48f
+Pulau Tengah	uy
+Pulau Terap	ps
+Pulau Terung	1i6
+Pulau Teupah	4f
+Pulau Tidung	1in
+Pulau Tiga	1hf
+Pulau Tiga	48f
+Pulau Tikus	5kd
+Pulau Timur	58i
+Pulau Tinggi	pp
+Pulau Untung Jawa	1in	14510
+PulauTujuh	va
+Pulauan	z5
+Pulauaro	t7
+Pulauaro	vq
+Pulaubanjar Kari	t7
+Pulaubapa	487
+Pulaubaru	ti
+Pulaubayur	ta
+Pulauberalo	ti
+Pulaubinjai	t6
+Pulauburung	re
+Pulaubusuk	tg
+Pulaubusuk Jaya	tg
+Pulaucawan	r4
+Pulauderas	te
+Pulauhalang Belakang	so
+Pulauhalang Hulu	so
+Pulauhalang Muka	so
+Pulauingu	tb
+Pulaujambu	ta
+Pulaujemur	sf
+Pulaukalimanting	tb
+Pulaukecil	qy
+Pulaukedundung	t7	29514
+Pulaukijang	qy
+Pulaukomang Sentajo	tj
+Pulaukopung Sentajo	tj
+Pulaukulur	ti
+Pulaukumpai	te
+Pulaulancang	tb
+Pulaumadinah	t9
+Pulaumungkur	tc
+Pulaupadang	t8
+Pulaupalas	ra
+Pulaupandan	uu
+Pulaupanjang Hilir	tg
+Pulaupanjang Hulu	tg
+Pulaurengas	te
+Pulauruku	qy
+Pulaurumput	tc
+Pulausangkar	uu
+Pulausipan	tg
+Pulautengah	um
+Pulautongah	tb
+Pulautongah	te
+Puldama	5ek
+Pule	27u
+Pule	283
+Pule	2bk
+Pule	2ke
+Pule	2lz
+Pule	2u7
+Pule	2ul
+Pule	2x2
+Puledagel	2a0
+Pulerejo	2kt
+Pulerejo	2ld
+Pulerejo	2uk
+Puli	3b
+Puli Buah	bm
+Pulias	47p
+Puliharjo	23s
+Pulisan	43w
+Pulisen	260
+Pulliwa	4td
+Pulo	1jg
+Pulo	29w
+Pulo	2ai
+Pulo	2f
+Pulo	2nm
+Pulo	34l
+Pulo	3t
+Pulo	3v
+Pulo	6e
+Pulo	77
+Pulo Air	c
+Pulo Ampel	34k
+Pulo Ara	50
+Pulo Ara Geudong Teungoh	5a
+Pulo Awe	5e
+Pulo Bandring	cy
+Pulo Barat	3o
+Pulo Bargot	id
+Pulo Bariang	hp
+Pulo Baro	3e
+Pulo Baro	3g
+Pulo Baroh	4y
+Pulo Baroh Aree	30
+Pulo Batee	32
+Pulo Bayu	bx
+Pulo Belen	80
+Pulo Berayan Kota	j4	20116
+Pulo Blang	17
+Pulo Blang	1i
+Pulo Blang	3d
+Pulo Blang	3s
+Pulo Blang	3x
+Pulo Blang	57
+Pulo Blang	5e
+Pulo Blang Mangat	3w
+Pulo Blang Trieng	3w
+Pulo Bluek	3s
+Pulo Bubee	3b
+Pulo Bungong	2z
+Pulo Bunta	2j
+Pulo Cahi	3g
+Pulo Dalagan	46a
+Pulo Dapong	58
+Pulo Dogom	i9
+Pulo Drien	3h
+Pulo Drien	58
+Pulo Drien Beukah	3s
+Pulo Dulang	3p
+Pulo Gabung	o
+Pulo Gadung	1b6
+Pulo Gadung	1jl	13260
+Pulo Gadung	i
+Pulo Gajah Mate	32
+Pulo Gajah Mate	3d
+Pulo Gampong U	33
+Pulo Gapu	77
+Pulo Gebang	1jp	13950
+Pulo Gelime	5x
+Pulo Geto	182
+Pulo Geto Baru	182
+Pulo Gisa	54
+Pulo Glumpang	3f
+Pulo Godang	g7
+Pulo Hagu Tanjong	39
+Pulo Harapan	5d
+Pulo Iboih	3k
+Pulo Iboih	3o
+Pulo Iboih	57
+Pulo Ie	2
+Pulo Ie	23
+Pulo Ie	3e
+Pulo Ie	68
+Pulo Ie	6c
+Pulo Ie	b
+Pulo Ie I	1
+Pulo Ie II	9
+Pulo Intan	6u
+Pulo Jantan	ie
+Pulo Jeumpa	3c
+Pulo Kambing	1
+Pulo Kawa	3e
+Pulo Kedep	80
+Pulo Kendondong	k
+Pulo Keunari	3f
+Pulo Keureumbok	3c
+Pulo Kiton	5a
+Pulo Kitou	3s
+Pulo Kruet	6c
+Pulo Latong	l
+Pulo Lawang	50
+Pulo Lawang	51
+Pulo Lhoih	31
+Pulo Lhoih	3l
+Pulo Lhok	75
+Pulo Liman	hb
+Pulo Lon / Pulo Dayah	32
+Pulo Lueng Teuga	32
+Pulo Madu	4b3
+Pulo Mesjid	3f
+Pulo Mesjid I	3e
+Pulo Mesjid II	3e
+Pulo Meuria	4a
+Pulo Naleung	52
+Pulo Ndadap	i
+Pulo Nga	5e
+Pulo Padang	d1
+Pulo Pakkat	8j
+Pulo Pakkat II	8j
+Pulo Pande	2z
+Pulo Panjang	34k
+Pulo Panjoe	3k
+Pulo Pante	3g
+Pulo Panyang	5d
+Pulo Paya	h
+Pulo Peding	l
+Pulo Perengge	k
+Pulo Piku	o
+Pulo Pineung Meunasah Dua	57
+Pulo Pisang	3b
+Pulo Pisang	52
+Pulo Pitu Marihat	c9
+Pulo Pueb	79
+Pulo Rangkileh	4z
+Pulo Raya	3d
+Pulo Raya	3l
+Pulo Raya	62
+Pulo Rayeuk	3o
+Pulo Reudeup	57
+Pulo Reudeup	5e
+Pulo Rheng	79
+Pulo Rungkom	3n
+Pulo Sanggakh	l
+Pulo Sarok	4p
+Pulo Sejahtera	3e
+Pulo Sepang	i
+Pulo Seukee	3m
+Pulo Seuna	57
+Pulo Seunong	3e
+Pulo Seupeng	3g
+Pulo Siblah	3f
+Pulo Siren	5e
+Pulo Tagor Baru	b3
+Pulo Tambo	3f
+Pulo Tanjong	36
+Pulo Teungoh	28
+Pulo Teungoh	53
+Pulo Teungoh	6a
+Pulo Teungoh	6c
+Pulo Teungoh Manjeng	27
+Pulo Tinggi	67
+Pulo Tu	3d
+Pulo Tukok	2z
+Pulo Tunong	30
+Pulo U	13
+Pulo U	3x
+Pulo U	57
+Pulo U	74
+Pulo Ue Baroe	52
+Pulo Ulim	75
+Pulodarat	2bi
+Puloerang	1qp
+Pulogading	2g5
+Pulogedang	2tf
+Pulogede	2wl
+Puloharjo	27r
+Pulohenti	4rd
+Pulojaya	1x4
+Pulokalapa	1x4
+Pulokencana	34n
+Pulokerto	14f
+Pulokerto	2ru
+Pulokulon	29f
+Pulolor	2tb	61417
+Pulomulya	1x4
+Pulonas	l
+Pulonas Baru	p
+Pulongrambe	29k
+Puloniti	2su
+Pulopancikan	2y6	61113
+Pulorejo	29m
+Pulorejo	2aq
+Pulorejo	2t1
+Pulorejo	2t5
+Pulorejo	2tf
+Pulorejo	30t	61325
+Pulosaren	24x
+Pulosari	1lf
+Pulosari	1nf
+Pulosari	1x2
+Pulosari	28m
+Pulosari	2c1
+Pulosari	2ex
+Pulosari	2g0	52213
+Pulosari	2ka
+Pulosari	2l0
+Pulosari	2t6
+Pulot	2x
+Pulotondo	2l0
+Pulou Sabhang	3lu
+Pulowetan	2u7
+Pulu	49z
+Pulu Bulawan	40g
+Pulu Panjang	3gk
+Pulu' Pulu'	4ij
+Pulubala	4pz	96168
+Pulubala	4rq	96127
+Puluhan	26n
+Puluhan	271
+Puluhan Tengah	2av
+Puluik-Puluik	l0
+Puluik-Puluik Selatan	l0
+Puluk	5an
+Pulukan	36a
+Pululera	3e4
+Pulung	2jx
+Pulung Kencana	1du
+Pulung Merdiko	2jx
+Pulung Rejo	xs
+Pulung Sari	3yr
+Pulungan	2sj
+Pulungdowo	2n0
+Pulus	259
+Pulutan	24h
+Pulutan	267
+Pulutan	29c
+Pulutan	2gh	50716
+Pulutan	2i2
+Pulutan	41t
+Pulutan	434
+Pulutan Kulon	27s
+Pulutan Selatan	434
+Pulutan Utara	434
+Pulutan Wetan	27s
+Pumadada	4xa
+Pumasili	5bv
+Pumbanak	5ax
+Pumlanga	4zg
+Pumpente	44k
+Puna	3c2
+Punaga	4ca
+Punagaya	4bo
+Punai Merindu	ux
+Punakul	5cb
+Punan Bengalun	405
+Punan Dulau	3zw
+Punan Gong Solok	40a
+Punan Long Adiu	40a
+Punan Mahkam	3xo
+Punan Malinau	3xo
+Punan Mirau	40b
+Punan Rian	403
+Punan Segah	3xo
+Punan Setarap	40a
+Puncak	1rh
+Puncak	4cu
+Puncak	4pz	96169
+Puncak Cendrawasih	5m5
+Puncak Harapan	3um
+Puncak Harapan	4g0
+Puncak Harapan	4n2
+Puncak Indah	4hz
+Puncak Jaya	4r3
+Puncak Jeringo	38u
+Puncak Kemuning	14y
+Puncak Lolomatua	fa
+Puncak Mandiri	4rd
+Puncak Monapa	4n0
+Puncak Senyum	58r
+Puncakbaru	1mv
+Puncakmanggis	1m2
+Puncaksari	1yg
+Puncakwangi	1n2
+Puncakwangi	2ar
+Puncanggading	2dz
+Puncangluwuk	2fc
+Punce Nali	x
+Puncel	2b6
+Puncu	2m2
+Pund	525
+Pundata Baji	4ed
+Pundau	4tg
+Punden Rejo	av
+Pundenarum	2by
+Pundenrejo	2b5
+Pundensari	24i
+Pundi Lemo	4g6
+Pundong	2ta
+Pundu	3p5
+Punduhsari	27t
+Pundungan	26v
+Pundungrejo	27a
+Pundungsari	26n
+Pundungsari	2id
+Pundungsari	2ni
+Punduttrate	2xu
+Pune	4xl
+Pungangan	256
+Pungangan	2e5
+Pungangan	2ei
+Punge Blang Cut	7j	23234
+Punge Jurong	7e	23231
+Punge Ujong	7e	23233
+Punggaloba	4pa	93123
+Punggaluku	4k1
+Punggaluku	4k8
+Punggapu	4lj
+Punggasan	kx
+Punggasan Timur	kx
+Punggasan Utara	kx
+Punggawan	2gg	57132
+Punggawukawu	4lt
+Punggelak	5fp
+Punggelan	23h
+Pungging	2rg
+Pungging	2sq
+Punggolaka	4pe
+Pungguang Kasiak Lubuk Alung	m4
+Pungguk Beringin	18c
+Pungguk Jaya	18d
+Pungguk Ketupak	18c
+Pungguk Lalang	15o
+Pungguk Lama	1a3
+Pungguk Meranti	17z
+Pungguk Meringang	17z
+Pungguk Pedaro	17s
+Punggul	2si
+Punggul	2st
+Punggul	36p
+Punggulahi	4lv
+Punggulahi	4no
+Punggulan	cd
+Punggulrejo	2wt
+Punggung	55r
+Punggung Lading	pm	25533
+Punggur	2w5
+Punggur Besar	3ob
+Punggur Kapuas	3ob
+Punggur Kecil	3ob
+Punggurharjo	2aj
+Punggursugih	2a4
+Pungit	3zw
+Pungka	39g
+Pungkahik	5gl
+Pungkat	r9
+Pungki	5ae
+Pungkie	21
+Pungkie	22
+Pungkit	39h
+Pungkit	39k
+Pungkol	43m
+Pungkur	1zg	40252
+Pungkut	1bl
+Pungpungan	2w3
+Pungsari	28r
+Pungtrama	5aw
+Pungut Hilir	uo
+Pungut Mudik	uo
+Pungut Tengah	uo
+Punia	3as
+Punie	2i
+Punjot	57
+Punjul	2kx
+Punjul	2m3
+Punjul Agung	1d0
+Punjulharjo	2ai
+Punjung	18d
+Punjung	2jj
+Punno	5e8
+Punranga	4ee
+Puntang	13p
+Puntang	1uz
+Puntari Makmur	48c
+Punten	31v
+Punteuet	40
+Punti	14
+Punti	3aa
+Punti	3w
+Punti Anai	qf
+Punti Geulumpang VII	3q
+Punti Kalo	xp
+Punti Kayu	qm
+Punti Matangkuli	3q
+Punti Payong	17
+Punti Pulo Agam	3x
+Punti Seuleumak Barat	3x
+Puntik Dalam	3u1
+Puntik Luar	3u1
+Puntik Tengah	3u1
+Puntukdoro	2ut
+Puntukrejo	28f
+Punui	5gp
+Punung	2jh
+Puo Raya	s4
+Puor	3hg
+Puor B	3hg
+Puosu	4k3
+Puosu Jaya	4ln
+Pupehabu	50h
+Pupekebo	59p
+Puper	5k5
+Pupet	5an
+Pupi	5e3
+Pupis	57f
+Pupliora	4w7
+Puppuuring	4tc
+Pupuan	36m
+Pupuan	36y
+Pupuan Sawah	36d
+Pupugoba	5cq
+Pupus	2k9
+Pupus	2up
+Puput	1fr
+Puput	1fz
+Pupuyuan	3wd
+Pura	3dw
+Pura Barat	3dw
+Pura Jaya	1av
+Pura Sajau	3zr
+Pura Selatan	3dw
+Pura Timur	3dw
+Pura Utara	3dw
+Pura Wiwitan	1av
+Purabaya	1lz
+Purabaya	1n2
+Puragi	5js
+Purai	3vl
+Puraka I	a6
+Puraka II	a6
+Puralaksana	1ap
+Puramekar	1au
+Purana	2f1
+Purangi	4jh
+Purasari	1k7
+Puraseda	1k7
+Purawanderu	55v
+Purba Baringin	g7
+Purba Baru	ed
+Purba Bersatu	g7
+Purba Dolok	8w
+Purba Dolok	bt
+Purba Dolok	g4
+Purba Ganda	c0
+Purba Horisan	bu
+Purba Julu	eo
+Purba Lamo	ed
+Purba Manalu	g4
+Purba Pasir	bu
+Purba Sakti	1ac
+Purba Sianjur	g7
+Purba Sinomba	he
+Purba Sinombah	c4
+Purba Sipinggan	bt
+Purba Tongah	bt
+Purba Tua	8i
+Purba Tua	8t
+Purba Tua	9d
+Purba Tua	c4
+Purba Tua	du
+Purba Tua	hc
+Purba Tua	he
+Purba Tua	hh
+Purba Tua	ht
+Purba Tua Baru	c4
+Purba Tua Dolok	hk
+Purba Tua Etek	c4
+Purbadana	22g
+Purbahayu	1yr
+Purbalingga Kidul	22s	53313
+Purbalingga Kulon	22s	53312
+Purbalingga Lor	22s	53311
+Purbalingga Wetan	22s	53317
+Purbalo	58x
+Purbamas	107
+Purbaratu	214
+Purbasana	2fn
+Purbasari	234
+Purbasari	3or
+Purbasari	c7
+Purbatua	8y
+Purbatua Pijor Koling	kh
+Purbawinangun	1sd
+Purbayan	24r
+Purbayan	27h
+Purbayan	2je	55173
+Purbayani	1oz
+Purbayasa	232
+Purbayasa	2fx
+Purbo	2e2
+Purborejo	2d9
+Purbosari	170
+Purbosari	2d2
+Purbosembodo	1c9	34333
+Purbosono	253
+Purbosuman	2k7	63417
+Purbowangi	23r
+Purbowono	24k
+Pure	4kq
+Puri	2aw	59113
+Puri	2sv
+Puri	3s7
+Puriala	4k5
+Puringan	3ju
+Purirano	4p7
+Purisemanding	2th
+Purna Jaya	138
+Purna Sari Jaya	3xm
+Purnakarya	4dz
+Purnama	2pz
+Purnama	3dy
+Purnama	3rt
+Purnama	u9	28823
+Purnama Jati	50q
+Purnama Sari	108
+Purnama Tunggal	19n
+Puro	28y
+Puron	279
+Puroo	49u
+Purorejo	2ni
+Purpura	4wl
+Puru	2kp
+Purua	5ac
+Purugi	5f8
+Purugi	5ge
+Purui	3vv
+Puruk Batu	3rr
+Puruk Cahu	3rq
+Puruk Kambang	3rw
+Puruku	5go
+Purun	13u
+Purun Timur	13u
+Purus	ov	25115
+Purut	2re
+Purut	3ul
+Purut Beribit	3lu
+Purutrejo	30q	67117
+Puruwa	5i6
+Purwa Agung	1cy
+Purwa Jaya	1b8
+Purwa Kerthi	37c
+Purwa Negara	1cy
+Purwabakti	1ka
+Purwadadi	1qy
+Purwadadi	1vg
+Purwadadi	21r
+Purwadadi	359
+Purwadadi Barat	1vg
+Purwadana	1wo
+Purwahab Tonggo	53o
+Purwahamba	2fp
+Purwaharja	217	46331
+Purwajaya	1op
+Purwajaya	1qy
+Purwajaya	1uo
+Purwajaya	1x5
+Purwajaya	3x3
+Purwakarta	35t
+Purwakarya	10t
+Purwamekar	1w5	41119
+Purwamekar	1x3
+Purwanegara	22n
+Purwantoro	280
+Purwantoro	30f	65122
+Purwaraharja	1pg
+Purwarahayu	1pi
+Purwaraja	106
+Purwaraja	1ql
+Purwaraja	329
+Purwareja	237
+Purwareja	3r3
+Purwasaba	238
+Purwasak	53o
+Purwasana	23h
+Purwasari	1kn
+Purwasari	1ld
+Purwasari	1q1
+Purwasari	1qh
+Purwasari	1qq
+Purwasari	1r7
+Purwasari	1xe
+Purwasari	21n
+Purwasedar	1ln
+Purwawinangun	1r8	45512
+Purwawinangun	1sy
+Purwo Adi	19b
+Purwo Agung	119
+Purwo Agung	467
+Purwo Asri	z8
+Purwo Bakti	xe
+Purwo Dadi	xo
+Purwo Harjo	xo
+Purwoagung	2p1
+Purwoasri	1ez
+Purwoasri	2jj
+Purwoasri	2m9
+Purwoasri	2n8
+Purwoasri	2o6
+Purwoasri	2p1
+Purwoasri	2wb
+Purwobinangun	2iz
+Purwobinangun	9t
+Purwodadi	10o
+Purwodadi	10t
+Purwodadi	11k
+Purwodadi	11y
+Purwodadi	12h
+Purwodadi	15k
+Purwodadi	15x	38612
+Purwodadi	195
+Purwodadi	198
+Purwodadi	19b
+Purwodadi	1bt
+Purwodadi	1dk
+Purwodadi	21d
+Purwodadi	224
+Purwodadi	22g
+Purwodadi	23i
+Purwodadi	245
+Purwodadi	24i
+Purwodadi	25t
+Purwodadi	29m	58111
+Purwodadi	2b2
+Purwodadi	2cv
+Purwodadi	2em
+Purwodadi	2fx
+Purwodadi	2i8
+Purwodadi	2lx
+Purwodadi	2m9
+Purwodadi	2mh
+Purwodadi	2ml
+Purwodadi	2ne
+Purwodadi	2p4
+Purwodadi	2rf
+Purwodadi	2uy
+Purwodadi	2xz
+Purwodadi	30f	65125
+Purwodadi	3rn
+Purwodadi	3w5
+Purwodadi	6e
+Purwodadi	6n
+Purwodadi	b7
+Purwodadi	bd
+Purwodadi	c0
+Purwodadi	kf
+Purwodadi	m
+Purwodadi	wl
+Purwodadi Dalam	194
+Purwodadi Mekar	1c5
+Purwodadi Simpang	18r
+Purwodeso	243
+Purwodinatan	2gl	50137
+Purwodiningratan	2gf	57128
+Purwogondo	2bt
+Purwogondo	2dk
+Purwoharjo	23s
+Purwoharjo	286
+Purwoharjo	2f7
+Purwoharjo	2hj
+Purwoharjo	2mq
+Purwoharjo	2p0
+Purwojati	229
+Purwojati	253
+Purwojati	2sp
+Purwojiwo	252
+Purwokencono	1cb
+Purwokerto	2ao
+Purwokerto	2b5
+Purwokerto	2dm
+Purwokerto	2dr
+Purwokerto	2lb
+Purwokerto	2ly
+Purwokerto	2x3
+Purwokerto Kidul	22k	53147
+Purwokerto Kulon	22k	53141
+Purwokerto Lor	22m	53114
+Purwokerto Wetan	22m	53111
+Purwokinanti	2jb	55112
+Purwomartani	2it
+Purwonegoro	239
+Purworejo	108
+Purworejo	127
+Purworejo	199
+Purworejo	19t
+Purworejo	1ci
+Purworejo	1d4
+Purworejo	24l	54151
+Purworejo	25p
+Purworejo	27v
+Purworejo	292
+Purworejo	2a1
+Purworejo	2ah
+Purworejo	2aw
+Purworejo	2b2
+Purworejo	2be
+Purworejo	2c8
+Purworejo	2ce
+Purworejo	2cw	56227
+Purworejo	2dv
+Purworejo	2em
+Purworejo	2ji
+Purworejo	2k1
+Purworejo	2l0
+Purworejo	2lf
+Purworejo	2ls
+Purworejo	2lz
+Purworejo	2ml
+Purworejo	2nb
+Purworejo	2nt
+Purworejo	2sq
+Purworejo	2ua
+Purworejo	2uk
+Purworejo	2v3
+Purworejo	2w6
+Purworejo	2wr
+Purworejo	30q	67115
+Purworejo	44v
+Purworejo	68
+Purworejo	ic
+Purworejo Tengah	44v
+Purworejo Timur	44v
+Purwosari	101
+Purwosari	110
+Purwosari	11m
+Purwosari	11p
+Purwosari	11u
+Purwosari	127
+Purwosari	18q
+Purwosari	199
+Purwosari	1bz
+Purwosari	1cc
+Purwosari	1cn
+Purwosari	1ez	34118
+Purwosari	22i	53126
+Purwosari	23s
+Purwosari	24i
+Purwosari	24o
+Purwosari	24z
+Purwosari	25b
+Purwosari	25t
+Purwosari	25u
+Purwosari	27v
+Purwosari	2a1
+Purwosari	2b0
+Purwosari	2b9	59316
+Purwosari	2c0
+Purwosari	2d6
+Purwosari	2dc
+Purwosari	2dg
+Purwosari	2dr
+Purwosari	2f7
+Purwosari	2gc	57142
+Purwosari	2gm	50172
+Purwosari	2gy	50217
+Purwosari	2hh
+Purwosari	2k6
+Purwosari	2rm
+Purwosari	2um
+Purwosari	2us
+Purwosari	2va
+Purwosari	2w5
+Purwosari	490
+Purwosari	4i4
+Purwosari	6e
+Purwosari	6x
+Purwosari	c0
+Purwosari	xc
+Purwosari Baru	3tx
+Purwosari I	3tx
+Purwosari II	3tx
+Purwosekar	2mz
+Purwosono	2o2
+Purwosuman	290
+Purwotani	18x
+Purwotengah	2m8
+Purwotengah	30v	61311
+Purwoyoso	2gz	50184
+Pusaka	3jw
+Pusaka Rakyat	1xg	17214
+Pusakajaya	1n4	43266
+Pusakajaya	1w4
+Pusakajaya Selatan	1xf
+Pusakajaya Utara	1xf
+Pusakamulya	1wl
+Pusakanagara	1qv
+Pusakaratu	1vk
+Pusakasari	1n2
+Pusakasari	1qj
+Pusar	yj	32126
+Pusaran	qz
+Pusat Damai	3kt
+Pusat Pasar	j0	20212
+Pusawah Jaya	4kl
+Puse	47l
+Puser	34o
+Puserren	4g1
+Puseurjaya	1wo
+Pusian	41j
+Pusian Barat	41j
+Pusian Selatan	41j
+Pusong	34
+Pusong	3t
+Pusong Baru	7p	24314
+Pusong Lhokseumawe	7p
+Puspahiang	1pk
+Puspajaya	1pk
+Puspamukti	1pw
+Puspan	2r7
+Puspanegara	1jw
+Pusparahayu	1pk
+Pusparaja	1pw
+Puspasari	1jw
+Puspasari	1pk
+Puspasari	1wv
+Puspo	24s
+Puspo	2rh
+Pusporenggo	25z
+Pussui	4t7
+Pussui Barat	4t7
+Pusu	3a6
+Pusu	3bw
+Pusu Ea	4mf
+Pusu Ingin Jaya	5h
+Pusu Tiligum	5je
+Pusuaga	5dr
+Pusuk	1fx
+Pusuk I	fz
+Pusuk II Simaninggir	fz
+Pusuk Lestari	381
+Pusunge	42b
+Pusungi	49i
+Pusungmalang	2rh
+Pusungnge	4dl
+Pusuwe	5a0
+Putaapa	5ba
+Putabangun	4aw
+Putagaima	5co
+Putai	3s4
+Putak	zf
+Putakogopa	598
+Putang	3wy
+Putapa	5b2
+Putat	1s4
+Putat	29m
+Putat	2cu
+Putat	2i5
+Putat	2s8
+Putat	2ua
+Putat	404
+Putat	sc
+Putat Atas	3vd
+Putat Basiun	3wb
+Putat Durei	3rg
+Putat Gede	31p
+Putat Jaya	314	60255
+Putat Kidul	2mu
+Putat Lor	2mu
+Putat Nutug	1kq
+Putatbangah	2xn
+Putatgede	2dw
+Putatkumpul	2xk
+Putatlor	2y3
+Putatnganten	29b
+Putatsari	29l
+Putdumu	5i9
+Pute Mata	4hh
+Putemata	4o0
+Puteng	3mt
+Puter	2xi
+Puteran	1q7
+Puteran	1y6
+Puteri Sembilan	qs
+Puti	5a8
+Putiana	4rc
+Putih	2m6
+Putih Doh	1bk
+Putik	1hx
+Putim	21
+Putoh Dua	18
+Putoh Sa	18
+Puton	2ta
+Putra Aji I	1c0
+Putra Aji II	1c0
+Putra Buyut	19a
+Putra Jaya	4d
+Putra Lempuyang	19n
+Putrajawa	1p2
+Putrapinggan	1yq
+Putren	2tz
+Putri Betung	5u
+Putri Puyu	ts
+Putridalem	1te
+Puttada	4tg
+Putue	63
+Putukrejo	2mu
+Putukrejo	2mv
+Putukrejo	2tr
+Putun	3c6
+Putussibau Kota	3ly
+Putut Tawuluh	3s9
+Puty	4gj
+Puu Lawulo	4js
+Puu Lemo	4m7
+Puu Mawo	3h7	87212
+Puu Nunu	4mi
+Puu Potto	3ij
+Puu Tamboli	4js
+Puu Wonua	4mp
+Puuasana	4kd
+Puubenua	4jp
+Puubunga	4jp
+Puudaria	4lx	93812
+Puudongi	4ju
+Puudongi	4lp
+Puuduria	4k7
+Puuek	59
+Puuhialu	4nm
+Puuhopa	4k5
+Puuk	21
+Puuk	2m
+Puuk	34
+Puuk	3a
+Puuk	3b
+Puuk	3t
+Puuk Aree	30
+Puulemo	4jp
+Puulemo	4nk
+Puulipu	4li
+Puuloro	4k0
+Puulowaru	4k8
+Puumbinisi	4jz
+Puumbolo	4n6
+Puunaaha	4jx	93411
+Puunangga	4ls
+Puundaipa	4jr
+Puundirangga	4lr
+Puundoho	4jp
+Puundoho	4k8
+Puundoho	4m5
+Puundoho	4na
+Puundokulo	4o1
+Puundombi	4kn
+Puunggaluku	4lz
+Puunggomosi	4nf
+Puunggoni	4li
+Puungkeu	48d
+Puungkoilu	486
+Puuosu	4lt
+Puuosu	4o4
+Puupi	4lp
+Puupi	4nl
+Puurau	4n5
+Puurau	4o8
+Puurau	4oc
+Puurau	4og
+Puurema Subur	4ls
+Puuroda	4jp
+Puuroda Jaya	4k6
+Puuroe	4li
+Puuruy	4kk
+Puusanggula	4li
+Puusangi	4k5
+Puusangi	4kl
+Puusiambu	4nk
+Puusinauwi	4jy
+Puusuli	4nn
+Puutara	3f9
+Puutuga	3fc
+Puuwanggudu	4nf
+Puuwatu	4of
+Puuwatu	4pe	93114
+Puuwehuko	4lt
+Puuwehuko	4lv
+Puuwiwirano	4ka
+Puuwonggia	4no
+Puuwonua	4kf
+Puuwonua	4kh
+Puuwonua	4nn
+Puuwulo	4lz
+Puweri	52s
+Puweta I	5b8
+Puweta II	5b8
+Puyagia	5bc
+Puyoh	2bg
+Puyun	3wa
+Puyung	2ke
+Puyung	384
+Pyang Mbik	17v
+Pyawi	52d
+Pyefuri	51g
+plosorejo	2a5

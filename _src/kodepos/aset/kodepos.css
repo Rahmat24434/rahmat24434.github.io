@@ -1,0 +1,62 @@
+/* Kode Pos: sampul surat, prangko bergambar daerah, dan lima kotak oranye. Huruf: Plus Jakarta Sans dan Courier Prime. */
+@font-face{font-family:Jakarta;src:url(/aset/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Ketik;src:url(/aset/courier-prime-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--dasar:#e8eef3;--muka:#fff;--muka2:#dbe4ec;--tinta:#14263a;--redup:#4c5d70;--garis:#c5d1dc;--utama:#b93f0b;--atas-utama:#fff;--tautan:#14263a;--sorot:#ffb27a;--atas-sorot:#1b1006;--bahaya:#b3261e;--aman:#1b6e45;--fokus:#1c64d6;--kotak:#ea580c;--amplop:#fff;--cap:#33506e;
+ --jd:Jakarta,"Helvetica Neue",Arial,sans-serif;--ui:Jakarta,"Helvetica Neue",Arial,sans-serif;--jd-tebal:750;--jd-rapat:-.032em;--sudut:6px}
+@media (prefers-color-scheme:dark){:root{--dasar:#0e1824;--muka:#162434;--muka2:#1f3145;--tinta:#e7eef5;--redup:#a3b4c5;--garis:#2f4359;--utama:#ffa574;--atas-utama:#23100a;--tautan:#e7eef5;--fokus:#8cb8ff;--kotak:#ff9355;--amplop:#1b2c3e;--cap:#8ea9c4}}
+/* --- */
+.dua-kol{display:grid;gap:28px 48px;align-items:start;padding-top:26px}
+.dua-kol>.isi-kp{margin-top:-10px}
+@media (min-width:940px){.dua-kol{grid-template-columns:minmax(0,1fr) minmax(0,480px);grid-template-rows:auto 1fr}.dua-kol>aside{grid-column:2;grid-row:1/3;position:sticky;top:20px}.dua-kol>.isi-kp{grid-column:1}}
+@media (max-width:939px){.hasil-kp{max-height:min(46vh,420px);overflow:auto}}
+.dua-kol h1{font-size:clamp(1.9rem,1.3rem + 2.3vw,2.85rem)}
+.dua-kol .lede{font-size:1.125rem;color:var(--redup);margin:12px 0 0;max-width:52ch;line-height:1.5}
+.carik{position:relative;margin-top:22px}
+.carik input{min-height:62px;font-size:1.25rem;font-weight:600;padding:12px 18px 12px 54px;border:2px solid var(--tinta);border-radius:8px}
+.carik input::placeholder{font-weight:500}
+.carik .ik{position:absolute;left:18px;top:19px;width:24px;height:24px;color:var(--redup)}
+.ket-cari{min-height:1.5em;margin:10px 0 0;color:var(--redup)}
+
+/* sampul surat */
+.amplop{position:relative;background:var(--amplop);border-radius:5px;padding:24px 24px 22px;min-height:272px;display:grid;grid-template-columns:minmax(0,1fr) 108px;grid-template-rows:auto 1fr auto;gap:14px 18px;box-shadow:0 1px 0 var(--garis),0 14px 30px -18px rgb(12 30 50/.55);border:1px solid var(--garis)}
+.amplop address{font:400 1.125rem/1.62 Ketik,"Courier New",monospace;grid-column:1;grid-row:1/3;min-width:0;overflow-wrap:anywhere}
+.amplop address span{display:block}
+.amplop address .ti{border-bottom:1.5px dotted var(--garis);height:1.5em;max-width:210px}
+.prangko{filter:drop-shadow(0 1px 1.5px rgb(12 30 50/.45));grid-column:2;grid-row:1;width:108px;height:130px;display:block;justify-self:end}
+.prangko .tepi{fill:var(--dasar)}.prangko text{font:700 9.5px Jakarta,Arial,sans-serif;fill:#fff;text-anchor:middle}
+.capos{position:absolute;right:88px;top:58px;width:112px;height:112px;color:var(--cap);opacity:.55;transform:rotate(-14deg);pointer-events:none}
+.capos circle,.capos path{fill:none;stroke:currentColor;stroke-width:2}.capos text{font:700 11px Jakarta,Arial,sans-serif;fill:currentColor;text-anchor:middle}
+.lima{grid-column:1/-1;display:flex;gap:9px;justify-content:flex-end;margin:0}
+.lima i{display:grid;place-items:center;width:46px;height:54px;border:2.5px solid var(--kotak);font:400 2.125rem/1 Ketik,"Courier New",monospace;font-style:normal;padding-top:.12em}
+@media (max-width:420px){.amplop{padding:18px 16px;grid-template-columns:minmax(0,1fr) 84px;gap:12px}.prangko{width:84px;height:101px}.capos{right:62px;top:42px;width:92px;height:92px}.lima{gap:6px}.lima i{width:41px;height:49px;font-size:1.875rem}.amplop address{font-size:1rem}}
+.amplop+.baris{margin-top:14px}
+@media (prefers-reduced-motion:no-preference){.lima i.ganti{animation:tulis .22s ease-out}@keyframes tulis{from{transform:translateY(-7px);opacity:0}}}
+
+/* hasil pencarian */
+.hasil-kp{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--garis)}
+.hasil-kp:empty{display:none}
+.hasil-kp li{margin:0;border-bottom:1px solid var(--garis)}
+.hasil-kp button{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:0 14px;width:100%;padding:12px 10px;border:0;background:none;text-align:left;align-items:baseline;border-radius:0}
+.hasil-kp button:hover{background:var(--muka2)}
+.hasil-kp button[aria-pressed=true]{background:var(--muka)}
+.hasil-kp .nk{font:400 1.3125rem/1.3 Ketik,"Courier New",monospace;color:var(--utama)}
+.hasil-kp b{font-weight:700}.hasil-kp small{display:block;font-size:.9375rem;color:var(--redup);line-height:1.4}
+
+/* daftar kecamatan */
+.kec{padding:18px 0 17px;border-top:1px solid var(--garis);scroll-margin-top:16px}
+.kec h2{font-size:1.25rem;letter-spacing:-.015em;display:inline;margin-right:12px}
+.kec p{margin:7px 0 0;line-height:1.6;color:var(--redup)}
+.kec:target,.kec.pilih{box-shadow:inset 5px 0 0 var(--kotak);padding-left:18px}
+.kd{border:0;background:none;padding:4px 2px;font:400 1.375rem/1.2 Ketik,"Courier New",monospace;color:var(--utama);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;min-height:34px}
+.kd:hover{background:var(--sorot);color:var(--atas-sorot)}
+.ragam{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
+.ragam li{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;align-items:baseline;color:var(--redup);line-height:1.55}
+.ragam .kd{font-size:1.1875rem;justify-self:start}
+.kec mark{background:var(--sorot);color:var(--atas-sorot);padding:0 .08em}
+.loncat{columns:2 190px;column-gap:26px;list-style:none;margin:20px 0 26px;padding:0}
+.loncat li{margin:0;break-inside:avoid}.loncat a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;min-height:40px;color:inherit;text-decoration:none;border-bottom:1px solid var(--garis)}
+.loncat a:hover{background:var(--muka2)}.loncat span{font:400 1.0625rem/1.4 Ketik,"Courier New",monospace;color:var(--redup)}
+.kol-daerah{columns:3 280px;column-gap:40px;list-style:none;margin:0;padding:0}
+.kol-daerah li{margin:0;break-inside:avoid}
+.kol-daerah a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 2px;border-bottom:1px solid var(--garis);color:inherit;text-decoration:none;min-height:44px}
+.kol-daerah a:hover{background:var(--muka2)}.kol-daerah b{font-weight:650}.kol-daerah span{font:400 1.0625rem/1.4 Ketik,"Courier New",monospace;color:var(--redup);white-space:nowrap}

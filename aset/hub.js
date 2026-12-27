@@ -146,11 +146,21 @@
     return cocok;
   }
 
+  // "kode pos mabuun" atau "71571": nama desa tidak ada di indeks ini, jadi langsung diteruskan ke pencari kode pos
+  function kodePos(q) {
+    var m = /^\s*(?:cek\s+)?kode\s?pos\s+(\S.+)$/i.exec(q) || /^\s*(\d{5})\s*$/.exec(q);
+    if (!m || norm(m[1]) === 'indonesia') return null;
+    var x = m[1].trim();
+    return { s: ['kodepos', 'Kode Pos', '/kodepos/favicon.svg'], url: '/kodepos/?q=' + encodeURIComponent(x), label: 'Cari kode pos \u201c' + x + '\u201d' };
+  }
+
   function cari(q) {
-    var token = tokenDari(q), n; frasa = norm(q) ? ' ' + norm(q) : '';
+    q = String(q).replace(/\bkodepos\b/i, 'kode pos');
+    var token = tokenDari(q), n, kp = kodePos(q); frasa = norm(q) ? ' ' + norm(q) : '';
     tokenAkhir = token; sebagian = false;
     if (!token.length || !data) return [];
     var cocok = cocokkan(token);
+    if (kp && !cocok.length) return [kp];
     if (!cocok.length) {
       var t2 = perbaiki(token);
       if (t2) { token = tokenAkhir = t2; cocok = cocokkan(t2); }
@@ -171,6 +181,7 @@
       sudah[c.url] = 1;
       hasil.push(c);
     }
+    if (kp) hasil.splice(1, 0, kp);
     return hasil;
   }
 
@@ -298,7 +309,7 @@
     ['latihan CPNS', 'siapcpns', 'simulasi/'], ['foto latar merah', 'pasfotoku', 'latar-merah/'],
     ['buat surat izin', 'suratku', 'surat-izin-tidak-masuk-kerja/'], ['tes Kraepelin', 'psikotesku', 'tes-kraepelin/'],
     ['buat CV', 'cvku', 'buat-cv/'], ['hitung pajak', 'bendaharaku', 'tarif-pajak-bendahara/'],
-    ['baca komik', 'baca', 'komik/', '/baca/favicon.svg'], ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
+    ['baca komik', 'baca', 'komik/', '/baca/favicon.svg'], ['cek kode pos', 'kodepos', '', '/kodepos/favicon.svg'], ['cari lowongan', 'loker', '', '/loker/favicon.svg'], ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
   ];
   function ikonApl(k) { return '/' + k + (k === 'alatku' || k === 'hitungku' ? '/assets/favicon.svg' : '/assets/img/favicon.svg'); }
   function pasangContoh(c) { arahkan(c[3] || ikonApl(c[1]), '/' + c[1] + '/' + c[2], 'alat ' + c[0]); }
