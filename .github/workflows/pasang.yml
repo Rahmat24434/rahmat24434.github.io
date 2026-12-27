@@ -1,9 +1,0 @@
-name: Pasang kiriman
-on: {push: {paths: ['.github/workflows/pasang.yml']}}
-permissions: {contents: write}
-jobs:
-  jalan:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: echo '25340646ba960c8d5dad7e26061479581017c1482065e6599f48b2915f8e8177  pasang.sh' | sha256sum -c && bash pasang.sh
