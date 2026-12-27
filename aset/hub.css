@@ -602,7 +602,7 @@ main { max-width: 1320px; margin: 0 auto; }
 @container (max-aspect-ratio: 1/1) { .uk-komik .gbr img { object-fit: contain; object-position: 50% 100%; } }
 .uk-komik:hover .gbr img { transform: scale(1.04); }
 
-.uk-kasir { --lat: #ffd3b0; --hrf: #3a1a05; }
+.uk-kasir { --lat: #ffd3b0; --hrf: #3a1a05; --cip: rgba(58, 26, 5, 0.1); }
 .ubin .uk-kasir .gbr { overflow: hidden; margin-bottom: -26px; padding: 12px 0 0; }
 .struk { width: min(100%, 250px); margin: 0 auto; padding: 16px 18px 30px; background: #fff; color: #23262e; font-size: 0.95rem; line-height: 1.55; box-shadow: 0 12px 30px rgba(90, 40, 10, 0.24); transform: rotate(-2deg) translateY(8px); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .struk b { display: block; text-align: center; margin-bottom: 6px; }
@@ -729,7 +729,7 @@ main { max-width: 1320px; margin: 0 auto; }
 .ubin .kotak .gbr { width: 100%; margin-top: auto; }
 .ubin.sembilan > li:nth-child(n + 10) { display: none; }
 .ubin .kotak > ul { order: 9; }
-.ubin .uk-tas > ul, .ubin .uk-iuran > ul, .ubin .uk-ljk > ul, .ubin .uk-snbt > ul, .ubin .uk-kartu > ul, .ubin .uk-drum > ul, .ubin .uk-ucapan > ul { order: 0; }
+.ubin .uk-kasir > ul, .ubin .uk-tas > ul, .ubin .uk-iuran > ul, .ubin .uk-ljk > ul, .ubin .uk-snbt > ul, .ubin .uk-kartu > ul, .ubin .uk-drum > ul, .ubin .uk-ucapan > ul { order: 0; }
 
 .ubin .uk-mundur h3 { max-width: 8em; font-size: 1.5rem; }
 .ubin .uk-mundur .hitung { display: flex; gap: 14px; width: auto; }

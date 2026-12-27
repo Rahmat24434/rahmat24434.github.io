@@ -335,4 +335,14 @@ a:catatan-servis-kendaraan = catatan servis|servis motor|servis mobil|jadwal ser
 a:alfabet-fonetik = alfabet fonetik|alfa bravo charlie|alpha bravo charlie|ejaan radio|kode abjad telepon|abjad nato|eja nama telepon
 a:editor-html = editor html|html online|coding html|koding html|belajar html|belajar coding|belajar koding|jalankan html|html css|buat website|bikin website|javascript|live preview html|contoh kode html
 a:gaple = gaple|domino|main gaple|main domino|kartu domino|balak kosong
+a:kelola-kos = aplikasi kos|kos kosan|kelola kos|catatan kos|tagihan kos|kuitansi kos|punya kos|pemilik kos|penghuni kos|bayar kos|sewa kamar|catatan kontrakan
+a:stok-barang = stok barang|stok gudang|kartu stok|barang masuk keluar|stok opname|persediaan barang|aplikasi gudang|catat stok|stok atk|inventori
+a:aplikasi-laundry = laundry|laundri|nota laundry|aplikasi laundry|laundry kiloan|usaha laundry|kasir laundry|cucian
+a:tabungan-siswa = tabungan siswa|buku tabungan siswa|tabungan kelas|tabungan sekolah|setoran siswa|rekap tabungan
+a:agenda-surat = agenda surat|surat masuk|surat keluar|nomor surat|nomor surat otomatis|disposisi|lembar disposisi|buku agenda|penomoran surat|arsip surat
+a:aplikasi-perpustakaan = perpustakaan|aplikasi perpustakaan|pinjam buku|peminjaman buku|label buku|label punggung buku|pojok baca|taman baca
+a:denah-tempat-duduk = denah tempat duduk|tempat duduk|acak tempat duduk|denah kelas|posisi duduk|rolling tempat duduk|pengaturan tempat duduk
+a:inventaris-ruangan = inventaris|inventaris ruangan|kartu inventaris ruangan|kir|inventaris barang|label inventaris|sarana prasarana|daftar aset
+a:pengingat-dokumen = pengingat dokumen|pengingat masa berlaku|masa berlaku sim|sim habis|kapan sim habis|pengingat pajak motor|ingatkan stnk|jatuh tempo pajak|pengingat garansi|pengingat stnk
+a:catatan-meteran = catatan meteran|meteran listrik|meteran air|kapan token habis|token cepat habis|pemakaian listrik per hari|catat meteran|tagihan air|pdam
 `.trim().split('\n').map((b) => b.split(' = ')).map(([p, s]) => [p.trim(), s.trim()]);
