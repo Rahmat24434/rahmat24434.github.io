@@ -1,0 +1,127 @@
+arthur-conan-doyle_the-adventures-of-sherlock-holmes|Petualangan Sherlock Holmes|det,cpn|Dua belas kasus pendek Holmes dan Watson, dari skandal raja sampai perkumpulan orang berambut merah.
+arthur-conan-doyle_a-study-in-scarlet|Penelusuran Benang Merah|det|Kasus pertama Sherlock Holmes: mayat tanpa luka dan sebuah kata yang ditulis dengan darah di dinding.
+arthur-conan-doyle_the-sign-of-the-four|Empat Pemburu Harta|det|Peta harta dari India, kiriman mutiara misterius, dan kejar-kejaran perahu di Sungai Thames.
+arthur-conan-doyle_the-hound-of-the-baskervilles|Anjing Setan|det,hor|Keluarga Baskerville dihantui kutukan anjing raksasa di padang rawa Inggris yang berkabut.
+arthur-conan-doyle_the-memoirs-of-sherlock-holmes|Memoar Sherlock Holmes|det,cpn|Kasus-kasus lama Holmes, termasuk pertemuannya dengan Profesor Moriarty.
+arthur-conan-doyle_the-return-of-sherlock-holmes|Kembalinya Sherlock Holmes|det,cpn|Holmes muncul lagi setelah lama dikira meninggal, dan langsung mendapat kasus baru.
+arthur-conan-doyle_his-last-bow|Salam Terakhir Sherlock Holmes|det,cpn|Kumpulan kasus menjelang masa pensiun Holmes, ditutup dengan tugas mata-mata menjelang perang.
+arthur-conan-doyle_the-valley-of-fear|Lembah Ketakutan|det|Pesan bersandi, pembunuhan di rumah berparit, dan rahasia lama dari lembah tambang di Amerika.
+arthur-conan-doyle_the-casebook-of-sherlock-holmes|Koleksi Kasus Sherlock Holmes|det,cpn|Dua belas kasus terakhir Holmes, beberapa di antaranya diceritakan oleh Holmes sendiri.
+arthur-conan-doyle_the-lost-world|Dunia yang Hilang|pet,sfi|Profesor Challenger memimpin perjalanan ke dataran tinggi Amazon tempat dinosaurus masih hidup.
+arthur-conan-doyle_the-maracot-deep|Palung Maracot|sfi|Tiga penjelajah turun ke dasar Atlantik dan menemukan peradaban yang tenggelam.
+arthur-conan-doyle_the-white-company|Pasukan Putih|pet,sej|Seorang pemuda meninggalkan biara dan ikut pasukan pemanah pada abad ke-14.
+arthur-conan-doyle_sir-nigel|Sir Nigel|pet,sej|Masa muda Nigel, bangsawan miskin yang bertekad menjadi kesatria terhormat.
+arthur-conan-doyle_brigadier-gerard-stories|Kisah Brigadir Gerard|hum,cpn|Perwira Napoleon yang gagah, sombong, dan sering salah paham menceritakan petualangannya.
+maurice-leblanc_the-extraordinary-adventures-of-arsene-lupin-gentleman-burglar_george-morehead|Arsène Lupin, Pencuri Budiman|det,cpn|Awal kisah pencuri paling sopan di Prancis, yang mencuri dengan cerdik dan meninggalkan kartu nama.
+maurice-leblanc_arsene-lupin-versus-herlock-sholmes_george-morehead|Arsène Lupin Melawan Herlock Sholmes|det|Pencuri terhebat Prancis berhadapan dengan detektif terkenal dari Inggris.
+maurice-leblanc_the-hollow-needle_alexander-teixeira-de-mattos|Jarum Berongga|det,pet|Seorang pelajar cerdas memburu Lupin lewat teka-teki rahasia raja-raja Prancis.
+maurice-leblanc_813_alexander-teixeira-de-mattos|813|det,pet|Raja intan dibunuh di hotel Paris. Lupin harus memecahkan arti angka 813 untuk membersihkan namanya.
+maurice-leblanc_the-crystal-stopper_alexander-teixeira-de-mattos|Sumbat Kristal|det|Pencurian yang gagal membawa Lupin mengejar sebuah sumbat botol kecil yang diperebutkan banyak orang.
+maurice-leblanc_the-confessions-of-arsene-lupin_alexander-teixeira-de-mattos|Pengakuan Arsène Lupin|det,cpn|Sepuluh kisah pendek yang diceritakan Lupin tentang aksinya yang paling berkesan.
+maurice-leblanc_the-teeth-of-the-tiger_alexander-teixeira-de-mattos|Gigi Harimau|det|Warisan besar, dua kematian, dan bekas gigitan pada sebutir apel.
+maurice-leblanc_the-eight-strokes-of-the-clock_alexander-teixeira-de-mattos|Delapan Dentang Jam|det,cpn|Delapan petualangan Pangeran Rénine dan Hortense, masing-masing dengan teka-teki sendiri.
+maurice-leblanc_the-golden-triangle_alexander-teixeira-de-mattos|Segitiga Emas|det|Seorang kapten yang terluka dan perawatnya mencari emas yang hilang pada masa perang.
+maurice-leblanc_the-secret-of-sarek_alexander-teixeira-de-mattos|Rahasia Pulau Sarek|det,hor|Ramalan kuno tentang tiga puluh peti mati menghantui pulau terpencil.
+g-k-chesterton_the-innocence-of-father-brown|Kepolosan Pastor Brown|det,cpn|Pastor bertubuh kecil yang tampak lugu ternyata sangat paham cara berpikir penjahat.
+g-k-chesterton_the-wisdom-of-father-brown|Kebijaksanaan Pastor Brown|det,cpn|Dua belas teka-teki baru yang diselesaikan Pastor Brown dengan memahami manusia.
+g-k-chesterton_the-incredulity-of-father-brown|Keraguan Pastor Brown|det,cpn|Kasus-kasus yang tampak gaib, sampai Pastor Brown menunjukkan penjelasan yang masuk akal.
+g-k-chesterton_the-secret-of-father-brown|Rahasia Pastor Brown|det,cpn|Pastor Brown akhirnya menjelaskan caranya memecahkan pembunuhan.
+g-k-chesterton_the-man-who-was-thursday|Lelaki Bernama Kamis|det,fan|Seorang polisi menyusup ke dewan rahasia yang anggotanya dinamai menurut nama hari.
+g-k-chesterton_the-club-of-queer-trades|Klub Pekerjaan Aneh|hum,det|Klub yang anggotanya harus punya pekerjaan yang belum pernah ada sebelumnya.
+g-k-chesterton_the-napoleon-of-notting-hill|Napoleon dari Notting Hill|hum|Raja pilihan acak menjadikan kampung-kampung London kerajaan kecil, lalu ada yang menganggapnya sungguhan.
+g-k-chesterton_manalive|Manusia Hidup|hum|Tamu yang datang bersama angin kencang membuat penghuni rumah kos yang lesu bersemangat lagi.
+g-k-chesterton_orthodoxy|Ortodoksi|roh|Esai jenaka dan tajam tentang bagaimana penulisnya sampai pada keyakinannya.
+wilkie-collins_the-moonstone|Batu Bulan|det|Berlian India yang dicuri dari kamar seorang gadis pada malam ulang tahunnya.
+wilkie-collins_the-woman-in-white|Perempuan Berbaju Putih|det,hor|Pertemuan malam dengan perempuan berbaju putih membuka persekongkolan perebutan warisan.
+wilkie-collins_the-haunted-hotel|Hotel Berhantu|hor,det|Kamar nomor 14 di sebuah hotel di Venesia menyimpan rahasia pembunuhan.
+wilkie-collins_the-law-and-the-lady|Hukum dan Sang Istri|det|Seorang istri menyelidiki sendiri tuduhan pembunuhan yang membayangi suaminya.
+wilkie-collins_no-name|Tanpa Nama|nov|Dua kakak beradik kehilangan nama dan warisan, dan salah satunya bertekad merebutnya kembali.
+wilkie-collins_the-dead-secret|Rahasia Orang Mati|det|Surat pengakuan yang disembunyikan di kamar terkunci rumah tua di Cornwall.
+edgar-allan-poe_short-fiction|Kumpulan Cerita Edgar Allan Poe|hor,det,cpn|Kucing Hitam, Jantung yang Bercerita, Rumah Usher, dan kisah lain dari bapak cerita misteri.
+edgar-allan-poe_poetry|Puisi Edgar Allan Poe|pui|Burung Gagak, Annabel Lee, dan puisi lain yang murung dan berirama kuat.
+edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket|Kisah Arthur Gordon Pym|pet,hor|Penumpang gelap di kapal pemburu paus mengalami pemberontakan, badai, dan laut selatan yang aneh.
+gaston-leroux_the-phantom-of-the-opera_alexander-teixeira-de-mattos|Hantu Opera|hor,cin|Sosok bertopeng di bawah gedung opera Paris jatuh cinta pada penyanyi muda Christine.
+gaston-leroux_the-mystery-of-the-yellow-room_brentanos|Misteri Kamar Kuning|det|Serangan di kamar yang terkunci dari dalam. Bagaimana pelakunya bisa lolos?
+earl-derr-biggers_the-house-without-a-key|Rumah Tanpa Kunci|det|Kasus pertama Charlie Chan, detektif Honolulu, di tepi Pantai Waikiki.
+earl-derr-biggers_the-chinese-parrot|Burung Beo Cina|det|Charlie Chan menyamar menjadi juru masak di peternakan gurun karena seekor burung yang bisa bicara.
+earl-derr-biggers_behind-that-curtain|Di Balik Tirai Itu|det|Pembunuhan di San Francisco berhubungan dengan orang-orang yang hilang bertahun-tahun lalu.
+edgar-wallace_the-four-just-men|Empat Lelaki Adil|det|Empat orang mengancam seorang menteri, lengkap dengan waktu yang tepat, dan polisi harus mencegahnya.
+edgar-wallace_the-clue-of-the-twisted-candle|Petunjuk Lilin Bengkok|det|Orang yang takut dibunuh ditemukan tewas di kamar yang dibuatnya paling aman.
+edgar-wallace_the-mind-of-mr-j-g-reeder|Pikiran Tuan Reeder|det,cpn|Pegawai pendiam berpayung yang selalu tahu cara berpikir penjahat.
+edgar-wallace_the-clue-of-the-new-pin|Petunjuk Jarum Baru|det|Jutawan pelit tewas di ruang bawah tanah, dan kuncinya ada di dalam ruangan yang terkunci itu.
+edgar-wallace_the-door-with-seven-locks|Pintu dengan Tujuh Kunci|det|Tujuh kunci diperlukan untuk membuka satu pintu, dan seseorang rela membunuh untuk mendapatkannya.
+edgar-wallace_the-crimson-circle|Lingkaran Merah|det|Komplotan pemeras yang tidak pernah saling mengenal, dan ketuanya tidak diketahui siapa pun.
+edgar-wallace_the-man-who-knew|Lelaki yang Tahu|det|Saul Arthur Mann punya catatan tentang siapa saja, dan ikut mengusut kematian seorang jutawan.
+s-s-van-dine_the-benson-murder-case|Kasus Pembunuhan Benson|det|Philo Vance yang gemar seni memecahkan pembunuhan pialang saham New York.
+s-s-van-dine_the-canary-murder-case|Kasus Pembunuhan Canary|det|Penari Broadway dibunuh, dan semua tersangkanya punya alibi.
+s-s-van-dine_the-greene-murder-case|Kasus Keluarga Greene|det|Anggota keluarga Greene tewas satu demi satu di rumah tua mereka.
+r-austin-freeman_the-red-thumbmark|Cap Jempol Merah|det|Dr. Thorndyke membuktikan bahwa sidik jari pun bisa menipu.
+r-austin-freeman_the-eye-of-osiris|Mata Osiris|det|Ahli Mesir kuno lenyap dan wasiatnya yang aneh membuat ahli warisnya bingung.
+r-austin-freeman_the-mystery-of-31-new-inn|Misteri New Inn Nomor 31|det|Dokter dijemput dengan kereta tertutup untuk memeriksa pasien yang dirahasiakan.
+r-austin-freeman_the-darblay-mystery|Misteri D'Arblay|det|Pematung lilin ditemukan tewas, dan putrinya ikut terancam.
+j-s-fletcher_the-middle-temple-murder|Pembunuhan di Middle Temple|det|Wartawan muda menyelidiki mayat tanpa identitas di pintu kantor pengacara London.
+j-s-fletcher_the-paradise-mystery|Misteri Paradise|det|Kematian di katedral kota kecil membuka masa lalu seorang dokter.
+j-s-fletcher_the-charing-cross-mystery|Misteri Charing Cross|det|Seorang lelaki meninggal di kereta bawah tanah, disaksikan penumpang yang penasaran.
+j-s-fletcher_scarhaven-keep|Benteng Scarhaven|det|Aktor terkenal hilang di kota pelabuhan kecil.
+j-j-connington_murder-in-the-maze|Pembunuhan di Labirin|det|Dua kematian terjadi bersamaan di dalam labirin tanaman pagar.
+j-j-connington_mystery-at-lynden-sands|Misteri Pantai Lynden|det|Ahli waris yang dikira hilang muncul kembali, lalu terjadi pembunuhan di pantai.
+j-j-connington_the-case-with-nine-solutions|Kasus dengan Sembilan Jawaban|det|Malam berkabut, dokter salah masuk rumah, dan menemukan orang yang sekarat.
+josephine-tey_the-man-in-the-queue|Lelaki di Antrean|det|Seorang lelaki tewas ditikam di tengah antrean teater, dan tidak ada yang melihat.
+anna-katharine-green_the-leavenworth-case|Kasus Leavenworth|det|Saudagar kaya ditembak di perpustakaannya, dan dua keponakannya dicurigai.
+anna-katharine-green_that-affair-next-door|Peristiwa di Rumah Sebelah|det|Nona Butterworth yang ingin tahu ikut memecahkan kematian di rumah tetangganya.
+anna-katharine-green_lost-mans-lane|Lorong Orang Hilang|det|Orang-orang lenyap di sebuah jalan desa, dan Nona Butterworth datang menyelidiki.
+emile-gaboriau_monsieur-lecoq_laura-e-kendall|Tuan Lecoq|det|Detektif muda Paris berusaha membongkar siapa sebenarnya seorang tahanan misterius.
+emile-gaboriau_the-lerouge-case_vizetelly-and-company|Kasus Lerouge|det|Salah satu novel detektif paling awal: seorang janda tewas menyimpan rahasia bayi yang ditukar.
+fergus-hume_the-mystery-of-a-hansom-cab|Misteri Kereta Sewaan|det|Penumpang kereta sewaan ditemukan tewas di Melbourne pada malam hari.
+e-w-hornung_the-amateur-cracksman|Raffles, Pencuri Amatir|det,cpn|Pemain kriket terkenal di siang hari, pembobol rumah orang kaya di malam hari.
+arthur-b-reeve_craig-kennedy-stories|Kisah Craig Kennedy|det,sfi|Profesor kimia menangkap penjahat dengan alat-alat ilmiah terbaru pada zamannya.
+baroness-orczy_the-old-man-in-the-corner|Orang Tua di Pojok|det,cpn|Lelaki tua di kedai teh memecahkan kejahatan hanya dari berita koran dan seutas tali.
+catherine-louisa-pirkis_the-experiences-of-loveday-brooke-lady-detective|Loveday Brooke, Detektif Perempuan|det,cpn|Salah satu detektif perempuan pertama dalam sastra, tenang dan teliti.
+marie-belloc-lowndes_the-lodger|Penyewa Kamar|det,hor|Pasangan tua mulai curiga penyewa kamarnya adalah pembunuh yang diburu seluruh London.
+israel-zangwill_the-big-bow-mystery|Misteri Big Bow|det|Salah satu kisah kamar terkunci pertama, dengan jawaban yang mengejutkan.
+m-e-braddon_lady-audleys-secret|Rahasia Lady Audley|det,nov|Istri baru yang cantik dan disukai semua orang ternyata menyimpan masa lalu.
+m-e-braddon_aurora-floyd|Aurora Floyd|nov,det|Putri bankir yang berani menikah dengan rahasia yang bisa menghancurkannya.
+metta-victor_the-dead-letter|Surat Mati|det|Novel detektif Amerika yang sangat awal, berawal dari surat yang tidak pernah sampai.
+carolyn-wells_the-clue|Petunjuk|det|Calon pengantin ditemukan tewas pada malam sebelum pernikahannya.
+carolyn-wells_the-gold-bag|Tas Emas|det|Tas emas milik siapa yang tertinggal di meja korban?
+frances-noyes-hart_the-bellamy-trial|Sidang Bellamy|det|Delapan hari sidang pembunuhan yang diikuti dua wartawan, dari pembukaan sampai putusan.
+guy-boothby_a-bid-for-fortune|Dr. Nikola dan Rahasia Tibet|det,pet|Penjahat jenius dengan kucing hitamnya mengejar tongkat misterius dari Tibet.
+louis-joseph-vance_the-lone-wolf|Serigala Penyendiri|det,pet|Pencuri ulung Paris ingin berhenti, tetapi komplotan lain tidak mengizinkannya.
+e-phillips-oppenheim_the-great-impersonation|Penyamaran Besar|det,pet|Dua lelaki berwajah mirip bertukar tempat menjelang perang. Siapa yang kembali ke Inggris?
+a-e-w-mason_at-the-villa-rose|Di Vila Rose|det|Inspektur Hanaud menyelidiki perampokan dan pembunuhan di kota wisata Prancis.
+a-e-w-mason_the-house-of-the-arrow|Rumah Anak Panah|det|Panah beracun, surat kaleng, dan ahli waris muda yang dituduh.
+a-a-milne_the-red-house-mystery|Misteri Rumah Merah|det|Kakak dari Australia ditembak di ruang kerja yang terkunci, dan tuan rumahnya hilang.|2027-01-01
+e-c-bentley_trents-last-case|Kasus Terakhir Trent|det|Hartawan tewas di kebunnya. Trent menemukan jawaban yang rapi, dan ternyata keliru.|2027-01-01
+bram-stoker_dracula|Dracula|hor|Pengacara muda berkunjung ke puri di Transilvania dan menyadari tuan rumahnya bukan manusia biasa.
+mary-shelley_frankenstein|Frankenstein|hor,sfi|Ilmuwan muda menghidupkan makhluk ciptaannya, lalu lari dari tanggung jawab.
+mary-shelley_the-last-man|Manusia Terakhir|sfi,nov|Wabah menyapu dunia di akhir abad ke-21, dan satu orang tersisa untuk bercerita.
+robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde|Dr. Jekyll dan Mr. Hyde|hor|Dokter terhormat punya hubungan aneh dengan lelaki kejam bernama Hyde.
+henry-james_the-turn-of-the-screw|Rumah Berhantu di Bly|hor|Pengasuh muda yakin ada arwah yang mengincar kedua anak asuhannya.
+j-sheridan-le-fanu_short-fiction|Cerita Hantu Le Fanu|hor,cpn|Kumpulan kisah gaib, termasuk Carmilla, vampir yang lebih dulu ada sebelum Dracula.
+j-sheridan-le-fanu_uncle-silas|Paman Silas|hor,det|Gadis yatim dititipkan pada paman yang pernah dituduh membunuh.
+m-r-james_short-fiction|Cerita Hantu M. R. James|hor,cpn|Kisah seram para ahli naskah kuno yang menemukan benda yang seharusnya dibiarkan.
+algernon-blackwood_john-silence-stories|John Silence, Dokter Gaib|hor,cpn|Dokter yang menangani kasus-kasus yang tidak bisa dijelaskan ilmu biasa.
+h-p-lovecraft_short-fiction|Kumpulan Cerita H. P. Lovecraft|hor,cpn|Makhluk purba, kota mimpi, dan rasa takut pada alam semesta yang terlalu luas.
+h-p-lovecraft_at-the-mountains-of-madness|Pegunungan Kegilaan|hor,sfi|Penjelajah Antartika menemukan kota raksasa yang lebih tua dari manusia.
+h-p-lovecraft_the-case-of-charles-dexter-ward|Kasus Charles Dexter Ward|hor|Pemuda yang meneliti leluhurnya mulai berubah menjadi orang lain.
+william-hope-hodgson_the-house-on-the-borderland|Rumah di Perbatasan|hor,sfi|Buku harian penghuni rumah tua tentang makhluk aneh dan akhir alam semesta.
+william-hope-hodgson_the-night-land|Negeri Malam|sfi,hor|Matahari sudah padam, dan sisa manusia bertahan di piramida raksasa.
+arthur-machen_the-three-impostors|Tiga Penipu|hor|Tiga orang asing di London menceritakan kisah-kisah yang semakin mengerikan.
+robert-w-chambers_the-king-in-yellow|Raja Kuning|hor,cpn|Sebuah naskah drama membuat siapa pun yang membacanya kehilangan akal.
+richard-marsh_the-beetle|Sang Kumbang|hor|Makhluk dari Mesir yang bisa berubah bentuk membalas dendam di London.
+e-f-benson_ghost-stories|Cerita Hantu E. F. Benson|hor,cpn|Hantu dan kejadian ganjil di rumah desa, hotel, dan kereta.
+horace-walpole_the-castle-of-otranto|Puri Otranto|hor|Novel gotik pertama: helm raksasa jatuh dari langit dan ramalan tua mulai terbukti.
+ann-radcliffe_the-mysteries-of-udolpho|Misteri Puri Udolpho|hor,cin|Emily dikurung di puri gunung yang penuh suara dan pintu rahasia.
+ann-radcliffe_the-italian|Orang Italia|hor,cin|Biarawan misterius berusaha memisahkan sepasang kekasih di Napoli.
+john-william-polidori_the-vampire|Sang Vampir|hor|Cerita pendek yang melahirkan sosok vampir bangsawan yang memikat.
+ambrose-bierce_can-such-things-be|Mungkinkah Ini Terjadi?|hor,cpn|Kisah hantu dan orang hilang dari penulis Amerika yang getir.
+ambrose-bierce_in-the-midst-of-life|Di Tengah Kehidupan|cpn,sej|Cerita perang saudara Amerika dan rakyat biasa, dengan akhir yang mengejutkan.
+ambrose-bierce_the-devils-dictionary|Kamus Setan|hum|Kamus dengan arti kata yang sinis dan lucu tentang politik, cinta, dan uang.
+john-meade-falkner_the-lost-stradivarius|Biola yang Hilang|hor|Biola kuno di asrama kampus membawa mahasiswa muda ke dalam pengaruh gelap.
+john-meade-falkner_the-nebuly-coat|Lambang Berawan|det,nov|Arsitek muda memperbaiki gereja tua dan menemukan rahasia keluarga bangsawan.
+william-beckford_vathek_samuel-henley|Vathek|hor,fan|Khalifah yang haus kekuasaan membuat perjanjian dengan kekuatan gelap.
+robert-hugh-benson_the-necromancers|Pemanggil Arwah|hor|Pemuda yang berduka mencoba memanggil arwah kekasihnya, dan ibunya cemas.
+w-w-jacobs_the-lady-of-the-barge|Cakar Monyet dan Cerita Lain|cpn,hor,hum|Berisi kisah terkenal Cakar Monyet: tiga permintaan yang selalu dibayar mahal.
+herbert-gorman_the-place-called-dagon|Tempat Bernama Dagon|hor|Dokter baru di desa terpencil mencurigai pemujaan rahasia warganya.
+alexandre-dumas_the-wolf-leader_alfred-allinson|Pemimpin Serigala|hor,fan|Tukang sepatu membuat perjanjian dengan serigala yang bisa berbicara.
+washington-irving_the-sketchbook-of-geoffrey-crayon-gent|Sleepy Hollow dan Rip Van Winkle|cpn,hor|Penunggang kuda tanpa kepala dan lelaki yang tertidur dua puluh tahun.

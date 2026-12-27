@@ -1,0 +1,166 @@
+william-shakespeare_romeo-and-juliet|Romeo dan Juliet|dra,cin|Dua remaja dari keluarga yang bermusuhan saling jatuh cinta.
+william-shakespeare_hamlet|Hamlet|dra|Pangeran Denmark mencari kebenaran di balik kematian ayahnya.
+william-shakespeare_macbeth|Macbeth|dra,hor|Ramalan tiga penyihir membuat seorang jenderal merebut takhta dengan darah.
+william-shakespeare_othello|Othello|dra|Panglima yang gagah dihancurkan oleh rasa cemburu dan bisikan Iago.
+william-shakespeare_king-lear|Raja Lear|dra|Raja tua membagi kerajaannya kepada putri yang pandai merayu.
+william-shakespeare_julius-caesar|Julius Caesar|dra,sej|Persekongkolan melawan Caesar dan akibatnya bagi Brutus.
+william-shakespeare_antony-and-cleopatra|Antonius dan Kleopatra|dra,cin,sej|Panglima Romawi terbelah antara tugas dan ratu Mesir.
+william-shakespeare_the-tempest|Badai|dra,fan|Penyihir Prospero memanggil badai untuk membalas dan memaafkan.
+william-shakespeare_a-midsummer-nights-dream|Mimpi Malam Musim Panas|dra,hum,fan|Dua pasang kekasih dan sekelompok peri tersesat di hutan yang sama.
+william-shakespeare_twelfth-night|Malam Kedua Belas|dra,hum|Gadis yang menyamar menjadi lelaki membuat semua orang salah jatuh cinta.
+william-shakespeare_much-ado-about-nothing|Ribut-Ribut Tanpa Sebab|dra,hum,cin|Beatrice dan Benedick saling ejek sampai teman-teman menjodohkan mereka.
+william-shakespeare_as-you-like-it|Sesuka Hatimu|dra,hum,cin|Rosalind menyamar di hutan Arden dan menguji pemuda yang dicintainya.
+william-shakespeare_the-merchant-of-venice|Saudagar Venesia|dra|Pinjaman dengan jaminan satu pon daging dan pengacara muda yang cerdik.
+william-shakespeare_the-taming-of-the-shrew|Menjinakkan si Galak|dra,hum|Petruchio bertekad menikahi Katherina yang terkenal galak.
+william-shakespeare_the-comedy-of-errors|Komedi Salah Paham|dra,hum|Dua pasang saudara kembar membuat satu kota kebingungan.
+william-shakespeare_the-merry-wives-of-windsor|Istri-Istri Riang dari Windsor|dra,hum|Dua istri mengerjai Falstaff yang mengirim surat cinta yang sama.
+william-shakespeare_the-winters-tale|Kisah Musim Dingin|dra|Raja yang cemburu kehilangan keluarganya dan menunggu enam belas tahun.
+william-shakespeare_cymbeline|Cymbeline|dra|Putri raja Britania difitnah dan menyamar mencari suaminya.
+william-shakespeare_henry-v|Henry V|dra,sej|Raja muda memimpin pasukan kecil di Agincourt.
+william-shakespeare_henry-iv-part-i|Henry IV Bagian I|dra,sej|Pangeran Hal lebih suka kedai bersama Falstaff daripada istana.
+william-shakespeare_richard-iii|Richard III|dra,sej|Bangsawan licik menyingkirkan siapa saja demi mahkota.
+william-shakespeare_measure-for-measure|Ukur Dibalas Ukur|dra|Pejabat yang keras menegakkan hukum yang dilanggarnya sendiri.
+william-shakespeare_coriolanus|Coriolanus|dra,sej|Pahlawan perang yang tidak mau mengambil hati rakyat.
+william-shakespeare_poetry|Soneta dan Puisi Shakespeare|pui,cin|Seratus lima puluh empat soneta tentang cinta, waktu, dan keindahan.
+george-bernard-shaw_pygmalion|Pygmalion|dra,hum|Ahli bahasa bertaruh bisa mengubah penjual bunga menjadi putri bangsawan.
+george-bernard-shaw_major-barbara|Mayor Barbara|dra|Perwira Bala Keselamatan berhadapan dengan ayahnya, pembuat senjata.
+george-bernard-shaw_arms-and-the-man|Senjata dan Manusia|dra,hum|Prajurit yang membawa cokelat, bukan peluru, bersembunyi di kamar seorang gadis.
+george-bernard-shaw_man-and-superman|Manusia dan Manusia Unggul|dra,fil|Komedi tentang lelaki yang lari dari pernikahan.
+george-bernard-shaw_saint-joan|Santa Joan|dra,sej|Kisah pengadilan Jeanne d'Arc.
+george-bernard-shaw_candida|Candida|dra,cin|Penyair muda jatuh cinta pada istri seorang pendeta.
+george-bernard-shaw_the-doctors-dilemma|Dilema Dokter|dra|Dokter hanya bisa menolong satu pasien lagi. Siapa yang dipilih?
+george-bernard-shaw_you-never-can-tell|Siapa yang Tahu|dra,hum|Keluarga di pantai bertemu ayah yang tidak pernah mereka kenal.
+oscar-wilde_the-importance-of-being-earnest|Pentingnya Menjadi Ernest|dra,hum|Dua lelaki memakai nama palsu yang sama demi dua perempuan.
+oscar-wilde_an-ideal-husband|Suami Ideal|dra,hum|Politikus terhormat diperas karena rahasia masa mudanya.
+oscar-wilde_lady-windermeres-fan|Kipas Lady Windermere|dra|Istri muda mencurigai suaminya, dan sebuah kipas tertinggal di tempat yang salah.
+henrik-ibsen_a-dolls-house_r-farquharson-sharp|Rumah Boneka|dra|Nora menyadari dirinya selama ini hidup sebagai boneka.
+henrik-ibsen_ghosts_william-archer|Hantu-Hantu|dra|Rahasia seorang ayah kembali menghantui keluarganya.
+moliere_tartuffe_curtis-hidden-page|Tartuffe|dra,hum|Penipu yang pura-pura saleh menguasai sebuah rumah tangga.
+oliver-goldsmith_she-stoops-to-conquer|Merendah untuk Menang|dra,hum|Gadis kaya menyamar menjadi pelayan agar pelamarnya tidak gugup.
+richard-brinsley-sheridan_the-school-for-scandal|Sekolah Gosip|dra,hum|Komedi tentang kalangan atas yang hidup dari menggunjing.
+sophocles_oedipus-rex_francis-storr|Raja Oidipus|dra|Raja mencari penyebab wabah dan menemukan kebenaran tentang dirinya.
+sophocles_antigone_francis-storr|Antigone|dra|Antigone melawan perintah raja demi menguburkan saudaranya.
+sophocles_electra_francis-storr|Elektra|dra|Elektra menunggu adiknya pulang untuk menegakkan keadilan.
+christopher-marlowe_the-tragical-history-of-doctor-faustus|Doktor Faustus|dra,fan|Ilmuwan menukar jiwanya dengan pengetahuan dan kekuasaan.
+j-m-synge_the-playboy-of-the-western-world|Jagoan dari Barat|dra,hum|Pemuda yang mengaku membunuh ayahnya malah dipuja sekampung.
+homer_the-odyssey_william-cullen-bryant|Odisseia|pui,fan|Perjalanan pulang Odysseus selama sepuluh tahun melewati raksasa dan sirene.
+homer_the-iliad_william-cullen-bryant|Iliad|pui,fan|Kemarahan Achilles di tahun terakhir Perang Troya.
+virgil_the-aeneid_john-dryden|Aeneid|pui,fan|Aeneas melarikan diri dari Troya dan mendirikan bangsa Romawi.
+dante-alighieri_the-divine-comedy_henry-wadsworth-longfellow|Komedi Ilahi|pui|Perjalanan Dante melewati neraka, penyucian, dan surga.
+john-milton_paradise-lost|Surga yang Hilang|pui|Puisi besar tentang kejatuhan manusia pertama.
+john-keats_poetry|Puisi John Keats|pui|Ode untuk musim gugur, burung bulbul, dan guci Yunani.
+alfred-lord-tennyson_idylls-of-the-king|Kidung Sang Raja|pui,fan|Kisah Raja Arthur dalam bentuk puisi.
+elizabeth-barrett-browning_sonnets-from-the-portuguese|Soneta Cinta Browning|pui,cin|Empat puluh empat soneta cinta untuk calon suaminya.
+walt-whitman_leaves-of-grass|Daun Rumput|pui|Puisi bebas yang merayakan tubuh, alam, dan orang biasa.
+wilfred-owen_poetry|Puisi Wilfred Owen|pui,sej|Puisi dari parit Perang Dunia I.
+w-b-yeats_poetry|Puisi W. B. Yeats|pui|Puisi penyair Irlandia peraih Nobel, dari legenda sampai usia senja.
+marcus-aurelius_meditations_george-long|Meditasi Marcus Aurelius|fil|Catatan pribadi seorang kaisar tentang ketenangan dan kewajiban.
+epictetus_discourses_george-long|Percakapan Epiktetos|fil|Pelajaran bekas budak tentang apa yang bisa dan tidak bisa kita kendalikan.
+epictetus_short-works_george-long|Pegangan Hidup Epiktetos|fil|Ringkasan ajaran Stoa yang bisa dibaca sekali duduk.
+seneca_dialogues_aubrey-stewart|Dialog Seneca|fil|Tentang singkatnya hidup, amarah, dan ketenangan batin.
+plato_dialogues_benjamin-jowett|Dialog Plato|fil|Percakapan Socrates tentang keadilan, cinta, pengetahuan, dan negara.
+aristotle_nicomachean-ethics_f-h-peters|Etika Nikomakea|fil|Aristoteles membahas kebahagiaan, kebiasaan baik, dan persahabatan.
+boethius_the-consolation-of-philosophy_h-r-james|Penghiburan Filsafat|fil|Ditulis di penjara: Filsafat datang menghibur orang yang jatuh.
+cicero_tusculan-disputations_c-d-yonge|Percakapan di Tusculum|fil|Cicero berbincang tentang rasa takut, sakit, dan hidup bahagia.
+diogenes-laertius_the-lives-and-opinions-of-eminent-philosophers_c-d-yonge|Riwayat Para Filsuf Yunani|fil,bio|Kisah hidup dan ajaran puluhan filsuf kuno, lengkap dengan gosipnya.
+rene-descartes_philosophical-works_john-veitch|Karya Filsafat Descartes|fil|Termasuk tulisan yang melahirkan kalimat aku berpikir, maka aku ada.
+david-hume_an-enquiry-concerning-human-understanding|Penyelidikan tentang Pemahaman Manusia|fil|Dari mana pengetahuan kita berasal, dan seberapa jauh bisa dipercaya?
+friedrich-nietzsche_thus-spake-zarathustra_thomas-common|Zarathustra|fil|Zarathustra turun dari gunung membawa ajaran barunya.
+friedrich-nietzsche_beyond-good-and-evil_helen-zimmern|Melampaui Baik dan Jahat|fil|Nietzsche menggugat cara filsuf memahami moral.
+friedrich-nietzsche_the-genealogy-of-morals_horace-b-samuel|Asal-Usul Moral|fil|Dari mana datangnya gagasan tentang baik dan jahat?
+niccolo-machiavelli_the-prince_w-k-marriott|Sang Pangeran|fil,ilm|Nasihat dingin tentang merebut dan mempertahankan kekuasaan.
+john-stuart-mill_on-liberty|Tentang Kebebasan|fil|Sejauh mana masyarakat boleh mengatur hidup seseorang?
+john-stuart-mill_the-subjection-of-women|Penindasan Perempuan|fil,ilm|Argumen awal untuk kesetaraan perempuan di hadapan hukum.
+mary-wollstonecraft_a-vindication-of-the-rights-of-woman|Pembelaan Hak-Hak Perempuan|fil,ilm|Salah satu tulisan pertama yang menuntut pendidikan setara untuk perempuan.
+john-locke_two-treatises-of-government|Dua Risalah Pemerintahan|fil,ilm|Dasar pemikiran tentang hak, milik, dan persetujuan rakyat.
+john-locke_some-thoughts-concerning-education|Pemikiran tentang Pendidikan|ilm|Saran mendidik anak dengan contoh dan kebiasaan, bukan hukuman.
+thomas-hobbes_leviathan|Leviathan|fil,ilm|Mengapa manusia membutuhkan negara yang kuat?
+thomas-paine_the-rights-of-man|Hak-Hak Manusia|fil,ilm|Pembelaan revolusi dan pemerintahan oleh rakyat.
+henry-david-thoreau_walden|Walden|fil,jal|Dua tahun hidup sederhana di pondok tepi danau.
+henry-david-thoreau_essays|Esai Henry David Thoreau|fil|Termasuk Pembangkangan Sipil dan esai tentang berjalan kaki.
+ralph-waldo-emerson_essays|Esai Emerson|fil|Tentang percaya pada diri sendiri, persahabatan, dan alam.
+william-james_pragmatism|Pragmatisme|fil|Gagasan yang benar adalah yang terbukti berguna.
+william-james_the-varieties-of-religious-experience|Aneka Pengalaman Keagamaan|fil,roh|Psikolog mempelajari pengalaman rohani dari berbagai orang.
+samuel-johnson_the-history-of-rasselas-prince-of-abyssinia|Rasselas, Pangeran Abisinia|fil,nov|Pangeran meninggalkan lembah yang sempurna untuk mencari arti bahagia.
+adam-smith_the-theory-of-moral-sentiments|Teori Perasaan Moral|fil|Mengapa kita bisa merasakan penderitaan orang lain?
+adam-smith_the-wealth-of-nations|Kekayaan Bangsa-Bangsa|ilm|Buku yang meletakkan dasar ilmu ekonomi modern.
+charles-darwin_the-origin-of-species|Asal-Usul Spesies|ilm|Darwin menjelaskan seleksi alam dengan contoh merpati sampai kura-kura.
+gustave-le-bon_the-crowd_t-fisher-unwin-ltd|Psikologi Massa|ilm|Mengapa orang berubah ketika berada dalam kerumunan.
+henry-george_progress-and-poverty|Kemajuan dan Kemiskinan|ilm|Mengapa kemiskinan tetap ada ketika kekayaan bertambah?
+john-dewey_democracy-and-education|Demokrasi dan Pendidikan|ilm|Belajar dengan melakukan, dan sekolah sebagai latihan hidup bersama.
+john-maynard-keynes_the-economic-consequences-of-the-peace|Akibat Ekonomi dari Perdamaian|ilm,sej|Keynes memperingatkan bahaya perjanjian damai setelah Perang Dunia I.
+thorstein-veblen_the-theory-of-the-leisure-class|Teori Kelas Santai|ilm|Asal gagasan belanja pamer untuk menunjukkan status.
+jacob-riis_how-the-other-half-lives|Bagaimana Separuh Lainnya Hidup|ilm,sej|Laporan yang membuka mata tentang rumah petak kumuh New York.
+p-t-barnum_the-art-of-money-getting|Seni Mencari Uang|ilm|Dua puluh nasihat singkat tentang bekerja, berhemat, dan berusaha.
+arthur-quiller-couch_on-the-art-of-writing|Seni Menulis|ilm|Kuliah tentang menulis dengan jelas, tepat, dan hemat kata.
+arthur-quiller-couch_on-the-art-of-reading|Seni Membaca|ilm|Bagaimana menikmati karya besar tanpa merasa terpaksa.
+herodotus_histories_g-c-macaulay|Sejarah Herodotus|sej|Perang Yunani dan Persia dari bapak sejarah, penuh cerita bangsa-bangsa.
+thucydides_history-of-the-peloponnesian-war_richard-crawley|Perang Peloponnesos|sej|Perang Athena dan Sparta yang ditulis oleh jenderalnya sendiri.
+julius-caesar_commentaries-on-the-gallic-war_w-a-mcdevitte_w-s-bohn|Catatan Perang Galia|sej|Caesar melaporkan perangnya di Prancis dengan kalimat yang singkat.
+suetonius_the-lives-of-the-caesars_j-c-rolfe|Riwayat Dua Belas Kaisar|sej,bio|Kebiasaan, prestasi, dan keburukan para kaisar Romawi.
+edward-gibbon_the-history-of-the-decline-and-fall-of-the-roman-empire|Kemunduran dan Keruntuhan Romawi|sej|Karya sejarah raksasa tentang tiga belas abad kekaisaran.
+captain-charles-johnson_a-general-history-of-the-pirates|Sejarah Umum Bajak Laut|sej,pet|Kisah Blackbeard, Anne Bonny, dan bajak laut lain dari zamannya.
+daniel-defoe_a-journal-of-the-plague-year|Catatan Tahun Wabah|sej|London pada tahun 1665 ketika wabah pes melanda.
+samuel-pepys_the-diary|Buku Harian Samuel Pepys|sej,bio|Kebakaran besar London, wabah, dan urusan dapur seorang pejabat.
+t-e-lawrence_seven-pillars-of-wisdom|Tujuh Pilar Kebijaksanaan|sej,bio|Lawrence menceritakan pemberontakan Arab dalam Perang Dunia I.
+ulysses-s-grant_personal-memoirs-of-ulysses-s-grant|Memoar Ulysses S. Grant|bio,sej|Jenderal yang menjadi presiden menulis perang saudara dengan jujur.
+lew-wallace_ben-hur|Ben-Hur|sej,nov|Pangeran yang dikhianati menjadi budak kapal lalu pembalap kereta kuda.
+walter-scott_waverley|Waverley|sej,nov|Perwira muda terseret pemberontakan Skotlandia tahun 1745.
+ernest-shackleton_south|Selatan|jal,sej|Kapal hancur dijepit es, dan seluruh awak harus pulang dengan selamat.
+benjamin-franklin_the-autobiography-of-benjamin-franklin|Autobiografi Benjamin Franklin|bio|Anak pembuat lilin menjadi penemu, penulis, dan negarawan.
+frederick-douglass_narrative-of-the-life-of-frederick-douglass|Riwayat Hidup Frederick Douglass|bio,sej|Budak yang belajar membaca diam-diam dan merebut kebebasannya.
+booker-t-washington_up-from-slavery|Bangkit dari Perbudakan|bio|Dari pondok budak sampai mendirikan sekolah besar.
+solomon-northup_twelve-years-a-slave|Dua Belas Tahun Menjadi Budak|bio,sej|Orang merdeka diculik dan dijual, lalu berjuang pulang.
+olaudah-equiano_the-interesting-narrative-of-the-life-of-olaudah-equiano|Riwayat Olaudah Equiano|bio,sej|Anak Afrika yang diculik, berlayar, dan membeli kebebasannya sendiri.
+geronimo_geronimos-story-of-his-life|Kisah Hidup Geronimo|bio,sej|Pemimpin Apache menceritakan hidup dan perlawanannya.
+francis-la-flesche_the-middle-five|Lima Sekawan di Sekolah Misi|bio|Kenangan anak suku Omaha di sekolah asrama.
+henry-adams_the-education-of-henry-adams|Pendidikan Henry Adams|bio|Cucu presiden menilai zamannya dan dirinya dengan kritis.
+jane-addams_twenty-years-at-hull-house|Dua Puluh Tahun di Hull House|bio,ilm|Pekerja sosial peraih Nobel membangun rumah singgah di Chicago.
+lytton-strachey_eminent-victorians|Tokoh-Tokoh Zaman Victoria|bio|Empat potret tajam, termasuk Florence Nightingale.
+lytton-strachey_queen-victoria|Ratu Victoria|bio,sej|Hidup ratu yang memerintah lebih dari enam puluh tahun.
+mark-twain_the-autobiography-of-mark-twain|Autobiografi Mark Twain|bio,hum|Kenangan jenaka penulis Tom Sawyer.
+mary-seacole_wonderful-adventures-of-mrs-seacole-in-many-lands|Petualangan Nyonya Seacole|bio,jal|Perawat asal Jamaika merawat tentara di Perang Krimea.
+matthew-henson_a-negro-explorer-at-the-north-pole|Matthew Henson di Kutub Utara|jal,bio|Penjelajah yang ikut mencapai Kutub Utara pada 1909.
+w-h-davies_the-autobiography-of-a-super-tramp|Autobiografi Seorang Pengembara|bio,jal|Penyair yang bertahun-tahun menumpang kereta barang di Amerika.
+william-f-cody_the-life-of-buffalo-bill|Kehidupan Buffalo Bill|bio,pet|Pengantar pos berkuda, pemandu, dan bintang pertunjukan koboi.
+charles-darwin_the-voyage-of-the-beagle|Pelayaran Kapal Beagle|jal,ilm|Catatan lima tahun Darwin muda keliling dunia.
+edward-whymper_scrambles-amongst-the-alps-in-the-years-1860-69|Mendaki Pegunungan Alpen|jal|Pendaki pertama Matterhorn dan harga yang harus dibayar.
+e-f-knight_the-cruise-of-the-alerte|Pelayaran Alerte|jal,pet|Ekspedisi sungguhan mencari harta karun di pulau terpencil.
+hilaire-belloc_the-path-to-rome|Jalan ke Roma|jal,hum|Berjalan kaki lurus dari Prancis ke Roma, lengkap dengan omelannya.
+john-muir_my-first-summer-in-the-sierra|Musim Panas Pertamaku di Sierra|jal|Buku harian penggembala yang jatuh cinta pada pegunungan Yosemite.
+joshua-slocum_sailing-alone-around-the-world|Berlayar Sendirian Keliling Dunia|jal|Orang pertama yang mengelilingi dunia seorang diri dengan perahu layar.
+mary-austin_the-land-of-little-rain|Negeri yang Jarang Hujan|jal|Potret gurun California, hewannya, dan penduduknya.
+richard-henry-dana-jr_two-years-before-the-mast|Dua Tahun Menjadi Kelasi|jal,bio|Mahasiswa Harvard bekerja sebagai pelaut biasa.
+robert-louis-stevenson_travel-essays|Catatan Perjalanan Stevenson|jal|Termasuk perjalanan bersama keledai di pegunungan Prancis.
+theodore-roosevelt_through-the-brazilian-wilderness|Menembus Rimba Brasil|jal,pet|Bekas presiden Amerika menyusuri sungai yang belum dipetakan.
+john-bunyan_the-pilgrims-progress|Perjalanan Seorang Musafir|roh,fan|Kiasan tentang perjalanan iman dari kota kehancuran ke kota surga.
+thomas-a-kempis_the-imitation-of-christ_william-benham|Mengikuti Jejak Kristus|roh|Renungan Kristen abad ke-15 yang paling banyak dibaca.
+augustine-of-hippo_the-city-of-god_marcus-dods_george-wilson_j-j-smith|Kota Tuhan|roh,fil|Agustinus menulis setelah jatuhnya Roma.
+bertha-von-suttner_lay-down-your-arms_t-holmes|Letakkan Senjata!|nov,sej|Novel antiperang dari perempuan pertama peraih Nobel Perdamaian.
+james-weldon-johnson_the-autobiography-of-an-ex-colored-man|Pengakuan Seorang Pianis|nov|Lelaki berdarah campuran memilih menyembunyikan jati dirinya.
+baroness-orczy_i-will-repay|Akan Kubalas|pet,cin|Gadis yang bersumpah membalas dendam malah jatuh cinta pada musuhnya.
+john-buchan_the-powerhouse|Rumah Kuasa|pet,det|Pengacara London menemukan jaringan rahasia yang ingin menjatuhkan peradaban.
+anna-katharine-green_hand-and-ring|Tangan dan Cincin|det|Janda tewas tepat setelah orang-orang membicarakan kejahatan sempurna.
+george-eliot_romola|Romola|nov,sej|Perempuan terpelajar di Firenze pada masa Savonarola.
+willa-cather_one-of-ours|Salah Seorang dari Kita|nov,sej|Anak petani Nebraska mencari arti hidup di medan perang.
+willa-cather_the-professors-house|Rumah Sang Profesor|nov|Profesor yang enggan pindah dari ruang kerja lamanya.
+virginia-woolf_jacobs-room|Kamar Jacob|nov|Hidup seorang pemuda dilihat dari benda dan orang di sekitarnya.
+virginia-woolf_night-and-day|Malam dan Siang|nov,cin|Cucu penyair besar bimbang antara pernikahan dan kebebasan.
+arnold-bennett_anna-of-the-five-towns|Anna dari Lima Kota|nov|Gadis yang mendadak kaya tetap tunduk pada ayahnya yang kikir.
+henry-james_the-wings-of-the-dove|Sayap Merpati|nov|Pewaris muda yang sakit dan sahabat yang mengincar hartanya.
+thomas-love-peacock_nightmare-abbey|Puri Mimpi Buruk|hum|Sindiran untuk para penyair yang gemar bermurung diri.
+anthony-trollope_the-eustace-diamonds|Berlian Eustace|nov,hum|Janda muda menolak mengembalikan kalung keluarga suaminya.
+anthony-trollope_phineas-finn|Phineas Finn|nov|Pemuda Irlandia yang tampan mencoba peruntungan di parlemen.
+j-sheridan-le-fanu_the-wyvern-mystery|Misteri Wyvern|hor,nov|Pengantin baru di rumah tua yang menyembunyikan seseorang.
+e-nesbit_the-house-of-arden|Rumah Keluarga Arden|ank,fan|Dua anak menjelajahi masa lalu lewat baju tua di loteng.
+e-nesbit_wet-magic|Sihir di Laut|ank,fan|Empat anak menolong putri duyung yang tertangkap sirkus.
+mary-de-morgan_the-necklace-of-princess-fiorimonde|Kalung Putri Fiorimonde|ank,fan|Putri jahat mengubah pelamarnya menjadi manik-manik kalung.
+fergus-hume_the-green-mummy|Mumi Hijau|det|Mumi Peru yang mahal tiba dalam peti berisi mayat.
+fred-m-white_the-midnight-guest|Tamu Tengah Malam|det|Pembunuhan di kota yang sibuk dan tamu yang datang terlalu larut.
+philip-francis-nowlan_the-airlords-of-han|Penguasa Udara Han|sfi,pet|Lanjutan Armageddon 2419, asal mula Buck Rogers.
+margaret-cavendish_the-blazing-world|Dunia yang Menyala|sfi,fan|Dari tahun 1666: seorang perempuan menjadi ratu di dunia lain.
+edgar-rice-burroughs_pellucidar|Pellucidar|sfi,pet|David Innes kembali ke dunia di dalam bumi untuk mencari istrinya.
+edgar-rice-burroughs_thuvia-maid-of-mars|Thuvia, Gadis Mars|sfi,pet|Putra John Carter dituduh menculik seorang putri.
+edgar-rice-burroughs_the-master-mind-of-mars|Otak Jenius Mars|sfi,pet|Ahli bedah Mars memindahkan otak dari satu tubuh ke tubuh lain.
+edgar-rice-burroughs_the-mucker|Si Berandal|pet|Preman Chicago diculik ke kapal dan menemukan keberaniannya.
+walter-de-la-mare_the-return|Kembalinya|hor|Lelaki tertidur di dekat makam tua dan bangun dengan wajah orang lain.|2027-01-01

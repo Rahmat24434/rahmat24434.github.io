@@ -1,0 +1,130 @@
+joseph-conrad_almayers-folly|Kebodohan Almayer|nus,nov|Pedagang Belanda di tepi sungai pedalaman Kalimantan bermimpi kaya, sementara putrinya memilih jalan sendiri.
+joseph-conrad_an-outcast-of-the-islands|Orang Buangan di Kepulauan|nus,nov|Juru tulis dari Makassar yang dipecat melarikan diri ke kampung sungai dan mengkhianati penolongnya.
+joseph-conrad_lord-jim|Lord Jim|nus,pet,nov|Pelaut muda meninggalkan kapalnya, lalu mencari penebusan di sebuah negeri Melayu terpencil.
+joseph-conrad_victory|Kemenangan|nus,nov|Lelaki penyendiri di pulau dekat Surabaya menolong seorang pemain musik, lalu tiga penjahat datang.
+joseph-conrad_the-rescue|Penyelamatan|nus,pet|Kapten kapal di perairan Kalimantan terbelah antara janji pada sahabat Melayu dan kapal pesiar yang kandas.
+joseph-conrad_the-end-of-the-tether|Di Ujung Tali|nus|Kapten tua di Selat Melaka menyembunyikan penglihatannya yang memudar demi putrinya.
+joseph-conrad_the-shadow-line|Garis Bayangan|nus,pet|Kapten muda membawa kapal pertamanya di laut tenang yang seolah terkutuk.
+joseph-conrad_short-fiction|Jantung Kegelapan dan Cerita Lain|cpn,pet|Cerita laut dan perjalanan Joseph Conrad, termasuk kisah menyusuri sungai di Afrika.
+joseph-conrad_the-secret-agent|Agen Rahasia|nov,det|Pemilik toko di London ternyata mata-mata yang diperintah meledakkan observatorium.
+joseph-conrad_nostromo|Nostromo|nov|Perak, revolusi, dan mandor pelabuhan yang dipercaya semua orang.
+kahlil-gibran_the-prophet|Sang Nabi|fil,pui,asi|Almustafa berbicara tentang cinta, anak, kerja, dan kebebasan sebelum pulang ke negerinya.
+kahlil-gibran_the-madman|Si Gila|fil,asi|Perumpamaan pendek tentang topeng, kesepian, dan kebebasan.
+kahlil-gibran_the-forerunner|Sang Pendahulu|fil,asi|Kumpulan kisah dan sajak renungan.
+omar-khayyam_the-rubaiyat-of-omar-khayyam_edward-fitzgerald|Rubaiyat Omar Khayyam|pui,asi|Sajak empat baris dari Persia tentang waktu yang cepat berlalu.
+rabindranath-tagore_gitanjali|Gitanjali|pui,asi|Kumpulan sajak persembahan yang membawa Tagore meraih Nobel Sastra 1913.
+rabindranath-tagore_the-home-and-the-world_surendranath-tagore|Rumah dan Dunia|nov,asi|Seorang istri di Bengal terbelah antara suami yang tenang dan tokoh pergerakan yang berapi-api.
+rabindranath-tagore_my-reminiscences_the-macmillan-company|Kenangan Tagore|bio,asi|Tagore mengenang masa kecil dan awal kepenyairannya.
+jose-rizal_noli-me-tangere_charles-e-derbyshire|Noli Me Tángere|nov,asi|Ibarra pulang ke Filipina dan berhadapan dengan ketidakadilan penjajahan.
+jose-rizal_el-filibusterismo_charles-e-derbyshire|El Filibusterismo|nov,asi|Lanjutan Noli Me Tángere: Ibarra kembali dengan nama lain dan rencana balas dendam.
+laozi_tao-te-ching_james-legge|Tao Te Ching|fil,asi|Delapan puluh satu bab pendek tentang hidup sederhana dan selaras dengan alam.
+confucius_analects_james-legge|Analek Konfusius|fil,asi|Percakapan Konfusius dan murid-muridnya tentang budi pekerti dan pemerintahan.
+okakura-kakuzo_the-book-of-tea|Buku Teh|fil,asi|Upacara minum teh sebagai cara memahami keindahan dan kesederhanaan Jepang.
+thiruvalluvar_the-kural_v-v-s-aiyar|Tirukkural|fil,asi|Kumpulan 1.330 kuplet Tamil tentang kebajikan, harta, dan cinta.
+etsu-inagaki-sugimoto_a-daughter-of-the-samurai|Putri Seorang Samurai|bio,asi|Perempuan dari keluarga samurai menceritakan masa kecilnya dan hidup barunya di Amerika.
+yung-wing_my-life-in-china-and-america|Hidupku di Tiongkok dan Amerika|bio,asi|Orang Tionghoa pertama yang lulus dari universitas di Amerika.
+katharine-a-carl_with-the-empress-dowager-of-china|Bersama Ibu Suri Tiongkok|bio,asi|Pelukis Amerika tinggal di istana untuk melukis Ibu Suri Cixi.
+karl-gjellerup_the-pilgrim-kamanita_john-e-logie|Peziarah Kamanita|nov,asi|Saudagar muda di India kuno mencari Buddha tanpa menyadari telah bertemu dengannya.
+abu-al-ala-al-maarri_the-luzumiyat_ameen-rihani|Luzumiyat Al-Ma'arri|pui,asi|Sajak renungan penyair Arab tunanetra dari abad ke-11.
+ameen-rihani_the-book-of-khalid|Kitab Khalid|nov,asi|Dua pemuda Lebanon merantau ke New York dan pulang membawa gagasan besar.
+marmaduke-pickthall_said-the-fisherman|Said si Nelayan|nov,asi|Nelayan Suriah meninggalkan segalanya untuk mencari peruntungan.
+richard-f-burton_vikram-and-the-vampire|Raja Vikram dan Sang Vampir|fan,asi|Vampir yang tergantung di pohon menguji Raja Vikram dengan sebelas teka-teki.
+leo-tolstoy_war-and-peace_louise-maude_aylmer-maude|Perang dan Damai|nov,sej|Lima keluarga Rusia di tengah serbuan Napoleon.
+leo-tolstoy_anna-karenina_constance-garnett|Anna Karenina|nov,cin|Perempuan terpandang mempertaruhkan segalanya demi cinta.
+leo-tolstoy_resurrection_louise-maude|Kebangkitan|nov|Seorang juri mengenali terdakwa sebagai gadis yang dulu disakitinya.
+leo-tolstoy_hadji-murad_aylmer-maude|Haji Murad|nov,sej|Pejuang Kaukasus terjepit di antara Rusia dan pemimpinnya sendiri.
+leo-tolstoy_short-fiction_various-translators|Kumpulan Cerita Leo Tolstoy|cpn|Berapa Luas Tanah yang Diperlukan Seseorang, Tuhan Tahu tetapi Menunggu, dan lainnya.
+fyodor-dostoevsky_crime-and-punishment_constance-garnett|Kejahatan dan Hukuman|nov,det|Mahasiswa miskin membunuh lalu dikejar rasa bersalahnya sendiri.
+fyodor-dostoevsky_the-brothers-karamazov_constance-garnett|Karamazov Bersaudara|nov,det|Tiga saudara, seorang ayah yang dibenci, dan sebuah pembunuhan.
+fyodor-dostoevsky_the-idiot_eva-m-martin|Si Dungu|nov|Pangeran yang terlalu baik hati dianggap bodoh oleh kalangan atas.
+fyodor-dostoevsky_notes-from-underground_constance-garnett|Catatan dari Bawah Tanah|nov,fil|Pengakuan pahit seorang pegawai yang mengurung diri dari dunia.
+fyodor-dostoevsky_the-gambler_c-j-hogarth|Sang Penjudi|nov|Guru privat terjerat meja judi, ditulis Dostoevsky saat dikejar utang.
+fyodor-dostoevsky_poor-folk_c-j-hogarth|Orang-Orang Miskin|nov|Surat-menyurat dua orang miskin yang saling menguatkan.
+fyodor-dostoevsky_the-house-of-the-dead_constance-garnett|Rumah Orang Mati|nov,bio|Kehidupan di penjara Siberia berdasarkan pengalaman penulisnya.
+anton-chekhov_short-fiction_constance-garnett|Kumpulan Cerita Anton Chekhov|cpn|Ratusan cerita pendek tentang orang biasa, lucu dan sedih sekaligus.
+anton-chekhov_the-cherry-orchard_constance-garnett|Kebun Ceri|dra|Keluarga bangsawan harus melepas kebun kesayangannya.
+anton-chekhov_uncle-vanya_constance-garnett|Paman Vanya|dra|Lelaki paruh baya merasa hidupnya habis untuk orang yang salah.
+anton-chekhov_three-sisters_julius-west|Tiga Saudari|dra|Tiga saudari di kota kecil terus bermimpi kembali ke Moskwa.
+ivan-turgenev_fathers-and-children_constance-garnett|Ayah dan Anak|nov|Pemuda yang tidak percaya apa pun berhadapan dengan generasi ayahnya.
+ivan-turgenev_a-house-of-gentlefolk_constance-garnett|Sarang Bangsawan|nov,cin|Cinta yang datang terlambat di rumah tua pedesaan Rusia.
+nikolai-gogol_dead-souls_c-j-hogarth|Jiwa-Jiwa Mati|hum,nov|Lelaki licik membeli nama petani yang sudah meninggal.
+nikolai-gogol_the-inspector-general_thomas-seltzer|Inspektur Jenderal|dra,hum|Pejabat kota yang korup salah mengira seorang pengembara sebagai pengawas.
+alexander-pushkin_eugene-onegin_henry-spalding|Eugene Onegin|pui,cin|Pemuda yang bosan menolak cinta Tatyana, lalu menyesal.
+victor-hugo_les-miserables_isabel-f-hapgood|Les Misérables|nov,sej|Bekas narapidana Jean Valjean berusaha menjadi orang baik sambil dikejar Inspektur Javert.
+victor-hugo_notre-dame-de-paris_isabel-f-hapgood|Si Bongkok dari Notre-Dame|nov,sej|Quasimodo penabuh lonceng, Esmeralda si penari, dan katedral tua Paris.
+victor-hugo_toilers-of-the-sea_william-moy-thomas|Pekerja Laut|pet,cin|Nelayan sendirian menyelamatkan mesin kapal karam demi menikahi gadis pujaannya.
+honore-de-balzac_father-goriot_ellen-marriage|Bapak Goriot|nov|Ayah yang menghabiskan hartanya untuk dua putri yang malu mengakuinya.
+honore-de-balzac_eugenie-grandet_clara-bell|Eugénie Grandet|nov|Putri orang terkaya sekaligus terkikir di kotanya jatuh cinta pada sepupunya.
+honore-de-balzac_lost-illusions_ellen-marriage|Angan yang Hilang|nov|Penyair desa mengejar kemasyhuran di Paris dan kehilangan dirinya.
+gustave-flaubert_madame-bovary_eleanor-marx-aveling|Madame Bovary|nov|Istri dokter desa terjebak antara novel cinta dan hidup yang membosankan.
+gustave-flaubert_salammbo_j-s-chartres|Salammbô|nov,sej|Pemberontakan tentara bayaran di Kartago kuno.
+stendhal_the-charterhouse-of-parma_c-k-scott-moncrieff|Biara Parma|nov,sej|Bangsawan muda mengejar kemuliaan di Waterloo dan terjerat intrik istana.
+marcel-proust_in-search-of-lost-time_c-k-scott-moncrieff|Mencari Waktu yang Hilang|nov|Aroma kue yang dicelup ke teh membuka seluruh kenangan masa lalu.
+romain-rolland_jean-christophe_gilbert-cannan|Jean-Christophe|nov|Perjalanan hidup seorang komponis jenius yang keras kepala.
+emile-zola_germinal_havelock-ellis|Germinal|nov|Pemogokan penambang batu bara di Prancis utara.
+guy-de-maupassant_pierre-and-jean_clara-bell|Pierre dan Jean|nov|Warisan untuk salah satu dari dua saudara menimbulkan kecurigaan.
+voltaire_candide_the-modern-library|Candide|hum,fil|Pemuda yang diajari bahwa dunia ini sudah yang terbaik ditimpa bencana demi bencana.
+anatole-france_penguin-island_a-w-evans|Pulau Penguin|hum|Penguin yang tidak sengaja dibaptis menjadi manusia dan mengulang sejarah kita.
+miguel-de-cervantes-saavedra_don-quixote_john-ormsby|Don Quixote|hum,pet|Lelaki tua yang terlalu banyak membaca kisah kesatria menyerang kincir angin.
+anonymous_the-life-of-lazarillo-de-tormes_clements-markham|Lazarillo de Tormes|hum|Anak miskin berpindah-pindah majikan dan bertahan dengan akalnya.
+henryk-sienkiewicz_quo-vadis_jeremiah-curtin|Quo Vadis|nov,sej|Perwira Romawi mencintai gadis Kristen pada masa Kaisar Nero.
+knut-hamsun_growth-of-the-soil_w-w-worster|Berkah Tanah|nov|Sepasang petani membuka hutan Norwegia menjadi ladang.
+knut-hamsun_hunger_george-egerton|Lapar|nov|Penulis muda yang tidak punya uang mengembara di jalanan Kristiania.
+louis-hemon_maria-chapdelaine_w-h-blake|Maria Chapdelaine|nov,cin|Gadis perbatasan Quebec memilih antara tiga pelamar.
+f-scott-fitzgerald_the-great-gatsby|The Great Gatsby|nov,cin|Hartawan misterius mengadakan pesta besar demi menarik perhatian satu perempuan.
+f-scott-fitzgerald_this-side-of-paradise|Surga di Sebelah Sini|nov|Mahasiswa Princeton mencari jati diri setelah perang.
+f-scott-fitzgerald_the-beautiful-and-damned|Yang Rupawan dan Terkutuk|nov|Pasangan muda menunggu warisan sambil menghabiskan segalanya.
+f-scott-fitzgerald_short-fiction|Benjamin Button dan Cerita Lain|cpn|Termasuk kisah lelaki yang lahir tua dan makin hari makin muda.
+edith-wharton_the-age-of-innocence|Zaman Kepolosan|nov,cin|Pengacara yang bertunangan jatuh cinta pada sepupu calon istrinya.
+edith-wharton_the-house-of-mirth|Rumah Kesenangan|nov|Lily Bart yang cantik tersisih dari kalangan kaya New York.
+henry-james_the-portrait-of-a-lady|Potret Seorang Nyonya|nov|Perempuan muda yang bebas memilih suami yang salah.
+henry-james_washington-square|Washington Square|nov,cin|Ayah yang dingin menolak pelamar putrinya karena curiga mengincar harta.
+henry-james_the-ambassadors|Para Utusan|nov|Lelaki paruh baya diutus ke Paris menjemput anak orang dan malah terpikat kota itu.
+nathaniel-hawthorne_the-scarlet-letter|Huruf Merah|nov|Perempuan dihukum memakai huruf A di dadanya dan menolak menyebut nama.
+nathaniel-hawthorne_the-house-of-the-seven-gables|Rumah Bersudut Tujuh|nov,hor|Kutukan lama membayangi keluarga di rumah tua New England.
+harriet-beecher-stowe_uncle-toms-cabin|Pondok Paman Tom|nov,sej|Novel yang menggugah Amerika untuk menghapus perbudakan.
+willa-cather_my-antonia|Ántonia Sahabatku|nov|Kenangan tentang gadis imigran yang tangguh di padang Nebraska.
+willa-cather_o-pioneers|Wahai Para Perintis|nov|Alexandra mempertahankan tanah keluarga ketika tetangganya menyerah.
+willa-cather_death-comes-for-the-archbishop|Kematian Menjemput Uskup Agung|nov,sej|Dua imam Prancis membangun keuskupan di gurun New Mexico.
+willa-cather_the-song-of-the-lark|Nyanyian Burung Lark|nov|Gadis kota kecil menjadi penyanyi opera besar.
+sinclair-lewis_main-street|Jalan Utama|nov,hum|Istri dokter ingin memajukan kota kecil yang tidak mau berubah.
+sinclair-lewis_babbitt|Babbitt|nov,hum|Makelar rumah yang sukses mulai bertanya apa yang sebenarnya ia inginkan.
+sinclair-lewis_arrowsmith|Arrowsmith|nov|Dokter muda memilih antara ketenaran dan kejujuran ilmu.
+theodore-dreiser_sister-carrie|Carrie|nov|Gadis desa datang ke Chicago dan mendaki menuju panggung New York.
+theodore-dreiser_an-american-tragedy|Tragedi Amerika|nov,det|Ambisi seorang pemuda miskin berujung pada sidang pembunuhan.
+booth-tarkington_the-magnificent-ambersons|Keluarga Amberson yang Megah|nov|Kejatuhan keluarga terkaya di kota ketika mobil mulai datang.
+booth-tarkington_alice-adams|Alice Adams|nov|Gadis dari keluarga pas-pasan berpura-pura kaya demi lelaki pujaan.
+sherwood-anderson_winesburg-ohio|Winesburg, Ohio|cpn|Potret orang-orang kesepian di sebuah kota kecil.
+thomas-wolfe_look-homeward-angel|Pandanglah ke Rumah, Malaikat|nov|Masa muda Eugene di tengah keluarga besar yang ribut.
+william-dean-howells_the-rise-of-silas-lapham|Naiknya Silas Lapham|nov|Pengusaha cat yang kaya mendadak diuji kejujurannya.
+sarah-orne-jewett_the-country-of-the-pointed-firs|Negeri Pohon Cemara|nov|Musim panas yang tenang di desa nelayan Maine.
+james-joyce_dubliners|Orang-Orang Dublin|cpn|Lima belas cerita tentang warga biasa Dublin.
+james-joyce_a-portrait-of-the-artist-as-a-young-man|Potret Seniman Muda|nov|Stephen Dedalus tumbuh dan memilih jalan seninya sendiri.
+virginia-woolf_mrs-dalloway|Mrs. Dalloway|nov|Satu hari di London saat Clarissa menyiapkan pesta.
+virginia-woolf_to-the-lighthouse|Ke Mercusuar|nov|Rencana ke mercusuar yang tertunda sepuluh tahun.
+virginia-woolf_orlando|Orlando|nov,hum|Bangsawan yang hidup tiga abad dan berganti jenis kelamin di tengah jalan.
+d-h-lawrence_sons-and-lovers|Anak Lelaki dan Kekasih|nov|Pemuda dari kota tambang yang sangat terikat pada ibunya.
+arnold-bennett_the-old-wives-tale|Kisah Dua Saudari|nov|Dua saudari menempuh hidup yang sangat berbeda, dari muda sampai tua.
+arnold-bennett_the-grand-babylon-hotel|Hotel Grand Babylon|hum,det|Jutawan membeli hotel hanya karena pesanan makannya ditolak.
+john-galsworthy_the-forsyte-saga|Saga Keluarga Forsyte|nov|Tiga generasi keluarga kaya dan kecintaannya pada kepemilikan.
+samuel-butler_the-way-of-all-flesh|Jalan Semua Manusia|nov,hum|Pemuda melepaskan diri dari ayahnya yang keras.
+george-gissing_new-grub-street|Jalan Para Penulis|nov|Penulis yang jujur kalah oleh penulis yang pandai berjualan.
+george-du-maurier_trilby|Trilby|nov|Gadis yang tidak bisa bernyanyi menjadi bintang di bawah pengaruh Svengali.
+elizabeth-von-arnim_the-enchanted-april|April yang Memesona|nov,cin|Empat perempuan menyewa puri di Italia dan menemukan diri mereka lagi.
+elizabeth-von-arnim_elizabeth-and-her-german-garden|Elizabeth dan Tamannya|hum,bio|Buku harian perempuan yang lebih menyukai taman daripada tamu.
+maria-edgeworth_castle-rackrent|Puri Rackrent|hum,nov|Pelayan setia menceritakan empat tuan tanah yang sama borosnya.
+miles-franklin_my-brilliant-career|Karierku yang Gemilang|nov|Gadis Australia menolak menikah demi menjadi penulis.
+edward-noyes-westcott_david-harum|David Harum|hum,nov|Bankir kota kecil yang jenaka dan gemar tukar-menukar kuda.
+ella-cheever-thayer_wired-love|Cinta Lewat Telegraf|cin,hum|Dua operator telegraf jatuh cinta tanpa pernah bertemu, jauh sebelum ada chat.
+margaret-oliphant_miss-marjoribanks|Nona Marjoribanks|hum,nov|Gadis yang bertekad mengatur seluruh pergaulan kotanya.
+george-barr-mccutcheon_brewsters-millions|Jutaan Brewster|hum|Untuk mendapat warisan besar, Brewster harus menghabiskan satu juta dolar dalam setahun.
+ring-lardner_short-fiction|Kumpulan Cerita Ring Lardner|hum,cpn|Pemain bisbol, tukang cukur, dan orang kaya baru dengan logat kocak.
+saki_short-fiction|Kumpulan Cerita Saki|hum,cpn|Cerita sangat pendek yang nakal, dengan akhir yang tidak terduga.
+stephen-leacock_sunshine-sketches-of-a-little-town|Sketsa Kota Kecil yang Cerah|hum|Kelucuan penduduk kota kecil Kanada yang merasa kotanya besar.
+o-henry_short-fiction|Kumpulan Cerita O. Henry|cpn,hum|Hadiah Orang Majus, Daun Terakhir, dan ratusan cerita dengan akhir mengejutkan.
+kate-chopin_short-fiction|Kumpulan Cerita Kate Chopin|cpn|Cerita tentang perempuan Louisiana, termasuk Kisah Satu Jam.
+henry-lawson_while-the-billy-boils|Sambil Menunggu Air Mendidih|cpn|Cerita pengembara dan peternak di pedalaman Australia.
+charles-w-chesnutt_the-conjure-woman|Perempuan Penyihir|cpn,fan|Bekas budak menceritakan kisah gaib yang penuh sindiran.
+zitkala-sa_american-indian-stories|Cerita Indian Amerika|cpn,bio|Masa kecil dan sekolah asrama yang memisahkan anak Indian dari budayanya.
+oscar-wilde_the-picture-of-dorian-gray|Potret Dorian Gray|nov,hor|Pemuda tampan tetap muda, sementara lukisannya yang menua.
+oscar-wilde_lord-arthur-saviles-crime-and-other-stories|Kejahatan Lord Arthur Savile|cpn,hum|Termasuk Hantu Canterville yang gagal menakuti keluarga Amerika.

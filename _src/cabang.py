@@ -67,7 +67,7 @@ class Cabang:
     def __init__(s, kunci, nama, menu, warna_terang, warna_gelap, tentang, huruf=(), tanggal='2026-12-27', desk=''):
         s.kunci, s.nama, s.menu, s.warna, s.tentang, s.huruf, s.tanggal, s.desk = kunci, nama, menu, (warna_terang, warna_gelap), tentang, huruf, tanggal, desk
         s.src, s.keluar = os.path.join(SINI, kunci), os.path.join(HUB, kunci)
-        s.peta, s.jejak, s.berkas = [], set(), {}
+        s.peta, s.jejak, s.berkas, s.atas_ekstra = [], set(), {}, ''
         a = os.path.join(s.src, 'aset')
         baca = lambda p: open(p, encoding='utf-8').read()
         css = baca(os.path.join(a, kunci + '.css'))
@@ -107,7 +107,7 @@ class Cabang:
         sld = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": lds}, ensure_ascii=False, separators=(",", ":"))}</script>\n' if lds else ''
         menu = ''.join(f'<li><a href="{u}"{" aria-current=page" if u == aktif else ""}>{n}</a></li>' for u, n in s.menu)
         atas = f'''<header class="atas"><div class="lebar">
-  <a class="merek" href="/{s.kunci}/"><img src="/{s.kunci}/favicon.svg?v={s.vi}" alt="" width="32" height="32">{s.nama}</a>
+  <a class="merek" href="/{s.kunci}/"><img src="/{s.kunci}/favicon.svg?v={s.vi}" alt="" width="32" height="32">{s.nama}</a>{s.atas_ekstra}
   <nav aria-label="Menu {s.nama}"><ul>{menu}<li><a href="/">Urusanku</a></li></ul></nav>
 </div></header>''' if kerangka else ''
         kaki = f'''<footer class="kaki"><div class="lebar">

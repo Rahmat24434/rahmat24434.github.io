@@ -1,0 +1,121 @@
+lewis-carroll_alices-adventures-in-wonderland_john-tenniel|Alice di Negeri Ajaib|ank,fan|Alice jatuh ke lubang kelinci dan bertemu Kucing Cheshire, Pembuat Topi, dan Ratu Hati.
+lewis-carroll_through-the-looking-glass_john-tenniel|Alice di Balik Cermin|ank,fan|Alice menembus cermin dan masuk ke papan catur raksasa.
+carlo-collodi_the-adventures-of-pinocchio|Petualangan Pinokio|ank,fan|Boneka kayu nakal yang hidungnya memanjang ketika berbohong dan ingin menjadi anak sungguhan.
+j-m-barrie_peter-and-wendy|Peter Pan|ank,fan|Peter Pan mengajak Wendy dan adik-adiknya terbang ke Neverland.
+l-frank-baum_the-wonderful-wizard-of-oz|Penyihir Oz yang Menakjubkan|ank,fan|Dorothy, Orang-orangan Sawah, Manusia Kaleng, dan Singa Penakut mencari sang Penyihir.
+l-frank-baum_the-marvelous-land-of-oz|Negeri Oz yang Ajaib|ank,fan|Tip dan Jack si Kepala Labu melarikan diri dari penyihir jahat.
+l-frank-baum_ozma-of-oz|Ozma dari Oz|ank,fan|Dorothy terdampar bersama ayam yang bisa berbicara dan menghadapi Raja Nome.
+l-frank-baum_dorothy-and-the-wizard-in-oz|Dorothy dan Sang Penyihir|ank,fan|Gempa membawa Dorothy ke kota kaca di dalam bumi.
+l-frank-baum_the-road-to-oz|Jalan ke Oz|ank,fan|Dorothy menempuh jalan berliku bersama teman-teman baru yang aneh.
+l-frank-baum_the-emerald-city-of-oz|Kota Zamrud Oz|ank,fan|Raja Nome menggali terowongan untuk menyerbu Negeri Oz.
+kenneth-grahame_the-wind-in-the-willows|Angin di Pohon Dedalu|ank|Tikus Air, Tikus Tanah, Luak, dan Katak yang tergila-gila mobil.
+rudyard-kipling_the-jungle-book|Kitab Rimba|ank,pet|Mowgli dibesarkan serigala, dibimbing beruang Baloo dan macan kumbang Bagheera.
+rudyard-kipling_just-so-stories|Cerita Begitulah Asalnya|ank,cpn|Mengapa belalai gajah panjang, dan dari mana macan tutul mendapat totolnya.
+rudyard-kipling_kim|Kim|pet,asi|Anak yatim di India menjadi murid seorang lama Tibet sekaligus mata-mata.
+rudyard-kipling_captains-courageous|Kapten Pemberani|pet,ank|Anak orang kaya yang manja jatuh ke laut dan belajar bekerja di kapal nelayan.
+frances-hodgson-burnett_the-secret-garden|Taman Rahasia|ank|Mary yang pemarah menemukan taman terkunci dan mengubah seluruh rumah.
+frances-hodgson-burnett_a-little-princess|Putri Kecil|ank|Sara Crewe tetap baik hati meskipun jatuh miskin di sekolah asrama.
+frances-hodgson-burnett_little-lord-fauntleroy|Lord Fauntleroy Kecil|ank|Anak New York ternyata pewaris gelar bangsawan dan meluluhkan hati kakeknya.
+anna-sewell_black-beauty|Black Beauty|ank|Riwayat seekor kuda yang diceritakan oleh kuda itu sendiri.
+louisa-may-alcott_little-women|Gadis-Gadis March|ank,nov|Meg, Jo, Beth, dan Amy tumbuh dewasa bersama ibu mereka di masa perang.
+l-m-montgomery_anne-of-green-gables|Anne dari Green Gables|ank|Anak yatim berambut merah yang banyak bicara mengubah hidup dua bersaudara tua.
+l-m-montgomery_anne-of-avonlea|Anne dari Avonlea|ank|Anne menjadi guru desa pada usia enam belas tahun.
+l-m-montgomery_anne-of-the-island|Anne dan Masa Kuliah|ank,cin|Anne kuliah, mendapat sahabat baru, dan mengenal hatinya sendiri.
+l-m-montgomery_emily-of-new-moon|Emily dari New Moon|ank|Emily yang yatim piatu menemukan dunianya dalam menulis.
+l-m-montgomery_the-blue-castle|Puri Biru|cin,nov|Perempuan yang selalu menurut memutuskan hidup semaunya setelah mendengar kabar dari dokter.
+johanna-spyri_heidi_elisabeth-p-stork|Heidi|ank|Anak yatim tinggal bersama kakeknya di pegunungan Alpen.
+eleanor-h-porter_pollyanna|Pollyanna|ank|Gadis kecil mengajarkan permainan mencari hal yang bisa disyukuri.
+eleanor-h-porter_pollyanna-grows-up|Pollyanna Beranjak Dewasa|ank|Pollyanna membawa permainannya ke Boston dan kembali sebagai gadis muda.
+hugh-lofting_the-story-of-doctor-dolittle|Kisah Dokter Dolittle|ank|Dokter yang bisa berbicara dengan hewan berlayar ke Afrika menolong kera yang sakit.
+hugh-lofting_the-voyages-of-doctor-dolittle|Pelayaran Dokter Dolittle|ank,pet|Dolittle dan muridnya mencari ahli ilmu alam di pulau yang terapung.
+e-nesbit_the-railway-children|Anak-Anak Kereta Api|ank|Tiga bersaudara pindah ke rumah dekat rel dan menunggu ayahnya pulang.
+e-nesbit_five-children-and-it|Lima Anak dan Makhluk Pasir|ank,fan|Peri pasir yang pemarah mengabulkan satu permintaan setiap hari, dan selalu berakhir kacau.
+e-nesbit_the-phoenix-and-the-carpet|Burung Api dan Permadani|ank,fan|Permadani ajaib membawa anak-anak ke mana pun, ditemani burung api yang sombong.
+e-nesbit_the-story-of-the-amulet|Kisah Jimat|ank,fan|Jimat yang patah membawa empat bersaudara menjelajahi Mesir kuno dan Babilonia.
+e-nesbit_the-enchanted-castle|Puri Ajaib|ank,fan|Cincin yang membuat pemakainya tidak terlihat ternyata sulit dikendalikan.
+e-nesbit_the-story-of-the-treasure-seekers|Para Pencari Harta|ank|Enam bersaudara mencoba segala cara untuk mengembalikan kekayaan keluarga.
+e-nesbit_the-magic-city|Kota Ajaib|ank,fan|Kota dari balok mainan dan buku menjadi sungguhan pada malam hari.
+e-nesbit_beautiful-stories-from-shakespeare|Cerita Indah dari Shakespeare|ank,cpn|Kisah Romeo dan Juliet, Hamlet, dan lainnya yang diceritakan ulang untuk anak.
+beatrix-potter_short-fiction|Peter si Kelinci dan Teman-Teman|ank|Peter Rabbit menyelinap ke kebun Tuan McGregor, dan cerita hewan lainnya.
+aesop_fables_v-s-vernon-jones|Fabel Aesop|ank|Ratusan cerita hewan yang sangat pendek dengan pelajaran di akhirnya.
+george-macdonald_the-princess-and-the-goblin|Putri dan Jembalang|ank,fan|Putri Irene dan anak penambang Curdie melawan jembalang di bawah gunung.
+george-macdonald_the-princess-and-curdie|Putri dan Curdie|ank,fan|Curdie bisa merasakan sifat asli seseorang hanya dengan memegang tangannya.
+george-macdonald_at-the-back-of-the-north-wind|Di Balik Angin Utara|ank,fan|Anak kusir bersahabat dengan Angin Utara dan terbang bersamanya di malam hari.
+charles-kingsley_the-water-babies|Bayi-Bayi Air|ank,fan|Anak pembersih cerobong jatuh ke sungai dan menjadi makhluk air.
+selma-lagerlof_the-wonderful-adventures-of-nils_velma-swanston-howard|Petualangan Nils|ank,fan|Anak nakal dikutuk menjadi kerdil dan terbang keliling Swedia di punggung angsa.
+oscar-wilde_childrens-stories|Pangeran Bahagia dan Cerita Lain|ank,cpn|Pangeran Bahagia, Raksasa yang Egois, dan dongeng indah lainnya.
+maurice-maeterlinck_georgette-leblanc_the-blue-bird_alexander-teixeira-de-mattos|Burung Biru|ank,fan|Dua anak mencari burung biru kebahagiaan bersama cahaya, anjing, dan kucing mereka.
+mary-de-morgan_on-a-pincushion|Di Atas Bantal Jarum|ank,fan|Peniti, bros, dan jarum bergantian menceritakan dongeng.
+mary-de-morgan_the-windfairies|Peri Angin|ank,fan|Dongeng tentang peri angin yang mengajari seorang gadis menari.
+mark-twain_the-adventures-of-tom-sawyer|Petualangan Tom Sawyer|ank,pet|Tom, Huck, dan Becky di tepi Sungai Mississippi, lengkap dengan gua dan harta.
+mark-twain_the-adventures-of-huckleberry-finn|Petualangan Huckleberry Finn|pet,nov|Huck menyusuri Mississippi dengan rakit bersama Jim yang mencari kebebasan.
+mark-twain_the-prince-and-the-pauper|Pangeran dan Anak Miskin|ank,sej|Dua anak yang berwajah sama bertukar tempat, satu pangeran dan satu pengemis.
+mark-twain_a-connecticut-yankee-in-king-arthurs-court|Orang Amerika di Istana Raja Arthur|hum,sfi|Mandor pabrik terlempar ke abad keenam dan memodernkan kerajaan.
+mark-twain_puddnhead-wilson|Wilson si Kepala Puding|nov,det|Dua bayi ditukar, dan sidik jari membuka kebenarannya bertahun-tahun kemudian.
+mark-twain_roughing-it|Hidup Susah di Barat|jal,hum|Catatan jenaka tentang kereta pos, tambang perak, dan Hawaii.
+mark-twain_the-innocents-abroad|Orang Lugu di Luar Negeri|jal,hum|Rombongan turis Amerika berlayar ke Eropa dan Tanah Suci, diceritakan dengan kocak.
+mark-twain_personal-recollections-of-joan-of-arc|Kenangan tentang Jeanne d'Arc|sej,nov|Hidup Jeanne d'Arc diceritakan oleh sahabat masa kecilnya.
+joseph-jacobs_indian-fairy-tales|Dongeng India|ank,asi|Dongeng hewan dan raja dari India, termasuk yang mirip cerita kancil.
+s-m-mitra_hindu-tales-from-the-sanskrit|Kisah Hindu dari Bahasa Sanskerta|ank,asi|Cerita lama India tentang akal, kesetiaan, dan keberanian.
+ernest-thompson-seton_wild-animals-i-have-known|Hewan Liar yang Kukenal|ank,cpn|Kisah nyata serigala Lobo, gagak, kelinci, dan rubah.
+horatio-alger-jr_ragged-dick|Dick yang Compang-camping|ank|Penyemir sepatu di New York bekerja jujur dan perlahan memperbaiki hidupnya.
+gene-stratton-porter_freckles|Freckles|ank|Pemuda yatim menjaga hutan rawa dan jatuh cinta pada alamnya.
+will-james_smoky-the-cowhorse|Smoky si Kuda Koboi|ank|Kuda liar dan koboi yang menjadi sahabatnya.
+angela-brazil_a-popular-schoolgirl|Murid Kesayangan|ank|Persahabatan dan persaingan di sekolah putri Inggris.
+robert-williams-wood_how-to-tell-the-birds-from-the-flowers-and-other-woodcuts|Membedakan Burung dan Bunga|ank,hum|Sajak dan gambar lucu tentang burung dan bunga yang mirip.
+edward-lear_nonsense-books|Buku Omong Kosong|hum,ank,pui|Limerik, burung hantu dan kucing, serta puisi yang sengaja tidak masuk akal.
+rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen|Petualangan Baron Munchausen|hum,ank|Pembual terhebat menunggangi peluru meriam dan pergi ke bulan.
+a-a-milne_winnie-the-pooh|Winnie-the-Pooh|ank|Beruang kecil, Piglet, Eeyore, dan Christopher Robin di Hutan Seratus Ekar.|2027-01-01
+a-a-milne_the-house-at-pooh-corner|Rumah di Sudut Pooh|ank|Tigger datang, rumah Eeyore dibangun, dan sebuah perpisahan yang hangat.|2027-01-01
+a-a-milne_when-we-were-very-young|Ketika Kita Masih Kecil|pui,ank|Puisi anak yang riang, termasuk kemunculan pertama beruang Pooh.|2027-01-01
+jane-austen_pride-and-prejudice|Pride and Prejudice (Kesombongan dan Prasangka)|cin,nov|Elizabeth Bennet yang tajam lidah dan Tuan Darcy yang angkuh saling salah menilai.
+jane-austen_sense-and-sensibility|Sense and Sensibility (Akal dan Perasaan)|cin,nov|Dua kakak beradik, satu tenang dan satu menggebu, menghadapi patah hati.
+jane-austen_emma|Emma|cin,nov,hum|Emma gemar menjodohkan orang lain dan selalu salah membaca hati, termasuk hatinya sendiri.
+jane-austen_persuasion|Persuasi|cin,nov|Delapan tahun setelah menolak lamaran, Anne bertemu lagi dengan kapten yang dicintainya.
+jane-austen_mansfield-park|Mansfield Park|cin,nov|Fanny yang miskin tumbuh di rumah kerabat kaya dan berpegang pada pendiriannya.
+jane-austen_northanger-abbey|Northanger Abbey|cin,hum|Gadis penggemar novel horor melihat misteri di mana-mana.
+charlotte-bronte_jane-eyre|Jane Eyre|cin,nov|Guru privat yang mandiri jatuh cinta pada majikannya, yang menyembunyikan rahasia di loteng.
+charlotte-bronte_villette|Villette|nov,cin|Lucy Snowe memulai hidup baru sebagai guru di kota asing.
+charlotte-bronte_shirley|Shirley|nov|Dua sahabat perempuan di tengah kerusuhan pabrik kain.
+emily-bronte_wuthering-heights|Wuthering Heights|cin,nov|Cinta Heathcliff dan Catherine yang berubah menjadi dendam di padang berangin.
+anne-bronte_agnes-grey|Agnes Grey|nov|Pengalaman pahit seorang guru privat di rumah orang kaya.
+anne-bronte_the-tenant-of-wildfell-hall|Penyewa Wildfell Hall|nov|Perempuan misterius pindah ke rumah tua bersama putranya.
+charles-dickens_a-christmas-carol|Kidung Natal|hor,cpn|Scrooge yang kikir dikunjungi tiga arwah pada malam Natal.
+charles-dickens_oliver-twist|Oliver Twist|nov|Anak yatim jatuh ke tangan komplotan pencopet cilik di London.
+charles-dickens_david-copperfield|David Copperfield|nov|Perjalanan hidup David dari masa kecil yang berat sampai menjadi penulis.
+charles-dickens_great-expectations|Harapan Besar|nov|Pip yang miskin mendadak mendapat uang dari penyumbang rahasia.
+charles-dickens_a-tale-of-two-cities|Kisah Dua Kota|nov,sej|London dan Paris pada masa Revolusi Prancis, dan sebuah pengorbanan besar.
+charles-dickens_bleak-house|Rumah Suram|nov,det|Perkara warisan yang tidak kunjung selesai menelan hidup banyak orang.
+charles-dickens_hard-times|Masa Sulit|nov|Guru yang hanya percaya fakta melihat akibatnya pada anak-anaknya.
+charles-dickens_little-dorrit|Dorrit Kecil|nov|Gadis yang lahir di penjara utang merawat ayahnya.
+charles-dickens_dombey-and-son|Dombey dan Putra|nov|Saudagar hanya memikirkan anak lelakinya dan mengabaikan putrinya.
+charles-dickens_the-old-curiosity-shop|Toko Barang Antik|nov|Nell kecil dan kakeknya melarikan diri dari penagih utang yang kejam.
+charles-dickens_nicholas-nickleby|Nicholas Nickleby|nov,hum|Pemuda melawan paman kejam dan kepala sekolah yang bengis.
+charles-dickens_the-pickwick-papers|Catatan Klub Pickwick|hum,nov|Tuan Pickwick dan kawan-kawan berkeliling Inggris dan selalu terkena masalah.
+charles-dickens_martin-chuzzlewit|Martin Chuzzlewit|nov|Keluarga serakah berebut warisan kakek yang curiga pada semua orang.
+charles-dickens_our-mutual-friend|Sahabat Kita Bersama|nov|Mayat di Sungai Thames dan warisan dari tumpukan sampah.
+charles-dickens_barnaby-rudge|Barnaby Rudge|nov,sej|Pemuda lugu dan burung gagaknya terseret kerusuhan London tahun 1780.
+charles-dickens_the-mystery-of-edwin-drood|Misteri Edwin Drood|det,nov|Novel terakhir Dickens yang tidak pernah selesai. Siapa pelakunya?
+george-eliot_middlemarch|Middlemarch|nov|Pernikahan, cita-cita, dan gosip di sebuah kota kecil Inggris.
+george-eliot_silas-marner|Silas Marner|nov|Penenun yang kesepian kehilangan emasnya dan menemukan seorang bayi.
+george-eliot_the-mill-on-the-floss|Kincir di Sungai Floss|nov|Maggie yang cerdas dan kakaknya yang keras kepala.
+george-eliot_daniel-deronda|Daniel Deronda|nov|Pemuda mencari asal-usulnya, dan seorang perempuan menyesali pernikahannya.
+elizabeth-gaskell_north-and-south|Utara dan Selatan|cin,nov|Putri pendeta dari selatan berselisih dengan pemilik pabrik di utara, lalu saling memahami.
+elizabeth-gaskell_cranford|Cranford|hum,nov|Kota kecil yang dikuasai perempuan-perempuan sepuh yang hemat dan lucu.
+thomas-hardy_tess-of-the-durbervilles|Tess dari Keluarga d'Urberville|nov|Gadis desa menanggung akibat kesalahan orang lain.
+thomas-hardy_far-from-the-madding-crowd|Jauh dari Keramaian|cin,nov|Pemilik pertanian muda dan tiga lelaki yang mencintainya.
+thomas-hardy_the-mayor-of-casterbridge|Wali Kota Casterbridge|nov|Lelaki yang pernah menjual istrinya saat mabuk menjadi wali kota terhormat.
+thomas-hardy_the-return-of-the-native|Pulang ke Kampung|nov|Pernikahan yang salah di padang Egdon yang sunyi.
+thomas-hardy_the-woodlanders|Orang-Orang Hutan|nov,cin|Grace terbelah antara penebang pohon yang setia dan dokter yang memikat.
+anthony-trollope_the-warden|Kepala Panti|nov,hum|Pendeta yang baik hati dituduh menerima gaji terlalu besar.
+anthony-trollope_barchester-towers|Menara Barchester|nov,hum|Perebutan kekuasaan yang kocak di sekitar katedral.
+anthony-trollope_doctor-thorne|Dokter Thorne|nov,cin|Keponakan dokter yang miskin dicintai putra tuan tanah yang terlilit utang.
+anthony-trollope_the-way-we-live-now|Cara Kita Hidup Sekarang|nov|Penipu ulung mengguncang London dengan proyek kereta api palsu.
+anthony-trollope_can-you-forgive-her|Bisakah Kau Memaafkannya?|nov|Tiga perempuan memilih antara lelaki yang aman dan yang berbahaya.
+william-makepeace-thackeray_vanity-fair|Pasar Kesombongan|nov,hum|Becky Sharp yang cerdik memanjat kelas sosial dengan segala cara.
+william-makepeace-thackeray_the-luck-of-barry-lyndon|Peruntungan Barry Lyndon|nov,pet|Penjudi Irlandia menceritakan naik dan jatuhnya sendiri.
+henry-fielding_the-history-of-tom-jones-a-foundling|Riwayat Tom Jones|hum,nov|Anak temuan yang periang mengejar cintanya sampai ke London.
+fanny-burney_evelina|Evelina|cin,hum|Gadis desa menulis surat tentang kesalahannya di pergaulan London.
+oliver-goldsmith_the-vicar-of-wakefield|Pendeta dari Wakefield|nov,hum|Keluarga pendeta ditimpa kemalangan bertubi-tubi dan tetap berharap.
+laurence-sterne_the-life-and-opinions-of-tristram-shandy-gentleman|Tristram Shandy|hum|Lelaki yang ingin menceritakan hidupnya, tetapi selalu melantur.
+jerome-k-jerome_three-men-in-a-boat|Tiga Lelaki dalam Satu Perahu|hum|Tiga sahabat dan seekor anjing berlibur menyusuri Thames, dan semuanya berantakan.

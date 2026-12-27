@@ -1,0 +1,135 @@
+jules-verne_around-the-world-in-eighty-days_george-makepeace-towle|Keliling Dunia dalam 80 Hari|pet|Phileas Fogg bertaruh bisa mengelilingi dunia dalam delapan puluh hari bersama pelayannya.
+jules-verne_journey-to-the-center-of-the-earth_f-a-malleson|Perjalanan ke Pusat Bumi|pet,sfi|Profesor dan keponakannya turun lewat kawah gunung api di Islandia menuju perut bumi.
+jules-verne_the-mysterious-island_stephen-w-white|Pulau Misterius|pet,sfi|Lima orang terdampar dari balon udara dan membangun hidup baru di pulau yang seolah dijaga seseorang.
+jules-verne_five-weeks-in-a-balloon_william-lackland|Lima Minggu dalam Balon|pet|Tiga orang melintasi Afrika dengan balon udara.
+jules-verne_from-the-earth-to-the-moon_louis-mercier|Dari Bumi ke Bulan|sfi|Perkumpulan pembuat meriam bertekad menembakkan manusia ke bulan.
+jules-verne_round-the-moon_louis-mercier|Mengitari Bulan|sfi|Lanjutan Dari Bumi ke Bulan: tiga penumpang meriam melayang mengelilingi bulan.
+jules-verne_michael-strogoff_w-h-g-kingston|Michael Strogoff, Kurir Tsar|pet|Seorang kurir harus melintasi Siberia yang dikepung musuh untuk menyampaikan surat rahasia.
+jules-verne_in-search-of-the-castaways_j-b-lippincott-co|Anak-Anak Kapten Grant|pet|Pesan dalam botol membawa dua anak mencari ayahnya sampai ke Amerika Selatan dan Australia.
+jules-verne_dick-sands-the-boy-captain_ellen-e-frewer|Dick Sand, Kapten Lima Belas Tahun|pet,ank|Anak lima belas tahun terpaksa memimpin kapal setelah seluruh awaknya hilang.
+jules-verne_an-antarctic-mystery_frances-cashel-hoey|Misteri Antartika|pet|Kapal Halbrane berlayar ke kutub selatan mencari penyintas kisah Arthur Gordon Pym.
+jules-verne_the-adventures-of-captain-hatteras_james-r-osgood-and-company|Kapten Hatteras|pet|Kapten yang terobsesi menjadi orang pertama di Kutub Utara.
+jules-verne_robur-the-conqueror_sampson-low-marston-searle-rivington|Robur Sang Penakluk|sfi,pet|Insinyur misterius menculik pencinta balon udara dengan kapal terbangnya.
+h-g-wells_the-time-machine|Mesin Waktu|sfi|Seorang penemu pergi ke tahun 802.701 dan melihat apa jadinya manusia.
+h-g-wells_the-war-of-the-worlds|Perang Antarplanet|sfi|Makhluk Mars mendarat di Inggris dengan mesin berkaki tiga dan sinar panas.
+h-g-wells_the-invisible-man|Manusia Tak Terlihat|sfi,hor|Ilmuwan berhasil membuat tubuhnya tidak terlihat, lalu kehilangan kendali.
+h-g-wells_the-island-of-doctor-moreau|Pulau Doktor Moreau|sfi,hor|Korban kapal karam terdampar di pulau tempat hewan dipaksa menjadi manusia.
+h-g-wells_the-first-men-in-the-moon|Manusia Pertama di Bulan|sfi|Dua orang terbang ke bulan dan bertemu masyarakat serangga di bawah permukaannya.
+h-g-wells_the-food-of-the-gods|Makanan Para Dewa|sfi|Makanan ajaib membuat ayam, tikus, dan anak-anak tumbuh menjadi raksasa.
+h-g-wells_in-the-days-of-the-comet|Hari-Hari Komet|sfi|Ekor komet menyentuh bumi dan mengubah hati seluruh manusia.
+h-g-wells_the-world-set-free|Dunia yang Dibebaskan|sfi|Ditulis sebelum Perang Dunia I, novel ini sudah membayangkan bom atom.
+h-g-wells_short-fiction|Kumpulan Cerita H. G. Wells|sfi,cpn|Kisah pendek tentang penemuan aneh, negeri orang buta, dan toko ajaib.
+h-g-wells_kipps|Kipps|nov,hum|Pegawai toko kain mendadak kaya dan belajar menjadi orang terhormat.
+h-g-wells_the-wheels-of-chance|Roda Peruntungan|hum|Liburan bersepeda seorang pegawai toko berubah menjadi petualangan menolong seorang gadis.
+h-g-wells_tono-bungay|Tono-Bungay|nov,hum|Paman dan keponakan menjadi kaya karena obat yang sebenarnya tidak berkhasiat.
+edgar-rice-burroughs_tarzan-of-the-apes|Tarzan, Anak Kera|pet|Bayi bangsawan Inggris dibesarkan kera di hutan Afrika.
+edgar-rice-burroughs_the-return-of-tarzan|Kembalinya Tarzan|pet|Tarzan mencoba hidup di Paris, tetapi hutan memanggilnya pulang.
+edgar-rice-burroughs_the-beasts-of-tarzan|Binatang-Binatang Tarzan|pet|Tarzan mengejar penculik anaknya bersama kera besar dan seekor macan.
+edgar-rice-burroughs_the-son-of-tarzan|Putra Tarzan|pet|Jack, anak Tarzan, melarikan diri ke Afrika dan menemukan darah rimba dalam dirinya.
+edgar-rice-burroughs_jungle-tales-of-tarzan|Kisah Rimba Tarzan|pet,cpn|Dua belas cerita masa muda Tarzan di tengah kawanan kera.
+edgar-rice-burroughs_a-princess-of-mars|Putri Mars|sfi,pet|Bekas tentara terlempar ke Mars dan jatuh cinta pada putri Dejah Thoris.
+edgar-rice-burroughs_the-gods-of-mars|Dewa-Dewa Mars|sfi,pet|John Carter kembali ke Mars dan membongkar kebohongan para dewa.
+edgar-rice-burroughs_the-warlord-of-mars|Panglima Perang Mars|sfi,pet|John Carter mengejar penculik istrinya sampai ke kutub utara Mars.
+edgar-rice-burroughs_the-chessmen-of-mars|Catur Hidup di Mars|sfi,pet|Putri John Carter terjebak di kota yang bermain catur dengan manusia sungguhan.
+edgar-rice-burroughs_at-the-earths-core|Di Inti Bumi|sfi,pet|Mesin bor raksasa menembus kerak bumi dan sampai ke dunia purba Pellucidar.
+edgar-rice-burroughs_the-land-that-time-forgot|Negeri yang Dilupakan Waktu|sfi,pet|Kapal selam tersesat ke pulau tempat dinosaurus belum punah.
+edgar-rice-burroughs_pirates-of-venus|Bajak Laut Venus|sfi,pet|Roket yang menuju Mars malah mendarat di Venus.
+robert-louis-stevenson_treasure-island|Pulau Harta Karun|pet,ank|Jim Hawkins, peta harta, dan Long John Silver si koki berkaki satu.
+robert-louis-stevenson_kidnapped|Diculik|pet,ank|David Balfour dijual pamannya ke kapal, lalu melarikan diri melintasi pegunungan Skotlandia.
+robert-louis-stevenson_catriona|Catriona|pet,cin|Lanjutan Diculik: David mencari keadilan dan menemukan cinta.
+robert-louis-stevenson_the-black-arrow|Panah Hitam|pet,sej|Pemuda mencari pembunuh ayahnya di tengah Perang Mawar.
+robert-louis-stevenson_the-master-of-ballantrae|Tuan Ballantrae|pet|Dua bersaudara bermusuhan seumur hidup karena warisan dan cinta.
+alexandre-dumas_the-three-musketeers_william-robson|Tiga Musketir|pet,sej|D'Artagnan bersahabat dengan Athos, Porthos, dan Aramis. Satu untuk semua, semua untuk satu.
+alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall|Pangeran Monte Cristo|pet|Pelaut yang dipenjara tanpa salah melarikan diri, menjadi kaya, dan membalas satu per satu.
+alexandre-dumas_twenty-years-after_estes-and-lauriat|Dua Puluh Tahun Kemudian|pet,sej|Keempat musketir bertemu lagi, kali ini di pihak yang berbeda.
+alexandre-dumas_the-vicomte-de-bragelonne_george-routledge-and-co|Viscount de Bragelonne|pet,sej|Akhir kisah para musketir, termasuk rahasia lelaki bertopeng besi.
+alexandre-dumas_the-black-tulip_p-f-collier-and-son|Tulip Hitam|cin,sej|Penanam bunga dipenjara, dan putri sipir membantunya menumbuhkan tulip hitam pertama.
+daniel-defoe_the-life-and-adventures-of-robinson-crusoe|Robinson Crusoe|pet|Pelaut terdampar sendirian dan membangun hidup di pulau selama dua puluh delapan tahun.
+jonathan-swift_gullivers-travels|Perjalanan Gulliver|pet,hum|Gulliver singgah di negeri orang kerdil, raksasa, pulau terbang, dan kuda yang bijaksana.
+h-rider-haggard_king-solomons-mines|Tambang Raja Sulaiman|pet|Allan Quatermain memimpin pencarian orang hilang dan harta karun di pedalaman Afrika.
+h-rider-haggard_she|Dia, Ratu Abadi|pet,fan|Penjelajah menemukan ratu berumur dua ribu tahun yang masih muda dan sangat berkuasa.
+h-rider-haggard_allan-quatermain|Allan Quatermain|pet|Perjalanan terakhir Quatermain menuju kerajaan yang belum pernah dikenal.
+h-rider-haggard_when-the-world-shook|Ketika Dunia Berguncang|sfi,pet|Tiga sahabat membangunkan raja kuno yang tertidur seperempat juta tahun.
+h-rider-haggard_cleopatra|Cleopatra|sej,pet|Pewaris terakhir firaun ditugaskan menjatuhkan Cleopatra, tetapi jatuh hati padanya.
+jack-london_the-call-of-the-wild|Panggilan Alam Liar|pet|Buck, anjing rumahan, diculik menjadi anjing penarik kereta salju di Alaska.
+jack-london_white-fang|White Fang|pet|Anak serigala belajar tentang manusia, kejam dan baik, di musim dingin utara.
+jack-london_the-sea-wolf|Serigala Laut|pet|Penulis yang terpelajar diselamatkan kapal yang dipimpin kapten bengis dan cerdas.
+jack-london_the-son-of-the-wolf|Putra Serigala|cpn,pet|Cerita pemburu emas dan penduduk asli di Klondike.
+jack-london_lost-face|Kehilangan Muka|cpn,pet|Tujuh cerita dari utara, termasuk Menyalakan Api yang terkenal.
+jack-london_before-adam|Sebelum Adam|sfi|Seorang lelaki bermimpi menjadi manusia purba di hutan ribuan tahun lalu.
+jack-london_the-iron-heel|Tumit Besi|sfi|Novel tentang masa depan ketika segelintir orang kaya menguasai negara.
+herman-melville_moby-dick|Moby-Dick|pet,nov|Kapten Ahab memburu paus putih yang telah mengambil kakinya.
+herman-melville_typee|Typee|jal,pet|Dua pelaut kabur dari kapal dan hidup di lembah sebuah suku di Pasifik.
+herman-melville_short-fiction|Bartleby dan Cerita Lain|cpn|Termasuk Bartleby, juru tulis yang selalu menjawab lebih baik tidak.
+james-fenimore-cooper_the-last-of-the-mohicans|Mohican Terakhir|pet,sej|Dua putri kolonel melintasi hutan perang ditemani pengintai dan dua orang Mohican.
+rafael-sabatini_captain-blood|Kapten Blood|pet|Dokter yang dijual sebagai budak menjadi bajak laut paling ditakuti di Karibia.
+rafael-sabatini_scaramouche|Scaramouche|pet,sej|Pengacara muda bersembunyi sebagai badut panggung menjelang Revolusi Prancis.
+rafael-sabatini_the-sea-hawk|Elang Laut|pet|Bangsawan Inggris dikhianati saudaranya dan menjadi kapten armada Aljir.
+john-buchan_the-thirty-nine-steps|Tiga Puluh Sembilan Anak Tangga|pet,det|Richard Hannay diburu polisi dan mata-mata sekaligus di pedalaman Skotlandia.
+john-buchan_greenmantle|Greenmantle|pet,sej|Hannay menyusup ke Jerman dan Turki pada masa perang untuk menggagalkan rencana rahasia.
+john-buchan_mr-standfast|Tuan Standfast|pet|Hannay memburu mata-mata yang bersembunyi di antara orang-orang baik.
+john-buchan_the-three-hostages|Tiga Sandera|pet,det|Tiga anak muda diculik, dan petunjuknya hanya sebuah sajak.
+john-buchan_huntingtower|Huntingtower|pet|Pensiunan pedagang bahan makanan menolong putri Rusia bersama anak-anak jalanan Glasgow.
+baroness-orczy_the-scarlet-pimpernel|Pimpernel Merah|pet,cin|Bangsawan yang pura-pura bodoh diam-diam menyelamatkan orang dari pisau guillotine.
+baroness-orczy_the-elusive-pimpernel|Pimpernel yang Licin|pet|Musuh lama memasang jebakan untuk menangkap Pimpernel Merah.
+baroness-orczy_el-dorado|El Dorado|pet,sej|Pimpernel Merah berusaha membebaskan putra raja Prancis dari penjara.
+anthony-hope_the-prisoner-of-zenda|Tawanan Zenda|pet,cin|Turis Inggris yang mirip raja terpaksa menggantikannya di hari penobatan.
+a-e-w-mason_the-four-feathers|Empat Helai Bulu|pet,sej|Perwira yang dituduh pengecut pergi ke Sudan untuk membuktikan keberaniannya.
+erskine-childers_the-riddle-of-the-sands|Teka-teki Pasir Pantai|pet|Dua sahabat berlayar di pantai Jerman dan menemukan rencana penyerbuan.
+r-m-ballantyne_the-coral-island|Pulau Karang|pet,ank|Tiga anak terdampar di pulau Pasifik dan belajar bertahan hidup.
+johann-david-wyss_the-swiss-family-robinson_mary-jane-godwin_william-godwin|Keluarga Robinson dari Swiss|pet,ank|Satu keluarga terdampar dan membangun rumah pohon di pulau tak berpenghuni.
+john-meade-falkner_moonfleet|Moonfleet|pet,ank|Anak lima belas tahun terlibat penyelundup dan berlian terkutuk.
+walter-scott_ivanhoe|Ivanhoe|pet,sej|Kesatria Saxon, Robin Hood, dan Raja Richard di tengah perebutan kekuasaan.
+r-d-blackmore_lorna-doone|Lorna Doone|cin,pet|Petani muda jatuh cinta pada gadis dari keluarga perampok yang membunuh ayahnya.
+owen-wister_the-virginian|Si Orang Virginia|pet|Koboi pendiam yang jujur, dan awal mula semua cerita koboi.
+zane-grey_riders-of-the-purple-sage|Penunggang Padang Ungu|pet|Pemilik peternakan yang tertindas ditolong penembak yang menyimpan duka.
+zane-grey_betty-zane|Betty Zane|pet,sej|Gadis perbatasan yang berani di masa perang kemerdekaan Amerika.
+h-c-mcneile_bulldog-drummond|Bulldog Drummond|pet,det|Bekas tentara yang bosan memasang iklan mencari petualangan, dan mendapatkannya.
+j-storer-clouston_the-spy-in-black|Mata-Mata Berjubah Hitam|pet|Awak kapal selam menyusup ke pulau pangkalan laut musuh.
+g-a-henty_beric-the-briton|Beric Orang Briton|pet,sej|Pemuda Briton melawan Romawi, lalu menjadi gladiator.
+stephen-crane_the-red-badge-of-courage|Lencana Merah Keberanian|nov,sej|Prajurit muda berhadapan dengan rasa takutnya sendiri di perang saudara.
+henryk-sienkiewicz_with-fire-and-sword_jeremiah-curtin|Dengan Api dan Pedang|pet,sej|Kisah cinta dan perang di padang Ukraina abad ke-17.
+edward-bellamy_looking-backward|Menengok ke Belakang|sfi|Lelaki tertidur pada 1887 dan bangun pada tahun 2000.
+edwin-a-abbott_flatland|Negeri Datar|sfi,ilm|Seorang Persegi di dunia dua dimensi bertemu Bola dan belajar tentang ruang.
+edward-bulwer-lytton_the-coming-race|Bangsa yang Akan Datang|sfi|Insinyur jatuh ke dunia bawah tanah yang dihuni bangsa berkekuatan ajaib.
+samuel-butler_erewhon|Erewhon|sfi,hum|Negeri terbalik tempat orang sakit dihukum dan mesin dilarang.
+david-lindsay_a-voyage-to-arcturus|Perjalanan ke Arcturus|sfi,fan|Perjalanan ke planet lain yang berubah menjadi pencarian arti hidup.
+olaf-stapledon_last-and-first-men|Manusia Terakhir dan Pertama|sfi|Sejarah umat manusia selama dua miliar tahun ke depan.
+philip-francis-nowlan_armageddon-2419-a-d|Armageddon 2419|sfi,pet|Tentara tertidur lima abad dan bangun di Amerika yang dijajah. Asal mula Buck Rogers.
+stanley-g-weinbaum_short-fiction|Kumpulan Cerita Weinbaum|sfi,cpn|Termasuk Pengembaraan di Mars, dengan makhluk asing yang benar-benar terasa asing.
+camille-flammarion_omega_j-b-walker|Omega: Hari-Hari Terakhir Dunia|sfi|Ahli astronomi Prancis membayangkan komet dan akhir bumi.
+thea-von-harbou_metropolis_the-readers-library|Metropolis|sfi|Kota mesin yang terbelah antara penguasa di atas dan pekerja di bawah.
+m-p-shiel_the-purple-cloud|Awan Ungu|sfi|Awan beracun memusnahkan manusia, dan satu orang tersisa.
+james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder|Naskah Aneh dalam Tabung Tembaga|sfi,pet|Naskah yang terapung di laut menceritakan negeri tersembunyi di Antartika.
+charlotte-perkins-gilman_herland|Negeri Perempuan|sfi|Tiga lelaki menemukan negeri damai yang hanya dihuni perempuan.
+richard-jefferies_after-london|Setelah London|sfi|Inggris kembali menjadi hutan setelah bencana, dan manusia hidup seperti abad pertengahan.
+jane-c-loudon_the-mummy|Sang Mumi|sfi|Mumi firaun dihidupkan kembali pada tahun 2126.
+cicely-hamilton_theodore-savage|Theodore Savage|sfi|Pegawai biasa berusaha bertahan hidup setelah perang menghancurkan peradaban.
+j-j-connington_nordenholts-million|Sejuta Orang Nordenholt|sfi|Bakteri merusak seluruh tanaman di dunia, dan seorang hartawan memilih siapa yang selamat.
+c-j-cutcliffe-hyne_the-lost-continent|Benua yang Hilang|fan,pet|Prajurit pendeta terakhir Atlantis menghadapi ratu yang haus kuasa.
+a-merritt_the-moon-pool|Kolam Bulan|fan,sfi|Cahaya misterius di reruntuhan Pasifik menculik orang ke dunia bawah.
+robert-e-howard_conan-stories|Kisah Conan|fan,pet|Conan si orang barbar, pencuri, tentara bayaran, dan akhirnya raja.
+e-r-eddison_the-worm-ouroboros|Ular Ouroboros|fan|Perang besar antara Demonland dan Witchland dengan bahasa seperti epos lama.
+george-macdonald_phantastes|Phantastes|fan|Pemuda bangun tidur dan mendapati kamarnya berubah menjadi negeri peri.
+george-macdonald_lilith|Lilith|fan|Pemilik perpustakaan tua mengikuti seekor gagak ke dunia lain.
+william-morris_the-wood-beyond-the-world|Hutan di Ujung Dunia|fan,cin|Pelaut muda mengikuti bayangan tiga sosok ke hutan ajaib.
+william-morris_the-well-at-the-worlds-end|Sumur di Ujung Dunia|fan,pet|Pangeran bungsu mencari sumur yang airnya memberi umur panjang.
+william-morris_news-from-nowhere|Kabar dari Entah di Mana|sfi|Seorang lelaki bangun di Inggris masa depan yang hidup tenteram tanpa uang.
+ernest-bramah_kai-lungs-golden-hours|Jam-Jam Emas Kai Lung|fan,hum|Tukang cerita yang ditangkap menunda hukumannya dengan terus bercerita.
+thomas-malory_le-morte-darthur|Kematian Raja Arthur|fan,pet|Kisah lengkap Raja Arthur, Merlin, Lancelot, dan kesatria Meja Bundar.
+thomas-bulfinch_bulfinchs-mythology|Mitologi Bulfinch|fan|Mitos Yunani dan Romawi, Raja Arthur, dan Karel Agung dalam satu buku.
+ovid_metamorphoses_various-translators|Metamorfosis|pui,fan|Kisah dewa dan manusia yang berubah menjadi pohon, burung, dan bintang.
+elias-lonnrot_the-kalevala_john-martin-crawford|Kalevala|pui,fan|Epos Finlandia tentang penyanyi sakti, pandai besi, dan kincir ajaib Sampo.
+anonymous_beowulf_john-lesslie-hall|Beowulf|pui,fan|Pahlawan melawan raksasa Grendel, ibunya, dan seekor naga.
+apollonius-of-rhodes_the-argonautica_arthur-s-way|Argonautika|pui,fan|Jason dan awak kapal Argo mencari bulu domba emas.
+james-stephens_irish-fairy-tales|Dongeng Peri Irlandia|fan,cpn|Sepuluh kisah pahlawan Fionn dan negeri peri.
+james-stephens_the-crock-of-gold|Periuk Emas|fan,hum|Filsuf, peri kerdil, dan dewa Pan dalam dongeng Irlandia yang jenaka.
+herminie-templeton-kavanagh_darby-ogill-and-the-good-people|Darby O'Gill dan Bangsa Peri|fan,hum|Petani Irlandia yang cerdik bersahabat dengan raja peri.
+a-n-afanasyev_russian-folktales_leonard-a-magnus|Dongeng Rakyat Rusia|fan,cpn|Baba Yaga, burung api, dan pangeran bungsu yang selalu beruntung.
+jacob-grimm_wilhelm-grimm_household-tales_margaret-hunt|Dongeng Grimm|ank,fan|Lebih dari dua ratus dongeng asli yang dikumpulkan Grimm bersaudara.
+george-grey_polynesian-mythology|Mitologi Polinesia|fan|Legenda Maori tentang Maui, langit dan bumi, serta perahu besar.
+frank-hamilton-cushing_zuni-folktales|Dongeng Suku Zuni|fan|Cerita rakyat suku Zuni di barat daya Amerika.
+e-pauline-johnson_legends-of-vancouver|Legenda Vancouver|fan|Legenda penduduk asli tentang gunung, batu, dan teluk di Kanada.
+zitkala-sa_old-indian-legends|Legenda Indian Lama|fan,ank|Cerita Iktomi si laba-laba licik dari suku Sioux.
+marie-de-france_lais_eugene-mason|Lais Marie de France|cin,fan|Kisah cinta kesatria dan peri dari abad ke-12.
+pauline-e-hopkins_of-one-blood|Satu Darah|fan,nov|Mahasiswa kedokteran menemukan kerajaan tersembunyi di Etiopia.
