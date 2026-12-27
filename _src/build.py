@@ -201,6 +201,10 @@ KUNCI = {
     'suratku': {
         'surat-izin-tidak-masuk-kerja/': 'sakit absen cuti', 'surat-izin-sekolah/': 'sakit anak murid siswa', 'surat-pengunduran-diri/': 'resign keluar kerja', 'surat-kuasa/': 'bpkb bank pengambilan ijazah',
         'surat-keterangan/': 'domisili usaha paklaring', 'kuitansi/': 'kwitansi bukti pembayaran invoice tagihan', 'nota/': 'bon toko invoice tagihan faktur', 'notula-rapat/': 'notulen risalah', 'daftar-hadir/': 'absen absensi presensi',
+        'surat-pengantar-rt/': 'rw kelurahan skck kk ktp nikah domisili sktm', 'surat-keterangan-usaha/': 'sku kur bank umkm warung desa', 'surat-keterangan-penghasilan/': 'gaji orang tua kip kuliah ukt beasiswa', 'surat-izin-keramaian/': 'polsek polisi hajatan pesta resepsi konser',
+        'surat-peringatan/': 'sp teguran karyawan siswa hrd', 'surat-rekomendasi/': 'recommendation letter lpdp dosen atasan', 'surat-perintah-lembur/': 'spl overtime karyawan', 'surat-keputusan/': 'sk panitia pengurus kepala sekolah menimbang mengingat', 'berita-acara/': 'ba kejadian rapat musyawarah ujian pemusnahan',
+        'surat-edaran/': 'pengumuman pemberitahuan libur', 'surat-balasan/': 'magang pkl penelitian jawaban', 'surat-pengantar/': 'dokumen berkas kiriman', 'surat-permohonan-magang/': 'pkl prakerin kerja praktik kp', 'surat-izin-penelitian/': 'skripsi observasi riset kampus',
+        'surat-panggilan-orang-tua/': 'wali murid siswa bk', 'surat-pindah-sekolah/': 'mutasi siswa sd smp sma', 'surat-dispensasi/': 'lomba siswa izin', 'surat-somasi/': 'teguran tagih utang wanprestasi hukum', 'tanda-terima/': 'bukti serah terima barang dokumen',
         'surat-permohonan-cuti/': 'melahirkan tahunan', 'terbilang/': 'angka huruf rupiah', 'kalender-2027/': 'cetak pdf dinding libur',
     },
     'siapcpns': {
