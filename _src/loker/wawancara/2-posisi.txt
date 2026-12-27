@@ -1,0 +1,1059 @@
+== admin | Administrasi | staf admin, tata usaha, dan operator data
+I: Untuk posisi administrasi, pewawancara mencari orang yang teliti, rapi, dan bisa dipercaya memegang data. Biasanya ada tes komputer singkat setelah wawancara.
+U: Tes Excel, umumnya SUM, IF, VLOOKUP, dan membuat tabel ringkas. Latih dengan [daftar rumus Excel](alatku:rumus-excel) ; Tes mengetik 5 sampai 10 menit. Latih dengan [tes input data](psikotesku:tes-input-data) ; Tes ketelitian, misalnya mencari dua data yang berbeda. Latih dengan [tes ketelitian](psikotesku:tes-ketelitian)
+B: Contoh surat atau tabel yang pernah kamu buat, tanpa data rahasia ; Nama program yang kamu kuasai dan seberapa jauh ; Fotokopi ijazah dan transkrip
+Y: Program atau sistem apa yang dipakai di bagian ini? ; Dokumen apa yang paling banyak dikerjakan setiap hari? ; Siapa yang akan saya bantu secara langsung?
+T: Program komputer apa yang Anda kuasai, dan sejauh mana?
+N: Kejujuran soal kemampuan, karena sering langsung dites.
+C: Sebut programnya beserta hal yang bisa kamu lakukan dengannya.
+J: Excel saya pakai setiap hari untuk rekap dengan SUMIF, VLOOKUP, dan pivot table. Word untuk surat dan daftar isi otomatis. PowerPoint saya bisa membuat paparan sederhana.
+H: "Semua bisa." Beberapa menit kemudian mungkin kamu diminta membuktikannya.
+
+T: Bagaimana Anda menata dokumen supaya mudah dicari?
+N: Kebiasaan kerja yang bisa diikuti orang lain.
+C: Jelaskan aturan penamaan, pengelompokan, dan cadangannya.
+J: Berkas saya beri nama dengan urutan tanggal, jenis, lalu nama pihaknya, misalnya 2026-12-05_Kontrak_CV-Maju. Dokumen kertas saya kelompokkan per bulan dengan daftar isi di depan map. Salinannya disimpan juga di folder bersama.
+H: Cara yang hanya kamu sendiri yang paham.
+
+T: Beberapa orang meminta bantuan Anda bersamaan. Mana yang didahulukan?
+N: Kemampuan mengatur prioritas.
+C: Tanyakan tenggat dan dampaknya, urutkan, lalu beri tahu semua pihak.
+J: Saya tanya kapan masing-masing dibutuhkan dan siapa yang menunggu. Surat untuk pelanggan yang dikirim siang ini saya dahulukan, rekap untuk rapat besok menyusul. Semuanya saya beri tahu perkiraan jamnya.
+H: Mendahulukan yang paling keras memintanya.
+
+T: Bagaimana Anda memastikan data yang Anda masukkan tidak salah?
+N: Ketelitian yang punya cara, bukan sekadar "saya teliti".
+C: Sebut cara memeriksa: menghitung ulang, mencocokkan jumlah, atau memberi batas isian.
+J: Setelah memasukkan data, saya cocokkan jumlah barisnya dan totalnya dengan dokumen asli. Untuk kolom yang sering salah, seperti tanggal, saya pasang validasi supaya isian yang keliru langsung ditolak.
+H: Mengandalkan membaca ulang dengan mata saja.
+
+T: Rumus Excel apa yang paling sering Anda pakai?
+N: Pengalaman nyata.
+C: Sebut dua atau tiga rumus dan untuk apa kamu memakainya.
+J: SUMIF untuk menjumlah penjualan per cabang dan VLOOKUP untuk mengambil harga dari daftar barang. Belakangan saya memakai XLOOKUP karena tidak bingung urutan kolom.
+H: Menghafal nama rumus tanpa tahu gunanya.
+
+T: Bagaimana Anda menangani dokumen yang rahasia?
+N: Dapat dipercaya.
+C: Sebut kebiasaan nyata: tidak dibiarkan terbuka, tidak dikirim lewat akun pribadi, hanya untuk yang berhak.
+J: Dokumen gaji saya simpan di map terkunci dan filenya memakai kata sandi. Kalau ada yang meminta, saya pastikan dulu ke atasan. Layar saya kunci setiap kali meninggalkan meja.
+H: Bercerita tentang isi dokumen rahasia dari kantor lama.
+
+T: Bagaimana Anda membuat notulen rapat?
+N: Kemampuan menangkap inti dan menulis rapi.
+C: Tekankan keputusan, siapa yang mengerjakan, dan tenggatnya.
+J: Sebelum rapat saya siapkan kerangka dari agendanya. Selama rapat saya catat keputusan, penanggung jawab, dan tenggat, bukan semua ucapan. Notulennya saya kirim di hari yang sama supaya yang keliru bisa cepat dibetulkan.
+H: Menyalin semua percakapan kata demi kata.
+
+T: Atasan meminta data yang belum lengkap, padahal rapat sebentar lagi. Apa yang Anda lakukan?
+N: Ketenangan dan kejujuran.
+C: Berikan yang ada, tandai yang belum, dan sebut kapan lengkapnya.
+J: Saya serahkan data yang sudah pasti dan beri tanda pada dua cabang yang belum mengirim. Saya telepon cabang itu saat itu juga. Kalau belum masuk sampai rapat mulai, atasan sudah tahu bagian mana yang masih sementara.
+H: Mengisi angka perkiraan tanpa memberi tahu.
+
+== kasir | Kasir dan pramuniaga | toko, minimarket, dan supermarket
+I: Pewawancara ingin tahu apakah kamu jujur memegang uang, sabar menghadapi pembeli, dan kuat berdiri lama. Jawab dengan contoh sederhana dari keseharian.
+U: Tes hitung cepat, misalnya kembalian dan diskon. Latih dengan [hitungan cepat](psikotesku:hitungan-cepat) ; Simulasi melayani pembeli yang mengeluh ; Tes ketelitian angka. Latih dengan [tes ketelitian](psikotesku:tes-ketelitian)
+B: Pakaian rapi dan sepatu yang nyaman untuk berdiri ; Contoh pengalaman memegang uang, termasuk kas kegiatan atau warung keluarga ; Kepastian soal shift dan transportasi pulang malam
+Y: Bagaimana pembagian shiftnya dalam seminggu? ; Bagaimana aturan toko bila ada selisih kas? ; Berapa lama masa pelatihan untuk kasir baru?
+T: Uang di laci kurang dari catatan saat tutup shift. Apa yang Anda lakukan?
+N: Kejujuran. Ini pertanyaan paling penting untuk kasir.
+C: Hitung ulang, periksa transaksi, lalu laporkan apa adanya.
+J: Saya hitung ulang uangnya, lalu saya periksa transaksi batal dan pembayaran nontunai yang mungkin salah tekan. Kalau tetap kurang, saya laporkan ke kepala toko hari itu juga beserta catatannya.
+H: Menambalnya diam-diam dengan uang sendiri, atau menunggu sampai ada yang bertanya.
+
+T: Bagaimana Anda melayani antrean yang panjang?
+N: Cepat tanpa salah, dan tetap ramah.
+C: Sebut cara mempercepat: menyapa, meminta bantuan kasir lain, dan fokus satu pembeli.
+J: Saya sapa pembeli di belakang supaya mereka tahu akan dilayani, lalu saya minta rekan membuka kasir kedua. Pembeli di depan tetap saya layani sampai selesai, karena salah hitung justru membuat antrean makin lama.
+H: Melayani beberapa orang sekaligus sampai tertukar.
+
+T: Pembeli protes karena harga di rak berbeda dengan harga di kasir. Apa jawaban Anda?
+N: Sikap saat toko mungkin salah.
+C: Minta maaf, periksa raknya, ikuti aturan toko, lalu perbaiki labelnya.
+J: Saya minta maaf dan meminta rekan memeriksa label di rak. Kalau memang labelnya belum diganti, saya tanyakan ke kepala toko supaya pembeli mendapat harga yang tertulis, lalu labelnya langsung kami ganti.
+H: "Memang harganya segitu, Bu."
+
+T: Bagaimana cara Anda mengenali uang palsu?
+N: Pengetahuan dasar kasir.
+C: Sebut cara dilihat, diraba, dan diterawang, lalu apa yang kamu lakukan bila ragu.
+J: Saya lihat warnanya yang jelas dan benang pengamannya, saya raba bagian angka yang terasa kasar, lalu saya terawang untuk melihat gambar pahlawan dan logo BI yang saling mengisi. Kalau ragu, saya minta uang lain dengan sopan dan memanggil atasan.
+H: Menuduh pembeli di depan orang banyak.
+
+T: Bagaimana Anda menawarkan produk promo tanpa membuat pembeli risih?
+N: Kemampuan menjual dengan wajar.
+C: Tawarkan yang berkaitan dengan belanjaannya, satu kali, singkat.
+J: Kalau pembeli membawa kopi, saya bilang gulanya sedang promo dua lebih hemat. Sekali saja. Kalau tidak mau, saya ucapkan terima kasih dan lanjut melayani.
+H: Menawarkan hal yang sama berulang kali.
+
+T: Apa yang Anda lakukan bila melihat orang mengambil barang tanpa membayar?
+N: Ketenangan dan patuh aturan.
+C: Utamakan keselamatan. Dekati dengan sapaan, lapor atasan atau satpam, jangan bertindak sendiri.
+J: Saya dekati dan saya sapa, misalnya menanyakan apakah ada yang bisa dibantu. Sering kali itu sudah cukup. Kalau tetap dibawa keluar, saya beri tahu satpam dan kepala toko, tidak mengejar sendiri.
+H: Berteriak atau menggeledah orang.
+
+T: Apakah Anda siap berdiri lama dan bekerja dengan jadwal shift?
+N: Kesiapan fisik dan jadwal.
+C: Jawab jujur, sebut pengalaman atau cara menyiapkan diri.
+J: Siap. Saat membantu di bazar saya berdiri dari pagi sampai sore. Untuk shift malam, saya sudah punya kendaraan sendiri sehingga pulangnya aman.
+H: Menyanggupi, padahal ada jadwal lain yang bertabrakan.
+
+T: Pembayaran nontunai gagal, tetapi saldo pembeli terpotong. Apa yang Anda lakukan?
+N: Ketelitian menangani transaksi digital.
+C: Periksa status di sistem toko, simpan bukti, jelaskan langkah pengembaliannya.
+J: Saya periksa dulu apakah pembayarannya masuk di sistem kami. Kalau belum, saya catat waktu dan nomor transaksinya, saya beri tahu pembeli bahwa dana yang gagal diproses oleh bank atau dompet digitalnya, dan saya beri nomor toko untuk dihubungi.
+H: Menyuruh pembeli membayar lagi tanpa memeriksa.
+
+== cs | Layanan pelanggan | customer service, call center, dan resepsionis
+I: Untuk layanan pelanggan, cara kamu berbicara selama wawancara sudah menjadi tesnya. Bicara pelan, jelas, dan jangan memotong.
+U: Bermain peran menghadapi pelanggan marah ; Tes mengetik sambil mendengarkan ; Tes menulis balasan pesan yang sopan dan jelas
+B: Satu cerita keluhan yang berhasil kamu selesaikan ; Contoh balasan pesan yang sopan ; Pengetahuan dasar tentang produk perusahaan
+Y: Keluhan apa yang paling sering masuk? ; Apa ukuran keberhasilan untuk tim ini? ; Kapan sebuah keluhan harus diteruskan ke bagian lain?
+T: Menurut Anda, layanan pelanggan yang baik itu seperti apa?
+N: Cara pandangmu tentang pelanggan.
+C: Pakai contoh pengalamanmu sendiri sebagai pelanggan.
+J: Masalahnya selesai dan pelanggan tahu apa langkah berikutnya. Saya pernah dibantu petugas yang menelepon balik tepat di jam yang ia janjikan. Sampai sekarang saya masih ingat, dan itu yang ingin saya tiru.
+H: Slogan seperti "pelanggan adalah raja" tanpa penjelasan.
+
+T: Pelanggan marah dan berbicara kasar. Apa yang Anda lakukan?
+N: Kendali diri.
+C: Dengarkan sampai selesai, akui masalahnya, sebut langkahmu. Bila sampai menghina atau mengancam, ikuti aturan perusahaan.
+J: Saya biarkan ia selesai bicara, lalu saya katakan bahwa saya mengerti pesanannya terlambat tiga hari dan itu mengganggu. Setelah itu saya sebutkan apa yang saya periksa dan kapan saya memberi kabar. Biasanya suaranya turun begitu tahu ada yang mengurus.
+H: Membalas dengan nada yang sama, atau langsung menutup percakapan.
+
+T: Pelanggan meminta hal yang tidak diperbolehkan aturan. Bagaimana menolaknya?
+N: Tegas tetapi tetap membantu.
+C: Sampaikan yang tidak bisa, alasannya, lalu yang bisa kamu lakukan.
+J: Saya katakan bahwa penukaran sudah lewat batas 7 hari sehingga tidak bisa saya proses. Lalu saya tawarkan perbaikan dengan potongan biaya. Yang penting ia pulang dengan pilihan, bukan hanya kata tidak.
+H: Bersembunyi di balik "sudah aturannya".
+
+T: Anda tidak tahu jawaban dari pertanyaan pelanggan. Apa yang Anda lakukan?
+N: Kejujuran dan cara mencari jawaban.
+C: Akui, sebut kapan kamu akan kembali dengan jawaban, dan tepati.
+J: Saya bilang ingin memastikan dulu supaya informasinya tidak keliru, dan saya minta waktu 10 menit. Saya tanya ke bagian terkait, lalu menghubunginya kembali. Jawabannya saya catat supaya rekan lain juga tahu.
+H: Mengarang jawaban.
+
+T: Bagaimana Anda menangani beberapa percakapan sekaligus?
+N: Mengatur perhatian tanpa salah kirim.
+C: Jelaskan urutan, balasan awal, dan cara memeriksa sebelum mengirim.
+J: Semua saya balas dulu dengan kalimat singkat bahwa pesannya sudah saya terima. Lalu saya kerjakan dari yang paling lama menunggu. Sebelum mengirim, saya baca lagi nama dan nomor pesanannya supaya tidak tertukar.
+H: Menyalin jawaban yang sama untuk semua orang.
+
+T: Bagaimana Anda menjaga semangat setelah seharian menerima keluhan?
+N: Ketahanan menghadapi pekerjaan ini.
+C: Sebut cara nyata yang kamu pakai dan bagaimana kamu memisahkan keluhan dari dirimu.
+J: Saya mengingatkan diri bahwa yang mereka kesalkan masalahnya, bukan saya. Setelah percakapan berat, saya ambil dua menit untuk minum dan mencatat. Kalau ada masalah yang berulang, saya laporkan supaya sumbernya diperbaiki.
+H: "Saya tidak pernah terpengaruh."
+
+T: Coba jelaskan cara memakai aplikasi kami kepada orang tua yang tidak terbiasa dengan HP.
+N: Kemampuan menjelaskan pelan-pelan.
+C: Satu langkah per kalimat, sebut bentuk dan warna tombol, tunggu sampai ia selesai.
+J: Baik, Bu. Pertama, cari gambar berwarna hijau di layar depan, lalu sentuh sekali. Sudah terbuka? Sekarang di bagian bawah ada gambar orang. Sentuh yang itu. Saya tunggu, tidak usah terburu-buru.
+H: Istilah seperti "login" atau "menu navigasi" tanpa penjelasan.
+
+T: Ceritakan keluhan yang berhasil Anda selesaikan sampai pelanggan puas.
+N: Bukti kemampuan.
+C: Pakai urutan masalah, tindakan, hasil. Sebut apa yang membuat pelanggan akhirnya tenang.
+J: Seorang pelanggan menerima barang pecah untuk hadiah ulang tahun esok harinya. Saya carikan stok di cabang terdekat, kurir mengantarnya malam itu, dan barang pecahnya diambil sekalian. Esoknya ia mengirim foto acaranya.
+H: Cerita yang intinya pelangganlah yang salah.
+
+== sales | Sales dan pemasaran | sales lapangan, SPG dan SPB, serta marketing
+I: Pewawancara ingin melihat keberanian berbicara, ketahanan terhadap penolakan, dan apakah kamu paham angka. Siapkan data hasil kerjamu.
+U: Simulasi menjual barang di depan pewawancara ; Studi kasus target dan wilayah ; Tes kepribadian, misalnya [tes DISC](psikotesku:tes-disc)
+B: Angka penjualan yang pernah kamu capai dan cara mencapainya ; Pengetahuan tentang produk dan pesaingnya ; SIM dan kendaraan bila sales lapangan
+Y: Bagaimana target ditentukan dan dalam jangka waktu berapa lama? ; Bagaimana susunan gaji pokok dan insentifnya? ; Dari mana calon pelanggan biasanya didapat?
+T: Coba jual pulpen ini kepada saya.
+N: Apakah kamu bertanya dulu sebelum menawarkan.
+C: Mulai dengan pertanyaan tentang kebutuhannya, baru tawarkan sesuai jawabannya, lalu ajak memutuskan.
+J: Seberapa sering Bapak menandatangani dokumen dalam sehari? Tadi Bapak bilang tintanya sering melebar. Pulpen ini tintanya cepat kering, jadi tanda tangan Bapak tidak mengotori kertas di bawahnya. Kalau dipakai satu bagian, ada harga per kotak. Mau saya siapkan satu kotak dulu?
+H: Langsung menyebut semua keunggulan pulpen.
+
+T: Bagaimana Anda mencari calon pelanggan baru?
+N: Cara kerja yang teratur.
+C: Sebut dua atau tiga jalur dan mana yang paling berhasil untukmu.
+J: Saya mulai dari pelanggan lama dan meminta dikenalkan ke kenalan mereka, karena itu yang paling sering jadi. Lalu saya datangi toko di satu jalan sampai selesai, bukan berpindah-pindah. Semua saya catat supaya tahu kapan harus kembali.
+H: "Menunggu dari kantor."
+
+T: Pelanggan bilang harganya terlalu mahal. Apa jawaban Anda?
+N: Kemampuan menghadapi keberatan.
+C: Tanyakan dibandingkan dengan apa, jelaskan nilainya, baru bicara soal harga.
+J: Saya tanya dulu, mahal dibandingkan dengan yang mana. Kalau dengan merek lain, saya tunjukkan bedanya, misalnya garansi dan biaya antar yang sudah termasuk. Kalau memang di luar anggaran, saya tawarkan ukuran yang lebih kecil.
+H: Langsung memberi potongan harga.
+
+T: Ceritakan target penjualan yang pernah Anda pegang.
+N: Bukti hasil.
+C: Sebut angka target, hasil, dan apa yang kamu lakukan. Kalau belum pernah, ceritakan jualan kecil yang pernah kamu jalankan.
+J: Target saya 40 juta sebulan untuk satu kecamatan. Tiga bulan pertama saya di kisaran 70 persen. Setelah saya kunjungi toko secara tetap tiap minggu, bulan kelima tercapai 44 juta.
+H: Angka yang tidak bisa kamu jelaskan.
+
+T: Apa yang Anda lakukan bila target bulan ini hampir pasti tidak tercapai?
+N: Kejujuran dan usaha di saat sulit.
+C: Laporkan lebih awal, pusatkan tenaga pada yang paling mungkin, dan jelaskan sebabnya.
+J: Saya beri tahu atasan sejak minggu ketiga, bukan di hari terakhir. Lalu saya pusatkan waktu ke pelanggan yang tinggal memutuskan. Setelah bulan berakhir, saya catat penyebabnya supaya tidak terulang.
+H: Memakai pesanan palsu supaya angkanya tercapai.
+
+T: Bagaimana Anda menindaklanjuti pelanggan yang belum memberi jawaban?
+N: Ketekunan yang tidak mengganggu.
+C: Sepakati waktu menghubungi kembali, dan bawa hal baru setiap kali.
+J: Di akhir pertemuan saya tanya kapan sebaiknya saya menghubungi lagi. Di hari itu saya kirim pesan dengan hal yang berguna, misalnya contoh pemakaian di toko sejenis. Setelah tiga kali tanpa jawaban, saya pamit dengan sopan dan menyimpannya untuk bulan depan.
+H: Menelepon setiap hari dengan pertanyaan yang sama.
+
+T: Apa yang Anda ketahui tentang pesaing kami?
+N: Persiapan dan pemahaman pasar.
+C: Sebut satu dua nama, kelebihannya, dan celah yang bisa dimasuki. Tetap hormat.
+J: Di kota ini ada dua merek lain yang kuat di harga. Dari obrolan dengan beberapa pemilik toko, keluhannya soal pengiriman yang tidak pasti. Kalau perusahaan ini bisa menjanjikan hari kirim yang tetap, itu yang akan saya tonjolkan.
+H: Menjelek-jelekkan pesaing.
+
+T: Bagaimana Anda mengukur keberhasilan sebuah promosi?
+N: Kebiasaan melihat angka.
+C: Bandingkan sebelum dan sesudah, hitung biayanya, dan sebut satu ukuran utama.
+J: Saya bandingkan penjualan dua minggu sebelum dan sesudah promo, lalu saya kurangi biaya promonya. Saya juga lihat berapa pembeli yang kembali. Promo yang ramai tetapi pembelinya tidak kembali belum tentu berhasil.
+H: Hanya menyebut jumlah tanda suka.
+
+== gudang | Gudang dan logistik | staf gudang, checker, dan admin gudang
+I: Yang dicari adalah orang yang teliti menghitung, tertib mengikuti prosedur, dan sadar keselamatan. Pengalaman membantu bongkar muat atau menata stok toko juga berharga.
+U: Tes menghitung koran, yaitu [Kraepelin](psikotesku:tes-kraepelin) atau [Pauli](psikotesku:tes-pauli) ; Tes ketelitian mencocokkan kode barang. Latih dengan [tes ketelitian](psikotesku:tes-ketelitian) ; Praktik menghitung barang atau membaca surat jalan
+B: Sepatu tertutup bila diminta praktik ; SIO forklift bila kamu punya ; Contoh catatan stok yang pernah kamu buat
+Y: Berapa banyak barang yang keluar masuk dalam sehari? ; Apakah stoknya sudah memakai barcode? ; Kapan biasanya stok dihitung ulang?
+T: Bagaimana Anda memastikan jumlah barang masuk sesuai surat jalan?
+N: Ketertiban prosedur.
+C: Sebut urutannya: cocokkan dokumen, hitung fisik, periksa kondisi, baru tanda tangan.
+J: Saya cocokkan surat jalan dengan pesanan, lalu saya hitung fisiknya sebelum sopir pergi. Barang rusak saya pisahkan dan saya tulis di surat jalan. Baru setelah itu saya tanda tangan dan saya catat di kartu stok.
+H: Menandatangani dulu dan menghitung nanti.
+
+T: Apa yang Anda ketahui tentang FIFO dan FEFO?
+N: Pengetahuan dasar gudang.
+C: Jelaskan bedanya dengan contoh barang.
+J: FIFO berarti barang yang masuk lebih dulu keluar lebih dulu, misalnya untuk alat tulis. FEFO berarti yang kedaluwarsanya paling dekat keluar lebih dulu, misalnya susu dan obat. Karena itu tanggal kedaluwarsa harus terlihat dari depan rak.
+H: Hafal singkatannya tetapi tidak bisa memberi contoh.
+
+T: Stok di sistem berbeda dengan stok fisik. Apa langkah Anda?
+N: Cara mencari sebab, bukan sekadar menyamakan angka.
+C: Hitung ulang, telusuri transaksi terakhir, laporkan, baru sesuaikan dengan izin.
+J: Saya hitung ulang dengan orang lain. Lalu saya periksa barang yang belum dicatat, salah rak, atau retur yang belum masuk. Hasilnya saya laporkan, dan angka di sistem diubah setelah disetujui supaya ada jejaknya.
+H: Mengubah angka sistem sendiri supaya cocok.
+
+T: Bagaimana cara Anda mengangkat barang berat dengan aman?
+N: Kesadaran keselamatan.
+C: Sebut posisi tubuh, alat bantu, dan kapan harus berdua.
+J: Saya tekuk lutut, punggung tetap lurus, barang dekat ke badan, dan tidak memutar pinggang sambil mengangkat. Kalau terlalu berat, saya pakai troli atau minta bantuan. Jalurnya saya pastikan kosong dulu.
+H: "Saya kuat, tidak masalah."
+
+T: Barang pesanan pelanggan salah kirim. Apa yang Anda lakukan?
+N: Tanggung jawab dan kecepatan.
+C: Perbaiki untuk pelanggan dulu, lalu cari tahu di langkah mana salahnya.
+J: Saya siapkan barang yang benar supaya berangkat di pengiriman berikutnya dan memberi tahu bagian penjualan. Setelah itu saya cek di mana tertukarnya. Waktu itu ternyata dua kode barang hampir sama, jadi raknya kami pisahkan.
+H: Mencari siapa yang salah lebih dulu.
+
+T: Bagaimana Anda menata barang supaya cepat diambil?
+N: Kepekaan pada alur kerja.
+C: Yang paling sering keluar di dekat pintu, yang berat di bawah, semua diberi label.
+J: Barang yang paling sering keluar saya taruh dekat meja kemas dan setinggi pinggang. Yang berat di rak bawah. Tiap rak saya beri kode, dan kodenya saya tulis juga di kartu stok supaya orang baru bisa mencari sendiri.
+H: Menata menurut selera sendiri.
+
+T: Pengiriman mendadak banyak menjelang tutup. Bagaimana Anda mengaturnya?
+N: Mengatur prioritas dan kerja sama.
+C: Urutkan menurut jam berangkat kendaraan, bagi tugas, dan kabari bila ada yang tidak terkejar.
+J: Saya tanya kendaraan mana yang berangkat lebih dulu, lalu pesanan rute itu yang kami siapkan. Satu orang mengambil barang, satu orang memeriksa, satu orang mengemas. Yang tidak terkejar saya kabarkan ke bagian penjualan sebelum mereka bertanya.
+H: Mengerjakan tanpa pemeriksaan supaya cepat.
+
+T: Pernahkah Anda memakai barcode, handheld, atau forklift?
+N: Pengalaman dan izin.
+C: Jawab jujur. Kalau belum, sebut alat sejenis dan kesiapan belajar. Forklift perlu lisensi operator.
+J: Pemindai barcode sudah setiap hari. Forklift saya belum punya lisensinya, jadi belum pernah mengoperasikan sendiri. Kalau perusahaan mengadakan pelatihan, saya mau ikut.
+H: Mengaku bisa forklift padahal belum punya lisensi.
+
+== produksi | Operator produksi | pabrik garmen, makanan, elektronik, dan lainnya
+I: Wawancara operator biasanya singkat dan langsung. Pewawancara mencari orang yang sehat, disiplin, tahan pekerjaan berulang, dan patuh aturan keselamatan.
+U: Tes hitung koran, yaitu [Kraepelin](psikotesku:tes-kraepelin) atau [Pauli](psikotesku:tes-pauli) ; [Tes buta warna](psikotesku:tes-buta-warna) dan pemeriksaan kesehatan ; Tes kelincahan tangan atau [tes kode dan simbol](psikotesku:tes-kode-simbol)
+B: Ijazah SMA atau SMK dan kartu identitas ; Tidur cukup sebelum hari tes, karena tes hitung melelahkan ; Jawaban jujur soal kesehatan dan kesediaan shift
+Y: Saya akan ditempatkan di bagian apa? ; Bagaimana pergantian shiftnya? ; Apakah ada pelatihan sebelum masuk jalur produksi?
+T: Mengapa Anda ingin bekerja di pabrik?
+N: Kesungguhan, karena banyak yang mundur di bulan pertama.
+C: Sebut alasan yang jujur dan tunjukkan kamu tahu pekerjaannya seperti apa.
+J: Saya suka pekerjaan yang jelas target dan caranya. Kakak saya juga operator, jadi saya tahu pekerjaannya berdiri, berulang, dan harus tepat waktu. Saya siap dengan itu.
+H: "Belum dapat yang lain."
+
+T: Apa yang Anda lakukan bila mesin berbunyi tidak wajar?
+N: Kesadaran keselamatan.
+C: Hentikan sesuai prosedur, jauhkan tangan, panggil teknisi atau kepala regu.
+J: Saya hentikan mesin sesuai prosedur, saya pasang tanda supaya tidak dinyalakan orang lain, lalu saya panggil kepala regu. Saya tidak membukanya sendiri karena itu bagian teknisi.
+H: Tetap menjalankan mesin demi target.
+
+T: Mengapa alat pelindung diri harus dipakai terus?
+N: Disiplin keselamatan.
+C: Jelaskan risikonya dengan contoh, dan bahwa kecelakaan bisa terjadi di menit mana pun.
+J: Kecelakaan biasanya terjadi saat orang merasa sudah biasa. Sarung tangan dan kacamata memang gerah, tetapi serpihan kecil bisa mengenai mata kapan saja. Saya lebih nyaman memakainya sejak masuk sampai keluar area.
+H: "Karena disuruh."
+
+T: Apakah Anda siap bekerja tiga shift, termasuk malam?
+N: Kesiapan nyata.
+C: Jawab jujur, sebut cara mengatur tidur dan transportasi.
+J: Siap. Di pekerjaan lama saya juga bergiliran seminggu sekali. Saya biasa langsung tidur setelah pulang shift malam dan kamarnya saya gelapkan.
+H: Menyanggupi, lalu sering meminta tukar.
+
+T: Anda menemukan barang cacat padahal target hampir tercapai. Apa yang Anda lakukan?
+N: Mutu lebih penting daripada angka.
+C: Pisahkan, laporkan, periksa barang sebelumnya.
+J: Saya pisahkan yang cacat dan saya periksa beberapa barang sebelum dan sesudahnya, siapa tahu mesinnya yang bergeser. Lalu saya laporkan ke kepala regu. Target yang tercapai dengan barang cacat akan kembali lagi ke kami.
+H: Membiarkannya lewat.
+
+T: Pekerjaannya berulang setiap hari. Bagaimana Anda menjaga ketelitian?
+N: Ketahanan terhadap kejenuhan.
+C: Sebut kebiasaan nyata: urutan yang tetap, target kecil, istirahat yang benar.
+J: Saya pakai urutan yang sama untuk setiap barang, jadi kalau ada yang terlewat langsung terasa. Saya juga membagi target per jam. Saat istirahat saya benar-benar berdiri dan minum, tidak hanya bermain HP.
+H: "Saya tidak pernah bosan."
+
+T: Apa yang Anda ketahui tentang 5R?
+N: Pengetahuan dasar pabrik.
+C: Sebut kepanjangannya dan satu contoh yang bisa kamu lakukan.
+J: Ringkas, Rapi, Resik, Rawat, Rajin. Contohnya, alat dikembalikan ke tempat yang sudah ada gambarnya, sehingga orang shift berikutnya tidak perlu mencari.
+H: Menyebut singkatannya saja.
+
+T: Rekan satu jalur bekerja lambat sehingga bagian Anda menumpuk. Apa yang Anda lakukan?
+N: Kerja sama.
+C: Bantu dulu bila bisa, bicara baik-baik, lalu laporkan bila berulang.
+J: Saya tanya apakah ada kendala, mungkin alatnya yang bermasalah. Kalau pekerjaan saya memungkinkan, saya bantu sebentar. Kalau terjadi terus, saya sampaikan ke kepala regu supaya pembagiannya diatur, bukan untuk menyalahkan orangnya.
+H: Memarahi rekan di jalur produksi.
+
+== sopir | Sopir dan kurir | pengemudi perusahaan, kurir paket, dan antar barang
+I: Untuk pengemudi, keselamatan dan kejujuran lebih penting daripada kecepatan. Siapkan juga jawaban tentang rute dan perawatan kendaraan.
+U: Tes mengemudi dan parkir ; Tes pengetahuan [rambu lalu lintas](hub:sim/rambu/) ; Pemeriksaan kesehatan dan [tes buta warna](psikotesku:tes-buta-warna)
+B: SIM yang masih berlaku dan sesuai kendaraannya ; Pengetahuan jalan di daerah antar ; Kendaraan sendiri dan STNK bila diminta
+Y: Daerah antarnya mana saja? ; Siapa yang menanggung bensin, parkir, dan servis kendaraan? ; Berapa alamat yang biasanya diantar dalam sehari?
+T: SIM apa yang Anda miliki, dan sudah berapa lama mengemudi?
+N: Kelayakan dan pengalaman.
+C: Sebut golongan SIM, masa berlaku, jenis kendaraan, dan rute yang biasa.
+J: SIM B1, berlaku sampai 2029. Saya sudah enam tahun membawa truk engkel, kebanyakan rute antarkota di Kalimantan Selatan. Sebelumnya dua tahun membawa pikap di dalam kota.
+H: Menutupi SIM yang sudah mati.
+
+T: Apa yang Anda periksa sebelum kendaraan jalan?
+N: Kebiasaan perawatan.
+C: Sebut urutan yang memang kamu lakukan.
+J: Ban dan tekanannya, rem, lampu, oli, air radiator, lalu surat-suratnya. Untuk muatan, saya pastikan ikatannya kencang. Kalau ada yang aneh, saya catat dan saya laporkan sebelum berangkat.
+H: "Langsung jalan, kan sudah dipakai kemarin."
+
+T: Penerima tidak ada di rumah dan teleponnya tidak diangkat. Apa yang Anda lakukan?
+N: Tanggung jawab atas barang.
+C: Hubungi beberapa cara, ikuti aturan perusahaan, catat buktinya.
+J: Saya telepon dua kali dan kirim pesan dengan foto depan rumahnya. Kalau tidak ada jawaban, barang saya bawa kembali dan saya catat jamnya. Saya tidak menitipkannya ke tetangga tanpa izin penerima.
+H: Meletakkan paket di depan pagar begitu saja.
+
+T: Anda mengantuk di tengah perjalanan jauh. Apa yang Anda lakukan?
+N: Keselamatan.
+C: Berhenti di tempat aman dan beri kabar.
+J: Saya menepi di tempat istirahat dan tidur 20 sampai 30 menit, lalu saya beri kabar ke kantor bahwa saya terlambat sedikit. Terlambat masih bisa dijelaskan.
+H: Memaksakan jalan dengan kopi atau minuman berenergi saja.
+
+T: Atasan meminta Anda ngebut supaya sampai tepat waktu. Apa jawaban Anda?
+N: Keberanian menjaga keselamatan.
+C: Tawarkan cara lain: rute, waktu berangkat, atau kabar ke penerima.
+J: Saya katakan saya akan ambil rute tercepat, tetapi tetap dengan batas kecepatan. Saya sampaikan juga perkiraan jam tibanya supaya penerima bisa diberi tahu. Kalau sering terjadi, saya usulkan berangkat lebih pagi.
+H: "Siap, saya biasa ngebut."
+
+T: Bagaimana Anda menyusun rute untuk puluhan alamat?
+N: Kemampuan mengatur waktu.
+C: Kelompokkan per wilayah, dahulukan yang punya batas jam, dan susun muatan sesuai urutan.
+J: Saya kelompokkan per kelurahan, lalu saya lihat yang minta diantar pagi. Paketnya saya susun terbalik, yang diantar terakhir masuk lebih dulu. Dengan begitu saya tidak membongkar muatan di setiap alamat.
+H: Mengikuti urutan daftar begitu saja.
+
+T: Barang rusak atau hilang saat Anda bawa. Apa yang Anda lakukan?
+N: Kejujuran.
+C: Laporkan segera, foto, dan jelaskan urutan kejadiannya.
+J: Saya foto kondisinya saat itu juga dan saya laporkan ke kantor sebelum sampai ke penerima. Saya ceritakan kapan terakhir saya melihatnya utuh. Lebih baik kantor tahu dari saya daripada dari pelanggan.
+H: Diam sampai ada keluhan.
+
+T: Pernahkah Anda mengalami kecelakaan atau ditilang?
+N: Kejujuran dan sikap di jalan.
+C: Jawab jujur dan sebut yang kamu ubah setelahnya.
+J: Pernah ditilang satu kali karena lampu belakang mati dan saya tidak sadar. Sejak itu lampu masuk dalam daftar periksa pagi saya. Kecelakaan belum pernah.
+H: Berbohong. Sekali ketahuan, kepercayaannya sulit kembali.
+
+== it | IT dan programmer | pengembang, dukungan IT, dan jaringan
+I: Selain tes teknis, pewawancara ingin tahu cara berpikirmu dan apakah kamu enak diajak bekerja sama. Siapkan satu atau dua proyek yang bisa kamu ceritakan sampai detail.
+U: Tes membuat program kecil atau memperbaiki kode ; Tes logika. Latih dengan [tes logika](psikotesku:tes-logika) ; Tugas bawa pulang beberapa hari
+B: Portofolio atau repositori yang bisa dibuka ; Cerita satu masalah sulit dan cara menyelesaikannya ; Laptop yang siap dipakai bila tes dilakukan di tempat
+Y: Bagaimana alur dari permintaan fitur sampai tayang? ; Seperti apa pembagian peran di tim ini? ; Teknologi apa yang ingin diganti atau diperbaiki tahun ini?
+T: Ceritakan aplikasi atau sistem yang pernah Anda kerjakan.
+N: Apa bagianmu, bukan hanya hasil timnya.
+C: Sebut masalah yang diselesaikan, bagian yang kamu kerjakan, keputusan teknis, dan hasilnya.
+J: Saya membuat aplikasi antrean untuk klinik dengan Laravel dan MySQL. Bagian saya alur pendaftaran dan layar panggilan. Awalnya layar memuat ulang tiap 5 detik, lalu saya ganti dengan WebSocket sehingga panggilan muncul seketika.
+H: Menyebut daftar teknologi tanpa cerita.
+
+T: Bagaimana cara Anda mencari penyebab error yang sulit ditemukan?
+N: Cara berpikir yang teratur.
+C: Ulangi masalahnya, persempit, periksa log, uji satu dugaan dalam satu waktu.
+J: Saya cari dulu cara memunculkannya secara konsisten. Lalu saya lihat log pada waktu itu dan perubahan terakhir di kodenya. Pernah ada error yang hanya muncul pukul 7 pagi, ternyata dua tugas terjadwal berebut tabel yang sama.
+H: "Saya tanya di internet lalu saya tempel."
+
+T: Bagaimana Anda menjelaskan hal teknis kepada orang yang bukan orang IT?
+N: Komunikasi.
+C: Pakai perumpamaan dan sebut dampaknya bagi mereka. Beri contoh langsung.
+J: Saat menjelaskan mengapa cadangan data perlu biaya, saya bilang itu seperti fotokopi buku utang yang disimpan di rumah lain. Kalau tokonya kebakaran, catatannya masih ada. Mereka langsung setuju.
+H: Menjawab dengan istilah yang lebih rumit.
+
+T: Apa yang Anda lakukan bila layanan mati di jam sibuk?
+N: Ketenangan dan urutan tindakan.
+C: Pulihkan dulu, beri kabar, baru cari akar masalahnya dan tulis catatannya.
+J: Saya periksa apa yang berubah terakhir, dan kalau ada rilis baru, saya kembalikan ke versi sebelumnya. Sambil itu satu orang memberi kabar ke pengguna. Setelah pulih, kami tulis penyebab dan langkah pencegahannya.
+H: Mencari akar masalah berjam-jam sementara pengguna menunggu.
+
+T: Bagaimana Anda menjaga keamanan aplikasi yang Anda buat?
+N: Kesadaran keamanan.
+C: Sebut kebiasaan nyata: validasi masukan, hak akses, pembaruan pustaka, dan rahasia yang tidak masuk ke repositori.
+J: Masukan pengguna saya validasi di sisi server dan kueri memakai parameter. Hak akses saya periksa di setiap alamat, bukan hanya menyembunyikan tombolnya. Kunci API saya simpan di variabel lingkungan, dan pustaka saya perbarui secara berkala.
+H: "Sudah aman, kan pakai kata sandi."
+
+T: Bagaimana Anda bekerja dengan Git dan tinjauan kode?
+N: Kebiasaan bekerja dalam tim.
+C: Ceritakan alur cabang, ukuran perubahan, dan sikapmu terhadap masukan.
+J: Saya buat cabang per tugas dan perubahannya saya jaga tetap kecil supaya mudah ditinjau. Di deskripsinya saya tulis apa yang berubah dan cara mengujinya. Kalau ada masukan, saya tanya alasannya, dan sering kali saya belajar dari situ.
+H: Menggabungkan langsung ke cabang utama.
+
+T: Bagaimana Anda memperkirakan lama pengerjaan sebuah fitur?
+N: Kejujuran dan pengalaman.
+C: Pecah menjadi bagian kecil, beri rentang, dan sebut hal yang belum pasti.
+J: Saya pecah jadi bagian yang selesai dalam sehari dua hari, lalu saya jumlahkan dan saya tambah waktu untuk pengujian. Kalau ada bagian yang belum pernah saya kerjakan, saya minta setengah hari untuk mencobanya dulu sebelum memberi angka.
+H: Menyebut angka supaya terdengar cepat.
+
+T: Teknologi apa yang sedang Anda pelajari, dan mengapa?
+N: Rasa ingin tahu yang terarah.
+C: Sebut alasannya dan apa yang sudah kamu buat dengannya.
+J: Saya sedang belajar Docker karena sering ada masalah "di laptop saya jalan". Sekarang dua proyek pribadi saya sudah bisa dijalankan orang lain dengan satu perintah.
+H: Menyebut yang sedang ramai tanpa pernah mencobanya.
+
+== keuangan | Akuntansi dan keuangan | staf akuntansi, pajak, dan keuangan
+I: Pewawancara menguji pemahaman dasar, ketelitian, dan kejujuran. Bersiaplah menjelaskan jurnal sederhana dengan kata-katamu sendiri.
+U: Tes membuat jurnal dan laporan sederhana ; Tes Excel. Latih dengan [daftar rumus Excel](alatku:rumus-excel) ; Tes angka, misalnya [deret angka](psikotesku:deret-angka)
+B: Contoh laporan yang pernah kamu susun dengan angka samaran ; Sertifikat brevet bila ada ; Pemahaman tentang pajak yang umum: PPh 21, PPh 23, dan PPN
+Y: Program akuntansi apa yang dipakai? ; Kapan tutup buku setiap bulan? ; Berapa orang di tim keuangan dan bagaimana pembagiannya?
+T: Jelaskan hubungan neraca, laba rugi, dan arus kas.
+N: Pemahaman dasar.
+C: Jelaskan singkat dengan contoh toko.
+J: Laba rugi menunjukkan untung selama sebulan. Untung itu masuk ke modal di neraca, yang menunjukkan harta dan utang pada satu tanggal. Arus kas menunjukkan uang tunainya. Toko bisa untung tetapi kasnya kosong, karena pembelinya masih berutang.
+H: Hafalan yang tidak bisa kamu jelaskan ulang.
+
+T: Bagaimana langkah Anda melakukan rekonsiliasi bank?
+N: Pengalaman kerja nyata.
+C: Sebut urutannya sampai jurnal penyesuaian.
+J: Saya cocokkan saldo awal, lalu saya tandai transaksi yang sama di buku kas dan rekening koran. Sisanya saya cari sebabnya, biasanya biaya admin, setoran dalam perjalanan, atau salah catat. Yang belum dibukukan saya buatkan jurnal penyesuaiannya.
+H: Menyamakan angka tanpa mencari sebabnya.
+
+T: Pajak apa saja yang pernah Anda urus?
+N: Pengalaman dan ketepatan waktu.
+C: Sebut jenis pajaknya, apa bagianmu, dan cara kamu menjaga tenggat. Sebut juga yang belum pernah.
+J: PPh 21 karyawan setiap bulan dan PPN dari faktur penjualan. Tenggatnya saya taruh di kalender seminggu sebelumnya. SPT Tahunan badan belum pernah saya kerjakan sendiri, baru membantu menyiapkan datanya.
+H: Mengaku pernah mengurus semuanya.
+
+T: Anda menemukan selisih kecil yang tidak jelas asalnya. Apa yang Anda lakukan?
+N: Ketelitian, karena selisih kecil bisa menutupi salah besar.
+C: Telusuri dulu dengan cara yang teratur, laporkan bila tidak ketemu.
+J: Saya cek apakah selisihnya habis dibagi sembilan, karena itu sering tanda angka tertukar. Lalu saya telusuri per hari sampai ketemu tanggalnya. Kalau tetap tidak ketemu, saya laporkan ke atasan, tidak saya tutup sendiri.
+H: Memasukkannya ke beban lain-lain tanpa memberi tahu.
+
+T: Atasan meminta Anda mencatat biaya yang tidak ada buktinya. Apa jawaban Anda?
+N: Integritas.
+C: Jelaskan risikonya, tawarkan cara yang benar, dan teruskan bila tetap dipaksa.
+J: Saya jelaskan bahwa tanpa bukti, biaya itu bisa dipertanyakan saat diperiksa. Saya tawarkan membuat bukti pengeluaran kas dengan keterangan dan tanda tangan yang memakai uangnya. Kalau memang tidak ada dasarnya, saya tidak bisa mencatatnya.
+H: "Kalau atasan yang minta, saya ikut saja."
+
+T: Program akuntansi apa yang pernah Anda pakai?
+N: Kesiapan langsung bekerja.
+C: Sebut program dan bagian yang kamu kuasai. Kalau berbeda dari milik mereka, tunjukkan kamu cepat menyesuaikan.
+J: Saya biasa memakai program akuntansi daring untuk faktur, kas, dan laporan. Alurnya mirip di banyak program, jadi biasanya saya perlu waktu seminggu untuk terbiasa dengan letak menunya.
+H: Menyebut program yang belum pernah kamu buka.
+
+T: Bagaimana Anda mengatur pekerjaan saat tutup buku?
+N: Perencanaan.
+C: Ceritakan apa yang bisa dicicil sebelum akhir bulan.
+J: Yang bisa dicicil saya kerjakan tiap minggu, misalnya rekonsiliasi kas. Tanggal 25 saya ingatkan bagian lain untuk mengirim nota. Jadi saat tutup buku tinggal penyesuaian dan pemeriksaan.
+H: Mengerjakan semuanya di hari terakhir.
+
+T: Bagaimana Anda menagih piutang yang sudah lewat jatuh tempo?
+N: Ketegasan yang tetap sopan.
+C: Mulai dari pengingat, cari tahu kendalanya, tawarkan jadwal, dan catat semua.
+J: Seminggu sebelum jatuh tempo saya kirim pengingat. Kalau lewat, saya telepon dan tanya kendalanya. Kalau memang berat, saya tawarkan cicilan tertulis setelah disetujui atasan. Semua percakapan saya catat dengan tanggalnya.
+H: Mengancam pelanggan.
+
+== guru | Guru dan pengajar | guru sekolah, les, dan bimbingan belajar
+I: Biasanya ada wawancara dan mengajar percobaan di depan penilai. Siapkan satu materi yang kamu kuasai dan bisa kamu ajarkan dalam 10 sampai 15 menit.
+U: Mengajar percobaan 10 sampai 20 menit ; Menyusun rencana mengajar. Mulai dari [pembuat modul ajar](alatku:modul-ajar) ; Tes bidang studi
+B: Rencana mengajar satu pertemuan yang sudah dicetak ; Alat peraga sederhana ; Cerita tentang siswa yang berhasil kamu bantu, tanpa menyebut namanya
+Y: Berapa jumlah siswa dalam satu kelas? ; Bagaimana sekolah mendampingi guru baru? ; Kegiatan apa yang biasanya melibatkan guru di luar jam mengajar?
+T: Mengapa Anda ingin menjadi guru?
+N: Alasan yang tulus dan tahan lama.
+C: Ceritakan satu kejadian yang membuatmu yakin, bukan kalimat umum.
+J: Waktu KKN saya mengajari anak kelas dua membaca. Selama tiga minggu ia hanya bisa mengeja, lalu suatu sore ia membaca satu halaman sampai selesai dan berteriak memanggil ibunya. Sejak itu saya tahu ini yang ingin saya kerjakan.
+H: "Karena jam kerjanya enak."
+
+T: Bagaimana Anda menangani kelas yang ramai?
+N: Pengelolaan kelas tanpa bentakan.
+C: Sebut aturan yang disepakati, isyarat, dan kegiatan yang membuat siswa sibuk belajar.
+J: Di pertemuan pertama kami membuat tiga aturan bersama. Saat mulai ramai, saya angkat tangan dan diam sampai semua ikut mengangkat tangan. Biasanya ramai muncul karena menunggu, jadi saya siapkan tugas kecil untuk yang selesai lebih dulu.
+H: Mengandalkan hukuman.
+
+T: Seorang siswa tertinggal jauh dari temannya. Apa yang Anda lakukan?
+N: Kepedulian dan cara membantu.
+C: Cari tahu di mana tersangkutnya, beri langkah kecil, libatkan orang tua.
+J: Saya beri beberapa soal mudah untuk mencari di mana ia mulai bingung. Pernah ada siswa kelas lima yang ternyata tersangkut di pembagian. Saya beri latihan pendek tiap hari dan memberi tahu orang tuanya apa yang bisa diulang di rumah.
+H: Memberi tugas yang sama dengan jumlah lebih banyak.
+
+T: Ceritakan cara Anda mengajarkan satu materi yang dianggap sulit.
+N: Kreativitas dan penguasaan materi.
+C: Pilih satu materi, sebut benda atau cerita yang kamu pakai, dan cara kamu tahu siswa paham.
+J: Untuk pecahan, saya bawa martabak dari kertas dan siswa memotongnya sendiri. Setelah mereka melihat dua per empat sama dengan setengah, baru saya tulis angkanya. Di akhir, setiap anak menjawab satu soal di kertas kecil sebelum pulang.
+H: Hanya menyebut "metode ceramah dan diskusi".
+
+T: Bagaimana Anda menghadapi orang tua yang tidak terima nilai anaknya?
+N: Komunikasi dan keadilan.
+C: Dengarkan, tunjukkan bukti pekerjaan siswa, tawarkan rencana.
+J: Saya ajak duduk dan saya dengarkan dulu. Lalu saya tunjukkan hasil kerja anaknya dan cara penilaiannya. Setelah itu kami bicarakan apa yang bisa diperbaiki dalam sebulan ke depan, di sekolah dan di rumah.
+H: Mengubah nilai supaya cepat selesai.
+
+T: Bagaimana Anda memakai teknologi di kelas?
+N: Memakai teknologi untuk tujuan, bukan gaya.
+C: Beri satu contoh dan alasan kamu memakainya. Sebut juga rencana bila listrik atau internet mati.
+J: Saya memakai kuis singkat di layar untuk melihat soal mana yang paling banyak salah, lalu bagian itu yang saya ulang. Kalau internetnya bermasalah, saya pakai kartu A, B, C, D yang diangkat siswa.
+H: Menayangkan video sepanjang pelajaran.
+
+T: Apa yang Anda lakukan bila mengetahui ada perundungan?
+N: Keberpihakan pada keselamatan anak.
+C: Hentikan, pastikan korban aman, catat, lapor sesuai prosedur sekolah.
+J: Saya hentikan saat itu juga dan saya pisahkan. Saya ajak bicara korbannya lebih dulu di tempat yang tenang. Kejadiannya saya catat dan saya laporkan ke wali kelas dan tim di sekolah, lalu saya pantau setelahnya.
+H: "Namanya juga anak-anak."
+
+T: Bagaimana Anda menilai siswa dengan adil?
+N: Cara menilai yang bisa dijelaskan.
+C: Sebut kriteria yang diumumkan di awal dan bermacam bentuk penilaian.
+J: Sejak awal siswa tahu apa saja yang dinilai dan contohnya seperti apa. Saya tidak hanya memakai ulangan, ada tugas dan praktik juga. Untuk karangan, saya memakai rubrik supaya penilaian saya sama dari anak pertama sampai terakhir.
+H: Menilai dari kesan.
+
+== nakes | Perawat dan tenaga kesehatan | perawat, bidan, dan asisten di klinik atau rumah sakit
+I: Keselamatan pasien ada di balik hampir semua pertanyaan. Jawab dengan urutan tindakan, dan jangan ragu mengatakan bahwa kamu akan bertanya kepada dokter atau perawat senior.
+U: Tes tertulis bidang keperawatan atau kebidanan ; Praktik tindakan dasar ; Psikotes, sering kali [Kraepelin](psikotesku:tes-kraepelin) dan [tes kepribadian](psikotesku:tes-kepribadian)
+B: STR, ijazah, dan sertifikat pelatihan ; Contoh kasus yang pernah kamu tangani tanpa identitas pasien ; Kesediaan shift dan penempatan ruangan
+Y: Berapa perbandingan perawat dan pasien di setiap shift? ; Bagaimana masa orientasi untuk tenaga baru? ; Pelatihan apa yang disediakan?
+T: Mengapa Anda memilih profesi ini?
+N: Ketulusan dan ketahanan.
+C: Ceritakan satu pengalaman yang jujur.
+J: Waktu nenek saya dirawat, ada perawat yang selalu menjelaskan apa yang akan ia lakukan. Kami sekeluarga jadi tenang. Saya ingin menjadi orang seperti itu bagi keluarga lain.
+H: "Karena lapangan kerjanya luas."
+
+T: Bagaimana Anda memastikan obat diberikan kepada pasien yang benar?
+N: Keselamatan pasien.
+C: Sebut pemeriksaan identitas dengan dua penanda dan prinsip benar pemberian obat.
+J: Saya minta pasien menyebut nama lengkap dan tanggal lahirnya, lalu saya cocokkan dengan gelang identitas. Saya periksa lagi obat, dosis, cara, dan waktunya, juga riwayat alerginya. Setelah diberikan, langsung saya catat.
+H: Memanggil dengan nomor kamar saja.
+
+T: Beberapa pasien membutuhkan Anda bersamaan. Siapa yang didahulukan?
+N: Kemampuan memilah.
+C: Dahulukan yang mengancam nyawa, minta bantuan, beri kabar kepada yang menunggu.
+J: Saya lihat dulu jalan napas, pernapasan, dan sirkulasinya. Yang sesak saya dahulukan, dan saya minta rekan melihat pasien lain. Kepada yang menunggu saya katakan kira-kira kapan saya kembali.
+H: Melayani sesuai urutan memanggil.
+
+T: Keluarga pasien marah karena menunggu lama. Apa yang Anda lakukan?
+N: Empati.
+C: Akui rasa cemasnya, jelaskan sebabnya, beri perkiraan waktu.
+J: Saya katakan saya mengerti menunggu dalam keadaan cemas itu berat. Saya jelaskan bahwa dokter sedang menangani pasien gawat, lalu saya periksa ulang kondisi keluarganya supaya mereka tahu ia tetap diperhatikan.
+H: "Semua juga menunggu, Pak."
+
+T: Anda ragu dengan instruksi yang Anda terima. Apa yang Anda lakukan?
+N: Keberanian memastikan.
+C: Jangan dikerjakan dulu, baca ulang, konfirmasi langsung.
+J: Saya tidak melakukannya dulu. Saya baca kembali catatannya, lalu saya hubungi dokternya dan saya ulangi instruksinya untuk memastikan. Lebih baik saya dianggap banyak bertanya daripada keliru kepada pasien.
+H: Tetap mengerjakan karena segan bertanya.
+
+T: Kapan saja tangan harus dibersihkan?
+N: Pengetahuan pencegahan infeksi.
+C: Sebut lima momennya dengan urut.
+J: Sebelum menyentuh pasien, sebelum tindakan bersih atau aseptik, setelah berisiko terkena cairan tubuh, setelah menyentuh pasien, dan setelah menyentuh benda di sekitar pasien.
+H: "Setiap selesai bekerja."
+
+T: Bagaimana Anda menjaga rahasia pasien?
+N: Etika.
+C: Sebut kebiasaan nyata, termasuk di media sosial.
+J: Saya tidak membicarakan pasien di lift atau kantin, layar rekam medis saya kunci, dan saya tidak pernah mengunggah foto di ruang perawatan. Kalau ada yang bertanya lewat telepon, saya pastikan dulu siapa dan apakah pasien mengizinkan.
+H: Bercerita tentang pasien tertentu saat wawancara.
+
+T: Surat apa yang Anda miliki, dan pelatihan apa yang pernah Anda ikuti?
+N: Kelayakan bekerja.
+C: Sebut dokumen dan masa berlakunya, serta pelatihan yang relevan dengan ruangannya.
+J: STR saya aktif, dan SIP saya masih atas nama klinik lama sehingga perlu diurus bila pindah. Pelatihan yang sudah saya ikuti adalah penanganan gawat darurat dasar dan pencegahan infeksi.
+H: Menunda memberi tahu dokumen yang belum ada.
+
+== resto | Restoran, kafe, dan hotel | pramusaji, barista, juru masak, dan staf hotel
+I: Senyum, kebersihan, dan ketahanan saat ramai adalah tiga hal yang dilihat sejak kamu masuk ruangan. Beberapa tempat langsung mengadakan hari percobaan.
+U: Hari percobaan kerja beberapa jam ; Praktik, misalnya membuat kopi atau menata meja ; Percakapan bahasa Inggris singkat. Latih dengan [kosakata bahasa Inggris](alatku:kosakata-bahasa-inggris)
+B: Pakaian bersih, kuku pendek, rambut rapi ; Nama menu atau fasilitas mereka yang sudah kamu baca ; Jadwal kosongmu di akhir pekan
+Y: Jam paling ramai di sini kapan? ; Bagaimana pembagian uang servis dan tip? ; Siapa yang melatih karyawan baru?
+T: Apa arti keramahan menurut Anda?
+N: Sikap melayani.
+C: Beri contoh kecil yang pernah kamu lakukan atau rasakan.
+J: Tamu merasa diperhatikan tanpa merasa diganggu. Misalnya, ada ibu membawa bayi, saya carikan meja yang jauh dari pengeras suara sebelum ia meminta.
+H: "Selalu senyum" tanpa contoh.
+
+T: Tamu mengeluh makanannya lama. Apa yang Anda lakukan?
+N: Cara menangani keluhan.
+C: Minta maaf, cek ke dapur, kembali dengan waktu yang pasti.
+J: Saya minta maaf, lalu saya cek langsung ke dapur. Saya kembali ke mejanya dan bilang pesanannya keluar lima menit lagi. Sambil menunggu saya tawarkan air minum. Yang membuat tamu kesal biasanya bukan hanya lamanya, tetapi karena tidak ada kabar.
+H: "Sabar ya Kak, lagi ramai."
+
+T: Pesanan tertukar. Bagaimana Anda memperbaikinya?
+N: Kecepatan memperbaiki kesalahan.
+C: Akui, ganti dahulukan, dan cegah terulang.
+J: Saya minta maaf dan makanan yang salah saya angkat. Pesanan yang benar saya minta didahulukan, dan saya beri tahu atasan. Setelah itu saya biasakan membacakan ulang pesanan sebelum meninggalkan meja.
+H: Menyalahkan dapur di depan tamu.
+
+T: Bagaimana Anda menjaga kebersihan saat menyiapkan makanan?
+N: Kebiasaan aman.
+C: Sebut cuci tangan, memisahkan bahan mentah dan matang, tanggal simpan, dan kebersihan alat.
+J: Saya cuci tangan setiap berganti pekerjaan, talenan daging mentah saya pisahkan dari sayur, dan bahan yang dibuka saya beri tanggal. Meja kerja saya bersihkan sambil jalan, tidak menunggu selesai.
+H: "Nanti ada bagian cuci piring."
+
+T: Tamu bertanya menu yang aman untuk alerginya. Apa yang Anda lakukan?
+N: Kehati-hatian, karena alergi bisa berbahaya.
+C: Jangan menebak. Tanyakan bahannya ke dapur dan sampaikan apa adanya.
+J: Saya tanya alerginya apa, lalu saya pastikan ke juru masak bahan dan minyak yang dipakai. Kalau dapur tidak bisa menjamin, saya sampaikan jujur dan saya sarankan menu lain. Catatan alerginya saya tulis di pesanan.
+H: "Sepertinya aman."
+
+T: Apakah Anda siap bekerja di akhir pekan dan hari raya?
+N: Kesiapan jadwal, karena itu saat paling ramai.
+C: Jawab jujur dan tanyakan cara pengaturannya.
+J: Siap, saya tahu akhir pekan justru yang paling sibuk. Untuk hari raya, apakah jadwalnya digilir? Saya bersedia masuk dan bergantian dengan rekan yang lain.
+H: Menyanggupi lalu izin di hari raya pertama.
+
+T: Bagaimana Anda tetap ramah saat restoran sangat penuh?
+N: Ketahanan.
+C: Sebut cara mengatur langkah dan menjaga nada bicara.
+J: Saya gabungkan pekerjaan dalam satu jalan, misalnya mengantar pesanan sambil mengambil piring kosong. Tamu yang belum terlayani saya sapa dulu supaya tahu mereka terlihat. Kalau mulai kewalahan, saya bilang ke rekan, tidak saya pendam.
+H: "Saya tidak pernah capek."
+
+T: Bagaimana Anda menawarkan menu tambahan kepada tamu?
+N: Kemampuan menjual dengan halus.
+C: Tawarkan yang cocok dengan pesanannya dan sebut satu alasan.
+J: Kalau tamu memesan ayam bakar, saya bilang sambal mangganya baru dibuat pagi ini dan cocok dengan ayamnya. Satu tawaran yang pas lebih sering diterima daripada membacakan seluruh menu.
+H: Memaksa atau menawarkan yang paling mahal saja.
+
+== bank | Bank: teller dan layanan nasabah | teller, customer service, dan staf cabang
+I: Bank menilai penampilan rapi, kejujuran, dan ketelitian. Prosesnya sering beberapa tahap: psikotes, wawancara HRD, wawancara pengguna, lalu pemeriksaan kesehatan.
+U: Psikotes berisi angka dan ketelitian. Latih dengan [Kraepelin](psikotesku:tes-kraepelin) ; Bermain peran melayani nasabah ; Tes menghitung uang untuk teller
+B: Pakaian formal dan rapi ; Pengetahuan dasar produk bank itu: tabungan, deposito, aplikasi ; Alasan yang jelas memilih bank ini
+Y: Seperti apa masa pelatihan untuk teller baru? ; Apakah ada perpindahan peran, misalnya dari teller ke layanan nasabah? ; Apa yang membedakan cabang ini dari cabang lain?
+T: Mengapa Anda ingin bekerja di bank?
+N: Alasan yang lebih dari sekadar gengsi.
+C: Hubungkan ketelitian atau kesukaanmu melayani dengan pekerjaan di cabang.
+J: Saya suka pekerjaan yang harus tepat dan bertemu orang. Waktu magang di koperasi, saya melayani setoran dan harus cocok setiap sore. Rasanya puas saat angkanya pas.
+H: "Karena seragamnya bagus" atau "gajinya besar".
+
+T: Apa beda tugas teller dan customer service?
+N: Pemahaman posisi yang dilamar.
+C: Jelaskan singkat dan sebut mana yang kamu lamar serta alasannya.
+J: Teller menangani transaksi uang, seperti setor, tarik, dan transfer. Layanan nasabah menangani pembukaan rekening, kartu, dan keluhan. Saya melamar teller karena terbiasa menghitung uang dengan cepat dan teliti.
+H: Menyamakan keduanya.
+
+T: Apa yang Anda lakukan bila uang di akhir hari selisih?
+N: Kejujuran.
+C: Hitung ulang, telusuri transaksi, laporkan pada hari yang sama.
+J: Saya hitung ulang, lalu saya cocokkan slip satu per satu, terutama transaksi besar dan yang dibatalkan. Kalau tetap selisih, saya laporkan ke kepala teller hari itu juga, berapa pun jumlahnya.
+H: Menutupnya dengan uang sendiri diam-diam.
+
+T: Nasabah meminta Anda melewati prosedur karena sudah kenal. Apa jawaban Anda?
+N: Kepatuhan.
+C: Tetap ramah, jelaskan bahwa prosedur melindungi nasabah itu sendiri.
+J: Saya katakan saya senang melayaninya, tetapi verifikasi ini melindungi rekening Bapak sendiri. Kalau saya melewatinya untuk satu orang, orang lain yang mengaku sebagai Bapak juga bisa lolos. Prosesnya saya bantu supaya cepat.
+H: Mengiyakan karena nasabah penting.
+
+T: Bagaimana Anda menjelaskan produk tabungan kepada nasabah baru?
+N: Kemampuan menjelaskan sederhana dan jujur soal biaya.
+C: Tanyakan kebutuhannya, jelaskan satu pilihan yang cocok, sebut biaya dan syaratnya.
+J: Saya tanya dulu rekeningnya untuk apa. Kalau untuk belanja harian, saya jelaskan tabungan yang biaya bulanannya rendah, setoran awalnya, dan cara memakai aplikasinya. Biayanya saya sebutkan sejak awal supaya tidak ada yang kaget.
+H: Menawarkan produk yang tidak dibutuhkan.
+
+T: Anda curiga sebuah transaksi tidak wajar. Apa yang Anda lakukan?
+N: Kewaspadaan.
+C: Tetap tenang, ikuti prosedur, laporkan ke atasan, jangan menuduh.
+J: Saya tetap melayani dengan tenang sambil memeriksa dokumennya. Hal yang janggal saya sampaikan ke atasan sesuai prosedur sebelum transaksi diselesaikan. Saya tidak memberi tahu nasabah bahwa saya curiga.
+H: Menuduh nasabah di depan antrean.
+
+T: Nasabah mengaku tertipu dan uangnya sudah terkirim. Apa langkah Anda?
+N: Kecepatan dan empati.
+C: Tenangkan, minta data transaksi, teruskan ke jalur pelaporan secepatnya.
+J: Saya tenangkan dan saya minta bukti transfernya, karena waktu sangat berarti. Saya teruskan segera ke bagian yang menangani laporan penipuan, lalu saya bantu mengarahkannya melapor ke kanal resmi. Saya jujur bahwa uangnya belum tentu kembali.
+H: Menyalahkan nasabah karena ceroboh.
+
+T: Bagaimana sikap Anda terhadap target penjualan produk?
+N: Keseimbangan antara target dan kejujuran.
+C: Terima bahwa target ada, dan jelaskan cara mencapainya tanpa memaksa.
+J: Saya tahu bagian depan juga punya target. Cara saya, menanyakan kebutuhan nasabah saat melayani, lalu menawarkan satu yang memang cocok. Nasabah yang merasa terbantu biasanya kembali dan membawa keluarganya.
+H: Menolak target, atau berjanji mencapai dengan cara apa pun.
+
+== satpam | Satpam | petugas keamanan kantor, toko, dan perumahan
+I: Yang dicari adalah sikap tegas, sopan, dan tenang. Jawab dengan urutan tindakan sesuai prosedur, bukan dengan adu fisik.
+U: Tes fisik dan tinggi badan sesuai syarat perusahaan ; Psikotes sederhana, misalnya [tes logika](psikotesku:tes-logika) ; Pemeriksaan kesehatan dan tes narkoba
+B: Sertifikat Gada Pratama dan KTA satpam bila punya ; SKCK yang masih berlaku ; Pakaian rapi, sepatu bersih, sikap berdiri tegak
+Y: Berapa orang dalam satu regu? ; Bagaimana sistem jaganya, 8 jam atau 12 jam? ; Kejadian apa yang paling sering ditangani di sini?
+T: Apa tugas utama seorang satpam menurut Anda?
+N: Pemahaman peran.
+C: Sebut menjaga orang dan aset, mencegah, serta melayani tamu.
+J: Mencegah lebih dulu. Mengatur orang dan kendaraan yang keluar masuk, berpatroli, dan membantu tamu. Kalau terjadi sesuatu, mengamankan lokasi dan melapor ke atasan atau polisi.
+H: "Menangkap maling."
+
+T: Ada tamu memaksa masuk tanpa izin. Apa yang Anda lakukan?
+N: Ketegasan yang sopan.
+C: Tahan dengan sopan, tanyakan tujuan, hubungi yang dituju, minta bantuan bila perlu.
+J: Saya sapa dan saya tanya hendak bertemu siapa. Saya jelaskan semua tamu harus tercatat, lalu saya hubungi orang yang dituju. Kalau tetap memaksa, saya tahan di depan pintu dan memanggil rekan, tanpa kontak fisik lebih dulu.
+H: Membentak atau mendorong.
+
+T: Anda menemukan tas tak bertuan di lobi. Apa langkah Anda?
+N: Kewaspadaan.
+C: Jangan disentuh, jauhkan orang, tanyakan, lapor.
+J: Saya tidak menyentuhnya. Saya jauhkan orang di sekitarnya, bertanya apakah ada yang merasa memiliki, dan melihat rekaman kamera. Kalau tidak ada pemiliknya, saya lapor ke komandan regu dan mengikuti prosedur.
+H: Membuka tas itu sendirian.
+
+T: Bagaimana Anda menulis laporan kejadian?
+N: Kerapian administrasi.
+C: Sebut unsur waktu, tempat, siapa, apa yang terjadi, dan tindakannya.
+J: Saya tulis jam, tempat, siapa saja yang terlibat, urutan kejadian, dan apa yang sudah saya lakukan. Hanya yang saya lihat, bukan dugaan. Fotonya saya lampirkan, lalu saya serahkan ke komandan regu di hari yang sama.
+H: Menulis pendapat pribadi sebagai fakta.
+
+T: Anda berjaga malam sendirian dan mendengar suara mencurigakan. Apa yang Anda lakukan?
+N: Ketenangan dan keselamatan diri.
+C: Beri kabar dulu, periksa dengan aman, jangan mengejar sendirian.
+J: Saya kabari rekan atau pusat lewat radio dulu, supaya ada yang tahu posisi saya. Saya periksa dari kamera, lalu mendekat dengan senter dan menjaga jarak. Kalau ada orang masuk, saya minta bantuan polisi, tidak mengejar sendiri.
+H: Langsung mengejar.
+
+T: Rekan satu regu tertidur saat jaga. Apa yang Anda lakukan?
+N: Kejujuran dan kesetiaan pada tugas.
+C: Bangunkan, pastikan pos aman, laporkan bila berulang.
+J: Saya bangunkan dan saya tanya apakah ia sakit. Posnya saya jaga dulu supaya tidak kosong. Kalau hanya sekali karena sakit, saya bantu. Kalau berulang, saya sampaikan ke komandan regu karena menyangkut keselamatan semua orang.
+H: Menutupinya terus.
+
+T: Pendidikan satpam apa yang pernah Anda ikuti?
+N: Kelayakan.
+C: Sebut tingkat pelatihan dan tahunnya. Bila belum, sebut kesediaan mengikuti.
+J: Saya sudah Gada Pratama tahun 2024, dan kartu anggotanya masih berlaku. Di sana saya belajar pengaturan lalu lintas, bela diri dasar, dan pemadaman api awal.
+H: Memakai sertifikat milik orang lain atau yang tidak resmi.
+
+T: Terjadi kebakaran kecil di gudang. Apa yang Anda lakukan lebih dulu?
+N: Urutan tindakan darurat.
+C: Bunyikan tanda bahaya, amankan orang, padamkan bila masih kecil dan aman, hubungi pemadam.
+J: Saya bunyikan tanda bahaya dan meminta orang keluar. Kalau apinya masih kecil dan jalan keluar ada di belakang saya, saya pakai alat pemadam. Kalau membesar, saya mundur, menutup pintunya, dan menunggu pemadam di gerbang untuk menunjukkan jalan.
+H: Menyelamatkan barang lebih dulu.
+
+== konten | Konten dan media sosial | admin medsos, pembuat konten, dan desainer
+I: Portofolio berbicara lebih banyak daripada CV. Siapkan tiga karya terbaik beserta ceritanya: untuk siapa, tujuannya apa, dan hasilnya bagaimana.
+U: Membuat satu konten dari brief singkat ; Menyusun rencana konten seminggu ; Tes desain atau edit video. Latih dengan [Studio Desain](alatku:desain-gambar) dan [editor video](alatku:edit-video)
+B: Tiga karya terbaik yang bisa dibuka dari HP ; Tangkapan layar angka hasilnya ; Dua ide konten untuk akun mereka
+Y: Siapa yang menyetujui konten sebelum tayang? ; Akun mana yang paling diutamakan tahun ini? ; Apa konten yang paling berhasil sejauh ini menurut tim?
+T: Ceritakan konten yang Anda buat dan hasilnya.
+N: Cara berpikir dan bukti hasil.
+C: Sebut tujuan, idenya, dan satu angka yang berkaitan dengan tujuan itu.
+J: Untuk toko kue, saya buat video 20 detik tentang cara menghias satu kue dari awal sampai jadi. Tujuannya menambah pesanan. Selama seminggu ada 35 pesan masuk yang menyebut video itu, biasanya sekitar 10.
+H: Hanya memamerkan jumlah tayangan.
+
+T: Bagaimana Anda menentukan ide konten untuk sebulan?
+N: Perencanaan.
+C: Ceritakan sumber idemu: pertanyaan pelanggan, tanggal penting, konten yang berhasil.
+J: Saya mulai dari pertanyaan yang paling sering masuk di pesan. Itu biasanya jadi separuh isinya. Sisanya saya ambil dari tanggal penting dan konten lama yang berhasil, dibuat ulang dengan sudut lain. Saya sisakan ruang kosong untuk hal yang mendadak ramai.
+H: "Tunggu ada ide."
+
+T: Angka apa yang Anda lihat untuk menilai sebuah konten?
+N: Pemahaman data.
+C: Hubungkan angka dengan tujuannya.
+J: Tergantung tujuannya. Kalau untuk dikenal, saya lihat jangkauan dan berapa orang menonton sampai selesai. Kalau untuk penjualan, saya lihat pesan masuk dan klik tautan. Jumlah simpan juga saya perhatikan karena tandanya berguna.
+H: "Yang penting ramai."
+
+T: Ada komentar negatif yang mulai ramai di akun perusahaan. Apa yang Anda lakukan?
+N: Ketenangan menghadapi krisis kecil.
+C: Jangan dihapus sembarangan. Kumpulkan fakta, beri tahu atasan, jawab dengan sopan, pindahkan ke jalur pribadi.
+J: Saya kumpulkan dulu tangkapan layarnya dan saya beri tahu atasan. Kalau keluhannya benar, kami jawab di komentar dengan sopan bahwa sedang ditangani, lalu lanjut lewat pesan pribadi. Komentar yang hanya berbeda pendapat tidak saya hapus.
+H: Berdebat memakai akun perusahaan.
+
+T: Bagaimana Anda menyesuaikan gaya bahasa dengan merek?
+N: Kepekaan bahasa.
+C: Sebut cara kamu mempelajari audiensnya dan beri contoh dua gaya.
+J: Saya baca komentar pelanggannya untuk tahu cara mereka berbicara. Untuk toko mainan saya memakai kalimat pendek dan riang. Untuk klinik saya memakai bahasa yang tenang dan jelas. Contoh kalimat yang boleh dan tidak saya kumpulkan dalam satu halaman supaya tim lain bisa mengikuti.
+H: Memakai bahasa gaul untuk semua merek.
+
+T: Bagaimana Anda mengikuti tren tanpa melanggar hak cipta?
+N: Tanggung jawab.
+C: Bedakan ide dengan salinan, pakai musik dan gambar yang boleh dipakai, sebut sumbernya.
+J: Yang saya ambil polanya, bukan karyanya. Musiknya saya pakai dari pustaka yang boleh untuk akun bisnis, dan fotonya kami buat sendiri. Kalau memakai karya orang, saya minta izin dan menyebut namanya.
+H: Mengunduh video orang lalu mengunggah ulang.
+
+T: Alat apa yang Anda pakai untuk desain, video, dan jadwal unggahan?
+N: Kesiapan bekerja.
+C: Sebut alat dan apa yang kamu buat dengannya.
+J: Desain dan video pendek saya kerjakan di aplikasi yang bisa dipakai di HP dan laptop. Jadwalnya saya susun di spreadsheet supaya semua orang bisa melihat, lalu saya jadwalkan lewat fitur bawaan aplikasinya.
+H: Daftar panjang alat yang baru pernah kamu buka sekali.
+
+T: Konten yang Anda siapkan ditolak atasan. Bagaimana sikap Anda?
+N: Menerima masukan.
+C: Tanyakan alasannya, tawarkan dua pilihan, simpan idenya untuk nanti.
+J: Saya tanya bagian mana yang kurang cocok, kadang hanya kalimat pembukanya. Lalu saya kirim dua versi supaya lebih mudah memilih. Ide yang tidak jadi saya simpan, karena bisa jadi waktunya saja yang belum pas.
+H: Tersinggung dan membiarkan jadwalnya kosong.
+
+== teknisi | Teknisi dan mekanik | bengkel, mesin, listrik, dan perawatan gedung
+I: Pewawancara ingin tahu cara berpikirmu saat mencari kerusakan dan apakah kamu bekerja dengan aman. Ceritakan perbaikan nyata yang pernah kamu lakukan.
+U: Praktik mencari kerusakan pada alat ; Tes pengetahuan mekanik. Latih dengan [tes mekanik](psikotesku:tes-mekanik) ; [Tes buta warna](psikotesku:tes-buta-warna), terutama untuk kelistrikan
+B: Sertifikat kompetensi atau pelatihan ; Foto pekerjaan yang pernah kamu selesaikan ; Sepatu tertutup untuk praktik
+Y: Alat atau mesin apa yang paling sering ditangani? ; Apakah ada jadwal perawatan berkala? ; Bagaimana aturan panggilan di luar jam kerja?
+T: Bagaimana langkah Anda mencari sumber kerusakan?
+N: Cara berpikir yang urut.
+C: Tanya gejalanya, periksa yang paling mudah dulu, ukur, baru bongkar.
+J: Saya tanya dulu sejak kapan dan apa yang berubah. Lalu saya periksa yang sederhana: sumber listrik, sekering, sambungan. Setelah itu baru saya ukur per bagian. Pernah AC yang dikira rusak kompresornya ternyata hanya kapasitornya.
+H: Langsung mengganti suku cadang satu per satu.
+
+T: Peralatan ukur apa yang biasa Anda pakai?
+N: Pengalaman praktik.
+C: Sebut alatnya dan apa yang kamu ukur.
+J: Multimeter untuk tegangan dan hambatan, tang ampere untuk arus motor, dan [jangka sorong](alatku:jangka-sorong) untuk mengukur bagian yang aus. Tang ampere yang paling sering saya pakai karena tidak perlu memutus kabel.
+H: Menyebut alat yang tidak bisa kamu baca hasilnya.
+
+T: Apa yang Anda lakukan sebelum memperbaiki mesin yang terhubung listrik?
+N: Keselamatan.
+C: Matikan sumbernya, kunci dan beri tanda, pastikan benar-benar mati, pakai pelindung.
+J: Saya matikan dari panelnya, saya pasang gembok dan tanda supaya tidak dinyalakan orang lain. Lalu saya ukur dulu untuk memastikan tidak ada tegangan. Sarung tangan dan kacamata tetap saya pakai.
+H: "Hati-hati saja, sudah biasa."
+
+T: Suku cadang aslinya kosong. Apa yang Anda lakukan?
+N: Mencari jalan keluar dengan jujur.
+C: Cek persamaan yang setara, jelaskan bedanya, minta persetujuan.
+J: Saya cari padanan dengan ukuran dan kekuatan yang sama, lalu saya jelaskan beda umur pakainya. Pemilik alat yang memutuskan. Pilihannya saya tulis di nota supaya jelas.
+H: Memasang yang tidak setara tanpa memberi tahu.
+
+T: Pelanggan tidak percaya dengan biaya perbaikannya. Bagaimana menjelaskannya?
+N: Kejujuran dan komunikasi.
+C: Tunjukkan bagian yang rusak, rinci biaya, beri pilihan.
+J: Saya tunjukkan bagian yang rusak dan saya jelaskan akibatnya kalau dibiarkan. Biayanya saya pisah antara suku cadang dan jasa. Kalau belum siap, saya sebutkan mana yang harus sekarang dan mana yang bisa menyusul.
+H: "Memang segitu di mana-mana."
+
+T: Apa beda perawatan berkala dan perbaikan setelah rusak?
+N: Pemahaman pencegahan.
+C: Jelaskan dengan contoh dan untungnya.
+J: Perawatan berkala dilakukan sebelum rusak, misalnya mengganti oli sesuai jam kerja. Biayanya kecil dan waktunya bisa diatur. Kalau menunggu rusak, mesin berhenti saat sedang dibutuhkan dan kerugiannya lebih besar.
+H: Menganggap perawatan hanya menambah biaya.
+
+T: Perbaikan Anda gagal dan alatnya rusak lagi. Apa langkah Anda?
+N: Tanggung jawab.
+C: Akui, periksa ulang dari awal, minta pendapat orang lain.
+J: Saya minta maaf dan saya periksa ulang dari awal, bukan melanjutkan dugaan pertama. Kalau dua kali belum ketemu, saya ajak rekan yang lebih senior melihatnya. Penyebabnya saya catat supaya tidak terulang.
+H: Menyalahkan cara pakai pelanggan.
+
+T: Sertifikat atau pelatihan apa yang Anda punya?
+N: Kelayakan.
+C: Sebut yang ada, dan apa yang bisa kamu kerjakan karenanya.
+J: Saya punya sertifikat kompetensi teknik pendingin dari SMK dan pernah ikut pelatihan las dasar di balai latihan kerja. Untuk pekerjaan listrik tegangan tinggi saya belum punya izinnya, jadi tidak saya kerjakan.
+H: Mengaku punya sertifikat yang tidak bisa ditunjukkan.
+
+== pimpin | Supervisor dan manajer | kepala regu, supervisor, dan manajer
+I: Pertanyaannya hampir semua meminta cerita. Siapkan lima cerita tentang orang, angka, dan keputusan yang pernah kamu ambil.
+U: Studi kasus tim atau angka penjualan ; Paparan singkat rencana 90 hari ; Tes kepemimpinan, misalnya [tes gaya kepemimpinan](psikotesku:tes-gaya-kepemimpinan)
+B: Angka hasil tim yang pernah kamu pimpin ; Cerita tentang anggota yang berkembang ; Pertanyaan tajam tentang keadaan tim yang akan kamu pegang
+Y: Apa masalah terbesar tim ini sekarang? ; Keputusan apa yang bisa saya ambil sendiri? ; Bagaimana keberhasilan saya akan diukur dalam enam bulan pertama?
+T: Seperti apa gaya Anda memimpin?
+N: Kesadaran diri dan keluwesan.
+C: Jelaskan dengan contoh dua orang yang kamu perlakukan berbeda karena kebutuhannya berbeda.
+J: Untuk anggota baru saya dampingi tiap hari dan saya beri contoh. Untuk yang sudah ahli, saya beri tujuan dan saya tanya seminggu sekali. Pernah saya keliru memperlakukan sama rata, dan yang senior merasa diawasi terus.
+H: "Saya demokratis", lalu berhenti.
+
+T: Anggota tim Anda kinerjanya turun. Apa yang Anda lakukan?
+N: Cara menangani orang.
+C: Bicara berdua, cari sebabnya, sepakati target kecil, tindak lanjuti.
+J: Saya ajak bicara berdua dan saya tunjukkan datanya. Ternyata ia mengurus anak yang sakit dan kurang tidur. Kami tukar shiftnya selama sebulan dan menyepakati target mingguan. Bulan berikutnya hasilnya kembali seperti semula.
+H: Langsung memberi surat peringatan.
+
+T: Bagaimana Anda membagi tugas dan memastikan selesai?
+N: Pengelolaan pekerjaan.
+C: Sebut kejelasan hasil, penanggung jawab, tenggat, dan titik periksa.
+J: Setiap tugas punya satu nama dan satu tanggal, meskipun dikerjakan berdua. Di awal saya minta mereka mengulang apa yang diminta, supaya kami sepaham. Di tengah jalan ada satu titik periksa, jadi saya tidak terkejut di akhir.
+H: Mengecek setiap jam.
+
+T: Dua anggota tim berselisih. Bagaimana Anda menengahinya?
+N: Keadilan.
+C: Dengarkan terpisah, cari masalah kerjanya, sepakati aturan bersama.
+J: Saya dengarkan masing-masing dulu tanpa memihak. Biasanya akarnya pembagian tugas yang tidak jelas. Setelah itu kami duduk bertiga, menulis siapa mengerjakan apa, dan sepakat membicarakannya langsung bila terjadi lagi.
+H: "Biarkan saja, nanti juga selesai."
+
+T: Ceritakan perubahan yang Anda jalankan dan awalnya ditolak tim.
+N: Kemampuan mengajak orang berubah.
+C: Sebut alasan penolakannya, apa yang kamu dengar dari mereka, dan bukti kecil yang meyakinkan.
+J: Saya mengganti catatan kertas dengan spreadsheet, dan yang senior menolak karena merasa ribet. Saya coba dulu dengan dua orang selama dua minggu. Setelah laporan mereka selesai satu jam lebih cepat, yang lain minta diajari.
+H: "Saya perintahkan, mereka harus ikut."
+
+T: Bagaimana Anda menyampaikan target berat dari atasan kepada tim?
+N: Kejujuran kepada dua pihak.
+C: Pahami alasannya, sampaikan apa adanya, pecah menjadi langkah, bawa masukan tim ke atas.
+J: Saya tanyakan dulu alasannya ke atasan supaya bisa menjelaskan. Ke tim saya katakan terus terang targetnya naik 20 persen dan kami bahas dari mana tambahannya. Usul mereka saya bawa ke atasan, termasuk bantuan yang kami perlukan.
+H: Menyalahkan atasan di depan tim.
+
+T: Bagaimana Anda menilai kinerja dengan adil?
+N: Ukuran yang jelas.
+C: Sebut ukuran yang disepakati di awal dan catatan sepanjang waktu.
+J: Ukurannya kami sepakati di awal tahun dan saya catat kejadian penting setiap bulan, yang baik maupun yang kurang. Jadi saat penilaian, yang dibahas bukan hanya dua minggu terakhir.
+H: Mengandalkan ingatan dan kedekatan.
+
+T: Apa yang akan Anda lakukan pada tiga bulan pertama?
+N: Cara kamu masuk ke tim baru.
+C: Dengarkan dulu, perbaiki satu hal kecil, baru usulkan perubahan besar.
+J: Bulan pertama saya bicara dengan setiap anggota dan ikut melihat pekerjaannya. Bulan kedua saya perbaiki satu masalah yang paling sering disebut. Bulan ketiga saya ajukan rencana setahun beserta angkanya.
+H: Mengumumkan perombakan sejak hari pertama.
+
+== magang | Magang dan PKL | mahasiswa, siswa SMK, dan peserta program magang
+I: Untuk magang, kemauan belajar dan kejelasan jadwal lebih penting daripada pengalaman. Tunjukkan bahwa kamu sudah memikirkan apa yang ingin kamu bawa pulang.
+U: Tugas kecil sesuai bidang ; Percakapan singkat bahasa Inggris di beberapa perusahaan ; Membaca portofolio atau tugas kuliah
+B: Surat pengantar sekolah atau kampus. Cek contohnya di [Suratku](situs:suratku/) ; Jadwal kuliah dan tanggal magang yang pasti ; Satu tugas atau proyek yang kamu banggakan
+Y: Tugas seperti apa yang biasanya dikerjakan peserta magang? ; Siapa pembimbing saya nanti? ; Apakah ada penilaian atau laporan di akhir?
+T: Mengapa Anda ingin magang di sini?
+N: Alasan yang spesifik.
+C: Sebut satu hal yang dikerjakan perusahaan itu dan hubungkan dengan pelajaranmu.
+J: Di kampus saya belajar merancang kemasan, tetapi hanya di layar. Di sini saya bisa melihat dari rancangan sampai dicetak. Itu yang tidak bisa saya dapat di kelas.
+H: "Karena wajib magang."
+
+T: Apa yang ingin Anda pelajari selama magang?
+N: Tujuan yang jelas.
+C: Sebut dua hal yang bisa diukur di akhir.
+J: Saya ingin bisa membaca laporan penjualan dan membuat satu kampanye kecil dari awal sampai evaluasi. Kalau di akhir saya bisa menjelaskan dua hal itu, magang saya berhasil.
+H: "Ingin menambah pengalaman."
+
+T: Bagaimana Anda membagi waktu antara kuliah dan magang?
+N: Kepastian jadwal.
+C: Sebut hari dan jam yang pasti serta kapan ujianmu.
+J: Semester ini kuliah saya hanya Senin dan Selasa, jadi Rabu sampai Jumat penuh untuk magang. Minggu ujian ada di bulan Maret, dan tanggalnya akan saya beri tahu sejak awal.
+H: "Nanti saya atur."
+
+T: Anda diberi tugas yang belum pernah diajarkan. Apa yang Anda lakukan?
+N: Kemandirian yang tahu kapan bertanya.
+C: Coba dulu dengan batas waktu, lalu bertanya dengan membawa hasil percobaan.
+J: Saya cari contohnya dulu dan saya coba sekitar setengah jam. Kalau masih buntu, saya tanya sambil menunjukkan apa yang sudah saya coba. Jawabannya saya catat supaya tidak bertanya hal yang sama dua kali.
+H: Diam berhari-hari karena malu bertanya.
+
+T: Tugas Anda ternyata banyak pekerjaan kecil. Bagaimana sikap Anda?
+N: Sikap terhadap pekerjaan.
+C: Kerjakan dengan baik, amati alurnya, lalu minta tugas lain saat waktunya tepat.
+J: Saya kerjakan dengan rapi, karena dari situ orang menilai apakah saya bisa diberi yang lebih besar. Sambil mengarsipkan, saya belajar dokumen apa saja yang ada. Kalau sudah lancar, saya tanya apakah ada yang bisa saya bantu lagi.
+H: Mengeluh di hari ketiga.
+
+T: Proyek kelompok apa yang paling Anda ingat?
+N: Peranmu dalam kelompok.
+C: Sebut bagianmu, satu masalah dalam kelompok, dan cara menyelesaikannya.
+J: Kami membuat rencana usaha kopi dan satu anggota tidak pernah hadir. Saya hubungi langsung, ternyata ia bekerja malam. Bagiannya kami ganti jadi yang bisa dikerjakan dari rumah, dan ia menyelesaikannya.
+H: "Saya mengerjakan semuanya sendiri."
+
+T: Kapan dan berapa lama Anda bisa magang?
+N: Kecocokan dengan kebutuhan mereka.
+C: Sebut tanggal mulai, tanggal selesai, dan apakah bisa diperpanjang.
+J: Mulai 1 Februari sampai 31 Mei, empat hari seminggu. Kalau pekerjaannya belum selesai, saya masih bisa sampai pertengahan Juni.
+H: Belum tahu tanggal dari kampus.
+
+T: Apa yang ingin Anda tinggalkan sebagai hasil magang?
+N: Keinginan memberi, bukan hanya mengambil.
+C: Tawarkan hal kecil yang berguna dan masuk akal.
+J: Saya ingin meninggalkan panduan singkat untuk peserta magang berikutnya, berisi cara memakai sistem dan contoh tugasnya. Saya bisa menulisnya sedikit demi sedikit sejak minggu pertama.
+H: Janji besar yang tidak mungkin selesai.
+
+== bersih | Cleaning service dan office boy | petugas kebersihan, OB, dan housekeeping
+I: Yang dilihat adalah kejujuran, kerapian, dan apakah kamu tahu cara kerja yang aman. Datang dengan pakaian bersih sudah menjadi jawaban pertama.
+U: Praktik membersihkan satu ruangan ; Pertanyaan tentang bahan pembersih ; Pemeriksaan kesehatan sederhana
+B: Surat pengalaman kerja bila ada ; SKCK bila diminta ; Kepastian jam datang pagi dan transportasi
+Y: Area mana yang menjadi tanggung jawab saya? ; Apakah alat dan bahan disediakan? ; Jam kerjanya mulai pukul berapa?
+T: Bagaimana urutan Anda membersihkan sebuah ruangan?
+N: Cara kerja yang benar.
+C: Dari atas ke bawah, dari dalam ke arah pintu, lalu periksa ulang.
+J: Saya buka jendela, saya buang sampah, lalu saya lap bagian atas dulu, seperti lampu dan rak. Setelah itu meja dan kursi, terakhir lantainya dari ujung ke arah pintu. Sebelum keluar saya lihat sekali lagi dari depan pintu.
+H: Mengepel lebih dulu lalu mengelap meja di atasnya.
+
+T: Bahan pembersih apa yang tidak boleh dicampur?
+N: Keselamatan.
+C: Sebut contohnya dan alasannya.
+J: Pemutih tidak boleh dicampur dengan pembersih kamar mandi yang mengandung asam atau dengan amonia, karena uapnya beracun. Saya selalu membaca labelnya, memakai sarung tangan, dan membuka jendela.
+H: "Dicampur supaya lebih kuat."
+
+T: Anda menemukan uang atau barang berharga saat membersihkan. Apa yang Anda lakukan?
+N: Kejujuran.
+C: Jangan disimpan. Serahkan ke atasan dan minta dicatat.
+J: Saya serahkan ke atasan atau satpam saat itu juga dan saya sebutkan tempat serta jamnya. Saya minta dicatat supaya pemiliknya mudah mencari.
+H: Menunggu ada yang mencari.
+
+T: Ada tumpahan air di lorong yang ramai. Apa yang Anda lakukan dulu?
+N: Mendahulukan keselamatan orang.
+C: Pasang tanda, keringkan, baru lanjut pekerjaan lain.
+J: Saya pasang tanda lantai basah dulu supaya tidak ada yang terpeleset, lalu saya keringkan. Kalau tandanya jauh, saya berdiri di situ dan minta rekan mengambilkan.
+H: Mengambil pel dulu dan meninggalkan tumpahannya.
+
+T: Atasan bilang hasil kerja Anda kurang bersih. Bagaimana sikap Anda?
+N: Menerima masukan.
+C: Minta ditunjukkan bagiannya, perbaiki saat itu, jadikan kebiasaan.
+J: Saya minta ditunjukkan bagian yang kurang, lalu saya bersihkan saat itu juga. Bagian itu saya tambahkan ke daftar periksa saya supaya tidak terlewat besoknya.
+H: Membantah bahwa tadi sudah dibersihkan.
+
+T: Beberapa ruangan minta dibersihkan bersamaan. Bagaimana Anda mengaturnya?
+N: Mengatur urutan.
+C: Dahulukan yang akan dipakai atau yang berbahaya, lalu beri kabar.
+J: Saya tanya mana yang akan dipakai lebih dulu. Ruang rapat untuk tamu jam sembilan saya dahulukan, ruang lain menyusul. Orangnya saya beri tahu kira-kira kapan saya ke sana.
+H: Mengerjakan semuanya setengah-setengah.
+
+T: Apakah Anda bersedia mengerjakan tugas lain seperti menyiapkan minuman atau fotokopi?
+N: Keluwesan.
+C: Jawab sesuai kesediaanmu dan tanyakan batas tugasnya dengan sopan.
+J: Bersedia, di tempat lama saya juga menyiapkan minuman rapat dan memfotokopi. Asal saya tahu urutannya, supaya kebersihan tetap terjaga.
+H: "Itu bukan tugas saya."
+
+T: Mengapa Anda memilih pekerjaan ini?
+N: Kesungguhan.
+C: Jawab jujur. Pekerjaan ini penting dan boleh dibanggakan.
+J: Saya suka melihat tempat yang tadinya kotor jadi rapi, dan jam kerjanya cocok dengan keadaan keluarga saya. Di tempat lama saya bekerja tiga tahun dan jarang absen.
+H: "Tidak ada pilihan lain."
+
+== remote | Kerja dari rumah | admin jarak jauh, penulis, dan pekerjaan daring
+I: Tanpa atasan yang melihat langsung, pewawancara mencari orang yang bisa mengatur diri dan rajin memberi kabar. Wawancaranya hampir pasti lewat video.
+U: Tugas percobaan singkat ; Tes menulis pesan yang jelas ; Pemeriksaan internet dan laptop
+B: Tempat yang tenang dan internet cadangan ; Contoh pekerjaan yang bisa dibuka lewat tautan ; Kontrak tertulis. Periksa lowongannya di [cek loker palsu](hub:loker/cek-loker-palsu/)
+Y: Jam berapa saya harus bisa dihubungi? ; Alat apa yang dipakai tim untuk berkomunikasi? ; Bagaimana hasil kerja dinilai?
+T: Bagaimana Anda mengatur waktu saat bekerja dari rumah?
+N: Disiplin tanpa diawasi.
+C: Ceritakan jam kerjamu, ruangmu, dan cara kamu memulai hari.
+J: Jam kerja saya tetap, mulai pukul delapan. Pagi saya tulis tiga hal yang harus selesai hari itu. Saya punya meja sendiri, dan keluarga tahu kalau pintunya tertutup berarti saya sedang bekerja.
+H: "Fleksibel, kapan saja saya sempat."
+
+T: Bagaimana tim bisa tahu pekerjaan Anda berjalan?
+N: Kebiasaan memberi kabar.
+C: Sebut kapan dan bagaimana kamu melapor.
+J: Sore hari saya kirim tiga baris: yang selesai, yang masih berjalan, dan yang butuh bantuan. Kalau ada yang akan terlambat, saya kabari sebelum tenggatnya, bukan sesudahnya.
+H: Menunggu ditanya.
+
+T: Internet di rumah Anda mati saat jam kerja. Apa yang Anda lakukan?
+N: Kesiapan.
+C: Sebut cadanganmu dan cara memberi kabar.
+J: Saya pindah ke data HP dan mengabari tim. Kalau lama, ada tempat kerja bersama 10 menit dari rumah. Pekerjaan yang bisa dikerjakan tanpa internet selalu saya siapkan juga.
+H: Menghilang sampai internetnya menyala.
+
+T: Bagaimana Anda menghindari salah paham saat hanya lewat pesan?
+N: Komunikasi tertulis.
+C: Tulis lengkap, sebut tenggat, ulangi kesepakatan, dan telepon bila sudah berputar-putar.
+J: Saya tulis apa yang dibutuhkan, contohnya, dan kapan. Setelah rapat saya kirim ringkasan siapa mengerjakan apa. Kalau sudah tiga kali balas belum jelas, saya ajak menelepon lima menit.
+H: Pesan pendek seperti "yang kemarin gimana?"
+
+T: Pernahkah Anda bekerja jarak jauh sebelumnya?
+N: Pengalaman, atau hal yang mirip.
+C: Kalau belum, ceritakan kerja kelompok daring, kerja lepas, atau mengurus usaha lewat HP.
+J: Pekerjaan tetap jarak jauh belum pernah, tetapi setahun terakhir saya mengerjakan input data lepas untuk dua toko daring. Semua lewat spreadsheet dan pesan, dan tenggatnya selalu saya tepati.
+H: Mengarang pengalaman.
+
+T: Bagaimana Anda menjaga kerahasiaan data perusahaan di rumah?
+N: Tanggung jawab.
+C: Sebut kebiasaan nyata pada perangkat, kata sandi, dan ruang kerja.
+J: Laptop saya hanya saya yang memakai, layarnya terkunci otomatis, dan kata sandinya saya simpan di pengelola kata sandi. Saya tidak mengerjakannya lewat wifi umum tanpa pengaman.
+H: Memakai laptop bersama keluarga dengan akun yang sama.
+
+T: Bagaimana Anda memisahkan pekerjaan dan urusan rumah?
+N: Ketahanan jangka panjang.
+C: Sebut batas yang kamu buat dan bagaimana keluarga membantu.
+J: Anak saya di sekolah sampai pukul satu, jadi pekerjaan yang butuh tenang saya kerjakan pagi. Siang untuk membalas pesan. Setelah pukul lima laptop saya tutup supaya besoknya segar.
+H: Mengaku selalu siaga 24 jam.
+
+T: Apa yang Anda lakukan bila merasa pekerjaan yang diminta tidak jelas?
+N: Berani bertanya dari jauh.
+C: Tunjukkan bahwa kamu bertanya dengan pilihan, bukan hanya "maksudnya apa".
+J: Saya kirim pemahaman saya: "Yang saya tangkap, daftarnya per kota dan selesai Kamis. Betul?" Dengan begitu mereka cukup menjawab ya atau membetulkan satu bagian.
+H: Mengerjakan dengan menebak.

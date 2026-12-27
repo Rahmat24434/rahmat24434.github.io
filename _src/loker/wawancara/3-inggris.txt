@@ -1,0 +1,100 @@
+== inggris | Interview bahasa Inggris | pertanyaan dan jawaban sederhana dalam bahasa Inggris
+I: Bahasa Inggris yang sederhana dan jelas lebih baik daripada kalimat rumit yang tersendat. Pakai kalimat pendek, satu pikiran per kalimat.
+U: Percakapan 5 sampai 10 menit ; Membaca teks pendek lalu menjelaskannya ; Tes tertulis. Latih dengan [latihan TOEFL](alatku:latihan-toefl) dan [latihan tenses](alatku:latihan-tenses)
+B: Perkenalan satu menit yang sudah kamu latih. Susun dengan [pembuat perkenalan diri](hub:loker/perkenalan-diri/) ; Tiga cerita pengalaman dalam bahasa Inggris ; Cara meminta pengulangan dengan sopan: "Sorry, could you say that again, please?"
+Y: What does a normal day look like in this role? ; How do you support new employees in the first months? ; What are the next steps after this interview?
+T: Tell me about yourself.
+N: Kelancaran dan pilihan isi.
+C: Present, past, future: kegiatanmu sekarang, pengalaman yang berkaitan, lalu alasan melamar.
+J: I'm Rizky. I work as an admin assistant in a car workshop, where I handle about forty invoices a day. Before that, I did a six-month internship at a cooperative. I'm looking for a role where I can work more with data, and that is why I applied here.
+H: Menghafal kata demi kata. Hafalkan urutannya saja.
+
+T: Why do you want to work here?
+N: Minat yang nyata.
+C: Satu fakta tentang perusahaan, satu hal yang ingin kamu kerjakan.
+J: I read that you opened three new branches this year. I enjoy planning deliveries, and I would like to do it on a bigger scale.
+H: "Because this company is very good."
+
+T: What are your strengths?
+N: Kelebihan yang berguna dan ada buktinya.
+C: Satu kelebihan, satu contoh.
+J: I'm organised. In my last job, I made a checklist before every delivery. After that, we almost never sent the wrong item.
+H: Daftar kata sifat tanpa contoh.
+
+T: What is your weakness?
+N: Kejujuran dan usaha memperbaiki.
+C: Sebut kekurangan yang nyata, lalu apa yang sudah kamu lakukan.
+J: I used to be nervous when speaking in front of many people. So I started to present our weekly report myself. I still get nervous, but it is much better now.
+H: "I'm a perfectionist."
+
+T: Tell me about a challenge you faced at work.
+N: Cara menyelesaikan masalah.
+C: Situation, task, action, result. Dua kalimat untuk tindakannya.
+J: One day our system went down during the busiest hour. I asked my team to write the orders on paper, and I called the technician. We entered the data after the system came back, and no order was lost.
+H: Berhenti di masalahnya tanpa hasil.
+
+T: Why did you leave your last job?
+N: Alasan yang sehat.
+C: Bicara tentang arah barumu. Tetap netral.
+J: My contract ended in October. I learned a lot there, and now I'm looking for a place where I can stay longer and take more responsibility.
+H: Mengeluh tentang atasan lama.
+
+T: Where do you see yourself in five years?
+N: Arah yang masuk akal.
+C: Sebut kemampuan yang ingin dikuasai.
+J: In the first two years, I want to understand every part of this job. After that, I hope I can train new staff or lead a small team.
+H: "In your position."
+
+T: How do you handle pressure?
+N: Cara mengatur diri.
+C: Sebut langkahmu, lalu satu contoh.
+J: I write down everything, then I start with the task that other people are waiting for. Last month I had three reports due on the same day. I finished the urgent one first and asked for more time for the last one.
+H: "I never feel pressure."
+
+T: Can you describe your current job?
+N: Kejelasan menjelaskan.
+C: Pakai present simple untuk kegiatan rutin.
+J: I check the stock every morning, prepare the orders, and update the numbers in Excel. I also answer questions from customers by phone.
+H: Mencampur waktu lampau dan sekarang.
+
+T: Tell me about a time you worked in a team.
+N: Peranmu dalam tim.
+C: Sebut bagianmu dengan "I", bukan hanya "we".
+J: We organised a campus bazaar with twelve people. I was in charge of the schedule. When one seller cancelled, I called another one from our waiting list, and the event went well.
+H: Hanya memakai "we" sehingga peranmu tidak terlihat.
+
+T: What is your expected salary?
+N: Harapan yang masuk akal.
+C: Beri rentang dan katakan bisa dibicarakan.
+J: Based on the tasks and the minimum wage in this city, I expect between five and five point eight million rupiah per month. I'm open to discussion.
+H: "Up to you."
+
+T: When can you start?
+N: Kepastian waktu.
+C: Sebut masa pemberitahuan bila masih bekerja.
+J: I need to give one month's notice, so I can start in the first week of February.
+H: Menjanjikan waktu yang tidak bisa kamu tepati.
+
+T: How good is your English?
+N: Kejujuran.
+C: Sebut apa yang bisa kamu lakukan, bukan hanya "a little".
+J: I can write emails and talk with customers about orders. Sometimes I need to ask people to repeat, but I'm comfortable doing that. I practise every day.
+H: Meminta maaf berkali-kali.
+
+T: What do you know about our company?
+N: Persiapan.
+C: Dua fakta dari situs resmi dan satu pertanyaan.
+J: You make food packaging, and many of your customers are small bakeries. I also saw that you have a new paper line. I'd like to know more about it.
+H: Menebak.
+
+T: Why should we hire you?
+N: Mencocokkan diri dengan kebutuhan.
+C: Dua kebutuhan dari iklan, dua bukti.
+J: You need someone who is careful with numbers and can start soon. I do daily stock reports, and my numbers match the shelves. I can start next week.
+H: "Because I need this job."
+
+T: Do you have any questions for us?
+N: Ketertarikan.
+C: Siapkan dua pertanyaan tentang pekerjaan, bukan hanya soal libur dan gaji.
+J: Yes, two questions. What would you like the new person to finish in the first three months? And who will I work with most of the time?
+H: "No, everything is clear."

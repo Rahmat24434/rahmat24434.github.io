@@ -210,7 +210,7 @@ KUNCI = {
         'simulasi/': 'tryout try out soal ujian', 'latihan/': 'soal kilat pembahasan',
     },
     'loker': {
-        'rekrutmen-resmi/': 'bumn pertamina pln kai bri bca mandiri tni polri astra indomaret alfamart website asli luar negeri tki pmi', 'cek-loker-palsu/': 'penipuan lowongan scam modus hoaks', 'latihan-interview/': 'wawancara kerja pertanyaan jawaban hrd simulasi',
+        'rekrutmen-resmi/': 'bumn pertamina pln kai bri bca mandiri tni polri astra indomaret alfamart website asli luar negeri tki pmi', 'cek-loker-palsu/': 'penipuan lowongan scam modus hoaks', 'latihan-interview/': 'wawancara kerja pertanyaan jawaban hrd simulasi star cerita pengalaman', 'perkenalan-diri/': 'introduction tell me about yourself hrd wawancara contoh english', 'latihan-interview/pertanyaan-umum/': 'wawancara hrd kelebihan kekurangan gaji diharapkan', 'latihan-interview/bahasa-inggris/': 'english interview wawancara tell me about yourself', 'latihan-interview/pindah-kerja-phk/': 'alasan resign gap jeda cv',
         'catatan-lamaran/': 'tracker lacak status job', 'posisi/kerja-dari-rumah/': 'wfh remote online freelance sampingan', 'posisi/part-time/': 'paruh waktu mahasiswa sampingan', 'posisi/fresh-graduate/': 'lulusan baru internship mt', 'posisi/driver/': 'sopir ojol kurir paket',
         'posisi/admin/': 'administrasi online shop', 'posisi/satpam/': 'security gada pratama', 'posisi/it/': 'programmer developer web', 'posisi/operator-produksi/': 'pabrik garmen', 'posisi/barista/': 'waiter kafe cafe restoran crew',
     },
@@ -282,7 +282,7 @@ def buat_indeks():
                 semua |= (kata(bersih(judul.group(1)) if judul else '') - UMUM - BUANG) | kata(KUNCI.get(k, {}).get(jalur, ''))
             sisa = [w for w in sorted(semua - kata(label)) if w not in ('html', 'info', 'panduan') and (len(w) > 1 or w.isdigit())]
             r = [i_desain if k == 'alatku' and jalur[:-5] in HAL_DESAINKU else i, jalur, label, ' '.join(sisa)]
-            if DAERAH.search(jalur) or k == 'kodepos' or k == 'loker' and re.fullmatch(r'[a-z-]+/', jalur) and jalur not in UTAMA['loker']:
+            if DAERAH.search(jalur) or k == 'kodepos' or k == 'loker' and re.fullmatch(r'[a-z-]+/', jalur) and jalur not in UTAMA['loker'] and jalur != 'perkenalan-diri/':
                 r.append(1)
             elif jalur in UTAMA.get(k, ()):
                 r.append(2)
@@ -1226,6 +1226,16 @@ MANIFES = {
 }
 
 
+sys.path.insert(0, os.path.join(AKAR_HUB, '_src', 'loker'))
+import interview as _IV  # noqa: E402
+from posisi import P as _LOWONG  # noqa: E402
+sys.path.pop(0)
+# halaman isi yang dikenal asisten tetapi tidak dihitung sebagai alat: (alamat, nama, keterangan, ikon, kategori)
+PENDAMPING = [(f'/loker/latihan-interview/{s}/', 'Interview ' + (n if i in ('it', 'inggris', 'cs', 'sales') else n[0].lower() + n[1:]), f'{len(_IV.G[i]["q"])} pertanyaan dan contoh jawabannya.', 'message-square-quote', 'cari-kerja')
+              for i, (s, _, n, _) in _IV.HAL.items() if f'loker/latihan-interview/{s}/' not in ALAT] + [
+                  (f'/loker/posisi/{x["slug"]}/', f'Loker {x["nama"] if x["slug"] == "it" else x["nama"][0].lower() + x["nama"][1:]}', 'Tugas, syarat, tes, dan lowongannya.', 'briefcase-business', 'cari-kerja') for x in _LOWONG if f'loker/posisi/{x["slug"]}/' not in ALAT]
+
+
 def data_tanya(indeks):
     """Bahan asisten (aset/tanya.json): semua alat beserta kategori, kata kunci, dan langkah pemakaiannya, daftar daerah, dan kalender Hijriah."""
     kata_u = {}
@@ -1250,6 +1260,8 @@ def data_tanya(indeks):
             if m:
                 langkah = [re.sub(r'\b(kotak|area|kolom|formulir|panel|tabel|daftar|pilihan|isian)( [a-z]+)? di (?:atas|bawah|samping|kiri|kanan)\b', r'\1\2', re.sub(r'\s+([.,;:])', r'\1', bersih(re.sub(r'</?(?:strong|b)>', '**', t)))) for t in re.findall(r'<li>(.*?)</li>', m[1], re.S)][:3]
         alat.append([x['u'], x['n'], x['k'], ke[x['ur']['slug']], kata_u.get(x['u'], ''), langkah, 1 if x['u'] in utama else 0, 0, soal])
+    for u, n, k, _, kt in PENDAMPING:
+        alat.append([u, n, k, ke[kt], kata_u.get(u, ''), None, 0, 0, ''])
     daerah = []
     for pv, slug in re.findall(r'/kodepos/([a-z-]+)/((?:kabupaten|kota)-[a-z0-9-]+)/<', open(os.path.join(AKAR_HUB, 'kodepos', 'sitemap.xml'), encoding='utf-8').read()):
         h = open(os.path.join(AKAR_HUB, 'kodepos', pv, slug, 'index.html'), encoding='utf-8').read()
@@ -1276,7 +1288,8 @@ def main():
     data_tanya(indeks)
     # nama dan ikon semua alat, dibaca halaman depan hanya bila ada riwayat "Terakhir dibuka"
     with open('aset/katalog.json', 'w', encoding='utf-8') as f:
-        json.dump({x['u']: [x['n'], x['i'], *x['ur']['warna']] for x in ALAT.values()}, f, ensure_ascii=False, separators=(',', ':'))
+        warna = {u['slug']: u['warna'] for u in U.URUSAN}
+        json.dump({x['u']: [x['n'], x['i'], *x['ur']['warna']] for x in ALAT.values()} | {u: [n, lucide(i), *warna[kt]] for u, n, _, i, kt in PENDAMPING}, f, ensure_ascii=False, separators=(',', ':'))
     global RAK
     open('aset/rak.css', 'w', encoding='utf-8').write(rak_css())
     RAK = f'<link rel="stylesheet" href="/aset/rak.css?v={sidik("aset/rak.css")}">\n'

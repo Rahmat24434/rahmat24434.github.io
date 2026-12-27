@@ -1,0 +1,402 @@
+== buka | Pembuka | Hampir selalu muncul di sepuluh menit pertama
+T: Silakan perkenalkan diri Anda.
+N: Cara kamu merangkum diri dan memilih hal yang berkaitan dengan posisi ini.
+C: Siapkan versi satu menit: siapa kamu, pengalaman atau pendidikan yang paling dekat dengan posisinya, satu hasil yang bisa dibuktikan, lalu alasan melamar.
+J: Saya Dinda, lulusan D3 Akuntansi. Dua tahun terakhir saya memegang kas kecil dan faktur di toko bangunan. Selisih kas yang tadinya sering muncul bisa kami tekan dengan pencatatan harian. Saya melamar ke sini karena ingin mengerjakan pembukuan yang lebih lengkap sampai laporan bulanan.
+H: Membaca ulang seluruh isi CV, atau bercerita panjang soal keluarga.
+
+T: Ceritakan isi CV Anda dengan singkat.
+N: Apakah kamu paham urutan perjalananmu dan jujur dengan yang tertulis.
+C: Mulai dari yang terbaru. Sebut peran dan satu hasil dari tiap tempat, lalu hubungkan dengan posisi ini. Cukup dua menit.
+J: Terakhir saya staf administrasi di bengkel resmi selama satu setengah tahun, mengurus sekitar 40 nota servis per hari. Sebelumnya saya magang enam bulan di koperasi dan belajar menata arsip. Dua pengalaman itu yang paling dekat dengan pekerjaan di sini.
+H: Menyebut tanggal atau jabatan yang berbeda dari yang tertulis di CV.
+
+T: Mengapa Anda melamar di perusahaan kami?
+N: Apakah kamu benar-benar memilih perusahaan ini, atau sekadar menyebar lamaran.
+C: Gabungkan satu hal nyata tentang perusahaan dengan satu hal yang ingin kamu kerjakan. Dua kalimat yang spesifik lebih kuat daripada pujian panjang.
+J: Saya membaca bahwa perusahaan ini membuka tiga cabang baru tahun ini, jadi pekerjaan pengiriman pasti bertambah. Saya sudah dua tahun menyusun jadwal kirim di tempat lama dan ingin mengerjakannya dalam skala yang lebih besar.
+H: Jawaban yang cocok untuk perusahaan mana saja, seperti "karena perusahaan ini besar dan bagus".
+
+T: Apa yang Anda ketahui tentang perusahaan kami?
+N: Kesungguhan menyiapkan diri sebelum datang.
+C: Baca situs resmi, media sosial, dan berita terbarunya. Sebut produk, pelanggannya, dan satu perkembangan terakhir.
+J: Perusahaan ini membuat kemasan makanan sejak awal 2000-an dan pelanggannya kebanyakan usaha roti dan katering. Dari media sosialnya saya lihat baru ada lini kemasan kertas. Saya ingin tahu lebih banyak soal itu.
+H: Menebak. Kalau ada yang belum kamu tahu, katakan bagian mana yang sudah kamu baca.
+
+T: Mengapa Anda tertarik dengan posisi ini?
+N: Apakah kamu paham pekerjaannya sehari-hari.
+C: Ambil dua tugas dari iklan lowongan, lalu jelaskan mengapa kamu suka atau sudah biasa mengerjakannya.
+J: Di iklannya tertulis tugas utamanya membuat laporan stok dan berhubungan dengan pemasok. Dua hal itu yang paling sering saya kerjakan, dan saya senang kalau angka di laporan cocok dengan barang di rak.
+H: Alasan yang hanya menguntungkanmu, misalnya "karena dekat rumah", tanpa menyebut pekerjaannya.
+
+T: Dari mana Anda tahu lowongan ini?
+N: Biasanya hanya pembuka, tetapi bisa menunjukkan minatmu.
+C: Jawab jujur dan singkat. Kalau dari karyawan di sana, sebut namanya setelah ia mengizinkan.
+J: Dari halaman karier di situs perusahaan. Saya memang mengikuti beberapa perusahaan logistik di kota ini, dan lowongan ini yang paling dekat dengan pengalaman saya.
+H: "Lupa, saya melamar di banyak tempat."
+
+T: Mengapa kami harus memilih Anda?
+N: Kemampuan mencocokkan diri dengan kebutuhan mereka.
+C: Sebut dua atau tiga kebutuhan dari iklan, lalu bukti singkat untuk tiap kebutuhan.
+J: Anda mencari orang yang bisa Excel, teliti, dan siap langsung bekerja. Saya setiap hari memakai pivot table untuk rekap penjualan, laporan saya jarang dikembalikan, dan saya bisa mulai minggu depan.
+H: Merendahkan pelamar lain atau hanya berkata "saya pekerja keras".
+
+T: Apa kegiatan Anda saat ini?
+N: Apakah kamu tetap bergerak, baik sedang bekerja maupun mencari kerja.
+C: Sebut kegiatan utama dan satu hal yang sedang kamu tingkatkan.
+J: Kontrak saya selesai bulan lalu. Sekarang saya membantu pembukuan usaha katering kakak saya, sambil belajar rumus Excel yang belum saya kuasai.
+H: "Tidak ada, menganggur saja." Hampir selalu ada kegiatan yang bisa kamu ceritakan.
+
+== diri | Tentang diri | Sifat, cara kerja, dan rencana
+T: Apa kelebihan Anda?
+N: Apakah kelebihanmu berguna untuk posisi ini dan ada buktinya.
+C: Pilih satu atau dua yang dibutuhkan posisi ini, lalu beri contoh nyata.
+J: Saya rapi dalam mencatat. Di tempat lama saya membuat daftar periksa sebelum barang dikirim, dan salah kirim yang biasanya terjadi beberapa kali sebulan menjadi hampir tidak ada.
+H: Deretan sifat tanpa contoh: jujur, disiplin, bertanggung jawab, pekerja keras.
+
+T: Apa kekurangan Anda?
+N: Kejujuran dan apakah kamu berusaha memperbaikinya.
+C: Pilih kekurangan yang nyata tetapi tidak menggagalkan pekerjaan utama, lalu sebut langkah yang sudah kamu jalankan.
+J: Dulu saya sulit menolak permintaan bantuan sehingga pekerjaan saya sendiri tertunda. Sekarang saya mencatat tenggat di kalender dan memberi tahu kapan saya bisa membantu.
+H: "Saya terlalu perfeksionis", atau mengaku tidak punya kekurangan.
+
+T: Di mana Anda melihat diri Anda lima tahun lagi?
+N: Apakah arahmu masuk akal dan sejalan dengan posisi ini.
+C: Sebut kemampuan yang ingin kamu kuasai dan tanggung jawab yang ingin kamu pegang, bukan jabatan yang muluk.
+J: Dua tahun pertama saya ingin menguasai seluruh proses di bagian ini. Setelah itu saya berharap dipercaya memegang tim kecil atau melatih karyawan baru.
+H: "Ingin punya usaha sendiri" bila itu berarti kamu segera pergi, atau "menggantikan posisi Anda".
+
+T: Apa yang membuat Anda semangat bekerja?
+N: Apakah hal yang kamu cari memang ada di pekerjaan ini.
+C: Ceritakan jenis pekerjaan yang membuatmu lupa waktu, lalu sambungkan ke tugasnya.
+J: Saya senang saat pekerjaan yang tadinya berantakan jadi rapi. Waktu menata ulang gudang kecil di tempat magang, saya pulang dengan puas karena semua orang bisa menemukan barang dengan cepat.
+H: Hanya menyebut gaji. Gaji penting, tetapi mereka sudah tahu itu.
+
+T: Bagaimana Anda bekerja di bawah tekanan?
+N: Cara kamu mengatur diri saat banyak tuntutan, bukan sekadar "saya kuat".
+C: Ceritakan satu kejadian: apa yang menumpuk, bagaimana kamu mengurutkannya, dan hasilnya.
+J: Menjelang Lebaran pesanan naik tiga kali lipat. Saya membagi pesanan berdasarkan jam kirim, meminta satu teman khusus mengemas, dan memberi kabar ke pelanggan yang harus menunggu. Semua terkirim sebelum toko tutup.
+H: Mengaku tidak pernah tertekan.
+
+T: Anda lebih suka bekerja sendiri atau dalam tim?
+N: Kecocokan dengan cara kerja di sana.
+C: Jawab sesuai kenyataan, dan tunjukkan bahwa kamu bisa dua-duanya.
+J: Untuk menyusun laporan saya lebih cepat kalau sendiri. Tetapi sebelum mulai saya biasa bertanya dulu ke tim supaya angkanya sama, dan hasilnya kami periksa bersama.
+H: Menolak salah satunya mentah-mentah.
+
+T: Bagaimana rekan kerja atau teman menggambarkan Anda?
+N: Apakah kamu mengenal diri sendiri. Jawaban ini kadang dicocokkan dengan orang yang kamu jadikan referensi.
+C: Sebut satu sifat dan alasan orang mengatakannya.
+J: Teman satu tim biasa menyebut saya orang yang tenang. Kalau ada pelanggan marah, biasanya saya yang diminta maju lebih dulu.
+H: Pujian berlebihan tanpa cerita.
+
+T: Apa yang Anda lakukan di waktu luang?
+N: Sekadar mengenalmu, kadang melihat kecocokan dengan tim.
+C: Jawab singkat dan jujur. Tidak perlu dibuat hebat.
+J: Saya ikut futsal tiap Sabtu dan suka memperbaiki sepeda. Belakangan saya sering menonton video tentang merapikan data di Excel.
+H: Mengarang hobi. Pertanyaan lanjutannya bisa membuatmu bingung sendiri.
+
+T: Keahlian apa yang sedang Anda pelajari sekarang?
+N: Kemauan belajar.
+C: Sebut apa yang dipelajari, dari mana, dan sudah sampai mana.
+J: Saya sedang belajar membuat laporan otomatis dengan pivot table. Saya berlatih dari catatan pengeluaran sendiri, dan sekarang rekap bulanannya selesai dalam beberapa menit.
+H: Menyebut keahlian yang baru sebatas niat.
+
+T: Pencapaian apa yang paling Anda banggakan?
+N: Apa yang kamu anggap berhasil dan bagaimana kamu mencapainya.
+C: Pilih yang paling dekat dengan pekerjaan ini. Ceritakan keadaan awal, yang kamu lakukan, dan hasilnya.
+J: Waktu jadi bendahara karang taruna, kas kami kosong. Saya mulai mencatat iuran di papan yang bisa dilihat semua anggota. Dalam enam bulan iuran yang masuk naik dan kami bisa membeli tenda sendiri.
+H: Pencapaian orang lain atau hasil tim yang diakui sendiri.
+
+== cerita | Cerita pengalaman | Dijawab dengan pola situasi, tugas, tindakan, hasil
+T: Ceritakan saat Anda berbeda pendapat dengan rekan kerja.
+N: Cara menyampaikan pendapat dan tetap menjaga hubungan.
+C: Pilih perbedaan soal pekerjaan, bukan soal pribadi. Tekankan bagaimana kamu mendengar dulu, lalu mencari jalan tengah.
+J: Rekan saya ingin langsung mengirim barang, saya ingin dihitung ulang dulu. Saya usulkan menghitung satu rak saja sebagai contoh. Ternyata ada selisih dua dus, dan sejak itu kami sepakat menghitung sebelum kirim.
+H: Menjelekkan rekan, atau mengaku tidak pernah berbeda pendapat.
+
+T: Ceritakan kesalahan yang pernah Anda buat dalam pekerjaan.
+N: Tanggung jawab dan pelajaran yang kamu ambil.
+C: Pilih kesalahan nyata yang sudah selesai. Habiskan lebih banyak waktu di bagian perbaikannya.
+J: Saya pernah salah menulis tanggal di undangan rapat, dan dua orang datang di hari yang keliru. Saya langsung menelepon mereka, meminta maaf, lalu mengirim ulang. Sekarang saya selalu meminta satu orang membaca sebelum undangan dikirim.
+H: Menyalahkan orang lain, atau kesalahan yang kelihatan dibuat-buat.
+
+T: Ceritakan saat Anda harus menyelesaikan banyak pekerjaan dalam waktu singkat.
+N: Cara menentukan yang lebih dulu.
+C: Jelaskan alasan urutanmu: mana yang tenggatnya paling dekat, mana yang ditunggu orang lain.
+J: Akhir bulan ada tiga laporan yang harus selesai di hari yang sama. Saya mulai dari yang ditunggu bagian gaji karena dampaknya paling besar, lalu meminta waktu sampai besok pagi untuk laporan yang tidak mendesak. Atasan setuju karena saya bilang sejak pagi.
+H: "Saya kerjakan semuanya sekaligus."
+
+T: Ceritakan saat Anda mengambil inisiatif tanpa diminta.
+N: Kepekaan melihat masalah dan keberanian memulai.
+C: Sebut masalah yang kamu lihat, langkah kecil yang kamu ambil, dan siapa yang terbantu.
+J: Pelanggan sering bertanya jam buka lewat telepon. Saya menempel jam buka di pintu dan menulisnya di profil toko di peta. Telepon yang menanyakan itu berkurang banyak.
+H: Inisiatif yang sebenarnya melanggar aturan atau melangkahi atasan.
+
+T: Ceritakan saat Anda menghadapi pelanggan atau orang yang sulit.
+N: Kendali emosi dan kemampuan mencari jalan keluar.
+C: Tunjukkan bahwa kamu mendengarkan sampai selesai, mengulang masalahnya, lalu menawarkan yang bisa dilakukan.
+J: Ada pembeli yang marah karena ukuran bajunya salah. Saya dengarkan dulu, lalu saya ulangi masalahnya supaya ia tahu saya paham. Saya tawarkan tukar ukuran saat itu juga, dan ia pulang dengan tenang.
+H: Bercerita dengan nada masih kesal.
+
+T: Ceritakan saat Anda menerima kritik dari atasan.
+N: Apakah kamu bisa menerima masukan tanpa membela diri.
+C: Sebut kritiknya, apa yang kamu ubah, dan akibatnya.
+J: Atasan bilang laporan saya terlalu panjang. Saya minta contoh laporan yang ia suka, lalu saya buat ringkasan setengah halaman di depan. Setelah itu laporan saya sering dipakai langsung untuk rapat.
+H: Menjelaskan mengapa kritik itu tidak adil.
+
+T: Ceritakan saat Anda memimpin tim atau kegiatan.
+N: Cara membagi tugas dan memastikan selesai. Kepanitiaan juga boleh.
+C: Sebut jumlah orangnya, pembagian tugasnya, satu kendala, dan hasilnya.
+J: Saya mengoordinasi 12 panitia bazar kampus. Tiap orang saya beri satu tugas dan satu tenggat, lalu kami bertemu 15 menit tiap Jumat. Saat satu penjual mundur, kami sudah punya cadangannya, dan acara tetap jalan.
+H: Hanya menyebut jabatan ketua tanpa apa yang kamu lakukan.
+
+T: Ceritakan target yang tidak berhasil Anda capai.
+N: Kejujuran, dan apakah kamu tahu sebabnya.
+C: Sebut target dan hasilnya dengan jelas, penyebab yang kamu temukan, dan yang kamu ubah sesudahnya.
+J: Saya ditargetkan mendapat 20 pelanggan baru sebulan dan hanya dapat 13. Setelah saya lihat, saya terlalu lama mengejar orang yang sejak awal tidak tertarik. Bulan berikutnya saya memilah dari awal dan mendapat 19.
+H: Menyalahkan keadaan saja.
+
+T: Ceritakan saat Anda harus mempelajari hal baru dengan cepat.
+N: Cara belajarmu, karena setiap pekerjaan baru pasti ada masa belajarnya.
+C: Sebut apa yang harus dikuasai, waktunya, sumber belajarmu, dan buktinya kamu bisa.
+J: Kasir utama cuti mendadak dan saya diminta menggantikan. Malamnya saya baca panduan mesinnya dan mencatat langkah yang sering dipakai di kertas kecil. Esoknya saya bisa melayani, dan sorenya hitungan kas cocok.
+H: "Saya orangnya cepat belajar" tanpa contoh.
+
+T: Ceritakan saat Anda harus menyampaikan kabar yang tidak enak.
+N: Kejujuran dan cara bicara.
+C: Tunjukkan bahwa kamu menyampaikannya lebih awal, langsung ke intinya, dan membawa pilihan jalan keluar.
+J: Pesanan pelanggan tidak bisa selesai di hari yang dijanjikan karena bahannya terlambat. Saya menelepon dua hari sebelumnya, menjelaskan sebabnya, dan menawarkan kirim sebagian dulu. Ia kecewa, tetapi tetap jadi memesan.
+H: Menunggu sampai orang itu menemukan sendiri.
+
+T: Ceritakan keputusan sulit yang pernah Anda ambil.
+N: Cara menimbang sebelum memutuskan.
+C: Jelaskan dua pilihannya, apa yang kamu pertimbangkan, dan apa yang terjadi.
+J: Saya harus memilih menutup toko lebih cepat karena listrik padam atau tetap buka tanpa mesin kasir. Saya tutup setelah bertanya ke pemilik, karena risiko salah hitung lebih besar daripada penjualan dua jam. Pelanggan yang sudah di dalam tetap kami layani sampai selesai.
+H: Keputusan pribadi yang terlalu dalam untuk wawancara kerja.
+
+T: Ceritakan saat Anda membantu rekan yang kesulitan.
+N: Kepedulian pada tim.
+C: Sebut bantuan yang konkret dan bagaimana pekerjaanmu sendiri tetap selesai.
+J: Rekan baru saya bingung mengisi formulir retur. Saya buatkan satu contoh yang sudah terisi dan menemaninya mengerjakan tiga formulir pertama. Minggu berikutnya ia sudah bisa sendiri.
+H: Menonjolkan betapa lemahnya rekanmu.
+
+T: Ceritakan saat Anda membuat pekerjaan jadi lebih cepat atau lebih hemat.
+N: Kebiasaan memperbaiki cara kerja.
+C: Bandingkan sebelum dan sesudahnya. Angka perkiraan boleh, asalkan jujur bahwa itu perkiraan.
+J: Dulu kami menulis ulang data pelanggan setiap kali ada pesanan. Saya buat daftar di spreadsheet dengan pilihan nama, sehingga tinggal dipilih. Mengisi satu pesanan yang tadinya sekitar lima menit jadi satu menit.
+H: Klaim angka besar yang tidak bisa kamu jelaskan asalnya.
+
+T: Ceritakan saat Anda diminta melakukan hal yang menurut Anda tidak benar.
+N: Kejujuran dan keberanian menolak dengan cara baik.
+C: Tunjukkan bahwa kamu bertanya dulu, menjelaskan risikonya, dan menawarkan cara lain. Jangan membuka nama orang atau perusahaan.
+J: Saya pernah diminta memundurkan tanggal di sebuah nota. Saya bilang saya tidak bisa melakukannya karena bisa jadi masalah saat diperiksa, lalu saya tawarkan membuat catatan penjelasan. Usulan itu diterima.
+H: Membocorkan urusan dalam perusahaan lama.
+
+== situasi | Seandainya terjadi | Pewawancara memberi keadaan, kamu menjawab langkahnya
+T: Dua atasan memberi tugas mendesak bersamaan. Apa yang Anda lakukan?
+N: Berani bertanya dan tidak mengorbankan salah satu diam-diam.
+C: Tanyakan tenggat keduanya, usulkan urutan, lalu minta mereka menyetujuinya.
+J: Saya tanya kapan masing-masing dibutuhkan dan siapa yang menunggu. Lalu saya usulkan urutannya kepada keduanya, misalnya yang pertama selesai siang ini dan yang kedua besok pagi. Kalau keduanya tidak bisa menunggu, saya minta mereka memutuskan bersama.
+H: Memilih sendiri tanpa memberi tahu yang lain.
+
+T: Anda melihat rekan kerja berbuat curang. Bagaimana sikap Anda?
+N: Kejujuran dan cara melapor yang benar.
+C: Pastikan faktanya, lapor lewat jalur yang ada, dan jangan menyebarkannya.
+J: Saya pastikan dulu bahwa yang saya lihat benar, bukan dugaan. Setelah itu saya sampaikan ke atasan atau saluran pelaporan yang ada beserta buktinya. Saya tidak membicarakannya dengan rekan lain.
+H: "Itu bukan urusan saya."
+
+T: Anda membuat kesalahan yang belum diketahui siapa pun. Apa yang Anda lakukan?
+N: Kejujuran. Ini sering ditanyakan untuk posisi yang memegang uang atau data.
+C: Lapor segera, sekaligus membawa cara memperbaikinya.
+J: Saya beri tahu atasan saat itu juga, karena makin cepat diketahui makin mudah diperbaiki. Saya sebutkan apa yang salah, dampaknya, dan perbaikan yang sudah saya mulai.
+H: Memperbaikinya diam-diam lalu berharap tidak ada yang tahu.
+
+T: Rekan satu tim tidak mengerjakan bagiannya. Apa yang Anda lakukan?
+N: Cara bicara langsung tanpa memusuhi.
+C: Tanyakan dulu sebabnya, bagi ulang bila perlu, baru libatkan atasan.
+J: Saya ajak bicara berdua dan saya tanya apakah ada kendala. Bisa jadi ia belum paham tugasnya. Kalau perlu, kami bagi ulang. Kalau tetap tidak berjalan dan tenggatnya dekat, saya sampaikan ke atasan sebelum terlambat.
+H: Mengerjakan semuanya sendiri sambil kesal.
+
+T: Anda diminta mengerjakan sesuatu yang belum pernah Anda lakukan. Apa langkah pertama Anda?
+N: Cara belajar sambil bekerja.
+C: Pastikan hasil yang diminta, cari contoh, tunjukkan kemajuan lebih awal.
+J: Saya tanya hasil akhirnya seperti apa dan kapan dibutuhkan. Saya cari contoh yang pernah dibuat, lalu saya kerjakan sedikit dan saya tunjukkan. Kalau salah arah, ketahuannya di awal.
+H: Mengiyakan lalu diam sampai tenggat.
+
+T: Anda tidak setuju dengan keputusan atasan. Apa yang Anda lakukan?
+N: Berani memberi masukan dan tetap bisa diajak bekerja.
+C: Sampaikan alasan sekali dengan data, tawarkan pilihan, lalu jalankan keputusan akhirnya.
+J: Saya sampaikan pendapat saya berdua, bukan di depan orang banyak, dengan alasan dan contohnya. Kalau keputusannya tetap, saya jalankan sepenuhnya, kecuali bila melanggar aturan atau membahayakan orang.
+H: Diam di depan, mengeluh di belakang.
+
+T: Pekerjaan Anda selesai lebih cepat. Apa yang Anda lakukan dengan sisa waktunya?
+N: Inisiatif.
+C: Periksa ulang, bantu yang lain, atau rapikan hal yang tertunda.
+J: Saya periksa ulang hasilnya dulu. Setelah itu saya tanya apakah ada yang bisa saya bantu. Kalau tidak ada, saya kerjakan yang sering tertunda, misalnya merapikan arsip atau menulis catatan cara kerja.
+H: "Istirahat dan main HP."
+
+T: Anda datang terlambat di hari pertama karena jalan macet. Apa yang Anda lakukan?
+N: Tanggung jawab.
+C: Kabari sebelum jam masuk, sebut perkiraan tiba, minta maaf tanpa banyak alasan.
+J: Saya kabari atasan sebelum jam masuk dan saya sebutkan perkiraan tibanya. Sesampainya di kantor saya minta maaf dan langsung bekerja. Esoknya saya berangkat lebih awal dan mencari jalan lain.
+H: Datang diam-diam dan berharap tidak ada yang sadar.
+
+== gaji | Gaji dan kesediaan | Biasanya di akhir wawancara
+T: Berapa gaji yang Anda harapkan?
+N: Apakah harapanmu masuk akal dan sesuai anggaran mereka.
+C: Cari tahu dulu upah minimum daerahnya dan kisaran posisinya. Sebut rentang yang angka bawahnya sudah bisa kamu terima, dan katakan masih bisa dibicarakan.
+J: Setelah melihat tugasnya dan upah minimum di kota ini, harapan saya di kisaran 5 sampai 5,8 juta rupiah. Angkanya masih bisa dibicarakan sesuai tunjangan dan jam kerjanya.
+H: "Terserah perusahaan", atau angka yang tidak bisa kamu jelaskan alasannya.
+
+T: Berapa gaji Anda di tempat sebelumnya?
+N: Bahan mereka menyusun tawaran.
+C: Kamu boleh jujur menyebutnya, boleh juga mengarahkan ke harapanmu sekarang. Yang penting jangan mengarang, karena slip gaji bisa diminta.
+J: Total yang saya terima sekitar 4,6 juta termasuk uang makan. Tetapi tanggung jawab di posisi ini lebih luas, jadi harapan saya ada di kisaran 5 jutaan.
+H: Menaikkan angka gaji lama.
+
+T: Kapan Anda bisa mulai bekerja?
+N: Kepastian waktu, dan cara kamu berpamitan dari tempat lama.
+C: Kalau masih bekerja, sebut masa pemberitahuan yang harus kamu jalani.
+J: Saya perlu memberi tahu tempat kerja sekarang 30 hari sebelumnya. Jadi saya bisa mulai awal bulan depan setelah serah terima selesai.
+H: "Besok bisa" padahal kamu masih terikat pekerjaan lain.
+
+T: Apakah Anda bersedia ditempatkan di luar kota?
+N: Kesediaan yang sungguh-sungguh.
+C: Jawab sesuai kenyataan. Bila ada syarat, sebutkan sekarang, bukan setelah diterima.
+J: Bersedia. Saya ingin tahu dulu kira-kira lokasinya dan apakah ada bantuan tempat tinggal, supaya saya bisa menyiapkan diri.
+H: Menyanggupi semuanya lalu mundur setelah penempatan diumumkan.
+
+T: Apakah Anda bersedia lembur atau bekerja di hari libur?
+N: Kecocokan dengan ritme kerja mereka.
+C: Katakan kesediaanmu, lalu tanyakan seberapa sering dan bagaimana pengaturannya.
+J: Bersedia bila pekerjaannya memang perlu, dan di tempat lama saya juga biasa lembur tiap akhir bulan. Boleh saya tahu seberapa sering lembur di bagian ini?
+H: Langsung menolak, atau menanyakan uangnya sebelum menjawab.
+
+T: Apakah Anda sedang mengikuti proses di perusahaan lain?
+N: Seberapa cepat mereka harus memutuskan.
+C: Jujur tanpa menyebut nama perusahaannya.
+J: Ada satu proses yang masih di tahap awal. Tetapi posisi di sini lebih dekat dengan yang ingin saya kerjakan.
+H: Mengarang tawaran lain untuk menekan mereka.
+
+T: Apakah Anda bersedia bekerja dengan sistem kontrak?
+N: Kejelasan harapan sejak awal.
+C: Jawab ya bila memang bersedia, lalu tanyakan lama kontrak dan apa yang dinilai untuk perpanjangan.
+J: Bersedia. Boleh saya tahu berapa lama kontrak pertamanya dan hal apa yang biasanya dinilai sebelum diperpanjang?
+H: Menandatangani apa pun tanpa membaca. Minta waktu untuk membacanya.
+
+T: Apakah Anda berencana melanjutkan kuliah?
+N: Apakah kuliahmu akan mengganggu jam kerja.
+C: Jujur, dan tunjukkan bahwa kamu sudah memikirkan waktunya.
+J: Ada rencana kuliah kelas malam tahun depan. Jadwalnya di luar jam kerja, dan saya akan memberi tahu sejak awal bila ada ujian.
+H: Menyembunyikan jadwal kuliah yang bertabrakan dengan jam kerja.
+
+T: Apakah Anda sudah menikah, atau berencana menikah dalam waktu dekat?
+N: Sering kali yang ingin diketahui adalah kesiapan soal jam kerja dan penempatan.
+C: Kamu boleh menjawab singkat, boleh juga mengarahkan ke kesiapanmu bekerja. Tidak perlu membuka urusan pribadi.
+J: Untuk urusan keluarga sudah saya atur, jadi saya siap dengan jam kerja dan jadwal yang ada di iklan lowongan.
+H: Terpancing emosi. Jawab pendek lalu kembalikan ke pekerjaan.
+
+T: Apakah ada yang ingin Anda tanyakan kepada kami?
+N: Ketertarikan. Hampir selalu menjadi pertanyaan terakhir.
+C: Siapkan dua pertanyaan tentang pekerjaannya. Pilih yang jawabannya memang ingin kamu ketahui.
+J: Ada dua. Apa yang diharapkan sudah selesai dalam tiga bulan pertama oleh orang di posisi ini? Dan setelah wawancara ini, bagaimana tahap berikutnya?
+H: "Tidak ada", atau hanya bertanya soal cuti dan gaji.
+
+== lulusan | Lulusan baru | Untuk kamu yang baru lulus SMA, SMK, atau kuliah
+T: Anda belum punya pengalaman kerja. Apa yang bisa Anda berikan?
+N: Apakah kamu bisa menunjukkan bukti lain: PKL, organisasi, tugas, atau usaha keluarga.
+C: Akui dengan tenang, lalu ceritakan satu hal yang sudah pernah kamu kerjakan sampai selesai.
+J: Benar, ini lamaran pertama saya. Tetapi selama PKL tiga bulan saya memegang buku tamu dan surat masuk, dan di rumah saya membantu mencatat belanja warung. Saya terbiasa datang tepat waktu dan mau diajari.
+H: Meminta maaf berkali-kali karena belum berpengalaman.
+
+T: Mengapa Anda memilih jurusan itu, dan apa kaitannya dengan pekerjaan ini?
+N: Alasanmu dan kemampuan menghubungkan ilmu dengan pekerjaan.
+C: Satu kalimat alasan, satu mata pelajaran atau mata kuliah yang paling berguna untuk posisi ini.
+J: Saya memilih Otomatisasi Tata Kelola Perkantoran karena suka menata sesuatu. Pelajaran kearsipan yang paling saya suka, dan itu dekat sekali dengan tugas di bagian ini.
+H: "Ikut teman" lalu berhenti di situ.
+
+T: Apa pelajaran terbesar dari magang atau PKL Anda?
+N: Apakah kamu benar-benar terlibat atau hanya hadir.
+C: Ceritakan satu tugas nyata, satu kesulitan, dan satu kebiasaan yang kamu bawa sampai sekarang.
+J: Saya belajar bahwa bertanya di awal lebih murah daripada memperbaiki di akhir. Pernah saya salah menyusun 60 berkas karena menebak urutannya. Sekarang saya selalu meminta satu contoh dulu.
+H: "Hanya disuruh fotokopi." Kalau memang banyak pekerjaan kecil, ceritakan apa yang kamu perhatikan.
+
+T: Ceritakan tugas akhir atau proyek sekolah Anda.
+N: Kemampuan menjelaskan hal rumit dengan bahasa sederhana.
+C: Masalahnya apa, kamu melakukan apa, hasilnya apa. Bayangkan menjelaskannya ke tetangga.
+J: Tugas akhir saya membuat catatan stok untuk toko kelontong. Pemiliknya sering kehabisan barang tanpa sadar. Saya buat daftar dengan batas minimal, dan selama uji coba sebulan ia tidak lagi kehabisan gula dan telur.
+H: Penuh istilah teknis yang tidak dipahami pewawancara.
+
+T: Kegiatan organisasi apa yang paling membentuk Anda?
+N: Pengalaman bekerja dengan orang lain.
+C: Pilih satu saja. Sebut peranmu dan satu kejadian yang mengubah caramu bekerja.
+J: Saya menjadi sekretaris OSIS. Dari situ saya terbiasa menulis notulen di hari yang sama, karena pernah satu kali saya tunda dan setengah isinya sudah lupa.
+H: Menyebut enam organisasi tanpa cerita.
+
+T: Mengapa nilai atau IPK Anda segini?
+N: Kejujuran dan cara menghadapi pertanyaan yang tidak nyaman.
+C: Jawab singkat tanpa menyalahkan dosen, lalu tunjukkan hal lain yang membuktikan kemampuanmu.
+J: Di dua semester pertama nilai saya turun karena saya kuliah sambil bekerja. Setelah saya atur ulang jadwalnya, nilai saya naik terus sampai lulus. Dari pekerjaan itu saya justru belajar melayani pelanggan.
+H: Alasan panjang atau menyalahkan orang lain.
+
+T: Anda lulus sudah cukup lama. Apa yang Anda lakukan selama ini?
+N: Apakah waktumu tetap terisi.
+C: Sebut kegiatan nyata: membantu usaha keluarga, kursus, kerja lepas, merawat keluarga, atau melamar dengan teratur.
+J: Setelah lulus saya membantu warung orang tua sambil melamar. Saya yang mengurus pesanan lewat WhatsApp dan mencatat utang pelanggan. Tiga bulan terakhir saya juga ikut pelatihan komputer di balai latihan kerja.
+H: Berbohong soal tanggal lulus.
+
+T: Jurusan Anda tidak sesuai dengan posisi ini. Mengapa tetap melamar?
+N: Alasan yang masuk akal dan kesiapan belajar.
+C: Sebut kemampuan dari jurusanmu yang tetap terpakai, lalu yang sudah kamu pelajari sendiri.
+J: Saya lulusan Biologi, terbiasa mencatat data dengan teliti dan menulis laporan. Untuk urusan administrasi, saya sudah belajar Excel dan surat-menyurat sendiri, dan tiga bulan terakhir membantu administrasi di klinik.
+H: "Yang penting kerja dulu."
+
+== pindah | Pindah kerja, jeda, dan PHK | Pertanyaan yang sering membuat gugup
+T: Mengapa Anda ingin meninggalkan pekerjaan sekarang?
+N: Apakah alasanmu sehat dan tidak akan terulang di tempat mereka.
+C: Bicara tentang yang ingin kamu tuju, bukan yang ingin kamu hindari.
+J: Di tempat sekarang saya sudah tiga tahun dengan tugas yang sama. Saya ingin menangani pembelian sampai negosiasi dengan pemasok, dan kesempatan itu ada di posisi ini.
+H: Mengeluh soal atasan, gaji, atau rekan kerja.
+
+T: Mengapa Anda sering berpindah kerja?
+N: Apakah kamu akan bertahan.
+C: Jelaskan sebabnya dengan jujur, misalnya kontrak pendek, lalu katakan apa yang sekarang kamu cari.
+J: Dua pekerjaan terakhir saya memang kontrak proyek enam bulan. Keduanya selesai sesuai kontrak. Sekarang saya mencari tempat yang bisa saya jalani lebih lama.
+H: Menyembunyikan satu tempat kerja dari CV. Lebih aman dijelaskan.
+
+T: Ada jeda kerja di CV Anda. Apa yang terjadi?
+N: Kejelasan, bukan mencari kesalahan.
+C: Jawab satu dua kalimat apa adanya, lalu sebut kegiatanmu selama itu dan kesiapanmu sekarang.
+J: Selama delapan bulan saya merawat ibu yang sakit. Sekarang beliau sudah pulih. Selama itu saya tetap menerima pekerjaan mengetik dari rumah, jadi kemampuan saya masih terpakai.
+H: Penjelasan yang berputar-putar.
+
+T: Anda terkena PHK. Bisa ceritakan?
+N: Cara kamu bangkit. PHK bukan aib.
+C: Sebut faktanya dengan tenang, lalu pindah ke yang kamu hasilkan di sana dan yang kamu cari sekarang.
+J: Perusahaan menutup cabang kami, dan 30 orang terkena termasuk saya. Selama dua tahun di sana saya memegang jadwal pengiriman, dan atasan saya bersedia menjadi referensi. Saya siap mulai lagi.
+H: Marah pada perusahaan lama.
+
+T: Apa pendapat Anda tentang atasan Anda sebelumnya?
+N: Cara kamu membicarakan orang lain, termasuk mereka nanti.
+C: Sebut satu hal baik yang kamu pelajari. Kalau hubungannya kurang baik, tetap pakai bahasa yang netral.
+J: Beliau sangat ketat soal waktu. Awalnya berat, tetapi sekarang saya terbiasa menyelesaikan sesuatu sehari sebelum tenggat.
+H: Mengatakan hal yang tidak akan kamu katakan di depan orangnya.
+
+T: Apa yang Anda sukai dan tidak sukai dari pekerjaan terakhir?
+N: Kecocokan dengan pekerjaan yang ditawarkan.
+C: Yang kamu suka sebaiknya ada di posisi ini. Yang tidak kamu suka sebaiknya bukan tugas utamanya.
+J: Saya suka bertemu pelanggan setiap hari. Yang kurang saya suka, datanya masih ditulis tangan sehingga sering hilang. Karena itu saya mulai memindahkannya ke komputer.
+H: Menyebut tugas inti posisi baru sebagai hal yang tidak kamu suka.
+
+T: Anda pindah ke bidang yang berbeda. Apa yang sudah Anda siapkan?
+N: Kesungguhan pindah bidang.
+C: Sebut kemampuan lama yang tetap berguna, yang sudah kamu pelajari, dan bukti kecilnya.
+J: Tujuh tahun saya mengajar, jadi menjelaskan sesuatu kepada orang banyak sudah biasa. Untuk pindah ke bagian pelatihan, saya sudah menyusun dua modul pelatihan kasir untuk usaha teman saya.
+H: "Ingin mencoba suasana baru."
+
+T: Posisi ini lebih rendah dari jabatan Anda sebelumnya. Mengapa mau?
+N: Apakah kamu akan cepat bosan atau pergi.
+C: Beri alasan yang jujur dan tenang, lalu tegaskan bagian pekerjaan yang memang kamu inginkan.
+J: Setelah lima tahun mengurus tim, saya rindu mengerjakan langsung. Posisi ini membuat saya kembali ke pekerjaan yang paling saya kuasai, dan saya tidak keberatan dipimpin orang yang lebih muda.
+H: Terkesan menganggap pekerjaannya terlalu mudah.

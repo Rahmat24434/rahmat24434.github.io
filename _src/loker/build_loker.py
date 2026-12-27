@@ -9,7 +9,7 @@ sys.dont_write_bytecode = True
 SINI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [SINI, os.path.dirname(SINI)]
 from cabang import Cabang, e, ik, kartu, ld_tanya, lucide, remah, ribu, rp, slug, tanya  # noqa: E402
-from interview import UMUM  # noqa: E402
+import interview as IV  # noqa: E402
 from posisi import P  # noqa: E402
 from resmi import KELOMPOK  # noqa: E402
 
@@ -81,7 +81,7 @@ def beranda():
 <section class="bagian"><header><h2>Dari melamar sampai diterima</h2></header>{kartu([
         ('/cvku/', 'file-user', 'Buat CV yang lolos ATS', 'Isi datanya, unduh PDF atau Word.'), ('/cvku/surat-lamaran/', 'mail', 'Surat lamaran kerja', 'Tinggal pilih posisi dan perusahaan.'),
         ('/loker/cek-loker-palsu/', 'shield-alert', 'Cek loker palsu', 'Tempel teks lowongannya, tandanya langsung ditunjukkan.'), ('/psikotesku/', 'brain', 'Latihan psikotes', 'Kraepelin, DISC, gambar pohon, dan lainnya.'),
-        ('/loker/latihan-interview/', 'messages-square', 'Latihan interview', 'Pertanyaan per posisi, dengan waktu dan rekaman suara.'), ('/loker/catatan-lamaran/', 'clipboard-list', 'Catatan lamaran', 'Ingat sudah melamar ke mana saja dan kapan ditindaklanjuti.'),
+        ('/loker/latihan-interview/', 'messages-square', 'Latihan interview', f'{IV.JML} pertanyaan dengan contoh jawaban, waktu, dan rekaman.'), ('/loker/catatan-lamaran/', 'clipboard-list', 'Catatan lamaran', 'Ingat sudah melamar ke mana saja dan kapan ditindaklanjuti.'),
         ('/hitungku/kalkulator-gaji-bersih.html', 'wallet', 'Hitung gaji bersih', 'Setelah BPJS dan PPh 21.'), ('/loker/rekrutmen-resmi/', 'landmark', 'Situs rekrutmen resmi', 'CPNS, TNI, Polri, BUMN, bank, dan perusahaan besar.')])}</section>
 <section class="bagian bacaan"><h2>Pertanyaan umum</h2>{tanya(fq)}</section>
 </div></main>'''
@@ -134,6 +134,7 @@ def posisi(x):
     lain = [('Jobstreet', f'https://id.jobstreet.com/id/jobs?keywords={q(x["cari"])}'), ('KitaLulus', f'https://www.kitalulus.com/lowongan?keyword={q(x["cari"])}'), ('Toploker', f'https://toploker.com/loker?q={q(x["cari"])}'), ('Loker.id', f'https://www.loker.id/cari-lowongan-kerja?q={q(x["cari"])}'), ('Google Lowongan', f'https://www.google.com/search?udm=8&amp;hl=id&amp;q={q("lowongan kerja " + x["cari"])}')]
     li = lambda d: '<ul>' + ''.join(f'<li>{t}</li>' for t in d) + '</ul>'
     fq = [(a, b) for a, b in x['tanya']]
+    iv = IV.KE_ID[x['slug']]
     i = P.index(x)
     mirip = [P[(i + k) % len(P)] for k in (1, 2, 3, 4, 5)]
     isi = f'''<main id="isi"><div class="lebar">{remah([('Loker', '/loker/'), (x['nama'], '')])}
@@ -146,7 +147,7 @@ def posisi(x):
 <section><h2>Yang biasa diuji</h2>{li(x['uji'])}<p>{', '.join(f'<a href="{u}">{t}</a>' for u, t in x['taut'])}</p></section>
 <section><h2>Kata untuk CV</h2><p>Banyak perusahaan menyaring CV dengan mencari kata tertentu. Pakai yang memang kamu kuasai:</p><p id="kata-cv" style="font-weight:600">{', '.join(x['cv'])}</p><div class="baris"><button type="button" class="tb kecil" data-salin="#kata-cv">Salin</button><a class="tb kecil" href="/cvku/">Buat CV</a></div></section>
 </div>
-<section class="bagian bacaan"><h2>Pertanyaan interview dan cara menjawab</h2>{tanya(fq)}<p style="margin-top:20px"><a class="tb" href="/loker/latihan-interview/#{x['slug']}">Latihan dengan waktu</a></p></section>
+<section class="bagian bacaan"><h2>Pertanyaan interview dan cara menjawab</h2>{tanya(fq)}<div class="baris" style="margin-top:20px"><a class="tb" href="/loker/latihan-interview/{IV.HAL[iv][0]}/">{len(IV.G[iv]['q'])} pertanyaan lain dengan contoh jawaban</a><a class="tb" href="/loker/latihan-interview/#{iv}">Latihan dengan suara</a></div></section>
 <section class="bagian bacaan"><h2>Hati-hati</h2><div class="catat awas"><p>{x['awas']}</p></div><p>Punya teks lowongannya? <a href="/loker/cek-loker-palsu/">Periksa di sini</a>.</p></section>
 <section class="bagian"><header><h2>Iklan lain</h2></header>{iklan(mirip)}</section>
 </div></main>'''
@@ -236,21 +237,7 @@ def catatan():
 
 
 def latihan():
-    C.tambah('soal-interview.json', json.dumps({'umum': UMUM, 'posisi': {x['slug']: x['tanya'] for x in P}}, ensure_ascii=False, separators=(',', ':')))
-    jml = sum(map(len, UMUM.values())) + sum(len(x['tanya']) for x in P)
-    isi = f'''<main id="isi"><div class="lebar">{remah([('Loker', '/loker/'), ('Latihan interview', '')])}
-<header class="pembuka"><h1>Latihan interview kerja</h1><p>Pertanyaan muncul satu per satu, kamu menjawab dengan suara dalam 90 detik, lalu bandingkan dengan cara menjawab yang baik.</p></header>
-<div id="atur" class="kotak" style="max-width:620px;display:grid;gap:20px">
-<label class="isian">Posisi yang dilamar<select id="posisi-latih"><option value="">Umum, semua posisi</option>{''.join(f'<option value="{x["slug"]}">{x["nama"]}</option>' for x in P)}</select></label>
-<fieldset class="pil"><legend>Jumlah pertanyaan</legend>{''.join(f'<label><input type="radio" name="jumlah" value="{n}"{" checked" if n == 6 else ""}><span>{n}</span></label>' for n in (4, 6, 10))}</fieldset>
-<label class="centang" style="padding:0"><input type="checkbox" id="rekam"><span>Rekam suaraku supaya bisa didengarkan lagi. Rekamannya tetap di perangkat ini.</span></label>
-<div><button type="button" class="tb isi" id="mulai">Mulai latihan</button></div></div>
-<div id="sesi" data-soal="{C.aset('soal-interview.json')}" hidden></div>
-<section class="bagian"><header><h2>Pertanyaan yang paling sering keluar</h2><p>{jml} pertanyaan ada di latihan ini, termasuk yang khusus untuk {len(P)} jenis pekerjaan.</p></header><div class="dua">{''.join(f'<section><h3>{k}</h3>{tanya(d[:3])}</section>' for k, d in UMUM.items())}</div></section>
-<section class="bagian bacaan"><h2>Sehari sebelum interview</h2><ul><li>Baca lagi iklan lowongannya, lalu siapkan satu bukti untuk setiap syarat.</li><li>Buka situs perusahaannya dan ingat satu hal yang menarik.</li><li>Cek rute atau tautan rapatnya. Untuk interview daring, <a href="/alatku/tes-kamera.html">tes kamera</a> dan <a href="/alatku/tes-mikrofon.html">mikrofon</a> dulu.</li><li>Siapkan pakaian, salinan CV, dan dua pertanyaan untuk pewawancara.</li><li>Datang 15 menit lebih awal.</li></ul></section>
-</div></main>'''
-    C.halaman('latihan-interview/', 'Latihan Interview Kerja Online: Pertanyaan dan Cara Menjawab', 'Latihan interview kerja dengan pertanyaan acak per posisi, batas waktu, rekaman suara, dan cara menjawab. Cocok untuk fresh graduate. Gratis, tanpa daftar.', isi,
-              aktif='/loker/latihan-interview/', skrip=['interview.js'], jejak=[('Loker', '/loker/'), ('Latihan interview', '/loker/latihan-interview/')], ld=[ld_tanya([x for d in UMUM.values() for x in d[:2]])])
+    IV.buat(C, dict(ik=ik, tanya=tanya, ld_tanya=ld_tanya, remah=remah, P=P, BARU=BARU))
 
 
 def main():
