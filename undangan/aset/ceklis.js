@@ -1,0 +1,21 @@
+/* Ceklis persiapan nikah: tenggat dihitung mundur dari tanggal nikah. */
+(function () {
+  'use strict';
+  var C = window.Cabang, U = window.Und, q = C.q, aman = C.aman, K = 'undangan-ceklis', D = JSON.parse(q('#dc').textContent), S = C.muat(K, null) || { t: '', a: 'is', x: {}, w: [] };
+  function mundur(h) { if (!S.t) return null; var d = new Date(S.t + 'T00:00'); d.setDate(d.getDate() - h); return d; }
+  function teks(d) { return d.getDate() + ' ' + U.BULAN[d.getMonth()] + ' ' + d.getFullYear(); }
+  function daftar() { return D.map(function (m, i) { return { n: m.n, h: m.h, l: m.l.filter(function (x) { return !x.a || x.a === S.a; }).map(function (x) { return { id: x.id, n: x.n, k: x.k }; }).concat(S.w.filter(function (w) { return w.m === i; }).map(function (w) { return { id: w.id, n: w.n, sendiri: 1 }; })) }; }); }
+  function gambar() {
+    var L = daftar(), semua = 0, beres = 0, kini = new Date(); kini.setHours(0, 0, 0, 0);
+    q('#masa').innerHTML = L.map(function (m, i) { var tg = mundur(m.h), lewat = tg && tg < kini; return '<section class="masa"><h2>' + m.n + (tg ? ' <small>paling lambat ' + teks(tg) + '</small>' : '') + '</h2><ul class="tk">' + m.l.map(function (x) { semua++; var y = !!S.x[x.id]; if (y) beres++; return '<li' + (lewat && !y ? ' class="lewat"' : '') + '><label><input type="checkbox" data-id="' + x.id + '"' + (y ? ' checked' : '') + '><span>' + aman(x.n) + '</span>' + (x.k ? '<small>' + x.k + '</small>' : '') + (lewat && !y ? '<small class="tgt">Sudah lewat tenggat</small>' : '') + '</label>' + (x.sendiri ? '<button type="button" class="tx-tb jangan-cetak" data-hps="' + x.id + '">Hapus</button>' : '') + '</li>'; }).join('') + '</ul></section>'; }).join('');
+    var n = S.t ? Math.round((new Date(S.t + 'T00:00') - kini) / 864e5) : null; q('#maju').value = semua ? beres / semua : 0; q('#ket-maju').textContent = beres + ' dari ' + semua + ' beres' + (n == null ? '' : n > 0 ? ', ' + n + ' hari lagi' : n === 0 ? ', hari ini harinya!' : '');
+  }
+  q('#tgl-nikah').value = S.t; C.qa('[name=adat]').forEach(function (r) { r.checked = r.value === S.a; });
+  document.addEventListener('change', function (e) { var t = e.target; if (t.id === 'tgl-nikah') S.t = t.value; else if (t.name === 'adat') S.a = t.value; else if (t.hasAttribute('data-id')) { if (t.checked) S.x[t.getAttribute('data-id')] = 1; else delete S.x[t.getAttribute('data-id')]; C.hitung('ceklis-nikah'); } else return; C.simpan(K, S); var f = t.getAttribute('data-id'); gambar(); if (f) { var y = q('[data-id="' + f + '"]'); if (y) y.focus({ preventScroll: true }); } });
+  q('#tambah-c').addEventListener('submit', function (e) { e.preventDefault(); var n = q('#baru-c').value.trim(); if (!n) return; S.w.push({ id: 'w' + Date.now().toString(36), n: n, m: +q('#masa-c').value }); q('#baru-c').value = ''; C.simpan(K, S); gambar(); C.roti('Ditambahkan ke daftar'); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return; if (t.hasAttribute('data-hps')) { S.w = S.w.filter(function (w) { return w.id !== t.getAttribute('data-hps'); }); C.simpan(K, S); gambar(); } else if (t.id === 'cetak') window.print();
+    else if (t.id === 'ics') { if (!S.t) { C.roti('Isi tanggal nikahnya dulu.'); q('#tgl-nikah').focus(); return; } var z = function (d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }, o = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//urusanku.id//ceklis nikah//ID', 'CALSCALE:GREGORIAN']; daftar().forEach(function (m, i) { var d = mundur(m.h), b = m.l.filter(function (x) { return !S.x[x.id]; }); if (!b.length) return; var d2 = new Date(d); d2.setDate(d2.getDate() + 1); o.push('BEGIN:VEVENT', 'UID:' + S.t + '-' + i + '@urusanku.id', 'DTSTAMP:' + z(new Date()) + 'T000000Z', 'DTSTART;VALUE=DATE:' + z(d), 'DTEND;VALUE=DATE:' + z(d2), 'SUMMARY:Tenggat persiapan nikah: ' + m.n, 'DESCRIPTION:' + b.map(function (x) { return '- ' + x.n; }).join('\\n').replace(/([,;])/g, '\\$1'), 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Tenggat persiapan nikah', 'END:VALARM', 'END:VEVENT'); }); o.push('END:VCALENDAR'); C.unduh('tenggat-nikah.ics', o.join('\r\n'), 'text/calendar;charset=utf-8'); }
+  });
+  gambar();
+})();

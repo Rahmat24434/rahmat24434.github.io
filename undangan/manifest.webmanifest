@@ -1,0 +1,24 @@
+{
+ "name": "Undangan Urusanku",
+ "short_name": "Undangan",
+ "description": "Undangan digital gratis dengan nama tamu, peta, musik, dan konfirmasi lewat WhatsApp.",
+ "lang": "id",
+ "id": "/undangan/",
+ "start_url": "/undangan/",
+ "scope": "/undangan/",
+ "display": "standalone",
+ "background_color": "#dfe45a",
+ "theme_color": "#dfe45a",
+ "icons": [
+  {
+   "src": "/undangan/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/undangan/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

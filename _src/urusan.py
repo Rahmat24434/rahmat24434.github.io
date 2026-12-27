@@ -61,6 +61,23 @@ HALAMAN = {
         'latihan-interview/': ('Latihan interview kerja', 'Per posisi, dengan waktu dan rekaman.', 'messages-square'),
         'catatan-lamaran/': ('Catatan lamaran kerja', 'Status, jadwal, dan pengingat.', 'clipboard-list'),
     },
+    'undangan': {
+        '': ('Undangan digital', '24 tema, nama tamu di sampulnya.', 'mail-open'),
+        'buat/': ('Buat undangan digital', 'Isi, pilih tema, kirim lewat WhatsApp.', 'mail-plus'),
+        'pernikahan/': ('Undangan pernikahan', 'Tema dan contoh kata-katanya.', 'gem'),
+        'ulang-tahun/': ('Undangan ulang tahun', 'Untuk anak sampai orang tua.', 'cake'),
+        'aqiqah/': ('Undangan aqiqah', 'Nama bayi, tanggal lahir, dan doa.', 'baby'),
+        'khitanan/': ('Undangan khitanan', 'Tema dan contoh kata sunatan.', 'star'),
+        'lamaran/': ('Undangan lamaran', 'Untuk keluarga dan sahabat dekat.', 'heart-handshake'),
+        'syukuran/': ('Undangan syukuran', 'Rumah baru, haji, wisuda, usaha.', 'house-heart'),
+        'buka-bersama/': ('Undangan buka bersama', 'Kantor, alumni, dan warga.', 'moon'),
+        'halalbihalal/': ('Undangan halalbihalal', 'Keluarga, kantor, dan RT.', 'handshake'),
+        'pengajian/': ('Undangan pengajian dan tahlil', 'Juga haul, Maulid, dan Isra Mikraj.', 'book-open-text'),
+        'reuni/': ('Undangan reuni', 'Sekolah, kampus, dan keluarga.', 'users'),
+        'acara/': ('Undangan rapat dan acara lain', 'Arisan, peresmian, perpisahan.', 'megaphone'),
+        'ceklis-nikah/': ('Ceklis persiapan nikah', 'Tenggat dan syarat nikah di KUA.', 'list-checks'),
+        'biaya-nikah/': ('Anggaran nikah', 'Rincian biaya dan catatan bayar.', 'wallet'),
+    },
     'kodepos': {
         '': ('Kode pos Indonesia', 'Dari nama desa, atau dari angkanya.', 'mailbox'),
     },
@@ -359,6 +376,17 @@ URUSAN = [
      ],
      'depan': _h('loker', '- rekrutmen-resmi/ cek-loker-palsu/ latihan-interview/') + _h('cvku', 'buat-cv/') + _h('psikotesku', 'simulasi-psikotes/'),
      'sorot': ['k-loker', 'k-cvku']},
+    {'slug': 'acara-undangan', 'nama': 'Undangan dan acara', 'ikon': 'mail-open', 'warna': ('#4f6410', '#d6de62'),
+     'ket': 'Undangan digital bernama tamu, rencana nikah, susunan acara, dan perlengkapan hari-H.',
+     'judul': 'Undangan Digital, Rencana Nikah, dan Alat Acara Gratis',
+     'kelompok': [
+         ('Undangan', _h('undangan', '- buat/ pernikahan/ lamaran/ ulang-tahun/ aqiqah/ khitanan/ syukuran/ buka-bersama/ halalbihalal/ pengajian/ reuni/ acara/') + _a('buat-undangan undangan-video label-undangan')),
+         ('Rencana nikah', _h('undangan', 'ceklis-nikah/ biaya-nikah/')),
+         ('Hari acara', _a('susunan-acara teks-mc teks-pidato buku-tamu nomor-antrian undian-doorprize photobooth buat-spanduk buat-sertifikat kocok-arisan bingo')),
+         ('Ucapan', _a('kumpulan-ucapan kartu-ucapan video-ucapan ucapan-pernikahan ucapan-ulang-tahun ucapan-idul-fitri')),
+     ],
+     'depan': _h('undangan', '- ulang-tahun/ ceklis-nikah/ biaya-nikah/') + _a('susunan-acara buku-tamu'),
+     'sorot': ['k-undangan', 'uk-ucapan']},
     {'slug': 'surat-cv', 'nama': 'Surat dan CV', 'ikon': 'mail', 'warna': ('#3557b8', '#a3bbff'),
      'ket': 'Tinggal isi titik-titiknya, lalu simpan jadi PDF atau Word.',
      'judul': 'Buat Surat, Kuitansi, dan CV Online Gratis',
@@ -547,7 +575,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+DAHULU = (_h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
           + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))

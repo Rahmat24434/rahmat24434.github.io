@@ -15,3 +15,4 @@ Sitemap: https://urusanku.id/bendaharaku/sitemap.xml
 Sitemap: https://urusanku.id/baca/sitemap.xml
 Sitemap: https://urusanku.id/loker/sitemap.xml
 Sitemap: https://urusanku.id/kodepos/sitemap.xml
+Sitemap: https://urusanku.id/undangan/sitemap.xml
