@@ -535,6 +535,21 @@
     var v = e.viewTransition, u = e.activation && e.activation.entry && e.activation.entry.url;
     if (!v) return;
     [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () { /* memang dilewati */ }); });
-    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|loker|kodepos|undangan|u|sim|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+  });
+})();
+
+// Tebak rambu di panel ujian SIM: jawaban diperiksa di tempat, tanpa JavaScript tautannya menuju halaman tebak rambu.
+(function () {
+  var w = document.querySelector('[data-tebak]'); if (!w) return;
+  var g = Array.prototype.slice.call(w.querySelectorAll('[data-soal]')), a = Array.prototype.slice.call(w.querySelectorAll('[data-n]')), h = w.querySelector('.sm-hasil'), i = 0, jawab = false, benar = 0;
+  function soal() { return JSON.parse(g[i].getAttribute('data-soal')); }
+  function tampil() { var s = soal(); g.forEach(function (x, n) { x.hidden = n !== i; }); a.forEach(function (x, n) { x.textContent = s[0][n]; x.className = ''; }); h.textContent = ''; jawab = false; }
+  w.addEventListener('click', function (e) {
+    var x = e.target.closest('[data-n]'); if (!x || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (jawab) return; jawab = true;
+    var s = soal(), n = +x.getAttribute('data-n'), ok = n === s[1]; if (ok) benar++; a[s[1]].className = 'betul'; if (!ok) x.className = 'keliru';
+    h.textContent = ok ? 'Benar. ' : 'Belum tepat. ';
+    if (i < g.length - 1) { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Rambu berikutnya'; b.addEventListener('click', function () { i++; tampil(); a[0].focus({ preventScroll: true }); }); h.appendChild(b); }
+    else { var t = document.createElement('a'); t.href = '/sim/tes-rambu/'; t.style.display = 'inline'; t.style.padding = '0'; t.style.background = 'none'; t.style.textDecoration = 'underline'; t.textContent = benar + ' dari ' + g.length + ' benar. Coba 174 rambu lainnya'; h.textContent = ''; h.appendChild(t); }
   });
 })();

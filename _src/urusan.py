@@ -78,6 +78,25 @@ HALAMAN = {
         'ceklis-nikah/': ('Ceklis persiapan nikah', 'Tenggat dan syarat nikah di KUA.', 'list-checks'),
         'biaya-nikah/': ('Anggaran nikah', 'Rincian biaya dan catatan bayar.', 'wallet'),
     },
+    'sim': {
+        '': ('Latihan ujian SIM', 'Soal bergambar gerak dan rambu.', 'traffic-cone'),
+        'ujian-sim-c/': ('Ujian teori SIM C', '75 soal seperti di Satpas.', 'bike'),
+        'ujian-sim-a/': ('Ujian teori SIM A', '75 soal seperti di Satpas.', 'car'),
+        'persepsi-bahaya/': ('Tes persepsi bahaya', '57 keadaan jalan bergerak.', 'eye'),
+        'soal-sim-c/': ('Soal dan jawaban SIM C', 'Baca atau cetak semuanya.', 'list-checks'),
+        'soal-sim-a/': ('Soal dan jawaban SIM A', 'Baca atau cetak semuanya.', 'list-checks'),
+        'rambu/': ('Rambu lalu lintas dan artinya', '174 gambar, bisa dicari.', 'signpost'),
+        'rambu/peringatan/': ('Rambu peringatan', '72 gambar kuning.', 'triangle-alert'),
+        'rambu/larangan/': ('Rambu larangan', 'Dilarang parkir, berhenti, masuk.', 'ban'),
+        'rambu/perintah/': ('Rambu perintah', '20 gambar biru.', 'circle-arrow-up'),
+        'rambu/petunjuk/': ('Rambu petunjuk', 'Fasilitas, wisata, dan evakuasi.', 'milestone'),
+        'marka-jalan/': ('Marka jalan dan artinya', 'Garis utuh, kotak kuning, dan lainnya.', 'route'),
+        'tes-rambu/': ('Tebak rambu', 'Kuis dan kartu hafalan.', 'circle-help'),
+        'cetak-rambu/': ('Cetak poster rambu', 'Untuk kelas atau lembar latihan.', 'printer'),
+        'ujian-praktik/': ('Ujian praktik SIM C', 'Urutan lintasan dan ukurannya.', 'construction'),
+        'biaya-syarat/': ('Biaya bikin dan perpanjang SIM', 'Hitung biaya, lihat syaratnya.', 'wallet'),
+        'denda-tilang/': ('Daftar denda tilang', 'Cari pelanggaran dan pasalnya.', 'receipt'),
+    },
     'kodepos': {
         '': ('Kode pos Indonesia', 'Dari nama desa, atau dari angkanya.', 'mailbox'),
     },
@@ -387,6 +406,28 @@ URUSAN = [
      ],
      'depan': _h('undangan', '- ulang-tahun/ ceklis-nikah/ biaya-nikah/') + _a('susunan-acara buku-tamu'),
      'sorot': ['k-undangan', 'uk-ucapan']},
+    {'slug': 'sim-kendaraan', 'nama': 'SIM dan kendaraan', 'ikon': 'car-front', 'warna': ('#00663f', '#74d8a8'),
+     'ket': 'Latihan ujian SIM, arti rambu, denda tilang, pajak, dan kredit kendaraan.',
+     'judul': 'Latihan Ujian SIM, Rambu, Denda Tilang, Pajak Kendaraan',
+     'kelompok': [
+         ('Ujian SIM', _h('sim', '- ujian-sim-c/ ujian-sim-a/ persepsi-bahaya/ soal-sim-c/ soal-sim-a/ ujian-praktik/ biaya-syarat/')),
+         ('Rambu dan marka', _h('sim', 'rambu/ rambu/peringatan/ rambu/larangan/ rambu/perintah/ rambu/petunjuk/ marka-jalan/ tes-rambu/ cetak-rambu/')),
+         ('Pajak, kredit, dan bensin', _h('hitungku', 'kalkulator-pajak-kendaraan.html') + _h('sim', 'denda-tilang/') + _a('simulasi-kredit-motor simulasi-kredit-mobil kalkulator-bensin kalkulator-cc-motor')),
+         ('Surat jual beli', _h('suratku', 'surat-jual-beli-motor/')),
+     ],
+     'depan': _h('sim', 'ujian-sim-c/ rambu/ denda-tilang/ biaya-syarat/') + _h('hitungku', 'kalkulator-pajak-kendaraan.html') + _a('simulasi-kredit-motor'),
+     'sorot': ['k-sim']},
+    {'slug': 'ramadan', 'nama': 'Ramadan', 'ikon': 'moon-star', 'warna': ('#0c6b62', '#6fdccf'),
+     'ket': 'Jadwal imsak, buku kegiatan siswa, menu sahur dan buka, zakat, sampai THR.',
+     'judul': 'Persiapan Ramadan 2027: Imsakiyah, Menu, Zakat, dan Lebaran',
+     'kelompok': [
+         ('Puasa', _h('hitungku', 'jadwal-imsakiyah-2027.html kalender-hijriah-2027.html') + _a('menu-buka-puasa doa-harian') + _h('baca', 'khatam/')),
+         ('Sekolah dan masjid', _a('buku-ramadan jadwal-imam-tarawih jadwal-takjil jadwal-petugas-jumat') + _h('hitungku', 'jam-sholat-digital-masjid.html')),
+         ('Zakat dan THR', _h('hitungku', 'zakat-fitrah-fidyah-2027.html kalkulator-zakat.html') + _a('panitia-zakat-fitrah') + _h('hitungku', 'kalkulator-thr.html kalkulator-thr-asn.html')),
+         ('Kartu, undangan, dan video', _h('undangan', 'buka-bersama/ halalbihalal/') + _a('amplop-lebaran video-ramadan')),
+     ],
+     'depan': _h('hitungku', 'jadwal-imsakiyah-2027.html') + _a('buku-ramadan menu-buka-puasa jadwal-imam-tarawih panitia-zakat-fitrah') + _h('undangan', 'buka-bersama/'),
+     'sorot': ['uk-buku', 'k-hitungku']},
     {'slug': 'surat-cv', 'nama': 'Surat dan CV', 'ikon': 'mail', 'warna': ('#3557b8', '#a3bbff'),
      'ket': 'Tinggal isi titik-titiknya, lalu simpan jadi PDF atau Word.',
      'judul': 'Buat Surat, Kuitansi, dan CV Online Gratis',
@@ -575,7 +616,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+DAHULU = (_h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
           + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))

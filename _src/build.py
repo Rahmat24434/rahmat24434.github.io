@@ -20,7 +20,7 @@ import urusan as U
 DASAR = 'https://urusanku.id'
 AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
-CABANG = ['baca', 'loker', 'kodepos', 'undangan']  # bagian yang tinggal di repo ini
+CABANG = ['baca', 'loker', 'kodepos', 'undangan', 'sim']  # bagian yang tinggal di repo ini
 FOLDER = {'alatku': 'alatku-repo', **{c: os.path.join(AKAR_HUB, c) for c in CABANG}}
 SAWERIA = 'https://saweria.co/raditsalju'
 _alatku = os.path.join(AKAR_REPO, 'alatku-repo')
@@ -87,6 +87,10 @@ APLIKASI = {
                  'Undangan digital dengan nama tamu, peta, musik, dan konfirmasi WhatsApp. Ada 24 tema untuk nikah, ulang tahun, aqiqah, dan khitanan.',
                  'undangan digital online website nikah pernikahan ultah gratis tamu rsvp walimah acara pesta',
                  [('', 'Undangan digital'), ('buat/', 'Buat undangan'), ('pernikahan/', 'Undangan nikah'), ('ulang-tahun/', 'Ulang tahun'), ('aqiqah/', 'Aqiqah'), ('ceklis-nikah/', 'Ceklis nikah'), ('biaya-nikah/', 'Anggaran nikah')]),
+    'sim': ('Ujian SIM', '/sim/favicon.svg',
+            'Latihan ujian teori SIM C dan SIM A: 75 soal bergambar gerak, 174 rambu dengan artinya, marka jalan, biaya, dan denda tilang.',
+            'ujian teori sim c sim a soal latihan simulasi rambu lalu lintas marka jalan persepsi bahaya tilang satpas motor mobil',
+            [('', 'Latihan ujian SIM'), ('ujian-sim-c/', 'Ujian SIM C'), ('ujian-sim-a/', 'Ujian SIM A'), ('rambu/', 'Arti rambu'), ('tes-rambu/', 'Tebak rambu'), ('biaya-syarat/', 'Biaya SIM')]),
     'kodepos': ('Kode Pos', '/kodepos/favicon.svg',
                 'Kode pos 83.762 desa dan kelurahan, bisa dicari dari nama atau dari angkanya.',
                 'kode pos kodepos zip code alamat desa kelurahan kecamatan kiriman paket ekspedisi ongkir cek',
@@ -105,12 +109,12 @@ APLIKASI = {
 KELOMPOK = [
     ('Dokumen dan berkas', ['alatku', 'desainku', 'suratku', 'cvku', 'pasfotoku']),
     ('Bacaan', ['baca']),
-    ('Acara dan kiriman', ['undangan', 'kodepos']),
+    ('Acara, kiriman, dan SIM', ['undangan', 'kodepos', 'sim']),
     ('Gaji, pajak, dan hitungan', ['hitungku', 'bendaharaku', 'tanahku']),
     ('Kerja, ASN, dan seleksi', ['loker', 'siapcpns', 'psikotesku', 'pangkatku']),
 ]
 SERING = [('alatku/hitung-mundur-tahun-baru.html', 'tahun baru berapa hari lagi'), ('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
-          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('undangan/', 'undangan digital'), ('loker/', 'lowongan kerja'), ('kodepos/', 'cek kode pos'), ('baca/komik/', 'baca komik'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
+          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('undangan/', 'undangan digital'), ('sim/', 'latihan ujian SIM'), ('loker/', 'lowongan kerja'), ('kodepos/', 'cek kode pos'), ('baca/komik/', 'baca komik'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
           ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'), ('alatku/cuaca-hari-ini.html', 'cuaca hari ini'), ('alatku/gempa-terkini.html', 'gempa hari ini'),
           ('baca/dongeng-sebelum-tidur/', 'dongeng sebelum tidur'), ('alatku/latihan-snbt.html', 'latihan UTBK'), ('alatku/cek-desil.html', 'cek desil'), ('alatku/denah-rumah.html', 'denah rumah'), ('alatku/template-excel.html', 'template Excel'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
@@ -198,6 +202,11 @@ KUNCI = {
         'rekrutmen-resmi/': 'bumn pertamina pln kai bri bca mandiri tni polri astra indomaret alfamart website asli luar negeri tki pmi', 'cek-loker-palsu/': 'penipuan lowongan scam modus hoaks', 'latihan-interview/': 'wawancara kerja pertanyaan jawaban hrd simulasi',
         'catatan-lamaran/': 'tracker lacak status job', 'posisi/kerja-dari-rumah/': 'wfh remote online freelance sampingan', 'posisi/part-time/': 'paruh waktu mahasiswa sampingan', 'posisi/fresh-graduate/': 'lulusan baru internship mt', 'posisi/driver/': 'sopir ojol kurir paket',
         'posisi/admin/': 'administrasi online shop', 'posisi/satpam/': 'security gada pratama', 'posisi/it/': 'programmer developer web', 'posisi/operator-produksi/': 'pabrik garmen', 'posisi/barista/': 'waiter kafe cafe restoran crew',
+    },
+    'sim': {
+        'ujian-sim-c/': 'tes teori sim motor latihan simulasi soal satpas e avis', 'ujian-sim-a/': 'tes teori sim mobil latihan simulasi soal satpas', 'soal-sim-c/': 'contoh soal kunci jawaban pdf motor', 'soal-sim-a/': 'contoh soal kunci jawaban pdf mobil',
+        'persepsi-bahaya/': 'hazard perception tes video', 'rambu/': 'rambu rambu lalu lintas dan artinya gambar semua', 'rambu/peringatan/': 'kuning tikungan persimpangan', 'rambu/larangan/': 'merah dilarang parkir stop masuk putar balik s coret p coret', 'rambu/perintah/': 'biru wajib', 'rambu/petunjuk/': 'hijau cokelat papan',
+        'marka-jalan/': 'garis putih kuning utuh putus putus zebra cross yellow box', 'tes-rambu/': 'kuis tebak gambar kartu hafalan flashcard anak', 'cetak-rambu/': 'poster gambar mewarnai lembar kerja lkpd print', 'ujian-praktik/': 'praktek lintasan huruf s angka 8 zigzag slalom', 'biaya-syarat/': 'bikin buat perpanjang harga pnbp usia tes psikologi bpjs', 'denda-tilang/': 'etle pasal helm stnk ponsel knalpot brong biaya',
     },
     'undangan': {
         'pernikahan/': 'nikah nikahan kawin resepsi akad walimatul ursy wedding kata kata wa contoh teks', 'ulang-tahun/': 'ultah birthday anak kata kata contoh', 'aqiqah/': 'akikah kelahiran bayi tasyakuran', 'khitanan/': 'sunatan khitan sunat walimatul khitan',
@@ -327,18 +336,22 @@ RAK_BUKU = [('malin-kundang', 'Malin Kundang', 'songket', 88), ('timun-mas', 'Ti
             ('selat-bali', 'Asal-usul Selat Bali', 'poleng', 86), ('kelinci-dan-kura-kura', 'Kelinci dan Kura-Kura', 'daun', 98), ('putri-mandalika', 'Putri Mandalika', 'sasak', 82), ('keong-mas', 'Keong Mas', 'kawung', 74), ('roro-jonggrang', 'Roro Jonggrang', 'songket', 94)]
 for _s, _, _k, _ in RAK_BUKU:
     assert os.path.exists(os.path.join(AKAR_HUB, 'baca', 'cerita', _s, 'index.html')), _s
+sys.path.insert(0, os.path.join(AKAR_HUB, '_src', 'sim'))
+from rambu import SEMUA as _RAMBU, svg as _svg_rambu  # noqa: E402
+_rambu_svg = lambda i: _svg_rambu(next(r[4] for r in _RAMBU if r[1] == i), kls='g-rambu')
 GAMBAR['loker'] = ('<div class="gbr g-loker"><p>Dicari <mark>admin</mark> di <mark>Banjarmasin</mark></p><ul><li><b>Kasir</b> Jujur, siap kerja sif.</li><li><b>Kurir</b> SIM C aktif.</li>'
                    '<li class="ya"><b>Lulusan SMA</b> Operator, kru toko.<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M86 9C58 -3 20 0 7 21C-7 46 1 86 35 96C63 103 97 93 99 57C101 28 82 6 44 4"/></svg></li><li><b>Guru les</b> Sabar dan jelas.</li></ul></div>')
 GAMBAR['undangan'] = '<div class="gbr g-undangan">' + ''.join(f'<img src="/undangan/tema/{k}.webp" alt="" width="240" height="426" loading="lazy" decoding="async">' for k in ('melati', 'pesta', 'gunungan')) + '</div>'
 GAMBAR['kodepos'] = ('<div class="gbr g-kodepos"><p>Mabu\'un<br>Kec. Murung Pudak<br>Kab. Tabalong</p><div>' + ''.join(f'<i>{n}</i>' for n in '71571') + '</div></div>')
+GAMBAR['sim'] = '<div class="gbr g-sim">' + ''.join(f'<span>{_rambu_svg(i)}</span>' for i in ('tikungan-ganda-kiri', 'dilarang-parkir', 'wajib-lurus')) + '</div>'
 GAMBAR['baca'] = f'<div class="gbr g-baca">{punggung(True)}</div>'
-# urutan dan ukuran kotak: 2 + 3 + 2 + 2 + 2 + 2 + 2
+# urutan dan ukuran kotak: 2 + 3 + 2 + 2 + 2 + 3 + 2
 PAPAN = [('alatku', ' lebar'), ('hitungku', ' sedang'), ('siapcpns', ''), ('pasfotoku', ''), ('suratku', ''),
-         ('psikotesku', ' sedang'), ('baca', ' lebar'), ('undangan', ' lebar'), ('loker', ' sedang'), ('cvku', ' sedang'), ('desainku', ' lebar'), ('tanahku', ' lebar'), ('bendaharaku', ' sedang'), ('kodepos', ' sedang'), ('pangkatku', ' lebar')]
+         ('psikotesku', ' sedang'), ('baca', ' lebar'), ('undangan', ' lebar'), ('loker', ' sedang'), ('cvku', ' sedang'), ('desainku', ' lebar'), ('tanahku', ''), ('kodepos', ''), ('bendaharaku', ''), ('sim', ' sedang'), ('pangkatku', ' lebar')]
 # yang unggulan didahulukan: 16 ikon, empat baris di HP dan dua baris di laptop
 PELUNCUR = ([('desainku', None), ('video', ('Editor Video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg')), ('loker', None), ('baca', None),
-             ('alatku', None), ('siapcpns', None), ('psikotesku', None), ('game', ('Game', '/alatku/game-online.html', '/aset/ikon-game.svg')), ('undangan', None)]
-            + [(k, None) for k, _ in PAPAN if k not in ('desainku', 'loker', 'baca', 'alatku', 'siapcpns', 'psikotesku', 'kodepos', 'undangan')])
+             ('alatku', None), ('siapcpns', None), ('psikotesku', None), ('game', ('Game', '/alatku/game-online.html', '/aset/ikon-game.svg')), ('undangan', None), ('sim', None)]
+            + [(k, None) for k, _ in PAPAN if k not in ('desainku', 'loker', 'baca', 'alatku', 'siapcpns', 'psikotesku', 'kodepos', 'undangan', 'sim', 'tanahku')])
 
 
 # ---------- bahan gambar: cuplikan editor video, jenis desain, dan kotak contoh ----------
@@ -445,6 +458,7 @@ def _ubin():
 <li class="kotak uk-denah"><h3><a href="/alatku/denah-rumah.html" data-stat="unggul-denah">Denah rumah</a></h3><p>Geser dinding dan perabotnya, lalu lihat dalam 3D.</p><div class="gbr" aria-hidden="true"><img src="{G}denah.webp" alt="" width="1000" height="825" loading="lazy" decoding="async"></div></li>
 <li class="kotak uk-akun"><h3><a href="/alatku/jurnal-umum.html" data-stat="unggul-akun">Jurnal umum</a></h3><p>Catat transaksi, lalu laba rugi dan neracanya jadi sendiri.</p><div class="gbr" aria-hidden="true"><div class="buku"><p><span>Kas</span><b>4.350.000</b><b></b></p><p class="k"><span>Pendapatan jasa</span><b></b><b>4.350.000</b></p><p><span>Beban gaji</span><b>3.000.000</b><b></b></p><p class="k"><span>Kas</span><b></b><b>3.000.000</b></p><p class="tot"><span>Laba bersih</span><b></b><b>1.350.000</b></p></div></div></li>
 <li class="kotak uk-komik"><h3><a href="/baca/buat-komik/" data-stat="unggul-buatkomik">Buat komik</a></h3><p>Pilih tokoh dan latarnya, ketik dialognya, lalu bagikan.</p><ul><li><a href="/baca/komik/" data-stat="unggul-komik">Baca komik</a></li><li><a href="/baca/flipbook/" data-stat="unggul-flipbook">PDF jadi flipbook</a></li></ul><div class="gbr" aria-hidden="true"><img src="{G}baca-studio.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></div></li>
+<li class="kotak uk-buku"><h3><a href="/alatku/buku-ramadan.html" data-stat="unggul-buku-ramadan">Buku kegiatan Ramadan</a></h3><p>Catatan puasa, salat, tadarus, dan ceramah untuk TK sampai SMA. Nama siswa sudah tercetak.</p><div class="gbr" aria-hidden="true"><img src="{G}buku-ramadan-2.webp" alt="" width="460" height="650" loading="lazy" decoding="async"><img src="{G}buku-ramadan.webp" alt="" width="460" height="650" loading="lazy" decoding="async"></div></li>
 <li class="kotak uk-krama"><h3><a href="/alatku/kamus-krama.html" data-stat="unggul-krama">Kamus Jawa krama</a></h3><p>Dari ngoko sampai krama inggil, plus latihan soalnya.</p><div class="gbr" aria-hidden="true"><b>mangan</b><b>nedha</b><b>dhahar</b></div><ul><li><a href="/alatku/teks-mc.html" data-stat="unggul-mc">Teks MC</a></li><li><a href="/alatku/teks-pidato.html" data-stat="unggul-pidato">Teks pidato</a></li></ul></li>
 """
     return {re.search(r'uk-\w+', x)[0]: x for x in semua.strip().split('\n')}
@@ -548,7 +562,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:60]
 TANDAI = set(TERBARU[:40])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00'}
+LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T12:40+08:00'}
 
 
 def warna(u):
@@ -754,6 +768,29 @@ def panel_loker():
   </div>"""
 
 
+def panel_sim():
+    """Papan jurusan hijau dan tebak rambu yang bisa langsung dijawab (skripnya di hub.js)."""
+    soal = [('beri-jalan', ['Beri jalan', 'Dilarang masuk', 'Awas jalan licin']), ('dilarang-berhenti', ['Dilarang berhenti', 'Dilarang parkir', 'Jalan satu arah']), ('semua-kendaraan', ['Semua kendaraan dilarang masuk', 'Akhir semua larangan', 'Tempat putar balik']),
+            ('simpang-empat-prioritas', ['Simpang empat, kamu di jalan utama', 'Gereja di depan', 'Jalan buntu']), ('kereta-tanpa-palang', ['Perlintasan kereta tanpa palang', 'Stasiun kereta', 'Kereta dilarang masuk']), ('lewat-kiri', ['Wajib lewat sisi kiri', 'Turunan ke kiri', 'Parkir di kiri'])]
+    urut = [1, 0, 2, 1, 2, 0]  # letak jawaban benar
+    data = []
+    for (i, o), u in zip(soal, urut):
+        o = o[1:u + 1] + [o[0]] + o[u + 1:]
+        data.append((i, o, u))
+    rb = ''.join(f'<div{"" if n == 0 else " hidden"} data-soal=\'{json.dumps([o, u], ensure_ascii=False)}\'>{_rambu_svg(i)}</div>' for n, (i, o, u) in enumerate(data))
+    opsi = ''.join(f'<li><a href="/sim/tes-rambu/" data-n="{n}">{x}</a></li>' for n, x in enumerate(data[0][1]))
+    taut = ''.join(f'<li><a href="/sim/{u}/" data-stat="sim-{u.replace("/", "-")}">{n}</a></li>' for u, n in (('rambu', 'Arti rambu'), ('persepsi-bahaya', 'Persepsi bahaya'), ('denda-tilang', 'Denda tilang'), ('biaya-syarat', 'Biaya SIM'), ('ujian-praktik', 'Ujian praktik')))
+    return f"""<div class="sm">
+    <div class="sm-papan">
+      <h3><a href="/sim/" data-stat="unggul-sim">Latihan ujian SIM</a></h3>
+      <p>75 soal bergambar gerak seperti di Satpas, lengkap dengan pembahasannya.</p>
+      <div class="ev-tombol"><a class="tombol" href="/sim/ujian-sim-c/" data-stat="sim-c">Ujian SIM C</a><a class="tombol garis" href="/sim/ujian-sim-a/" data-stat="sim-a">Ujian SIM A</a></div>
+      <ul class="cp-taut" aria-label="Bahan belajar SIM">{taut}</ul>
+    </div>
+    <div class="sm-tebak" data-tebak><div class="sm-rambu">{rb}</div><div class="sm-isi"><p>Apa arti rambu ini?</p><ul>{opsi}</ul><p class="sm-hasil" role="status"></p></div></div>
+  </div>"""
+
+
 def peluncur():
     o = ''
     for k, x in PELUNCUR:
@@ -811,12 +848,13 @@ def direktori():
 </section>"""
 
 
-# enam kotak di halaman depan; yang pertama hanya tampil menjelang tahun baru, setelah itu digantikan kotak ketujuh
-SOROTAN = ['uk-mundur', 'uk-ucapan', 'uk-komik', 'uk-snbt', 'uk-hapus', 'uk-kasir', 'uk-ljk']
+# enam kotak tampil di halaman depan; tiga di antaranya bergantian menurut musim (bulan dan tanggal)
+MUSIM = {'uk-mundur': '1201-0102', 'uk-buku': '0103-0310', 'uk-ljk': '0311-1130'}
+SOROTAN = ['uk-mundur', 'uk-buku', 'uk-ucapan', 'uk-komik', 'uk-snbt', 'uk-hapus', 'uk-kasir', 'uk-ljk']
 
 
 def sorotan():
-    li = '\n    '.join(UBIN[k].replace('<li ', '<li data-musim="1201-0102" ', 1) if k == 'uk-mundur' else UBIN[k] for k in SOROTAN)
+    li = '\n    '.join(UBIN[k].replace('<li ', f'<li data-musim="{MUSIM[k]}" ', 1) if k in MUSIM else UBIN[k] for k in SOROTAN)
     return f"""<section class="bagian" aria-labelledby="sorot-judul">
   <div class="judul"><h2 id="sorot-judul">Coba juga</h2></div>
   <ul class="ubin enam">
@@ -931,6 +969,7 @@ def halaman_induk(v):
   {panel_video()}
   {panel_desainku()}
   {panel_undangan()}
+  {panel_sim()}
   {panel_loker()}
   {panel_cpns()}
   {panel_baca()}
@@ -1009,8 +1048,8 @@ def halaman_aplikasi(v):
 
 def halaman_404(v):
     alih = """<script>(function () {
-  var APL = ['alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan'];
-  var ALIAS = {'undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
+  var APL = ['alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim'];
+  var ALIAS = {'ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }

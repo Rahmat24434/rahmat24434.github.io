@@ -858,3 +858,49 @@ main { max-width: 1320px; margin: 0 auto; }
 .g-undangan img { position: absolute; left: 50%; bottom: -40px; width: 126px; height: auto; margin-left: -63px; border-radius: 12px; box-shadow: 0 0 0 4px #14301a; }
 .g-undangan img:nth-child(1) { transform: translateX(-58%) rotate(-11deg); }
 .g-undangan img:nth-child(2) { transform: translateX(58%) rotate(11deg); }
+
+/* panel ujian SIM: papan jurusan hijau dan tebak rambu */
+.sm { --pd: clamp(20px, 2.2vw, 30px); grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 26px clamp(22px, 3vw, 48px); align-items: center; padding: var(--pd) var(--pd) calc(var(--pd) + 46px); border-radius: 30px; overflow: hidden; background: #cfe2ea; color: #12211b; }
+.sm::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: repeating-linear-gradient(90deg, #f7f8f6 0 34px, transparent 34px 62px) 0 21px / 100% 5px repeat-x, #43494e; }
+.sm-papan { position: relative; z-index: 1; padding: clamp(24px, 2.6vw, 36px) clamp(24px, 2.8vw, 40px); border-radius: 22px; background: #00663f; color: #fff; box-shadow: inset 0 0 0 6px #00663f, inset 0 0 0 9px #fff; }
+.sm h3 { font-size: clamp(1.9rem, 1.2rem + 2vw, 2.8rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; }
+.sm h3 a { color: inherit; text-decoration: none; }
+.sm h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.sm-papan p { max-width: 38ch; margin-top: 10px; font-size: 1.06rem; line-height: 1.5; }
+.sm .tombol { border-color: #fff; background: #fff; color: #00512f; }
+.sm .tombol:hover { background: #ffc20e; color: #1d1800; }
+.sm .tombol.garis { background: none; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+.sm .tombol.garis:hover { background: #fff; color: #00512f; }
+.sm .cp-taut { margin-top: 14px; }
+.sm .cp-taut a { color: #fff; }
+.sm-papan :focus-visible { outline-color: #ffc20e; }
+.sm-tebak { position: relative; z-index: 1; align-self: stretch; display: grid; grid-template-columns: minmax(112px, 0.62fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.sm-rambu { position: relative; align-self: end; padding-bottom: 56px; margin-bottom: calc(var(--pd) * -1 - 8px); }
+.sm-rambu::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 11px; margin-left: -5.5px; height: 74px; background: linear-gradient(90deg, #8f9a9e, #dbe0e2 45%, #83908f); z-index: -1; }
+.sm-rambu svg { display: block; width: 100%; height: auto; }
+.sm-isi p { font-size: 1.12rem; font-weight: 700; }
+.sm-isi ul { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.sm-isi a { display: flex; align-items: center; min-height: 48px; padding: 8px 14px; border-radius: 12px; background: #fff; color: #12211b; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.sm-isi a:hover { box-shadow: inset 0 0 0 2px #00663f; }
+.sm-isi a.betul { background: #00663f; color: #fff; }
+.sm-isi a.keliru { background: #f6cfcd; color: #6d0b10; text-decoration: line-through; }
+.sm-isi .sm-hasil { min-height: 1.5em; margin-top: 10px; font-size: 1rem; font-weight: 600; }
+.sm-hasil button { border: 0; background: none; padding: 6px 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+@media (max-width: 900px) { .sm { grid-template-columns: minmax(0, 1fr); } .sm-tebak { grid-template-columns: minmax(96px, 0.5fr) minmax(0, 1fr); gap: 16px; } }
+
+/* kotak ujian SIM di halaman Aplikasi dan kategori */
+.k-sim { --lat: #cfe2ea; --hrf: #12211b; --cip: rgba(18, 33, 27, 0.1); }
+.g-sim { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin-top: auto; padding-bottom: 6px; }
+.g-sim span { position: relative; display: block; padding-bottom: 26px; }
+.g-sim span:nth-child(2) { padding-bottom: 52px; }
+.g-sim span::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 7px; margin-left: -3.5px; height: 44px; background: linear-gradient(90deg, #8f9a9e, #dbe0e2 45%, #83908f); }
+.g-sim span:nth-child(2)::after { height: 70px; }
+.g-sim svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; max-width: 128px; margin: 0 auto; }
+
+/* kotak buku kegiatan Ramadan */
+.uk-buku { --lat: #0f6b66; --hrf: #fff; --cip: rgba(255, 255, 255, 0.16); }
+.uk-buku ul { margin-top: 14px; }
+.uk-buku .gbr { position: relative; min-height: 200px; margin-top: auto; }
+.uk-buku .gbr img { position: absolute; bottom: -84px; left: 50%; width: 168px; height: auto; border-radius: 6px; box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.55); }
+.uk-buku .gbr img:first-child { margin-left: -14px; transform: rotate(7deg); }
+.uk-buku .gbr img:last-child { margin-left: -140px; transform: rotate(-5deg); }
