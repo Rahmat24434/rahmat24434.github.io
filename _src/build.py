@@ -463,7 +463,7 @@ def jendela_hujan():
 
 def petak_iuran():
     """Contoh lima bulan iuran empat rumah. Angka 0 berarti belum bayar."""
-    b = [('Pak Suryadi', '11111'), ('Bu Ratna', '11101'), ('Pak Joko', '11111'), ('Bu Wulan', '10110')]
+    b = [('Pak Adi', '11111'), ('Bu Ratna', '11101'), ('Pak Joko', '11111'), ('Bu Wulan', '10110')]
     kepala = '<span></span>' + ''.join(f'<i>{x}</i>' for x in ('Jan', 'Feb', 'Mar', 'Apr', 'Mei'))
     return '<div class="petak">' + kepala + ''.join(f'<span>{n}</span>' + ''.join('<b></b>' if c == '1' else '<b class="k"></b>' for c in p) for n, p in b) + '</div>'
 
@@ -491,6 +491,8 @@ def _ubin():
 <li class="kotak uk-kartun"><h3><a href="/alatku/foto-jadi-kartun.html" data-stat="unggul-kartun">Foto jadi kartun</a></h3><p>Enam gaya, dari komik sampai cat air. Fotonya diolah di perangkatmu.</p><div class="gbr" aria-hidden="true"><img src="{G}kucing-asli.webp" alt="" width="540" height="360" loading="lazy" decoding="async"><img class="jadi" src="{G}kucing-komik.webp" alt="" width="540" height="360" loading="lazy" decoding="async"></div></li>
 <li class="kotak uk-ejaan"><h3><a href="/alatku/cek-ejaan.html" data-stat="unggul-ejaan">Cek ejaan</a></h3><p>Kata baku, <em>di</em> yang dipisah atau digabung, huruf besar, dan tanda baca.</p><div class="gbr" aria-hidden="true"><p>Rapat <s>di laksanakan</s> hari <s>senin</s> di <s>apotik</s> pusat.</p><b>apotik <i></i> apotek</b></div></li>
 <li class="kotak uk-tebak"><h3><a href="/alatku/tebak-kata.html" data-stat="unggul-tebak">Tebak kata</a></h3><p>Satu kata baru tiap hari, enam kesempatan.</p><div class="gbr" aria-hidden="true">{ubin}</div><ul><li><a href="/alatku/tebak-bendera.html" data-stat="unggul-bendera">Bendera</a></li><li><a href="/alatku/tebak-emoji.html" data-stat="unggul-emoji">Emoji</a></li></ul></li>
+<li class="kotak uk-isra"><h3><a href="/alatku/ucapan-isra-miraj.html" data-stat="unggul-isra">Isra Mikraj, 5 Januari</a></h3><p>Ucapan untuk grup dan kantor, tema spanduk, dan kartu gambarnya.</p><ul><li><a href="/alatku/susunan-acara.html#isra" data-stat="unggul-isra-acara">Susunan acara</a></li><li><a href="/alatku/teks-mc.html#isra" data-stat="unggul-isra-mc">Teks MC</a></li><li><a href="/alatku/teks-pidato.html#t=isra" data-stat="unggul-isra-pidato">Ceramah</a></li></ul></li>
+<li class="kotak uk-imlek"><h3><a href="/alatku/ucapan-imlek.html" data-stat="unggul-imlek">Imlek, 6 Februari</a></h3><p>Ucapan untuk keluarga dan pelanggan, lengkap dengan Mandarin dan artinya.</p><ul><li><a href="/alatku/shio-2027.html" data-stat="unggul-imlek-shio">Shio 2027</a></li><li><a href="/alatku/amplop-lebaran.html" data-stat="unggul-imlek-amplop">Amplop angpao</a></li></ul></li>
 <li class="kotak uk-kumpul"><h3><a href="/alatku/siapa-mata-mata.html" data-stat="unggul-matamata">Siapa mata-mata</a></h3><p>Game kumpul 3 sampai 15 orang. Cukup satu HP, tanpa kartu, tanpa sinyal.</p><ul><li><a href="/alatku/werewolf.html" data-stat="unggul-werewolf">Werewolf</a></li><li><a href="/alatku/tebak-di-dahi.html" data-stat="unggul-dahi">Tebak di dahi</a></li><li><a href="/alatku/pilih-mana.html" data-stat="unggul-pilihmana">Pilih mana</a></li></ul><div class="gbr rahasia" aria-hidden="true"><span>bakso</span><span>bakso</span><span class="beda">soto</span></div></li>
 <li class="kotak uk-mundur"><h3><a href="/alatku/hitung-mundur-tahun-baru.html" data-stat="unggul-mundur">Hitung mundur tahun baru</a></h3><p>Tampilkan di TV atau proyektor. Kembang apinya menyala tepat tengah malam.</p><div class="gbr hitung" data-mundur aria-hidden="true"><div><b>0</b><span>hari</span></div><div><b>0</b><span>jam</span></div><div><b>0</b><span>menit</span></div><div><b>0</b><span>detik</span></div></div></li>
 <li class="kotak uk-motor"><h3><a href="/alatku/game-motor.html" data-stat="unggul-motor">Game motor selap-selip</a></h3><p>Lewati macet sebelum telat kerja.</p><ul><li><a href="/alatku/catur.html" data-stat="unggul-catur">Catur</a></li><li><a href="/alatku/gabung-angka.html" data-stat="unggul-2048">2048</a></li><li><a href="/alatku/game-online.html" data-stat="unggul-game">Semua game</a></li></ul></li>
@@ -543,7 +545,7 @@ def kartu_alatku():
     return o
 
 
-NAMA_DIRI = set('Korea Mandarin Asia Eropa Afrika Amerika Oseania Id Ramadhan Hangul Pancasila Proklamasi Word Excel PowerPoint Google WhatsApp Instagram TikTok YouTube Shopee Tokopedia Jawa Bali Sunda Lontara Bugis Minang Batak Toba Madura Aceh Dayak Ngaju Arab Melayu Indonesia Inggris Jepang Unix Kraepelin Hijaiyah Hiragana Ramadan Lebaran Idul Fitri '
+NAMA_DIRI = set('Isra Mikraj Imlek Korea Mandarin Asia Eropa Afrika Amerika Oseania Id Ramadhan Hangul Pancasila Proklamasi Word Excel PowerPoint Google WhatsApp Instagram TikTok YouTube Shopee Tokopedia Jawa Bali Sunda Lontara Bugis Minang Batak Toba Madura Aceh Dayak Ngaju Arab Melayu Indonesia Inggris Jepang Unix Kraepelin Hijaiyah Hiragana Ramadan Lebaran Idul Fitri '
                 'Venn Gantt Fishbone Morse Romawi Imlek Android Windows Markdown Wartegg Pancasila Merdeka Belajar Slovin Fibonacci Pythagoras Canva Photoshop Husna Hijriah Jawi H Mr Hz Shop Katakana'.split())
 
 
@@ -912,8 +914,8 @@ def direktori():
 
 
 # sembilan kotak tampil di halaman depan; yang pertama bergantian menurut musim (bulan dan tanggal)
-MUSIM = {'uk-mundur': '1201-0102', 'uk-kumpul': '1201-0102', 'uk-buku': '0103-0310', 'uk-ljk': '0311-1130'}
-SOROTAN = ['uk-mundur', 'uk-kumpul', 'uk-buku', 'uk-ljk', 'uk-ucapan', 'uk-komik', 'uk-hujan', 'uk-iuran', 'uk-kasir', 'uk-snbt', 'uk-hapus', 'uk-pilih']
+MUSIM = {'uk-mundur': '1201-0102', 'uk-kumpul': '1201-0102', 'uk-isra': '1227-0105', 'uk-imlek': '0118-0207', 'uk-buku': '0103-0310', 'uk-ljk': '0311-1130'}
+SOROTAN = ['uk-mundur', 'uk-kumpul', 'uk-isra', 'uk-imlek', 'uk-buku', 'uk-ljk', 'uk-ucapan', 'uk-komik', 'uk-hujan', 'uk-iuran', 'uk-kasir', 'uk-snbt', 'uk-hapus', 'uk-pilih']
 
 
 def sorotan():
