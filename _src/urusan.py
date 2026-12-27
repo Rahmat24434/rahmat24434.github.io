@@ -504,7 +504,7 @@ URUSAN = [
      'judul': 'Desain Grafis Online Gratis: Poster, Undangan, Presentasi',
      'kelompok': [
          ('Studio desain', _a('desainku buat-presentasi edit-ppt buat-poster buat-undangan buat-infografis buat-carousel buat-logo kartu-nama buat-sertifikat buat-spanduk daftar-menu label-produk kupon-tiket template-dokumen template-cv buat-planner papan-tulis mockup-desain desain-gambar')),
-         ('Untuk medsos', _a('template-story thumbnail-youtube buat-quotes kata-kata-hari-ini potong-feed susun-feed ukuran-konten buat-stiker buat-caption buat-bio hashtag ide-konten teleprompter engagement-rate penghasilan-youtube monetisasi-youtube')),
+         ('Untuk medsos', _a('teks-berjalan template-story thumbnail-youtube buat-quotes kata-kata-hari-ini potong-feed susun-feed ukuran-konten buat-stiker buat-caption buat-bio hashtag ide-konten teleprompter engagement-rate penghasilan-youtube monetisasi-youtube')),
          ('Ucapan dan kartu', _a('kartu-ucapan-online kartu-ucapan ucapan-hari-besar amplop-lebaran tulisan-tempel')),
          ('Prompt AI', _a('prompt-foto-ai prompt-video-ai prompt-chatgpt')),
          ('Desain lainnya', ['cat:kon']),
@@ -552,15 +552,15 @@ URUSAN = [
      'depan': _h('baca', 'komik/ cerita-rakyat/ dongeng-sebelum-tidur/ pembaca/ buat-komik/ tes-kecepatan/'),
      'sorot': ['k-baca', 'uk-komik']},
     {'slug': 'usaha', 'nama': 'Usaha', 'ikon': 'store', 'warna': ('#8a5a00', '#f2c14e'),
-     'ket': 'Kasir, pembukuan, template Excel, dan hitungan harga jual.',
+     'ket': 'Kasir, buku utang, jadwal shift, template Excel, dan hitungan harga jual.',
      'judul': 'Aplikasi Usaha Gratis: Kasir, Pembukuan, Template Excel',
      'kelompok': [
-         ('Aplikasi', _a('kasir-gratis catatan-keuangan jurnal-umum buku-tamu nomor-antrian iuran-warga shu-koperasi')),
+         ('Aplikasi', _a('kasir-gratis catatan-utang jadwal-shift catatan-keuangan jurnal-umum bagi-hasil-usaha buku-tamu nomor-antrian iuran-warga shu-koperasi')),
          ('Template Excel', ['cat:usaha']),
          ('Harga dan untung', _a('kalkulator-harga-jual hpp-makanan kalkulator-bep biaya-admin-marketplace kalkulator-roas kalkulator-ppn kalkulator-diskon')),
          ('Promosi', _a('nama-usaha link-wa')),
      ],
-     'depan': _a('kasir-gratis catatan-keuangan template-excel jurnal-umum hpp-makanan kalkulator-harga-jual'),
+     'depan': _a('kasir-gratis catatan-utang jadwal-shift template-excel hpp-makanan kalkulator-harga-jual'),
      'sorot': ['uk-kasir', 'uk-excel']},
     {'slug': 'gaji-pajak', 'nama': 'Gaji dan pajak', 'ikon': 'banknote', 'warna': ('#0f7a5c', '#6fe0bb'),
      'ket': 'Aturan terbaru untuk karyawan, pemilik rumah, dan bendahara.',
@@ -652,14 +652,16 @@ URUSAN = [
      'depan': _a('kata-kata-hari-ini huruf-aesthetic arti-bahasa-gaul cek-ejaan ucapan-tahun-baru kamus-krama'),
      'sorot': ['uk-ejaan', 'uk-krama']},
     {'slug': 'info-perangkat', 'nama': 'Info dan perangkat', 'ikon': 'smartphone', 'warna': ('#07607f', '#7fd3ef'),
-     'ket': 'Cuaca, gempa, kode penting, dan pemeriksaan HP atau laptop.',
+     'ket': 'Cek penipuan dan sandi bocor, cuaca, gempa, kode pos, dan pemeriksaan HP.',
      'judul': 'Cek Cuaca, Gempa, Internet, Kamera, dan Keyboard Online',
      'kelompok': [
+         ('Keamanan', _a('cek-pesan-penipuan cek-sandi-bocor buat-sandi cek-imei') + _h('loker', 'cek-loker-palsu/')),
+         ('Langit dan cuaca', _a('cuaca-hari-ini matahari-terbit fase-bulan gempa-terkini')),
          ('Info', _h('kodepos', '-') + ['cat:ref']),
-         ('Cek HP dan laptop', ['cat:uji']),
+         ('Cek HP dan laptop', _a('kaca-pembesar cermin-online') + ['cat:uji']),
          ('Keamanan dan kode', ['cat:dev']),
      ],
-     'depan': _a('cuaca-hari-ini gempa-terkini') + _h('kodepos', '-') + _a('cek-desil tes-kecepatan-internet tes-keyboard'),
+     'depan': _a('cek-pesan-penipuan cuaca-hari-ini') + _h('kodepos', '-') + _a('cek-sandi-bocor tes-kecepatan-internet kaca-pembesar'),
      'sorot': ['uk-alam']},
 ]
 
@@ -668,7 +670,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_h('cvku', 'cek-cv-ats/') + _h('dokumen', '- dompet-hilang/ paspor/ ktp-hilang/ skck/ anak-lahir/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua') + _h('dokumen', 'akta-kelahiran/ balik-nama-kendaraan/ kk-baru/ nikah-kua/ nib/ balik-nama-sertifikat/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua kartu-ujian hari-penting barang-bawaan-mudik biaya-bangun-rumah jadwal-minum-obat daftar-tugas kas-kelas timer-kontraksi habit-tracker nilai-ujian tas-siaga-bencana kebutuhan-pupuk catatan-bayi gaji-prorata panen-sawit') + _h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+DAHULU = (_a('cek-pesan-penipuan kata-kata-hari-ini program-semester latihan-toefl catatan-utang teks-berjalan') + _h('cvku', 'cek-cv-ats/') + _a('hitung-bersusun arti-bahasa-gaul jadwal-shift belajar-membaca-jam cek-sandi-bocor fase-bulan kosakata-bahasa-inggris jurnal-mengajar kaca-pembesar latihan-tenses matahari-terbit kamus-banjar belajar-hangul cermin-online') + _h('dokumen', '- dompet-hilang/ paspor/ ktp-hilang/ skck/ anak-lahir/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua') + _h('dokumen', 'akta-kelahiran/ balik-nama-kendaraan/ kk-baru/ nikah-kua/ nib/ balik-nama-sertifikat/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua kartu-ujian hari-penting barang-bawaan-mudik biaya-bangun-rumah jadwal-minum-obat daftar-tugas kas-kelas timer-kontraksi habit-tracker nilai-ujian tas-siaga-bencana kebutuhan-pupuk catatan-bayi gaji-prorata panen-sawit') + _h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
           + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))
