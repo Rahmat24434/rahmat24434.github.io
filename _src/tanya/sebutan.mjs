@@ -324,4 +324,15 @@ a:belajar-hiragana = hiragana|katakana|huruf jepang|tulisan jepang|belajar jepan
 a:buku-ramadan = tugas ramadan|buku ramadan|kegiatan ramadan|ceramah tarawih|agenda ramadan
 a:tes-buta-warna = buta warna|tes warna mata|tes buta warna
 a:kisi-kisi-soal = kisi kisi|kisi kisi soal|kartu soal|cetak kartu soal|buat kartu soal|format kisi kisi|indikator soal
+a:rumus-matematika = rumus matematika|kumpulan rumus matematika|rumus mtk|rumus matematika sma|rumus matematika smp|rumus trigonometri|rumus turunan|rumus lingkaran|rumus limit|rumus peluang|kartu rumus
+a:rumus-fisika = rumus fisika|kumpulan rumus fisika|rumus gaya|rumus listrik|rumus gerak|rumus glbb|hukum newton
+a:rumus-kimia = rumus kimia|kumpulan rumus kimia|rumus mol|rumus ph|rumus stoikiometri|rumus molaritas
+a:jaring-jaring-bangun-ruang = jaring jaring|jaring jaring kubus|jaring jaring balok|jaring jaring limas|jaring jaring prisma|jaring jaring kerucut|jaring jaring tabung|pola kubus kertas|dadu kertas|buat dadu kertas|gunting tempel bangun ruang
+a:bel-cerdas-cermat = cerdas cermat|bel cerdas cermat|bel rebutan|lomba cerdas cermat|papan skor cerdas cermat|bel kuis rebutan|buzzer|buzzer kuis
+a:bandingkan-harga = bandingkan harga|banding harga|harga mana lebih murah|harga per gram|harga satuan|mana lebih murah|lebih hemat mana|promo beli 2 gratis 1
+a:hitung-uang-tunai = hitung uang tunai|hitung uang kas|hitung uang fisik|pecahan uang|hitung pecahan uang|opname kas|kas opname|berita acara kas|pemeriksaan kas|amplop gaji|tukar pecahan
+a:catatan-servis-kendaraan = catatan servis|servis motor|servis mobil|jadwal servis|ganti oli|jadwal ganti oli|kapan ganti oli|buku servis|kampas rem|ganti ban kapan
+a:alfabet-fonetik = alfabet fonetik|alfa bravo charlie|alpha bravo charlie|ejaan radio|kode abjad telepon|abjad nato|eja nama telepon
+a:editor-html = editor html|html online|coding html|koding html|belajar html|belajar coding|belajar koding|jalankan html|html css|buat website|bikin website|javascript|live preview html|contoh kode html
+a:gaple = gaple|domino|main gaple|main domino|kartu domino|balak kosong
 `.trim().split('\n').map((b) => b.split(' = ')).map(([p, s]) => [p.trim(), s.trim()]);
