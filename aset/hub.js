@@ -309,7 +309,7 @@
     ['latihan CPNS', 'siapcpns', 'simulasi/'], ['foto latar merah', 'pasfotoku', 'latar-merah/'],
     ['buat surat izin', 'suratku', 'surat-izin-tidak-masuk-kerja/'], ['tes Kraepelin', 'psikotesku', 'tes-kraepelin/'],
     ['buat CV', 'cvku', 'buat-cv/'], ['hitung pajak', 'bendaharaku', 'tarif-pajak-bendahara/'],
-    ['baca komik', 'baca', 'komik/', '/baca/favicon.svg'], ['cek kode pos', 'kodepos', '', '/kodepos/favicon.svg'], ['cari lowongan', 'loker', '', '/loker/favicon.svg'], ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
+    ['baca komik', 'baca', 'komik/', '/baca/favicon.svg'], ['urus KTP hilang', 'dokumen', 'ktp-hilang/', '/dokumen/favicon.svg'], ['cek kode pos', 'kodepos', '', '/kodepos/favicon.svg'], ['cari lowongan', 'loker', '', '/loker/favicon.svg'], ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
   ];
   function ikonApl(k) { return '/' + k + (k === 'alatku' || k === 'hitungku' ? '/assets/favicon.svg' : '/assets/img/favicon.svg'); }
   function pasangContoh(c) { arahkan(c[3] || ikonApl(c[1]), '/' + c[1] + '/' + c[2], 'alat ' + c[0]); }
@@ -552,4 +552,12 @@
     if (i < g.length - 1) { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Rambu berikutnya'; b.addEventListener('click', function () { i++; tampil(); a[0].focus({ preventScroll: true }); }); h.appendChild(b); }
     else { var t = document.createElement('a'); t.href = '/sim/tes-rambu/'; t.style.display = 'inline'; t.style.padding = '0'; t.style.background = 'none'; t.style.textDecoration = 'underline'; t.textContent = benar + ' dari ' + g.length + ' benar. Coba 174 rambu lainnya'; h.textContent = ''; h.appendChild(t); }
   });
+})();
+
+// Panel Urus dokumen: cap "Lengkap" turun setelah semua berkas dicentang.
+(function () {
+  'use strict';
+  var m = document.querySelector('[data-map]'); if (!m) return;
+  var c = m.querySelectorAll('input');
+  m.addEventListener('change', function () { var n = 0; c.forEach(function (x) { if (x.checked) n++; }); m.classList.toggle('penuh', n === c.length); });
 })();

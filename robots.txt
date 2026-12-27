@@ -17,3 +17,4 @@ Sitemap: https://urusanku.id/loker/sitemap.xml
 Sitemap: https://urusanku.id/kodepos/sitemap.xml
 Sitemap: https://urusanku.id/undangan/sitemap.xml
 Sitemap: https://urusanku.id/sim/sitemap.xml
+Sitemap: https://urusanku.id/dokumen/sitemap.xml

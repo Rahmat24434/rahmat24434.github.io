@@ -1,9 +1,22 @@
-"""Isi dasbor urusanku.id: 21 kategori, kelompok di dalamnya, dan keterangan halaman dari sembilan aplikasi selain Alatku.
+"""Isi dasbor urusanku.id: 22 kategori, kelompok di dalamnya, dan keterangan halaman dari sembilan aplikasi selain Alatku.
 
 Alat Alatku tidak ditulis di sini. Nama, keterangan, dan ikonnya diambil build.py dari kartu di beranda Alatku;
 di berkas ini cukup id-nya. Alat Alatku yang belum tercantum otomatis masuk ke kelompok cadangan (CADANGAN) sesuai
 kategori asalnya, dan namanya dicetak saat membangun supaya bisa dipindahkan ke kelompok yang lebih pas."""
 
+import importlib.util as _iu
+import os as _os
+
+
+def _baca(n):  # daftar dokumen ditulis sekali di _src/dokumen dan dipakai juga di sini
+    x = _iu.spec_from_file_location('dokumen_' + n, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'dokumen', n + '.py'))
+    m = _iu.module_from_spec(x)
+    x.loader.exec_module(m)
+    return m
+
+
+_dd, _dp = _baca('data'), _baca('peristiwa')
+_DOKUMEN, _PERISTIWA = _dd.DOK, _dp.PER
 # aplikasi -> jalur -> (nama, keterangan singkat, ikon lucide)
 HALAMAN = {
     'suratku': {
@@ -96,6 +109,12 @@ HALAMAN = {
         'ujian-praktik/': ('Ujian praktik SIM C', 'Urutan lintasan dan ukurannya.', 'construction'),
         'biaya-syarat/': ('Biaya bikin dan perpanjang SIM', 'Hitung biaya, lihat syaratnya.', 'wallet'),
         'denda-tilang/': ('Daftar denda tilang', 'Cari pelanggaran dan pasalnya.', 'receipt'),
+    },
+    'dokumen': {
+        '': ('Urus dokumen', 'KTP, KK, akta, paspor, dan lainnya.', 'stamp'),
+        'dompet-hilang/': ('Dompet hilang', 'Urutan blokir, lapor, dan ganti kartu.', 'wallet'),
+        **{x['slug'] + '/': (x['nama'], x['ket'], x['ikon']) for x in _DOKUMEN},
+        **{x['slug'] + '/': (x['nama'], x['singkat'], x['ikon']) for x in _PERISTIWA},
     },
     'kodepos': {
         '': ('Kode pos Indonesia', 'Dari nama desa, atau dari angkanya.', 'mailbox'),
@@ -384,6 +403,21 @@ URUSAN = [
      ],
      'depan': _a('kompres-pdf pdf-ke-word word-ke-pdf gabung-pdf jpg-ke-pdf tanda-tangan-pdf'),
      'sorot': ['k-alatku', 'uk-word']},
+    {'slug': 'urusan-resmi', 'nama': 'Urusan resmi', 'ikon': 'stamp', 'warna': ('#4338b8', '#bcb5ff'),
+     'ket': 'Syarat, biaya, dan langkah mengurus KTP, KK, akta, paspor, STNK, dan sertifikat.',
+     'judul': 'Syarat Mengurus KTP, KK, Akta, Paspor, SKCK, dan Sertifikat',
+     'kelompok': [
+         ('Yang baru terjadi', _h('dokumen', '- dompet-hilang/ ' + ' '.join(x['slug'] + '/' for x in _PERISTIWA))),
+         ('KTP, KK, dan akta', _h('dokumen', ' '.join(x['slug'] + '/' for x in _DOKUMEN if x['kel'] == 'penduduk'))),
+         ('Nikah dan waris', _h('dokumen', ' '.join(x['slug'] + '/' for x in _DOKUMEN if x['kel'] == 'keluarga'))),
+         ('SKCK, paspor, dan kepolisian', _h('dokumen', ' '.join(x['slug'] + '/' for x in _DOKUMEN if x['kel'] == 'polisi'))),
+         ('Motor dan mobil', _h('dokumen', ' '.join(x['slug'] + '/' for x in _DOKUMEN if x['kel'] == 'kendaraan')) + _h('sim', 'biaya-syarat/') + _h('hitungku', 'kalkulator-pajak-kendaraan.html')),
+         ('Tanah dan rumah', _h('dokumen', ' '.join(x['slug'] + '/' for x in _DOKUMEN if x['kel'] == 'tanah')) + _h('hitungku', 'kalkulator-biaya-beli-rumah.html')),
+         ('Kerja, pajak, dan usaha', _h('dokumen', ' '.join(x['slug'] + '/' for x in _DOKUMEN if x['kel'] == 'kerja'))),
+         ('Kesehatan, sekolah, dan bank', _h('dokumen', ' '.join(x['slug'] + '/' for x in _DOKUMEN if x['kel'] == 'layanan'))),
+     ],
+     'depan': _h('dokumen', 'ktp-hilang/ paspor/ skck/ akta-kelahiran/ balik-nama-kendaraan/ dompet-hilang/'),
+     'sorot': ['k-dokumen']},
     {'slug': 'cari-kerja', 'nama': 'Lowongan kerja', 'ikon': 'briefcase-business', 'warna': ('#31363c', '#d9dde1'),
      'ket': 'Cari loker di kotamu, siapkan CV, latihan tes dan interview, lalu catat lamaranmu.',
      'judul': 'Info Lowongan Kerja, CV, Psikotes, dan Interview Gratis',
@@ -631,7 +665,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua kartu-ujian hari-penting barang-bawaan-mudik biaya-bangun-rumah jadwal-minum-obat daftar-tugas kas-kelas timer-kontraksi habit-tracker nilai-ujian tas-siaga-bencana kebutuhan-pupuk catatan-bayi gaji-prorata panen-sawit') + _h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+DAHULU = (_h('dokumen', '- dompet-hilang/ paspor/ ktp-hilang/ skck/ anak-lahir/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua') + _h('dokumen', 'akta-kelahiran/ balik-nama-kendaraan/ kk-baru/ nikah-kua/ nib/ balik-nama-sertifikat/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua kartu-ujian hari-penting barang-bawaan-mudik biaya-bangun-rumah jadwal-minum-obat daftar-tugas kas-kelas timer-kontraksi habit-tracker nilai-ujian tas-siaga-bencana kebutuhan-pupuk catatan-bayi gaji-prorata panen-sawit') + _h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
           + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))
