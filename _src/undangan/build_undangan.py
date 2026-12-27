@@ -65,7 +65,7 @@ FAQ = [
     ('Kalau ada yang salah ketik setelah dikirim?', 'Perbaiki di pembuat undangan, lalu kirim tautan yang baru. Tautan lama tetap menampilkan isi yang lama.'),
     ('Bagaimana memasukkan foto?', 'Unggah fotonya ke layanan gambar gratis seperti imgbb.com atau postimages.org, lalu tempel tautan langsungnya di bagian Foto. Tanpa foto pun temanya sudah bergambar.'),
     ('Tamu bisa mengonfirmasi kehadiran?', 'Bisa. Isi nomor WhatsApp-mu, lalu tamu mengisi formulir pendek dan mengirimkannya sebagai pesan kepadamu.'),
-    ('Saya butuh undangan berbentuk gambar atau video.', 'Pakai <a href="/alatku/buat-undangan.html">kartu undangan bergambar</a> atau <a href="/alatku/undangan-video.html">undangan video</a>. Untuk undangan cetak ada <a href="/suratku/label-undangan/">label nama tamu</a>.'),
+    ('Saya butuh undangan berbentuk gambar atau video.', 'Pakai <a href="/alatku/buat-undangan.html">kartu undangan bergambar</a> atau <a href="/alatku/undangan-video.html">undangan video</a>. Untuk dibagikan di kertas, ada <a href="/alatku/undangan-cetak.html">undangan cetak 4 per lembar</a> dan <a href="/suratku/label-undangan/">label nama tamu</a>.'),
     ('Bagaimana membedakannya dengan undangan palsu?', 'Undangan dari sini selalu berupa halaman di alamat urusanku.id dan tidak pernah meminta memasang aplikasi. Kalau ada berkas undangan berakhiran .apk, jangan dibuka. <a href="/baca/komik/awas-undangan-apk/">Baca komiknya</a>.'),
 ]
 
@@ -94,7 +94,7 @@ def beranda():
   <ol class="cara"><li><b>Isi acaranya</b><p>Nama, tanggal, dan tempat. Hasilnya langsung terlihat di sebelahnya sambil kamu mengetik.</p></li><li><b>Tempel nama tamu</b><p>Satu baris satu nama, boleh dari Excel atau diambil dari kontak HP. Nomor WhatsApp-nya ikut terbaca.</p></li><li><b>Kirim satu per satu</b><p>Tombol Kirim membuka WhatsApp dengan pesan dan nama yang sudah terisi. Yang sudah dikirim ditandai supaya tidak dobel.</p></li></ol>
 </section>
 <section class="bagian"><header><h2>Untuk yang sedang menyiapkan acara</h2></header>
-{kartu([('/undangan/ceklis-nikah/', 'list-checks', 'Ceklis persiapan nikah', 'Tenggatnya dihitung dari tanggal nikahmu, lengkap dengan urusan KUA.'), ('/undangan/biaya-nikah/', 'wallet', 'Anggaran nikah', 'Bagi anggaran, catat uang muka, dan lihat sisa yang harus dibayar.'), ('/alatku/susunan-acara.html', 'mic', 'Susunan acara dan teks MC', 'Jam tiap kegiatan terhitung sendiri, untuk 21 jenis acara.'), ('/suratku/label-undangan/', 'tags', 'Label undangan cetak', 'Nama tamu dari Excel jadi label nomor 103 atau 121.')])}
+{kartu([('/undangan/ceklis-nikah/', 'list-checks', 'Ceklis persiapan nikah', 'Tenggatnya dihitung dari tanggal nikahmu, lengkap dengan urusan KUA.'), ('/undangan/biaya-nikah/', 'wallet', 'Anggaran nikah', 'Bagi anggaran, catat uang muka, dan lihat sisa yang harus dibayar.'), ('/alatku/susunan-acara.html', 'mic', 'Susunan acara dan teks MC', 'Jam tiap kegiatan terhitung sendiri, untuk 21 jenis acara.'), ('/alatku/undangan-cetak.html', 'printer', 'Undangan cetak kecil', 'Dua atau empat undangan per lembar, nama tamunya langsung tercetak.'), ('/alatku/denah-lokasi.html', 'map-pinned', 'Denah lokasi', 'Gambar jalan dan penandanya sendiri, unduh PNG atau PDF.'), ('/suratku/label-undangan/', 'tags', 'Label undangan cetak', 'Nama tamu dari Excel jadi label nomor 103 atau 121.')])}
 </section>
 <section class="bagian bacaan"><header><h2>Yang sering ditanyakan</h2></header>{tanya(FAQ)}</section>
 </div></main>'''
@@ -146,6 +146,9 @@ def pembuat():
               isi, aktif='/undangan/buat/', skrip=('kemas.js', 'inti.js', 'buat.js'), data=data, jejak=[('Undangan', '/undangan/'), ('Buat undangan', '/undangan/buat/')])
 
 
+CETAK = {'aqiqah': ('undangan-aqiqah', 'undangan aqiqah'), 'khitanan': ('undangan-khitanan', 'undangan khitanan'), 'syukuran': ('undangan-syukuran', 'undangan syukuran'), 'pengajian': ('undangan-pengajian', 'undangan pengajian'), 'acara': ('undangan-cetak', 'undangan')}
+
+
 def per_jenis():
     lain = [(f'/undangan/{s}/', J[h['jenis']]) for s, h in K.HAL.items()]
     for s, h in K.HAL.items():
@@ -160,6 +163,7 @@ def per_jenis():
 <section class="bagian" id="kata"><header><h2>Contoh kata-kata untuk WhatsApp</h2><p>Isi sekali di kotak ini, semua contoh di bawahnya ikut berubah.</p></header>
 <form class="isian-kata" id="isi-kata"><div class="bidang"><label class="isian">{h['label']}<input type="text" name="nama" placeholder="{h['contoh']}" maxlength="90" autocomplete="off"></label><label class="isian">Tamu<input type="text" name="tamu" placeholder="Bapak Budi dan keluarga" maxlength="90" autocomplete="off"></label><label class="isian">Tanggal<input type="date" name="tanggal"></label><label class="isian">Jam mulai<input type="time" name="jam"></label><label class="isian">Zona waktu<select name="zona">{pilih_zona}</select></label><label class="isian">Tempat<input type="text" name="tempat" placeholder="Gedung Serbaguna, Jl. Melati No. 20" maxlength="140" autocomplete="off"></label></div></form>
 <div class="kata">{kt}</div></section>
+{f'<section class="bagian"><header><h2>Untuk dibagikan di kertas</h2><p><a href="/alatku/{CETAK[s][0]}.html">Cetak {CETAK[s][1]}</a> dua atau empat per lembar, lengkap dengan nama tamu. Petunjuk jalannya bisa digambar di <a href="/alatku/denah-lokasi.html">denah lokasi</a>.</p></header></section>' if s in CETAK else ''}
 <section class="bagian bacaan"><header><h2>Yang sering ditanyakan</h2></header>{tanya(h['tanya'] + ([FAQ[3]] if j != 'nikah' else [FAQ[2], FAQ[3]]))}</section>
 <section class="bagian"><header><h2>Undangan lainnya</h2></header><ul class="jenis-pil" style="margin:0">{"".join(f'<li><a href="{u}" style="color:var(--tautan)">{n}</a></li>' for u, n in lain if u != f'/undangan/{s}/')}</ul></section>
 </div></main>'''
