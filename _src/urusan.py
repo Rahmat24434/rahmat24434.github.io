@@ -1,4 +1,4 @@
-"""Isi dasbor urusanku.id: 15 kategori, kelompok di dalamnya, dan keterangan halaman dari sembilan aplikasi selain Alatku.
+"""Isi dasbor urusanku.id: 17 kategori, kelompok di dalamnya, dan keterangan halaman dari sembilan aplikasi selain Alatku.
 
 Alat Alatku tidak ditulis di sini. Nama, keterangan, dan ikonnya diambil build.py dari kartu di beranda Alatku;
 di berkas ini cukup id-nya. Alat Alatku yang belum tercantum otomatis masuk ke kelompok cadangan (CADANGAN) sesuai
@@ -21,6 +21,20 @@ HALAMAN = {
         'invoice/': ('Invoice', 'Jatuh tempo, PPN, dan rekening tujuan.', 'file-text'),
         'cover-makalah/': ('Cover makalah', 'Judul, logo, nama, dan NIM tertata rapi.', 'book-open'),
         'label-undangan/': ('Label undangan 103 dan 121', 'Tempel nama dari Excel, langsung jadi label.', 'tags'),
+        'surat-perjanjian-sewa-rumah/': ('Perjanjian sewa rumah', 'Rumah, kos, ruko, atau kios.', 'house'),
+        'surat-perjanjian-utang-piutang/': ('Perjanjian utang piutang', 'Jadwal cicilannya dibuat otomatis.', 'hand-coins'),
+        'surat-jual-beli-tanah/': ('Surat jual beli tanah', 'Batas tanah, harga, dan saksi.', 'land-plot'),
+        'surat-jual-beli-motor/': ('Surat jual beli motor atau mobil', 'Nomor rangka sampai jam serah terima.', 'bike'),
+        'surat-perjanjian-kerja-sama/': ('Perjanjian kerja sama usaha', 'Modal, tugas, dan bagi hasil.', 'handshake'),
+        'surat-perjanjian-damai/': ('Surat perjanjian damai', 'Kecelakaan dan perselisihan.', 'bird'),
+        'surat-pernyataan-ahli-waris/': ('Surat pernyataan ahli waris', 'Untuk bank, tanah, dan asuransi.', 'users'),
+        'surat-izin-orang-tua/': ('Surat izin orang tua', 'Studi wisata, PKL, atau bekerja.', 'heart-handshake'),
+        'pakta-integritas/': ('Pakta integritas', 'Untuk pegawai dan panitia.', 'shield-check'),
+        'penawaran-harga/': ('Surat penawaran harga', 'Tabel harga, PPN, dan syarat.', 'badge-percent'),
+        'purchase-order/': ('Purchase order (PO)', 'Pesanan resmi ke pemasok.', 'shopping-cart'),
+        'surat-jalan/': ('Surat jalan', 'Pengiriman barang, siap rangkap.', 'truck'),
+        'berita-acara-serah-terima/': ('Berita acara serah terima', 'Barang, pekerjaan, atau kunci.', 'package-check'),
+        'slip-gaji/': ('Slip gaji', 'Gaji bersih dihitung otomatis.', 'wallet'),
         'nota-dinas/': ('Nota dinas', 'Contoh persetujuan, undangan rapat, dan laporan.', 'file-pen'),
         'telaahan-staf/': ('Telaahan staf', 'Enam bagian, dari persoalan sampai saran.', 'scroll-text'),
         'surat-tugas/': ('Surat tugas', 'Dasar, daftar pegawai, dan uraian tugas.', 'clipboard-list'),
@@ -35,6 +49,17 @@ HALAMAN = {
         'terbilang/': ('Terbilang rupiah', 'Angka jadi tulisan rupiah, tiga gaya.', 'banknote'),
         'format-surat-resmi/': ('Format surat resmi', 'Kop, nomor surat, sampai tembusan.', 'layout-template'),
         'meterai/': ('Kapan perlu meterai', 'Aturan meterai Rp10.000.', 'stamp'),
+    },
+    'loker': {
+        '': ('Info lowongan kerja', 'Per kota, langsung ke situs resminya.', 'briefcase-business'),
+        'posisi/lulusan-sma-smk/': ('Loker lulusan SMA dan SMK', 'Posisi, syarat, dan tesnya.', 'graduation-cap'),
+        'posisi/fresh-graduate/': ('Loker fresh graduate dan magang', 'Mulai dari sini kalau belum berpengalaman.', 'sprout'),
+        'posisi/part-time/': ('Kerja part time', 'Untuk mahasiswa dan kerja sampingan.', 'clock-4'),
+        'posisi/kerja-dari-rumah/': ('Kerja dari rumah', 'Yang asli dan cirinya.', 'laptop'),
+        'rekrutmen-resmi/': ('Situs rekrutmen resmi', 'CPNS, TNI, Polri, BUMN, dan bank.', 'landmark'),
+        'cek-loker-palsu/': ('Cek loker palsu', 'Tempel teksnya, lihat tanda penipuannya.', 'shield-alert'),
+        'latihan-interview/': ('Latihan interview kerja', 'Per posisi, dengan waktu dan rekaman.', 'messages-square'),
+        'catatan-lamaran/': ('Catatan lamaran kerja', 'Status, jadwal, dan pengingat.', 'clipboard-list'),
     },
     'cvku': {
         'buat-cv/': ('Buat CV ATS', 'Tiga template, langsung jadi PDF.', 'file-user'),
@@ -320,13 +345,25 @@ URUSAN = [
      ],
      'depan': _a('kompres-pdf pdf-ke-word word-ke-pdf gabung-pdf jpg-ke-pdf tanda-tangan-pdf'),
      'sorot': ['k-alatku', 'uk-word']},
+    {'slug': 'cari-kerja', 'nama': 'Lowongan kerja', 'ikon': 'briefcase-business', 'warna': ('#31363c', '#d9dde1'),
+     'ket': 'Cari loker di kotamu, siapkan CV, latihan tes dan interview, lalu catat lamaranmu.',
+     'judul': 'Info Lowongan Kerja, CV, Psikotes, dan Interview Gratis',
+     'kelompok': [
+         ('Cari lowongan', _h('loker', '- posisi/lulusan-sma-smk/ posisi/fresh-graduate/ posisi/part-time/ posisi/kerja-dari-rumah/ rekrutmen-resmi/ cek-loker-palsu/')),
+         ('Berkas lamaran', _h('cvku', 'buat-cv/ surat-lamaran/ panduan/contoh-cv-fresh-graduate/ panduan/contoh-email-lamaran-kerja/') + _h('pasfotoku', 'pas-foto-3x4/') + _h('suratku', 'surat-izin-orang-tua/')),
+         ('Tes dan interview', _h('loker', 'latihan-interview/ catatan-lamaran/') + _h('psikotesku', 'simulasi-psikotes/ tes-kraepelin/ tes-disc/ tes-gambar-orang-pohon/')),
+         ('Gaji', _h('hitungku', 'kalkulator-gaji-bersih.html ump-2027.html kalkulator-lembur.html')),
+     ],
+     'depan': _h('loker', '- rekrutmen-resmi/ cek-loker-palsu/ latihan-interview/') + _h('cvku', 'buat-cv/') + _h('psikotesku', 'simulasi-psikotes/'),
+     'sorot': ['k-loker', 'k-cvku']},
     {'slug': 'surat-cv', 'nama': 'Surat dan CV', 'ikon': 'mail', 'warna': ('#3557b8', '#a3bbff'),
      'ket': 'Tinggal isi titik-titiknya, lalu simpan jadi PDF atau Word.',
      'judul': 'Buat Surat, Kuitansi, dan CV Online Gratis',
      'kelompok': [
          ('Lamaran kerja', _h('cvku', 'buat-cv/ surat-lamaran/ daftar-riwayat-hidup-pns/ panduan/contoh-cv-fresh-graduate/ panduan/contoh-surat-lamaran-kerja/ panduan/contoh-email-lamaran-kerja/ panduan/cara-membuat-cv-ats/ panduan/berkas-lamaran-kerja-online/')),
          ('Surat pribadi', _h('suratku', 'surat-izin-tidak-masuk-kerja/ surat-izin-sekolah/ surat-kuasa/ surat-pernyataan/ surat-pengunduran-diri/ surat-permohonan-cuti/ surat-permohonan/ surat-keterangan/ surat-undangan/')),
-         ('Kuitansi dan tagihan', _h('suratku', 'kuitansi/ nota/ invoice/ terbilang/ meterai/')),
+         ('Perjanjian dan pernyataan', _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/ surat-jual-beli-tanah/ surat-jual-beli-motor/ surat-perjanjian-kerja-sama/ surat-perjanjian-damai/ surat-pernyataan-ahli-waris/ surat-izin-orang-tua/ pakta-integritas/')),
+         ('Dokumen usaha', _h('suratku', 'kuitansi/ nota/ invoice/ penawaran-harga/ purchase-order/ surat-jalan/ berita-acara-serah-terima/ slip-gaji/ terbilang/ meterai/')),
          ('Surat kantor', _h('suratku', 'nota-dinas/ surat-tugas/ telaahan-staf/ notula-rapat/ daftar-hadir/ laporan-perjalanan-dinas/ kerangka-acuan-kerja/ rencana-anggaran-biaya/ formulir-cuti-asn/ format-surat-resmi/')),
          ('Makalah dan label', _h('suratku', 'cover-makalah/ label-undangan/')),
      ],
@@ -507,6 +544,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
+DAHULU = (_h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+          + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))

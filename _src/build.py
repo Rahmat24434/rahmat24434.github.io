@@ -20,7 +20,8 @@ import urusan as U
 DASAR = 'https://urusanku.id'
 AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
-FOLDER = {'alatku': 'alatku-repo', 'baca': os.path.join(AKAR_HUB, 'baca')}
+CABANG = ['baca', 'loker']  # bagian yang tinggal di repo ini
+FOLDER = {'alatku': 'alatku-repo', **{c: os.path.join(AKAR_HUB, c) for c in CABANG}}
 SAWERIA = 'https://saweria.co/raditsalju'
 _alatku = os.path.join(AKAR_REPO, 'alatku-repo')
 _bc = json.load(open(os.path.join(AKAR_HUB, 'baca', 'aset', 'jumlah.json'), encoding='utf-8'))  # {cerita, komik}
@@ -77,6 +78,11 @@ APLIKASI = {
                    'psikotes kraepelin pauli deret angka hitungan verbal logika wartegg ketelitian tes kerja koran ist iq gambar kepribadian disc konsentrasi buta warna',
                    [('tes-kraepelin/', 'Tes Kraepelin'), ('simulasi-psikotes/', 'Simulasi psikotes'), ('tes-ist/', 'Tes IST'),
                     ('tes-kepribadian/', 'Tes kepribadian'), ('tes-pauli/', 'Tes Pauli'), ('deret-angka/', 'Deret angka')]),
+    'loker': ('Loker', '/loker/favicon.svg',
+              'Lowongan kerja di 514 kabupaten dan kota lewat situs resminya, pemeriksa loker palsu, latihan interview, dan catatan lamaran.',
+              'lowongan kerja loker info karir karier pekerjaan melamar rekrutmen recruitment bumn cpns magang freelance part time disnaker karirhub jobstreet wfh',
+              [('', 'Info lowongan kerja'), ('rekrutmen-resmi/', 'Rekrutmen resmi'), ('cek-loker-palsu/', 'Cek loker palsu'), ('latihan-interview/', 'Latihan interview'), ('catatan-lamaran/', 'Catatan lamaran'),
+               ('posisi/lulusan-sma-smk/', 'Lulusan SMA dan SMK')]),
     'baca': ('Ruang Baca', '/baca/favicon.svg',
              f'{_bc["cerita"]} cerita rakyat, fabel, dan dongeng yang bisa dibacakan, komik asli, serta pembaca EPUB dan PDF dengan stabilo.',
              'baca buku membaca bacaan cerita dongeng komik novel ebook epub pdf perpustakaan literasi rak anak cerpen',
@@ -92,10 +98,10 @@ KELOMPOK = [
     ('Dokumen dan berkas', ['alatku', 'desainku', 'suratku', 'cvku', 'pasfotoku']),
     ('Bacaan', ['baca']),
     ('Gaji, pajak, dan hitungan', ['hitungku', 'bendaharaku', 'tanahku']),
-    ('ASN dan seleksi kerja', ['siapcpns', 'psikotesku', 'pangkatku']),
+    ('Kerja, ASN, dan seleksi', ['loker', 'siapcpns', 'psikotesku', 'pangkatku']),
 ]
 SERING = [('alatku/hitung-mundur-tahun-baru.html', 'tahun baru berapa hari lagi'), ('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
-          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('baca/komik/', 'baca komik'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
+          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('loker/', 'lowongan kerja'), ('baca/komik/', 'baca komik'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
           ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'), ('alatku/cuaca-hari-ini.html', 'cuaca hari ini'), ('alatku/gempa-terkini.html', 'gempa hari ini'),
           ('baca/dongeng-sebelum-tidur/', 'dongeng sebelum tidur'), ('alatku/latihan-snbt.html', 'latihan UTBK'), ('alatku/cek-desil.html', 'cek desil'), ('alatku/denah-rumah.html', 'denah rumah'), ('alatku/template-excel.html', 'template Excel'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
@@ -179,6 +185,11 @@ KUNCI = {
         'materi/rumus-tiu/': 'cara cepat persen silogisme deret', 'materi/kunci-tkp/': 'jawaban tips pelayanan',
         'simulasi/': 'tryout try out soal ujian', 'latihan/': 'soal kilat pembahasan',
     },
+    'loker': {
+        'rekrutmen-resmi/': 'bumn pertamina pln kai bri bca mandiri tni polri astra indomaret alfamart website asli luar negeri tki pmi', 'cek-loker-palsu/': 'penipuan lowongan scam modus hoaks', 'latihan-interview/': 'wawancara kerja pertanyaan jawaban hrd simulasi',
+        'catatan-lamaran/': 'tracker lacak status job', 'posisi/kerja-dari-rumah/': 'wfh remote online freelance sampingan', 'posisi/part-time/': 'paruh waktu mahasiswa sampingan', 'posisi/fresh-graduate/': 'lulusan baru internship mt', 'posisi/driver/': 'sopir ojol kurir paket',
+        'posisi/admin/': 'administrasi online shop', 'posisi/satpam/': 'security gada pratama', 'posisi/it/': 'programmer developer web', 'posisi/operator-produksi/': 'pabrik garmen', 'posisi/barista/': 'waiter kafe cafe restoran crew',
+    },
     'baca': {
         'pembaca/': 'baca buka file ebook novel mobi azw cbz word docx txt reader stabilo catatan membaca buku digital',
         'komik/': 'buku baca manga manhwa webtoon komik strip lucu bergambar anak', 'buat-komik/': 'bikin membuat kartun strip balon kata dialog tokoh karakter',
@@ -230,11 +241,13 @@ def buat_indeks():
             semua = kata(re.sub(r'(index)?\.html$', '', jalur)) | (kunci.get(jalur, set()) - UMUM if k == 'alatku' else set())
             if jalur.startswith('umk-2027-'):  # nama kabupaten dan kota di tabel UMK
                 semua |= kata(' '.join(re.findall(r'<t[dh][^>]*>\s*(?:<[^>]+>)*\s*(?:Kabupaten|Kota|Kab\.)\s([^<]{3,40})', isi)))
+            if k == 'loker' and 'class="tb1 daerah"' in isi:  # nama kabupaten dan kota di halaman provinsi
+                semua |= kata(' '.join(re.findall(r'<tr><td>(?:Kabupaten|Kota)(?: Administrasi)? ([^<]+)</td>', isi)))
             if k != 'alatku' and not DAERAH.search(jalur):
                 semua |= (kata(bersih(judul.group(1)) if judul else '') - UMUM - BUANG) | kata(KUNCI.get(k, {}).get(jalur, ''))
             sisa = [w for w in sorted(semua - kata(label)) if w not in ('html', 'info', 'panduan') and (len(w) > 1 or w.isdigit())]
             r = [i_desain if k == 'alatku' and jalur[:-5] in HAL_DESAINKU else i, jalur, label, ' '.join(sisa)]
-            if DAERAH.search(jalur):
+            if DAERAH.search(jalur) or k == 'loker' and re.fullmatch(r'[a-z-]+/', jalur) and jalur not in UTAMA['loker']:
                 r.append(1)
             elif jalur in UTAMA.get(k, ()):
                 r.append(2)
@@ -300,14 +313,16 @@ RAK_BUKU = [('malin-kundang', 'Malin Kundang', 'songket', 88), ('timun-mas', 'Ti
             ('selat-bali', 'Asal-usul Selat Bali', 'poleng', 86), ('kelinci-dan-kura-kura', 'Kelinci dan Kura-Kura', 'daun', 98), ('putri-mandalika', 'Putri Mandalika', 'sasak', 82), ('keong-mas', 'Keong Mas', 'kawung', 74), ('roro-jonggrang', 'Roro Jonggrang', 'songket', 94)]
 for _s, _, _k, _ in RAK_BUKU:
     assert os.path.exists(os.path.join(AKAR_HUB, 'baca', 'cerita', _s, 'index.html')), _s
+GAMBAR['loker'] = ('<div class="gbr g-loker"><p>Dicari <mark>admin</mark> di <mark>Banjarmasin</mark></p><ul><li><b>Kasir</b> Jujur, siap kerja sif.</li><li><b>Kurir</b> SIM C aktif.</li>'
+                   '<li class="ya"><b>Lulusan SMA</b> Operator, kru toko.<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M86 9C58 -3 20 0 7 21C-7 46 1 86 35 96C63 103 97 93 99 57C101 28 82 6 44 4"/></svg></li><li><b>Guru les</b> Sabar dan jelas.</li></ul></div>')
 GAMBAR['baca'] = f'<div class="gbr g-baca">{punggung(True)}</div>'
 # urutan dan ukuran kotak: 2 + 3 + 2 + 3 + 2
 PAPAN = [('alatku', ' lebar'), ('hitungku', ' sedang'), ('siapcpns', ''), ('pasfotoku', ''), ('suratku', ''),
-         ('psikotesku', ' sedang'), ('baca', ' lebar'), ('cvku', ''), ('desainku', ''), ('bendaharaku', ''), ('tanahku', ' lebar'), ('pangkatku', ' sedang')]
+         ('psikotesku', ' sedang'), ('baca', ' lebar'), ('loker', ' sedang'), ('cvku', ' lebar'), ('desainku', ' lebar'), ('bendaharaku', ' sedang'), ('tanahku', ' lebar'), ('pangkatku', ' sedang')]
 # yang unggulan didahulukan: 16 ikon, empat baris di HP dan dua baris di laptop
-PELUNCUR = ([('desainku', None), ('video', ('Editor Video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg')), ('baca', None), ('komik', ('Buat Komik', '/baca/buat-komik/', '/aset/ikon-komik.svg')),
+PELUNCUR = ([('desainku', None), ('video', ('Editor Video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg')), ('loker', None), ('baca', None),
              ('alatku', None), ('siapcpns', None), ('psikotesku', None), ('game', ('Game', '/alatku/game-online.html', '/aset/ikon-game.svg')), ('kasir', ('Kasir', '/alatku/kasir-gratis.html', '/aset/ikon-kasir.svg'))]
-            + [(k, None) for k, _ in PAPAN if k not in ('desainku', 'baca', 'alatku', 'siapcpns', 'psikotesku')])
+            + [(k, None) for k, _ in PAPAN if k not in ('desainku', 'loker', 'baca', 'alatku', 'siapcpns', 'psikotesku')])
 
 
 # ---------- bahan gambar: cuplikan editor video, jenis desain, dan kotak contoh ----------
@@ -517,7 +532,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:60]
 TANDAI = set(TERBARU[:40])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'komik': '2026-12-27T09:00+08:00'}
+LAHIR_APLIKASI = {'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T11:00+08:00'}
 
 
 def warna(u):
@@ -689,6 +704,22 @@ def panel_baca():
     </div>
     <a class="rb-komik" href="/baca/komik/oyen-kucing-oren/" data-stat="unggul-oyen" aria-label="Baca komik Oyen, Kucing Oren"><img src="/aset/unggulan/baca-oyen.webp" alt="Komik Oyen: Ibu melarang Oyen menyentuh ikan goreng, tetapi Oyen langsung menggigitnya." width="1000" height="1000" loading="lazy" decoding="async"></a>
     <ul class="rb-rak" aria-label="Cerita di rak">{punggung()}</ul>
+  </div>"""
+
+
+def panel_loker():
+    iklan = [('lulusan-sma-smk', 'Lulusan SMA dan SMK', 'Operator, kasir, admin, kurir, kru toko.'), ('fresh-graduate', 'Fresh graduate', 'Magang dan pekerjaan pertama.'), ('part-time', 'Part time', 'Untuk mahasiswa atau sampingan.'), ('kerja-dari-rumah', 'Kerja dari rumah', 'Penulis, desainer, CS online.')]
+    pena = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M86 9C58 -3 20 0 7 21C-7 46 1 86 35 96C63 103 97 93 99 57C101 28 82 6 44 4"/></svg>'
+    li = ''.join(f'<li><a href="/loker/posisi/{s}/" data-stat="loker-{s}"><b>{n}</b> {k}</a>{pena}</li>' for s, n, k in iklan)
+    taut = ''.join(f'<li><a href="/loker/{u}/" data-stat="loker-{u}">{n}</a></li>' for u, n in (('cek-loker-palsu', 'Cek loker palsu'), ('rekrutmen-resmi', 'Situs rekrutmen resmi'), ('latihan-interview', 'Latihan interview'), ('catatan-lamaran', 'Catatan lamaran')))
+    return f"""<div class="lk">
+    <form class="lk-teks" action="/loker/" method="get">
+      <h3><a href="/loker/" data-stat="unggul-loker">Info lowongan kerja</a></h3>
+      <p class="lk-kalimat"><label for="lk-p">Dicari</label><input id="lk-p" name="posisi" placeholder="admin" autocomplete="off" aria-label="Posisi yang dicari"><label for="lk-d">di</label><input id="lk-d" name="daerah" placeholder="semua kota" autocomplete="off" aria-label="Kota atau provinsi"></p>
+      <div class="ev-tombol"><button class="tombol" type="submit" data-stat="loker-cari">Cari lowongan</button></div>
+      <ul class="cp-taut" aria-label="Alat pencari kerja">{taut}</ul>
+    </form>
+    <ul class="lk-iklan" aria-label="Lowongan menurut pelamar">{li}</ul>
   </div>"""
 
 
@@ -868,6 +899,7 @@ def halaman_induk(v):
 <section class="sandingan" aria-label="Unggulan">
   {panel_video()}
   {panel_desainku()}
+  {panel_loker()}
   {panel_cpns()}
   {panel_baca()}
 </section>
@@ -936,7 +968,7 @@ def halaman_baru(v):
 
 
 def halaman_aplikasi(v):
-    judul, desk = 'Dua Belas Aplikasi Gratis di Urusanku', 'Alatku, Desainku, Ruang Baca, Suratku, CVku, PasFotoku, Hitungku, Bendaharaku, SiapCPNS, Psikotesku, Pangkatku, dan Tanahku. Gratis dan tanpa daftar.'
+    judul, desk = 'Semua Aplikasi Gratis di Urusanku', 'Alatku, Desainku, Loker, Ruang Baca, Suratku, CVku, PasFotoku, Hitungku, Bendaharaku, SiapCPNS, Psikotesku, Pangkatku, dan Tanahku. Gratis dan tanpa daftar.'
     isi = f"""{isian(v['indeks'], True)}
 <div class="kepala-urusan n0"><div class="ku-teks"><h1>Semua aplikasi</h1><p>Setiap aplikasi bisa dipasang di HP: buka aplikasinya, lalu pilih Tambahkan ke layar utama.</p></div></div>
 {papan()}"""
@@ -945,8 +977,8 @@ def halaman_aplikasi(v):
 
 def halaman_404(v):
     alih = """<script>(function () {
-  var APL = ['alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca'];
-  var ALIAS = {'siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
+  var APL = ['alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker'];
+  var ALIAS = {'lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }
@@ -1041,7 +1073,7 @@ def main():
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{DASAR}/{k}</loc><lastmod>{hari}</lastmod></url>\n' for k in [''] + [u['slug'] + '/' for u in U.URUSAN] + ['aplikasi/']) + '</urlset>\n')
-    peta = [f'{DASAR}/sitemap.xml'] + [f'{DASAR}/{k}/sitemap.xml' for k in ['alatku', 'hitungku', 'siapcpns', 'cvku', 'pasfotoku', 'suratku', 'psikotesku', 'tanahku', 'pangkatku', 'bendaharaku', 'baca']]
+    peta = [f'{DASAR}/sitemap.xml'] + [f'{DASAR}/{k}/sitemap.xml' for k in ['alatku', 'hitungku', 'siapcpns', 'cvku', 'pasfotoku', 'suratku', 'psikotesku', 'tanahku', 'pangkatku', 'bendaharaku'] + CABANG]
     open('robots.txt', 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\n' + ''.join(f'Sitemap: {u}\n' for u in peta))
     print(f"{len(indeks['h'])} halaman di indeks ({os.path.getsize('cari.json')} byte); css {v['css']}, js {v['js']}, indeks {v['indeks']}")
 

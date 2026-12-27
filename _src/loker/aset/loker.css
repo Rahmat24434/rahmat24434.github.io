@@ -1,0 +1,97 @@
+/* Loker Urusanku: kolom iklan baris koran, pena merah, dan stabilo. Huruf: Schibsted Grotesk. */
+@font-face{font-family:Schibsted;src:url(/aset/schibsted-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Schibsted;src:url(/aset/schibsted-grotesk-latin-600-normal.woff2) format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:Schibsted;src:url(/aset/schibsted-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--dasar:#f1f2ef;--muka:#fff;--muka2:#e6e8e2;--tinta:#17191c;--redup:#545a5e;--garis:#cfd3cc;--utama:#17191c;--atas-utama:#fff;--tautan:#17191c;--sorot:#ffe14a;--atas-sorot:#17191c;--bahaya:#c4202e;--aman:#1b6e45;--fokus:#2563d9;--pena:#d3202f;
+ --jd:Schibsted,"Helvetica Neue",Arial,sans-serif;--ui:Schibsted,"Helvetica Neue",Arial,sans-serif;--jd-rapat:-.022em;--sudut:4px}
+@media (prefers-color-scheme:dark){:root{--dasar:#131517;--muka:#1b1e21;--muka2:#262a2e;--tinta:#ecedea;--redup:#a8aeb0;--garis:#3a4045;--utama:#ecedea;--atas-utama:#131517;--tautan:#ecedea;--bahaya:#ff8087;--aman:#7fd4a4;--fokus:#8db4ff;--pena:#ff5a65}}
+/* --- */
+/* kalimat "Dicari ... di ..." */
+.dicari{border-top:6px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:26px 0 28px;margin-top:22px}
+.dicari h1{display:block;font-size:clamp(1.0625rem,1rem + .4vw,1.25rem);font-weight:600;letter-spacing:0;line-height:1.4;max-width:60ch;color:var(--redup)}
+.kalimat{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .32em;font:700 clamp(2.05rem,1.1rem + 4.6vw,4.4rem)/1.12 var(--jd);letter-spacing:-.035em;margin:14px 0 22px}
+.kalimat label{display:contents}
+.kalimat input{flex:1 1 5.4em;min-width:0;width:auto;max-width:100%;min-height:0;border:0;border-bottom:4px solid var(--tinta);border-radius:0;background:linear-gradient(var(--sorot),var(--sorot)) 0 88%/100% 62% no-repeat;color:var(--atas-sorot);font:inherit;letter-spacing:inherit;padding:0 .12em}
+.kalimat input::placeholder{color:var(--atas-sorot);opacity:.55}
+.kalimat input:focus-visible{outline-offset:4px}
+@media (prefers-color-scheme:dark){.kalimat input{background-size:100% 100%}}
+@media (max-width:640px){.kalimat input{flex:1 1 100%}}
+.buka{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.buka .tb.isi{min-height:54px;font-size:1.125rem;padding-inline:24px}
+.buka p{margin:0;color:var(--redup);max-width:46ch;line-height:1.45}
+.lain{margin-top:22px}
+.lain p{margin:0 0 6px;font-weight:600}
+.lain ul{display:flex;flex-wrap:wrap;gap:0 20px;list-style:none;margin:0;padding:0}
+.lain li{margin:0}.lain a{display:inline-flex;align-items:center;min-height:40px}
+
+/* kolom iklan baris */
+.iklan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));border-top:1px solid var(--tinta);border-left:1px solid var(--garis);margin:0;padding:0;list-style:none;background:var(--muka)}
+.iklan li{margin:0;border-bottom:1px solid var(--garis);border-right:1px solid var(--garis);position:relative}
+.iklan a{display:block;height:100%;padding:14px 18px 17px;color:inherit;text-decoration:none;line-height:1.42;font-size:1rem}
+.iklan .awas-iklan{background:var(--sorot);color:var(--atas-sorot)}
+.iklan b{font-weight:700;font-size:1.125rem;letter-spacing:-.01em;margin-right:.2em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.lingkar{position:absolute;inset:-6px -5px;width:calc(100% + 10px);height:calc(100% + 12px);max-width:none;pointer-events:none;overflow:visible;z-index:2;clip-path:inset(-12px 101% -12px -12px)}
+.lingkar path{fill:none;stroke:var(--pena);stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.iklan .pilih .lingkar,.iklan a:hover+.lingkar,.iklan a:focus-visible+.lingkar{clip-path:inset(-12px)}
+@media (prefers-reduced-motion:no-preference){.lingkar{transition:clip-path .32s ease-out}}
+
+/* daftar harga ala koran */
+.harga{columns:3 270px;column-gap:40px;list-style:none;margin:0;padding:0}
+.harga li{break-inside:avoid;margin:0}
+.harga a{display:flex;align-items:baseline;gap:8px;min-height:42px;padding:8px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--garis)}
+.harga a:hover b{background:var(--sorot);color:var(--atas-sorot)}
+.harga b{font-weight:600}
+.harga i{flex:1;border-bottom:2px dotted var(--garis);transform:translateY(-4px);min-width:12px}
+.harga span{color:var(--redup)}
+
+/* tabel daerah */
+.daerah td:first-child{font-weight:600}
+table.daerah td,table.daerah th{padding-block:11px;vertical-align:middle}
+table.tb1 .kn{font-variant-numeric:normal}
+.daerah .tb{white-space:nowrap}
+.daerah tr:hover td{background:var(--muka2)}
+.daerah td:first-child,.daerah th:first-child{padding-left:10px}
+@media (max-width:640px){table.daerah thead{display:none}table.daerah,table.daerah tbody,table.daerah tr{display:block}table.daerah tr{padding:13px 0;border-bottom:1px solid var(--garis)}table.daerah td{display:block;border:0;padding:0}table.daerah td:first-child{padding-left:0;font-size:1.0625rem}table.daerah tr:hover td{background:none}table.daerah .kn{text-align:left}table.daerah .kn::before{content:"UMK 2027 ";color:var(--redup)}table.daerah td.ak{display:inline-flex;align-items:center;min-height:44px;margin:6px 18px 0 0}}
+.fakta{display:flex;flex-wrap:wrap;gap:14px 46px;margin:20px 0 0;padding:16px 0;border-block:1px solid var(--garis)}
+.fakta div{display:grid;gap:2px}.fakta dt{color:var(--redup)}.fakta dd{margin:0;font-weight:700;font-size:1.375rem;letter-spacing:-.01em}
+
+/* rekrutmen resmi */
+.resmi{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.resmi li{margin:0;padding:16px 0;border-bottom:1px solid var(--garis);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.9fr) auto;gap:6px 28px;align-items:start}
+.resmi b{font-size:1.0625rem}.resmi code{display:block;font:500 .96875rem/1.5 var(--ui);color:var(--redup);overflow-wrap:anywhere}
+.resmi p{margin:0}
+@media (max-width:760px){.resmi li{grid-template-columns:minmax(0,1fr)}.resmi .tb{justify-self:start}}
+
+/* cek loker */
+.hasil{margin-top:22px;border-top:6px solid var(--tinta);padding-top:18px}
+.hasil h2{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .12em}
+.hasil.bahaya{border-color:var(--bahaya)}.hasil.bahaya h2{color:var(--bahaya)}
+.hasil.awas h2{background:var(--sorot);color:var(--atas-sorot)}
+.temuan{list-style:none;margin:18px 0;padding:0}
+.temuan li{display:grid;grid-template-columns:26px 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--garis);margin:0}
+.temuan .ik{width:24px;height:24px;margin-top:1px;color:var(--redup)}.temuan .b .ik{color:var(--bahaya)}.temuan .b b{color:var(--bahaya)}
+.temuan p{margin:2px 0 0;grid-column:2}.temuan b{grid-column:2;grid-row:1}
+.kutip{white-space:pre-wrap;background:var(--muka);border:1px solid var(--garis);padding:14px 16px;max-height:340px;overflow:auto;line-height:1.7}
+.kutip mark{background:var(--sorot);color:var(--atas-sorot);padding:0 .1em}.kutip mark.b{background:var(--bahaya);color:var(--dasar)}
+
+/* catatan lamaran */
+.ringkas{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0 0 20px;padding:0}.ringkas div{display:grid}.ringkas dt{color:var(--redup);order:2}.ringkas dd{margin:0;font-weight:700;font-size:1.75rem;line-height:1.15}
+.lamar{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.lamar li{margin:0;padding:14px 0;border-bottom:1px solid var(--garis);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:start}
+.lamar b{font-size:1.0625rem}.lamar p{margin:2px 0 0;color:var(--redup)}
+.lamar .st{display:inline-block;padding:2px 9px;font-weight:600;font-size:.9375rem;border:1.5px solid var(--garis);border-radius:4px;white-space:nowrap}
+.lamar .st.tes,.lamar .st.interview{background:var(--sorot);border-color:var(--sorot);color:var(--atas-sorot)}
+.lamar .st.diterima{background:var(--aman);border-color:var(--aman);color:var(--dasar)}
+.lamar .st.ditolak{text-decoration:line-through;color:var(--redup)}
+.lamar .ingat{color:var(--bahaya);font-weight:600}
+.kosong{padding:26px 0;color:var(--redup)}
+
+/* latihan interview */
+.soal{border-top:6px solid var(--tinta);border-bottom:1px solid var(--garis);padding:22px 0 24px;margin-top:20px}
+.soal .no{color:var(--redup);margin:0 0 8px}
+.soal h2{font-size:clamp(1.6rem,1.2rem + 1.9vw,2.5rem);max-width:24ch;letter-spacing:-.025em}
+.jam{font:700 clamp(2.4rem,2rem + 2vw,3.4rem)/1 var(--jd);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:22px 0 14px}
+.jam.habis{color:var(--bahaya)}
+.kunci{margin-top:22px;max-width:70ch}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px 56px}.dua>section{margin:0}
+#hasil:focus,#tanya:focus{outline:none}

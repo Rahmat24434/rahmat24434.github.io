@@ -1,0 +1,24 @@
+{
+ "name": "Loker Urusanku",
+ "short_name": "Loker Urusanku",
+ "description": "Cari lowongan kerja resmi per kota, cek loker palsu, latihan interview, dan catat lamaranmu.",
+ "lang": "id",
+ "id": "/loker/",
+ "start_url": "/loker/",
+ "scope": "/loker/",
+ "display": "standalone",
+ "background_color": "#f1f2ef",
+ "theme_color": "#f1f2ef",
+ "icons": [
+  {
+   "src": "/loker/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/loker/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

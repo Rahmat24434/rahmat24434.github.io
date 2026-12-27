@@ -13,3 +13,4 @@ Sitemap: https://urusanku.id/tanahku/sitemap.xml
 Sitemap: https://urusanku.id/pangkatku/sitemap.xml
 Sitemap: https://urusanku.id/bendaharaku/sitemap.xml
 Sitemap: https://urusanku.id/baca/sitemap.xml
+Sitemap: https://urusanku.id/loker/sitemap.xml
