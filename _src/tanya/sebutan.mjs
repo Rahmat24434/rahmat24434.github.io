@@ -375,4 +375,13 @@ suratku/surat-pindah-sekolah = surat pindah sekolah|pindah sekolah|mutasi siswa|
 suratku/surat-dispensasi = surat dispensasi|dispensasi|dispensasi sekolah|dispen|surat dispen
 suratku/surat-somasi = somasi|surat somasi|surat tagihan utang|teguran utang|surat teguran utang|surat tagih utang
 suratku/tanda-terima = tanda terima|tanda terima dokumen|tanda terima barang|bukti terima|form tanda terima
+a:catatan-pesanan = catatan pesanan|catat orderan|rekap po|rekap pesanan|pre order kue|aplikasi po|orderan kue|catatan orderan|pesanan katering|aplikasi katering|aplikasi catering
+a:aplikasi-servis = aplikasi servis hp|aplikasi service|servis laptop|aplikasi bengkel|nota servis|nota service|konter hp|tempat servis|tanda terima servis|aplikasi teknisi
+a:aplikasi-rental = aplikasi rental|rental mobil|rental motor|sewa kamera|sewa alat camping|sewa tenda|aplikasi sewa barang|penyewaan|rental ps
+a:jadwal-booking = booking lapangan|jadwal lapangan|sewa lapangan futsal|booking salon|aplikasi booking|reservasi|jadwal ruang rapat|booking studio
+a:upah-tukang = upah tukang|gaji tukang|absen tukang|gaji harian|upah harian|kasbon|gaji mingguan|absen pekerja harian|borongan
+a:kas-masjid = kas masjid|laporan kas masjid|keuangan masjid|kas musala|kas musholla|laporan infak|bendahara masjid|takmir
+a:simpan-pinjam = simpan pinjam|koperasi simpan pinjam|aplikasi koperasi|simpanan wajib|angsuran koperasi|pinjaman anggota
+a:catatan-ternak-ayam = ternak ayam|ayam petelur|ayam broiler|recording ayam|hdp|fcr|kandang ayam|pakan ayam
+a:analisa-usaha-tani = usaha tani|analisa usaha tani|biaya tanam|biaya tanam padi|untung bertani|analisis usaha tani|modal tanam
 `.trim().split('\n').map((b) => b.split(' = ')).map(([p, s]) => [p.trim(), s.trim()]);
