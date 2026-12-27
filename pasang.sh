@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 rm pasang.sh
-cat kirim.zip.0* > kirim.zip
-rm kirim.zip.0*
+cat kirim.zip.?? > kirim.zip
+rm kirim.zip.??
 echo '00fdf686c9e9635d4b4053b49d0f99e61f24bcf13ef76083fd8dc370b8cc860c  kirim.zip' | sha256sum -c
 unzip -oq kirim.zip
 rm kirim.zip
