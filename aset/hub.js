@@ -478,7 +478,7 @@
   'use strict';
   var d = document, w = d.querySelector('[data-terakhir]'); if (!w) return;
   var KUNCI = 'urusanku-riwayat', ul = w.querySelector('ul'), r = [];
-  try { r = JSON.parse(localStorage.getItem(KUNCI) || '[]').filter(function (x) { return x && /^\/[a-z]+\/[\w./-]*$/.test(x.p) && x.n; }).slice(0, 6); } catch (e) { r = []; }
+  try { r = JSON.parse(localStorage.getItem(KUNCI) || '[]').filter(function (x) { return x && /^\/[a-z-]+\/[\w./-]*$/.test(x.p) && x.n; }).slice(0, 6); } catch (e) { r = []; }
   if (!r.length) return;
   function gambar(k) {
     ul.textContent = '';
@@ -557,6 +557,6 @@
     var v = e.viewTransition, u = e.activation && e.activation.entry && e.activation.entry.url;
     if (!v) return;
     [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () { /* memang dilewati */ }); });
-    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|buku|makalah|perbaikan|loker|kodepos|undangan|u|sim|dokumen|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|buku|makalah|perbaikan|lagu|hapus-akun|loker|kodepos|undangan|u|sim|dokumen|desain|video|fotoku|admin)\//.test(new URL(u).pathname)) v.skipTransition();
   });
 })();
