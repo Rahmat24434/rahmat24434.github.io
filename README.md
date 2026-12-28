@@ -9,7 +9,7 @@ Halaman induk untuk sebelas aplikasi web gratis berbahasa Indonesia:
 
 Isi repo ini:
 
-- `index.html`: dasbor dengan kolom pencarian "Saya mau ..." yang mencari di semua aplikasi, kalender harian, dan daftar kategori.
+- `index.html`: halaman depan. Bagian pertamanya lemari Laci: kolom kuning "Saya mau ..." yang mencari di semua aplikasi dan menjawab pertanyaan, lalu satu laci untuk tiap kategori. Di bawahnya ada kabar hari ini, sorotan, alat yang paling sering dipakai, yang baru, dan yang sedang musim. Gaya khususnya di `aset/beranda.css`, gambar sorotannya dibuat dari `_src/sorot/`.
 - `pdf/`, `foto/`, `sekolah/`, dan dua belas folder lain: satu halaman per kategori. Isinya diatur di `_src/urusan.py`.
 - `baca/`, `buku/`, `makalah/`, `perbaikan/`, `loker/`, `kodepos/`, `undangan/`, `sim/`, `dokumen/`, dan `tanya/`: bagian yang tinggal di repo ini. Sumbernya di `_src/<nama>/`.
 - `perbaikan/` (Bengkel Sendiri): teks panduan di `_src/perbaikan/panduan/`, model 3D di `_src/perbaikan/3d/`. Semua teks, gambar, dan modelnya dibuat sendiri. Mesin 3D memakai three.js (MIT).

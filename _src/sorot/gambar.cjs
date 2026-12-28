@@ -1,0 +1,7 @@
+// Memotret gambar.html menjadi aset/sorot/<kunci>.webp (640 x 460)
+const { chromium } = require('/opt/npm-tools/node_modules/playwright'), fs = require('fs'), path = require('path'), http = require('http'), { execFileSync } = require('child_process');
+const HUB = path.resolve(__dirname, '../..');
+(async () => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/' ? path.join(__dirname, 'gambar.html') : path.join(HUB, u); fs.existsSync(f) && fs.statSync(f).isFile() ? (f.endsWith('.html') && r.setHeader('content-type', 'text/html'), r.end(fs.readFileSync(f))) : (r.statusCode = 404, r.end()); }).listen(0); await new Promise(r => s.on('listening', r));
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 400, height: 900 }, deviceScaleFactor: 2 }); p.on('response', r => r.status() >= 400 && console.log(r.status(), r.url())); await p.goto(`http://127.0.0.1:${s.address().port}/`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400); fs.mkdirSync('/tmp/sorot', { recursive: true });
+  for (const e of await p.$$('figure')) await e.screenshot({ path: `/tmp/sorot/${await e.getAttribute('id')}.png` }); await b.close(); s.close();
+  console.log(execFileSync('python3', ['-c', `import glob,os\nfrom PIL import Image\nt=0\nfor f in sorted(glob.glob('/tmp/sorot/*.png')):\n    o='${HUB}/aset/sorot/'+os.path.basename(f)[:-3]+'webp'; Image.open(f).convert('RGB').save(o,'WEBP',quality=82,method=6); t+=os.path.getsize(o)\nprint(t//1024,'KB')`]).toString().trim()); })();

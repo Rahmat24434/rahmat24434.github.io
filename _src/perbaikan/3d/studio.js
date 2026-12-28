@@ -5,9 +5,9 @@ const kit = new Map(); let P, H;
 const ambil = m => kit.get(m) || (kit.set(m, MODEL[m]()), kit.get(m));
 window.S = {
   nama: () => Object.keys(MODEL), alat: () => Object.keys(ALAT), bagian: m => { const k = ambil(m); return { bagian: Object.keys(k.bagian), titik: Object.keys(k.titik) }; },
-  async potret({ model, g, w = 960, h = 720, mutu = .84, jenis = 'image/webp', bersih = 0 }) {
+  async potret({ model, g, w = 960, h = 720, mutu = .84, jenis = 'image/webp', bersih = 0, maju = 1 }) {
     await document.fonts.load('700 20px Atkinson'); if (!P) { P = new Panggung(document.getElementById('k'), { alat: ALAT }); H = document.createElement('canvas'); } if (P.w !== w || P.h !== h) P.ukur(w, h, w > 1300 ? 1.5 : 2);
-    P.pasang(ambil(model)); P.tata(g).potret(); H.width = w; H.height = h; const x = H.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(P.r.domElement, 0, 0, w, h); if (!bersih) P.hias(x);
+    P.pasang(ambil(model)); P.tata(g); if (maju < 1) { const { az, el, jarak, pusat } = P, t = pusat.clone(); P.tata(g, maju); Object.assign(P, { az, el, jarak }); P.pusat = t; P.arahkan(); } P.potret(); H.width = w; H.height = h; const x = H.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(P.r.domElement, 0, 0, w, h); if (!bersih && maju > .98) P.hias(x);
     const J = P.jangkar(), let_ = taruh(x, w, h, J); return { url: H.toDataURL(jenis, mutu), no: let_, p3: J.map(j => j[2].toArray().map(v => +v.toFixed(2))), gelap: J.map((j, i) => j[3] ? 0 : i + 1).filter(Boolean) };
   },
 };

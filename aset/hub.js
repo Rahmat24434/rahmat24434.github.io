@@ -1,5 +1,5 @@
 /* Dasbor urusanku.id: pencarian alat dari sebelas aplikasi, isian "Saya mau" yang mengetik contoh sendiri,
-   tombol yang menampilkan ikon alat tujuan, daftar alat yang terakhir dibuka, kabar hari ini, dan bantuan di halaman 404.
+   daftar alat yang terakhir dibuka, kabar hari ini, dan bantuan di halaman 404.
    Indeks (cari.json) baru diambil saat dibutuhkan. */
 (function () {
   'use strict';
@@ -9,7 +9,7 @@
   var daftar = d.getElementById('hasil');
   var kosong = d.getElementById('hasil-kosong');
   var status = d.getElementById('hasil-status');
-  var tuju = d.getElementById('tuju'), tujuIkon = tuju ? tuju.querySelector('img') : null, tujuUrl = '/alatku/kompres-pdf.html';
+  var tuju = d.getElementById('tuju'), tujuUrl = '/alatku/kompres-pdf.html';
   var halaman404 = d.body.getAttribute('data-halaman') === '404';
   var MAKS = 8;
   var data = null, janji = null, pilih = -1, terakhir = [], tokenAkhir = [], sebagian = false;
@@ -240,7 +240,7 @@
       daftar.appendChild(li);
     });
     if (hasil.length && data && q.trim().split(/\s+/).length > 2) { var bl = barisLaci(q.trim(), hasil.length); if (kalimat(q)) daftar.insertBefore(bl, daftar.firstChild); else daftar.appendChild(bl); }
-    if (hasil.length) arahkan(hasil[0].s[2], hasil[0].url, hasil[0].label);
+    if (hasil.length) arahkan(hasil[0].url, hasil[0].label);
     var adaKata = tokenAkhir.length > 0;
     daftar.hidden = !hasil.length;
     input.setAttribute('aria-expanded', hasil.length ? 'true' : 'false');
@@ -273,21 +273,23 @@
   }
   function lewatiStat() { try { return localStorage.getItem('skipgc') === 't'; } catch (e) { return false; } }
 
-  // Tombol di ujung isian: ikonnya mengikuti alat yang akan dibuka.
-  function arahkan(ikon, url, nama) {
+  // Tombol senyum di ujung kolom membuka alat paling atas, atau contoh yang sedang tertulis.
+  function arahkan(url, nama) {
     if (!tuju) return;
     tujuUrl = url;
-    if (tujuIkon.getAttribute('src') !== ikon) tujuIkon.src = ikon;
     tuju.setAttribute('aria-label', 'Buka ' + nama);
   }
   if (tuju) tuju.addEventListener('click', function () {
-    if (input.value.trim() && !terakhir.length) { input.focus(); jalankan(); return; }
+    var q = input.value.trim();
+    if (q && kalimat(q)) { tanyaLaci(q); return; }
+    if (q && !terakhir.length) { input.focus(); jalankan(); return; }
     location.href = tujuUrl;
   });
   function ukur() {
     var n = input.value.length, k = input.parentNode.classList;
-    k.toggle('panjang', n > 14 && n <= 24);
-    k.toggle('sangat', n > 24);
+    k.toggle('isi', n > 0);
+    k.toggle('panjang', n > 16 && n <= 26);
+    k.toggle('sangat', n > 26);
   }
 
   var tunda = 0;
@@ -307,7 +309,7 @@
       ev.preventDefault();
       var pl = pilih >= 0 ? daftar.children[pilih] : null, e = terakhir[0];
       if (pl) pl.querySelector('a').click();
-      else if (kalimat(input.value)) tanyaLaci(input.value.trim());
+      else if (input.value.trim() && (kalimat(input.value) || d.querySelector('.lemari.aktif'))) tanyaLaci(input.value.trim());
       else if (e) location.href = e.url;
       else jalankan();
     } else if (ev.key === 'Escape' && input.value) { input.value = ''; ukur(); tampil(''); ev.preventDefault(); }
@@ -315,15 +317,11 @@
 
   // Isian yang mengetik contoh sendiri, berhenti saat kolom dipakai atau gerak dikurangi.
   var CONTOH = [
-    ['kompres PDF', 'alatku', 'kompres-pdf.html'], ['desain poster', 'alatku', 'desainku.html', '/alatku/assets/ikon-desainku.svg'], ['hitung THR 2027', 'hitungku', 'kalkulator-thr.html'],
-    ['edit video', 'alatku', 'edit-video.html', '/alatku/assets/ikon-video.svg'],
-    ['latihan CPNS', 'siapcpns', 'simulasi/'], ['foto latar merah', 'pasfotoku', 'latar-merah/'],
-    ['buat surat izin', 'suratku', 'surat-izin-tidak-masuk-kerja/'], ['tes Kraepelin', 'psikotesku', 'tes-kraepelin/'],
-    ['buat CV', 'cvku', 'buat-cv/'], ['hitung pajak', 'bendaharaku', 'tarif-pajak-bendahara/'],
-    ['baca komik', 'baca', 'komik/', '/baca/favicon.svg'], ['urus KTP hilang', 'dokumen', 'ktp-hilang/', '/dokumen/favicon.svg'], ['cek kode pos', 'kodepos', '', '/kodepos/favicon.svg'], ['cari lowongan', 'loker', '', '/loker/favicon.svg'], ['ukur tanah', 'tanahku', ''], ['naik pangkat', 'pangkatku', '']
+    ['kompres PDF', 'alatku', 'kompres-pdf.html'], ['baca novel gratis', 'buku', ''], ['betulkan kipas angin', 'perbaikan', 'kipas-angin/'], ['desain poster', 'alatku', 'desainku.html'], ['hitung THR 2027', 'hitungku', 'kalkulator-thr.html'],
+    ['edit video', 'alatku', 'edit-video.html'], ['latihan CPNS', 'siapcpns', 'simulasi/'], ['foto latar merah', 'pasfotoku', 'latar-merah/'], ['buat surat izin', 'suratku', 'surat-izin-tidak-masuk-kerja/'], ['tes Kraepelin', 'psikotesku', 'tes-kraepelin/'],
+    ['buat CV', 'cvku', 'buat-cv/'], ['urus KTP hilang', 'dokumen', 'ktp-hilang/'], ['cari lowongan', 'loker', ''], ['cek kode pos', 'kodepos', ''], ['baca komik', 'baca', 'komik/'], ['naik pangkat', 'pangkatku', '']
   ];
-  function ikonApl(k) { return '/' + k + (k === 'alatku' || k === 'hitungku' ? '/assets/favicon.svg' : '/assets/img/favicon.svg'); }
-  function pasangContoh(c) { arahkan(c[3] || ikonApl(c[1]), '/' + c[1] + '/' + c[2], 'alat ' + c[0]); }
+  function pasangContoh(c) { arahkan('/' + c[1] + '/' + c[2], 'alat ' + c[0]); }
   var DIAM = 'ketik di sini', isian = input.closest('.isian');
   var geraknyaKurang = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!geraknyaKurang && !isian.classList.contains('ringkas')) {
@@ -358,7 +356,7 @@
   d.addEventListener('keydown', function (ev) { if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(input|textarea|select)$/i.test(d.activeElement.tagName) && !d.activeElement.shadowRoot) keCari(ev); });
   d.querySelectorAll('[data-cari]').forEach(function (b) { b.addEventListener('click', keCari); });
   // menu "Tanya" di halaman yang sudah memuat kotak Laci: langsung ke kolomnya
-  d.querySelectorAll('[data-tanya]').forEach(function (b) { b.addEventListener('click', function (ev) { var k = d.getElementById('laci-q'); if (!k) return; ev.preventDefault(); d.getElementById('tanya').scrollIntoView({ block: 'center' }); k.focus({ preventScroll: true }); }); });
+  d.querySelectorAll('[data-tanya]').forEach(function (b) { b.addEventListener('click', function (ev) { var k = d.getElementById('laci-q') || (d.querySelector('.lemari') && input); if (!k) return; if (k === input) { keCari(ev); return; } ev.preventDefault(); d.getElementById('tanya').scrollIntoView({ block: 'center' }); k.focus({ preventScroll: true }); }); });
 
   // Isi dari alamat: ?q=... di halaman utama, atau kata-kata dari alamat yang salah di halaman 404.
   var awal = '';
@@ -542,35 +540,21 @@
   window.addEventListener('appinstalled', function () { b.hidden = true; });
 })();
 
+// Daftar kategori di kepala: tertutup bila menekan di luar, menekan Esc, atau fokusnya pindah.
+(function () {
+  var d = document, k = d.querySelector('.mk'); if (!k) return;
+  function tutup() { k.open = false; }
+  d.addEventListener('pointerdown', function (e) { if (k.open && !k.contains(e.target)) tutup(); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && k.open) { tutup(); k.querySelector('summary').focus(); } });
+  k.addEventListener('focusout', function (e) { if (e.relatedTarget && !k.contains(e.relatedTarget)) tutup(); });
+})();
+
 // Peralihan halus hanya antarhalaman dasbor. Halaman aplikasi tidak memakainya, jadi dilewati sejak awal.
 (function () {
   window.addEventListener('pageswap', function (e) {
     var v = e.viewTransition, u = e.activation && e.activation.entry && e.activation.entry.url;
     if (!v) return;
     [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () { /* memang dilewati */ }); });
-    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|loker|kodepos|undangan|u|sim|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|buku|makalah|perbaikan|loker|kodepos|undangan|u|sim|dokumen|desain|video|admin)\//.test(new URL(u).pathname)) v.skipTransition();
   });
-})();
-
-// Tebak rambu di panel ujian SIM: jawaban diperiksa di tempat, tanpa JavaScript tautannya menuju halaman tebak rambu.
-(function () {
-  var w = document.querySelector('[data-tebak]'); if (!w) return;
-  var g = Array.prototype.slice.call(w.querySelectorAll('[data-soal]')), a = Array.prototype.slice.call(w.querySelectorAll('[data-n]')), h = w.querySelector('.sm-hasil'), i = 0, jawab = false, benar = 0;
-  function soal() { return JSON.parse(g[i].getAttribute('data-soal')); }
-  function tampil() { var s = soal(); g.forEach(function (x, n) { x.hidden = n !== i; }); a.forEach(function (x, n) { x.textContent = s[0][n]; x.className = ''; }); h.textContent = ''; jawab = false; }
-  w.addEventListener('click', function (e) {
-    var x = e.target.closest('[data-n]'); if (!x || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (jawab) return; jawab = true;
-    var s = soal(), n = +x.getAttribute('data-n'), ok = n === s[1]; if (ok) benar++; a[s[1]].className = 'betul'; if (!ok) x.className = 'keliru';
-    h.textContent = ok ? 'Benar. ' : 'Belum tepat. ';
-    if (i < g.length - 1) { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Rambu berikutnya'; b.addEventListener('click', function () { i++; tampil(); a[0].focus({ preventScroll: true }); }); h.appendChild(b); }
-    else { var t = document.createElement('a'); t.href = '/sim/tes-rambu/'; t.style.display = 'inline'; t.style.padding = '0'; t.style.background = 'none'; t.style.textDecoration = 'underline'; t.textContent = benar + ' dari ' + g.length + ' benar. Coba 174 rambu lainnya'; h.textContent = ''; h.appendChild(t); }
-  });
-})();
-
-// Panel Urus dokumen: cap "Lengkap" turun setelah semua berkas dicentang.
-(function () {
-  'use strict';
-  var m = document.querySelector('[data-map]'); if (!m) return;
-  var c = m.querySelectorAll('input');
-  m.addEventListener('change', function () { var n = 0; c.forEach(function (x) { if (x.checked) n++; }); m.classList.toggle('penuh', n === c.length); });
 })();

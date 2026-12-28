@@ -384,10 +384,6 @@ GAMBAR['baca'] = f'<div class="gbr g-baca">{punggung(True)}</div>'
 # urutan dan ukuran kotak: 2 + 3 + 2 + 2 + 3 + 2 + 3
 PAPAN = [('alatku', ' lebar'), ('hitungku', ' sedang'), ('siapcpns', ''), ('pasfotoku', ''), ('suratku', ''),
          ('psikotesku', ' sedang'), ('buku', ' lebar'), ('baca', ' lebar'), ('makalah', ''), ('perbaikan', ' lebar'), ('undangan', ' lebar'), ('loker', ' sedang'), ('dokumen', ''), ('sim', ''), ('kodepos', ''), ('cvku', ' sedang'), ('desainku', ' lebar'), ('tanahku', ''), ('bendaharaku', ''), ('pangkatku', '')]
-# yang unggulan didahulukan: 18 ikon di laptop (dua baris), 16 pertama di HP (empat baris)
-PELUNCUR = ([('desainku', None), ('video', ('Editor Video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg')), ('loker', None), ('baca', None),
-             ('alatku', None), ('siapcpns', None), ('psikotesku', None), ('game', ('Game', '/alatku/game-online.html', '/aset/ikon-game.svg')), ('undangan', None), ('dokumen', None), ('sim', None)]
-            + [(k, None) for k, _ in PAPAN if k not in ('desainku', 'loker', 'baca', 'alatku', 'siapcpns', 'psikotesku', 'undangan', 'dokumen', 'sim', 'tanahku')])
 
 
 # ---------- bahan gambar: cuplikan editor video, jenis desain, dan kotak contoh ----------
@@ -650,42 +646,91 @@ def baris(p, tanda=True, umur=False, ket=True):
     return (f'<li{lahir} style="{warna(x["ur"])}"><a href="{x["u"]}">{svg("", x["i"])}<span><b>{e(x["n"])}</b>' + (f'<small>{e(x["k"])}</small>' if ket else '') + '</span></a></li>')
 
 
-# ---------- bingkai: menu di kiri (laptop) atau di bawah (HP), isian, dan kaki ----------
-def rel(aktif='', utama=False):
-    t = 'h1' if utama else 'p'
-
-    def butir(u, ik, nama, kini, ekor='', gaya='', attr=''):
-        a = ' aria-current="page"' if kini else ''
-        return f'<li{gaya}{attr}><a href="{u}"{a}>{"<i class=penanda></i>" if kini else ""}{svg(ik)}<span>{nama}</span>{ekor}</a></li>'
-    atas = butir('/', 'house', 'Beranda', aktif == '/') + butir('/tanya/', 'message-circle-question-mark', 'Tanya Laci', aktif == 'tanya') + butir('/baru/', 'sparkles', 'Baru', aktif == 'baru', attr=' data-adabaru') + butir('/aplikasi/', 'layout-grid', 'Semua aplikasi', aktif == 'aplikasi')
-    kat = ''.join(butir(f'/{u["slug"]}/', u['ikon'], e(u['nama']), aktif == u['slug'], f'<small>{u["n"]}</small>', f' style="{warna(u)}"') for u in U.URUSAN)
-    return f"""<header class="rel">
-  <{t} class="merek"><a href="/"><img src="/favicon.svg?v=3" alt="" width="38" height="38">Urusanku</a></{t}>
-  <nav class="menu" aria-label="Menu utama"><ul>{atas}</ul><ul aria-label="Kategori">{kat}</ul></nav>
-  <p class="rel-kaki"><button type="button" class="pasang" data-pasang hidden>{svg('download')}<span>Pasang aplikasinya</span></button><a class="dukung" href="{SAWERIA}" rel="noopener">{svg('coffee')}<span>Dukung<i> lewat Saweria</i></span></a></p>
-</header>"""
-
-
-def bawah(aktif=''):
-    b = [('/', 'house', 'Beranda', aktif == '/', ''), ('/#kategori', 'layout-grid', 'Kategori', aktif not in ('/', 'baru', 'aplikasi', '404'), ''), ('/tanya/', 'message-circle-question-mark', 'Tanya', aktif == 'tanya', ' data-tanya'), ('#cari', 'search', 'Cari', False, ' data-cari'),
-         (SAWERIA, 'coffee', 'Dukung', False, '')]
-    return '<nav class="bawah" aria-label="Menu cepat">' + ''.join(
-        f'<a href="{u}"{a}{" aria-current=page" if k else ""}{" rel=noopener" if u == SAWERIA else ""}>{svg(i)}<span>{n}</span></a>' for u, i, n, k, a in b) + '</nav>'
+# ---------- bingkai: kepala di atas, menu bawah di HP, isian "Saya mau", dan kaki ----------
+# senyum Laci, dari mulut di logonya: huruf U yang juga tanda centang
+SENYUM = '<svg viewBox="43 73 32 23" aria-hidden="true"><path d="M47.5 78v3.2c0 6.2 4.2 10.2 10 10.2 4.8 0 7.7-2.3 9.3-6.5l3.6-9.4"/></svg>'
 
 
 def isian(v_indeks, ringkas=False):
+    """Kolom kuning "Saya mau ...". Di halaman depan besar, di halaman lain ikut di kepala."""
     return f"""<form class="isian{' ringkas' if ringkas else ''}" role="search" action="/" onsubmit="return false">
-  <div class="kalimat">
+  <div class="kotak-isi">
     <label for="cari">Saya mau</label>
-    <div class="kotak-isi"><input id="cari" type="search" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
+    <input id="cari" type="search" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
       placeholder="kompres PDF" data-indeks="/cari.json?v={v_indeks}"
-      role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" aria-describedby="cari-bantu"><button class="tuju" id="tuju" type="button" aria-label="Buka alatnya"><img src="/alatku/assets/favicon.svg" alt=""></button></div>
+      role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" aria-describedby="cari-bantu">
+    <button class="tuju" id="tuju" type="button" aria-label="Buka alatnya">{SENYUM}</button>
   </div>
   <p class="lompat" id="cari-bantu">Ketik urusanmu, alatnya langsung muncul.</p>
   <ul class="hasil" id="hasil" role="listbox" aria-label="Alat yang cocok" hidden></ul>
   <p class="hasil-kosong" id="hasil-kosong" hidden></p>
   <p class="lompat" id="hasil-status" role="status" aria-live="polite"></p>
 </form>"""
+
+
+def atas(aktif='', v=None):
+    """Kepala semua halaman. Halaman depan dan halaman Laci punya kolomnya sendiri, jadi di sana kolom di kepala tidak dipasang."""
+    kat = ''.join(f'<li style="{warna(u)}"><a href="/{u["slug"]}/"{" aria-current=page" if aktif == u["slug"] else ""}>{svg(u["ikon"])}<span>{e(u["nama"])}</span><small>{u["n"]}</small></a></li>' for u in U.URUSAN)
+    m = [('/aplikasi/', 'Aplikasi', 'aplikasi', ''), ('/baru/', 'Baru', 'baru', ' data-adabaru'), ('/tanya/', 'Tanya Laci', 'tanya', '')]
+    menu = ''.join(f'<a href="{u}"{a}{" aria-current=page" if aktif == k else ""}>{n}</a>' for u, n, k, a in m)
+    cari = isian(v['indeks'], True) if aktif not in ('/', 'tanya', '404') else ''
+    return f"""<header class="atas{' polos' if aktif == '/' else ''}"><div class="atas-isi">
+  <p class="merek"><a href="/"{' aria-current="page"' if aktif == '/' else ''}><img src="/favicon.svg?v=3" alt="" width="36" height="36">Urusanku</a></p>
+  {cari}
+  <nav class="menu" aria-label="Menu utama"><details class="mk"><summary>Kategori{svg('chevron-down')}</summary><div class="mk-isi"><ul>{kat}</ul></div></details>{menu}</nav>
+  <p class="atas-kanan">{f'<button type="button" class="cari-lagi" data-cari>{svg("search")}<span>Cari</span></button>' if aktif == '/' else ''}<button type="button" class="pasang" data-pasang hidden>{svg('download')}<span>Pasang</span></button><a class="dukung" href="{SAWERIA}" rel="noopener">{svg('coffee')}<span>Dukung</span></a></p>
+</div></header>"""
+
+
+def bawah(aktif=''):
+    b = [('/', 'house', 'Beranda', aktif == '/', ''), ('/#kategori', 'layout-grid', 'Kategori', aktif not in ('/', 'baru', 'aplikasi', '404', 'tanya'), ''), ('/tanya/', 'message-circle-question-mark', 'Tanya', aktif == 'tanya', ' data-tanya'), ('#cari', 'search', 'Cari', False, ' data-cari'),
+         (SAWERIA, 'coffee', 'Dukung', False, '')]
+    return '<nav class="bawah" aria-label="Menu cepat">' + ''.join(
+        f'<a href="{u}"{a}{" aria-current=page" if k else ""}{" rel=noopener" if u == SAWERIA else ""}>{svg(i)}<span>{n}</span></a>' for u, i, n, k, a in b) + '</nav>'
+
+
+def badan(aktif, isi, v, attr='', utama=False):
+    """Bingkai yang sama untuk semua halaman: kepala, isi, kaki, dan menu bawah di HP."""
+    skrip = f'<script src="/aset/hub.js?v={v["js"]}" defer></script>\n' + (f'<script src="/aset/tanya-ui.js?v={v["ty"]}" defer></script>\n' if 'data-laci=' in isi else '') + (f'<script src="/aset/beranda.js?v={v["jsb"]}" defer></script>\n' if utama else '')
+    return f"""
+<body{attr}>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+{atas(aktif, v)}
+<main id="isi">
+{isi}
+</main>
+{KAKI}
+{bawah(aktif)}
+{skrip}{STAT}
+{PRA}
+</body>
+</html>
+"""
+
+
+# ---------- hari ini: tanggal dan empat kabar ----------
+def hari_ini():
+    return f"""<section class="hariini" aria-label="Hari ini">
+  <a class="sobek" href="/hitungku/kalender-2027.html" data-stat="hariini-kalender"><b class="s-tgl"></b><span><strong><span class="s-hari"></span>, <span class="s-bln"></span></strong><small class="s-hij"></small></span></a>
+  <ul class="kabar">
+    <li><a href="/hitungku/kalender-2027.html" data-stat="hariini-libur"><span data-kapan>Libur berikutnya</span><b data-libur>Lihat kalender</b></a></li>
+    <li><a href="/alatku/cuaca-hari-ini.html" data-stat="hariini-cuaca"><span data-kota>Cuaca</span><b data-cuaca>Pilih kotamu</b></a></li>
+    <li><a href="/alatku/gempa-terkini.html" data-stat="hariini-gempa"><span>Gempa terakhir</span><b data-gempa>Lihat peta</b></a></li>
+    <li><a href="/alatku/kurs-dollar.html" data-stat="hariini-kurs"><span>1 dolar</span><b data-kurs>Lihat kurs</b></a></li>
+  </ul>
+</section>
+<script>(function () {{
+  var D = {data_hari()}, d = document, S = d.querySelector('.hariini'), n = new Date(), H = Math.round(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5), i;
+  function q(s) {{ return S.querySelector(s); }}
+  q('.s-hari').textContent = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][n.getDay()] + ' ' + ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'][(H + 8902) % 5];
+  q('.s-tgl').textContent = n.getDate();
+  q('.s-bln').textContent = n.getDate() + ' ' + ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][n.getMonth()] + ' ' + n.getFullYear();
+  for (i = D.b.length - 2; i >= 0 && D.b[i][0] > H; i--);
+  if (i >= 0 && H < D.b[D.b.length - 1][0]) q('.s-hij').textContent = (H - D.b[i][0] + 1) + ' ' + ['Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jumadilawal', 'Jumadilakhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'][D.b[i][1] - 1] + ' ' + D.b[i][2] + ' H';
+  var L = D.l.filter(function (x) {{ return x[0] >= H; }})[0], s = L && L[0] - H;
+  if (L) {{ q('[data-libur]').textContent = L[1]; q('[data-kapan]').textContent = s ? (s === 1 ? 'Libur besok' : 'Libur ' + s + ' hari lagi') : 'Libur hari ini'; }}
+  if (!n.getDay() || s === 0) S.classList.add('merah');
+}})();</script>"""
 
 
 # ---------- hari ini: kalender sobek dan empat kabar ----------
@@ -704,30 +749,6 @@ def data_hari():
     assert len(bulan) >= 13 and len(libur) >= 15
     hari = (datetime.date.today() - datetime.date(1970, 1, 1)).days
     return json.dumps({'b': bulan, 'l': [x for x in libur if x[0] >= hari - 2]}, ensure_ascii=False, separators=(',', ':'))
-
-
-def hari_ini():
-    return f"""<section class="hariini" aria-label="Hari ini">
-  <a class="sobek" href="/hitungku/kalender-2027.html" data-stat="hariini-kalender"><span class="s-hari"></span><b class="s-tgl"></b><span class="s-bln"></span><small class="s-hij"></small></a>
-  <ul class="kabar">
-    <li><a href="/hitungku/kalender-2027.html" data-stat="hariini-libur"><span data-kapan>Libur berikutnya</span><b data-libur>Lihat kalender 2027</b></a></li>
-    <li><a href="/alatku/cuaca-hari-ini.html" data-stat="hariini-cuaca"><span data-kota>Cuaca</span><b data-cuaca>Pilih kotamu</b></a></li>
-    <li><a href="/alatku/gempa-terkini.html" data-stat="hariini-gempa"><span>Gempa terakhir</span><b data-gempa>Lihat peta gempa</b></a></li>
-    <li><a href="/alatku/kurs-dollar.html" data-stat="hariini-kurs"><span>1 dolar</span><b data-kurs>Lihat kurs hari ini</b></a></li>
-  </ul>
-</section>
-<script>(function () {{
-  var D = {data_hari()}, d = document, S = d.querySelector('.hariini'), n = new Date(), H = Math.round(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5), i;
-  function q(s) {{ return S.querySelector(s); }}
-  q('.s-hari').textContent = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][n.getDay()] + ' ' + ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'][(H + 8902) % 5];
-  q('.s-tgl').textContent = n.getDate();
-  q('.s-bln').textContent = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][n.getMonth()] + ' ' + n.getFullYear();
-  for (i = D.b.length - 2; i >= 0 && D.b[i][0] > H; i--);
-  if (i >= 0 && H < D.b[D.b.length - 1][0]) q('.s-hij').textContent = (H - D.b[i][0] + 1) + ' ' + ['Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jumadilawal', 'Jumadilakhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'][D.b[i][1] - 1] + ' ' + D.b[i][2] + ' H';
-  var L = D.l.filter(function (x) {{ return x[0] >= H; }})[0], s = L && L[0] - H;
-  if (L) {{ q('[data-libur]').textContent = L[1]; q('[data-kapan]').textContent = s ? (s === 1 ? 'Libur besok' : 'Libur ' + s + ' hari lagi') : 'Libur hari ini'; }}
-  if (!n.getDay() || s === 0) S.classList.add('merah');
-}})();</script>"""
 
 
 # ---------- unggulan: editor video dan Desainku ----------
@@ -752,31 +773,6 @@ def panel_video():
   </div>"""
 
 
-def panel_cpns():
-    """Persiapan CPNS: yang paling banyak dicari pengunjung. Judulnya mengikuti jadwal resmi (SKD 2 sampai 21 Februari 2027)."""
-    R = os.path.join(AKAR_HUB, '..', 'situs', 'siapcpns')
-    m = re.search(r'(\d+) paket tryout, ([\d.]+) soal', open(os.path.join(R, 'index.html'), encoding='utf-8').read())
-    skb = int(re.search(r'(\d+) soal latihan SKB', open(os.path.join(R, 'skb', 'index.html'), encoding='utf-8').read()).group(1))
-    n = f"{int(m[2].replace('.', '')) + skb:,}".replace(',', '.')
-    taut = [('/siapcpns/hafalan/', 'Hafalan TWK', 'hafalan'), ('/siapcpns/skb/', 'Latihan SKB', 'skb'), ('/siapcpns/alat/hitung-nilai-skd/', 'Hitung nilai SKD', 'nilai'), ('/siapcpns/alat/jadwal-belajar-cpns/', 'Jadwal belajar', 'jadwal'), ('/siapcpns/alat/kartu-hafalan/', 'Kartu hafalan', 'kartu'), ('/psikotesku/tes-kecermatan/', 'Tes kecermatan', 'cermat')]
-    li = ''.join(f'<li><a href="{u}" data-stat="cpns-{k}">{e(t)}</a></li>' for u, t, k in taut)
-    petak = ''.join(f'<i{" class=" + chr(34) + "ya" + chr(34) if k not in (7, 13, 16, 17, 18, 19, 20, 21) else " class=" + chr(34) + "kini" + chr(34) if k == 16 else ""}>{k}</i>' for k in range(1, 22))
-    return f"""<div class="cp" data-cp>
-    <div class="cp-teks">
-      <h3><a href="/siapcpns/" data-stat="cpns-judul"><span data-cp-judul>SKD CPNS mulai 2 Februari 2027</span></a></h3>
-      <p>{m[1]} paket tryout dan {n} soal dengan pembahasan. Kerjakan seperti ujian aslinya, nilainya langsung keluar.</p>
-      <div class="ev-tombol"><a class="tombol" href="/siapcpns/simulasi/" data-stat="cpns-simulasi">Mulai simulasi CAT</a><a class="tombol garis" href="/siapcpns/soal/" data-stat="cpns-soal">Kumpulan soal</a></div>
-      <ul class="cp-taut" aria-label="Persiapan CPNS lainnya">{li}</ul>
-    </div>
-    <div class="cp-cat" aria-hidden="true">
-      <div class="cp-atas"><b>Soal 16</b><span>Sisa waktu 01:24:36</span></div>
-      <div class="cp-soal"><p>3, 5, 9, 15, 23, …</p><ol><li>29</li><li>31</li><li class="ya">33</li><li>35</li><li>37</li></ol></div>
-      <div class="cp-petak">{petak}</div>
-    </div>
-  </div>
-<script>(function () {{ var h = Math.ceil((Date.parse('2027-02-02T00:00:00+07:00') - Date.now()) / 864e5), j = document.querySelector('[data-cp-judul]'); j.textContent = h > 1 ? 'SKD CPNS mulai ' + h + ' hari lagi' : h > 0 ? 'SKD CPNS mulai besok' : h > -20 ? 'SKD CPNS sedang berlangsung' : 'Siapkan tes SKB CPNS'; }})();</script>"""
-
-
 def panel_desainku():
     G = '/aset/unggulan/dk-'
     a = JENIS_DESAIN[0]
@@ -795,99 +791,6 @@ def panel_desainku():
     <ul class="dk-jenis" aria-label="Contoh jenis desain">{jenis}</ul>
     <div class="ev-tombol"><a class="tombol" href="/alatku/desainku.html" data-stat="unggul-desain">Mulai desain</a><a class="tombol garis" href="/alatku/desainku.html#template" data-stat="unggul-desain-template">Lihat template</a></div>
   </div>"""
-
-
-def panel_baca():
-    taut = [('/baca/dongeng-sebelum-tidur/', 'Dongeng sebelum tidur', 'tidur'), ('/baca/cerita-rakyat/', 'Cerita rakyat', 'rakyat'), ('/baca/komik/', 'Komik', 'komik'), ('/baca/tes-kecepatan/', 'Tes kecepatan membaca', 'kpm'), ('/baca/jurnal/', 'Jurnal membaca', 'jurnal')]
-    li = ''.join(f'<li><a href="{u}" data-stat="baca-{k}">{e(t)}</a></li>' for u, t, k in taut)
-    return f"""<div class="rb">
-    <div class="rb-teks">
-      <h3><a href="/baca/" data-stat="unggul-baca">Ruang Baca</a></h3>
-      <p>{_bc['cerita']} cerita rakyat dan dongeng yang bisa dibacakan dengan suara, komik, dan pembaca untuk EPUB atau PDF milikmu.</p>
-      <div class="ev-tombol"><a class="tombol" href="/baca/cerita/" data-stat="baca-cerita">Pilih cerita</a><a class="tombol garis" href="/baca/pembaca/" data-stat="baca-pembaca">Buka buku sendiri</a></div>
-      <ul class="cp-taut" aria-label="Bacaan lainnya">{li}</ul>
-    </div>
-    <a class="rb-komik" href="/baca/komik/oyen-kucing-oren/" data-stat="unggul-oyen" aria-label="Baca komik Oyen, Kucing Oren"><img src="/aset/unggulan/baca-oyen.webp" alt="Komik Oyen: Ibu melarang Oyen menyentuh ikan goreng, tetapi Oyen langsung menggigitnya." width="1000" height="1000" loading="lazy" decoding="async"></a>
-    <ul class="rb-rak" aria-label="Cerita di rak">{punggung()}</ul>
-  </div>"""
-
-
-def panel_dokumen():
-    """Stopmap ungu dengan lembar syarat yang bisa dicentang. Capnya turun setelah semua lengkap (skripnya di hub.js)."""
-    taut = ''.join(f'<li><a href="/dokumen/{u}/" data-stat="dokumen-{u}">{n}</a></li>' for u, n in (('ktp-hilang', 'KTP hilang'), ('kk-baru', 'KK baru'), ('akta-kelahiran', 'Akta kelahiran'), ('paspor', 'Paspor'), ('skck', 'SKCK'), ('balik-nama-kendaraan', 'Balik nama motor'), ('nikah-kua', 'Nikah di KUA')))
-    li = ''.join(f'<li><label><input type="checkbox"{" checked" if c else ""}><span>{n}</span></label></li>' for n, c in (('Surat keterangan hilang dari polisi', 1), ('Fotokopi kartu keluarga', 1), ('Nomor HP yang aktif', 0)))
-    return f"""<div class="dm">
-    <div class="dm-teks">
-      <h3><a href="/dokumen/" data-stat="unggul-dokumen">Urus dokumen</a></h3>
-      <p>Syarat, biaya, dan langkahnya mengikuti keadaanmu. Centang berkasnya, lalu berangkat sekali saja.</p>
-      <div class="ev-tombol"><a class="tombol" href="/dokumen/" data-stat="dokumen-semua">Pilih dokumen</a><a class="tombol garis" href="/dokumen/dompet-hilang/" data-stat="dokumen-dompet">Dompet hilang</a></div>
-      <ul class="cp-taut" aria-label="Dokumen yang sering diurus">{taut}</ul>
-    </div>
-    <div class="dm-kertas" data-map><p>KTP hilang, yang perlu dibawa</p><ul>{li}</ul><a class="dm-buka" href="/dokumen/ktp-hilang/" data-stat="dokumen-contoh">Lihat langkahnya</a><b aria-hidden="true">Lengkap</b></div>
-  </div>"""
-
-
-def panel_undangan():
-    contoh = [('kebun', 'nikah'), ('antariksa', 'ultah'), ('gunungan', 'nikah'), ('domba', 'aqiqah'), ('lengkung', 'nikah')]
-    kipas = ''.join(f'<li><a href="/u/{j}-{k}/" data-stat="undangan-{k}" aria-label="Lihat contoh undangan {n + 1}"><img src="/undangan/tema/{k}.webp" alt="" width="240" height="426" loading="lazy" decoding="async"></a></li>' for n, (k, j) in enumerate(contoh))
-    taut = ''.join(f'<li><a href="/undangan/{u}/" data-stat="undangan-{u}">{n}</a></li>' for u, n in (('pernikahan', 'Pernikahan'), ('ulang-tahun', 'Ulang tahun'), ('aqiqah', 'Aqiqah'), ('khitanan', 'Khitanan'), ('ceklis-nikah', 'Ceklis nikah'), ('biaya-nikah', 'Anggaran nikah')))
-    return f"""<div class="un">
-    <div class="un-teks">
-      <h3><a href="/undangan/" data-stat="unggul-undangan">Undangan digital</a></h3>
-      <p>Setiap tamu mendapat tautan dengan namanya sendiri, lengkap dengan peta, musik, dan konfirmasi lewat WhatsApp.</p>
-      <div class="ev-tombol"><a class="tombol" href="/undangan/buat/" data-stat="undangan-buat">Buat undangan</a><a class="tombol garis" href="/undangan/#tema">Lihat 24 tema</a></div>
-      <ul class="cp-taut" aria-label="Jenis undangan">{taut}</ul>
-    </div>
-    <ul class="un-kipas" aria-label="Contoh undangan">{kipas}</ul>
-  </div>"""
-
-
-def panel_loker():
-    iklan = [('lulusan-sma-smk', 'Lulusan SMA dan SMK', 'Operator, kasir, admin, kurir, kru toko.'), ('fresh-graduate', 'Fresh graduate', 'Magang dan pekerjaan pertama.'), ('part-time', 'Part time', 'Untuk mahasiswa atau sampingan.'), ('kerja-dari-rumah', 'Kerja dari rumah', 'Penulis, desainer, CS online.')]
-    pena = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M86 9C58 -3 20 0 7 21C-7 46 1 86 35 96C63 103 97 93 99 57C101 28 82 6 44 4"/></svg>'
-    li = ''.join(f'<li><a href="/loker/posisi/{s}/" data-stat="loker-{s}"><b>{n}</b> {k}</a>{pena}</li>' for s, n, k in iklan)
-    taut = ''.join(f'<li><a href="/loker/{u}/" data-stat="loker-{u}">{n}</a></li>' for u, n in (('cek-loker-palsu', 'Cek loker palsu'), ('rekrutmen-resmi', 'Situs rekrutmen resmi'), ('latihan-interview', 'Latihan interview'), ('catatan-lamaran', 'Catatan lamaran')))
-    return f"""<div class="lk">
-    <form class="lk-teks" action="/loker/" method="get">
-      <h3><a href="/loker/" data-stat="unggul-loker">Info lowongan kerja</a></h3>
-      <p class="lk-kalimat"><label for="lk-p">Dicari</label><input id="lk-p" name="posisi" placeholder="admin" autocomplete="off" aria-label="Posisi yang dicari"><label for="lk-d">di</label><input id="lk-d" name="daerah" placeholder="semua kota" autocomplete="off" aria-label="Kota atau provinsi"></p>
-      <div class="ev-tombol"><button class="tombol" type="submit" data-stat="loker-cari">Cari lowongan</button></div>
-      <ul class="cp-taut" aria-label="Alat pencari kerja">{taut}</ul>
-    </form>
-    <ul class="lk-iklan" aria-label="Lowongan menurut pelamar">{li}</ul>
-  </div>"""
-
-
-def panel_sim():
-    """Papan jurusan hijau dan tebak rambu yang bisa langsung dijawab (skripnya di hub.js)."""
-    soal = [('beri-jalan', ['Beri jalan', 'Dilarang masuk', 'Awas jalan licin']), ('dilarang-berhenti', ['Dilarang berhenti', 'Dilarang parkir', 'Jalan satu arah']), ('semua-kendaraan', ['Semua kendaraan dilarang masuk', 'Akhir semua larangan', 'Tempat putar balik']),
-            ('simpang-empat-prioritas', ['Simpang empat, kamu di jalan utama', 'Gereja di depan', 'Jalan buntu']), ('kereta-tanpa-palang', ['Perlintasan kereta tanpa palang', 'Stasiun kereta', 'Kereta dilarang masuk']), ('lewat-kiri', ['Wajib lewat sisi kiri', 'Turunan ke kiri', 'Parkir di kiri'])]
-    urut = [1, 0, 2, 1, 2, 0]  # letak jawaban benar
-    data = []
-    for (i, o), u in zip(soal, urut):
-        o = o[1:u + 1] + [o[0]] + o[u + 1:]
-        data.append((i, o, u))
-    rb = ''.join(f'<div{"" if n == 0 else " hidden"} data-soal=\'{json.dumps([o, u], ensure_ascii=False)}\'>{_rambu_svg(i)}</div>' for n, (i, o, u) in enumerate(data))
-    opsi = ''.join(f'<li><a href="/sim/tes-rambu/" data-n="{n}">{x}</a></li>' for n, x in enumerate(data[0][1]))
-    taut = ''.join(f'<li><a href="/sim/{u}/" data-stat="sim-{u.replace("/", "-")}">{n}</a></li>' for u, n in (('rambu', 'Arti rambu'), ('persepsi-bahaya', 'Persepsi bahaya'), ('denda-tilang', 'Denda tilang'), ('biaya-syarat', 'Biaya SIM'), ('ujian-praktik', 'Ujian praktik')))
-    return f"""<div class="sm">
-    <div class="sm-papan">
-      <h3><a href="/sim/" data-stat="unggul-sim">Latihan ujian SIM</a></h3>
-      <p>75 soal bergambar gerak seperti di Satpas, lengkap dengan pembahasannya.</p>
-      <div class="ev-tombol"><a class="tombol" href="/sim/ujian-sim-c/" data-stat="sim-c">Ujian SIM C</a><a class="tombol garis" href="/sim/ujian-sim-a/" data-stat="sim-a">Ujian SIM A</a></div>
-      <ul class="cp-taut" aria-label="Bahan belajar SIM">{taut}</ul>
-    </div>
-    <div class="sm-tebak" data-tebak><div class="sm-rambu">{rb}</div><div class="sm-isi"><p>Apa arti rambu ini?</p><ul>{opsi}</ul><p class="sm-hasil" role="status"></p></div></div>
-  </div>"""
-
-
-def peluncur():
-    o = ''
-    for k, x in PELUNCUR:
-        n, u, g = x or (APLIKASI[k][0], alamat(k), APLIKASI[k][1])
-        lahir = f' data-lahir="{LAHIR_APLIKASI[k]}"' if k in LAHIR_APLIKASI else ''
-        o += f'<li{lahir}><a href="{u}"><img src="{g}" alt="" width="54" height="54">{e(n)}</a></li>'
-    return f'<ul class="peluncur" aria-label="Aplikasi">{o}</ul>'
 
 
 def papan():
@@ -912,59 +815,28 @@ UMUR = """<script>window.__umur = function (s) {
     if (n - t > 6048e5) { if (daftar) x.remove(); return; }
     ada++;
     if (daftar) return;
-    var b = document.createElement('em'), a = x.querySelector('a > span') || x.querySelector('a');
+    var b = document.createElement('em'), a = x.querySelector('h3 a') || x.querySelector('a > span') || x.querySelector('a');
     b.className = 'umur'; b.textContent = 'Baru'; a.insertBefore(b, a.firstChild);
   });
   if (!ada && s.hasAttribute('data-bagian-baru')) s.remove();
 };</script>"""
 
 
-def bagian_baru():
-    return f"""<section class="bagian" data-bagian-baru aria-labelledby="baru-judul">
-  <div class="judul"><h2 id="baru-judul">Baru minggu ini</h2><a href="/baru/">Semua yang baru</a></div>
-  <ul class="senarai depan" data-hanya-baru>{''.join(baris(p, umur=True) for p in TERBARU[:12])}</ul>
-</section>
-<script>__umur(document.querySelector('[data-bagian-baru]'));</script>"""
 
 
-def direktori():
-    o = ''
-    for u in U.URUSAN:
-        li = ''.join(f'<li><a href="{ALAT[p]["u"]}">{e(ALAT[p]["n"])}</a></li>' for p in u['depan'])
-        o += f'<li style="{warna(u)}"><h3><a href="/{u["slug"]}/">{svg(u["ikon"])}<span>{e(u["nama"])}</span></a></h3><ul>{li}</ul><a class="semua" href="/{u["slug"]}/">{u["n"]} alat</a></li>'
-    return f"""<section class="bagian" id="kategori" aria-labelledby="kategori-judul">
-  <div class="judul"><h2 id="kategori-judul">Semua kategori</h2><p>{f'{JUMLAH_SEMUA:,}'.replace(',', '.')} alat</p></div>
-  <ul class="direktori">{o}</ul>
-</section>"""
-
-
-# sembilan kotak tampil di halaman depan; yang pertama bergantian menurut musim (bulan dan tanggal)
-MUSIM = {'uk-twibbon': '1215-0112', 'uk-kalfoto': '1201-0131', 'uk-mundur': '1201-0102', 'uk-kumpul': '1201-0102', 'uk-isra': '1227-0105', 'uk-imlek': '0118-0207', 'uk-buku': '0103-0310', 'uk-ljk': '0311-1130'}
-SOROTAN = ['uk-twibbon', 'uk-mundur', 'uk-kalfoto', 'uk-isra', 'uk-kumpul', 'uk-imlek', 'uk-buku', 'uk-ljk', 'uk-ucapan', 'uk-komik', 'uk-hujan', 'uk-iuran', 'uk-kasir', 'uk-snbt', 'uk-hapus', 'uk-pilih']
-
-
-def sorotan():
-    li = '\n    '.join(UBIN[k].replace('<li ', f'<li data-musim="{MUSIM[k]}" ', 1) if k in MUSIM else UBIN[k] for k in SOROTAN)
-    return f"""<section class="bagian" aria-labelledby="sorot-judul">
-  <div class="judul"><h2 id="sorot-judul">Coba juga</h2></div>
-  <ul class="ubin sembilan">
-    {li}
-  </ul>
-</section>
-<script>(function () {{ var n = new Date(), h = (n.getMonth() + 1) * 100 + n.getDate(); document.querySelectorAll('[data-musim]').forEach(function (x) {{ var m = x.getAttribute('data-musim').split('-').map(Number); if (!(m[0] > m[1] ? h >= m[0] || h <= m[1] : h >= m[0] && h <= m[1])) x.remove(); }}); }})();</script>"""
-
-
-KAKI = f"""<footer class="kaki">
-  <p class="pembuat">Created by Rahmat Ridhatullah</p>
-  <p>Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai. Tombol suka, komentar, kata pencarian yang tidak ketemu, dan catatan galat disimpan di Google Sheets milik pembuat situs, tanpa nama kecuali kamu menulisnya. Daftar alat yang terakhir dibuka hanya tersimpan di perangkatmu. Data gempa dari BMKG, cuaca dari MET Norway, kurs dari Bank Sentral Eropa, dan hari libur dari SKB 3 Menteri.</p>
-</footer>"""
+KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/kodepos/', 'Kode pos')]
+KAKI = f"""<footer class="kaki"><div class="kaki-isi">
+  <div><p class="janji">Semua gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p><p>Kalau terbantu, kamu bisa <a href="{SAWERIA}" rel="noopener">mendukung lewat Saweria</a>.</p></div>
+  <nav aria-label="Halaman lain"><ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in KAKI_TAUT)}</ul></nav>
+  <div class="kaki-bawah"><p class="pembuat">Created by Rahmat Ridhatullah</p><p class="catatan">Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai. Tombol suka, komentar, kata pencarian yang tidak ketemu, dan catatan galat disimpan di Google Sheets milik pembuat situs, tanpa nama kecuali kamu menulisnya. Daftar alat yang terakhir dibuka hanya tersimpan di perangkatmu. Data gempa dari BMKG, cuaca dari MET Norway, kurs dari Bank Sentral Eropa, dan hari libur dari SKB 3 Menteri.</p></div>
+</div></footer>"""
 
 STAT = """<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rAlih && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>"""
 
 PRA = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>'
 
 
-RAK, RAK_DIPAKAI = '', re.compile(r'urusanku\.id/(aplikasi/|buku-cerita/)?"')
+RAK, RAK_DIPAKAI = '', re.compile(r'urusanku\.id/(aplikasi/|buku-cerita/)"')
 
 
 def rak_css():
@@ -996,29 +868,6 @@ def kepala(judul, desk, kanonik, v_css, tambahan=''):
 {tambahan}</head>"""
 
 
-def badan(aktif, isi, v, attr='', utama=False):
-    """Bingkai yang sama untuk semua halaman: menu, lembar isi, kaki, dan menu bawah di HP."""
-    return f"""
-<body{attr}>
-<a class="lompat" href="#isi">Langsung ke isi</a>
-<div class="bingkai">
-{rel(aktif, utama)}
-<div class="halaman">
-<main id="isi">
-{isi}
-</main>
-{KAKI}
-</div>
-</div>
-{bawah(aktif)}
-<script src="/aset/hub.js?v={v['js']}" defer></script>
-{f'<script src="/aset/tanya-ui.js?v={v["ty"]}" defer></script>' if 'data-laci=' in isi else ''}{STAT}
-{PRA}
-</body>
-</html>
-"""
-
-
 def og(judul, desk, u, v):
     return f"""<meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
@@ -1043,11 +892,15 @@ MUKA_LACI = ('<svg viewBox="0 0 120 128"><rect x="20" y="112" width="16" height=
              '<rect x="20" y="66" width="80" height="28" rx="10" fill="#1c1f86"/><rect x="34" y="70" width="52" height="23" rx="4" fill="#fff"/><path d="M42 77h30" stroke="#b9bdf5" stroke-width="3.4" stroke-linecap="round"/>'
              # mulutnya memakai bentuk logo: huruf U yang juga tanda centang
              '<g class="kotak-laci"><rect x="14" y="65" width="92" height="42" rx="14" fill="#ffe14a"/><path d="M47.5 78v3.2c0 6.2 4.2 10.2 10 10.2 4.8 0 7.7-2.3 9.3-6.5l3.6-9.4" fill="none" stroke="#12152b" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
-CIP_LACI = [('File saya kebesaran', 'file saya kebesaran mau diunggah'), ('Mau melamar kerja', None), ('KTP saya hilang', None), ('Bikin undangan nikah', None), ('Ini website apa?', None)]
+CIP_LACI = [('File saya kebesaran', 'file saya kebesaran mau diunggah'), ('KTP saya hilang', None), ('Kipas angin mendengung', None), ('Mau melamar kerja', None), ('Bikin undangan nikah', None), ('Ini website apa?', None)]
+
+
+def muatan_laci():
+    return json.dumps({'mesin': f"/aset/tanya.js?v={sidik('aset/tanya.js')}", 'data': f"/aset/tanya.json?v={sidik('aset/tanya.json')}", 'ikon': f"/aset/katalog.json?v={sidik('aset/katalog.json')}"}, separators=(',', ':'))
 
 
 def panel_laci(judul='h2', penuh=False):
-    v = json.dumps({'mesin': f"/aset/tanya.js?v={sidik('aset/tanya.js')}", 'data': f"/aset/tanya.json?v={sidik('aset/tanya.json')}", 'ikon': f"/aset/katalog.json?v={sidik('aset/katalog.json')}"}, separators=(',', ':'))
+    v = muatan_laci()
     cip = ''.join(f'<li><button type="button"{f" data-q={chr(34)}{e(q)}{chr(34)}" if q else ""}>{e(t)}</button></li>' for t, q in CIP_LACI)
     return f"""<section class="laci" id="tanya" aria-labelledby="laci-judul" data-laci='{v}'{' data-penuh' if penuh else ''}>
   <div class="laci-muka" aria-hidden="true">{MUKA_LACI}</div>
@@ -1084,48 +937,118 @@ def halaman_tanya(v):
     return kepala(judul, desk, kn, v['css'], og(judul, desk, '/tanya/', v) + ld({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Laci, asisten Urusanku', 'url': DASAR + '/tanya/', 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Web', 'inLanguage': 'id', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'IDR'}})) + badan('tanya', isi, v)
 
 
+# ---------- halaman depan ----------
+# urutan kategori di lemari halaman depan: yang paling sering dicari di depan. Di HP sebelas yang pertama tampil, sisanya di balik "Lainnya"
+LEMARI = 'pdf foto video-audio desain-konten surat-cv cari-kerja asn-cpns psikotes sekolah buku-cerita rumah-keluarga game kalkulator gaji-pajak usaha urusan-resmi acara-undangan sim-kendaraan waktu-ibadah ramadan teks info-perangkat'.split()
+assert sorted(LEMARI) == sorted(u['slug'] for u in U.URUSAN)
+MATA = '<svg class="mata" viewBox="0 0 132 58" aria-hidden="true"><rect width="132" height="58" rx="29"/><g><circle cx="40" cy="29" r="10.5"/><circle cx="92" cy="29" r="10.5"/></g></svg>'
+# yang paling banyak dibuka, satu kolom satu jenis urusan
+POPULER = (['alatku/%s.html' % x for x in 'kompres-pdf pdf-ke-word word-ke-pdf gabung-pdf jpg-ke-pdf tanda-tangan-pdf hapus-background kompres-gambar perjelas-foto gambar-ke-teks'.split()] + ['pasfotoku/', 'alatku/qr-code.html']
+           + 'siapcpns/simulasi/ psikotesku/tes-kraepelin/ psikotesku/tes-kecermatan/ cvku/buat-cv/ cvku/surat-lamaran/ suratku/surat-izin-tidak-masuk-kerja/'.split()
+           + 'hitungku/kalkulator-gaji-bersih.html hitungku/kalkulator-thr.html alatku/hitung-umur.html hitungku/kalender-2027.html alatku/roda-undian.html alatku/video-ke-mp3.html'.split())
+BUKU_DEPAN = ['alice-di-negeri-ajaib', 'petualangan-sherlock-holmes', 'habis-gelap-terbitlah-terang', 'the-great-gatsby']
+
+
+def ribu(n):
+    return f'{n:,}'.replace(',', '.')
+
+
+def lemari(v):
+    """Lemari Laci: kepala dan matanya di atas, kolom kuning sebagai laci yang terbuka, lalu satu laci untuk tiap kategori."""
+    kat = {u['slug']: u for u in U.URUSAN}
+    li = ''.join(f'<li><a href="/{k}/">{svg(kat[k]["ikon"])}<span>{e(kat[k]["nama"])}</span></a></li>' + ('<li class="lagi"><button type="button" aria-expanded="false" data-lagi>' + svg('ellipsis') + '<span>Lainnya</span></button></li>' if n == 10 else '') for n, k in enumerate(LEMARI))
+    li += f'<li><a href="/aplikasi/">{svg("layout-grid")}<span>Semua aplikasi</span></a></li><li data-adabaru><a href="/baru/">{svg("sparkles")}<span>Alat baru</span></a></li>'
+    cip = ''.join(f'<li><button type="button"{f" data-q={chr(34)}{e(q)}{chr(34)}" if q else ""}>{e(t)}</button></li>' for t, q in CIP_LACI)
+    return f"""<section class="lemari" id="tanya" aria-labelledby="lemari-judul" data-laci='{muatan_laci()}'>
+  <div class="lm-atas"><div><h1 id="lemari-judul">Mau urus apa hari ini?</h1><p>Ketik nama alatnya, atau ceritakan masalahmu. Laci yang mencarikan dari {ribu(JUMLAH_SEMUA)} alat gratis.</p></div>{MATA}</div>
+  {isian(v['indeks'])}
+  <div class="laci-log" role="log" aria-label="Percakapan dengan Laci" tabindex="0" hidden></div><button type="button" class="laci-ulang" hidden>Tutup jawaban</button>
+  <ul class="laci-cip" aria-label="Contoh pertanyaan untuk Laci">{cip}</ul>
+  <div class="terakhir" data-terakhir hidden><p>Terakhir dibuka</p><ul></ul><button type="button">Hapus</button></div>
+  <ul class="lm-laci" id="kategori" aria-label="Kategori">{li}</ul>
+</section>"""
+
+
+def tautan(l, awal):
+    return '<ul class="cip">' + ''.join(f'<li><a href="{u}" data-stat="{awal}-{k}">{e(t)}</a></li>' for u, t, k in l) + '</ul>'
+
+
+def besar_buku():
+    sampul = ''.join(f'<li><a href="/buku/{k}/" data-stat="sorot-buku"><img src="/buku/sampul/{k}.webp" alt="{e(next(b for b in _bk if b[0] == k)[1])}" width="360" height="540" loading="lazy" decoding="async"></a></li>' for k in BUKU_DEPAN)
+    kt = [('/buku/kategori/detektif/', 'Detektif', 'detektif'), ('/buku/kategori/romansa/', 'Kisah cinta', 'romansa'), ('/buku/kategori/anak/', 'Anak', 'anak'), ('/buku/indonesia/', 'Buku lama Indonesia', 'indonesia'), ('/buku/sekolah/', 'Buku sekolah', 'sekolah'), ('/makalah/', 'Jurnal dan makalah', 'makalah')]
+    return f"""<li class="bs bs-buku" data-lahir="{LAHIR_APLIKASI['buku']}"><div class="bs-teks"><h3><a href="/buku/" data-stat="sorot-buku">Toko Buku</a></h3><p>{len(_bk)} buku dibaca gratis sampai tamat, langsung di browser.</p>{tautan(kt, 'sorot-buku')}</div>
+    <ul class="bs-rak" aria-label="Buku di rak">{sampul}</ul></li>"""
+
+
+def besar_perbaikan():
+    kl = [('/perbaikan/kipas-angin/#gejala-1', 'Kipas mendengung', 'kipas'), ('/perbaikan/keran/#gejala-1', 'Keran menetes', 'keran'), ('/perbaikan/mesin-cuci/', 'Mesin cuci', 'mesin-cuci'), ('/perbaikan/motor/', 'Motor', 'motor'), ('/perbaikan/hp/', 'HP', 'hp'), ('/perbaikan/laptop/', 'Laptop', 'laptop')]
+    return f"""<li class="bs bs-bengkel" data-lahir="{LAHIR_APLIKASI['perbaikan']}"><div class="bs-teks"><h3><a href="/perbaikan/" data-stat="sorot-bengkel">Bengkel Sendiri</a></h3><p>{_pb["panduan"]} panduan bergambar untuk memperbaiki barang rusak, langkah demi langkah.</p>{tautan(kl, 'sorot-bengkel')}</div>
+    <div class="bs-kipas" data-kipas="/aset/sorot/kipas.avif?v={sidik('aset/sorot/kipas.avif')}"><img src="/aset/sorot/kipas.webp?v={sidik('aset/sorot/kipas.webp')}" alt="Kipas angin yang terbongkar: jaring, baling, dinamo, dan tutupnya" width="953" height="579" loading="lazy" decoding="async"></div>
+    <div class="bs-meteran"><label for="bongkar">Geser untuk membongkar</label><input id="bongkar" type="range" min="0" max="100" value="100"></div></li>"""
+
+
+def kecil():
+    R = os.path.join(AKAR_HUB, '..', 'situs', 'siapcpns')
+    n = int(re.search(r'(\d+) paket tryout, ([\d.]+) soal', open(os.path.join(R, 'index.html'), encoding='utf-8').read())[2].replace('.', '')) + int(re.search(r'(\d+) soal latihan SKB', open(os.path.join(R, 'skb', 'index.html'), encoding='utf-8').read())[1])
+    D = [('cpns', '/siapcpns/', 'SiapCPNS', f'Simulasi CAT dan {ribu(n)} soal berpembahasan.', None), ('psikotes', '/psikotesku/', 'Psikotesku', 'Kraepelin, IST, Wartegg, dan tes kerja lain.', None),
+         ('loker', '/loker/', 'Lowongan kerja', 'Di 514 kabupaten dan kota, plus latihan interview.', 'loker'), ('undangan', '/undangan/', 'Undangan digital', '24 tema dengan nama tamu, peta, dan musik.', 'undangan'),
+         ('dokumen', '/dokumen/', 'Urus dokumen', 'Syarat, biaya, dan langkah KTP sampai paspor.', 'dokumen'), ('sim', '/sim/', 'Ujian SIM', '75 soal bergambar seperti di Satpas.', 'sim'),
+         ('baca', '/baca/', 'Cerita dan komik', f'{_bc["cerita"]} cerita yang bisa dibacakan, dan komik asli.', 'baca'), ('pasfoto', '/pasfotoku/', 'Pas foto', 'Ganti latar merah, biru, atau putih, lalu cetak.', None)]
+    return ''.join(f'<li{f" data-lahir={chr(34)}{LAHIR_APLIKASI[a]}{chr(34)}" if a else ""}><a href="{u}" data-stat="sorot-{k}"><img src="/aset/sorot/{k}.webp?v={sidik(f"aset/sorot/{k}.webp")}" alt="" width="640" height="460" loading="lazy" decoding="async"><span><b>{e(j)}</b></span><small>{e(t)}</small></a></li>' for k, u, j, t, a in D)
+
+
+# empat kotak musiman; tanggalnya diperiksa di browser, jadi berganti sendiri
+MUSIM = {'uk-twibbon': '1215-0112', 'uk-kalfoto': '1201-0131', 'uk-mundur': '1201-0102', 'uk-kumpul': '1201-0102', 'uk-isra': '1227-0105', 'uk-imlek': '0118-0207', 'uk-buku': '0103-0310', 'uk-ljk': '0311-1130'}
+SOROTAN = ['uk-twibbon', 'uk-mundur', 'uk-kalfoto', 'uk-isra', 'uk-kumpul', 'uk-imlek', 'uk-buku', 'uk-ljk', 'uk-ucapan', 'uk-kasir', 'uk-snbt', 'uk-roda']
+
+
+def musiman():
+    li = '\n    '.join(UBIN[k].replace('<li ', f'<li data-musim="{MUSIM[k]}" ', 1) if k in MUSIM else UBIN[k] for k in SOROTAN)
+    return f"""<section class="bagian" aria-labelledby="musim-judul">
+  <div class="judul"><h2 id="musim-judul">Lagi musimnya</h2></div>
+  <ul class="ubin empat">
+    {li}
+  </ul>
+</section>
+<script>(function () {{ var n = new Date(), h = (n.getMonth() + 1) * 100 + n.getDate(); document.querySelectorAll('[data-musim]').forEach(function (x) {{ var m = x.getAttribute('data-musim').split('-').map(Number); if (!(m[0] > m[1] ? h >= m[0] || h <= m[1] : h >= m[0] && h <= m[1])) x.remove(); }}); }})();</script>"""
+
+
+def bagian_baru():
+    return f"""<section class="bagian" data-bagian-baru aria-labelledby="baru-judul">
+  <div class="judul"><h2 id="baru-judul">Baru minggu ini</h2><a href="/baru/">Semua yang baru</a></div>
+  <ul class="senarai depan" data-hanya-baru>{''.join(baris(p, umur=True) for p in TERBARU[:8])}</ul>
+</section>
+<script>__umur(document.querySelector('[data-bagian-baru]'));</script>"""
+
+
 def halaman_induk(v):
     judul = 'Urusanku: Aplikasi Web Gratis untuk PDF, Surat, CV, Gaji, dan CPNS'
-    desk = ('Aplikasi web gratis: desain grafis, edit video, kompres PDF, surat dan CV, '
-            'hitung gaji dan pajak, simulasi CAT CPNS, psikotes, cerita dan komik. Tanpa daftar.')
+    desk = ('Aplikasi web gratis: kompres PDF, desain, edit video, surat dan CV, gaji dan pajak, simulasi CAT CPNS, '
+            'psikotes, buku, dan panduan memperbaiki barang.')
     data = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', '@id': DASAR + '/#situs', 'url': DASAR + '/', 'name': 'Urusanku', 'alternateName': ['urusanku.id', 'Aplikasi web gratis berbahasa Indonesia'],
          'inLanguage': 'id', 'creator': {'@type': 'Person', 'name': 'Rahmat Ridhatullah'}},
         {'@type': 'ItemList', 'name': 'Daftar aplikasi', 'itemListElement': [
             {'@type': 'ListItem', 'position': n + 1, 'url': DASAR + alamat(k), 'name': APLIKASI[k][0]} for n, k in enumerate(URUT)]}]}
-    sering = ''.join(f'<li><a href="/{p}">{e(t)}</a></li>' for p, t in SERING)
-    isi = f"""<div class="pembuka">
-<div class="pembuka-cari">
-{isian(v['indeks'])}
-<div class="terakhir" data-terakhir hidden><p>Terakhir dibuka</p><ul></ul><button type="button">Hapus</button></div>
-<ul class="sering" aria-label="Sering dicari">{sering}</ul>
-</div>
-{panel_laci()}
+    isi = f"""{lemari(v)}
 {hari_ini()}
-</div>
-<section class="sandingan" aria-label="Unggulan">
-  {panel_video()}
-  {panel_desainku()}
-  {panel_dokumen()}
-  {panel_undangan()}
-  {panel_sim()}
-  {panel_loker()}
-  {panel_cpns()}
-  {panel_baca()}
+<section class="bagian" data-sorotan aria-labelledby="sorot-judul">
+  <div class="judul"><h2 id="sorot-judul">Sorotan</h2><a href="/aplikasi/">Semua aplikasi</a></div>
+  <ul class="besar">{besar_buku()}
+  {besar_perbaikan()}
+  <li data-lahir="{LAHIR_APLIKASI['video']}">{panel_video()}</li>
+  <li data-lahir="{LAHIR_APLIKASI['desainku']}">{panel_desainku()}</li></ul>
+  <ul class="kecil">{kecil()}</ul>
+</section>
+<script>__umur(document.querySelector('[data-sorotan]'));</script>
+<section class="bagian" aria-labelledby="sering-judul">
+  <div class="judul"><h2 id="sering-judul">Paling sering dipakai</h2></div>
+  <ul class="senarai sering">{''.join(baris(p, tanda=False, ket=False) for p in POPULER)}</ul>
 </section>
 {bagian_baru()}
-<section class="bagian" data-aplikasi aria-labelledby="apl-judul">
-  <div class="judul"><h2 id="apl-judul">Aplikasi</h2><a href="/aplikasi/">Lihat isinya</a></div>
-  {peluncur()}
-</section>
-<script>__umur(document.querySelector('[data-aplikasi]'));</script>
-{sorotan()}
-{direktori()}
-<section class="penutup">
-  <p class="janji">Semua gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p>
-  <p>Kalau terbantu, kamu bisa mendukung lewat <a href="{SAWERIA}" rel="noopener">Saweria</a>.</p>
-</section>"""
-    return kepala(judul, desk, f'<link rel="canonical" href="{DASAR}/">\n', v['css'], og('Urusanku: aplikasi web gratis berbahasa Indonesia', desk, '/', v) + ld(data)) + badan('/', isi, v, utama=True)
+{musiman()}"""
+    css = f'<link rel="stylesheet" href="/aset/beranda.css?v={v["cssb"]}">\n'
+    return kepala(judul, desk, f'<link rel="canonical" href="{DASAR}/">\n', v['css'], css + og('Urusanku: aplikasi web gratis berbahasa Indonesia', desk, '/', v) + ld(data)) + badan('/', isi, v, utama=True)
 
 
 def lain(u):
@@ -1148,8 +1071,7 @@ def halaman_kategori(u, v):
     gid = [re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-') for g, _ in u['isi']]
     lompat = '<nav class="loncat" aria-label="Kelompok">' + ''.join(f'<a href="#{i}">{e(g)}<small>{len(ps)}</small></a>' for i, (g, ps) in zip(gid, u['isi'])) + '</nav>' if len(gid) > 1 else ''
     grup = '\n'.join(f'<section class="bagian" id="{i}" aria-labelledby="j-{i}"><div class="judul"><h2 id="j-{i}">{e(g)}</h2></div><ul class="senarai">{"".join(baris(p) for p in ps)}</ul></section>' for i, (g, ps) in zip(gid, u['isi']))
-    isi = f"""{isian(v['indeks'], True)}
-<div class="kepala-urusan n{3 if u['sorot'][0] in besar else len(u['sorot'])}" style="{warna(u)}">
+    isi = f"""<div class="kepala-urusan n{3 if u['sorot'][0] in besar else len(u['sorot'])}" style="{warna(u)}">
   <div class="ku-teks"><h1>{e(u['nama'])}</h1><p>{e(u['ket'])}</p>{lompat}</div>
   {kanan}
 </div>
@@ -1169,8 +1091,7 @@ def halaman_baru(v):
     for t, ps in hari.items():
         y, m, d = map(int, t.split('-'))
         o += f'<section class="bagian" data-bagian-baru><div class="judul"><h2>{d} {BL[m - 1]} {y}</h2></div><ul class="senarai" data-hanya-baru>{"".join(baris(p, umur=True) for p in ps)}</ul></section>\n'
-    isi = f"""{isian(v['indeks'], True)}
-<div class="kepala-urusan n0"><div class="ku-teks"><h1>Alat baru</h1><p>Alat yang dipasang dalam tujuh hari terakhir. Setelah itu alatnya ada di kategorinya masing-masing.</p></div></div>
+    isi = f"""<div class="kepala-urusan n0"><div class="ku-teks"><h1>Alat baru</h1><p>Alat yang dipasang dalam tujuh hari terakhir. Setelah itu alatnya ada di kategorinya masing-masing.</p></div></div>
 {o}<p class="kosong-baru">Belum ada alat baru minggu ini. Pilih kategori untuk melihat semuanya, atau minta alat yang kamu butuhkan lewat tombol komentar di bawah.</p>
 <script>document.querySelectorAll('[data-bagian-baru]').forEach(__umur);</script>
 {lain(None)}"""
@@ -1179,8 +1100,7 @@ def halaman_baru(v):
 
 def halaman_aplikasi(v):
     judul, desk = 'Semua Aplikasi Gratis di Urusanku', 'Alatku, Desainku, Undangan, Loker, Ruang Baca, Kode Pos, Suratku, CVku, PasFotoku, Hitungku, Bendaharaku, SiapCPNS, Psikotesku, Pangkatku, dan Tanahku. Gratis dan tanpa daftar.'
-    isi = f"""{isian(v['indeks'], True)}
-<div class="kepala-urusan n0"><div class="ku-teks"><h1>Semua aplikasi</h1><p>Setiap aplikasi bisa dipasang di HP: buka aplikasinya, lalu pilih Tambahkan ke layar utama.</p></div></div>
+    isi = f"""<div class="kepala-urusan n0"><div class="ku-teks"><h1>Semua aplikasi</h1><p>Setiap aplikasi bisa dipasang di HP: buka aplikasinya, lalu pilih Tambahkan ke layar utama.</p></div></div>
 {papan()}"""
     return kepala(judul, desk, f'<link rel="canonical" href="{DASAR}/aplikasi/">\n', v['css'], og(judul, desk, '/aplikasi/', v)) + badan('aplikasi', isi, v)
 
@@ -1202,7 +1122,6 @@ def halaman_404(v):
   <p>Alamat <code id="alamat-salah"></code> tidak ada. Mungkin salah ketik atau halamannya sudah pindah. Cari alatnya di bawah, atau buka <a href="/">halaman utama</a>.</p>
 </section>
 {isian(v['indeks'], True)}
-<section class="bagian" aria-label="Aplikasi">{peluncur()}</section>
 {lain(None)}"""
     return kepala('Halaman tidak ditemukan | Urusanku', 'Halaman yang kamu cari tidak ada. Cari alatnya di sini.', '', v['css'], alih) + badan('404', isi, v, ' data-halaman="404"')
 
@@ -1321,7 +1240,7 @@ def main():
     global RAK
     open('aset/rak.css', 'w', encoding='utf-8').write(rak_css())
     RAK = f'<link rel="stylesheet" href="/aset/rak.css?v={sidik("aset/rak.css")}">\n'
-    v = {'css': sidik('aset/hub.css'), 'js': sidik('aset/hub.js'), 'ty': sidik('aset/tanya-ui.js'), 'indeks': sidik('cari.json'),
+    v = {'css': sidik('aset/hub.css'), 'cssb': sidik('aset/beranda.css'), 'jsb': sidik('aset/beranda.js'), 'js': sidik('aset/hub.js'), 'ty': sidik('aset/tanya-ui.js'), 'indeks': sidik('cari.json'),
          'og': sidik('og.png') if os.path.exists('og.png') else '1'}
     open('index.html', 'w', encoding='utf-8').write(halaman_induk(v))
     open('404.html', 'w', encoding='utf-8').write(halaman_404(v))

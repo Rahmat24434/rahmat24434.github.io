@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var d = document, w = window, S = d.querySelector('[data-laci]'); if (!S) return;
-  function q(s) { return S.querySelector(s); } var F = q('form'), I = q('input'), L = q('.laci-log'), C = q('.laci-cip'), U = q('.laci-ulang'), V = JSON.parse(S.getAttribute('data-laci')), T = null, IK = {}, janji = null, KY = 'urusanku:laci', R = [], nomor = 0, FAQ = {}, diam = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function q(s) { return S.querySelector(s); } var F = q('form:not(.isian)'), I = F ? q('#laci-q') : d.getElementById('cari'), L = q('.laci-log'), C = q('.laci-cip'), U = q('.laci-ulang'), V = JSON.parse(S.getAttribute('data-laci')), T = null, IK = {}, janji = null, KY = 'urusanku:laci', R = [], nomor = 0, FAQ = {}, diam = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(t, a, k) { var e = d.createElement(t); for (var n in a || {}) if (a[n] != null && a[n] !== false) { if (n === 'klik') e.addEventListener('click', a[n]); else if (n === 'teks') e.textContent = a[n]; else e.setAttribute(n, a[n]); } (k || []).forEach(function (x) { if (x) e.appendChild(typeof x === 'string' ? d.createTextNode(x) : x); }); return e; }
   function muat() {
     if (janji) return janji; var skrip = new Promise(function (ya, gagal) { if (w.Tanya) return ya(); var s = el('script', { src: V.mesin }); s.onload = ya; s.onerror = gagal; d.head.appendChild(s); }), ambil = function (u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
@@ -54,10 +54,10 @@
     }).catch(function (e) { S.classList.remove('mikir'); tunggu.remove(); if (w.console) console.warn(e); L.appendChild(el('div', { class: 'laci-j' }, [el('p', { teks: 'Pengetahuannya belum termuat. Periksa koneksi internet, lalu coba tanya lagi.' })])); });
   }
   w.LaciTanya = function (t) { tanya(t); tampak(); };
-  F.addEventListener('submit', function (e) { e.preventDefault(); var t = I.value; if (!t.trim()) { I.focus(); return; } I.value = ''; if (w.matchMedia('(pointer: coarse)').matches) I.blur(); tanya(t); });
+  if (F) F.addEventListener('submit', function (e) { e.preventDefault(); var t = I.value; if (!t.trim()) { I.focus(); return; } I.value = ''; if (w.matchMedia('(pointer: coarse)').matches) I.blur(); tanya(t); });
   I.addEventListener('focus', function () { muat().catch(function () { /* dicoba lagi saat bertanya */ }); }); C.addEventListener('pointerover', function () { muat().catch(function () { /* abaikan */ }); }, { once: true });
   C.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) tanya(b.getAttribute('data-q') || b.textContent); });
-  U.addEventListener('click', function () { nomor++; R = []; simpan(); L.replaceChildren(); L.hidden = true; U.hidden = true; S.classList.remove('aktif'); if (T) { T.ingat.aksi = ''; T.ingat.alat = null; } I.focus(); });
+  U.addEventListener('click', function () { S.classList.remove('mikir'); nomor++; R = []; simpan(); L.replaceChildren(); L.hidden = true; U.hidden = true; S.classList.remove('aktif'); if (T) { T.ingat.aksi = ''; T.ingat.alat = null; } I.focus(); });
   // percakapan tadi dimunculkan lagi saat pengunjung kembali dari alatnya
   var awal = new URLSearchParams(location.search).get('q'), lama; try { lama = JSON.parse(sessionStorage.getItem(KY)) || []; } catch (e) { lama = []; }
   if (lama.length && !awal) muat().then(function () { if (nomor) return; R = lama; buka(); lama.forEach(function (x) { L.appendChild(pertanyaan(x.l || x.q)); L.appendChild(x.f ? jawabFaq([x.f[0], x.f[1]], { u: x.f[2], n: x.f[3] }) : jawaban(T.jawab(x.q))); }); var p = L.querySelectorAll('.laci-q'); L.scrollTop = p[p.length - 1].offsetTop - 12; }).catch(function () { /* abaikan */ });
