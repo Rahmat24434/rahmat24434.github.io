@@ -12,6 +12,7 @@ from urllib.parse import quote
 sys.dont_write_bytecode = True
 SINI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [SINI, os.path.dirname(SINI)]
+import data_baca  # noqa: E402
 from cabang import DASAR, HUB, Cabang, e, ik, ld_tanya, lucide, remah, ribu, tanya  # noqa: E402
 
 HARI_INI = os.environ.get('HARI_INI') or datetime.date.today().isoformat()
@@ -25,6 +26,7 @@ KAT = {  # kode: (jalur, nama, warna papan, keterangan)
     'cin': ('romansa', 'Kisah cinta', '#9a2b50', 'Dari Elizabeth Bennet dan Tuan Darcy sampai cinta lewat telegraf.'),
     'nov': ('novel', 'Novel klasik', '#0b5a44', 'Novel besar dunia dari Inggris, Rusia, Prancis, Amerika, dan Asia.'),
     'ank': ('anak', 'Anak dan remaja', '#b0410e', 'Alice, Peter Pan, Pinokio, Anne, dan taman rahasia. Cocok juga untuk belajar bahasa Inggris.'),
+    'gbr': ('bergambar', 'Buku bergambar', '#5d3a86', 'Buku dengan gambar asli dari terbitan lamanya: Peter Pan, Oz, Robinson Crusoe, sampai Dickens. Gambarnya muncul tepat di halaman ceritanya.'),
     'hor': ('horor', 'Horor dan gotik', '#41131f', 'Dracula, Frankenstein, hantu di rumah tua, dan cerita yang enaknya dibaca saat lampu masih menyala.'),
     'sfi': ('fiksi-ilmiah', 'Fiksi ilmiah', '#2d2a70', 'Mesin waktu, perang antarplanet, dan masa depan seperti yang dibayangkan seratus tahun lalu.'),
     'fan': ('fantasi', 'Fantasi dan mitologi', '#5a2a72', 'Dongeng, peri, dewa-dewi, dan epos dari berbagai bangsa.'),
@@ -45,6 +47,11 @@ POPULER = ('romeo-dan-juliet petualangan-sherlock-holmes pride-and-prejudice-kes
            'potret-dorian-gray petualangan-tom-sawyer penyihir-oz-yang-menakjubkan petualangan-pinokio tiga-musketir moby-dick anna-karenina perang-dan-damai macbeth odisseia dr-jekyll-dan-mr-hyde manusia-tak-terlihat perjalanan-ke-pusat-bumi emma kidung-natal putri-kecil dongeng-grimm fabel-aesop '
            'tao-te-ching gitanjali hantu-opera penelusuran-benang-merah anjing-setan tarzan-anak-kera don-quixote karamazov-bersaudara oliver-twist harapan-besar robinson-crusoe perjalanan-gulliver iliad julius-caesar lord-jim walden asal-usul-spesies kekayaan-bangsa-bangsa dialog-plato '
            'pangeran-bahagia-dan-cerita-lain petualangan-nils heidi black-beauty kumpulan-cerita-o-henry kumpulan-cerita-anton-chekhov kisah-conan sense-and-sensibility-akal-dan-perasaan si-bongkok-dari-notre-dame noli-me-tangere komedi-ilahi zarathustra dunia-yang-hilang').split()
+GBR = {k: v for k, v in json.load(open(os.path.join(SINI, 'gambar.json'), encoding='utf-8')).items() if v.get('mulai', '') <= HARI_INI}
+_BG = set(GBR) | set(json.load(open(os.path.join(SINI, 'bergambar.json'))))
+for _x in D:
+    if _x['k'] in _BG and 'gbr' not in _x['kat']:
+        _x['kat'].append('gbr')
 KECIL = {k: {'asi': 'Suara Asia dan Timur', 'nus': 'berlatar Nusantara'}.get(k, v[1][0].lower() + v[1][1:]) for k, v in KAT.items()}
 RANK = {k: i for i, k in enumerate(POPULER)}
 for i, x in enumerate(D):
@@ -174,6 +181,15 @@ CARA_ID = '''<section class="bagian"><header><h2>Belum lancar bahasa Inggris?</h
 <p>Di HP, buka menu titik tiga di Chrome lalu pilih <b>Terjemahkan</b>. Seluruh bab langsung berubah ke bahasa Indonesia. Hasil terjemahan mesin kadang kaku, tetapi alurnya bisa diikuti.</p></div></section>'''
 
 
+def galeri(x):
+    g = GBR.get(x['k'])
+    if not g:
+        return ''
+    l = ([g['d']] + g['g'])[:8]
+    li = ''.join(f'<li><a href="/buku/baca/?b={x["k"]}" rel="nofollow"><img src="/buku/gambar/{x["k"]}/{q["s"]}" width="{q["w"]}" height="{q["h"]}" alt="{e(q.get("t") or "Gambar dari buku " + x["id"])}" loading="lazy"></a></li>' for q in l)
+    return f'<section class="bagian"><header><h2>Gambar di dalam bukunya</h2></header><p class="bacaan">Ada {len(g["g"]) + 1} gambar karya {e(g["o"], False)}{", " + g["th"] if g.get("th") else ""}. Gambarnya muncul di halaman ceritanya. Bebas hak cipta, pindaiannya dari <a href="https://github.com/GITenberg/" rel="noopener">arsip GITenberg</a>.</p><ul class="galeri">{li}</ul></section>\n'
+
+
 def halaman_buku(x):
     asli = x['j'] if x['j'].lower() not in x['id'].lower() else ''
     p0 = x['pen'][0]
@@ -203,7 +219,7 @@ def halaman_buku(x):
 <div class="baris aksi"><a class="tb isi" href="/buku/baca/?b={x['k']}" data-stat="buku-baca" id="mulai">{ik('book-open')}<span>Baca sekarang</span></a><button type="button" class="tb" id="simpan" data-b="{x['k']}" aria-pressed="false">{ik('bookmark')}<span>Simpan ke rak</span></button><button type="button" class="tb" id="bagi">{ik('share-2')}<span>Bagikan</span></button></div>
 <dl class="fakta"><div><dt>Terbit</dt><dd>{th_t}</dd></div><div><dt>Tebal</dt><dd>{ribu(round(x['kata'], -2 if x['kata'] > 9999 else -1))} kata{f', {nbab} bab' if nbab > 1 else ''}</dd></div><div><dt>Lama baca</dt><dd>{lama(x['mnt'])}</dd></div><div><dt>Bahasa</dt><dd>Inggris</dd></div><div><dt>Tingkat bahasa</dt><dd>{tks}</dd></div>{ptj}</dl>
 {awal}</div></div>
-<section class="bagian"><header><h2>Sekali duduk atau dicicil?</h2></header><p class="bacaan">{f'Buku ini selesai dalam sekali duduk, sekitar {lama(x["mnt"])}.' if x['mnt'] <= 90 else f'Kalau dibaca 20 menit sehari, buku ini selesai dalam {hari} hari. Pembacanya mengingat halaman terakhir, jadi kamu bisa berhenti kapan saja.' if hari <= 120 else f'Ini buku tebal. Dibaca 20 menit sehari pun butuh sekitar {round(hari / 30)} bulan, jadi nikmati pelan-pelan. Pembacanya mengingat halaman terakhirmu.'} Ada juga di rak {', '.join(f'<a href="/buku/kategori/{KAT[a][0]}/">{KECIL[a]}</a>' for a in x['kat'])}.</p></section>
+{galeri(x)}<section class="bagian"><header><h2>Sekali duduk atau dicicil?</h2></header><p class="bacaan">{f'Buku ini selesai dalam sekali duduk, sekitar {lama(x["mnt"])}.' if x['mnt'] <= 90 else f'Kalau dibaca 20 menit sehari, buku ini selesai dalam {hari} hari. Pembacanya mengingat halaman terakhir, jadi kamu bisa berhenti kapan saja.' if hari <= 120 else f'Ini buku tebal. Dibaca 20 menit sehari pun butuh sekitar {round(hari / 30)} bulan, jadi nikmati pelan-pelan. Pembacanya mengingat halaman terakhirmu.'} Ada juga di rak {', '.join(f'<a href="/buku/kategori/{KAT[a][0]}/">{KECIL[a]}</a>' for a in x['kat'])}.</p></section>
 {f'<section class="bagian"><header><h2>Daftar isi</h2></header>' + (f'<ul class="isi-buku">{dfi}</ul>' if nsemua <= 26 else f'<details class="lebih"><summary>Lihat {nbab} bab</summary><ul class="isi-buku">{dfi}</ul>{"<p class=bantu>Bab berikutnya ada di daftar isi pembaca buku.</p>" if nsemua > 140 else ""}</details>') + '</section>' if nbab > 1 else ''}
 {CARA_ID}
 {rak('Karya lain ' + e(p0, False), lain, '/buku/penulis/#' + slug_p(p0), teks='Semua penulis') if len(lain) > 1 else ''}
@@ -270,6 +286,7 @@ def beranda():
 <div class="lebar">
 <section class="rak" id="lanjut" hidden><header><h2>Lanjutkan membaca</h2><a href="/buku/rak/">Rak saya</a></header><ul class="bk" id="lanjut-isi"></ul></section>
 <section class="bagian" id="kategori"><header><h2>Mau baca apa?</h2></header><ul class="papan">{papan}</ul></section>
+{rak('Buku bergambar', ambil('peter-pan', 'ozma-dari-oz', 'robinson-crusoe', 'penyihir-oz-yang-menakjubkan', 'alice-di-negeri-ajaib', 'fabel-aesop', 'petualangan-sherlock-holmes', 'kidung-natal', 'peter-si-kelinci-dan-teman-teman', 'sleepy-hollow-dan-rip-van-winkle', 'cranford', 'kitab-rimba', 'dongeng-india', 'diculik', 'perjalanan-gulliver', 'don-quixote', 'dongeng-peri-irlandia', 'cerita-begitulah-asalnya'), '/buku/kategori/bergambar/', 'Gambar asli dari terbitan lamanya, muncul di halaman ceritanya. Balik halamannya seperti buku sungguhan.')}
 {rak('Paling sering dicari', TOKO[:20], '/buku/cari/', teks='Semua buku')}
 {indo}
 {rak('Selesai sekali duduk', duduk, '/buku/cari/?lama=1', 'Paling lama satu setengah jam.')}
@@ -368,14 +385,17 @@ def halaman_dunia():
 
 def halaman_baca():
     tb = lambda i, ikon, nama, extra='': f'<button type="button" id="{i}" aria-label="{nama}" title="{nama}"{extra}>{ik(ikon)}<span>{nama}</span></button>'
-    isi = f'''<div class="bc" id="bc"><header class="bc-atas" translate="no"><a href="/buku/" id="bc-balik" aria-label="Kembali ke halaman buku">{ik('arrow-left')}</a><div class="bc-jdl"><b id="bc-buku">Membuka buku</b><span id="bc-bab"></span></div>
+    isi = f'''<div class="bc" id="bc" data-mode="buku"><header class="bc-atas" translate="no"><a href="/buku/" id="bc-balik" aria-label="Kembali ke halaman buku">{ik('arrow-left')}</a><div class="bc-jdl"><b id="bc-buku">Membuka buku</b><span id="bc-bab"></span></div>
 <div class="bc-alat">{tb('b-isi', 'list', 'Daftar isi', ' aria-expanded="false"')}{tb('b-huruf', 'a-large-small', 'Tampilan', ' aria-expanded="false"')}{tb('b-terjemah', 'languages', 'Terjemahkan', ' aria-pressed="false"')}{tb('b-suara', 'volume-2', 'Bacakan', ' aria-pressed="false"')}{tb('b-simpan', 'download', 'Simpan', ' aria-expanded="false"')}</div></header>
 <div class="bc-maju" aria-hidden="true"><i id="bc-maju"></i></div>
 <aside class="bc-panel" id="panel" hidden translate="no"></aside>
-<main id="isi" class="bc-kertas" tabindex="-1"><article class="bacaan-b" id="teks"><p class="tunggu">Mengambil bab pertama</p></article>
+<main id="isi" class="bc-kertas" tabindex="-1"><div class="meja" id="meja"><div class="bk" id="bk"><i class="bk-papan"></i><i class="bk-tepi kr"></i><i class="bk-tepi kn"></i><i class="bk-lbr kr"></i><i class="bk-lbr kn"></i><div class="bk-isi" id="bk-isi"><article class="bacaan-b" id="teks"><p class="tunggu">Mengambil bab pertama</p></article></div>
+<div class="bk-kk" translate="no" aria-hidden="true"><span class="kp kr" id="kp-kr"></span><span class="kp kn" id="kp-kn"></span><span class="hl kr" id="hl-kr"></span><span class="hl kn" id="hl-kn"></span></div><div class="bk-balik" id="bk-balik" aria-hidden="true" translate="no"></div></div>
+<button type="button" class="bk-pn kr" id="p-mundur" aria-label="Halaman sebelumnya">{ik('chevron-left')}</button><button type="button" class="bk-pn kn" id="p-maju" aria-label="Halaman berikutnya">{ik('chevron-right')}</button></div>
+<div class="bk-kaki" translate="no"><button type="button" id="k-mundur" aria-label="Halaman sebelumnya">{ik('chevron-left')}</button><output id="k-hal"></output><input type="range" id="k-geser" min="1" max="1" value="1" aria-label="Pindah halaman"><span id="k-sisa"></span><button type="button" id="k-maju" aria-label="Halaman berikutnya">{ik('chevron-right')}</button></div>
 <nav class="bc-antar" id="antar" hidden translate="no" aria-label="Pindah bab"><button type="button" class="tb" id="b-mundur">{ik('arrow-left')}<span>Bab sebelumnya</span></button><button type="button" class="tb isi" id="b-maju"><span>Bab berikutnya</span>{ik('arrow-right')}</button></nav></main></div>'''
     ikn = '<svg hidden aria-hidden="true">' + ''.join(f'<g id="ik-{n}">{lucide(n)}</g>' for n in ('play', 'pause', 'skip-back', 'skip-forward', 'x', 'check', 'trash-2')) + '</svg>'
-    C.halaman('baca/', 'Pembaca Buku', 'Pembaca buku Toko Buku Gratis: atur huruf, terjemahkan ke bahasa Indonesia, dengarkan, dan simpan untuk dibaca tanpa internet.', isi, skrip=('baca.js',), css=('baca.css',), kerangka=False, peta=False, data=ikn)
+    C.halaman('baca/', 'Pembaca Buku', 'Pembaca buku Toko Buku Gratis: atur huruf, terjemahkan ke bahasa Indonesia, dengarkan, dan simpan untuk dibaca tanpa internet.', isi, skrip=('balik.js', 'baca.js'), css=('baca.css',), kerangka=False, peta=False, data=ikn)
 
 
 def halaman_indonesia():
@@ -403,6 +423,8 @@ def katalog():
     b = [[x['k'], x['id'], x['j'] if x['sumber'] == 'se' else x['ws'], penulis(x), x['mnt'], ' '.join(x['kat']), tingkat(x)[0] if x['sumber'] == 'se' else 0, sampul(x['k']).split('=')[1], x['ring'] + KATA_RAK.get(x.get('rak'), '')] for x in sorted(D + IDN, key=lambda y: y['urut'])]
     C.tambah('katalog.json', json.dumps({'v': 1, 'kat': {k: [v[0], v[1]] for k, v in KAT.items()}, 'b': b}, ensure_ascii=False, separators=(',', ':')))
     # peta kecil untuk pembaca: jalur -> repo sumber
+    for x in D + IDN:
+        C.tulis(f'data/{x["k"]}.json', data_baca.data(x, x['sumber'] != 'se'))
     C.tambah('sumber.json', json.dumps({x['k']: ([x['r'], x['id'], penulis(x)] if x['sumber'] == 'se' else ['ws:' + x['ws'], x['id'], penulis(x), x['jenis'], 1 if x['lama'] else 0]) for x in D + IDN}, ensure_ascii=False, separators=(',', ':')))
 
 
@@ -419,4 +441,4 @@ if __name__ == '__main__':
     if os.path.exists(os.path.join(SINI, 'sekolah.py')):
         import sekolah
         sekolah.halaman(C, remah, ik, e)
-    C.selesai(tetap=('og.png', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png', 'og/', 'sampul/', 'sw.js'))
+    C.selesai(tetap=('og.png', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png', 'og/', 'sampul/', 'gambar/', 'sw.js'))
