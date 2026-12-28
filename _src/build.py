@@ -578,7 +578,7 @@ def kalimat(n):
     kata = n.replace(' & ', ' dan ').split(' ')
     if n in NAMA_KHUSUS:
         return NAMA_KHUSUS[n]
-    return ' '.join(k if not i or k.strip('()/,').split('-')[0] in NAMA_DIRI or sum(c.isupper() for c in k) > 1 or re.search(r'\d', k) else k.lower() for i, k in enumerate(kata))
+    return ' '.join(k if not i or k == 'pH' or k.strip('()/,').split('-')[0] in NAMA_DIRI or sum(c.isupper() for c in k) > 1 or re.search(r'\d', k) else k.lower() for i, k in enumerate(kata))
 
 
 def siapkan_katalog():
@@ -1131,6 +1131,9 @@ PENDEK = {
     'desain': ('/alatku/desainku.html', 'Desainku: Desain Grafis Online Gratis, Tanpa Watermark', 'Presentasi, poster, undangan, feed, dokumen, dan papan tulis. Tinggal ganti tulisan dan foto, lalu simpan.', 'og-desain.jpg', 'ikon-desainku.svg'),
     'kirim': ('/alatku/kirim-file.html', 'Kirim File HP ke Laptop Tanpa Kabel', 'Pindai QR atau masukkan kode, lalu kirim foto, video, dan dokumen langsung antarperangkat.', 'og.png', 'favicon.svg'),
     'ikut': ('/alatku/kuis-langsung.html#ikut', 'Ikut Kuis: Masukkan Kode di Layar', 'Masukkan kode yang tampil di layar depan, tulis namamu, lalu jawab dari HP.', 'og.png', 'favicon.svg'),
+    'lab': ('/alatku/simulasi-ipa.html', 'Lab IPA Virtual', 'Praktikum fisika dan kimia langsung di browser HP atau laptop.', 'og.png', 'favicon.svg'),
+    'langit': ('/alatku/peta-bintang.html', 'Peta Bintang Malam Ini', 'Arahkan HP ke langit untuk mengenali rasi, planet, dan Bulan.', 'og.png', 'favicon.svg'),
+    'dengar': ('/alatku/buku-audio.html', 'Buku Audio Gratis', 'Dengarkan ribuan buku klasik dan dongeng.', 'og.png', 'favicon.svg'),
     'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser.', 'og.png', 'favicon.svg'),
     'video': ('/alatku/edit-video.html', 'Editor Video Online Gratis, Tanpa Watermark', 'Potong, gabung, beri teks, musik, dan efek langsung di browser HP atau laptop.', 'og-video.jpg', 'ikon-video.svg'),
 }

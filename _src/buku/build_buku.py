@@ -299,7 +299,8 @@ def beranda():
 {rak('Filsafat dan cara hidup', kisi('fil') , '/buku/kategori/filsafat/')}
 {rak('Seri Sherlock Holmes dan Arsène Lupin', seri[:20], '/buku/penulis/#arthur-conan-doyle', teks='Semua penulis')}
 <section class="bagian"><header><h2>Rak lain di Urusanku</h2></header>
-<ul class="tj"><li><a href="/baca/cerita/">{ik('book-heart')}<b>{N_CERITA} cerita rakyat, fabel, dan dongeng</b><span>Ditulis dalam bahasa Indonesia, sebagian juga dalam bahasa Jawa, Sunda, dan Inggris.</span></a></li>
+<ul class="tj"><li><a href="/alatku/buku-audio.html">{ik('headphones')}<b>Buku audio gratis</b><span>Dengarkan ribuan buku klasik, kebanyakan berbahasa Inggris.</span></a></li>
+<li><a href="/baca/cerita/">{ik('book-heart')}<b>{N_CERITA} cerita rakyat, fabel, dan dongeng</b><span>Ditulis dalam bahasa Indonesia, sebagian juga dalam bahasa Jawa, Sunda, dan Inggris.</span></a></li>
 <li><a href="/baca/komik/">{ik('messages-square')}<b>Komik Indonesia</b><span>Komik asli berwarna untuk dibaca di HP.</span></a></li>
 <li><a href="/buku/sekolah/">{ik('graduation-cap')}<b>Buku sekolah SD, SMP, SMA, dan SMK</b><span>Unduh buku resmi Kurikulum Merdeka per kelas.</span></a></li>
 <li><a href="/makalah/">{ik('file-text')}<b>Makalah dan jurnal gratis</b><span>Cari jutaan artikel ilmiah yang boleh dibaca lengkap.</span></a></li>
