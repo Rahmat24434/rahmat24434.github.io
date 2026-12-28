@@ -1,4 +1,4 @@
-/* Halaman depan: mata Laci mengikuti yang diketik, laci kategori "Lainnya" di HP, dan kipas yang bisa dibongkar. */
+/* Halaman depan: mata Laci mengikuti yang diketik, laci kategori "Lainnya" di HP, kipas yang bisa dibongkar, dan lapisan poster Fotoku. */
 (function () {
   'use strict';
   var d = document, w = window, diam = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches, hemat = navigator.connection && navigator.connection.saveData;
@@ -16,6 +16,14 @@
 
   var lagi = d.querySelector('[data-lagi]');
   if (lagi) lagi.addEventListener('click', function () { var u = lagi.closest('ul'), n = u.children[12]; u.classList.add('semua'); lagi.setAttribute('aria-expanded', 'true'); n.querySelector('a').focus({ preventScroll: true }); });
+
+  // Fotoku: mata di daftar lapisan menyembunyikan lapisan posternya
+  var fl = d.querySelector('[data-fl]');
+  if (fl) {
+    var atur = function (c) { var g = fl.querySelector('[data-k="' + c.getAttribute('data-l') + '"]'); if (g) g.classList.toggle('mati', !c.checked); };
+    fl.addEventListener('change', function (e) { atur(e.target); });
+    fl.querySelectorAll('input').forEach(atur);
+  }
 
   // kipas: 16 bingkai dalam satu gambar, diambil saat kotaknya hampir terlihat, lalu diputar sekali. Setelah itu pengunjung yang memegang.
   var K = d.querySelector('[data-kipas]'), R = d.getElementById('bongkar'); if (!K || !R) return;

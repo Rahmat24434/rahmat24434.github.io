@@ -49,7 +49,7 @@
       var beranda = r[1] === '' && r[4] !== 3;
       var label = beranda ? s[1] : r[2];
       return {
-        i: i, s: s, url: (s[0] ? '/' + s[0] : '') + '/' + r[1], label: label, beranda: beranda, daerah: r[4] === 1, utama: r[4] === 2 || r[4] === 3,
+        i: i, s: s, url: (s[0] ? '/' + s[0] : '') + '/' + r[1], label: label, beranda: beranda, daerah: r[4] === 1, utama: r[4] === 2 || r[4] === 3, pintu: r[4] === 3,
         kata: norm(label + ' ' + (beranda ? r[2] + ' ' : '') + (r[3] || '')).split(' '),
         nama: norm(s[1]), judul: ' ' + norm(label) + ' '
       };
@@ -130,6 +130,8 @@
     // Beranda aplikasi didahulukan hanya bila namanya yang dicari; halaman alat yang tepat lebih berguna.
     if (e.beranda) total += kenaNama ? 2 : -1;
     if (e.utama) total += 0.4;
+    // "lagu", "hapus akun": kata kunci umum lebih pas dijawab halaman pencarinya
+    if (e.pintu && token.length <= 2) total += 0.7;
     if (e.daerah) total -= 1.6;
     return total;
   }

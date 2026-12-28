@@ -65,7 +65,7 @@ APLIKASI = {
                   ('jadwal-imsakiyah-2027.html', 'Imsakiyah 2027'), ('zakat-fitrah-fidyah-2027.html', 'Zakat fitrah')]),
     'bendaharaku': ('Bendaharaku', '/bendaharaku/assets/img/favicon.svg',
                     'Pajak yang dipungut bendahara (PPN, PPh 22, 23, dan 21), honorarium, dan biaya perjalanan dinas.',
-                    'pajak bendahara ppn pph 22 23 21 honorarium perjalanan dinas sbm uang harian penginapan taksi makan minum katering konstruksi',
+                    'pajak bendahara ppn pph 22 23 21 honorarium perjalanan dinas sbm uang harian penginapan taksi makan minum katering konstruksi spj pertanggungjawaban kwitansi belanja',
                     [('tarif-pajak-bendahara/', 'Tarif pajak bendahara'), ('honorarium/', 'Honorarium'),
                      ('perjalanan-dinas/', 'Perjalanan dinas'), ('pajak-makan-minum/', 'Pajak makan minum')]),
     'tanahku': ('Tanahku', '/tanahku/assets/img/favicon.svg',
@@ -161,7 +161,7 @@ UTAMA = {k: {p for p, _ in APLIKASI[k][4] if p} for k in APLIKASI}
 for _p, _ in SERING:
     _k, _j = _p.split('/', 1)
     UTAMA[_k].add(_j)
-UTAMA['alatku'] |= UTAMA['desainku'] | {'desainku.html'}
+UTAMA['alatku'] |= UTAMA['desainku'] | {'desainku.html', 'fotoku.html'}
 
 LEWATI = re.compile(r'(^|/)(tentang|privasi|kebijakan-privasi)(\.html|/)$')
 DAERAH = re.compile(r'(jadwal-(imsakiyah-2027|sholat|salat)-(kabupaten|kota)-|pajak-kendaraan-[a-z]|umk-2027-[a-z]|perjalanan-dinas/[a-z])')
@@ -271,6 +271,10 @@ KUNCI = {
 KUNCI['perbaikan'] = _pb['kunci']  # keluhan yang ditangani tiap panduan
 
 
+# kata tambahan untuk baris pencarian halaman utama satu bagian
+KATA_BERANDA = {'lagu': 'download unduh mp3 musik gratis situs', 'hapus-akun': 'hapus tutup nonaktifkan delete akun medsos'}
+
+
 def buat_indeks():
     situs = [[RUMAH[k][0] if k in RUMAH else k, APLIKASI[k][0], APLIKASI[k][1]] for k in URUT]
     i_desain = URUT.index('desainku')
@@ -294,7 +298,7 @@ def buat_indeks():
                 # aplikasi yang alat utamanya ada di beranda (Tanahku, Pangkatku): beri baris alat tersendiri
                 for p, t in APLIKASI[k][4]:
                     if p == '' and k != 'alatku':
-                        baris.append([i, '', t, '', 3])
+                        baris.append([i, '', t, KATA_BERANDA.get(k, ''), 3])
                 continue
             if jalur == 'desainku.html':
                 # kata khusus (logo, presentasi, mockup) dibiarkan milik halamannya masing-masing
@@ -513,11 +517,13 @@ def _ubin():
     ubin = ''.join('<p>' + ''.join(f'<i class="{w}">{h}</i>' for h, w in zip(kata, warna)) + '</p>' for kata, warna in (('HUJAN', 'xyxyx'), ('MALAM', 'ygyxx'), ('LAMPU', 'ggggg')))
     belah = ''.join(f'<i style="background-image:url({G}efek-{n}.webp)"></i>' for n in ('asli', 'glitch', 'neon', 'film'))
     dok = '<div class="hal"><b></b><i></i><i></i><i class="p"></i><u><s></s><s></s><s></s><s></s><s></s><s></s></u><i></i><i class="p"></i><em>PDF</em></div>'
+    lapis3 = ''.join(f'<img src="/aset/sorot/foto-{k}.webp?v={sidik("aset/sorot/foto-" + k + ".webp")}" style="--i:{n}" alt="" width="480" height="600" loading="lazy" decoding="async">' for n, k in enumerate(('senja', 'bingkai', 'liburan', 'akhir')))
     semua = f"""
 <li class="kotak uk-ucapan"><h3><a href="/alatku/kartu-ucapan-online.html" data-stat="unggul-ucapan">Web ucapan</a></h3><p>Tulis pesan, pilih suasananya, lalu kirim tautannya.</p><ul><li><a href="/alatku/ucapan-tahun-baru.html" data-stat="unggul-ucapan-tb">Tahun baru</a></li><li><a href="/alatku/ucapan-ulang-tahun.html" data-stat="unggul-ucapan-ut">Ulang tahun</a></li><li><a href="/alatku/resolusi-tahun-baru.html" data-stat="unggul-resolusi">Resolusi</a></li></ul><div class="gbr layar3" aria-hidden="true"><img src="{G}uc-ultah.webp" alt="" width="400" height="820" loading="lazy" decoding="async"><img src="{G}uc-tahunbaru.webp" alt="" width="400" height="820" loading="lazy" decoding="async"><img src="{G}uc-pacar.webp" alt="" width="400" height="820" loading="lazy" decoding="async"></div></li>
 <li class="kotak uk-roda"><h3><a href="/alatku/roda-undian.html" data-stat="unggul-roda">Spin undian</a></h3><p>Tulis nama-namanya, lalu putar rodanya. Pas untuk arisan, giveaway, dan giliran piket.</p><div class="gbr roda" aria-hidden="true">{roda()}</div></li>
 <li class="kotak uk-hapus"><h3><a href="/alatku/hapus-background.html" data-stat="unggul-hapus">Hapus background</a></h3><p>Latar foto hilang sendiri, hasilnya PNG transparan.</p><div class="gbr" aria-hidden="true"><div class="geserlat"><img src="{G}potong-asli.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><img class="jadi" src="{G}potong-jadi.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><s></s></div></div></li>
 <li class="kotak uk-stiker"><h3><a href="/alatku/buat-stiker.html" data-stat="unggul-stiker">Stiker WhatsApp</a></h3><p>Foto kucing, anak, atau wajah teman jadi stiker bergaris putih.</p><div class="gbr obrol" aria-hidden="true"><b>Kamu di mana?</b><img src="{G}stiker.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div></li>
+<li class="kotak uk-fotoku"><h3><a href="/alatku/fotoku.html" data-stat="unggul-fotoku">Fotoku</a></h3><p>Edit foto berlapis seperti di Photoshop. File PSD bisa dibuka dan disimpan.</p><ul><li><a href="/alatku/buka-psd.html" data-stat="unggul-psd">Buka PSD</a></li></ul><div class="gbr" aria-hidden="true"><div class="tumpuk3">{lapis3}</div></div></li>
 <li class="kotak uk-efek"><h3><a href="/alatku/efek-foto.html" data-stat="unggul-efek">Efek foto</a></h3><p>Satu foto, {EF['efek']['n']} efek dan {EF['filter']['n']} filter. Yang bergerak bisa disimpan jadi video.</p><div class="gbr belah" aria-hidden="true">{belah}</div></li>
 <li class="kotak uk-word"><h3><a href="/alatku/pdf-ke-word.html" data-stat="unggul-word">PDF ke Word</a></h3><p>Susunan halaman, tabel, dan gambarnya dipertahankan, tulisannya bisa diubah lagi.</p><div class="gbr dok" aria-hidden="true">{dok}{dok.replace('<em>PDF</em>', '<em>DOCX</em>').replace('<i></i><i></i>', '<i></i><i class="kursor"></i>', 1)}</div></li>
 <li class="kotak uk-kartu"><h3><a href="/alatku/solitaire.html" data-stat="unggul-solitaire">Solitaire</a></h3><p>Tiap soal sudah dicek komputer dan pasti bisa diselesaikan.</p><ul><li><a href="/alatku/spider-solitaire.html" data-stat="unggul-spider">Spider</a></li><li><a href="/alatku/freecell.html" data-stat="unggul-freecell">FreeCell</a></li><li><a href="/alatku/ludo.html" data-stat="unggul-ludo">Ludo</a></li></ul><div class="gbr kipas" aria-hidden="true"><span>10<i>♠</i></span><span class="mr">J<i>♥</i></span><span>Q<i>♣</i></span><span class="mr">K<i>♦</i></span><span>A<i>♠</i></span></div></li>
@@ -648,7 +654,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:100]
 TANDAI = set(TERBARU[:80])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
+LAHIR_APLIKASI = {'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
 
 
 def warna(u):
@@ -1002,6 +1008,19 @@ def besar_perbaikan():
     <div class="bs-meteran"><label for="bongkar">Geser untuk membongkar</label><input id="bongkar" type="range" min="0" max="100" value="100"></div></li>"""
 
 
+def besar_foto():
+    kl = [('/alatku/buka-psd.html', 'Buka file PSD', 'psd'), ('/alatku/hapus-background.html', 'Hapus latar foto', 'latar'), ('/alatku/hapus-objek.html', 'Hapus objek', 'objek'), ('/alatku/perjelas-foto.html', 'Perjelas foto', 'perjelas')]
+    lp = [('akhir', 'akhir tahun'), ('liburan', 'LIBURAN'), ('bingkai', 'Bingkai'), ('senja', 'Warna senja')]
+
+    def im(k, x='alt=""'):
+        return f'<img src="/aset/sorot/foto-{k}.webp?v={sidik("aset/sorot/foto-" + k + ".webp")}" {x} width="480" height="600" loading="lazy" decoding="async">'
+    tumpuk = im('pantai', 'alt="Contoh poster liburan yang tersusun dari lima lapisan"') + ''.join(im(k, f'alt="" data-k="{k}"') for k, _ in reversed(lp))
+    baris_lapis = ''.join(f'<li><label title="Tampilkan atau sembunyikan">{im(k)}<span>{n}</span><input type="checkbox" checked data-l="{k}" aria-label="Tampilkan lapisan {n}">{svg("eye")}{svg("eye-off")}</label></li>' for k, n in lp)
+    return f"""<li class="bs bs-foto" data-lahir="{LAHIR_APLIKASI['fotoku']}"><div class="bs-teks"><h3><a href="/alatku/fotoku.html" data-stat="sorot-foto">Fotoku</a></h3><p>Edit foto berlapis seperti di Photoshop, langsung di browser. File PSD bisa dibuka dan disimpan.</p>{tautan(kl, 'sorot-foto')}</div>
+    <div class="fl" data-fl><a class="fl-kanvas" href="/alatku/fotoku.html" data-stat="sorot-foto-contoh" aria-label="Buka Fotoku">{tumpuk}</a>
+    <ul class="fl-lapis" aria-label="Lapisan contoh">{baris_lapis}<li><div>{im('pantai')}<span>Pantai</span>{svg('lock')}</div></li></ul></div></li>"""
+
+
 def besar_lagu():
     kl = [('/lagu/backsound/', 'Backsound video', 'backsound'), ('/lagu/indonesia/', 'Musisi Indonesia', 'indonesia'), ('/lagu/daerah/', 'Lagu daerah', 'daerah'), ('/lagu/indonesia-raya/', 'Indonesia Raya', 'raya'), ('/lagu/klasik/', 'Musik klasik', 'klasik')]
     rk = [('pop', 'Pop', '#ef2b6d', '#fff', 'Shrikhand', 1.5), ('jazz', 'Jazz', '#16316e', '#ffd56b', 'Limelight', 1.6), ('akustik', 'Akustik', '#f47a1f', '#241300', 'Yellowtail', 1.9), ('rock', 'Rock', '#d4202c', '#fff', 'Anton', 1.5),
@@ -1062,6 +1081,7 @@ def halaman_induk(v):
   {besar_perbaikan()}
   <li data-lahir="{LAHIR_APLIKASI['video']}">{panel_video()}</li>
   <li data-lahir="{LAHIR_APLIKASI['desainku']}">{panel_desainku()}</li>
+  {besar_foto()}
   {besar_lagu()}</ul>
   <ul class="kecil">{kecil()}</ul>
 </section>
@@ -1133,7 +1153,7 @@ def halaman_aplikasi(v):
 def halaman_404(v):
     alih = """<script>(function () {
   var APL = ['perbaikan','buku','makalah','alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim','dokumen','lagu','hapus-akun'];
-  var ALIAS = {'musik':'lagu','lagu-gratis':'lagu','download-lagu':'lagu','mp3':'lagu','backsound':'lagu/backsound','indonesia-raya':'lagu/indonesia-raya','lagu-daerah':'lagu/daerah','hapusakun':'hapus-akun','delete':'hapus-akun','bengkel':'perbaikan','bengkel-sendiri':'perbaikan','perbaiki':'perbaikan','memperbaiki':'perbaikan','servis':'perbaikan','service':'perbaikan','reparasi':'perbaikan','suku-cadang':'perbaikan/suku-cadang','sparepart':'perbaikan/suku-cadang','perkakas':'perbaikan/alat','kipas-angin':'perbaikan/kipas-angin','mesin-cuci':'perbaikan/mesin-cuci','rice-cooker':'perbaikan/rice-cooker','kulkas':'perbaikan/kulkas','keran':'perbaikan/keran','kloset':'perbaikan/kloset','laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
+  var ALIAS = {'photoshop':'fotoku','photopea':'fotoku','edit-foto':'fotoku','editor-foto':'fotoku','musik':'lagu','lagu-gratis':'lagu','download-lagu':'lagu','mp3':'lagu','backsound':'lagu/backsound','indonesia-raya':'lagu/indonesia-raya','lagu-daerah':'lagu/daerah','hapusakun':'hapus-akun','delete':'hapus-akun','bengkel':'perbaikan','bengkel-sendiri':'perbaikan','perbaiki':'perbaikan','memperbaiki':'perbaikan','servis':'perbaikan','service':'perbaikan','reparasi':'perbaikan','suku-cadang':'perbaikan/suku-cadang','sparepart':'perbaikan/suku-cadang','perkakas':'perbaikan/alat','kipas-angin':'perbaikan/kipas-angin','mesin-cuci':'perbaikan/mesin-cuci','rice-cooker':'perbaikan/rice-cooker','kulkas':'perbaikan/kulkas','keran':'perbaikan/keran','kloset':'perbaikan/kloset','laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }
@@ -1151,8 +1171,9 @@ def halaman_404(v):
     return kepala('Halaman tidak ditemukan | Urusanku', 'Halaman yang kamu cari tidak ada. Cari alatnya di sini.', '', v['css'], alih) + badan('404', isi, v, ' data-halaman="404"')
 
 
-# Alamat pendek yang mudah disebut: urusanku.id/desain dan urusanku.id/video. Pratinjau tautannya diambil dari halaman ini juga.
+# Alamat pendek yang mudah disebut: urusanku.id/fotoku, urusanku.id/desain, dan urusanku.id/video. Pratinjau tautannya diambil dari halaman ini juga.
 PENDEK = {
+    'fotoku': ('/alatku/fotoku.html', 'Fotoku: Edit Foto Berlapis Online seperti Photoshop', 'Lapisan, topeng, kurva, penghilang noda, filter, efek teks, dan berkas PSD, langsung di browser.', 'og-foto.jpg', 'ikon-fotoku.svg'),
     'desain': ('/alatku/desainku.html', 'Desainku: Desain Grafis Online Gratis, Tanpa Watermark', 'Presentasi, poster, undangan, feed, dokumen, dan papan tulis. Tinggal ganti tulisan dan foto, lalu simpan.', 'og-desain.jpg', 'ikon-desainku.svg'),
     'kirim': ('/alatku/kirim-file.html', 'Kirim File HP ke Laptop Tanpa Kabel', 'Pindai QR atau masukkan kode, lalu kirim foto, video, dan dokumen langsung antarperangkat.', 'og.png', 'favicon.svg'),
     'ikut': ('/alatku/kuis-langsung.html#ikut', 'Ikut Kuis atau Polling: Masukkan Kode di Layar', 'Masukkan kode yang tampil di layar depan, tulis namamu, lalu jawab dari HP.', 'og.png', 'favicon.svg'),
@@ -1164,6 +1185,8 @@ PENDEK = {
     'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser.', 'og.png', 'favicon.svg'),
     'video': ('/alatku/edit-video.html', 'Editor Video Online Gratis, Tanpa Watermark', 'Potong, gabung, beri teks, musik, dan efek langsung di browser HP atau laptop.', 'og-video.jpg', 'ikon-video.svg'),
 }
+
+assert not {x['slug'] for x in U.URUSAN} & set(PENDEK), 'alamat pendek menimpa halaman kategori'
 
 
 def halaman_pendek(k):

@@ -402,6 +402,10 @@ main > .laci { margin-top: 8px; }
 .uk-roda { --lat: #ffdf86; --hrf: #2b1d00; }
 .uk-hapus { --lat: #dcd5ff; --hrf: #1b1440; }
 .uk-stiker { --lat: #86d694; --hrf: #0a2a14; }
+.uk-fotoku { --lat: #2b2b2b; --hrf: #f4f4f4; --cip: rgba(255, 255, 255, 0.15); }
+.uk-fotoku .gbr { height: 250px; padding: 0; display: grid; place-items: center; perspective: 900px; }
+.tumpuk3 { position: relative; width: 132px; height: 165px; margin-top: 104px; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-34deg); }
+.tumpuk3 img { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(calc(var(--i) * 46px)); outline: 1.5px solid rgba(255, 255, 255, 0.34); outline-offset: -1px; background: rgba(255, 255, 255, 0.05); }
 .uk-efek { --lat: #ffc2d6; --hrf: #3a0a1e; }
 .uk-word { --lat: #bcd7ff; --hrf: #0b2147; }
 .uk-ucapan { --lat: #150f3d; --hrf: #fff; --cip: rgba(255, 255, 255, 0.15); }
