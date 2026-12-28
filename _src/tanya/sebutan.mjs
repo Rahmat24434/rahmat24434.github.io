@@ -55,6 +55,7 @@ a:tanda-tangan = tandatangan png|buat tandatangan
 a:efek-foto = foto jadul|foto vintage|filter foto|foto estetik
 a:edit-foto = edit foto|kecerahan foto
 a:fotoku = fotoku|photoshop|photoshop online|photoshop gratis|photopea|pixlr|gimp|edit foto photoshop|edit foto berlapis|edit foto layer|foto layer|edit foto lengkap|edit foto profesional|hapus jerawat|hapus jerawat foto|hapus noda foto|haluskan kulit|haluskan wajah foto|clone stamp|healing brush|layer mask|blend mode|kurva foto|curves foto|tulisan neon|teks neon|efek tulisan foto|foto bokeh|latar foto kabur|edit warna foto
+a:lab-keamanan = lab keamanan|lab keamanan web|keamanan web|web security|belajar keamanan siber|cyber security|belajar cyber security|belajar hacking|ethical hacking|belajar pentest|pentest|latihan pentest|ctf|idor|xss|csrf|sql injection|owasp|caido|burp suite|portswigger|dvwa|bug bounty
 a:dimensiku = dimensiku|desain 3d|3d|studio 3d|model 3d|buat 3d|bikin 3d|aplikasi 3d|gambar 3d|animasi 3d|render 3d|ilustrasi 3d|spline|blender|sketchup|tinkercad|mockup 3d|desain tiga dimensi|website 3d
 a:tulisan-3d = tulisan 3d|teks 3d|nama 3d|huruf 3d|tulisan emas|tulisan timbul|font 3d|tulisan balon|nama 3d emas|3d text
 a:logo-3d = logo 3d|logo jadi 3d|logo berputar|logo muter|logo emas|gambar jadi 3d|png jadi 3d|svg ke stl|png ke stl|intro logo
