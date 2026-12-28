@@ -309,7 +309,7 @@
   /* bab yang belum tampil: diterjemahkan dulu sebisanya, sisanya menyusul sesudah halamannya terbuka */
   function siapkanT(f, n) { if (!S.tj || !mesin) return f; var l = bahan(f).slice(0, n), no = tugas; return Promise.race([antri(l, no), new Promise(function (r) { setTimeout(r, 9000); })]).then(function () { l.forEach(pasangT); return f; }); }
   function terjemahBab() {
-    if (!mesin || !S.tj) return; var no = ++tugas, bab = kunci; tandaBahasa(); if (!B.aktif) { gulirT(no); return; }
+    if (!mesin || !S.tj) return; var no = ++tugas, bab = kunci; tandaBahasa(); if (S.tj === 'id') mesin.translate(judulDi(S.h[S.i])).then(function (t) { if (bab === kunci && S.tj === 'id') { $('#bc-bab').textContent = t; if (B.aktif && !B.tutup) pindah(); } }).catch(function () { /* judul aslinya tetap */ }); if (!B.aktif) { gulirT(no); return; }
     (function lanjut() {
       if (no !== tugas || bab !== kunci || !S.tj) return; var l = bahan(teks); if (!l.length) return;
       var h = l.map(function (n) { return B.halDari({ n: n }); }), dkt = l.filter(function (n, i) { return h[i] >= B.hal - 1 && h[i] < B.hal + (B.dua ? 4 : 3); }), kel = dkt.length ? dkt : l.filter(function (n, i) { return h[i] >= B.hal; }).slice(0, 24); if (!kel.length) kel = l.slice(0, 24);
