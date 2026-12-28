@@ -1131,7 +1131,7 @@ PENDEK = {
     'desain': ('/alatku/desainku.html', 'Desainku: Desain Grafis Online Gratis, Tanpa Watermark', 'Presentasi, poster, undangan, feed, dokumen, dan papan tulis. Tinggal ganti tulisan dan foto, lalu simpan.', 'og-desain.jpg', 'ikon-desainku.svg'),
     'kirim': ('/alatku/kirim-file.html', 'Kirim File HP ke Laptop Tanpa Kabel', 'Pindai QR atau masukkan kode, lalu kirim foto, video, dan dokumen langsung antarperangkat.', 'og.png', 'favicon.svg'),
     'ikut': ('/alatku/kuis-langsung.html#ikut', 'Ikut Kuis: Masukkan Kode di Layar', 'Masukkan kode yang tampil di layar depan, tulis namamu, lalu jawab dari HP.', 'og.png', 'favicon.svg'),
-    'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser, termasuk Radio Suara Tabalong.', 'og.png', 'favicon.svg'),
+    'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser.', 'og.png', 'favicon.svg'),
     'video': ('/alatku/edit-video.html', 'Editor Video Online Gratis, Tanpa Watermark', 'Potong, gabung, beri teks, musik, dan efek langsung di browser HP atau laptop.', 'og-video.jpg', 'ikon-video.svg'),
 }
 
