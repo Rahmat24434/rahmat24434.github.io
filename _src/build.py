@@ -290,7 +290,7 @@ def buat_indeks():
             isi = open(berkas, encoding='utf-8').read()
             h1 = re.search(r'<h1[^>]*>(.*?)</h1>', isi, re.S)
             judul = re.search(r'<title>(.*?)</title>', isi, re.S)
-            label = bersih(h1.group(1)) if h1 else ''
+            label = U.HALAMAN['perbaikan'][jalur][0] if k == 'perbaikan' and jalur in U.HALAMAN['perbaikan'] else bersih(h1.group(1)) if h1 else ''
             if not label or len(label) > 70:
                 label = re.split(r'\s[|—–]\s', bersih(judul.group(1)))[0] if judul else label
             semua = kata(re.sub(r'(index)?\.html$', '', jalur)) | (kunci.get(jalur, set()) - UMUM if k == 'alatku' else set())
@@ -1099,7 +1099,7 @@ def halaman_baru(v):
 
 
 def halaman_aplikasi(v):
-    judul, desk = 'Semua Aplikasi Gratis di Urusanku', 'Alatku, Desainku, Undangan, Loker, Ruang Baca, Kode Pos, Suratku, CVku, PasFotoku, Hitungku, Bendaharaku, SiapCPNS, Psikotesku, Pangkatku, dan Tanahku. Gratis dan tanpa daftar.'
+    judul, desk = 'Semua Aplikasi Gratis di Urusanku', 'Toko Buku, Bengkel Sendiri, Alatku, Desainku, Undangan, Loker, Suratku, CVku, PasFotoku, Hitungku, SiapCPNS, Psikotesku, dan lainnya. Gratis dan tanpa daftar.'
     isi = f"""<div class="kepala-urusan n0"><div class="ku-teks"><h1>Semua aplikasi</h1><p>Setiap aplikasi bisa dipasang di HP: buka aplikasinya, lalu pilih Tambahkan ke layar utama.</p></div></div>
 {papan()}"""
     return kepala(judul, desk, f'<link rel="canonical" href="{DASAR}/aplikasi/">\n', v['css'], og(judul, desk, '/aplikasi/', v)) + badan('aplikasi', isi, v)
