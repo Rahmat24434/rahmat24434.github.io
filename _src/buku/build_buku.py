@@ -177,7 +177,7 @@ def mirip(x, lewati=(), n=14):
 
 
 CARA_ID = '''<section class="bagian"><header><h2>Belum lancar bahasa Inggris?</h2></header><div class="dua">
-<p>Bukunya tetap bisa dibaca. Di pembaca buku ada tombol <b>Terjemahkan</b>. Pada Chrome di laptop, terjemahan bahasa Indonesia muncul di bawah tiap paragraf sehingga kamu bisa belajar sambil membaca.</p>
+<p>Bukunya bisa dibaca dalam bahasa Indonesia. Di pembaca buku, tekan <b>Terjemahkan</b> lalu pilih Indonesia atau dua bahasa. Pilihanmu diingat, jadi buku berikutnya langsung ikut. Ini bekerja di Chrome pada laptop.</p>
 <p>Di HP, buka menu titik tiga di Chrome lalu pilih <b>Terjemahkan</b>. Seluruh bab langsung berubah ke bahasa Indonesia. Hasil terjemahan mesin kadang kaku, tetapi alurnya bisa diikuti.</p></div></section>'''
 
 
@@ -425,7 +425,7 @@ def katalog():
     # peta kecil untuk pembaca: jalur -> repo sumber
     for x in D + IDN:
         C.tulis(f'data/{x["k"]}.json', data_baca.data(x, x['sumber'] != 'se'))
-    C.tambah('sumber.json', json.dumps({x['k']: ([x['r'], x['id'], penulis(x)] if x['sumber'] == 'se' else ['ws:' + x['ws'], x['id'], penulis(x), x['jenis'], 1 if x['lama'] else 0]) for x in D + IDN}, ensure_ascii=False, separators=(',', ':')))
+    C.tambah('sumber.json', json.dumps({x['k']: ([x['r'], x['id'], penulis(x), '', 0] if x['sumber'] == 'se' else ['ws:' + x['ws'], x['id'], penulis(x), x['jenis'], 1 if x['lama'] else 0]) + [sampul(x['k']).split('=')[1]] for x in D + IDN}, ensure_ascii=False, separators=(',', ':')))
 
 
 if __name__ == '__main__':

@@ -24,6 +24,7 @@ HALAMAN = {
         'kategori/detektif/': ('Buku detektif', 'Sherlock Holmes, Arsène Lupin, dan Pastor Brown.', 'search'),
         'kategori/petualangan/': ('Buku petualangan', 'Pulau harta, bajak laut, rimba, dan balon udara.', 'compass'),
         'kategori/romansa/': ('Novel romantis', 'Pride and Prejudice, Jane Eyre, dan kisah cinta klasik.', 'heart'),
+        'kategori/bergambar/': ('Buku bergambar', 'Peter Pan, Oz, Pinokio, dan Tom Sawyer dengan gambar aslinya.', 'image'),
         'kategori/anak/': ('Buku anak dan remaja', 'Alice, Peter Pan, Pinokio, dan Anne.', 'wand-sparkles'),
         'kategori/horor/': ('Buku horor', 'Dracula, Frankenstein, dan cerita hantu lama.', 'ghost'),
         'kategori/fiksi-ilmiah/': ('Fiksi ilmiah', 'Mesin waktu, Mars, dan masa depan.', 'rocket'),
@@ -657,7 +658,7 @@ URUSAN = [
      'ket': 'Toko buku yang semuanya gratis, cerita rakyat, komik, jurnal ilmiah, dan pembaca untuk bukumu sendiri.',
      'judul': 'Baca Buku, Cerita, Komik, dan Jurnal Gratis',
      'kelompok': [
-         ('Toko buku gratis', _h('buku', '- indonesia/ sekolah/ kategori/detektif/ kategori/petualangan/ kategori/romansa/ kategori/anak/ kategori/horor/ kategori/fiksi-ilmiah/ kategori/filsafat/ kategori/drama/ kategori/puisi/ mustika-rasa/')),
+         ('Toko buku gratis', _h('buku', '- indonesia/ sekolah/ kategori/bergambar/ kategori/detektif/ kategori/petualangan/ kategori/romansa/ kategori/anak/ kategori/horor/ kategori/fiksi-ilmiah/ kategori/filsafat/ kategori/drama/ kategori/puisi/ mustika-rasa/')),
          ('Jurnal dan makalah', _h('makalah', '- pendidikan/ kesehatan/ keperawatan/ manajemen/ hukum/ informatika/ psikologi/')),
          ('Komik', _h('baca', 'komik/ komik/oyen-kucing-oren/ komik/bimo-dan-naya/ komik/kancil-menyeberang-sungai/ komik/lomba-lari-kura-kura/ komik/awas-undangan-apk/ buat-komik/')),
          ('Cerita dan dongeng', _h('baca', '- cerita/ cerita-rakyat/ dongeng-sebelum-tidur/ fabel/ dongeng-dunia/ cerita-pendek/ cerita-bahasa-inggris/ cerita-bahasa-jawa/ dongeng-sunda/ cerita-islami/ cerita-sekolah-minggu/')),

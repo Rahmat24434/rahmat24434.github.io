@@ -976,7 +976,7 @@ def tautan(l, awal):
 def besar_buku():
     sampul = ''.join(f'<li><a href="/buku/{k}/" data-stat="sorot-buku"><img src="/buku/sampul/{k}.webp" alt="{e(next(b for b in _bk if b[0] == k)[1])}" width="360" height="540" loading="lazy" decoding="async"></a></li>' for k in BUKU_DEPAN)
     kt = [('/buku/kategori/detektif/', 'Detektif', 'detektif'), ('/buku/kategori/romansa/', 'Kisah cinta', 'romansa'), ('/buku/kategori/anak/', 'Anak', 'anak'), ('/buku/indonesia/', 'Buku lama Indonesia', 'indonesia'), ('/buku/sekolah/', 'Buku sekolah', 'sekolah'), ('/makalah/', 'Jurnal dan makalah', 'makalah')]
-    return f"""<li class="bs bs-buku" data-lahir="{LAHIR_APLIKASI['buku']}"><div class="bs-teks"><h3><a href="/buku/" data-stat="sorot-buku">Toko Buku</a></h3><p>{len(_bk)} buku dibaca gratis sampai tamat, langsung di browser.</p>{tautan(kt, 'sorot-buku')}</div>
+    return f"""<li class="bs bs-buku" data-lahir="{LAHIR_APLIKASI['buku']}"><div class="bs-teks"><h3><a href="/buku/" data-stat="sorot-buku">Toko Buku</a></h3><p>{len(_bk)} buku gratis. Halamannya dibalik seperti buku asli, banyak yang bergambar.</p>{tautan(kt, 'sorot-buku')}</div>
     <ul class="bs-rak" aria-label="Buku di rak">{sampul}</ul></li>"""
 
 

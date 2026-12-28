@@ -145,7 +145,7 @@
     $('#bc-bab').textContent = jdl; d.title = jdl + ' - ' + S.jd; if (!B.aktif) teks.innerHTML = '<p class="tunggu">Mengambil ' + U.aman(jdl) + '</p>'; antar.hidden = true; if (!o.diam) scrollTo(0, 0);
     if (K && !o.riwayat) history.replaceState(null, '', '?b=' + K + '&h=' + encodeURIComponent(u));
     return ambilBab(S.i).then(function (f) {
-      if (no !== kunci) return; teks.textContent = ''; teks.classList.toggle('ws', !!S.s.ws); teks.lang = S.bhs; teks.appendChild(f);
+      if (no !== kunci) return; teks.textContent = ''; teks.classList.toggle('ws', !!S.s.ws); teks.lang = S.tj === 'id' ? 'id' : S.bhs; teks.appendChild(f);
       if (!teks.textContent.trim() && !$('img', teks)) teks.innerHTML = '<p>Halaman ini hanya berisi judul bagian. Lanjut ke bab berikutnya.</p>';
       $('#b-mundur').hidden = S.i === 0; var a = S.i === S.h.length - 1; $('#b-maju').hidden = a; antar.hidden = false; tutupTamat(); if (a) kartuTamat();
       return siapkanBab(u).then(function () { if (no !== kunci) return; S.sibuk = false;
@@ -165,7 +165,7 @@
 
   /* ---------- mode buku: halaman yang dibalik ---------- */
   var siap = {};
-  function ambilBab(i, simpan) { var u = S.h[i], p = siap[u] || S.s.bab(u); delete siap[u]; if (simpan) { siap[u] = p; p.catch(function () { delete siap[u]; }); } return p; }
+  function ambilBab(i, simpan) { if (!simpan) tugas++; var u = S.h[i], p = siap[u] || S.s.bab(u).then(function (f) { return siapkanT(f, simpan ? 60 : 14); }); delete siap[u]; if (simpan) { siap[u] = p; p.catch(function () { delete siap[u]; }); } return p; }
   function kataBab(i) { return (DT.kt || {})[S.h[i]] || 0; }
   function tinggal(i) { if (S.hl[i]) return S.hl[i]; var k = kataBab(i); return k && S.kph ? Math.max(1, Math.round(k / S.kph)) : S.rt || 1; }
   function awalBab(i) { var n = 0, a = 0; for (; a < i; a++) { n += tinggal(a); if (B.dua && n % 2) n++; } return n; }
@@ -184,7 +184,7 @@
     var a = tepi(B.hal), b = tepi(B.hal + 1); $('#kp-kr').textContent = a.a; $('#hl-kr').textContent = a.n; $('#kp-kn').textContent = B.dua ? b.a : ''; $('#hl-kn').textContent = B.dua ? b.n : '';
     if (!S || !S.h) return; S.jk = null; var tot = jmlHal(), n = awalBab(S.i) + B.hal + 1, f = tot > 1 ? Math.min(1, (n - 1) / (tot - 1)) : 1, sisa = B.jml - B.hal - (B.dua ? 2 : 1); $('#bc-maju').style.width = (f * 100).toFixed(2) + '%'; bk.style.setProperty('--f', f.toFixed(3));
     var g = $('#k-geser'); g.max = tot; if (d.activeElement !== g || !geser) g.value = n; $('#k-hal').textContent = 'Halaman ' + n + ' dari ' + tot; g.setAttribute('aria-valuetext', 'Halaman ' + n + ' dari ' + tot); $('#k-sisa').textContent = sisa > 0 ? sisa + ' halaman lagi di bab ini' : S.i < S.h.length - 1 ? 'Akhir bab' : 'Akhir buku';
-    $('#p-mundur').disabled = !B.hal && !S.i; $('#p-maju').disabled = sisa <= 0 && S.i === S.h.length - 1; clearTimeout(jeda); jeda = setTimeout(function () { posBuku(); if (S.tj) terjemahBab(); }, 600);
+    $('#p-mundur').disabled = !B.hal && !S.i; $('#p-maju').disabled = sisa <= 0 && S.i === S.h.length - 1; clearTimeout(jeda); jeda = setTimeout(function () { posBuku(); }, 600);
   }
   var geser = false; $('#k-geser').addEventListener('input', function () { geser = true; $('#k-hal').textContent = 'Ke halaman ' + this.value; });
   $('#k-geser').addEventListener('change', function () { geser = false; var n = +this.value - 1, i = S.h.length - 1; while (i > 0 && awalBab(i) > n) i--; var p = n - awalBab(i); if (i === S.i) B.ke(p); else { suara.henti(); buka(i, { hal: p, diam: true }); } });
@@ -197,9 +197,9 @@
       tengah: function () { bc.classList.toggle('sembunyi'); }, bunyi: function () { if (J.kertas) bunyi(); if (bc.classList.contains('hp')) bc.classList.add('sembunyi'); }, bukaSampul: function () { bukaSampul(); }
     });
     S.hl = {}; B.aktif = modeBuku(); bc.dataset.mode = B.aktif ? 'buku' : 'gulir'; if (!B.aktif) return; lebar();
-    var g; if (K) { g = el('img', { src: '/buku/sampul/' + K + '.webp', alt: 'Sampul ' + S.jd, width: 360, height: 540 }); } else g = el('div', { class: 'polos' }, [el('b', { teks: S.jd }), el('span', { teks: S.pn })]); B.pasangSampul(g); S.t0 = performance.now();
+    var g; S.sp = Promise.resolve(); if (K) { g = el('img', { src: '/buku/sampul/' + K + '.webp' + (S.sv ? '?v=' + S.sv : ''), alt: 'Sampul ' + S.jd, width: 360, height: 540 }); S.sp = Promise.race([g.decode ? g.decode().catch(function () { /* sampulnya tidak ada */ }) : Promise.resolve(), new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { S.t0 = performance.now(); }); } else g = el('div', { class: 'polos' }, [el('b', { teks: S.jd }), el('span', { teks: S.pn })]); B.pasangSampul(g); S.t0 = performance.now();
   }
-  function bukaSampul() { if (!B.aktif || !B.spl || S.sibuk) return; var s = Math.max(0, 650 - (performance.now() - S.t0)); return new Promise(function (r) { setTimeout(r, s); }).then(function () { if (bc.classList.contains('hp')) bc.classList.add('sembunyi'); return B.lepasSampul(); }).then(function () { pindah(); petunjuk(); }); }
+  function bukaSampul() { if (!B.aktif || !B.spl || S.sibuk) return; return S.sp.then(function () { return new Promise(function (r) { setTimeout(r, Math.max(0, 650 - (performance.now() - S.t0))); }); }).then(function () { if (bc.classList.contains('hp')) bc.classList.add('sembunyi'); return B.lepasSampul(); }).then(function () { pindah(); petunjuk(); }); }
   function petunjuk() {
     if (J.tahu) return; J.tahu = 1; terap(); var jr = matchMedia('(pointer:coarse)').matches;
     U.roti(jr ? 'Geser untuk membalik. Ketuk tengah halaman untuk menu.' : 'Tarik tepi halamannya untuk membalik, atau pakai tombol panah.');
@@ -218,7 +218,8 @@
     delete teks.dataset.hj;
     if (DT.gb) { var l = blok(); DT.gb.g.forEach(function (g) { if (g.f !== u) return; var n = l[g.p], f = fig(g); if (n && n.localName === 'tr') n = n.closest('table'); if (n && /^(li|dd)$/.test(n.localName)) n = n.parentNode; if (n) n.insertAdjacentElement('afterend', f); else teks.appendChild(f); f._asal = f.previousElementSibling; }); }
     if (B.aktif) {
-      var p = $$('p', teks).filter(function (x) { return x.textContent.trim() && !x.closest('header,hgroup,blockquote,figure,table,[data-t~="z3998:poem"],[data-t~="z3998:verse"],[data-t~=epigraph],.poem,.gb'); })[0]; if (p && p.textContent.trim().length > 90 && !S.s.ws) p.classList.add('awal-bab');
+      var p = $$('p', teks).filter(function (x) { return x.textContent.trim() && !x.closest('header,hgroup,blockquote,figure,table,[data-t~="z3998:poem"],[data-t~="z3998:verse"],[data-t~=epigraph],.poem,.gb'); })[0], kata = p ? p.textContent.trim() : ''; if (kata.length > 90 && (!S.s.ws || (S.jenis === 'S' && /^[A-Z"“]/.test(kata) && !p.closest('center,div[style*=center]')))) p.classList.add('awal-bab');
+      if (S.s.ws && S.h.length > 1 && !$('h1,h2,h3,h4', teks)) teks.insertBefore(el('header', { class: 'jdb' }, [el('b', { teks: judulDi(u) })]), teks.firstChild);
       if (S.i === S.a) { var am = U.aman, hj = el('div', { class: 'hj', translate: 'no' }), dp = DT.gb && DT.gb.d; hj.appendChild(el('section', { class: 'kr' }, [dp ? fig(dp, 'dpn') : el('div', { class: 'lidah', html: (DT.r ? '<p class="r">' + am(DT.r) + '</p>' : '') + (DT.k ? '<p>' + am(DT.k) + '</p>' : '') })]));
         hj.appendChild(el('section', { class: 'kn', html: '<h1>' + am(S.jd) + '</h1>' + (DT.j && DT.j !== S.jd ? '<p class="asli" lang="en">' + am(DT.j) + '</p>' : '') + '<p class="ol">' + am(S.pn) + '</p>' + (DT.gb ? '<p class="gm">dengan gambar ' + am(DT.gb.o) + '</p>' : '') + '<p class="pnb">Toko Buku Gratis<br>urusanku.id</p>' })); teks.insertBefore(hj, teks.firstChild); }
     }
@@ -264,20 +265,32 @@
       B.aktif ? null : pil('Lebar teks', 'lb', [[34, 'Sempit'], [42, 'Sedang'], [54, 'Lebar']], J.lebar || 42, function (v) { J.lebar = +v; })].filter(Boolean));
   });
 
-  /* ---------- terjemahan ---------- */
-  var mesin = null, antre = [], kerja = false, amat = null;
+  /* ---------- terjemahan: penerjemah bawaan peramban, bekerja di perangkat pembaca ---------- */
+  var mesin = null, tugas = 0; // J.bahasa: '' asli, 'id' halamannya berbahasa Indonesia, 'dua' terjemahan di bawah tiap paragraf
   function adaMesin() { return 'Translator' in w; }
-  $('#b-terjemah').addEventListener('click', function () {
-    if (!S) return; var tb = this;
-    if (S.s.ws) { if (S.lama) { S.ejaan = !S.ejaan; J.ejaan = S.ejaan; terap(); tb.setAttribute('aria-pressed', String(S.ejaan)); simpanPos(); var x = rakAmbil(); buka(S.i, { p: x && x.p, diam: true }); U.roti(S.ejaan ? 'Teksnya memakai ejaan sekarang.' : 'Kembali ke ejaan aslinya.'); } else U.roti('Buku ini sudah berbahasa Indonesia.'); return; }
-    if (S.tj) { S.tj = false; tb.setAttribute('aria-pressed', 'false'); $$('.tj', teks).forEach(function (n) { n.remove(); }); $$('[data-tj]', teks).forEach(function (n) { delete n.dataset.tj; }); tataUlang(); if (amat) amat.disconnect(); antre = []; return; }
+  function pilihBahasa(v, tb) {
+    if (!v) { J.bahasa = ''; terap(); tugas++; if (S.tj) { S.tj = ''; siap = {}; ulangBab(); } tandaBahasa(); return; }
     if (!adaMesin()) { caraTerjemah(tb); return; }
+    if (mesin) { nyala(v); return; }
     Promise.race([w.Translator.availability({ sourceLanguage: 'en', targetLanguage: 'id' }), new Promise(function (r) { setTimeout(function () { r('unavailable'); }, 3500); })]).then(function (a) {
       if (a === 'unavailable') { caraTerjemah(tb); return; }
-      var mj = el('i'), ket = el('p', { class: 'bantu', teks: 'Menyiapkan penerjemah.' });
-      if (a !== 'available') bukaPanel(null, [el('h2', { teks: 'Menyiapkan penerjemah' }), el('p', { teks: 'Chrome mengunduh paket bahasa Indonesia sekali saja. Setelah itu terjemahannya bekerja di perangkatmu, tanpa mengirim teks ke mana pun.' }), el('div', { class: 'maju' }, [mj]), ket, el('button', { type: 'button', class: 'tx-tb', teks: 'Pakai cara lain', onclick: function () { tutupPanel(); caraTerjemah(tb); } })]);
-      return w.Translator.create({ sourceLanguage: 'en', targetLanguage: 'id', monitor: function (m) { m.addEventListener('downloadprogress', function (e) { mj.style.width = Math.round(e.loaded * 100) + '%'; ket.textContent = Math.round(e.loaded * 100) + '% terunduh.'; }); } }).then(function (t) { mesin = t; S.tj = true; tb.setAttribute('aria-pressed', 'true'); tutupPanel(); terjemahBab(); U.hitung('buku terjemah'); });
+      var mj = el('i'), ket = el('p', { class: 'bantu', role: 'status', teks: 'Menyiapkan penerjemah.' });
+      if (a !== 'available') bukaPanel(null, [el('h2', { teks: 'Menyiapkan penerjemah' }), el('p', { teks: 'Peramban mengunduh paket bahasa Indonesia sekali saja. Setelah itu terjemahannya bekerja di perangkatmu, tanpa mengirim teks ke mana pun.' }), el('div', { class: 'maju' }, [mj]), ket, el('button', { type: 'button', class: 'tx-tb', teks: 'Pakai cara lain', onclick: function () { tutupPanel(); caraTerjemah(tb); } })]);
+      return buatMesin(function (f) { mj.style.width = Math.round(f * 100) + '%'; ket.textContent = Math.round(f * 100) + '% terunduh.'; }).then(function () { tutupPanel(); nyala(v); });
     }).catch(function () { caraTerjemah(tb); });
+  }
+  function buatMesin(maju) { return w.Translator.create({ sourceLanguage: 'en', targetLanguage: 'id', monitor: function (m) { if (maju) m.addEventListener('downloadprogress', function (e) { maju(e.loaded); }); } }).then(function (t) { mesin = t; }); }
+  /* pilihan yang diingat: menyala sendiri kalau paket bahasanya sudah ada di perangkat */
+  function bahasaAwal() { if (!J.bahasa || S.s.ws || !adaMesin()) return Promise.resolve(); return Promise.race([w.Translator.availability({ sourceLanguage: 'en', targetLanguage: 'id' }).then(function (a) { return a === 'available' ? buatMesin().then(function () { S.tj = J.bahasa; }) : null; }), new Promise(function (r) { setTimeout(r, 5000); })]).catch(function () { /* tetap bahasa aslinya */ }).then(tandaBahasa); }
+  function nyala(v) { var dulu = S.tj; J.bahasa = v; terap(); S.tj = v; siap = {}; tandaBahasa(); if (dulu) ulangBab(); else { simpanPos(); terjemahBab(); } U.hitung('buku terjemah'); }
+  function ulangBab() { simpanPos(); var x = rakAmbil(); suara.henti(); buka(S.i, { p: x && x.p, diam: true }); }
+  function tandaBahasa() { var tb = $('#b-terjemah'); if (S.s.ws) return; $('span', tb).textContent = S.tj === 'id' ? 'Indonesia' : S.tj ? 'Dua bahasa' : 'Terjemahkan'; tb.setAttribute('aria-pressed', String(!!S.tj)); if (S.tj === 'id') teks.lang = 'id'; }
+  $('#b-terjemah').addEventListener('click', function () {
+    if (!S) return; var tb = this;
+    if (S.s.ws) { if (S.lama) { S.ejaan = !S.ejaan; J.ejaan = S.ejaan; terap(); tb.setAttribute('aria-pressed', String(S.ejaan)); simpanPos(); var x = rakAmbil(); siap = {}; buka(S.i, { p: x && x.p, diam: true }); U.roti(S.ejaan ? 'Teksnya memakai ejaan sekarang.' : 'Kembali ke ejaan aslinya.'); } else U.roti('Buku ini sudah berbahasa Indonesia.'); return; }
+    if (!adaMesin()) { caraTerjemah(tb); return; }
+    var ps = el('fieldset', { class: 'bhs' }, [el('legend', { teks: 'Bahasa buku' }), el('div', { class: 'pil' }, [['', 'Inggris'], ['id', 'Indonesia'], ['dua', 'Dua bahasa']].map(function (o) { var i = el('input', { type: 'radio', name: 'bb', value: o[0] }); i.checked = (S.tj || '') === o[0]; i.addEventListener('change', function () { tutupPanel(); pilihBahasa(o[0], tb); }); return el('label', {}, [i, el('span', { teks: o[1] })]); }))]);
+    bukaPanel(tb, [el('h2', { teks: 'Bahasa buku' }), ps, el('p', { class: 'bantu', teks: 'Pilihanmu diingat, jadi buku berikutnya langsung ikut. Terjemahannya dibuat mesin, kadang kaku.' })]);
   });
   function caraTerjemah(tb) {
     akar.lang = 'en'; // supaya peramban menawarkan terjemahan untuk isi bukunya
@@ -285,27 +298,40 @@
     var l = ip ? ['Ketuk tombol <b>aA</b> atau ikon halaman di sebelah kotak alamat Safari.', 'Pilih <b>Terjemahkan ke bahasa Indonesia</b>. Kalau belum ada, tambahkan bahasa Indonesia di Pengaturan, Umum, Bahasa dan Wilayah.', 'Seluruh bab berubah ke bahasa Indonesia.'] : hp ? ['Ketuk titik tiga di pojok kanan atas Chrome.', 'Pilih <b>Terjemahkan</b>.', 'Pilih <b>Indonesia</b> di bilah yang muncul. Seluruh bab langsung berubah.'] : ['Klik kanan di halaman ini.', 'Pilih <b>Terjemahkan ke Indonesia</b>. Menu ini ada di Chrome dan Edge.', 'Seluruh bab berubah ke bahasa Indonesia.'];
     bukaPanel(tb, [el('h2', { teks: 'Baca dalam bahasa Indonesia' }), el('ol', { class: 'lgk', html: l.map(function (x) { return '<li>' + x + '</li>'; }).join('') }), el('p', { class: 'bantu', teks: 'Terjemahannya dibuat mesin, jadi kadang kaku. Kalau pindah bab, peramban biasanya meneruskan terjemahannya sendiri.' })]);
   }
+  function bahan(r) { return $$(BLOK, r).filter(function (n) { return n.localName !== 'tr' && n.localName !== 'figure' && !n._t && !n.closest('.tamat,.hj,.gb,.tj,.jdb') && !$(BLOK, n) && /[a-z]{2}/i.test(n.textContent) && !/^[IVXLC]+$/.test(n.textContent.trim()); }); }
+  function alih(n) { var b = $$(':scope>span', n), rp = function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); }, t = b.length > 1 ? b.map(rp) : [rp(n)], h = []; return (function satu(i) { return i >= t.length ? Promise.resolve(h.join('\n')) : (t[i] ? mesin.translate(t[i]) : Promise.resolve('')).then(function (x) { h.push(x); return satu(i + 1); }); })(0).then(function (t) { n._t = t; }, function () { n._t = ''; }); }
+  function pasangT(n) {
+    if (!n._t || n._p) return; n._p = 1;
+    if (S.tj === 'id') { var c = $$('.cat', n); n.textContent = n._t; if (n._t.indexOf('\n') > 0) n.style.whiteSpace = 'pre-line'; c.forEach(function (x) { n.appendChild(x); }); n.lang = 'id'; return; }
+    var li = n.localName === 'li' || n.localName === 'dd', p = el(li ? 'div' : 'p', { class: 'tj', lang: 'id', teks: n._t }); if (li) n.appendChild(p); else n.insertAdjacentElement('afterend', p);
+  }
+  function antri(l, no) { var i = 0; return (function satu() { if (i >= l.length || no !== tugas) return Promise.resolve(); return alih(l[i++]).then(satu); })(); }
+  /* bab yang belum tampil: diterjemahkan dulu sebisanya, sisanya menyusul sesudah halamannya terbuka */
+  function siapkanT(f, n) { if (!S.tj || !mesin) return f; var l = bahan(f).slice(0, n), no = tugas; return Promise.race([antri(l, no), new Promise(function (r) { setTimeout(r, 9000); })]).then(function () { l.forEach(pasangT); return f; }); }
   function terjemahBab() {
-    if (!mesin) return; antre = []; if (amat) amat.disconnect();
-    var l = blok().filter(function (n) { return n.localName !== 'tr' && !$(BLOK, n) && n.textContent.trim().length > 1 && !n.dataset.tj; });
-    if (B.aktif) { antre = l.filter(function (n) { var p = B.halDari({ n: n }); return p >= B.hal && p < B.hal + (B.dua ? 6 : 4); }); lari(); return; }
-    amat = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { amat.unobserve(x.target); antre.push(x.target); } }); lari(); }, { rootMargin: '300px 0px 900px' });
-    l.forEach(function (n) { amat.observe(n); });
+    if (!mesin || !S.tj) return; var no = ++tugas, bab = kunci; tandaBahasa(); if (!B.aktif) { gulirT(no); return; }
+    (function lanjut() {
+      if (no !== tugas || bab !== kunci || !S.tj) return; var l = bahan(teks); if (!l.length) return;
+      var h = l.map(function (n) { return B.halDari({ n: n }); }), dkt = l.filter(function (n, i) { return h[i] >= B.hal - 1 && h[i] < B.hal + (B.dua ? 4 : 3); }), kel = dkt.length ? dkt : l.filter(function (n, i) { return h[i] >= B.hal; }).slice(0, 24); if (!kel.length) kel = l.slice(0, 24);
+      antri(kel, no).then(function () { return tenangDulu(); }).then(function () { if (no !== tugas || bab !== kunci) return; var j = blokAtas(); kel.forEach(pasangT); B.tata(j); S.jk = j; setTimeout(lanjut, 20); });
+    })();
   }
-  function lari() {
-    if (kerja || !antre.length || !mesin) return; kerja = true; var n = antre.shift(), no = kunci;
-    mesin.translate(n.textContent.replace(/\s+/g, ' ').trim()).then(function (t) { if (S.tj && no === kunci && n.isConnected && !n.dataset.tj) { n.dataset.tj = 1; var p = el(n.localName === 'li' || n.localName === 'dd' ? 'div' : 'p', { class: 'tj', lang: 'id', teks: t }); if (n.localName === 'li' || n.localName === 'dd') n.appendChild(p); else n.insertAdjacentElement('afterend', p); if (B.aktif && !antre.length) tataUlang(true); } }).catch(function () { /* lewati paragraf ini */ }).then(function () { kerja = false; lari(); });
-  }
+  function blokAtas() { var l = blok(); if (B.hal < (+teks.dataset.hj || 0)) return { hal: B.hal }; for (var i = 0; i < l.length; i++) { var r = B.halDari({ n: l[i] }); if (r >= B.hal) return r === B.hal || !i ? { n: l[i] } : { n: l[i - 1] }; } return { hal: B.hal }; }
+  function tenangDulu() { return new Promise(function (ya) { (function cek() { if (!bk.classList.contains('gerak') && !S.sibuk) ya(); else setTimeout(cek, 120); })(); }); }
+  function gulirT(no) { var l = bahan(teks); l.sort(function (a, b) { var x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); return (x.bottom < 0) - (y.bottom < 0); }); var i = 0; (function satu() { if (i >= l.length || no !== tugas) return; var n = l[i++]; alih(n).then(function () { if (no === tugas && n.isConnected) { var t0 = n.getBoundingClientRect().bottom < 0 ? akar.scrollHeight : 0; pasangT(n); if (t0) scrollBy(0, akar.scrollHeight - t0); } satu(); }); })(); }
+  /* terjemahan lewat menu peramban mengubah teksnya langsung: hitung ulang halamannya */
+  new MutationObserver(function () { if (B && B.aktif && /translated-/.test(akar.className)) tataUlang(); }).observe(teks, { childList: true, subtree: true });
 
   /* ---------- dibacakan ---------- */
+  function bs() { return S.tj === 'id' ? 'id' : S.bhs; }
   var suara = (function () {
     var o = {}, sy = w.speechSynthesis, l = [], i = 0, jalan = false, bar = null, laju = J.laju || 1, no = 0, suaraku = J.suara || '';
     function pecah(t) { var k = t.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]*["”’)]*\s*/g) || [t], r = [], b = ''; k.forEach(function (x) { if ((b + x).length > 190 && b) { r.push(b); b = ''; } b += x; while (b.length > 230) { var p = b.lastIndexOf(' ', 190); r.push(b.slice(0, p)); b = b.slice(p); } }); if (b.trim()) r.push(b); return r; }
-    function daftar() { return sy.getVoices().filter(function (v) { return v.lang.slice(0, 2).toLowerCase() === S.bhs || (S.bhs === 'id' && v.lang.slice(0, 2) === 'in'); }); }
+    function daftar() { return sy.getVoices().filter(function (v) { return v.lang.slice(0, 2).toLowerCase() === bs() || (bs() === 'id' && v.lang.slice(0, 2) === 'in'); }); }
     function ucap() {
       if (!jalan) return; if (i >= l.length) { if (S.i < S.h.length - 1) buka(S.i + 1, { suara: true }); else o.henti(); return; }
       $$('.kini', teks).forEach(function (n) { n.classList.remove('kini'); }); var n = l[i], k = pecah(n.textContent), a = 0, me = ++no, r = n.getBoundingClientRect(); n.classList.add('kini'); if (B.aktif) { var hp = B.halDari({ n: n }); if (!B.terlihat(hp)) B.ke(hp); } else if (r.top < atasPx() || r.bottom > innerHeight - 110) scrollTo({ top: r.top + scrollY - atasPx() - 60, behavior: 'smooth' });
-      (function satu() { if (me !== no || !jalan) return; if (a >= k.length) { i++; ucap(); return; } var u = new SpeechSynthesisUtterance(k[a++]), v = daftar().filter(function (x) { return x.voiceURI === suaraku; })[0] || daftar()[0]; u.lang = S.bhs === 'id' ? 'id-ID' : 'en-GB'; if (v) { u.voice = v; u.lang = v.lang; } u.rate = laju; u.onend = satu; u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled') satu(); }; sy.speak(u); })();
+      (function satu() { if (me !== no || !jalan) return; if (a >= k.length) { i++; ucap(); return; } var u = new SpeechSynthesisUtterance(k[a++]), v = daftar().filter(function (x) { return x.voiceURI === suaraku; })[0] || daftar()[0]; u.lang = bs() === 'id' ? 'id-ID' : 'en-GB'; if (v) { u.voice = v; u.lang = v.lang; } u.rate = laju; u.onend = satu; u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled') satu(); }; sy.speak(u); })();
     }
     function gbr() { if (bar) $('.jln', bar).innerHTML = jalan ? IK.pause : IK.play; $('#b-suara').setAttribute('aria-pressed', String(!!bar)); }
     function lompat(n) { i = Math.max(0, Math.min(l.length - 1, i + n)); no++; sy.cancel(); jalan = true; gbr(); setTimeout(ucap, 60); }
@@ -318,7 +344,7 @@
         d.body.appendChild(bar);
       }
       jalan = true; gbr(); sy.cancel(); setTimeout(ucap, 80);
-      if (!daftar().length) setTimeout(function () { if (!daftar().length) U.roti(S.bhs === 'id' ? 'Suara bahasa Indonesia belum terpasang di perangkat ini.' : 'Suara bahasa Inggris belum terpasang di perangkat ini.'); }, 900);
+      if (!daftar().length) setTimeout(function () { if (!daftar().length) U.roti(bs() === 'id' ? 'Suara bahasa Indonesia belum terpasang di perangkat ini.' : 'Suara bahasa Inggris belum terpasang di perangkat ini.'); }, 900);
     };
     o.henti = function (tetap) { no++; jalan = false; if (sy) sy.cancel(); $$('.kini', teks).forEach(function (n) { n.classList.remove('kini'); }); if (!tetap && bar) { bar.remove(); bar = null; } gbr(); };
     o.ada = function () { return !!bar; };
@@ -379,11 +405,11 @@
   /* ---------- mulai ---------- */
   function mulai(x) {
     var se = x[0].slice(0, 3) !== 'ws:', s = se ? SE(x[0]) : WSrc(x[0].slice(3), x[3]);
-    S = { s: s, jd: x[1], pn: x[2], bhs: s.bhs, lama: !!x[4], ejaan: !!x[4] && J.ejaan !== false, i: 0, sibuk: true };
+    S = { s: s, jd: x[1], pn: x[2], bhs: s.bhs, sv: x[5], jenis: x[3], lama: !!x[4], ejaan: !!x[4] && J.ejaan !== false, i: 0, sibuk: true };
     $('#bc-buku').textContent = x[1]; $('#bc-balik').href = K ? '/buku/' + K + '/' : '/buku/cari/';
     if (!se) { var tb = $('#b-terjemah'); if (S.lama) { $('span', tb).textContent = 'Ejaan sekarang'; tb.title = 'Ejaan sekarang'; tb.setAttribute('aria-label', 'Ejaan sekarang'); tb.setAttribute('aria-pressed', String(S.ejaan)); } else tb.hidden = true; }
     pasangBuku(); var data = K ? ambil('/buku/data/' + K + '.json').then(function (r) { return r.json(); }).catch(function () { return {}; }) : Promise.resolve({});
-    return Promise.all([s.isi(), data, s.gaya()]).then(function (r) { DT = r[1]; if (DT.w) bk.style.setProperty('--papan', DT.w); return r[0]; }).then(function (l) {
+    return Promise.all([s.isi(), data, s.gaya()]).then(function (r) { return bahasaAwal().then(function () { return r; }); }).then(function (r) { DT = r[1]; if (DT.w) bk.style.setProperty('--papan', DT.w); return r[0]; }).then(function (l) {
       if (!l.length) throw new Error('kosong'); if (S.ejaan) l.forEach(function (y) { y.j = ejaan(y.j); }); S.l = l; S.h = l.map(function (y) { return y.u.split('#')[0]; }).filter(function (y, i, a) { return a.indexOf(y) === i; });
       var h = (q.get('h') || '').split('#'), p = rakAmbil(), i = S.h.indexOf(h[0]);
       var a = 0; if (se) while (a < S.h.length - 1 && /^(dedication|epigraph|preface|foreword|introduction|note|acknowledg|advertisement|part-|book-1\.|frontispiece)/.test(S.h[a]) && a < 6) a++; S.a = se && /^(dedication|epigraph|part-|book-1\.|frontispiece)/.test(S.h[0]) ? a : 0;

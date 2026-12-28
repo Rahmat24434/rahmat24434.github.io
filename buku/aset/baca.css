@@ -70,7 +70,10 @@
 
 /* ---------- mode buku ---------- */
 :root{--kertas:#fffdf6;--tinta-b:#1d1b16;--samar:#6d675a;--meja:#0d5341;--meja2:#062c22;--lipat:28 20 8}
-@media (prefers-color-scheme:dark){:root:not([data-tema]){--kertas:#19221e;--tinta-b:#dbe5df;--samar:#9fb0a7;--meja:#0c2f26;--meja2:#041510;--lipat:0 0 0}}
+/* perangkat bertema gelap: mejanya gelap, kertasnya tetap kertas (yang mau halaman gelap memilih tema Gelap) */
+@media (prefers-color-scheme:dark){:root:not([data-tema]){--kertas:#ebe2cd;--tinta-b:#2a2319;--samar:#685b46;--meja:#0c2f26;--meja2:#041510;--lipat:44 30 10}
+:root:not([data-tema]) .bc[data-mode=buku] .bk{--tinta:#2a2319;--redup:#685b46;--tautan:#0b5a44;--muka2:#dccfb3;--garis:#cbbd9c;--utama:#0b5a44;color:var(--tinta-b)}
+:root:not([data-tema]) .bc[data-mode=buku] .bacaan-b img[data-hitam]{filter:none}}
 :root[data-tema=krem]{--kertas:#faf0d9;--tinta-b:#35291a;--samar:#75654a;--meja:#6b5335;--meja2:#33261a}
 :root[data-tema=gelap]{--kertas:#19221e;--tinta-b:#dbe5df;--samar:#9fb0a7;--meja:#0c2f26;--meja2:#041510;--lipat:0 0 0}
 .bc[data-mode=gulir] :is(#meja,#bk,#bk-isi){display:contents}.bc[data-mode=gulir] :is(.bk-papan,.bk-tepi,.bk-lbr,.bk-kk,.bk-balik,.bk-pn,.bk-kaki){display:none}
@@ -132,10 +135,11 @@
 .hj .kr{justify-content:center}.bk:not(.dua) .hj .kr{display:none}
 .hj .lidah{padding:0 6%;font-size:1.02em}.hj .lidah p{color:var(--samar)}.hj .lidah .r{font-size:1.16em;line-height:1.55;color:var(--tinta-b);margin-bottom:1.1em;text-wrap:balance}
 .bacaan-b .hj h1{margin:14% 0 .5em;font-size:min(2.1em,calc(var(--iw)/9));line-height:1.18;text-wrap:balance;padding:0!important}.hj .asli{font-style:italic;color:var(--samar)}.hj .ol{margin-top:1.8em!important;font-size:1.15em}.hj .gm{color:var(--samar);margin-top:.4em!important}.hj .pnb{margin-top:auto!important;color:var(--samar);font-size:.88em}
-.bacaan-b figure.gb{margin:0 0 var(--lh,1.6em);cursor:zoom-in;break-inside:avoid;line-height:1.4}.bacaan-b .gb img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;background:#fffdf6;border-radius:1px}.bacaan-b .gb figcaption{font-size:.86em;font-style:italic;padding-top:.5em;line-height:1.4;text-wrap:balance}
+.bacaan-b figure.gb{margin:0 0 var(--lh,1.6em);cursor:zoom-in;break-inside:avoid;line-height:1.4}.bacaan-b .gb img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;border-radius:1px}[data-mode=buku] .bacaan-b .gb{background:linear-gradient(var(--kertas),var(--kertas)) 50% 0/min(100%,calc(var(--ih)*.62*var(--r))) 100% no-repeat}[data-mode=buku] .bacaan-b .gb.tegak{background-size:min(100%,calc(var(--ih)*.8*var(--r))) 100%}[data-mode=buku] .bacaan-b .gb img{mix-blend-mode:multiply}:root[data-tema=gelap] .bacaan-b .gb img{mix-blend-mode:normal;filter:brightness(.88)}.bacaan-b .gb figcaption{font-size:.86em;font-style:italic;padding-top:.5em;line-height:1.4;text-wrap:balance}
 [data-mode=buku] .bacaan-b .gb{padding-top:calc(var(--lh)*.5)}[data-mode=buku] .bacaan-b .gb img{width:min(100%,calc(var(--ih)*.62*var(--r)));aspect-ratio:var(--r)}[data-mode=buku] .bacaan-b .gb.tegak img{width:min(100%,calc(var(--ih)*.8*var(--r)))}[data-mode=buku] .hj .gb.dpn{padding:0;margin:0}
 .bc[data-mode=gulir] .gb img{max-height:88vh}
 .gb-besar{border:0;padding:0;background:none;max-width:96vw;max-height:96dvh;color:#fff;text-align:center;overflow:visible}.gb-besar::backdrop{background:rgb(3 16 12/.9)}.gb-besar img{max-width:94vw;max-height:80dvh;background:#fffdf6;display:block;margin:0 auto}.gb-besar p{margin:12px auto 0;max-width:60ch}.gb-besar button{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#10201b;display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.bk,.bk-spl,.bc.hp .bc-atas,.bc.hp .bk-kaki{transition:none!important}}
 @media print{.bk,.bk-isi,.meja{display:contents}.bc[data-mode=buku] .bacaan-b{position:static;height:auto;width:auto;columns:auto;transform:none!important}.bk :is(i,.bk-kk,.bk-balik),.bk-pn,.bk-kaki{display:none!important}.bc[data-mode=buku]{height:auto;overflow:visible;display:block}}
 body>.roti{width:max-content}
+.jdb{padding:calc(var(--lh,1.75em)*2) 0 calc(var(--lh,1.75em)*1.2);text-align:center;break-after:avoid}.bacaan-b .jdb b{font:700 1.35em/1.3 var(--kf);font-variant:normal}
