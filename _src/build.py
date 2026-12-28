@@ -1130,7 +1130,8 @@ def halaman_404(v):
 PENDEK = {
     'desain': ('/alatku/desainku.html', 'Desainku: Desain Grafis Online Gratis, Tanpa Watermark', 'Presentasi, poster, undangan, feed, dokumen, dan papan tulis. Tinggal ganti tulisan dan foto, lalu simpan.', 'og-desain.jpg', 'ikon-desainku.svg'),
     'kirim': ('/alatku/kirim-file.html', 'Kirim File HP ke Laptop Tanpa Kabel', 'Pindai QR atau masukkan kode, lalu kirim foto, video, dan dokumen langsung antarperangkat.', 'og.png', 'favicon.svg'),
-    'ikut': ('/alatku/kuis-langsung.html#ikut', 'Ikut Kuis: Masukkan Kode di Layar', 'Masukkan kode yang tampil di layar depan, tulis namamu, lalu jawab dari HP.', 'og.png', 'favicon.svg'),
+    'ikut': ('/alatku/kuis-langsung.html#ikut', 'Ikut Kuis atau Polling: Masukkan Kode di Layar', 'Masukkan kode yang tampil di layar depan, tulis namamu, lalu jawab dari HP.', 'og.png', 'favicon.svg'),
+    'koding': ('/alatku/belajar-koding.html', 'Belajar Koding untuk Anak', 'Susun blok perintah dan bantu Kobi sampai ke tujuan. 48 tantangan, langsung di browser.', 'og.png', 'favicon.svg'),
     'lab': ('/alatku/simulasi-ipa.html', 'Lab IPA Virtual', 'Praktikum fisika dan kimia langsung di browser HP atau laptop.', 'og.png', 'favicon.svg'),
     'langit': ('/alatku/peta-bintang.html', 'Peta Bintang Malam Ini', 'Arahkan HP ke langit untuk mengenali rasi, planet, dan Bulan.', 'og.png', 'favicon.svg'),
     'dengar': ('/alatku/buku-audio.html', 'Buku Audio Gratis', 'Dengarkan ribuan buku klasik dan dongeng.', 'og.png', 'favicon.svg'),
