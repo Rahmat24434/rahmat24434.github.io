@@ -1,0 +1,377 @@
+nama: Scala
+singkat: Sc
+tahun: 2004
+oleh: Martin Odersky, EPFL Swiss
+berkas: Main.scala
+situs: https://www.scala-lang.org/
+dok: https://docs.scala-lang.org/scala3/book/introduction.html
+sulit: 4
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Menggabungkan gaya objek dan fungsional di atas mesin Java.
+pakai: Pengolahan data besar|Server|Sistem keuangan
+terkenal: Apache Spark, mesin pengolah data besar, ditulis dengan Scala.
+@@ tentang
+Scala berjalan di mesin yang sama dengan Java, jadi semua pustaka Java bisa dipakai. Bedanya, Scala menyatukan dua gaya: objek dan kelas seperti Java, ditambah fungsi dan data tak berubah seperti Haskell.
+
+Versi 3 merapikan penulisannya. Kurung kurawal tidak lagi wajib, kelompok perintah cukup dibedakan dengan jorokan seperti Python. Semua contoh di sini memakai Scala 3.
+@@ pasang
+Pasang lewat Coursier seperti dijelaskan di scala-lang.org/download.
+Ketik `scala --version` untuk memastikan.
+Simpan sebagai `Main.scala`, lalu jalankan dengan `scala run Main.scala`.
+@@ salah
+Mengubah val: `val` tidak bisa diisi ulang. Pakai `var` kalau memang berubah.
+Bingung List dan Array: `List` tidak bisa diubah. Menambah isi menghasilkan daftar baru.
+Lupa s di depan kutip: Sisipan `$nama` hanya diganti kalau teksnya diawali huruf `s`.
+Memakai null: Gunakan `Option`, yaitu `Some(nilai)` atau `None`.
+@@ halo
+`@main` menandai fungsi yang dijalankan pertama kali. Namanya bebas. `println()` menampilkan lalu pindah baris.
+== contoh
+@main def utama(): Unit =
+  // Baris ini komentar, tidak dijalankan
+  println("Halo, dunia!")
+  println("Ini program Scala pertamaku.")
+== jawab
+@main def utama(): Unit =
+  println("Selamat datang!")
+  println("Aku belajar Scala.")
+@@ variabel
+`val` untuk nilai tetap, `var` untuk yang berubah. Orang Scala hampir selalu memakai `val`. Teks yang diawali huruf `s` boleh berisi `$nama`.
+== contoh
+@main def utama(): Unit =
+  val nama = "Budi"
+  var umur = 15
+  val tinggi: Double = 162.5
+  val pelajar = true
+
+  println(s"Nama: $nama")
+  println(s"Umur: $umur")
+  println(s"Tinggi: $tinggi")
+  println(s"Pelajar: $pelajar")
+== jawab
+@main def utama(): Unit =
+  val barang = "Buku tulis"
+  val harga = 4500
+  println(s"$barang harganya $harga rupiah")
+@@ hitung
+Membagi dua `Int` membuang pecahannya. Ubah dulu dengan `.toDouble`. Hitungan di dalam teks ditulis `${a + b}`.
+== contoh
+@main def utama(): Unit =
+  val a = 17
+  val b = 5
+  println(s"$a + $b = ${a + b}")
+  println(s"$a - $b = ${a - b}")
+  println(s"$a x $b = ${a * b}")
+  println(s"$a : $b = ${a / b} sisa ${a % b}")
+  println(s"Pecahan: ${a.toDouble / b}")
+== jawab
+@main def utama(): Unit =
+  val menit = 250
+  println(s"${menit / 60} jam ${menit % 60} menit")
+@@ teks
+Teks punya semua metode milik Java ditambah metode daftar: `take(4)`, `drop(2)`, `reverse`, `filter(_.isDigit)`.
+== contoh
+@main def utama(): Unit =
+  val nama = "Siti Aminah"
+  println("Halo, " + nama + "!")
+  println(s"Panjang: ${nama.length}")
+  println(nama.toUpperCase)
+  println(nama.take(4))
+== jawab
+@main def utama(): Unit =
+  val kata = "Kalimantan"
+  println(kata.length)
+  println(kata.take(3).toUpperCase)
+@@ masukan
+Fungsi pembaca ada di `scala.io.StdIn`. `readLine()` membaca sebaris teks, `readInt()` langsung menjadi bilangan bulat.
+== contoh
+import scala.io.StdIn.{readInt, readLine}
+
+@main def utama(): Unit =
+  val nama = readLine()
+  val lahir = readInt()
+  println(s"Halo, $nama!")
+  println(s"Tahun 2027 umurmu ${2027 - lahir}.")
+== jawab
+import scala.io.StdIn.{readInt, readLine}
+
+@main def utama(): Unit =
+  val nama = readLine()
+  val umur = readInt()
+  println(s"$nama tahun depan berumur ${umur + 1} tahun")
+@@ jika
+`if ... then ... else` menghasilkan nilai, jadi bisa langsung disimpan. Tidak ada bentuk `syarat ? a : b`.
+== contoh
+@main def utama(): Unit =
+  val nilai = 78
+
+  if nilai >= 70 then println("Lulus")
+  else println("Belum lulus")
+
+  val predikat =
+    if nilai >= 85 then "A"
+    else if nilai >= 75 then "B"
+    else "C"
+  println(s"Predikat $predikat")
+== jawab
+import scala.io.StdIn.readInt
+
+@main def utama(): Unit =
+  val n = readInt()
+  println(if n % 2 == 0 then "Genap" else "Ganjil")
+@@ pilihan
+`match` menghasilkan nilai. Beberapa kemungkinan digabung dengan `|`, dan garis bawah menangkap sisanya. Polanya boleh disertai syarat, misalnya `case n if n > 10`.
+== contoh
+@main def utama(): Unit =
+  val hari = 3
+  val nama = hari match
+    case 1 => "Senin"
+    case 2 => "Selasa"
+    case 3 => "Rabu"
+    case _ => "hari lain"
+  println(s"Hari ke-$hari: $nama")
+
+  hari match
+    case 6 | 7 => println("Libur")
+    case _     => println("Masuk sekolah")
+== jawab
+import scala.io.StdIn.readInt
+
+@main def utama(): Unit =
+  println(readInt() match
+    case 2              => 28
+    case 4 | 6 | 9 | 11 => 30
+    case _              => 31
+  )
+@@ ulang
+`1 to 5` menyertakan angka terakhir, `1 until 5` tidak. Langkahnya ditulis dengan `by`. Mengalikan teks juga boleh: `"*" * 3`.
+== contoh
+@main def utama(): Unit =
+  for i <- 1 to 5 do print(s"$i ")
+  println()
+
+  for i <- 10 to 1 by -2 do print(s"$i ")
+  println()
+
+  for i <- 1 to 3 do println("*" * i)
+== jawab
+import scala.io.StdIn.readInt
+
+@main def utama(): Unit =
+  val n = readInt()
+  for i <- 1 to 5 do println(s"$n x $i = ${n * i}")
+@@ selama
+`while syarat do` tersedia, tetapi jarang dipakai karena memerlukan `var`. Banyak yang memilih rekursi atau pengolahan daftar.
+== contoh
+@main def utama(): Unit =
+  var tabungan = 10000
+  var minggu = 0
+
+  while tabungan < 25000 do
+    tabungan += 5000
+    minggu += 1
+    println(s"Minggu $minggu: $tabungan")
+
+  println(s"Cukup setelah $minggu minggu")
+== jawab
+import scala.io.StdIn.readInt
+
+@main def utama(): Unit =
+  println(Iterator.continually(readInt()).takeWhile(_ != 0).sum)
+@@ fungsi
+Fungsi dibuat dengan `def`. Tipe parameter wajib ditulis, tipe hasilnya boleh ditebak. Tidak perlu `return`, nilai terakhir menjadi hasilnya.
+== contoh
+def sapa(nama: String): Unit =
+  println(s"Halo, $nama!")
+
+def luas(panjang: Int, lebar: Int): Int = panjang * lebar
+
+@main def utama(): Unit =
+  sapa("Andi")
+  sapa("Dewi")
+  println(s"Luas: ${luas(6, 4)}")
+== jawab
+import scala.io.StdIn.readInt
+
+def terbesar(a: Int, b: Int): Int = if a > b then a else b
+
+@main def utama(): Unit =
+  val x = readInt()
+  val y = readInt()
+  println(terbesar(x, y))
+@@ daftar
+`List` tidak bisa diubah. `buah :+ "langsat"` menghasilkan daftar baru dengan tambahan di belakang. `zipWithIndex` memberi nomor urut mulai dari 0.
+== contoh
+@main def utama(): Unit =
+  val buah = List("apel", "jeruk", "mangga") :+ "langsat"
+
+  println(s"Banyak buah: ${buah.length}")
+  println(s"Buah pertama: ${buah.head}")
+
+  for (b, i) <- buah.zipWithIndex do println(s"${i + 1}. $b")
+== jawab
+import scala.io.StdIn.readInt
+
+@main def utama(): Unit =
+  val n = readInt()
+  val data = List.fill(n)(readInt())
+  println(data.reverse.mkString(" "))
+@@ pasangan
+`Map("beras" -> 10)` membuat pasangan yang tidak bisa diubah. Menambah atau mengganti isi dengan `+` menghasilkan map baru. `getOrElse` memberi cadangan.
+== contoh
+@main def utama(): Unit =
+  val awal = Map("beras" -> 10, "gula" -> 5)
+  val stok = awal + ("beras" -> 12) + ("kopi" -> 30)
+
+  println(s"Stok gula: ${stok("gula")}")
+  println(s"Telur ada? ${if stok.contains("telur") then "ya" else "tidak"}")
+
+  for (nama, jumlah) <- stok.toList.sorted do println(s"$nama: $jumlah")
+== jawab
+import scala.io.StdIn.readLine
+
+@main def utama(): Unit =
+  val harga = Map("beras" -> 15000, "gula" -> 17500, "telur" -> 28000)
+  println(harga.getOrElse(readLine(), "Tidak ada"))
+@@ objek
+Parameter konstruktor ditulis di baris kelas. Dengan `val` atau `var` di depannya, parameter itu sekaligus menjadi isi objek yang bisa dibaca dari luar.
+== contoh
+class Kucing(val nama: String, var umur: Int):
+  def suara(): Unit = println(s"$nama: Meong!")
+  def ulangTahun(): Unit = umur += 1
+
+@main def utama(): Unit =
+  val k = Kucing("Belang", 2)
+  println(s"${k.nama} umur ${k.umur} tahun")
+  k.suara()
+  k.ulangTahun()
+  println(s"${k.nama} umur ${k.umur} tahun")
+== jawab
+import scala.io.StdIn.{readInt, readLine}
+
+class Barang(val nama: String, harga: Int, jumlah: Int):
+  def total: Int = harga * jumlah
+
+@main def utama(): Unit =
+  val b = Barang(readLine(), readInt(), readInt())
+  println(s"${b.nama}: ${b.total}")
+@@ galat
+`toIntOption` mengembalikan `Some(bilangan)` atau `None`, tanpa melempar kesalahan. Untuk kesalahan yang dilempar, `Try` membungkusnya menjadi nilai biasa. `try` dan `catch` juga tersedia.
+== contoh
+def ubah(teks: String): String =
+  teks.toIntOption match
+    case Some(angka) => s"Hasil: ${angka * 10}"
+    case None        => s"\"$teks\" bukan bilangan"
+
+@main def utama(): Unit =
+  println(ubah("12"))
+  println(ubah("12a"))
+  println("Program tetap berjalan")
+== jawab
+import scala.io.StdIn.readInt
+
+@main def utama(): Unit =
+  val a = readInt()
+  val b = readInt()
+  try println(a / b)
+  catch case _: ArithmeticException => println("Tidak bisa dibagi nol")
+@@ nilai
+Fungsi tanpa nama ditulis `x => x * 2`, atau lebih singkat `_ * 2`. Garis bawah mewakili isi yang sedang diolah.
+== contoh
+@main def utama(): Unit =
+  val angka = List(3, 8, 5, 12, 7)
+
+  val besar = angka.filter(_ > 5)
+  val duaKali = angka.map(_ * 2)
+
+  println(s"Lebih dari 5: ${besar.mkString(" ")}")
+  println(s"Dikali dua: ${duaKali.mkString(" ")}")
+  println(s"Jumlah: ${angka.sum}")
+== jawab
+import scala.io.StdIn.readInt
+
+@main def utama(): Unit =
+  val n = readInt()
+  println((1 to n).filter(_ % 2 == 0).map(x => x * x).mkString(" "))
+@@ proyek
+Teks yang diawali huruf `f` boleh berisi pola lebar kolom: `f"$nama%-10s"` rata kiri selebar 10, `f"$harga%5d"` rata kanan selebar 5.
+
+`case class` membuat kelas data satu baris, lengkap dengan perbandingan isi.
+== contoh
+case class Barang(nama: String, jumlah: Int, harga: Int):
+  def subtotal: Int = jumlah * harga
+
+@main def utama(): Unit =
+  val keranjang = List(Barang("Beras", 2, 15000), Barang("Gula", 1, 17500), Barang("Telur", 10, 2500))
+  val garis = "-" * 30
+
+  println("WARUNG BU SARI")
+  println(garis)
+  for b <- keranjang do
+    println(f"${b.nama}%-10s${b.jumlah}%2d x ${b.harga}%5d${b.subtotal}%10d")
+  println(garis)
+
+  val total = keranjang.map(_.subtotal).sum
+  val diskon = if total >= 50000 then total / 10 else 0
+  for (judul, nilai) <- List("Total" -> total, "Diskon 10%" -> diskon, "Bayar" -> (total - diskon)) do
+    println(f"$judul%-20s$nilai%10d")
+== jawab
+import scala.io.StdIn.{readInt, readLine}
+
+@main def utama(): Unit =
+  val n = readInt()
+  var total = 0
+  for _ <- 1 to n do
+    val nama = readLine()
+    val subtotal = readInt() * readInt()
+    total += subtotal
+    println(s"$nama = $subtotal")
+  println(s"Total = $total")
+  if total >= 100000 then
+    println(s"Diskon = ${total / 10}")
+    println(s"Bayar = ${total - total / 10}")
+@@ x-pola | Pencocokan pola | Membongkar data sambil memeriksanya
+`match` bisa membuka isi `case class` sekaligus memeriksanya. `sealed trait` menyatakan bahwa semua turunannya sudah diketahui, sehingga kompilator bisa memperingatkan kalau ada yang belum ditangani.
+== contoh
+sealed trait Bentuk
+case class Lingkaran(jari: Double) extends Bentuk
+case class Persegi(sisi: Double) extends Bentuk
+case class Segitiga(alas: Double, tinggi: Double) extends Bentuk
+
+def luas(b: Bentuk): Double = b match
+  case Lingkaran(r)   => math.Pi * r * r
+  case Persegi(s)     => s * s
+  case Segitiga(a, t) => a * t / 2
+
+@main def utama(): Unit =
+  for b <- List(Lingkaran(7), Persegi(5), Segitiga(6, 4)) do
+    println(f"$b luasnya ${luas(b)}%.2f")
+== keluaran
+Lingkaran(7.0) luasnya 153.94
+Persegi(5.0) luasnya 25.00
+Segitiga(6.0,4.0) luasnya 12.00
+== soal
+Baca satu perintah: `maju 5`, `mundur 2`, atau `diam`. Pecah dengan `split(" ")`, cocokkan dengan pola `Array("maju", n)`, lalu tampilkan perpindahannya: `5`, `-2`, atau `0`.
+== petunjuk
+Isi `n` masih berupa teks, ubah dengan `n.toInt`.
+== jawab
+import scala.io.StdIn.readLine
+
+@main def utama(): Unit =
+  println(readLine().split(" ") match
+    case Array("maju", n)   => n.toInt
+    case Array("mundur", n) => -n.toInt
+    case _                  => 0
+  )
+== uji
+>>
+maju 5
+<<
+5
+>>
+mundur 2
+<<
+-2
+>>
+diam
+<<
+0

@@ -1,0 +1,77 @@
+{
+"halo": {
+"h": "0d53ff2e363a989ef07bf5ef3d2bc6688f8afd19",
+"ok": true,
+"keluar": "Halo, dunia!\nIni program COBOL pertamaku."
+},
+"variabel": {
+"h": "38df80a9233b952b48e9fbe06082d6db0f72c161",
+"ok": true,
+"keluar": "Nama: Budi\nUmur: 15\nTinggi: 162.5\nPelajar: true"
+},
+"hitung": {
+"h": "3dcc3a901fe1e88b98ad72cda7aa05075ac1a386",
+"ok": true,
+"keluar": "17 + 5 = 22\n17 - 5 = 12\n17 x 5 = 85\n17 : 5 = 3 sisa 2\nPecahan: 3.4"
+},
+"teks": {
+"h": "3c582dc286260665fcef1e5e569f9d9d17acc3e2",
+"ok": true,
+"keluar": "Halo, Siti Aminah!\nPanjang: 11\nSITI AMINAH\nSiti"
+},
+"masukan": {
+"h": "51069ab0a82fae273f6098381afa7ca87c249e5c",
+"ok": true,
+"keluar": "Halo, Rina!\nTahun 2027 umurmu 17."
+},
+"jika": {
+"h": "06d739eba9979ce70cf272a1ca4fa2be06e00fab",
+"ok": true,
+"keluar": "Lulus\nPredikat B"
+},
+"pilihan": {
+"h": "869d3934784150f193f97c720fac44428b716ea1",
+"ok": true,
+"keluar": "Hari ke-3: Rabu\nMasuk sekolah"
+},
+"ulang": {
+"h": "343f6b055c57ca64668b347473ff62e4aa37b6eb",
+"ok": true,
+"keluar": "1 2 3 4 5\n10 8 6 4 2\n*\n**\n***"
+},
+"selama": {
+"h": "127b38792ce3031d4bedfb0f597abb9bf7e0f4fe",
+"ok": true,
+"keluar": "Minggu 1: 15000\nMinggu 2: 20000\nMinggu 3: 25000\nCukup setelah 3 minggu"
+},
+"fungsi": {
+"h": "6e5be19120c150282c35795dfe975fac7516fce8",
+"ok": true,
+"keluar": "Halo, Andi!\nHalo, Dewi!\nLuas: 24"
+},
+"daftar": {
+"h": "0159e6f39ddb8e4a7aaf661c88ad1fa8ff19c9ec",
+"ok": true,
+"keluar": "Banyak buah: 4\nBuah pertama: apel\n1. apel\n2. jeruk\n3. mangga\n4. langsat"
+},
+"pasangan": {
+"h": "7184dfbf47ee26d988421f1c7b3354d52ae448a0",
+"ok": true,
+"keluar": "Stok gula: 5\nTelur ada? tidak\nberas: 12\ngula: 5\nkopi: 30"
+},
+"objek": {
+"h": "d80ae198d33b34f63529cba0caed40decc3333d3",
+"ok": true,
+"keluar": "Belang umur 2 tahun\nBelang: Meong!\nBelang umur 3 tahun"
+},
+"galat": {
+"h": "9ea0d282b39dea3bb4069fdba5809138a8b54655",
+"ok": true,
+"keluar": "Hasil: 120\n\"12a\" bukan bilangan\nProgram tetap berjalan"
+},
+"proyek": {
+"h": "e8d11f19f0da07b8d014bf7e3c178bbc67544234",
+"ok": true,
+"keluar": "WARUNG BU SARI\n------------------------------\nBeras      2 x 15000     30000\nGula       1 x 17500     17500\nTelur     10 x  2500     25000\n------------------------------\nTotal                    72500\nDiskon 10%                7250\nBayar                    65250"
+}
+}

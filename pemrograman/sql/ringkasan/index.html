@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas SQL: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) SQL: 17 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/sql/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/sql/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas SQL: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) SQL: 17 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"SQL","item":"https://urusanku.id/pemrograman/sql/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/sql/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/sql/">SQL</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas SQL</h1><p>17 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/sql/">Kembali ke pelajaran SQL</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/sql/mengambil-data/">Mengambil data</a></h2><pre class="kdd"><code><i class=k>SELECT</i> nama, harga
+<i class=k>FROM</i> produk;</code></pre></section><section><h2><a href="/pemrograman/sql/menyaring-baris/">Menyaring baris</a></h2><pre class="kdd"><code><i class=k>SELECT</i> nama, stok
+<i class=k>FROM</i> produk
+<i class=k>WHERE</i> kategori = <i class=s>'Sembako'</i> <i class=k>AND</i> stok &lt; <i class=n>30</i>;</code></pre></section><section><h2><a href="/pemrograman/sql/mencari-tulisan/">Mencari tulisan</a></h2><pre class="kdd"><code><i class=k>SELECT</i> nama
+<i class=k>FROM</i> produk
+<i class=k>WHERE</i> nama <i class=k>LIKE</i> <i class=s>'%kg%'</i>;
+
+<i class=k>SELECT</i> nama, kota
+<i class=k>FROM</i> pelanggan
+<i class=k>WHERE</i> kota <i class=k>IN</i> (<i class=s>'Kelua'</i>, <i class=s>'Haruai'</i>);</code></pre></section><section><h2><a href="/pemrograman/sql/mengurutkan/">Mengurutkan</a></h2><pre class="kdd"><code><i class=k>SELECT</i> nama, harga
+<i class=k>FROM</i> produk
+<i class=k>ORDER</i> <i class=k>BY</i> harga <i class=k>DESC</i>
+<i class=k>LIMIT</i> <i class=n>3</i>;</code></pre></section><section><h2><a href="/pemrograman/sql/menghitung-di-dalam-kueri/">Menghitung di dalam kueri</a></h2><pre class="kdd"><code><i class=k>SELECT</i> nama, harga * stok <i class=k>AS</i> nilai_stok
+<i class=k>FROM</i> produk
+<i class=k>WHERE</i> kategori = <i class=s>'Minuman'</i>
+<i class=k>ORDER</i> <i class=k>BY</i> nilai_stok <i class=k>DESC</i>;</code></pre></section><section><h2><a href="/pemrograman/sql/meringkas-data/">Meringkas data</a></h2><pre class="kdd"><code><i class=k>SELECT</i> <i class=f>COUNT</i>(*) <i class=k>AS</i> banyak,
+       <i class=f>SUM</i>(stok) <i class=k>AS</i> total_stok,
+       <i class=f>MIN</i>(harga) <i class=k>AS</i> termurah,
+       <i class=f>MAX</i>(harga) <i class=k>AS</i> termahal
+<i class=k>FROM</i> produk;</code></pre></section><section><h2><a href="/pemrograman/sql/mengelompokkan/">Mengelompokkan</a></h2><pre class="kdd"><code><i class=k>SELECT</i> kategori, <i class=f>COUNT</i>(*) <i class=k>AS</i> banyak, <i class=f>SUM</i>(stok) <i class=k>AS</i> total_stok
+<i class=k>FROM</i> produk
+<i class=k>GROUP</i> <i class=k>BY</i> kategori
+<i class=k>HAVING</i> <i class=f>COUNT</i>(*) &gt; <i class=n>1</i>
+<i class=k>ORDER</i> <i class=k>BY</i> total_stok <i class=k>DESC</i>;</code></pre></section><section><h2><a href="/pemrograman/sql/menggabungkan-dua-tabel/">Menggabungkan dua tabel</a></h2><pre class="kdd"><code><i class=k>SELECT</i> o.id_pesanan, o.tanggal, p.nama
+<i class=k>FROM</i> pesanan o
+<i class=k>JOIN</i> pelanggan p <i class=k>ON</i> p.id_pelanggan = o.id_pelanggan
+<i class=k>ORDER</i> <i class=k>BY</i> o.tanggal
+<i class=k>LIMIT</i> <i class=n>5</i>;</code></pre></section><section><h2><a href="/pemrograman/sql/yang-tidak-punya-pasangan/">Yang tidak punya pasangan</a></h2><pre class="kdd"><code><i class=k>SELECT</i> p.nama, <i class=f>COUNT</i>(o.id_pesanan) <i class=k>AS</i> banyak_pesanan
+<i class=k>FROM</i> pelanggan p
+<i class=k>LEFT</i> <i class=k>JOIN</i> pesanan o <i class=k>ON</i> o.id_pelanggan = p.id_pelanggan
+<i class=k>GROUP</i> <i class=k>BY</i> p.id_pelanggan
+<i class=k>ORDER</i> <i class=k>BY</i> banyak_pesanan;</code></pre></section><section><h2><a href="/pemrograman/sql/menggabungkan-banyak-tabel/">Menggabungkan banyak tabel</a></h2><pre class="kdd"><code><i class=k>SELECT</i> pl.nama <i class=k>AS</i> pelanggan, pr.nama <i class=k>AS</i> produk, d.jumlah
+<i class=k>FROM</i> pesanan o
+<i class=k>JOIN</i> pelanggan pl <i class=k>ON</i> pl.id_pelanggan = o.id_pelanggan
+<i class=k>JOIN</i> detail d <i class=k>ON</i> d.id_pesanan = o.id_pesanan
+<i class=k>JOIN</i> produk pr <i class=k>ON</i> pr.id_produk = d.id_produk
+<i class=k>WHERE</i> pl.kota = <i class=s>'Tanjung'</i>
+<i class=k>ORDER</i> <i class=k>BY</i> o.id_pesanan, pr.nama;</code></pre></section><section><h2><a href="/pemrograman/sql/memberi-keterangan/">Memberi keterangan</a></h2><pre class="kdd"><code><i class=k>SELECT</i> nama, stok,
+       <i class=k>CASE</i>
+         <i class=k>WHEN</i> stok = <i class=n>0</i> <i class=k>THEN</i> <i class=s>'Habis'</i>
+         <i class=k>WHEN</i> stok &lt; <i class=n>10</i> <i class=k>THEN</i> <i class=s>'Hampir habis'</i>
+         <i class=k>ELSE</i> <i class=s>'Aman'</i>
+       <i class=k>END</i> <i class=k>AS</i> keterangan
+<i class=k>FROM</i> produk
+<i class=k>ORDER</i> <i class=k>BY</i> stok
+<i class=k>LIMIT</i> <i class=n>5</i>;</code></pre></section><section><h2><a href="/pemrograman/sql/kueri-di-dalam-kueri/">Kueri di dalam kueri</a></h2><pre class="kdd"><code><i class=k>SELECT</i> nama, harga
+<i class=k>FROM</i> produk
+<i class=k>WHERE</i> harga &gt; (<i class=k>SELECT</i> <i class=f>AVG</i>(harga) <i class=k>FROM</i> produk);</code></pre></section><section><h2><a href="/pemrograman/sql/memecah-kueri-panjang/">Memecah kueri panjang</a></h2><pre class="kdd"><code><i class=k>WITH</i> terjual <i class=k>AS</i> (
+  <i class=k>SELECT</i> id_produk, <i class=f>SUM</i>(jumlah) <i class=k>AS</i> banyak
+  <i class=k>FROM</i> detail
+  <i class=k>GROUP</i> <i class=k>BY</i> id_produk
+)
+<i class=k>SELECT</i> p.nama, t.banyak
+<i class=k>FROM</i> terjual t
+<i class=k>JOIN</i> produk p <i class=k>ON</i> p.id_produk = t.id_produk
+<i class=k>WHERE</i> t.banyak &gt;= <i class=n>3</i>
+<i class=k>ORDER</i> <i class=k>BY</i> t.banyak <i class=k>DESC</i>, p.nama;</code></pre></section><section><h2><a href="/pemrograman/sql/peringkat-dan-jumlah-berjalan/">Peringkat dan jumlah berjalan</a></h2><pre class="kdd"><code><i class=k>SELECT</i> kategori, nama, harga,
+       <i class=f>RANK</i>() <i class=k>OVER</i> (<i class=k>PARTITION</i> <i class=k>BY</i> kategori <i class=k>ORDER</i> <i class=k>BY</i> harga <i class=k>DESC</i>) <i class=k>AS</i> peringkat
+<i class=k>FROM</i> produk
+<i class=k>ORDER</i> <i class=k>BY</i> kategori, peringkat;</code></pre></section><section><h2><a href="/pemrograman/sql/membuat-tabel/">Membuat tabel</a></h2><pre class="kdd"><code><i class=k>CREATE</i> <i class=k>TABLE</i> <i class=f>karyawan</i> (
+  id_karyawan <i class=t>INTEGER</i> <i class=k>PRIMARY</i> <i class=k>KEY</i>,
+  nama <i class=t>TEXT</i> <i class=k>NOT</i> <i class=k>NULL</i>,
+  upah <i class=t>INTEGER</i> <i class=k>DEFAULT</i> <i class=n>100000</i>
+);
+
+<i class=k>INSERT</i> <i class=k>INTO</i> <i class=f>karyawan</i> (id_karyawan, nama, upah)
+<i class=k>VALUES</i> (<i class=n>1</i>, <i class=s>'Rudi'</i>, <i class=n>120000</i>),
+       (<i class=n>2</i>, <i class=s>'Lina'</i>, <i class=n>135000</i>);
+<i class=k>INSERT</i> <i class=k>INTO</i> <i class=f>karyawan</i> (id_karyawan, nama) <i class=k>VALUES</i> (<i class=n>3</i>, <i class=s>'Tono'</i>);
+
+<i class=k>SELECT</i> * <i class=k>FROM</i> karyawan;</code></pre></section><section><h2><a href="/pemrograman/sql/mengubah-dan-menghapus/">Mengubah dan menghapus</a></h2><pre class="kdd"><code><i class=k>UPDATE</i> produk <i class=k>SET</i> stok = stok + <i class=n>24</i> <i class=k>WHERE</i> nama = <i class=s>'Kopi bubuk'</i>;
+<i class=k>DELETE</i> <i class=k>FROM</i> produk <i class=k>WHERE</i> kategori = <i class=s>'Lainnya'</i>;
+
+<i class=k>SELECT</i> nama, kategori, stok
+<i class=k>FROM</i> produk
+<i class=k>WHERE</i> kategori <i class=k>IN</i> (<i class=s>'Minuman'</i>, <i class=s>'Lainnya'</i>);</code></pre></section><section><h2><a href="/pemrograman/sql/proyek-laporan-bulanan/">Proyek: laporan bulanan</a></h2><pre class="kdd"><code><i class=k>SELECT</i> <i class=f>substr</i>(o.tanggal, <i class=n>1</i>, <i class=n>7</i>) <i class=k>AS</i> bulan,
+       <i class=f>COUNT</i>(<i class=k>DISTINCT</i> o.id_pesanan) <i class=k>AS</i> pesanan,
+       <i class=f>SUM</i>(d.jumlah) <i class=k>AS</i> barang,
+       <i class=f>SUM</i>(p.harga * d.jumlah) <i class=k>AS</i> penjualan
+<i class=k>FROM</i> pesanan o
+<i class=k>JOIN</i> detail d <i class=k>ON</i> d.id_pesanan = o.id_pesanan
+<i class=k>JOIN</i> produk p <i class=k>ON</i> p.id_produk = d.id_produk
+<i class=k>GROUP</i> <i class=k>BY</i> bulan
+<i class=k>ORDER</i> <i class=k>BY</i> bulan;</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

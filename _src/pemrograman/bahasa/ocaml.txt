@@ -1,0 +1,325 @@
+nama: OCaml
+singkat: ML
+tahun: 1996
+oleh: Xavier Leroy dan tim INRIA, Prancis
+berkas: main.ml
+situs: https://ocaml.org/
+dok: https://ocaml.org/docs
+sulit: 4
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Fungsional yang praktis, cepat, dan tipenya hampir tak terasa.
+pakai: Kompilator|Sistem perdagangan saham|Pembuktian matematika
+terkenal: Kompilator Rust yang pertama ditulis dengan OCaml.
+@@ tentang
+OCaml memeriksa semua tipe tanpa memintamu menuliskannya. Kompilator menebak dari cara nilainya dipakai, dan tebakannya selalu tepat. Hasilnya kode pendek yang tetap aman.
+
+Gayanya fungsional, tetapi tidak kaku. Perulangan dan variabel yang berubah tetap tersedia kalau memang diperlukan. Banyak bahasa baru, termasuk Rust dan F#, meminjam ide dari keluarga ML ini.
+@@ pasang
+Ikuti petunjuk di ocaml.org/install. Alat bernama `opam` mengelola versi dan pustakanya.
+Ketik `ocaml -version` untuk memastikan.
+Simpan sebagai `main.ml`, lalu jalankan dengan `ocaml main.ml`.
+@@ salah
+Menyambung dengan +: Teks disambung dengan `^`.
+Memakai + untuk pecahan: Bilangan pecahan punya tanda sendiri: `+.`, `-.`, `*.`, `/.`.
+Koma di dalam daftar: Isi daftar dipisah titik koma, `[1; 2; 3]`.
+Titik koma ganda: `;;` hanya diperlukan saat mengetik langsung di `ocaml`.
+@@ halo
+`print_endline` menampilkan teks lalu pindah baris. `let () =` menandai bagian program utama. Komentar diapit `(*` dan `*)`.
+== contoh
+(* Baris ini komentar, tidak dijalankan *)
+let () =
+  print_endline "Halo, dunia!";
+  print_endline "Ini program OCaml pertamaku."
+== jawab
+let () =
+  print_endline "Selamat datang!";
+  print_endline "Aku belajar OCaml."
+@@ variabel
+`let nama = nilai in` memberi nama pada nilai untuk dipakai di bagian setelahnya. `Printf.printf` memakai pola seperti C dan memeriksa tipenya: `%s` teks, `%d` bilangan bulat, `%b` benar atau salah.
+== contoh
+let () =
+  let nama = "Budi" in
+  let umur = 15 in
+  let tinggi = 162.5 in
+  let pelajar = true in
+  Printf.printf "Nama: %s\n" nama;
+  Printf.printf "Umur: %d\n" umur;
+  Printf.printf "Tinggi: %.1f\n" tinggi;
+  Printf.printf "Pelajar: %b\n" pelajar
+== jawab
+let () =
+  let barang = "Buku tulis" in
+  let harga = 4500 in
+  Printf.printf "%s harganya %d rupiah\n" barang harga
+@@ hitung
+Bilangan bulat dan pecahan memakai tanda yang berbeda. `/` membagi bilangan bulat, `/.` membagi pecahan. Sisa bagi ditulis `mod`, dan `float_of_int` mengubah bulat menjadi pecahan.
+== contoh
+let () =
+  let a = 17 and b = 5 in
+  Printf.printf "%d + %d = %d\n" a b (a + b);
+  Printf.printf "%d - %d = %d\n" a b (a - b);
+  Printf.printf "%d x %d = %d\n" a b (a * b);
+  Printf.printf "%d : %d = %d sisa %d\n" a b (a / b) (a mod b);
+  Printf.printf "Pecahan: %.1f\n" (float_of_int a /. float_of_int b)
+== jawab
+let () =
+  let menit = 250 in
+  Printf.printf "%d jam %d menit\n" (menit / 60) (menit mod 60)
+@@ teks
+Fungsi teks ada di modul `String`: `String.length`, `String.uppercase_ascii`, dan `String.sub nama 0 4` yang mengambil 4 huruf mulai dari indeks 0.
+== contoh
+let () =
+  let nama = "Siti Aminah" in
+  print_endline ("Halo, " ^ nama ^ "!");
+  Printf.printf "Panjang: %d\n" (String.length nama);
+  print_endline (String.uppercase_ascii nama);
+  print_endline (String.sub nama 0 4)
+== jawab
+let () =
+  let kata = "Kalimantan" in
+  Printf.printf "%d\n" (String.length kata);
+  print_endline (String.uppercase_ascii (String.sub kata 0 3))
+@@ masukan
+`read_line ()` membaca satu baris teks, `read_int ()` satu baris bilangan bulat. Kurung kosong `()` berarti "tanpa masukan", dan wajib ditulis supaya fungsinya dijalankan.
+== contoh
+let () =
+  let nama = read_line () in
+  let lahir = read_int () in
+  Printf.printf "Halo, %s!\n" nama;
+  Printf.printf "Tahun 2027 umurmu %d.\n" (2027 - lahir)
+== jawab
+let () =
+  let nama = read_line () in
+  let umur = read_int () in
+  Printf.printf "%s tahun depan berumur %d tahun\n" nama (umur + 1)
+@@ jika
+`if ... then ... else` menghasilkan nilai, dan kedua cabangnya harus bertipe sama. Membandingkan memakai satu tanda `=`, tidak sama dengan ditulis `<>`.
+== contoh
+let () =
+  let nilai = 78 in
+  print_endline (if nilai >= 70 then "Lulus" else "Belum lulus");
+  let predikat =
+    if nilai >= 85 then "A"
+    else if nilai >= 75 then "B"
+    else "C"
+  in
+  print_endline ("Predikat " ^ predikat)
+== jawab
+let () =
+  let n = read_int () in
+  print_endline (if n mod 2 = 0 then "Genap" else "Ganjil")
+@@ pilihan
+`match ... with` mencocokkan nilai dengan pola. Pola digabung dengan `|`, dan garis bawah menangkap sisanya. Kompilator memperingatkan kalau ada yang belum tertangani.
+== contoh
+let () =
+  let hari = 3 in
+  let nama =
+    match hari with
+    | 1 -> "Senin"
+    | 2 -> "Selasa"
+    | 3 -> "Rabu"
+    | _ -> "hari lain"
+  in
+  Printf.printf "Hari ke-%d: %s\n" hari nama;
+  print_endline (match hari with 6 | 7 -> "Libur" | _ -> "Masuk sekolah")
+== jawab
+let () =
+  let hari =
+    match read_int () with
+    | 2 -> 28
+    | 4 | 6 | 9 | 11 -> 30
+    | _ -> 31
+  in
+  Printf.printf "%d\n" hari
+@@ ulang
+`for i = 1 to 5 do ... done` menghitung naik, `downto` menghitung turun. Langkahnya selalu satu, jadi untuk langkah dua kalikan penghitungnya.
+== contoh
+let () =
+  for i = 1 to 5 do
+    Printf.printf "%d " i
+  done;
+  print_newline ();
+  for i = 5 downto 1 do
+    Printf.printf "%d " (i * 2)
+  done;
+  print_newline ();
+  for i = 1 to 3 do
+    print_endline (String.make i '*')
+  done
+== jawab
+let () =
+  let n = read_int () in
+  for i = 1 to 5 do
+    Printf.printf "%d x %d = %d\n" n i (n * i)
+  done
+@@ selama
+Nilai yang bisa berubah dibuat dengan `ref`. Isinya dibaca dengan tanda seru, `!tabungan`, dan diisi ulang dengan `:=`. Banyak orang OCaml lebih memilih fungsi rekursif, seperti pada jawaban latihannya.
+== contoh
+let () =
+  let tabungan = ref 10000 in
+  let minggu = ref 0 in
+  while !tabungan < 25000 do
+    tabungan := !tabungan + 5000;
+    minggu := !minggu + 1;
+    Printf.printf "Minggu %d: %d\n" !minggu !tabungan
+  done;
+  Printf.printf "Cukup setelah %d minggu\n" !minggu
+== jawab
+let rec jumlahkan total =
+  match read_int () with
+  | 0 -> total
+  | n -> jumlahkan (total + n)
+
+let () = Printf.printf "%d\n" (jumlahkan 0)
+@@ fungsi
+Fungsi dibuat dengan `let`, nama, lalu parameternya. Memanggilnya cukup dengan spasi. Fungsi yang memanggil dirinya sendiri ditulis `let rec`.
+== contoh
+let sapa nama = Printf.printf "Halo, %s!\n" nama
+
+let luas panjang lebar = panjang * lebar
+
+let () =
+  sapa "Andi";
+  sapa "Dewi";
+  Printf.printf "Luas: %d\n" (luas 6 4)
+== jawab
+let terbesar a b = if a > b then a else b
+
+let () =
+  let x = read_int () in
+  let y = read_int () in
+  Printf.printf "%d\n" (terbesar x y)
+@@ daftar
+Daftar tidak bisa diubah. `@` menyambung dua daftar menjadi daftar baru, dan `List.iteri` memberi nomor urut mulai dari 0 beserta isinya.
+== contoh
+let () =
+  let buah = [ "apel"; "jeruk"; "mangga" ] @ [ "langsat" ] in
+  Printf.printf "Banyak buah: %d\n" (List.length buah);
+  Printf.printf "Buah pertama: %s\n" (List.hd buah);
+  List.iteri (fun i b -> Printf.printf "%d. %s\n" (i + 1) b) buah
+== jawab
+let rec baca n hasil = if n = 0 then hasil else baca (n - 1) (read_int () :: hasil)
+
+let () =
+  let n = read_int () in
+  baca n [] |> List.map string_of_int |> String.concat " " |> print_endline
+@@ pasangan
+Map yang terurut dibuat dari modul `Map.Make(String)`. `add` menghasilkan map baru, dan `find_opt` mengembalikan `Some nilai` atau `None`.
+== contoh
+module Peta = Map.Make (String)
+
+let () =
+  let stok =
+    Peta.empty |> Peta.add "beras" 10 |> Peta.add "gula" 5 |> Peta.add "beras" 12 |> Peta.add "kopi" 30
+  in
+  Printf.printf "Stok gula: %d\n" (Peta.find "gula" stok);
+  Printf.printf "Telur ada? %s\n" (if Peta.mem "telur" stok then "ya" else "tidak");
+  Peta.iter (fun nama jumlah -> Printf.printf "%s: %d\n" nama jumlah) stok
+== jawab
+let harga = [ ("beras", 15000); ("gula", 17500); ("telur", 28000) ]
+
+let () =
+  match List.assoc_opt (read_line ()) harga with
+  | Some h -> Printf.printf "%d\n" h
+  | None -> print_endline "Tidak ada"
+@@ objek
+Data disatukan dalam record. Isinya tidak berubah, dan `{ k with umur = 3 }` membuat salinan dengan satu isi yang berbeda. OCaml juga punya objek, tetapi record dan fungsi lebih sering dipakai.
+== contoh
+type kucing = { nama : string; umur : int }
+
+let keterangan k = Printf.printf "%s umur %d tahun\n" k.nama k.umur
+let suara k = Printf.printf "%s: Meong!\n" k.nama
+let ulang_tahun k = { k with umur = k.umur + 1 }
+
+let () =
+  let k = { nama = "Belang"; umur = 2 } in
+  keterangan k;
+  suara k;
+  keterangan (ulang_tahun k)
+== jawab
+type barang = { nama : string; harga : int; jumlah : int }
+
+let total b = b.harga * b.jumlah
+
+let () =
+  let nama = read_line () in
+  let harga = read_int () in
+  let jumlah = read_int () in
+  let b = { nama; harga; jumlah } in
+  Printf.printf "%s: %d\n" b.nama (total b)
+@@ galat
+Fungsi berakhiran `_opt` mengembalikan `None` kalau gagal. Untuk kesalahan yang dilempar, pakai `try ... with`. Membagi dengan nol melempar `Division_by_zero`.
+== contoh
+let ubah teks =
+  match int_of_string_opt teks with
+  | Some angka -> Printf.printf "Hasil: %d\n" (angka * 10)
+  | None -> Printf.printf "\"%s\" bukan bilangan\n" teks
+
+let () =
+  List.iter ubah [ "12"; "12a" ];
+  print_endline "Program tetap berjalan"
+== jawab
+let () =
+  let a = read_int () in
+  let b = read_int () in
+  try Printf.printf "%d\n" (a / b)
+  with Division_by_zero -> print_endline "Tidak bisa dibagi nol"
+@@ nilai
+Fungsi tanpa nama ditulis `fun x -> x * 2`. Tanda `|>` mengalirkan nilai ke fungsi berikutnya, dan `List.fold_left` meringkas daftar menjadi satu nilai.
+== contoh
+let gabung data = data |> List.map string_of_int |> String.concat " "
+
+let () =
+  let angka = [ 3; 8; 5; 12; 7 ] in
+  Printf.printf "Lebih dari 5: %s\n" (gabung (List.filter (fun x -> x > 5) angka));
+  Printf.printf "Dikali dua: %s\n" (gabung (List.map (fun x -> x * 2) angka));
+  Printf.printf "Jumlah: %d\n" (List.fold_left ( + ) 0 angka)
+== jawab
+let () =
+  let n = read_int () in
+  List.init n (fun i -> i + 1)
+  |> List.filter (fun x -> x mod 2 = 0)
+  |> List.map (fun x -> string_of_int (x * x))
+  |> String.concat " " |> print_endline
+@@ proyek
+`Printf.printf` memakai pola yang sama dengan C. Karena polanya diperiksa saat kompilasi, salah menaruh `%d` untuk teks langsung ketahuan.
+== contoh
+type barang = { nama : string; jumlah : int; harga : int }
+
+let subtotal b = b.jumlah * b.harga
+let kolom judul nilai = Printf.printf "%-20s%10d\n" judul nilai
+
+let () =
+  let keranjang =
+    [ { nama = "Beras"; jumlah = 2; harga = 15000 };
+      { nama = "Gula"; jumlah = 1; harga = 17500 };
+      { nama = "Telur"; jumlah = 10; harga = 2500 } ]
+  in
+  let garis = String.make 30 '-' in
+  let total = List.fold_left (fun t b -> t + subtotal b) 0 keranjang in
+  let diskon = if total >= 50000 then total / 10 else 0 in
+  print_endline "WARUNG BU SARI";
+  print_endline garis;
+  List.iter (fun b -> Printf.printf "%-10s%2d x %5d%10d\n" b.nama b.jumlah b.harga (subtotal b)) keranjang;
+  print_endline garis;
+  kolom "Total" total;
+  kolom "Diskon 10%" diskon;
+  kolom "Bayar" (total - diskon)
+== jawab
+let rec belanja n total =
+  if n = 0 then total
+  else begin
+    let nama = read_line () in
+    let harga = read_int () in
+    let jumlah = read_int () in
+    Printf.printf "%s = %d\n" nama (harga * jumlah);
+    belanja (n - 1) (total + (harga * jumlah))
+  end
+
+let () =
+  let total = belanja (read_int ()) 0 in
+  Printf.printf "Total = %d\n" total;
+  if total >= 100000 then begin
+    Printf.printf "Diskon = %d\n" (total / 10);
+    Printf.printf "Bayar = %d\n" (total - (total / 10))
+  end

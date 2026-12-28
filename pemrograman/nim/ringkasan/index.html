@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Nim: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Nim: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/nim/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/nim/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Nim: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Nim: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Nim","item":"https://urusanku.id/pemrograman/nim/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/nim/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/nim/">Nim</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Nim</h1><p>16 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/nim/">Kembali ke pelajaran Nim</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/nim/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c># Baris ini komentar, tidak dijalankan</i>
+<i class=t>echo</i> <i class=s>"Halo, dunia!"</i>
+<i class=t>echo</i> <i class=s>"Ini program Nim pertamaku."</i></code></pre></section><section><h2><a href="/pemrograman/nim/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>let</i> nama = <i class=s>"Budi"</i>
+<i class=k>var</i> umur = <i class=n>15</i>
+<i class=k>let</i> tinggi: <i class=t>float</i> = <i class=n>162.5</i>
+<i class=k>let</i> pelajar = <i class=k>true</i>
+
+<i class=t>echo</i> <i class=s>"Nama: "</i>, nama
+<i class=t>echo</i> <i class=s>"Umur: "</i>, umur
+<i class=t>echo</i> <i class=s>"Tinggi: "</i>, tinggi
+<i class=t>echo</i> <i class=s>"Pelajar: "</i>, pelajar</code></pre></section><section><h2><a href="/pemrograman/nim/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>import</i> std/strformat
+
+<i class=k>let</i> a = <i class=n>17</i>
+<i class=k>let</i> b = <i class=n>5</i>
+<i class=t>echo</i> <i class=s>&amp;"{a} + {b} = {a + b}"</i>
+<i class=t>echo</i> <i class=s>&amp;"{a} - {b} = {a - b}"</i>
+<i class=t>echo</i> <i class=s>&amp;"{a} x {b} = {a * b}"</i>
+<i class=t>echo</i> <i class=s>&amp;"{a} : {b} = {a div b} sisa {a mod b}"</i>
+<i class=t>echo</i> <i class=s>"Pecahan: "</i>, a / b</code></pre></section><section><h2><a href="/pemrograman/nim/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>import</i> std/strutils
+
+<i class=k>let</i> nama = <i class=s>"Siti Aminah"</i>
+<i class=t>echo</i> <i class=s>"Halo, "</i> &amp; nama &amp; <i class=s>"!"</i>
+<i class=t>echo</i> <i class=s>"Panjang: "</i>, nama.<i class=t>len</i>
+<i class=t>echo</i> nama.toUpperAscii
+<i class=t>echo</i> nama[<i class=n>0</i>..<i class=n>3</i>]</code></pre></section><section><h2><a href="/pemrograman/nim/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>import</i> std/strutils
+
+<i class=k>let</i> nama = <i class=t>stdin</i>.<i class=t>readLine</i>
+<i class=k>let</i> lahir = <i class=t>stdin</i>.<i class=t>readLine</i>.<i class=t>parseInt</i>
+<i class=t>echo</i> <i class=s>"Halo, "</i>, nama, <i class=s>"!"</i>
+<i class=t>echo</i> <i class=s>"Tahun 2027 umurmu "</i>, <i class=n>2027</i> - lahir, <i class=s>"."</i></code></pre></section><section><h2><a href="/pemrograman/nim/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>let</i> nilai = <i class=n>78</i>
+
+<i class=k>if</i> nilai &gt;= <i class=n>70</i>:
+  <i class=t>echo</i> <i class=s>"Lulus"</i>
+<i class=k>else</i>:
+  <i class=t>echo</i> <i class=s>"Belum lulus"</i>
+
+<i class=k>if</i> nilai &gt;= <i class=n>85</i>:
+  <i class=t>echo</i> <i class=s>"Predikat A"</i>
+<i class=k>elif</i> nilai &gt;= <i class=n>75</i>:
+  <i class=t>echo</i> <i class=s>"Predikat B"</i>
+<i class=k>else</i>:
+  <i class=t>echo</i> <i class=s>"Predikat C"</i></code></pre></section><section><h2><a href="/pemrograman/nim/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>let</i> hari = <i class=n>3</i>
+<i class=k>let</i> nama = <i class=k>case</i> hari
+  <i class=k>of</i> <i class=n>1</i>: <i class=s>"Senin"</i>
+  <i class=k>of</i> <i class=n>2</i>: <i class=s>"Selasa"</i>
+  <i class=k>of</i> <i class=n>3</i>: <i class=s>"Rabu"</i>
+  <i class=k>else</i>: <i class=s>"hari lain"</i>
+<i class=t>echo</i> <i class=s>"Hari ke-"</i>, hari, <i class=s>": "</i>, nama
+
+<i class=k>case</i> hari
+<i class=k>of</i> <i class=n>6</i>, <i class=n>7</i>: <i class=t>echo</i> <i class=s>"Libur"</i>
+<i class=k>else</i>: <i class=t>echo</i> <i class=s>"Masuk sekolah"</i></code></pre></section><section><h2><a href="/pemrograman/nim/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>import</i> std/strutils
+
+<i class=k>for</i> i <i class=k>in</i> <i class=n>1</i>..<i class=n>5</i>:
+  stdout.write i, <i class=s>" "</i>
+<i class=t>echo</i> <i class=s>""</i>
+
+<i class=k>for</i> i <i class=k>in</i> <i class=f>countdown</i>(<i class=n>10</i>, <i class=n>1</i>, <i class=n>2</i>):
+  stdout.write i, <i class=s>" "</i>
+<i class=t>echo</i> <i class=s>""</i>
+
+<i class=k>for</i> i <i class=k>in</i> <i class=n>1</i>..<i class=n>3</i>:
+  <i class=t>echo</i> <i class=s>"*"</i>.<i class=f>repeat</i>(i)</code></pre></section><section><h2><a href="/pemrograman/nim/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>var</i> tabungan = <i class=n>10000</i>
+<i class=k>var</i> minggu = <i class=n>0</i>
+
+<i class=k>while</i> tabungan &lt; <i class=n>25000</i>:
+  tabungan += <i class=n>5000</i>
+  minggu += <i class=n>1</i>
+  <i class=t>echo</i> <i class=s>"Minggu "</i>, minggu, <i class=s>": "</i>, tabungan
+
+<i class=t>echo</i> <i class=s>"Cukup setelah "</i>, minggu, <i class=s>" minggu"</i></code></pre></section><section><h2><a href="/pemrograman/nim/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>proc</i> <i class=f>sapa</i>(nama: <i class=t>string</i>) =
+  <i class=t>echo</i> <i class=s>"Halo, "</i>, nama, <i class=s>"!"</i>
+
+<i class=k>proc</i> <i class=f>luas</i>(panjang, lebar: <i class=t>int</i>): <i class=t>int</i> =
+  panjang * lebar
+
+<i class=f>sapa</i>(<i class=s>"Andi"</i>)
+sapa <i class=s>"Dewi"</i>
+<i class=t>echo</i> <i class=s>"Luas: "</i>, <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>)</code></pre></section><section><h2><a href="/pemrograman/nim/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>var</i> buah = @[<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>]
+buah.<i class=t>add</i> <i class=s>"langsat"</i>
+
+<i class=t>echo</i> <i class=s>"Banyak buah: "</i>, buah.<i class=t>len</i>
+<i class=t>echo</i> <i class=s>"Buah pertama: "</i>, buah[<i class=n>0</i>]
+
+<i class=k>for</i> i, b <i class=k>in</i> buah:
+  <i class=t>echo</i> i + <i class=n>1</i>, <i class=s>". "</i>, b</code></pre></section><section><h2><a href="/pemrograman/nim/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>import</i> std/tables
+
+<i class=k>var</i> stok = {<i class=s>"beras"</i>: <i class=n>10</i>, <i class=s>"gula"</i>: <i class=n>5</i>}.toOrderedTable
+stok[<i class=s>"beras"</i>] = <i class=n>12</i>
+stok[<i class=s>"kopi"</i>] = <i class=n>30</i>
+
+<i class=t>echo</i> <i class=s>"Stok gula: "</i>, stok[<i class=s>"gula"</i>]
+<i class=t>echo</i> <i class=s>"Telur ada? "</i>, <i class=k>if</i> stok.<i class=f>hasKey</i>(<i class=s>"telur"</i>): <i class=s>"ya"</i> <i class=k>else</i>: <i class=s>"tidak"</i>
+
+<i class=k>for</i> nama, jumlah <i class=k>in</i> stok:
+  <i class=t>echo</i> nama, <i class=s>": "</i>, jumlah</code></pre></section><section><h2><a href="/pemrograman/nim/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>type</i> Kucing = <i class=k>object</i>
+  nama: <i class=t>string</i>
+  umur: <i class=t>int</i>
+
+<i class=k>proc</i> <i class=f>suara</i>(k: Kucing) =
+  <i class=t>echo</i> k.nama, <i class=s>": Meong!"</i>
+
+<i class=k>proc</i> <i class=f>ulangTahun</i>(k: <i class=k>var</i> Kucing) =
+  k.umur += <i class=n>1</i>
+
+<i class=k>var</i> k = <i class=f>Kucing</i>(nama: <i class=s>"Belang"</i>, umur: <i class=n>2</i>)
+<i class=t>echo</i> k.nama, <i class=s>" umur "</i>, k.umur, <i class=s>" tahun"</i>
+k.suara
+k.ulangTahun
+<i class=t>echo</i> k.nama, <i class=s>" umur "</i>, k.umur, <i class=s>" tahun"</i></code></pre></section><section><h2><a href="/pemrograman/nim/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>import</i> std/strutils
+
+<i class=k>proc</i> <i class=f>ubah</i>(teks: <i class=t>string</i>) =
+  <i class=k>try</i>:
+    <i class=t>echo</i> <i class=s>"Hasil: "</i>, teks.<i class=t>parseInt</i> * <i class=n>10</i>
+  <i class=k>except</i> ValueError:
+    <i class=t>echo</i> <i class=s>"\""</i>, teks, <i class=s>"\" bukan bilangan"</i>
+
+ubah <i class=s>"12"</i>
+ubah <i class=s>"12a"</i>
+<i class=t>echo</i> <i class=s>"Program tetap berjalan"</i></code></pre></section><section><h2><a href="/pemrograman/nim/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>import</i> std/[sequtils, strutils, math]
+
+<i class=k>let</i> angka = @[<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+<i class=t>echo</i> <i class=s>"Lebih dari 5: "</i>, angka.<i class=f>filterIt</i>(it &gt; <i class=n>5</i>).<i class=f>join</i>(<i class=s>" "</i>)
+<i class=t>echo</i> <i class=s>"Dikali dua: "</i>, angka.<i class=f>mapIt</i>(it * <i class=n>2</i>).<i class=f>join</i>(<i class=s>" "</i>)
+<i class=t>echo</i> <i class=s>"Jumlah: "</i>, angka.sum</code></pre></section><section><h2><a href="/pemrograman/nim/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>import</i> std/[strformat, strutils]
+
+<i class=k>type</i> Barang = <i class=k>object</i>
+  nama: <i class=t>string</i>
+  jumlah, harga: <i class=t>int</i>
+
+<i class=k>let</i> keranjang = [
+  <i class=f>Barang</i>(nama: <i class=s>"Beras"</i>, jumlah: <i class=n>2</i>, harga: <i class=n>15000</i>),
+  <i class=f>Barang</i>(nama: <i class=s>"Gula"</i>, jumlah: <i class=n>1</i>, harga: <i class=n>17500</i>),
+  <i class=f>Barang</i>(nama: <i class=s>"Telur"</i>, jumlah: <i class=n>10</i>, harga: <i class=n>2500</i>),
+]
+<i class=k>let</i> garis = <i class=s>"-"</i>.<i class=f>repeat</i>(<i class=n>30</i>)
+<i class=k>var</i> total = <i class=n>0</i>
+
+<i class=t>echo</i> <i class=s>"WARUNG BU SARI"</i>
+<i class=t>echo</i> garis
+<i class=k>for</i> b <i class=k>in</i> keranjang:
+  <i class=k>let</i> subtotal = b.jumlah * b.harga
+  total += subtotal
+  <i class=t>echo</i> <i class=s>&amp;"{b.nama:&lt;10}{b.jumlah:&gt;2} x {b.harga:&gt;5}{subtotal:&gt;10}"</i>
+<i class=t>echo</i> garis
+
+<i class=k>let</i> diskon = <i class=k>if</i> total &gt;= <i class=n>50000</i>: total <i class=k>div</i> <i class=n>10</i> <i class=k>else</i>: <i class=n>0</i>
+<i class=k>for</i> (judul, nilai) <i class=k>in</i> [(<i class=s>"Total"</i>, total), (<i class=s>"Diskon 10%"</i>, diskon), (<i class=s>"Bayar"</i>, total - diskon)]:
+  <i class=t>echo</i> <i class=s>&amp;"{judul:&lt;20}{nilai:&gt;10}"</i></code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

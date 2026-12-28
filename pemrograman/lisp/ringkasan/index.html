@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Common Lisp: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Common Lisp: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/lisp/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/lisp/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Common Lisp: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Common Lisp: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Common Lisp","item":"https://urusanku.id/pemrograman/lisp/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/lisp/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/lisp/">Common Lisp</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Common Lisp</h1><p>16 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/lisp/">Kembali ke pelajaran Common Lisp</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/lisp/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c>; Baris ini komentar, tidak dijalankan</i>
+(<i class=f>format</i> <i class=t>t</i> <i class=s>"Halo, dunia!~%"</i>)
+(<i class=f>format</i> <i class=t>t</i> <i class=s>"Ini program Common Lisp pertamaku.~%"</i>)</code></pre></section><section><h2><a href="/pemrograman/lisp/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>nama</i> <i class=s>"Budi"</i>)
+      (<i class=f>umur</i> <i class=n>15</i>)
+      (<i class=f>tinggi</i> <i class=n>162.5</i>)
+      (<i class=f>pelajar</i> <i class=t>t</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Nama: ~a~%"</i> nama)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Umur: ~a~%"</i> umur)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Tinggi: ~a~%"</i> tinggi)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Pelajar: ~a~%"</i> pelajar))</code></pre></section><section><h2><a href="/pemrograman/lisp/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>a</i> <i class=n>17</i>)
+      (<i class=f>b</i> <i class=n>5</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a + ~a = ~a~%"</i> a b (<i class=f>+</i> a b))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a - ~a = ~a~%"</i> a b (<i class=f>-</i> a b))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a x ~a = ~a~%"</i> a b (<i class=f>*</i> a b))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a : ~a = ~a sisa ~a~%"</i> a b (<i class=f>floor</i> a b) (<i class=f>mod</i> a b))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Pecahan: ~a~%"</i> (<i class=f>float</i> (<i class=f>/</i> a b))))</code></pre></section><section><h2><a href="/pemrograman/lisp/string/">Mengolah teks</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>nama</i> <i class=s>"Siti Aminah"</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i> (<i class=f>concatenate</i> 'string <i class=s>"Halo, "</i> nama <i class=s>"!"</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Panjang: ~a~%"</i> (<i class=f>length</i> nama))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i> (<i class=f>string-upcase</i> nama))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i> (<i class=f>subseq</i> nama <i class=n>0</i> <i class=n>4</i>)))</code></pre></section><section><h2><a href="/pemrograman/lisp/input/">Membaca masukan</a></h2><pre class="kdd"><code>(<i class=k>let*</i> ((<i class=f>nama</i> (<i class=f>read-line</i>))
+       (<i class=f>lahir</i> (<i class=f>read</i>)))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Halo, ~a!~%"</i> nama)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Tahun 2027 umurmu ~a.~%"</i> (<i class=f>-</i> <i class=n>2027</i> lahir)))</code></pre></section><section><h2><a href="/pemrograman/lisp/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>nilai</i> <i class=n>78</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i> (<i class=k>if</i> (<i class=f>&gt;=</i> nilai <i class=n>70</i>) <i class=s>"Lulus"</i> <i class=s>"Belum lulus"</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Predikat ~a~%"</i>
+          (<i class=k>cond</i> ((<i class=f>&gt;=</i> nilai <i class=n>85</i>) <i class=s>"A"</i>)
+                ((<i class=f>&gt;=</i> nilai <i class=n>75</i>) <i class=s>"B"</i>)
+                (<i class=t>t</i> <i class=s>"C"</i>))))</code></pre></section><section><h2><a href="/pemrograman/lisp/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>hari</i> <i class=n>3</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Hari ke-~a: ~a~%"</i> hari
+          (<i class=k>case</i> hari
+            (<i class=n>1</i> <i class=s>"Senin"</i>)
+            (<i class=n>2</i> <i class=s>"Selasa"</i>)
+            (<i class=n>3</i> <i class=s>"Rabu"</i>)
+            (<i class=f>otherwise</i> <i class=s>"hari lain"</i>)))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i>
+          (<i class=k>case</i> hari
+            ((<i class=n>6</i> <i class=n>7</i>) <i class=s>"Libur"</i>)
+            (<i class=f>otherwise</i> <i class=s>"Masuk sekolah"</i>))))</code></pre></section><section><h2><a href="/pemrograman/lisp/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code>(<i class=k>loop</i> for i from <i class=n>1</i> to <i class=n>5</i> do (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a "</i> i))
+(<i class=f>terpri</i>)
+
+(<i class=k>loop</i> for i from <i class=n>10</i> downto <i class=n>1</i> by <i class=n>2</i> do (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a "</i> i))
+(<i class=f>terpri</i>)
+
+(<i class=k>loop</i> for i from <i class=n>1</i> to <i class=n>3</i>
+      do (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i> (<i class=f>make-string</i> i <i class=t>:initial-element</i> <i class=s>#\*</i>)))</code></pre></section><section><h2><a href="/pemrograman/lisp/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>tabungan</i> <i class=n>10000</i>)
+      (<i class=f>minggu</i> <i class=n>0</i>))
+  (<i class=k>loop</i> while (<i class=f>&lt;</i> tabungan <i class=n>25000</i>)
+        do (<i class=k>incf</i> tabungan <i class=n>5000</i>)
+           (<i class=k>incf</i> minggu)
+           (<i class=f>format</i> <i class=t>t</i> <i class=s>"Minggu ~a: ~a~%"</i> minggu tabungan))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Cukup setelah ~a minggu~%"</i> minggu))</code></pre></section><section><h2><a href="/pemrograman/lisp/fungsi/">Fungsi</a></h2><pre class="kdd"><code>(<i class=k>defun</i> sapa (<i class=f>nama</i>)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Halo, ~a!~%"</i> nama))
+
+(<i class=k>defun</i> luas (<i class=f>panjang</i> lebar)
+  (<i class=f>*</i> panjang lebar))
+
+(<i class=f>sapa</i> <i class=s>"Andi"</i>)
+(<i class=f>sapa</i> <i class=s>"Dewi"</i>)
+(<i class=f>format</i> <i class=t>t</i> <i class=s>"Luas: ~a~%"</i> (<i class=f>luas</i> <i class=n>6</i> <i class=n>4</i>))</code></pre></section><section><h2><a href="/pemrograman/lisp/array/">Daftar nilai</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>buah</i> (<i class=f>append</i> (<i class=f>list</i> <i class=s>"apel"</i> <i class=s>"jeruk"</i> <i class=s>"mangga"</i>) (<i class=f>list</i> <i class=s>"langsat"</i>))))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Banyak buah: ~a~%"</i> (<i class=f>length</i> buah))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Buah pertama: ~a~%"</i> (<i class=f>first</i> buah))
+  (<i class=k>loop</i> for b in buah
+        for nomor from <i class=n>1</i>
+        do (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a. ~a~%"</i> nomor b)))</code></pre></section><section><h2><a href="/pemrograman/lisp/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>stok</i> (<i class=f>make-hash-table</i> <i class=t>:test</i> 'equal)))
+  (<i class=k>setf</i> (<i class=f>gethash</i> <i class=s>"beras"</i> stok) <i class=n>10</i>)
+  (<i class=k>setf</i> (<i class=f>gethash</i> <i class=s>"gula"</i> stok) <i class=n>5</i>)
+  (<i class=k>setf</i> (<i class=f>gethash</i> <i class=s>"beras"</i> stok) <i class=n>12</i>)
+  (<i class=k>setf</i> (<i class=f>gethash</i> <i class=s>"kopi"</i> stok) <i class=n>30</i>)
+
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Stok gula: ~a~%"</i> (<i class=f>gethash</i> <i class=s>"gula"</i> stok))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Telur ada? ~a~%"</i> (<i class=k>if</i> (<i class=f>gethash</i> <i class=s>"telur"</i> stok) <i class=s>"ya"</i> <i class=s>"tidak"</i>))
+  (<i class=k>loop</i> for nama in (<i class=f>sort</i> (<i class=k>loop</i> for k being the hash-keys of stok collect k) #'string&lt;)
+        do (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a: ~a~%"</i> nama (<i class=f>gethash</i> nama stok))))</code></pre></section><section><h2><a href="/pemrograman/lisp/objek/">Objek dan struct</a></h2><pre class="kdd"><code>(<i class=k>defstruct</i> kucing nama umur)
+
+(<i class=k>defun</i> keterangan (<i class=f>k</i>)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a umur ~a tahun~%"</i> (<i class=f>kucing-nama</i> k) (<i class=f>kucing-umur</i> k)))
+
+(<i class=k>defun</i> suara (<i class=f>k</i>)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a: Meong!~%"</i> (<i class=f>kucing-nama</i> k)))
+
+(<i class=k>let</i> ((<i class=f>k</i> (<i class=f>make-kucing</i> <i class=t>:nama</i> <i class=s>"Belang"</i> <i class=t>:umur</i> <i class=n>2</i>)))
+  (<i class=f>keterangan</i> k)
+  (<i class=f>suara</i> k)
+  (<i class=k>incf</i> (<i class=f>kucing-umur</i> k))
+  (<i class=f>keterangan</i> k))</code></pre></section><section><h2><a href="/pemrograman/lisp/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code>(<i class=k>defun</i> ubah (<i class=f>teks</i>)
+  (<i class=k>handler-case</i>
+      (<i class=f>format</i> <i class=t>t</i> <i class=s>"Hasil: ~a~%"</i> (<i class=f>*</i> <i class=n>10</i> (<i class=f>parse-integer</i> teks)))
+    (<i class=f>error</i> ()
+      (<i class=f>format</i> <i class=t>t</i> <i class=s>"\"~a\" bukan bilangan~%"</i> teks))))
+
+(<i class=f>ubah</i> <i class=s>"12"</i>)
+(<i class=f>ubah</i> <i class=s>"12a"</i>)
+(<i class=f>format</i> <i class=t>t</i> <i class=s>"Program tetap berjalan~%"</i>)</code></pre></section><section><h2><a href="/pemrograman/lisp/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>angka</i> '(<i class=n>3</i> <i class=n>8</i> <i class=n>5</i> <i class=n>12</i> <i class=n>7</i>)))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Lebih dari 5:~{ ~a~}~%"</i> (<i class=f>remove-if-not</i> (<i class=k>lambda</i> (<i class=f>x</i>) (<i class=f>&gt;</i> x <i class=n>5</i>)) angka))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Dikali dua:~{ ~a~}~%"</i> (<i class=f>mapcar</i> (<i class=k>lambda</i> (<i class=f>x</i>) (<i class=f>*</i> x <i class=n>2</i>)) angka))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Jumlah: ~a~%"</i> (<i class=f>reduce</i> #'+ angka)))</code></pre></section><section><h2><a href="/pemrograman/lisp/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code>(<i class=k>defstruct</i> barang nama jumlah harga)
+
+(<i class=k>defun</i> subtotal (<i class=f>b</i>) (<i class=f>*</i> (<i class=f>barang-jumlah</i> b) (<i class=f>barang-harga</i> b)))
+(<i class=k>defun</i> kolom (<i class=f>judul</i> nilai) (<i class=f>format</i> <i class=t>t</i> <i class=s>"~20a~10d~%"</i> judul nilai))
+
+(<i class=k>let*</i> ((<i class=f>keranjang</i> (<i class=f>list</i> (<i class=f>make-barang</i> <i class=t>:nama</i> <i class=s>"Beras"</i> <i class=t>:jumlah</i> <i class=n>2</i> <i class=t>:harga</i> <i class=n>15000</i>)
+                        (<i class=f>make-barang</i> <i class=t>:nama</i> <i class=s>"Gula"</i> <i class=t>:jumlah</i> <i class=n>1</i> <i class=t>:harga</i> <i class=n>17500</i>)
+                        (<i class=f>make-barang</i> <i class=t>:nama</i> <i class=s>"Telur"</i> <i class=t>:jumlah</i> <i class=n>10</i> <i class=t>:harga</i> <i class=n>2500</i>)))
+       (<i class=f>garis</i> (<i class=f>make-string</i> <i class=n>30</i> <i class=t>:initial-element</i> <i class=s>#\-</i>))
+       (<i class=f>total</i> (<i class=f>reduce</i> #'+ (<i class=f>mapcar</i> #'subtotal keranjang)))
+       (<i class=f>diskon</i> (<i class=k>if</i> (<i class=f>&gt;=</i> total <i class=n>50000</i>) (<i class=f>floor</i> total <i class=n>10</i>) <i class=n>0</i>)))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"WARUNG BU SARI~%~a~%"</i> garis)
+  (<i class=k>dolist</i> (<i class=f>b</i> keranjang)
+    (<i class=f>format</i> <i class=t>t</i> <i class=s>"~10a~2d x ~5d~10d~%"</i> (<i class=f>barang-nama</i> b) (<i class=f>barang-jumlah</i> b) (<i class=f>barang-harga</i> b) (<i class=f>subtotal</i> b)))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i> garis)
+  (<i class=f>kolom</i> <i class=s>"Total"</i> total)
+  (<i class=f>kolom</i> <i class=s>"Diskon 10%"</i> diskon)
+  (<i class=f>kolom</i> <i class=s>"Bayar"</i> (<i class=f>-</i> total diskon)))</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

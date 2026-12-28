@@ -1,0 +1,422 @@
+nama: Scheme
+singkat: Scm
+tahun: 1975
+oleh: Guy Steele dan Gerald Sussman
+berkas: main.scm
+situs: https://www.scheme.org/
+dok: https://www.gnu.org/software/guile/learn/
+sulit: 3
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Lisp versi paling ringkas, dibuat untuk mengajarkan cara berpikir.
+pakai: Kuliah ilmu komputer|Skrip dalam aplikasi|Belajar konsep pemrograman
+terkenal: Buku ajar MIT "Structure and Interpretation of Computer Programs" memakai Scheme.
+@@ tentang
+Scheme adalah keluarga Lisp yang sengaja dibuat kecil. Aturannya sedikit sekali: satu cara menulis perintah, satu cara membuat fungsi, dan pengulangan dilakukan dengan fungsi yang memanggil dirinya sendiri.
+
+Karena kecil, Scheme cocok untuk memahami apa yang sebenarnya terjadi di dalam program. Contoh di sini jalan langsung di perangkatmu memakai BiwaScheme, dan bisa dijalankan juga dengan Guile di komputer.
+@@ pasang
+Di Ubuntu, jalankan `sudo apt install guile-3.0`. Untuk Windows dan Mac, Racket dari racket-lang.org paling mudah dipasang.
+Simpan sebagai `main.scm`, lalu jalankan dengan `guile main.scm`.
+Kalau memakai `read-line` di Guile, tulis `(use-modules (ice-9 rdelim))` di baris pertama.
+@@ salah
+display tidak pindah baris: Tambahkan `(newline)` setelahnya.
+Tanda tanya pada nama fungsi: Fungsi yang menjawab benar atau salah berakhiran `?`, misalnya `even?`.
+Kurung berlebih: `(f)` memanggil fungsi, `f` hanya menyebut namanya.
+define di tengah: Di dalam fungsi, pakai `let` untuk memberi nama pada nilai.
+@@ halo
+`display` menampilkan nilai, `newline` pindah baris. Komentar diawali titik koma.
+== contoh
+; Baris ini komentar, tidak dijalankan
+(display "Halo, dunia!")
+(newline)
+(display "Ini program Scheme pertamaku.")
+(newline)
+== jawab
+(display "Selamat datang!")
+(newline)
+(display "Aku belajar Scheme.")
+(newline)
+@@ variabel
+`(define nama nilai)` memberi nama. Karena `display` hanya menerima satu nilai, kita buat pembantu kecil bernama `tulis` yang menampilkan beberapa nilai sekaligus. Benar ditulis `#t`, salah ditulis `#f`.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define nama "Budi")
+(define umur 15)
+(define tinggi 162.5)
+(define pelajar #t)
+
+(tulis "Nama: " nama)
+(tulis "Umur: " umur)
+(tulis "Tinggi: " tinggi)
+(tulis "Pelajar: " pelajar)
+== jawab
+(define barang "Buku tulis")
+(define harga 4500)
+
+(for-each display (list barang " harganya " harga " rupiah"))
+(newline)
+@@ hitung
+Tanda hitung ditulis paling depan. `quotient` memberi hasil bagi bulat, `remainder` sisanya. Supaya hasilnya pecahan desimal, bagi dengan `5.0`.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define a 17)
+(define b 5)
+
+(tulis a " + " b " = " (+ a b))
+(tulis a " - " b " = " (- a b))
+(tulis a " x " b " = " (* a b))
+(tulis a " : " b " = " (quotient a b) " sisa " (remainder a b))
+(tulis "Pecahan: " (/ a 5.0))
+== jawab
+(define menit 250)
+
+(for-each display
+  (list (quotient menit 60) " jam " (remainder menit 60) " menit"))
+(newline)
+@@ teks
+`string-append` menyambung, `string-length` menghitung panjang, `string-upcase` membuat huruf besar, dan `substring` mengambil potongan dari posisi awal sampai sebelum posisi akhir.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define nama "Siti Aminah")
+
+(tulis (string-append "Halo, " nama "!"))
+(tulis "Panjang: " (string-length nama))
+(tulis (string-upcase nama))
+(tulis (substring nama 0 4))
+== jawab
+(define kata "Kalimantan")
+
+(display (string-length kata))
+(newline)
+(display (string-upcase (substring kata 0 3)))
+(newline)
+@@ masukan
+`(read-line)` membaca satu baris teks, dan `string->number` mengubahnya menjadi bilangan. Tanda `->` dalam nama fungsi dibaca "menjadi".
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define nama (read-line))
+(define lahir (string->number (read-line)))
+
+(tulis "Halo, " nama "!")
+(tulis "Tahun 2027 umurmu " (- 2027 lahir) ".")
+== jawab
+(define nama (read-line))
+(define umur (string->number (read-line)))
+
+(for-each display
+  (list nama " tahun depan berumur " (+ umur 1) " tahun"))
+(newline)
+@@ jika
+`(if syarat ya tidak)` memilih satu dari dua. `cond` memeriksa beberapa syarat dari atas ke bawah, dan `else` menangkap sisanya.
+== contoh
+(define nilai 78)
+
+(display (if (>= nilai 70) "Lulus" "Belum lulus"))
+(newline)
+
+(display "Predikat ")
+(display
+  (cond ((>= nilai 85) "A")
+        ((>= nilai 75) "B")
+        (else "C")))
+(newline)
+== jawab
+(define n (string->number (read-line)))
+
+(display (if (even? n) "Genap" "Ganjil"))
+(newline)
+@@ pilihan
+`case` mencocokkan satu nilai. Setiap pilihan berupa daftar kemungkinan di dalam kurung.
+== contoh
+(define hari 3)
+
+(define nama
+  (case hari
+    ((1) "Senin")
+    ((2) "Selasa")
+    ((3) "Rabu")
+    (else "hari lain")))
+
+(for-each display (list "Hari ke-" hari ": " nama))
+(newline)
+
+(display
+  (case hari
+    ((6 7) "Libur")
+    (else "Masuk sekolah")))
+(newline)
+== jawab
+(define bulan (string->number (read-line)))
+
+(display
+  (case bulan
+    ((2) 28)
+    ((4 6 9 11) 30)
+    (else 31)))
+(newline)
+@@ ulang
+`do` punya tiga bagian: nama hitungan beserta langkahnya, syarat berhenti, lalu isinya. Hitungan berhenti saat syaratnya terpenuhi, jadi `(> i 5)` membuat hitungan sampai 5.
+== contoh
+(do ((i 1 (+ i 1)))
+    ((> i 5))
+  (display i)
+  (display " "))
+(newline)
+
+(do ((i 10 (- i 2)))
+    ((< i 1))
+  (display i)
+  (display " "))
+(newline)
+
+(do ((i 1 (+ i 1)))
+    ((> i 3))
+  (display (make-string i #\*))
+  (newline))
+== jawab
+(define n (string->number (read-line)))
+
+(do ((i 1 (+ i 1)))
+    ((> i 5))
+  (for-each display (list n " x " i " = " (* n i)))
+  (newline))
+@@ selama
+Pengulangan khas Scheme adalah fungsi yang memanggil dirinya sendiri. `(let ulang ((nama awal) ...) ...)` membuat fungsi kecil bernama `ulang` lalu langsung menjalankannya. Cara ini tidak menghabiskan memori, berapa pun banyaknya putaran.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(let ulang ((tabungan 10000) (minggu 0))
+  (if (< tabungan 25000)
+      (let ((baru (+ tabungan 5000))
+            (ke (+ minggu 1)))
+        (tulis "Minggu " ke ": " baru)
+        (ulang baru ke))
+      (tulis "Cukup setelah " minggu " minggu")))
+== jawab
+(let ulang ((jumlah 0))
+  (let ((n (string->number (read-line))))
+    (if (= n 0)
+        (begin (display jumlah) (newline))
+        (ulang (+ jumlah n)))))
+@@ fungsi
+`(define (nama parameter) isi)` membuat fungsi. Nilai terakhir menjadi hasilnya, tanpa kata kunci khusus.
+== contoh
+(define (sapa nama)
+  (display (string-append "Halo, " nama "!"))
+  (newline))
+
+(define (luas panjang lebar)
+  (* panjang lebar))
+
+(sapa "Andi")
+(sapa "Dewi")
+(display "Luas: ")
+(display (luas 6 4))
+(newline)
+== jawab
+(define (terbesar a b)
+  (if (> a b) a b))
+
+(define x (string->number (read-line)))
+(define y (string->number (read-line)))
+(display (terbesar x y))
+(newline)
+@@ daftar
+`(list ...)` membuat daftar. Nama lama untuk "isi pertama" adalah `car` dan untuk "sisanya" adalah `cdr`. Hampir semua pekerjaan dengan daftar memakai dua fungsi itu.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define buah (append (list "apel" "jeruk" "mangga") (list "langsat")))
+
+(tulis "Banyak buah: " (length buah))
+(tulis "Buah pertama: " (car buah))
+
+(let ulang ((sisa buah) (nomor 1))
+  (if (not (null? sisa))
+      (begin
+        (tulis nomor ". " (car sisa))
+        (ulang (cdr sisa) (+ nomor 1)))))
+== jawab
+(define (baca-daftar n)
+  (if (= n 0)
+      '()
+      (let ((satu (read-line)))
+        (cons satu (baca-daftar (- n 1))))))
+
+(define n (string->number (read-line)))
+
+(for-each (lambda (x) (display x) (display " "))
+          (reverse (baca-daftar n)))
+(newline)
+@@ pasangan
+Pasangan nama dan nilai disimpan sebagai daftar berisi pasangan, ditulis `("beras" . 10)`. `assoc` mencari pasangannya, dan hasilnya `#f` kalau tidak ada. Menambah pasangan baru di depan membuat nilai lamanya tertutup.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define stok '(("beras" . 12) ("gula" . 5)))
+(set! stok (append stok '(("kopi" . 30))))
+
+(tulis "Stok gula: " (cdr (assoc "gula" stok)))
+(tulis "Telur ada? " (if (assoc "telur" stok) "ya" "tidak"))
+
+(for-each
+  (lambda (p) (tulis (car p) ": " (cdr p)))
+  stok)
+== jawab
+(define harga '(("beras" . 15000) ("gula" . 17500) ("telur" . 28000)))
+(define ketemu (assoc (read-line) harga))
+
+(display (if ketemu (cdr ketemu) "Tidak ada"))
+(newline)
+@@ objek
+Objek bisa dibuat hanya dengan fungsi. `buat-kucing` mengembalikan fungsi baru yang mengingat `nama` dan `umur`, lalu bertindak sesuai pesan yang diterimanya. Inilah asal-usul gagasan "mengirim pesan ke objek".
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define (buat-kucing nama umur)
+  (lambda (pesan)
+    (case pesan
+      ((keterangan) (tulis nama " umur " umur " tahun"))
+      ((suara) (tulis nama ": Meong!"))
+      ((ulang-tahun) (set! umur (+ umur 1))))))
+
+(define k (buat-kucing "Belang" 2))
+(k 'keterangan)
+(k 'suara)
+(k 'ulang-tahun)
+(k 'keterangan)
+== jawab
+(define (buat-barang nama harga jumlah)
+  (lambda (pesan)
+    (case pesan
+      ((nama) nama)
+      ((total) (* harga jumlah)))))
+
+(define nama (read-line))
+(define harga (string->number (read-line)))
+(define jumlah (string->number (read-line)))
+(define b (buat-barang nama harga jumlah))
+
+(for-each display (list (b 'nama) ": " (b 'total)))
+(newline)
+@@ galat
+`string->number` tidak membuat program berhenti kalau teksnya bukan bilangan. Hasilnya `#f`, jadi cukup diperiksa dengan `if`.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define (ubah teks)
+  (let ((angka (string->number teks)))
+    (if angka
+        (tulis "Hasil: " (* angka 10))
+        (tulis "\"" teks "\" bukan bilangan"))))
+
+(ubah "12")
+(ubah "12a")
+(tulis "Program tetap berjalan")
+== jawab
+(define a (string->number (read-line)))
+(define b (string->number (read-line)))
+
+(display (if (= b 0) "Tidak bisa dibagi nol" (quotient a b)))
+(newline)
+@@ nilai
+`filter` menyaring, `map` mengubah setiap isi, dan `apply` memakai seluruh isi daftar sebagai masukan sebuah fungsi. `(apply + angka)` berarti jumlahkan semuanya.
+== contoh
+(define angka '(3 8 5 12 7))
+
+(define (tampil judul daftar)
+  (display judul)
+  (for-each (lambda (x) (display " ") (display x)) daftar)
+  (newline))
+
+(tampil "Lebih dari 5:" (filter (lambda (x) (> x 5)) angka))
+(tampil "Dikali dua:" (map (lambda (x) (* x 2)) angka))
+(tampil "Jumlah:" (list (apply + angka)))
+== jawab
+(define (dari-sampai a b)
+  (if (> a b) '() (cons a (dari-sampai (+ a 1) b))))
+
+(define n (string->number (read-line)))
+
+(for-each
+  (lambda (x) (display (* x x)) (display " "))
+  (filter even? (dari-sampai 1 n)))
+(newline)
+@@ proyek
+Scheme tidak punya pola lebar kolom bawaan, jadi kita buat dua pembantu: `kiri` menambah spasi di belakang, `kanan` menambah spasi di depan. Setiap barang disimpan sebagai daftar berisi nama, jumlah, dan harga.
+== contoh
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define (isi-spasi teks lebar)
+  (make-string (max 0 (- lebar (string-length teks))) #\space))
+(define (kiri teks lebar)
+  (string-append teks (isi-spasi teks lebar)))
+(define (kanan angka lebar)
+  (let ((teks (number->string angka)))
+    (string-append (isi-spasi teks lebar) teks)))
+
+(define keranjang
+  '(("Beras" 2 15000) ("Gula" 1 17500) ("Telur" 10 2500)))
+(define (subtotal b) (* (cadr b) (caddr b)))
+(define garis (make-string 30 #\-))
+
+(tulis "WARUNG BU SARI")
+(tulis garis)
+(for-each
+  (lambda (b)
+    (tulis (kiri (car b) 10) (kanan (cadr b) 2) " x " (kanan (caddr b) 5)
+           (kanan (subtotal b) 10)))
+  keranjang)
+(tulis garis)
+
+(define total (apply + (map subtotal keranjang)))
+(define diskon (if (>= total 50000) (quotient total 10) 0))
+(tulis (kiri "Total" 20) (kanan total 10))
+(tulis (kiri "Diskon 10%" 20) (kanan diskon 10))
+(tulis (kiri "Bayar" 20) (kanan (- total diskon) 10))
+== jawab
+(define (tulis . isi)
+  (for-each display isi)
+  (newline))
+
+(define (baca-angka) (string->number (read-line)))
+
+(define (belanja n total)
+  (if (= n 0)
+      total
+      (let* ((nama (read-line))
+             (harga (baca-angka))
+             (subtotal (* harga (baca-angka))))
+        (tulis nama " = " subtotal)
+        (belanja (- n 1) (+ total subtotal)))))
+
+(define total (belanja (baca-angka) 0))
+(tulis "Total = " total)
+(if (>= total 100000)
+    (begin
+      (tulis "Diskon = " (quotient total 10))
+      (tulis "Bayar = " (- total (quotient total 10)))))

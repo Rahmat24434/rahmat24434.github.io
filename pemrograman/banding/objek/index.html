@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class dan objek dalam 39 Bahasa Pemrograman | Kodingku</title>
+<meta name="description" content="Class dan objek ditulis dalam 39 bahasa pemrograman: Python, JavaScript, Java, C, C++, PHP, Go, dan lainnya. Program yang sama, supaya mudah dibandingkan.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/banding/objek/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/banding/objek/">
+<meta property="og:title" content="Class dan objek dalam 39 Bahasa Pemrograman | Kodingku">
+<meta property="og:description" content="Class dan objek ditulis dalam 39 bahasa pemrograman: Python, JavaScript, Java, C, C++, PHP, Go, dan lainnya. Program yang sama, supaya mudah dibandingkan.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Bandingkan","item":"https://urusanku.id/pemrograman/banding/"},{"@type":"ListItem","position":3,"name":"Objek dan struct","item":"https://urusanku.id/pemrograman/banding/objek/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/">Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/" aria-current=page>Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/banding/">Bandingkan</a> / Objek dan struct</nav>
+<header class="kpl1"><h1>Objek dan struct dalam 39 bahasa</h1><p>Semua program di halaman ini menampilkan hasil yang sama. Yang paling pendek 10 baris (Scala), yang paling panjang 38 baris (Fortran).</p></header>
+<div class="cth" style="max-width:420px"><b>Hasilnya</b><pre>Belang umur 2 tahun
+Belang: Meong!
+Belang umur 3 tahun</pre></div>
+<div class="grd"><article id="python"><header><a href="/pemrograman/python/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>Py</b></span></a><h2><a href="/pemrograman/python/objek/">Python</a></h2><small>16 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing:
+    <i class=k>def</i> <i class=f>__init__</i>(<i class=t>self</i>, nama, umur):
+        <i class=t>self</i>.nama = nama
+        <i class=t>self</i>.umur = umur
+
+    <i class=k>def</i> <i class=f>suara</i>(<i class=t>self</i>):
+        <i class=t>print</i>(<i class=s>f"{self.nama}: Meong!"</i>)
+
+    <i class=k>def</i> <i class=f>ulang_tahun</i>(<i class=t>self</i>):
+        <i class=t>self</i>.umur += <i class=n>1</i>
+
+k = <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>print</i>(<i class=s>f"{k.nama} umur {k.umur} tahun"</i>)
+k.<i class=f>suara</i>()
+k.<i class=f>ulang_tahun</i>()
+<i class=t>print</i>(<i class=s>f"{k.nama} umur {k.umur} tahun"</i>)</code></pre></article><article id="javascript"><header><a href="/pemrograman/javascript/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>JS</b></span></a><h2><a href="/pemrograman/javascript/objek/">JavaScript</a></h2><small>20 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing {
+  <i class=f>constructor</i>(nama, umur) {
+    <i class=k>this</i>.nama = nama;
+    <i class=k>this</i>.umur = umur;
+  }
+
+  <i class=f>suara</i>() {
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>`${this.nama}: Meong!`</i>);
+  }
+
+  <i class=f>ulangTahun</i>() {
+    <i class=k>this</i>.umur++;
+  }
+}
+
+<i class=k>const</i> k = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${k.nama} umur ${k.umur} tahun`</i>);
+k.<i class=f>suara</i>();
+k.<i class=f>ulangTahun</i>();
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${k.nama} umur ${k.umur} tahun`</i>);</code></pre></article><article id="java"><header><a href="/pemrograman/java/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Java</b></span></a><h2><a href="/pemrograman/java/objek/">Java</a></h2><small>27 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing {
+    <i class=t>String</i> nama;
+    <i class=t>int</i> umur;
+
+    <i class=f>Kucing</i>(<i class=t>String</i> nama, <i class=t>int</i> umur) {
+        <i class=k>this</i>.nama = nama;
+        <i class=k>this</i>.umur = umur;
+    }
+
+    <i class=k>void</i> <i class=f>suara</i>() {
+        <i class=t>System</i>.out.<i class=f>println</i>(nama + <i class=s>": Meong!"</i>);
+    }
+
+    <i class=k>void</i> <i class=f>ulangTahun</i>() {
+        umur++;
+    }
+}
+
+<i class=k>public</i> <i class=k>class</i> Main {
+    <i class=k>public</i> <i class=k>static</i> <i class=k>void</i> <i class=f>main</i>(<i class=t>String</i>[] args) {
+        Kucing k = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+        <i class=t>System</i>.out.<i class=f>println</i>(k.nama + <i class=s>" umur "</i> + k.umur + <i class=s>" tahun"</i>);
+        k.<i class=f>suara</i>();
+        k.<i class=f>ulangTahun</i>();
+        <i class=t>System</i>.out.<i class=f>println</i>(k.nama + <i class=s>" umur "</i> + k.umur + <i class=s>" tahun"</i>);
+    }
+}</code></pre></article><article id="c"><header><a href="/pemrograman/c/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>C</b></span></a><h2><a href="/pemrograman/c/objek/">C</a></h2><small>23 baris</small></header><pre class="kdd"><code><i class=d>#include &lt;stdio.h&gt;</i>
+
+<i class=k>struct</i> Kucing {
+    <i class=k>const</i> <i class=t>char</i> *nama;
+    <i class=t>int</i> umur;
+};
+
+<i class=t>void</i> <i class=f>suara</i>(<i class=k>const</i> <i class=k>struct</i> Kucing *k) {
+    <i class=f>printf</i>(<i class=s>"%s: Meong!\n"</i>, k-&gt;nama);
+}
+
+<i class=t>void</i> <i class=f>ulang_tahun</i>(<i class=k>struct</i> Kucing *k) {
+    k-&gt;umur++;
+}
+
+<i class=t>int</i> <i class=f>main</i>(<i class=t>void</i>) {
+    <i class=k>struct</i> Kucing k = {<i class=s>"Belang"</i>, <i class=n>2</i>};
+    <i class=f>printf</i>(<i class=s>"%s umur %d tahun\n"</i>, k.nama, k.umur);
+    <i class=f>suara</i>(&amp;k);
+    <i class=f>ulang_tahun</i>(&amp;k);
+    <i class=f>printf</i>(<i class=s>"%s umur %d tahun\n"</i>, k.nama, k.umur);
+    <i class=k>return</i> <i class=n>0</i>;
+}</code></pre></article><article id="cpp"><header><a href="/pemrograman/cpp/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>C++</b></span></a><h2><a href="/pemrograman/cpp/objek/">C++</a></h2><small>27 baris</small></header><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=k>class</i> Kucing {
+<i class=k>public</i>:
+    <i class=t>string</i> nama;
+    <i class=t>int</i> umur;
+
+    <i class=f>Kucing</i>(<i class=t>string</i> n, <i class=t>int</i> u) : <i class=f>nama</i>(n), <i class=f>umur</i>(u) {}
+
+    <i class=t>void</i> <i class=f>suara</i>() <i class=k>const</i> {
+        <i class=t>cout</i> &lt;&lt; nama &lt;&lt; <i class=s>": Meong!\n"</i>;
+    }
+
+    <i class=t>void</i> <i class=f>ulangTahun</i>() {
+        umur++;
+    }
+};
+
+<i class=t>int</i> <i class=f>main</i>() {
+    Kucing <i class=f>k</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+    <i class=t>cout</i> &lt;&lt; k.nama &lt;&lt; <i class=s>" umur "</i> &lt;&lt; k.umur &lt;&lt; <i class=s>" tahun\n"</i>;
+    k.<i class=f>suara</i>();
+    k.<i class=f>ulangTahun</i>();
+    <i class=t>cout</i> &lt;&lt; k.nama &lt;&lt; <i class=s>" umur "</i> &lt;&lt; k.umur &lt;&lt; <i class=s>" tahun\n"</i>;
+}</code></pre></article><article id="csharp"><header><a href="/pemrograman/csharp/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>C#</b></span></a><h2><a href="/pemrograman/csharp/objek/">C#</a></h2><small>23 baris</small></header><pre class="kdd"><code><i class=k>using</i> System;
+
+<i class=k>var</i> k = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{k.Nama} umur {k.Umur} tahun"</i>);
+k.<i class=f>Suara</i>();
+k.<i class=f>UlangTahun</i>();
+<i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{k.Nama} umur {k.Umur} tahun"</i>);
+
+<i class=k>class</i> Kucing
+{
+    <i class=k>public</i> <i class=t>string</i> Nama { <i class=k>get</i>; }
+    <i class=k>public</i> <i class=t>int</i> Umur { <i class=k>get</i>; <i class=k>private</i> <i class=k>set</i>; }
+
+    <i class=k>public</i> <i class=f>Kucing</i>(<i class=t>string</i> nama, <i class=t>int</i> umur)
+    {
+        Nama = nama;
+        Umur = umur;
+    }
+
+    <i class=k>public</i> <i class=k>void</i> <i class=f>Suara</i>() =&gt; <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{Nama}: Meong!"</i>);
+
+    <i class=k>public</i> <i class=k>void</i> <i class=f>UlangTahun</i>() =&gt; Umur++;
+}</code></pre></article><article id="php"><header><a href="/pemrograman/php/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>PHP</b></span></a><h2><a href="/pemrograman/php/objek/">PHP</a></h2><small>21 baris</small></header><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=k>class</i> Kucing {
+    <i class=k>public</i> <i class=k>function</i> <i class=f>__construct</i>(
+        <i class=k>public</i> <i class=t>string</i> <i class=v>$nama</i>,
+        <i class=k>public</i> <i class=t>int</i> <i class=v>$umur</i>,
+    ) {}
+
+    <i class=k>public</i> <i class=k>function</i> <i class=f>suara</i>(): <i class=t>void</i> {
+        <i class=k>echo</i> <i class=s>"{$this-&gt;nama}: Meong!\n"</i>;
+    }
+
+    <i class=k>public</i> <i class=k>function</i> <i class=f>ulangTahun</i>(): <i class=t>void</i> {
+        <i class=v>$this</i>-&gt;umur++;
+    }
+}
+
+<i class=v>$k</i> = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=k>echo</i> <i class=s>"{$k-&gt;nama} umur {$k-&gt;umur} tahun\n"</i>;
+<i class=v>$k</i>-&gt;<i class=f>suara</i>();
+<i class=v>$k</i>-&gt;<i class=f>ulangTahun</i>();
+<i class=k>echo</i> <i class=s>"{$k-&gt;nama} umur {$k-&gt;umur} tahun\n"</i>;</code></pre></article><article id="kotlin"><header><a href="/pemrograman/kotlin/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Kt</b></span></a><h2><a href="/pemrograman/kotlin/objek/">Kotlin</a></h2><small>17 baris</small></header><pre class="kdd"><code><i class=k>class</i> <i class=f>Kucing</i>(<i class=k>val</i> nama: <i class=t>String</i>, <i class=k>var</i> umur: <i class=t>Int</i>) {
+    <i class=k>fun</i> <i class=f>suara</i>() {
+        <i class=f>println</i>(<i class=s>"$nama: Meong!"</i>)
+    }
+
+    <i class=k>fun</i> <i class=f>ulangTahun</i>() {
+        umur++
+    }
+}
+
+<i class=k>fun</i> <i class=f>main</i>() {
+    <i class=k>val</i> k = <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+    <i class=f>println</i>(<i class=s>"${k.nama} umur ${k.umur} tahun"</i>)
+    k.<i class=f>suara</i>()
+    k.<i class=f>ulangTahun</i>()
+    <i class=f>println</i>(<i class=s>"${k.nama} umur ${k.umur} tahun"</i>)
+}</code></pre></article><article id="go"><header><a href="/pemrograman/go/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Go</b></span></a><h2><a href="/pemrograman/go/objek/">Go</a></h2><small>24 baris</small></header><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>type</i> Kucing <i class=k>struct</i> {
+	Nama <i class=t>string</i>
+	Umur <i class=t>int</i>
+}
+
+<i class=k>func</i> (k Kucing) <i class=f>Suara</i>() {
+	<i class=t>fmt</i>.<i class=f>Println</i>(k.Nama + <i class=s>": Meong!"</i>)
+}
+
+<i class=k>func</i> (k *Kucing) <i class=f>UlangTahun</i>() {
+	k.Umur++
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	k := Kucing{Nama: <i class=s>"Belang"</i>, Umur: <i class=n>2</i>}
+	<i class=t>fmt</i>.<i class=f>Println</i>(k.Nama, <i class=s>"umur"</i>, k.Umur, <i class=s>"tahun"</i>)
+	k.<i class=f>Suara</i>()
+	k.<i class=f>UlangTahun</i>()
+	<i class=t>fmt</i>.<i class=f>Println</i>(k.Nama, <i class=s>"umur"</i>, k.Umur, <i class=s>"tahun"</i>)
+}</code></pre></article><article id="typescript"><header><a href="/pemrograman/typescript/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>TS</b></span></a><h2><a href="/pemrograman/typescript/objek/">TypeScript</a></h2><small>23 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing {
+  <i class=k>readonly</i> nama: <i class=t>string</i>;
+  umur: <i class=t>number</i>;
+
+  <i class=f>constructor</i>(nama: <i class=t>string</i>, umur: <i class=t>number</i>) {
+    <i class=k>this</i>.nama = nama;
+    <i class=k>this</i>.umur = umur;
+  }
+
+  <i class=f>suara</i>(): <i class=k>void</i> {
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>`${this.nama}: Meong!`</i>);
+  }
+
+  <i class=f>ulangTahun</i>(): <i class=k>void</i> {
+    <i class=k>this</i>.umur++;
+  }
+}
+
+<i class=k>const</i> k = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${k.nama} umur ${k.umur} tahun`</i>);
+k.<i class=f>suara</i>();
+k.<i class=f>ulangTahun</i>();
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${k.nama} umur ${k.umur} tahun`</i>);</code></pre></article><article id="rust"><header><a href="/pemrograman/rust/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Rs</b></span></a><h2><a href="/pemrograman/rust/objek/">Rust</a></h2><small>26 baris</small></header><pre class="kdd"><code><i class=k>struct</i> Kucing {
+    nama: <i class=t>String</i>,
+    umur: <i class=t>u32</i>,
+}
+
+<i class=k>impl</i> Kucing {
+    <i class=k>fn</i> <i class=f>new</i>(nama: &amp;<i class=t>str</i>, umur: <i class=t>u32</i>) -&gt; <i class=k>Self</i> {
+        Kucing { nama: nama.<i class=f>to_string</i>(), umur }
+    }
+
+    <i class=k>fn</i> <i class=f>suara</i>(&amp;<i class=k>self</i>) {
+        <i class=f>println!</i>(<i class=s>"{}: Meong!"</i>, <i class=k>self</i>.nama);
+    }
+
+    <i class=k>fn</i> <i class=f>ulang_tahun</i>(&amp;<i class=k>mut</i> <i class=k>self</i>) {
+        <i class=k>self</i>.umur += <i class=n>1</i>;
+    }
+}
+
+<i class=k>fn</i> <i class=f>main</i>() {
+    <i class=k>let</i> <i class=k>mut</i> k = Kucing::<i class=f>new</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+    <i class=f>println!</i>(<i class=s>"{} umur {} tahun"</i>, k.nama, k.umur);
+    k.<i class=f>suara</i>();
+    k.<i class=f>ulang_tahun</i>();
+    <i class=f>println!</i>(<i class=s>"{} umur {} tahun"</i>, k.nama, k.umur);
+}</code></pre></article><article id="swift"><header><a href="/pemrograman/swift/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Swift</b></span></a><h2><a href="/pemrograman/swift/objek/">Swift</a></h2><small>18 baris</small></header><pre class="kdd"><code><i class=k>struct</i> Kucing {
+    <i class=k>let</i> nama: <i class=t>String</i>
+    <i class=k>var</i> umur: <i class=t>Int</i>
+
+    <i class=k>func</i> <i class=f>suara</i>() {
+        <i class=f>print</i>(<i class=s>"\(nama): Meong!"</i>)
+    }
+
+    <i class=k>mutating</i> <i class=k>func</i> <i class=f>ulangTahun</i>() {
+        umur += <i class=n>1</i>
+    }
+}
+
+<i class=k>var</i> k = <i class=f>Kucing</i>(nama: <i class=s>"Belang"</i>, umur: <i class=n>2</i>)
+<i class=f>print</i>(<i class=s>"\(k.nama) umur \(k.umur) tahun"</i>)
+k.<i class=f>suara</i>()
+k.<i class=f>ulangTahun</i>()
+<i class=f>print</i>(<i class=s>"\(k.nama) umur \(k.umur) tahun"</i>)</code></pre></article><article id="dart"><header><a href="/pemrograman/dart/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Dart</b></span></a><h2><a href="/pemrograman/dart/objek/">Dart</a></h2><small>20 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing {
+  <i class=k>final</i> <i class=t>String</i> nama;
+  <i class=t>int</i> umur;
+
+  <i class=f>Kucing</i>(<i class=k>this</i>.nama, <i class=k>this</i>.umur);
+
+  <i class=k>void</i> <i class=f>suara</i>() =&gt; <i class=f>print</i>(<i class=s>'$nama: Meong!'</i>);
+
+  <i class=k>void</i> <i class=f>ulangTahun</i>() {
+    umur++;
+  }
+}
+
+<i class=k>void</i> <i class=f>main</i>() {
+  <i class=k>var</i> k = <i class=f>Kucing</i>(<i class=s>'Belang'</i>, <i class=n>2</i>);
+  <i class=f>print</i>(<i class=s>'${k.nama} umur ${k.umur} tahun'</i>);
+  k.<i class=f>suara</i>();
+  k.<i class=f>ulangTahun</i>();
+  <i class=f>print</i>(<i class=s>'${k.nama} umur ${k.umur} tahun'</i>);
+}</code></pre></article><article id="ruby"><header><a href="/pemrograman/ruby/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Rb</b></span></a><h2><a href="/pemrograman/ruby/objek/">Ruby</a></h2><small>22 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing
+  <i class=k>attr_reader</i> <i class=v>:nama</i>, <i class=v>:umur</i>
+
+  <i class=k>def</i> <i class=f>initialize</i>(nama, umur)
+    <i class=v>@nama</i> = nama
+    <i class=v>@umur</i> = umur
+  <i class=k>end</i>
+
+  <i class=k>def</i> suara
+    <i class=t>puts</i> <i class=s>"#{@nama}: Meong!"</i>
+  <i class=k>end</i>
+
+  <i class=k>def</i> ulang_tahun
+    <i class=v>@umur</i> += <i class=n>1</i>
+  <i class=k>end</i>
+<i class=k>end</i>
+
+k = Kucing.<i class=f>new</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>puts</i> <i class=s>"#{k.nama} umur #{k.umur} tahun"</i>
+k.suara
+k.ulang_tahun
+<i class=t>puts</i> <i class=s>"#{k.nama} umur #{k.umur} tahun"</i></code></pre></article><article id="r"><header><a href="/pemrograman/r/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>R</b></span></a><h2><a href="/pemrograman/r/objek/">R</a></h2><small>14 baris</small></header><pre class="kdd"><code>kucing &lt;- <i class=k>function</i>(nama, umur) <i class=t>list</i>(nama = nama, umur = umur)
+
+suara &lt;- <i class=k>function</i>(k) <i class=t>cat</i>(k$nama, <i class=s>": Meong!\n"</i>, sep = <i class=s>""</i>)
+
+ulang_tahun &lt;- <i class=k>function</i>(k) {
+  k$umur &lt;- k$umur + <i class=n>1</i>
+  k
+}
+
+k &lt;- <i class=f>kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>cat</i>(k$nama, <i class=s>"umur"</i>, k$umur, <i class=s>"tahun\n"</i>)
+<i class=f>suara</i>(k)
+k &lt;- <i class=f>ulang_tahun</i>(k)
+<i class=t>cat</i>(k$nama, <i class=s>"umur"</i>, k$umur, <i class=s>"tahun\n"</i>)</code></pre></article><article id="pascal"><header><a href="/pemrograman/pascal/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Pas</b></span></a><h2><a href="/pemrograman/pascal/objek/">Pascal</a></h2><small>27 baris</small></header><pre class="kdd"><code><i class=k>program</i> Peliharaan;
+<i class=k>type</i>
+  TKucing = <i class=k>record</i>
+    nama: <i class=t>string</i>;
+    umur: <i class=t>integer</i>;
+  <i class=k>end</i>;
+
+<i class=k>procedure</i> <i class=f>suara</i>(k: TKucing);
+<i class=k>begin</i>
+  <i class=t>writeln</i>(k.nama, <i class=s>': Meong!'</i>);
+<i class=k>end</i>;
+
+<i class=k>procedure</i> <i class=f>ulangTahun</i>(<i class=k>var</i> k: TKucing);
+<i class=k>begin</i>
+  k.umur := k.umur + <i class=n>1</i>;
+<i class=k>end</i>;
+
+<i class=k>var</i>
+  k: TKucing;
+<i class=k>begin</i>
+  k.nama := <i class=s>'Belang'</i>;
+  k.umur := <i class=n>2</i>;
+  <i class=t>writeln</i>(k.nama, <i class=s>' umur '</i>, k.umur, <i class=s>' tahun'</i>);
+  <i class=f>suara</i>(k);
+  <i class=f>ulangTahun</i>(k);
+  <i class=t>writeln</i>(k.nama, <i class=s>' umur '</i>, k.umur, <i class=s>' tahun'</i>);
+<i class=k>end</i>.</code></pre></article><article id="lua"><header><a href="/pemrograman/lua/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Lua</b></span></a><h2><a href="/pemrograman/lua/objek/">Lua</a></h2><small>20 baris</small></header><pre class="kdd"><code><i class=k>local</i> Kucing = {}
+Kucing.__index = Kucing
+
+<i class=k>function</i> Kucing.<i class=f>baru</i>(nama, umur)
+  <i class=k>return</i> <i class=t>setmetatable</i>({ nama = nama, umur = umur }, Kucing)
+<i class=k>end</i>
+
+<i class=k>function</i> Kucing:<i class=f>suara</i>()
+  <i class=t>print</i>(<i class=t>self</i>.nama .. <i class=s>": Meong!"</i>)
+<i class=k>end</i>
+
+<i class=k>function</i> Kucing:<i class=f>ulang_tahun</i>()
+  <i class=t>self</i>.umur = <i class=t>self</i>.umur + <i class=n>1</i>
+<i class=k>end</i>
+
+<i class=k>local</i> k = Kucing.<i class=f>baru</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>print</i>(k.nama .. <i class=s>" umur "</i> .. k.umur .. <i class=s>" tahun"</i>)
+k:<i class=f>suara</i>()
+k:<i class=f>ulang_tahun</i>()
+<i class=t>print</i>(k.nama .. <i class=s>" umur "</i> .. k.umur .. <i class=s>" tahun"</i>)</code></pre></article><article id="vb"><header><a href="/pemrograman/vb/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>VB</b></span></a><h2><a href="/pemrograman/vb/objek/">Visual Basic</a></h2><small>29 baris</small></header><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Public</i> <i class=k>Class</i> Kucing
+    <i class=k>Public</i> <i class=k>Property</i> Nama <i class=k>As</i> <i class=t>String</i>
+    <i class=k>Public</i> <i class=k>Property</i> Umur <i class=k>As</i> <i class=t>Integer</i>
+
+    <i class=k>Public</i> <i class=k>Sub</i> <i class=k>New</i>(nama <i class=k>As</i> <i class=t>String</i>, umur <i class=k>As</i> <i class=t>Integer</i>)
+        <i class=k>Me</i>.Nama = nama
+        <i class=k>Me</i>.Umur = umur
+    <i class=k>End</i> <i class=k>Sub</i>
+
+    <i class=k>Public</i> <i class=k>Sub</i> <i class=f>Suara</i>()
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{Nama}: Meong!"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+
+    <i class=k>Public</i> <i class=k>Sub</i> <i class=f>UlangTahun</i>()
+        Umur += <i class=n>1</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Class</i>
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> k <i class=k>As</i> <i class=k>New</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{k.Nama} umur {k.Umur} tahun"</i>)
+        k.<i class=f>Suara</i>()
+        k.<i class=f>UlangTahun</i>()
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{k.Nama} umur {k.Umur} tahun"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></article><article id="basic"><header><a href="/pemrograman/basic/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Bas</b></span></a><h2><a href="/pemrograman/basic/objek/">BASIC</a></h2><small>21 baris</small></header><pre class="kdd"><code><i class=k>TYPE</i> Kucing
+    nama <i class=k>AS</i> <i class=t>STRING</i>
+    umur <i class=k>AS</i> <i class=t>INTEGER</i>
+<i class=k>END</i> <i class=k>TYPE</i>
+
+<i class=k>DIM</i> k <i class=k>AS</i> Kucing
+k.nama = <i class=s>"Belang"</i>
+k.umur = <i class=n>2</i>
+
+keterangan k
+<i class=k>PRINT</i> k.nama; <i class=s>": Meong!"</i>
+ulangTahun k
+keterangan k
+
+<i class=k>SUB</i> <i class=f>keterangan</i> (k <i class=k>AS</i> Kucing)
+    <i class=k>PRINT</i> k.nama; <i class=s>" umur"</i>; k.umur; <i class=s>"tahun"</i>
+<i class=k>END</i> <i class=k>SUB</i>
+
+<i class=k>SUB</i> <i class=f>ulangTahun</i> (k <i class=k>AS</i> Kucing)
+    k.umur = k.umur + <i class=n>1</i>
+<i class=k>END</i> <i class=k>SUB</i></code></pre></article><article id="haskell"><header><a href="/pemrograman/haskell/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Hs</b></span></a><h2><a href="/pemrograman/haskell/objek/">Haskell</a></h2><small>17 baris</small></header><pre class="kdd"><code><i class=k>data</i> <i class=t>Kucing</i> = <i class=t>Kucing</i> { nama :: <i class=t>String</i>, umur :: <i class=t>Int</i> }
+
+<i class=f>keterangan</i> :: <i class=t>Kucing</i> -&gt; <i class=t>String</i>
+<i class=f>keterangan</i> k = nama k ++ <i class=s>" umur "</i> ++ show (umur k) ++ <i class=s>" tahun"</i>
+
+<i class=f>suara</i> :: <i class=t>Kucing</i> -&gt; <i class=t>String</i>
+<i class=f>suara</i> k = nama k ++ <i class=s>": Meong!"</i>
+
+<i class=f>ulangTahun</i> :: <i class=t>Kucing</i> -&gt; <i class=t>Kucing</i>
+<i class=f>ulangTahun</i> k = k { umur = umur k + <i class=n>1</i> }
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> k = <i class=t>Kucing</i> { nama = <i class=s>"Belang"</i>, umur = <i class=n>2</i> }
+  putStrLn (keterangan k)
+  putStrLn (suara k)
+  putStrLn (keterangan (ulangTahun k))</code></pre></article><article id="scala"><header><a href="/pemrograman/scala/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Sc</b></span></a><h2><a href="/pemrograman/scala/objek/">Scala</a></h2><small>10 baris</small></header><pre class="kdd"><code><i class=k>class</i> <i class=f>Kucing</i>(<i class=k>val</i> nama: <i class=t>String</i>, <i class=k>var</i> umur: <i class=t>Int</i>):
+  <i class=k>def</i> <i class=f>suara</i>(): <i class=t>Unit</i> = <i class=t>println</i>(<i class=s>s"$nama: Meong!"</i>)
+  <i class=k>def</i> <i class=f>ulangTahun</i>(): <i class=t>Unit</i> = umur += <i class=n>1</i>
+
+<i class=d>@main</i> <i class=k>def</i> <i class=f>utama</i>(): <i class=t>Unit</i> =
+  <i class=k>val</i> k = <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+  <i class=t>println</i>(<i class=s>s"${k.nama} umur ${k.umur} tahun"</i>)
+  k.<i class=f>suara</i>()
+  k.<i class=f>ulangTahun</i>()
+  <i class=t>println</i>(<i class=s>s"${k.nama} umur ${k.umur} tahun"</i>)</code></pre></article><article id="julia"><header><a href="/pemrograman/julia/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>Jl</b></span></a><h2><a href="/pemrograman/julia/objek/">Julia</a></h2><small>16 baris</small></header><pre class="kdd"><code><i class=k>mutable</i> <i class=k>struct</i> <i class=t>Kucing</i>
+    nama::<i class=t>String</i>
+    umur::<i class=t>Int</i>
+<i class=k>end</i>
+
+<i class=f>suara</i>(k::<i class=t>Kucing</i>) = <i class=t>println</i>(<i class=s>"$(k.nama): Meong!"</i>)
+
+<i class=k>function</i> <i class=f>ulang_tahun!</i>(k::<i class=t>Kucing</i>)
+    k.umur += <i class=n>1</i>
+<i class=k>end</i>
+
+k = <i class=t>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>println</i>(<i class=s>"$(k.nama) umur $(k.umur) tahun"</i>)
+<i class=f>suara</i>(k)
+<i class=f>ulang_tahun!</i>(k)
+<i class=t>println</i>(<i class=s>"$(k.nama) umur $(k.umur) tahun"</i>)</code></pre></article><article id="perl"><header><a href="/pemrograman/perl/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Perl</b></span></a><h2><a href="/pemrograman/perl/objek/">Perl</a></h2><small>27 baris</small></header><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>package</i> Kucing;
+
+<i class=k>sub</i> new {
+    <i class=k>my</i> (<i class=v>$kelas</i>, <i class=v>$nama</i>, <i class=v>$umur</i>) = <i class=v>@_</i>;
+    <i class=k>return</i> <i class=k>bless</i> { nama =&gt; <i class=v>$nama</i>, umur =&gt; <i class=v>$umur</i> }, <i class=v>$kelas</i>;
+}
+
+<i class=k>sub</i> suara {
+    <i class=k>my</i> (<i class=v>$self</i>) = <i class=v>@_</i>;
+    <i class=t>print</i> <i class=s>"$self-&gt;{nama}: Meong!\n"</i>;
+}
+
+<i class=k>sub</i> ulang_tahun {
+    <i class=k>my</i> (<i class=v>$self</i>) = <i class=v>@_</i>;
+    <i class=v>$self</i>-&gt;{umur}++;
+}
+
+<i class=k>package</i> main;
+
+<i class=k>my</i> <i class=v>$k</i> = Kucing-&gt;<i class=f>new</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=t>print</i> <i class=s>"$k-&gt;{nama} umur $k-&gt;{umur} tahun\n"</i>;
+<i class=v>$k</i>-&gt;suara;
+<i class=v>$k</i>-&gt;ulang_tahun;
+<i class=t>print</i> <i class=s>"$k-&gt;{nama} umur $k-&gt;{umur} tahun\n"</i>;</code></pre></article><article id="fortran"><header><a href="/pemrograman/fortran/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>For</b></span></a><h2><a href="/pemrograman/fortran/objek/">Fortran</a></h2><small>38 baris</small></header><pre class="kdd"><code><i class=k>module</i> peliharaan
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>type</i> :: kucing
+    <i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: nama
+    <i class=k>integer</i> :: umur
+  <i class=k>contains</i>
+    <i class=k>procedure</i> :: suara, ulang_tahun, keterangan
+  <i class=k>end</i> <i class=k>type</i> kucing
+
+<i class=k>contains</i>
+
+  <i class=k>subroutine</i> <i class=f>suara</i>(self)
+    <i class=k>class</i>(kucing), <i class=k>intent</i>(<i class=k>in</i>) :: self
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=t>trim</i>(self%nama) // <i class=s>": Meong!"</i>
+  <i class=k>end</i> <i class=k>subroutine</i> suara
+
+  <i class=k>subroutine</i> <i class=f>ulang_tahun</i>(self)
+    <i class=k>class</i>(kucing), <i class=k>intent</i>(<i class=k>inout</i>) :: self
+    self%umur = self%umur + <i class=n>1</i>
+  <i class=k>end</i> <i class=k>subroutine</i> ulang_tahun
+
+  <i class=k>subroutine</i> <i class=f>keterangan</i>(self)
+    <i class=k>class</i>(kucing), <i class=k>intent</i>(<i class=k>in</i>) :: self
+    <i class=k>print</i> <i class=s>'(a, a, i0, a)'</i>, <i class=t>trim</i>(self%nama), <i class=s>" umur "</i>, self%umur, <i class=s>" tahun"</i>
+  <i class=k>end</i> <i class=k>subroutine</i> keterangan
+
+<i class=k>end</i> <i class=k>module</i> peliharaan
+
+<i class=k>program</i> utama
+  <i class=k>use</i> peliharaan
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>type</i>(kucing) :: k
+  k = <i class=f>kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+  <i class=k>call</i> k%<i class=f>keterangan</i>()
+  <i class=k>call</i> k%<i class=f>suara</i>()
+  <i class=k>call</i> k%<i class=f>ulang_tahun</i>()
+  <i class=k>call</i> k%<i class=f>keterangan</i>()
+<i class=k>end</i> <i class=k>program</i> utama</code></pre></article><article id="cobol"><header><a href="/pemrograman/cobol/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Cob</b></span></a><h2><a href="/pemrograman/cobol/objek/">COBOL</a></h2><small>17 baris</small></header><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. PELIHARAAN.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> KUCING.
+   <i class=n>05</i> NAMA  <i class=k>PIC</i> <i class=t>X(10)</i> <i class=k>VALUE</i> <i class=s>"Belang"</i>.
+   <i class=n>05</i> UMUR  <i class=k>PIC</i> <i class=n>9</i> <i class=k>VALUE</i> <i class=n>2</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+UTAMA.
+    <i class=k>PERFORM</i> KETERANGAN
+    <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> TRIM(NAMA) <i class=s>": Meong!"</i>
+    <i class=k>ADD</i> <i class=n>1</i> <i class=k>TO</i> UMUR
+    <i class=k>PERFORM</i> KETERANGAN
+    <i class=k>STOP</i> <i class=k>RUN</i>.
+
+KETERANGAN.
+    <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> TRIM(NAMA) <i class=s>" umur "</i> UMUR <i class=s>" tahun"</i>.</code></pre></article><article id="prolog"><header><a href="/pemrograman/prolog/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Pl</b></span></a><h2><a href="/pemrograman/prolog/objek/">Prolog</a></h2><small>17 baris</small></header><pre class="kdd"><code><i class=k>:-</i> <i class=t>initialization</i>(main).
+
+<i class=f>keterangan</i>(<i class=f>kucing</i>(<i class=v>Nama</i>, <i class=v>Umur</i>)) <i class=k>:-</i>
+    <i class=t>format</i>(<i class=s>"~w umur ~w tahun~n"</i>, [<i class=v>Nama</i>, <i class=v>Umur</i>]).
+
+<i class=f>suara</i>(<i class=f>kucing</i>(<i class=v>Nama</i>, <i class=v>_</i>)) <i class=k>:-</i>
+    <i class=t>format</i>(<i class=s>"~w: Meong!~n"</i>, [<i class=v>Nama</i>]).
+
+<i class=f>ulang_tahun</i>(<i class=f>kucing</i>(<i class=v>Nama</i>, <i class=v>Umur</i>), <i class=f>kucing</i>(<i class=v>Nama</i>, <i class=v>Baru</i>)) <i class=k>:-</i>
+    <i class=v>Baru</i> <i class=k>is</i> <i class=v>Umur</i> + <i class=n>1</i>.
+
+main <i class=k>:-</i>
+    <i class=v>K</i> = <i class=f>kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>),
+    <i class=f>keterangan</i>(<i class=v>K</i>),
+    <i class=f>suara</i>(<i class=v>K</i>),
+    <i class=f>ulang_tahun</i>(<i class=v>K</i>, <i class=v>K2</i>),
+    <i class=f>keterangan</i>(<i class=v>K2</i>).</code></pre></article><article id="fsharp"><header><a href="/pemrograman/fsharp/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>F#</b></span></a><h2><a href="/pemrograman/fsharp/objek/">F#</a></h2><small>12 baris</small></header><pre class="kdd"><code><i class=k>type</i> Kucing =
+    { Nama: <i class=t>string</i>
+      Umur: <i class=t>int</i> }
+
+    <i class=k>member</i> k.<i class=f>Suara</i>() = <i class=t>printfn</i> <i class=s>$"{k.Nama}: Meong!"</i>
+    <i class=k>member</i> k.<i class=f>UlangTahun</i>() = { k <i class=k>with</i> Umur = k.Umur + <i class=n>1</i> }
+
+<i class=k>let</i> k = { Nama = <i class=s>"Belang"</i>; Umur = <i class=n>2</i> }
+<i class=t>printfn</i> <i class=s>$"{k.Nama} umur {k.Umur} tahun"</i>
+k.<i class=f>Suara</i>()
+<i class=k>let</i> k2 = k.<i class=f>UlangTahun</i>()
+<i class=t>printfn</i> <i class=s>$"{k2.Nama} umur {k2.Umur} tahun"</i></code></pre></article><article id="lisp"><header><a href="/pemrograman/lisp/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Lisp</b></span></a><h2><a href="/pemrograman/lisp/objek/">Common Lisp</a></h2><small>13 baris</small></header><pre class="kdd"><code>(<i class=k>defstruct</i> kucing nama umur)
+
+(<i class=k>defun</i> keterangan (<i class=f>k</i>)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a umur ~a tahun~%"</i> (<i class=f>kucing-nama</i> k) (<i class=f>kucing-umur</i> k)))
+
+(<i class=k>defun</i> suara (<i class=f>k</i>)
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a: Meong!~%"</i> (<i class=f>kucing-nama</i> k)))
+
+(<i class=k>let</i> ((<i class=f>k</i> (<i class=f>make-kucing</i> <i class=t>:nama</i> <i class=s>"Belang"</i> <i class=t>:umur</i> <i class=n>2</i>)))
+  (<i class=f>keterangan</i> k)
+  (<i class=f>suara</i> k)
+  (<i class=k>incf</i> (<i class=f>kucing-umur</i> k))
+  (<i class=f>keterangan</i> k))</code></pre></article><article id="clojure"><header><a href="/pemrograman/clojure/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Clj</b></span></a><h2><a href="/pemrograman/clojure/objek/">Clojure</a></h2><small>11 baris</small></header><pre class="kdd"><code>(<i class=k>ns</i> contoh (<i class=k>:gen-class</i>))
+
+(<i class=k>defn</i> keterangan [k] (<i class=f>println</i> (<i class=t>:nama</i> k) <i class=s>"umur"</i> (<i class=t>:umur</i> k) <i class=s>"tahun"</i>))
+(<i class=k>defn</i> suara [k] (<i class=f>println</i> (<i class=f>str</i> (<i class=t>:nama</i> k) <i class=s>": Meong!"</i>)))
+(<i class=k>defn</i> ulang-tahun [k] (<i class=f>update</i> k <i class=t>:umur</i> inc))
+
+(<i class=k>defn</i> -main [&amp; _]
+  (<i class=k>let</i> [k {<i class=t>:nama</i> <i class=s>"Belang"</i> <i class=t>:umur</i> <i class=n>2</i>}]
+    (<i class=f>keterangan</i> k)
+    (<i class=f>suara</i> k)
+    (<i class=f>keterangan</i> (<i class=f>ulang-tahun</i> k))))</code></pre></article><article id="scheme"><header><a href="/pemrograman/scheme/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Scm</b></span></a><h2><a href="/pemrograman/scheme/objek/">Scheme</a></h2><small>16 baris</small></header><pre class="kdd"><code>(<i class=k>define</i> (<i class=f>tulis</i> . isi)
+  (<i class=f>for-each</i> display isi)
+  (<i class=f>newline</i>))
+
+(<i class=k>define</i> (<i class=f>buat-kucing</i> nama umur)
+  (<i class=k>lambda</i> (<i class=f>pesan</i>)
+    (<i class=k>case</i> pesan
+      ((<i class=f>keterangan</i>) (<i class=f>tulis</i> nama <i class=s>" umur "</i> umur <i class=s>" tahun"</i>))
+      ((<i class=f>suara</i>) (<i class=f>tulis</i> nama <i class=s>": Meong!"</i>))
+      ((<i class=f>ulang-tahun</i>) (<i class=k>set!</i> umur (<i class=f>+</i> umur <i class=n>1</i>))))))
+
+(<i class=k>define</i> k (<i class=f>buat-kucing</i> <i class=s>"Belang"</i> <i class=n>2</i>))
+(<i class=f>k</i> 'keterangan)
+(<i class=f>k</i> 'suara)
+(<i class=f>k</i> 'ulang-tahun)
+(<i class=f>k</i> 'keterangan)</code></pre></article><article id="ocaml"><header><a href="/pemrograman/ocaml/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>ML</b></span></a><h2><a href="/pemrograman/ocaml/objek/">OCaml</a></h2><small>11 baris</small></header><pre class="kdd"><code><i class=k>type</i> kucing = { nama : <i class=t>string</i>; umur : <i class=t>int</i> }
+
+<i class=k>let</i> keterangan k = <i class=t>Printf</i>.printf <i class=s>"%s umur %d tahun\n"</i> k.nama k.umur
+<i class=k>let</i> suara k = <i class=t>Printf</i>.printf <i class=s>"%s: Meong!\n"</i> k.nama
+<i class=k>let</i> ulang_tahun k = { k <i class=k>with</i> umur = k.umur + <i class=n>1</i> }
+
+<i class=k>let</i> () =
+  <i class=k>let</i> k = { nama = <i class=s>"Belang"</i>; umur = <i class=n>2</i> } <i class=k>in</i>
+  keterangan k;
+  suara k;
+  keterangan (ulang_tahun k)</code></pre></article><article id="ada"><header><a href="/pemrograman/ada/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Ada</b></span></a><h2><a href="/pemrograman/ada/objek/">Ada</a></h2><small>30 baris</small></header><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   <i class=k>type</i> Kucing <i class=k>is</i> <i class=k>record</i>
+      Nama : <i class=t>String</i> (<i class=n>1</i> .. <i class=n>6</i>);
+      Umur : <i class=t>Natural</i>;
+   <i class=k>end</i> <i class=k>record</i>;
+
+   <i class=k>procedure</i> <i class=f>Keterangan</i> (K : <i class=k>in</i> Kucing) <i class=k>is</i>
+   <i class=k>begin</i>
+      <i class=f>Put_Line</i> (K.Nama &amp; <i class=s>" umur"</i> &amp; K.Umur<i class=d>'Image</i> &amp; <i class=s>" tahun"</i>);
+   <i class=k>end</i> Keterangan;
+
+   <i class=k>procedure</i> <i class=f>Suara</i> (K : <i class=k>in</i> Kucing) <i class=k>is</i>
+   <i class=k>begin</i>
+      <i class=f>Put_Line</i> (K.Nama &amp; <i class=s>": Meong!"</i>);
+   <i class=k>end</i> Suara;
+
+   <i class=k>procedure</i> <i class=f>Ulang_Tahun</i> (K : <i class=k>in</i> <i class=k>out</i> Kucing) <i class=k>is</i>
+   <i class=k>begin</i>
+      K.Umur := K.Umur + <i class=n>1</i>;
+   <i class=k>end</i> Ulang_Tahun;
+
+   K : Kucing := (Nama =&gt; <i class=s>"Belang"</i>, Umur =&gt; <i class=n>2</i>);
+<i class=k>begin</i>
+   <i class=f>Keterangan</i> (K);
+   <i class=f>Suara</i> (K);
+   <i class=f>Ulang_Tahun</i> (K);
+   <i class=f>Keterangan</i> (K);
+<i class=k>end</i> Example;</code></pre></article><article id="d"><header><a href="/pemrograman/d/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>D</b></span></a><h2><a href="/pemrograman/d/objek/">D</a></h2><small>22 baris</small></header><pre class="kdd"><code><i class=k>import</i> std.stdio;
+
+<i class=k>struct</i> Kucing {
+    <i class=t>string</i> nama;
+    <i class=t>int</i> umur;
+
+    <i class=k>void</i> <i class=f>suara</i>() {
+        <i class=t>writeln</i>(nama, <i class=s>": Meong!"</i>);
+    }
+
+    <i class=k>void</i> <i class=f>ulangTahun</i>() {
+        umur++;
+    }
+}
+
+<i class=k>void</i> <i class=f>main</i>() {
+    <i class=k>auto</i> k = <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+    <i class=t>writeln</i>(k.nama, <i class=s>" umur "</i>, k.umur, <i class=s>" tahun"</i>);
+    k.<i class=f>suara</i>();
+    k.<i class=f>ulangTahun</i>();
+    <i class=t>writeln</i>(k.nama, <i class=s>" umur "</i>, k.umur, <i class=s>" tahun"</i>);
+}</code></pre></article><article id="nim"><header><a href="/pemrograman/nim/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Nim</b></span></a><h2><a href="/pemrograman/nim/objek/">Nim</a></h2><small>15 baris</small></header><pre class="kdd"><code><i class=k>type</i> Kucing = <i class=k>object</i>
+  nama: <i class=t>string</i>
+  umur: <i class=t>int</i>
+
+<i class=k>proc</i> <i class=f>suara</i>(k: Kucing) =
+  <i class=t>echo</i> k.nama, <i class=s>": Meong!"</i>
+
+<i class=k>proc</i> <i class=f>ulangTahun</i>(k: <i class=k>var</i> Kucing) =
+  k.umur += <i class=n>1</i>
+
+<i class=k>var</i> k = <i class=f>Kucing</i>(nama: <i class=s>"Belang"</i>, umur: <i class=n>2</i>)
+<i class=t>echo</i> k.nama, <i class=s>" umur "</i>, k.umur, <i class=s>" tahun"</i>
+k.suara
+k.ulangTahun
+<i class=t>echo</i> k.nama, <i class=s>" umur "</i>, k.umur, <i class=s>" tahun"</i></code></pre></article><article id="crystal"><header><a href="/pemrograman/crystal/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Cr</b></span></a><h2><a href="/pemrograman/crystal/objek/">Crystal</a></h2><small>20 baris</small></header><pre class="kdd"><code><i class=k>class</i> <i class=t>Kucing</i>
+  <i class=k>getter</i> nama, umur
+
+  <i class=k>def</i> <i class=f>initialize</i>(<i class=v>@nama</i> : <i class=t>String</i>, <i class=v>@umur</i> : <i class=t>Int32</i>)
+  <i class=k>end</i>
+
+  <i class=k>def</i> suara
+    <i class=t>puts</i> <i class=s>"#{@nama}: Meong!"</i>
+  <i class=k>end</i>
+
+  <i class=k>def</i> ulang_tahun
+    <i class=v>@umur</i> += <i class=n>1</i>
+  <i class=k>end</i>
+<i class=k>end</i>
+
+k = <i class=t>Kucing</i>.<i class=f>new</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>puts</i> <i class=s>"#{k.nama} umur #{k.umur} tahun"</i>
+k.suara
+k.ulang_tahun
+<i class=t>puts</i> <i class=s>"#{k.nama} umur #{k.umur} tahun"</i></code></pre></article><article id="zig"><header><a href="/pemrograman/zig/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Zig</b></span></a><h2><a href="/pemrograman/zig/objek/">Zig</a></h2><small>27 baris</small></header><pre class="kdd"><code><i class=k>const</i> <i class=t>std</i> = <i class=d>@import</i>(<i class=s>"std"</i>);
+
+<i class=k>const</i> Kucing = <i class=k>struct</i> {
+    nama: []<i class=k>const</i> <i class=t>u8</i>,
+    umur: <i class=t>u32</i>,
+
+    <i class=k>fn</i> <i class=f>suara</i>(self: Kucing, out: *<i class=t>std</i>.Io.Writer) !<i class=t>void</i> {
+        <i class=k>try</i> out.<i class=f>print</i>(<i class=s>"{s}: Meong!\n"</i>, .{self.nama});
+    }
+
+    <i class=k>fn</i> <i class=f>ulangTahun</i>(self: *Kucing) <i class=t>void</i> {
+        self.umur += <i class=n>1</i>;
+    }
+};
+
+<i class=k>pub</i> <i class=k>fn</i> <i class=f>main</i>(init: <i class=t>std</i>.process.Init) !<i class=t>void</i> {
+    <i class=k>var</i> wadah: [<i class=n>256</i>]<i class=t>u8</i> = <i class=k>undefined</i>;
+    <i class=k>var</i> layar = <i class=t>std</i>.Io.File.<i class=f>stdout</i>().<i class=f>writer</i>(init.io, &amp;wadah);
+    <i class=k>const</i> out = &amp;layar.interface;
+
+    <i class=k>var</i> k: Kucing = .{ .nama = <i class=s>"Belang"</i>, .umur = <i class=n>2</i> };
+    <i class=k>try</i> out.<i class=f>print</i>(<i class=s>"{s} umur {d} tahun\n"</i>, .{ k.nama, k.umur });
+    <i class=k>try</i> k.<i class=f>suara</i>(out);
+    k.<i class=f>ulangTahun</i>();
+    <i class=k>try</i> out.<i class=f>print</i>(<i class=s>"{s} umur {d} tahun\n"</i>, .{ k.nama, k.umur });
+    <i class=k>try</i> out.<i class=f>flush</i>();
+}</code></pre></article><article id="groovy"><header><a href="/pemrograman/groovy/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Gvy</b></span></a><h2><a href="/pemrograman/groovy/objek/">Groovy</a></h2><small>18 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing {
+    <i class=t>String</i> nama
+    <i class=t>int</i> umur
+
+    <i class=k>def</i> <i class=f>suara</i>() {
+        <i class=t>println</i> <i class=s>"$nama: Meong!"</i>
+    }
+
+    <i class=k>def</i> <i class=f>ulangTahun</i>() {
+        umur++
+    }
+}
+
+<i class=k>def</i> k = <i class=k>new</i> <i class=f>Kucing</i>(nama: <i class=s>"Belang"</i>, umur: <i class=n>2</i>)
+<i class=t>println</i> <i class=s>"$k.nama umur $k.umur tahun"</i>
+k.<i class=f>suara</i>()
+k.<i class=f>ulangTahun</i>()
+<i class=t>println</i> <i class=s>"$k.nama umur $k.umur tahun"</i></code></pre></article><article id="vala"><header><a href="/pemrograman/vala/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Vala</b></span></a><h2><a href="/pemrograman/vala/objek/">Vala</a></h2><small>25 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing : <i class=t>Object</i> {
+    <i class=k>public</i> <i class=t>string</i> nama { <i class=k>get</i>; <i class=k>set</i>; }
+    <i class=k>public</i> <i class=t>int</i> umur { <i class=k>get</i>; <i class=k>set</i>; }
+
+    <i class=k>public</i> <i class=f>Kucing</i>(<i class=t>string</i> nama, <i class=t>int</i> umur) {
+        <i class=k>this</i>.nama = nama;
+        <i class=k>this</i>.umur = umur;
+    }
+
+    <i class=k>public</i> <i class=k>void</i> <i class=f>suara</i>() {
+        <i class=t>print</i>(<i class=s>@"$nama: Meong!\n"</i>);
+    }
+
+    <i class=k>public</i> <i class=k>void</i> <i class=f>ulang_tahun</i>() {
+        umur++;
+    }
+}
+
+<i class=k>void</i> <i class=f>main</i>() {
+    <i class=k>var</i> k = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+    <i class=t>print</i>(<i class=s>@"$(k.nama) umur $(k.umur) tahun\n"</i>);
+    k.<i class=f>suara</i>();
+    k.<i class=f>ulang_tahun</i>();
+    <i class=t>print</i>(<i class=s>@"$(k.nama) umur $(k.umur) tahun\n"</i>);
+}</code></pre></article><article id="raku"><header><a href="/pemrograman/raku/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Raku</b></span></a><h2><a href="/pemrograman/raku/objek/">Raku</a></h2><small>18 baris</small></header><pre class="kdd"><code><i class=k>class</i> Kucing {
+    <i class=k>has</i> <i class=v>$.nama</i>;
+    <i class=k>has</i> <i class=v>$.umur</i> <i class=k>is</i> <i class=k>rw</i>;
+
+    <i class=k>method</i> <i class=f>suara</i>() {
+        <i class=k>say</i> <i class=s>"$.nama: Meong!"</i>;
+    }
+
+    <i class=k>method</i> <i class=f>ulang-tahun</i>() {
+        <i class=v>$.umur</i>++;
+    }
+}
+
+<i class=k>my</i> <i class=v>$k</i> = Kucing.<i class=t>new</i>(nama =&gt; <i class=s>"Belang"</i>, umur =&gt; <i class=n>2</i>);
+<i class=k>say</i> <i class=s>"{$k.nama} umur {$k.umur} tahun"</i>;
+<i class=v>$k</i>.suara;
+<i class=v>$k</i>.ulang-tahun;
+<i class=k>say</i> <i class=s>"{$k.nama} umur {$k.umur} tahun"</i>;</code></pre></article></div>
+<section class="lain"><h2>Topik lain</h2><ul><li><a href="/pemrograman/banding/halo-dunia/">Halo, dunia!</a></li><li><a href="/pemrograman/banding/variabel/">Variabel dan tipe data</a></li><li><a href="/pemrograman/banding/operasi-hitung/">Operasi hitung</a></li><li><a href="/pemrograman/banding/string/">Mengolah teks</a></li><li><a href="/pemrograman/banding/input/">Membaca masukan</a></li><li><a href="/pemrograman/banding/percabangan-if/">Percabangan if</a></li><li><a href="/pemrograman/banding/switch-case/">Memilih dari banyak kemungkinan</a></li><li><a href="/pemrograman/banding/perulangan-for/">Perulangan for</a></li><li><a href="/pemrograman/banding/perulangan-while/">Perulangan while</a></li><li><a href="/pemrograman/banding/fungsi/">Fungsi</a></li><li><a href="/pemrograman/banding/array/">Daftar nilai</a></li><li><a href="/pemrograman/banding/map/">Pasangan kunci dan nilai</a></li><li><a href="/pemrograman/banding/objek/" aria-current=page>Objek dan struct</a></li><li><a href="/pemrograman/banding/menangani-kesalahan/">Menangani kesalahan</a></li><li><a href="/pemrograman/banding/lambda/">Fungsi sebagai nilai</a></li><li><a href="/pemrograman/banding/proyek-struk/">Proyek: struk warung</a></li></ul></section>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

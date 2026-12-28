@@ -1,0 +1,540 @@
+nama: Kotlin
+singkat: Kt
+tahun: 2011
+oleh: JetBrains
+berkas: Main.kt
+situs: https://kotlinlang.org/
+dok: https://kotlinlang.org/docs/kotlin-tour-welcome.html
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Bahasa utama aplikasi Android, ringkas dan menjaga dari nilai kosong.
+pakai: Aplikasi Android|Server|Aplikasi lintas perangkat
+terkenal: Google menyarankan Kotlin untuk membuat aplikasi Android sejak 2019.
+@@ tentang
+Kotlin berjalan di mesin yang sama dengan Java dan bisa memakai semua pustakanya, tetapi kodenya jauh lebih pendek. Kelas data yang di Java dulu perlu puluhan baris, di Kotlin cukup satu.
+
+Yang paling terkenal adalah perlindungannya terhadap nilai kosong. Variabel yang mungkin `null` harus ditandai, dan kompilator menolak kalau kamu lupa memeriksanya. Banyak aplikasi yang tiba-tiba tertutup jadi bisa dicegah sejak kode ditulis.
+@@ pasang
+Untuk aplikasi Android, pasang Android Studio dari developer.android.com/studio. Kotlin sudah ada di dalamnya.
+Untuk belajar bahasanya saja, pasang IntelliJ IDEA versi gratis, lalu buat proyek Kotlin baru.
+Tekan segitiga hijau di samping `fun main()` untuk menjalankan.
+@@ salah
+Mengubah val: `val` tidak bisa diisi ulang. Pakai `var` untuk nilai yang berubah.
+Memakai !! sembarangan: Tanda itu memaksa nilai dianggap tidak kosong, dan program berhenti kalau ternyata kosong. Pakai `?.` atau `?:`.
+Mencari switch: Di Kotlin namanya `when`.
+Membandingkan dengan ===: `==` sudah membandingkan isi. `===` memeriksa apakah objeknya sama.
+@@ halo
+Program mulai dari `fun main()`. Tidak perlu kelas pembungkus seperti di Java, dan tidak perlu titik koma.
+
+`println()` menampilkan lalu pindah baris.
+== contoh
+fun main() {
+    // Baris ini komentar, tidak dijalankan
+    println("Halo, dunia!")
+    println("Ini program Kotlin pertamaku.")
+}
+== jawab
+fun main() {
+    println("Selamat datang!")
+    println("Aku belajar Kotlin.")
+}
+@@ variabel
+`val` untuk nilai yang tidak diisi ulang, `var` untuk yang berubah. Biasakan mulai dengan `val`, ganti ke `var` hanya kalau perlu.
+
+Tipenya ditebak sendiri, atau ditulis setelah titik dua. Di dalam teks, `$nama` langsung diganti dengan nilainya.
+== contoh
+fun main() {
+    val nama = "Budi"
+    var umur = 15
+    val tinggi: Double = 162.5
+    val pelajar = true
+
+    println("Nama: $nama")
+    println("Umur: $umur")
+    println("Tinggi: $tinggi")
+    println("Pelajar: $pelajar")
+}
+== jawab
+fun main() {
+    val barang = "Buku tulis"
+    val harga = 4500
+    println("$barang harganya $harga rupiah")
+}
+@@ hitung
+Membagi dua `Int` membuang pecahannya. Ubah dulu dengan `toDouble()` untuk mendapat hasil lengkap. Hitungan di dalam teks ditulis `${a + b}`.
+== contoh
+fun main() {
+    val a = 17
+    val b = 5
+    println("$a + $b = ${a + b}")
+    println("$a - $b = ${a - b}")
+    println("$a x $b = ${a * b}")
+    println("$a : $b = ${a / b} sisa ${a % b}")
+    println("Pecahan: ${a.toDouble() / b}")
+}
+== jawab
+fun main() {
+    val menit = 250
+    println("${menit / 60} jam ${menit % 60} menit")
+}
+@@ teks
+Teks di Kotlin punya banyak fungsi dengan nama yang enak dibaca: `uppercase()`, `take(4)` untuk mengambil empat huruf pertama, `takeLast(4)` untuk empat huruf terakhir, dan `reversed()` untuk membaliknya.
+== contoh
+fun main() {
+    val nama = "Siti Aminah"
+    println("Halo, " + nama + "!")
+    println("Panjang: ${nama.length}")
+    println(nama.uppercase())
+    println(nama.take(4))
+}
+== jawab
+fun main() {
+    val kata = "Kalimantan"
+    println(kata.length)
+    println(kata.take(3).uppercase())
+}
+@@ masukan
+`readln()` membaca satu baris sebagai teks. Sambung dengan `.toInt()` untuk mengubahnya menjadi bilangan bulat.
+
+Kalau masukannya mungkin habis, pakai `readlnOrNull()` yang mengembalikan `null`, bukan menghentikan program.
+== contoh
+fun main() {
+    val nama = readln()
+    val lahir = readln().toInt()
+    println("Halo, $nama!")
+    println("Tahun 2027 umurmu ${2027 - lahir}.")
+}
+== jawab
+fun main() {
+    val nama = readln()
+    val umur = readln().toInt()
+    println("$nama tahun depan berumur ${umur + 1} tahun")
+}
+@@ jika
+Di Kotlin, `if` menghasilkan nilai. Karena itu hasilnya bisa langsung disimpan atau ditampilkan, seperti di contoh bagian bawah. Bentuk `syarat ? a : b` tidak ada, karena memang tidak diperlukan.
+== contoh
+fun main() {
+    val nilai = 78
+
+    if (nilai >= 70) {
+        println("Lulus")
+    } else {
+        println("Belum lulus")
+    }
+
+    val predikat = if (nilai >= 85) "A" else if (nilai >= 75) "B" else "C"
+    println("Predikat $predikat")
+}
+== jawab
+fun main() {
+    val n = readln().toInt()
+    println(if (n % 2 == 0) "Genap" else "Ganjil")
+}
+@@ pilihan
+`when` adalah pengganti `switch`, dan juga menghasilkan nilai. Kemungkinan bisa dipisah koma, berupa rentang seperti `in 1..5`, atau berupa syarat bebas kalau `when` ditulis tanpa nilai.
+== contoh
+fun main() {
+    val hari = 3
+
+    val nama = when (hari) {
+        1 -> "Senin"
+        2 -> "Selasa"
+        3 -> "Rabu"
+        else -> "hari lain"
+    }
+    println("Hari ke-$hari: $nama")
+
+    when (hari) {
+        in 1..5 -> println("Masuk sekolah")
+        6, 7 -> println("Libur")
+    }
+}
+== jawab
+fun main() {
+    val bulan = readln().toInt()
+    println(
+        when (bulan) {
+            2 -> 28
+            4, 6, 9, 11 -> 30
+            else -> 31
+        }
+    )
+}
+@@ ulang
+`for` berjalan melewati rentang. `1..5` berarti 1 sampai 5, kali ini angka terakhirnya ikut. `10 downTo 1 step 2` menghitung mundur dengan langkah dua.
+== contoh
+fun main() {
+    for (i in 1..5) {
+        print("$i ")
+    }
+    println()
+
+    for (i in 10 downTo 1 step 2) {
+        print("$i ")
+    }
+    println()
+
+    for (i in 1..3) {
+        println("*".repeat(i))
+    }
+}
+== jawab
+fun main() {
+    val n = readln().toInt()
+    for (i in 1..5) {
+        println("$n x $i = ${n * i}")
+    }
+}
+@@ selama
+`while` dan `do while` sama dengan di Java. `break` dan `continue` juga tersedia.
+== contoh
+fun main() {
+    var tabungan = 10000
+    var minggu = 0
+
+    while (tabungan < 25000) {
+        tabungan += 5000
+        minggu++
+        println("Minggu $minggu: $tabungan")
+    }
+
+    println("Cukup setelah $minggu minggu")
+}
+== jawab
+fun main() {
+    var jumlah = 0
+    var n = readln().toInt()
+    while (n != 0) {
+        jumlah += n
+        n = readln().toInt()
+    }
+    println(jumlah)
+}
+@@ fungsi
+Fungsi dibuat dengan `fun`. Tipe hasil ditulis setelah kurung tutup. Kalau isinya satu hitungan, cukup pakai tanda sama dengan: `fun luas(p: Int, l: Int) = p * l`.
+
+Parameter boleh punya nilai bawaan, dan boleh disebut namanya saat dipanggil.
+== contoh
+fun sapa(nama: String) {
+    println("Halo, $nama!")
+}
+
+fun luas(panjang: Int, lebar: Int): Int = panjang * lebar
+
+fun main() {
+    sapa("Andi")
+    sapa("Dewi")
+    println("Luas: ${luas(6, 4)}")
+}
+== jawab
+fun terbesar(a: Int, b: Int): Int = if (a > b) a else b
+
+fun main() {
+    val x = readln().toInt()
+    val y = readln().toInt()
+    println(terbesar(x, y))
+}
+@@ daftar
+Kotlin membedakan daftar yang bisa diubah dan yang tidak. `listOf()` membuat daftar tetap, `mutableListOf()` membuat daftar yang bisa ditambah dengan `add()`.
+
+`withIndex()` memberi nomor urut sekaligus isinya.
+== contoh
+fun main() {
+    val buah = mutableListOf("apel", "jeruk", "mangga")
+    buah.add("langsat")
+
+    println("Banyak buah: ${buah.size}")
+    println("Buah pertama: ${buah[0]}")
+
+    for ((i, b) in buah.withIndex()) {
+        println("${i + 1}. $b")
+    }
+}
+== jawab
+fun main() {
+    val n = readln().toInt()
+    val data = List(n) { readln().toInt() }
+    println(data.reversed().joinToString(" "))
+}
+@@ pasangan
+`mutableMapOf("beras" to 10)` membuat map yang bisa diubah. Mengambil kunci yang tidak ada menghasilkan `null`, dan tanda `?:` memberi cadangannya.
+
+`"telur" in stok` memeriksa apakah kuncinya ada.
+== contoh
+fun main() {
+    val stok = mutableMapOf("beras" to 10, "gula" to 5)
+    stok["beras"] = 12
+    stok["kopi"] = 30
+
+    println("Stok gula: ${stok["gula"]}")
+    println("Telur ada? ${if ("telur" in stok) "ya" else "tidak"}")
+
+    for ((nama, jumlah) in stok) {
+        println("$nama: $jumlah")
+    }
+}
+== jawab
+fun main() {
+    val harga = mapOf("beras" to 15000, "gula" to 17500, "telur" to 28000)
+    val barang = readln()
+    println(harga[barang] ?: "Tidak ada")
+}
+@@ objek
+Konstruktor ditulis langsung di baris kelas. Menambahkan `val` atau `var` di depan parameternya sekaligus membuat propertinya. Objek dibuat tanpa kata `new`.
+== contoh
+class Kucing(val nama: String, var umur: Int) {
+    fun suara() {
+        println("$nama: Meong!")
+    }
+
+    fun ulangTahun() {
+        umur++
+    }
+}
+
+fun main() {
+    val k = Kucing("Belang", 2)
+    println("${k.nama} umur ${k.umur} tahun")
+    k.suara()
+    k.ulangTahun()
+    println("${k.nama} umur ${k.umur} tahun")
+}
+== jawab
+class Barang(val nama: String, private val harga: Int, private val jumlah: Int) {
+    fun total() = harga * jumlah
+}
+
+fun main() {
+    val b = Barang(readln(), readln().toInt(), readln().toInt())
+    println("${b.nama}: ${b.total()}")
+}
+@@ galat
+`try` juga menghasilkan nilai. Untuk urusan mengubah teks menjadi bilangan, ada cara yang lebih singkat: `toIntOrNull()` mengembalikan `null` kalau gagal, tanpa melempar kesalahan.
+== contoh
+fun ubah(teks: String) {
+    try {
+        val angka = teks.toInt()
+        println("Hasil: ${angka * 10}")
+    } catch (e: NumberFormatException) {
+        println("\"$teks\" bukan bilangan")
+    }
+}
+
+fun main() {
+    ubah("12")
+    ubah("12a")
+    println("Program tetap berjalan")
+}
+== jawab
+fun main() {
+    val a = readln().toInt()
+    val b = readln().toInt()
+    val hasil = try {
+        (a / b).toString()
+    } catch (e: ArithmeticException) {
+        "Tidak bisa dibagi nol"
+    }
+    println(hasil)
+}
+@@ nilai
+Kalau parameter terakhir berupa fungsi, lambda-nya boleh ditulis di luar kurung: `angka.filter { it > 5 }`. Kata `it` mewakili satu-satunya parameter, jadi kamu tidak perlu memberinya nama.
+== contoh
+fun main() {
+    val angka = listOf(3, 8, 5, 12, 7)
+
+    val besar = angka.filter { it > 5 }
+    val duaKali = angka.map { it * 2 }
+
+    println("Lebih dari 5: ${besar.joinToString(" ")}")
+    println("Dikali dua: ${duaKali.joinToString(" ")}")
+    println("Jumlah: ${angka.sum()}")
+}
+== jawab
+fun main() {
+    val n = readln().toInt()
+    println((1..n).filter { it % 2 == 0 }.map { it * it }.joinToString(" "))
+}
+@@ proyek
+`data class` membuat kelas data satu baris, lengkap dengan perbandingan isi dan tampilan yang enak dibaca. `padEnd()` dan `padStart()` mengatur lebar kolom struk.
+== contoh
+data class Barang(val nama: String, val jumlah: Int, val harga: Int) {
+    val subtotal get() = jumlah * harga
+}
+
+fun kolom(kiri: String, kanan: Int) = kiri.padEnd(20) + kanan.toString().padStart(10)
+
+fun main() {
+    val keranjang = listOf(Barang("Beras", 2, 15000), Barang("Gula", 1, 17500), Barang("Telur", 10, 2500))
+    val garis = "-".repeat(30)
+
+    println("WARUNG BU SARI")
+    println(garis)
+    for (b in keranjang) {
+        val banyak = b.jumlah.toString().padStart(2)
+        val harga = b.harga.toString().padStart(5)
+        println(kolom("${b.nama.padEnd(10)}$banyak x $harga", b.subtotal))
+    }
+    println(garis)
+
+    val total = keranjang.sumOf { it.subtotal }
+    val diskon = if (total >= 50000) total / 10 else 0
+    println(kolom("Total", total))
+    println(kolom("Diskon 10%", diskon))
+    println(kolom("Bayar", total - diskon))
+}
+== jawab
+fun main() {
+    val n = readln().toInt()
+    var total = 0
+    repeat(n) {
+        val nama = readln()
+        val harga = readln().toInt()
+        val jumlah = readln().toInt()
+        val subtotal = harga * jumlah
+        total += subtotal
+        println("$nama = $subtotal")
+    }
+    println("Total = $total")
+    if (total >= 100000) {
+        val diskon = total / 10
+        println("Diskon = $diskon")
+        println("Bayar = ${total - diskon}")
+    }
+}
+@@ x-kosong | Nilai yang boleh kosong | Menghindari null yang mengejutkan
+Tipe `String` tidak pernah bisa kosong. Kalau boleh kosong, tulis `String?`. Setelah itu kompilator memaksamu memeriksanya dulu.
+
+`?.` memanggil hanya kalau ada isinya, dan `?:` memberi cadangan. Keduanya sering dipakai berdampingan.
+== contoh
+class Orang(val nama: String, val hp: String?)
+
+fun main() {
+    val daftar = listOf(Orang("Ani", "0812345"), Orang("Budi", null))
+
+    for (o in daftar) {
+        val panjang = o.hp?.length ?: 0
+        println("${o.nama}: ${o.hp ?: "tanpa nomor"} ($panjang angka)")
+    }
+
+    val pertama: String? = daftar.firstOrNull { it.nama.startsWith("C") }?.nama
+    println(pertama ?: "Tidak ada yang berawalan C")
+}
+== keluaran
+Ani: 0812345 (7 angka)
+Budi: tanpa nomor (0 angka)
+Tidak ada yang berawalan C
+== soal
+Baca satu baris. Ubah menjadi bilangan dengan `toIntOrNull()`. Tampilkan dua kali lipatnya, atau `Bukan bilangan` kalau gagal.
+== petunjuk
+`teks.toIntOrNull()?.times(2)` menghasilkan `null` kalau teksnya bukan bilangan.
+== jawab
+fun main() {
+    val hasil = readln().toIntOrNull()?.times(2)
+    println(hasil ?: "Bukan bilangan")
+}
+== uji
+>>
+21
+<<
+42
+>>
+dua
+<<
+Bukan bilangan
+@@ x-segel | Sealed class | Daftar kemungkinan yang pasti
+`sealed interface` menyatakan bahwa semua turunannya sudah diketahui. Saat diperiksa dengan `when`, kompilator memastikan semua kemungkinan sudah ditangani, tanpa perlu `else`.
+
+Di aplikasi Android, pola ini sering dipakai untuk keadaan layar: sedang memuat, berhasil, atau gagal.
+== contoh
+sealed interface Layar
+data object Memuat : Layar
+data class Berhasil(val isi: List<String>) : Layar
+data class Gagal(val alasan: String) : Layar
+
+fun gambar(l: Layar): String = when (l) {
+    is Memuat -> "Sedang memuat"
+    is Berhasil -> "Menampilkan ${l.isi.size} berita"
+    is Gagal -> "Gagal: ${l.alasan}"
+}
+
+fun main() {
+    println(gambar(Memuat))
+    println(gambar(Berhasil(listOf("Cuaca", "Olahraga"))))
+    println(gambar(Gagal("tidak ada internet")))
+}
+== keluaran
+Sedang memuat
+Menampilkan 2 berita
+Gagal: tidak ada internet
+== soal
+Buat `sealed interface Bentuk` dengan `Persegi(sisi)` dan `Segitiga(alas, tinggi)` bertipe `Int`. Baca jenisnya, lalu ukurannya satu per baris, dan tampilkan luasnya.
+== petunjuk
+Di dalam `when`, setelah `is Persegi`, isinya langsung bisa dipakai.
+== jawab
+sealed interface Bentuk
+data class Persegi(val sisi: Int) : Bentuk
+data class Segitiga(val alas: Int, val tinggi: Int) : Bentuk
+
+fun luas(b: Bentuk): Int = when (b) {
+    is Persegi -> b.sisi * b.sisi
+    is Segitiga -> b.alas * b.tinggi / 2
+}
+
+fun main() {
+    val angka = { readln().toInt() }
+    val b: Bentuk = if (readln() == "persegi") Persegi(angka()) else Segitiga(angka(), angka())
+    println(luas(b))
+}
+== uji
+>>
+persegi
+5
+<<
+25
+>>
+segitiga
+6
+4
+<<
+12
+@@ x-tambahan | Fungsi tambahan | Menambah kemampuan tipe yang sudah ada
+Kotlin membolehkanmu menambah fungsi ke tipe yang sudah ada, bahkan milik pustaka orang lain. Tulis nama tipenya di depan nama fungsi: `fun Int.rupiah()`. Di dalamnya, `this` menunjuk ke nilainya.
+== contoh
+fun Int.rupiah(): String =
+    "Rp" + toString().reversed().chunked(3).joinToString(".").reversed()
+
+fun String.kapital(): String =
+    split(" ").joinToString(" ") { it.replaceFirstChar(Char::uppercase) }
+
+fun main() {
+    println(15000.rupiah())
+    println(2750500.rupiah())
+    println("nasi kuning banjar".kapital())
+}
+== keluaran
+Rp15.000
+Rp2.750.500
+Nasi Kuning Banjar
+== soal
+Tambahkan fungsi `String.palindrom(): Boolean` yang memeriksa apakah kata dibaca sama dari depan dan belakang. Baca satu kata, tampilkan `ya` atau `tidak`.
+== petunjuk
+`this == reversed()` membandingkan kata dengan kebalikannya.
+== jawab
+fun String.palindrom(): Boolean = this == reversed()
+
+fun main() {
+    println(if (readln().palindrom()) "ya" else "tidak")
+}
+== uji
+>>
+katak
+<<
+ya
+>>
+kodok
+<<
+ya
+>>
+kucing
+<<
+tidak

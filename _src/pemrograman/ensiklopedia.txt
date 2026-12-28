@@ -1,0 +1,162 @@
+ABAP | 1983 | SAP | Bisnis | Bahasa untuk mengubah dan menambah fitur sistem SAP di perusahaan besar.
+ABC | 1987 | Leo Geurts, Lambert Meertens, dan Steven Pemberton | Pendidikan | Bahasa pengajaran dari Belanda. Pembuat Python pernah ikut mengerjakannya dan mengambil banyak gagasannya.
+ActionScript | 1998 | Macromedia | Web | Menggerakkan animasi dan game Flash. Meredup setelah browser berhenti mendukung Flash.
+Agda | 2007 | Ulf Norell | Pembuktian | Program sekaligus bukti matematika yang diperiksa komputer.
+ALGOL 60 | 1960 | Komite ALGOL | Klasik | Memperkenalkan blok kode dan aturan penulisan resmi. Leluhur Pascal, C, dan banyak lagi.
+Alice | 1998 | Randy Pausch dan tim di Carnegie Mellon | Pendidikan | Belajar pemrograman dengan menyusun cerita dan animasi 3D.
+AMPL | 1985 | Robert Fourer, David Gay, dan Brian Kernighan | Matematika | Menuliskan persoalan optimasi, misalnya jadwal dan rute termurah.
+APL | 1966 | Kenneth Iverson | Larik | Memakai simbol khusus seperti ⍴ dan ⍳, sehingga satu baris bisa mengerjakan banyak hal.
+App Inventor | 2010 | Hal Abelson dan tim Google, lalu MIT | Visual | Membuat aplikasi Android dengan menyusun balok. Banyak dipakai di sekolah.
+AppleScript | 1993 | Apple | Skrip | Mengotomatiskan aplikasi Mac dengan kalimat mirip bahasa Inggris.
+Arduino | 2005 | Tim Arduino di Ivrea, Italia | Elektronik | C++ yang disederhanakan untuk papan elektronik Arduino.
+Autocode | 1952 | Alick Glennie | Klasik | Salah satu bahasa pertama yang diterjemahkan komputer sendiri menjadi kode mesin.
+AutoHotkey | 2003 | Chris Mallett | Skrip | Membuat tombol pintas dan otomatisasi di Windows.
+AutoIt | 1999 | Jonathan Bennett | Skrip | Menggerakkan jendela dan tombol Windows secara otomatis.
+AWK | 1977 | Alfred Aho, Peter Weinberger, dan Brian Kernighan | Skrip | Mengolah teks baris demi baris di terminal. Namanya dari inisial ketiga pembuatnya.
+B | 1969 | Ken Thompson dan Dennis Ritchie | Klasik | Pendahulu langsung bahasa C di Bell Labs.
+BAIK | 2008 | Haris Hasanudin | Pendidikan | Singkatan dari Bahasa Anak Indonesia untuk Komputer. Kata kuncinya memakai bahasa Indonesia.
+Ballerina | 2017 | WSO2 | Server | Dirancang untuk menghubungkan banyak layanan lewat jaringan.
+BATAK | 2007 | Bernaridho I. Hutabarat | Pendidikan | Karya pemrogram kelahiran Medan, dibuat supaya lebih mudah dipelajari daripada bahasa yang umum.
+Batch | 1981 | Microsoft | Skrip | Berkas .bat berisi perintah MS-DOS dan Windows yang dijalankan berurutan.
+BCPL | 1967 | Martin Richards | Klasik | Bahasa kecil yang mengilhami B, lalu C.
+Befunge | 1993 | Chris Pressey | Iseng | Kodenya dibaca ke segala arah di atas bidang dua dimensi.
+Blockly | 2012 | Google | Visual | Pustaka balok kode yang dipakai banyak aplikasi belajar koding.
+Blueprint | 2014 | Epic Games | Game | Menyusun logika game di Unreal Engine dengan menyambung kotak dan garis.
+Bourne Shell | 1979 | Stephen Bourne | Skrip | Shell Unix yang menjadi dasar Bash.
+Brainf*ck | 1993 | Urban Müller | Iseng | Hanya punya delapan perintah, tetapi bisa menghitung apa saja.
+C3 | 2019 | Christoffer Lernö | Sistem | Mengembangkan C sedikit demi sedikit tanpa mengubah rasanya.
+Carbon | 2022 | Google | Sistem | Percobaan calon penerus C++ yang bisa dicampur dengan kode C++ lama.
+Chapel | 2009 | Cray | Sains | Untuk hitungan besar di komputer super yang prosesornya ribuan.
+Chef | 2002 | David Morgan-Mar | Iseng | Programnya ditulis seperti resep masakan.
+CLU | 1975 | Barbara Liskov | Klasik | Memperkenalkan tipe data buatan sendiri yang menyembunyikan isinya.
+CoffeeScript | 2009 | Jeremy Ashkenas | Web | Cara menulis JavaScript yang lebih pendek. Banyak gagasannya diambil JavaScript masa kini.
+ColdFusion | 1995 | J. J. Allaire | Web | Membuat halaman web dinamis dengan tag mirip HTML.
+CPL | 1963 | Christopher Strachey dan tim | Klasik | Rancangan besar dari Inggris yang disederhanakan menjadi BCPL.
+CUDA C | 2007 | NVIDIA | Grafis | Memakai kartu grafis untuk hitungan umum, termasuk melatih kecerdasan buatan.
+Cython | 2007 | Robert Bradshaw, Stefan Behnel, dan kawan-kawan | Sains | Python yang diterjemahkan menjadi C supaya cepat.
+DAX | 2010 | Microsoft | Data | Rumus untuk menghitung ringkasan di Power BI dan Excel.
+Delphi | 1995 | Borland, dipimpin Anders Hejlsberg | Aplikasi | Pascal dengan objek dan perancang jendela. Dulu sangat populer di Indonesia.
+Eiffel | 1986 | Bertrand Meyer | Umum | Memperkenalkan perjanjian antara pemanggil dan fungsi yang dipanggil.
+Elixir | 2012 | José Valim | Fungsional | Rasa Ruby di atas mesin Erlang. Kuat untuk server yang melayani banyak orang sekaligus.
+Elm | 2012 | Evan Czaplicki | Web | Bahasa fungsional untuk halaman web yang berusaha bebas dari galat saat berjalan.
+Emacs Lisp | 1985 | Richard Stallman | Skrip | Mengatur dan memperluas editor Emacs.
+Erlang | 1986 | Joe Armstrong, Robert Virding, dan Mike Williams | Fungsional | Dibuat Ericsson untuk sentral telepon yang tidak boleh mati. WhatsApp dibangun dengannya.
+Factor | 2003 | Slava Pestov | Tumpukan | Keturunan Forth dengan perkakas masa kini.
+FLOW-MATIC | 1955 | Grace Hopper | Klasik | Bahasa pertama yang memakai kata-kata Inggris. Menjadi dasar COBOL.
+Forth | 1970 | Charles Moore | Tumpukan | Sangat kecil dan hemat, dipakai di alat elektronik dan wahana antariksa.
+FoxPro | 1989 | Fox Software, lalu Microsoft | Basis data | Bahasa sekaligus basis data. Masih ditemui di aplikasi kantor lama.
+G-code | 1963 | MIT dan industri mesin | Mesin | Menggerakkan mesin bubut CNC dan printer 3D, satu gerakan per baris.
+GDScript | 2014 | Juan Linietsky dan Ariel Manzur | Game | Bahasa mirip Python bawaan mesin game Godot.
+Gleam | 2016 | Louis Pilfold | Fungsional | Bertipe ketat dan ramah, berjalan di mesin Erlang atau JavaScript.
+GML | 1999 | Mark Overmars | Game | Bahasa di dalam GameMaker, dipakai membuat Undertale.
+GNU Octave | 1993 | John W. Eaton | Sains | Bahasa hitungan matriks yang gratis dan sebagian besar cocok dengan MATLAB.
+GraphQL | 2015 | Facebook | Data | Meminta data dari server, persis sebanyak yang dibutuhkan.
+Hack | 2014 | Facebook | Web | PHP yang diberi pemeriksaan tipe.
+Haxe | 2005 | Nicolas Cannasse | Umum | Sekali tulis, bisa diterjemahkan ke JavaScript, C++, dan lainnya.
+HCL | 2014 | HashiCorp | Konfigurasi | Menuliskan server dan jaringan sebagai kode di Terraform.
+HLSL | 2002 | Microsoft | Grafis | Bahasa shader untuk DirectX, saudara GLSL.
+HyperTalk | 1987 | Dan Winkler | Pendidikan | Bahasa di balik HyperCard, tumpukan kartu yang saling terhubung di Mac lama.
+Icon | 1977 | Ralph Griswold | Umum | Unggul mengolah teks dengan cara mencoba beberapa kemungkinan.
+Idris | 2007 | Edwin Brady | Fungsional | Tipenya bisa berisi nilai, misalnya "daftar yang panjangnya 3".
+Inform 7 | 2006 | Graham Nelson | Game | Membuat cerita interaktif dengan kalimat bahasa Inggris biasa.
+INTERCAL | 1972 | Don Woods dan James Lyon | Iseng | Sengaja dibuat aneh. Programmu ditolak kalau kurang sering menulis PLEASE.
+Io | 2002 | Steve Dekorte | Umum | Kecil dan seluruhnya berupa pesan antarobjek.
+J | 1990 | Kenneth Iverson dan Roger Hui | Larik | Penerus APL yang cukup memakai papan ketik biasa.
+JCL | 1964 | IBM | Skrip | Mengatur urutan pekerjaan di komputer besar IBM.
+JOVIAL | 1959 | Jules Schwartz | Klasik | Dipakai di sistem pertahanan dan pesawat militer Amerika.
+JSON | 2001 | Douglas Crockford | Format data | Bukan bahasa pemrograman, melainkan cara menulis data yang dipakai hampir semua aplikasi.
+K | 1993 | Arthur Whitney | Larik | Sangat ringkas dan cepat, dipakai di dunia perdagangan saham.
+Karel | 1981 | Richard Pattis | Pendidikan | Mengendalikan robot di petak-petak dengan beberapa perintah sederhana.
+LabVIEW | 1986 | National Instruments | Visual | Menyambung kotak dan kabel untuk mengukur dan mengendalikan alat laboratorium.
+Ladder Logic | 1969 | Industri pengendali PLC | Mesin | Digambar seperti rangkaian listrik untuk mengendalikan mesin pabrik.
+LaTeX | 1984 | Leslie Lamport | Dokumen | Menyusun dokumen dan rumus dengan rapi. Andalan skripsi dan jurnal eksakta.
+Lean | 2013 | Leonardo de Moura | Pembuktian | Dipakai ahli matematika untuk memeriksa bukti dengan komputer.
+LESS | 2009 | Alexis Sellier | Web | CSS dengan variabel dan aturan bersarang.
+Logo | 1967 | Wally Feurzeig, Seymour Papert, dan Cynthia Solomon | Pendidikan | Menggerakkan kura-kura yang menggambar di layar. Nenek moyang Scratch.
+LOLCODE | 2007 | Adam Lindsay | Iseng | Kata kuncinya meniru bahasa meme kucing.
+Luau | 2021 | Roblox | Game | Lua dengan tipe data, dipakai membuat game di Roblox.
+Make | 1976 | Stuart Feldman | Konfigurasi | Menyusun program dari banyak berkas, hanya bagian yang berubah saja.
+Malbolge | 1998 | Ben Olmstead | Iseng | Dirancang supaya hampir mustahil dipakai. Program pertamanya ditemukan oleh komputer.
+Maple | 1982 | Universitas Waterloo | Matematika | Mengerjakan aljabar dan kalkulus dengan simbol.
+Markdown | 2004 | John Gruber | Dokumen | Menulis teks berformat dengan tanda sederhana seperti # dan *.
+MATLAB | 1984 | Cleve Moler | Sains | Bahasa hitungan matriks yang banyak dipakai di kampus teknik.
+Mercury | 1995 | Universitas Melbourne | Logika | Gabungan Prolog dengan tipe data yang diperiksa ketat.
+MicroPython | 2014 | Damien George | Elektronik | Python kecil untuk mikrokontroler seperti ESP32 dan Raspberry Pi Pico.
+Miranda | 1985 | David Turner | Fungsional | Bahasa fungsional yang banyak mengilhami Haskell.
+ML | 1973 | Robin Milner | Fungsional | Memperkenalkan tipe yang ditebak sendiri oleh kompilator.
+Modelica | 1997 | Hilding Elmqvist dan kawan-kawan | Sains | Menuliskan model fisika mesin, listrik, dan cairan untuk disimulasikan.
+Modula-2 | 1978 | Niklaus Wirth | Klasik | Penerus Pascal yang membagi program menjadi modul.
+Mojo | 2023 | Chris Lattner dan Modular | Sains | Mirip Python, tetapi dibuat secepat C untuk kecerdasan buatan.
+MQL5 | 2010 | MetaQuotes | Keuangan | Menulis robot perdagangan dan indikator di MetaTrader 5.
+MUMPS | 1966 | Neil Pappalardo dan kawan-kawan | Basis data | Bahasa sekaligus basis data untuk rumah sakit. Masih dipakai sampai sekarang.
+NetLogo | 1999 | Uri Wilensky | Pendidikan | Menyimulasikan banyak makhluk kecil sekaligus, misalnya semut dan lalu lintas.
+Nix | 2003 | Eelco Dolstra | Konfigurasi | Menuliskan isi seluruh sistem komputer supaya bisa dibuat ulang sama persis.
+Oberon | 1987 | Niklaus Wirth dan Jürg Gutknecht | Klasik | Lebih kecil daripada Modula-2, sekaligus nama sistem operasinya.
+Objective-C | 1984 | Brad Cox dan Tom Love | Aplikasi | C dengan gaya Smalltalk. Bahasa utama iPhone sebelum Swift.
+occam | 1983 | David May | Sistem | Dirancang untuk banyak pekerjaan yang berjalan bersamaan.
+Odin | 2016 | Ginger Bill | Sistem | Pengganti C yang sederhana, disukai pembuat game.
+OpenCL C | 2009 | Apple dan Khronos | Grafis | Menghitung di kartu grafis dari berbagai merek.
+OpenSCAD | 2010 | Marius Kintel dan Claire Wolf | Desain | Membuat benda 3D dengan kode, siap dicetak.
+Oz | 1991 | Gert Smolka dan kawan-kawan | Umum | Menggabungkan banyak gaya pemrograman untuk keperluan mengajar.
+Plankalkül | 1945 | Konrad Zuse | Klasik | Rancangan bahasa tingkat tinggi pertama. Baru dijalankan puluhan tahun kemudian.
+PL/I | 1964 | IBM | Klasik | Ingin menggabungkan Fortran, COBOL, dan ALGOL dalam satu bahasa.
+PL/pgSQL | 1998 | Jan Wieck | Basis data | Menulis fungsi di dalam basis data PostgreSQL.
+PL/SQL | 1992 | Oracle | Basis data | SQL dengan percabangan dan perulangan di basis data Oracle.
+Pony | 2015 | Sylvan Clebsch | Sistem | Mengerjakan banyak hal sekaligus dengan jaminan tidak saling merusak data.
+PostScript | 1984 | John Warnock dan Charles Geschke | Dokumen | Bahasa halaman cetak dari Adobe. Pendahulu PDF.
+PowerShell | 2006 | Jeffrey Snover | Skrip | Terminal Windows masa kini. Yang dialirkan antarperintah adalah objek, bukan teks.
+Processing | 2001 | Casey Reas dan Ben Fry | Pendidikan | Java yang disederhanakan untuk seniman dan perancang.
+Pure Data | 1996 | Miller Puckette | Musik | Menyusun suara dengan menyambung kotak di layar.
+PureScript | 2013 | Phil Freeman | Web | Mirip Haskell, hasilnya JavaScript.
+Q | 2003 | Arthur Whitney | Larik | Bahasa basis data kdb+ untuk data pasar saham yang sangat cepat.
+Q# | 2017 | Microsoft | Kuantum | Menulis program untuk komputer kuantum.
+Racket | 1995 | Matthias Felleisen dan tim PLT | Fungsional | Keturunan Scheme yang bisa dipakai membuat bahasa baru.
+ReasonML | 2016 | Jordan Walke | Web | OCaml dengan penulisan mirip JavaScript, dari pembuat React.
+Rebol | 1997 | Carl Sassenrath | Umum | Kecil dan pandai bertukar data lewat jaringan.
+Red | 2011 | Nenad Rakočević | Umum | Penerus Rebol, dari skrip sampai program sistem.
+Ren'Py | 2004 | Tom Rothamel | Game | Membuat novel visual dengan naskah yang mudah dibaca.
+REXX | 1979 | Mike Cowlishaw | Skrip | Bahasa skrip IBM yang sengaja dibuat mudah dibaca.
+Ring | 2016 | Mahmoud Samir Fayed | Umum | Kata kuncinya bisa diganti, termasuk ke bahasa selain Inggris.
+Rocq | 1989 | INRIA, Prancis | Pembuktian | Dulu bernama Coq. Dipakai membuktikan program dan teorema bebas dari salah.
+RPG | 1959 | IBM | Bisnis | Awalnya untuk membuat laporan dari kartu berlubang, masih dipakai di komputer IBM i.
+Rumus Excel | 1985 | Microsoft | Data | Mungkin bahasa yang paling banyak dipakai di dunia, walaupun jarang disebut pemrograman.
+SAS | 1976 | Anthony Barr, James Goodnight, dan kawan-kawan | Statistik | Mengolah data statistik di bank, farmasi, dan lembaga pemerintah.
+Sass | 2006 | Hampton Catlin | Web | CSS dengan variabel, fungsi, dan aturan bersarang.
+Scratch | 2007 | Mitchel Resnick dan tim MIT | Pendidikan | Menyusun balok warna-warni menjadi cerita dan game. Paling populer untuk anak.
+sed | 1974 | Lee McMahon | Skrip | Mengubah teks yang mengalir lewat terminal, misalnya mengganti kata di banyak berkas.
+Self | 1987 | David Ungar dan Randall Smith | Umum | Objek tanpa kelas. Gagasannya dipakai JavaScript.
+Shakespeare | 2001 | Karl Wiberg dan Jon Åslund | Iseng | Programnya ditulis seperti naskah drama.
+Short Code | 1949 | John Mauchly | Klasik | Salah satu bahasa tingkat tinggi pertama yang benar-benar dijalankan.
+Simula 67 | 1967 | Ole-Johan Dahl dan Kristen Nygaard | Klasik | Memperkenalkan kelas dan objek. Leluhur C++ dan Java.
+Small Basic | 2008 | Microsoft | Pendidikan | BASIC yang dipangkas untuk anak dan pemula.
+Smalltalk | 1972 | Alan Kay, Dan Ingalls, dan Adele Goldberg | Umum | Semuanya objek yang saling berkirim pesan. Lahir bersama jendela dan tetikus.
+SNOBOL | 1962 | David Farber, Ralph Griswold, dan Ivan Polonsky | Klasik | Bahasa awal yang khusus mengolah teks dan pola.
+Solidity | 2014 | Gavin Wood dan Christian Reitwiessner | Blockchain | Menulis kontrak pintar di Ethereum.
+SPSS Syntax | 1968 | Norman Nie, Dale Bent, dan Hadlai Hull | Statistik | Perintah di balik menu SPSS yang akrab dengan mahasiswa penelitian.
+Squirrel | 2003 | Alberto Demichelis | Game | Bahasa skrip kecil yang ditanam di game.
+Standard ML | 1983 | Robin Milner dan kawan-kawan | Fungsional | Bentuk resmi dari ML, lengkap dengan aturan matematisnya.
+Stata | 1985 | StataCorp | Statistik | Banyak dipakai peneliti ekonomi dan kesehatan.
+SuperCollider | 1996 | James McCartney | Musik | Membuat suara dan musik langsung dari kode.
+SVG | 2001 | W3C | Grafis | Menuliskan gambar yang tetap tajam pada ukuran berapa pun.
+SystemVerilog | 2002 | Accellera | Perangkat keras | Verilog yang diperluas untuk merancang dan menguji cip.
+T-SQL | 1987 | Sybase dan Microsoft | Basis data | Bentuk SQL di Microsoft SQL Server.
+Tcl | 1988 | John Ousterhout | Skrip | Semua nilainya teks. Bersama Tk, mudah membuat jendela sederhana.
+TeX | 1978 | Donald Knuth | Dokumen | Menyusun huruf dan rumus dengan sangat rapi. Dibuat karena Knuth kecewa melihat cetakan bukunya.
+TOML | 2013 | Tom Preston-Werner | Format data | Berkas pengaturan yang mudah dibaca manusia.
+Triton | 2019 | Philippe Tillet | Grafis | Menulis hitungan kartu grafis untuk kecerdasan buatan dengan gaya Python.
+Turbo Pascal | 1983 | Anders Hejlsberg dan Borland | Klasik | Editor dan kompilator Pascal dalam satu program kecil, sangat cepat di zamannya.
+Unlambda | 1999 | David Madore | Iseng | Hanya berisi fungsi, tanpa nama variabel sama sekali.
+UnrealScript | 1998 | Tim Sweeney | Game | Bahasa mesin game Unreal sebelum diganti C++ dan Blueprint.
+V | 2019 | Alexander Medvednikov | Sistem | Sederhana seperti Go, dengan kompilasi yang cepat.
+VBA | 1993 | Microsoft | Bisnis | Makro di Excel, Word, dan Access.
+VBScript | 1996 | Microsoft | Skrip | Visual Basic ringan untuk skrip Windows dan halaman ASP lama.
+Verilog | 1984 | Phil Moorby dan Prabhu Goel | Perangkat keras | Merancang rangkaian cip dengan kode.
+VHDL | 1983 | Departemen Pertahanan Amerika Serikat | Perangkat keras | Merancang cip dengan gaya penulisan mirip Ada.
+Vyper | 2017 | Vitalik Buterin | Blockchain | Kontrak pintar dengan gaya Python yang sengaja dibatasi supaya aman.
+WebAssembly | 2017 | W3C bersama Mozilla, Google, Microsoft, dan Apple | Web | Bahasa mesin untuk browser. Beberapa bahasa di situs ini berjalan berkat WebAssembly.
+WGSL | 2021 | W3C | Grafis | Bahasa shader untuk WebGPU, penerus WebGL.
+Whitespace | 2003 | Edwin Brady dan Chris Morris | Iseng | Hanya spasi, tab, dan baris baru yang berarti. Kodenya tidak kelihatan.
+Wolfram Language | 1988 | Stephen Wolfram | Matematika | Bahasa di dalam Mathematica, dengan ribuan fungsi matematika bawaan.
+XML | 1998 | W3C | Format data | Menuliskan data dengan tag buatan sendiri.
+XSLT | 1999 | W3C | Data | Mengubah dokumen XML menjadi bentuk lain, misalnya halaman web.
+YAML | 2001 | Clark Evans, Ingy döt Net, dan Oren Ben-Kiki | Format data | Berkas pengaturan yang memakai jarak di awal baris.

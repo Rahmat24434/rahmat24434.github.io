@@ -1,0 +1,321 @@
+nama: Raku
+singkat: Raku
+tahun: 2015
+oleh: Larry Wall dan komunitas Perl
+berkas: main.raku
+situs: https://raku.org/
+dok: https://docs.raku.org/
+sulit: 3
+tipe: Tipe boleh ditulis, boleh tidak
+ringkas: Saudara muda Perl yang dirancang ulang dari nol.
+pakai: Mengolah teks|Membuat bahasa kecil sendiri|Skrip
+terkenal: Dulu bernama Perl 6, dan berganti nama menjadi Raku tahun 2019.
+@@ tentang
+Raku awalnya dirancang sebagai Perl versi 6. Perubahannya begitu banyak sehingga akhirnya menjadi bahasa tersendiri dengan nama sendiri.
+
+Kekuatannya ada pada pengolahan teks. Raku punya `grammar`, cara menuliskan aturan sebuah bahasa atau format berkas langsung di dalam kode. Bilangan pecahannya juga tepat: `0.1 + 0.2` di Raku benar-benar `0.3`.
+@@ pasang
+Unduh dari rakudo.org/downloads, atau di Ubuntu jalankan `sudo apt install rakudo`.
+Ketik `raku --version` untuk memastikan.
+Simpan sebagai `main.raku`, lalu jalankan dengan `raku main.raku`.
+@@ salah
+Tanda di depan nama: `$` untuk satu nilai, `@` untuk daftar, `%` untuk pasangan. Tandanya tetap ikut saat mengambil satu isi: `@buah[0]`.
+Lupa my: Variabel baru harus dibuat dengan `my`.
+Pembagian: `/` menghasilkan pecahan tepat. Hasil bagi bulat memakai `div`, sisanya `%`.
+Sambung teks: Penyambung teks adalah `~`, bukan `+` atau titik.
+@@ halo
+`say` menampilkan lalu pindah baris, `print` tidak pindah baris. Komentar diawali tanda pagar.
+== contoh
+# Baris ini komentar, tidak dijalankan
+say "Halo, dunia!";
+say "Ini program Raku pertamaku.";
+== jawab
+say "Selamat datang!";
+say "Aku belajar Raku.";
+@@ variabel
+Variabel dibuat dengan `my`, dan namanya diawali `$`. Di dalam kutip dua, `$nama` diganti isinya, dan kode di dalam kurung kurawal ikut dijalankan.
+== contoh
+my $nama = "Budi";
+my $umur = 15;
+my $tinggi = 162.5;
+my $pelajar = True;
+
+say "Nama: $nama";
+say "Umur: $umur";
+say "Tinggi: $tinggi";
+say "Pelajar: $pelajar";
+== jawab
+my $barang = "Buku tulis";
+my $harga = 4500;
+say "$barang harganya $harga rupiah";
+@@ hitung
+`div` memberi hasil bagi bulat dan `%` sisanya. `/` menyimpan pecahannya dengan tepat, tanpa pembulatan aneh.
+== contoh
+my $a = 17;
+my $b = 5;
+say "$a + $b = {$a + $b}";
+say "$a - $b = {$a - $b}";
+say "$a x $b = {$a * $b}";
+say "$a : $b = {$a div $b} sisa {$a % $b}";
+say "Pecahan: {$a / $b}";
+== jawab
+my $menit = 250;
+say "{$menit div 60} jam {$menit % 60} menit";
+@@ teks
+Teks disambung dengan `~`. `.chars` menghitung huruf, `.uc` membuat huruf besar, dan `.substr(0, 4)` mengambil empat huruf mulai dari posisi 0.
+== contoh
+my $nama = "Siti Aminah";
+say "Halo, " ~ $nama ~ "!";
+say "Panjang: {$nama.chars}";
+say $nama.uc;
+say $nama.substr(0, 4);
+== jawab
+my $kata = "Kalimantan";
+say $kata.chars;
+say $kata.substr(0, 3).uc;
+@@ masukan
+`get` membaca satu baris. Teks yang isinya angka otomatis dihitung sebagai bilangan saat dipakai berhitung, tetapi menulis `.Int` membuat maksudnya jelas.
+== contoh
+my $nama = get;
+my $lahir = get.Int;
+say "Halo, $nama!";
+say "Tahun 2027 umurmu {2027 - $lahir}.";
+== jawab
+my $nama = get;
+my $umur = get.Int;
+say "$nama tahun depan berumur {$umur + 1} tahun";
+@@ jika
+Syarat tidak perlu dikurung. Bentuk pendeknya memakai `??` dan `!!`: `syarat ?? ya !! tidak`.
+== contoh
+my $nilai = 78;
+
+if $nilai >= 70 {
+    say "Lulus";
+} else {
+    say "Belum lulus";
+}
+
+if $nilai >= 85 {
+    say "Predikat A";
+} elsif $nilai >= 75 {
+    say "Predikat B";
+} else {
+    say "Predikat C";
+}
+== jawab
+say get.Int %% 2 ?? "Genap" !! "Ganjil";
+@@ pilihan
+`given` menyebut nilainya, lalu setiap `when` mencocokkan. `6|7` berarti 6 atau 7, dan `default` menangkap sisanya.
+== contoh
+my $hari = 3;
+
+my $nama = do given $hari {
+    when 1 { "Senin" }
+    when 2 { "Selasa" }
+    when 3 { "Rabu" }
+    default { "hari lain" }
+}
+say "Hari ke-$hari: $nama";
+
+given $hari {
+    when 6|7 { say "Libur" }
+    default { say "Masuk sekolah" }
+}
+== jawab
+given get.Int {
+    when 2 { say 28 }
+    when 4|6|9|11 { say 30 }
+    default { say 31 }
+}
+@@ ulang
+`1..5` adalah rentang. Raku juga bisa menebak deret: `10, 8 ... 2` berarti turun dua-dua sampai 2. `"*" x 3` mengulang teks tiga kali.
+== contoh
+for 1..5 -> $i { print "$i " }
+print "\n";
+
+for 10, 8 ... 2 -> $i { print "$i " }
+print "\n";
+
+for 1..3 -> $i { say "*" x $i }
+== jawab
+my $n = get.Int;
+for 1..5 -> $i { say "$n x $i = {$n * $i}" }
+@@ selama
+`while` mengulang selama syaratnya benar. Kebalikannya, `until`, mengulang sampai syaratnya benar.
+== contoh
+my $tabungan = 10000;
+my $minggu = 0;
+
+while $tabungan < 25000 {
+    $tabungan += 5000;
+    $minggu++;
+    say "Minggu $minggu: $tabungan";
+}
+
+say "Cukup setelah $minggu minggu";
+== jawab
+my $jumlah = 0;
+while (my $n = get.Int) != 0 {
+    $jumlah += $n;
+}
+say $jumlah;
+@@ fungsi
+Fungsi dibuat dengan `sub`. Nilai terakhir menjadi hasilnya, dan tipe parameternya boleh ditulis supaya kesalahan lebih cepat ketahuan.
+== contoh
+sub sapa($nama) {
+    say "Halo, $nama!";
+}
+
+sub luas(Int $panjang, Int $lebar) {
+    $panjang * $lebar
+}
+
+sapa "Andi";
+sapa "Dewi";
+say "Luas: {luas(6, 4)}";
+== jawab
+sub terbesar($a, $b) {
+    $a > $b ?? $a !! $b
+}
+
+my $x = get.Int;
+my $y = get.Int;
+say terbesar($x, $y);
+@@ daftar
+Nama daftar diawali `@`. `<apel jeruk mangga>` cara singkat menulis daftar kata. `.kv` memberi nomor urut dan isinya bergantian.
+== contoh
+my @buah = <apel jeruk mangga>;
+@buah.push("langsat");
+
+say "Banyak buah: {@buah.elems}";
+say "Buah pertama: {@buah[0]}";
+
+for @buah.kv -> $i, $b {
+    say "{$i + 1}. $b";
+}
+== jawab
+my $n = get.Int;
+my @data = (get for ^$n);
+say @data.reverse.join(" ");
+@@ pasangan
+Nama pasangan diawali `%`. Isinya diambil dengan `%stok<gula>`, tanpa kutip. `:exists` memeriksa apakah kuncinya ada.
+== contoh
+my %stok = beras => 10, gula => 5;
+%stok<beras> = 12;
+%stok<kopi> = 30;
+
+say "Stok gula: %stok<gula>";
+say "Telur ada? {%stok<telur>:exists ?? 'ya' !! 'tidak'}";
+
+for %stok.sort -> (:key($nama), :value($jumlah)) {
+    say "$nama: $jumlah";
+}
+== jawab
+my %harga = beras => 15000, gula => 17500, telur => 28000;
+say %harga{get()} // "Tidak ada";
+@@ objek
+`has $.nama` membuat isi yang bisa dibaca dari luar, dan `is rw` membuatnya bisa diubah. Pembuatnya, `.new`, sudah disediakan.
+== contoh
+class Kucing {
+    has $.nama;
+    has $.umur is rw;
+
+    method suara() {
+        say "$.nama: Meong!";
+    }
+
+    method ulang-tahun() {
+        $.umur++;
+    }
+}
+
+my $k = Kucing.new(nama => "Belang", umur => 2);
+say "{$k.nama} umur {$k.umur} tahun";
+$k.suara;
+$k.ulang-tahun;
+say "{$k.nama} umur {$k.umur} tahun";
+== jawab
+class Barang {
+    has $.nama;
+    has $.harga;
+    has $.jumlah;
+
+    method total() { $!harga * $!jumlah }
+}
+
+my $b = Barang.new(nama => get, harga => get.Int, jumlah => get.Int);
+say "{$b.nama}: {$b.total}";
+@@ galat
+`try` menjalankan sebuah blok, dan `CATCH` di dalamnya menangkap kesalahan. `"12a".Int` menimbulkan kesalahan karena teksnya bukan bilangan.
+== contoh
+sub ubah($teks) {
+    say "Hasil: {$teks.Int * 10}";
+    CATCH {
+        default { say "\"$teks\" bukan bilangan" }
+    }
+}
+
+ubah "12";
+ubah "12a";
+say "Program tetap berjalan";
+== jawab
+my $a = get.Int;
+my $b = get.Int;
+say $a div $b;
+CATCH {
+    when X::Numeric::DivideByZero { say "Tidak bisa dibagi nol" }
+}
+@@ nilai
+`grep` menyaring, `map` mengubah, dan `sum` menjumlahkan. Tanda bintang mewakili isi yang sedang diolah: `* > 5` berarti "yang lebih dari 5".
+== contoh
+my @angka = 3, 8, 5, 12, 7;
+
+say "Lebih dari 5: {@angka.grep(* > 5)}";
+say "Dikali dua: {@angka.map(* * 2)}";
+say "Jumlah: {@angka.sum}";
+== jawab
+my $n = get.Int;
+say (1..$n).grep(* %% 2).map(* ** 2).join(" ");
+@@ proyek
+`.fmt` menerapkan pola lebar kolom ke satu nilai, dan `printf` untuk satu baris penuh. `[+]` di depan daftar berarti "jumlahkan semuanya".
+== contoh
+class Barang {
+    has $.nama;
+    has $.jumlah;
+    has $.harga;
+
+    method subtotal() { $!jumlah * $!harga }
+}
+
+my @keranjang =
+    Barang.new(nama => "Beras", jumlah => 2, harga => 15000),
+    Barang.new(nama => "Gula", jumlah => 1, harga => 17500),
+    Barang.new(nama => "Telur", jumlah => 10, harga => 2500);
+my $garis = "-" x 30;
+
+say "WARUNG BU SARI";
+say $garis;
+for @keranjang -> $b {
+    printf "%-10s%2d x %5d%10d\n", $b.nama, $b.jumlah, $b.harga, $b.subtotal;
+}
+say $garis;
+
+my $total = [+] @keranjang.map(*.subtotal);
+my $diskon = $total >= 50000 ?? $total div 10 !! 0;
+printf "%-20s%10d\n", "Total", $total;
+printf "%-20s%10d\n", "Diskon 10%", $diskon;
+printf "%-20s%10d\n", "Bayar", $total - $diskon;
+== jawab
+my $n = get.Int;
+my $total = 0;
+for ^$n {
+    my $nama = get;
+    my $subtotal = get.Int * get.Int;
+    $total += $subtotal;
+    say "$nama = $subtotal";
+}
+say "Total = $total";
+if $total >= 100000 {
+    say "Diskon = {$total div 10}";
+    say "Bayar = {$total - $total div 10}";
+}

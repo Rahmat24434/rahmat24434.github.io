@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Bash: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Bash: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/bash/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/bash/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Bash: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Bash: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Bash","item":"https://urusanku.id/pemrograman/bash/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/bash/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/bash/">Bash</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Bash</h1><p>16 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/bash/">Kembali ke pelajaran Bash</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/bash/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c>#!/bin/bash</i>
+<i class=c># Baris ini komentar, tidak dijalankan</i>
+<i class=t>echo</i> <i class=s>"Halo, dunia!"</i>
+<i class=t>echo</i> <i class=s>"Ini program Bash pertamaku."</i></code></pre></section><section><h2><a href="/pemrograman/bash/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code>nama=<i class=s>"Budi"</i>
+umur=<i class=n>15</i>
+tinggi=<i class=n>162.5</i>
+pelajar=true
+
+<i class=t>echo</i> <i class=s>"Nama: $nama"</i>
+<i class=t>echo</i> <i class=s>"Umur: $umur"</i>
+<i class=t>echo</i> <i class=s>"Tinggi: $tinggi"</i>
+<i class=t>echo</i> <i class=s>"Pelajar: $pelajar"</i></code></pre></section><section><h2><a href="/pemrograman/bash/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code>a=<i class=n>17</i>
+b=<i class=n>5</i>
+<i class=t>echo</i> <i class=s>"$a + $b = $((a + b))"</i>
+<i class=t>echo</i> <i class=s>"$a - $b = $((a - b))"</i>
+<i class=t>echo</i> <i class=s>"$a x $b = $((a * b))"</i>
+<i class=t>echo</i> <i class=s>"$a : $b = $((a / b)) sisa $((a % b))"</i>
+<i class=t>echo</i> <i class=s>"Pecahan: $(awk "</i>BEGIN { print <i class=v>$a</i> / <i class=v>$b</i> }<i class=s>")"</i></code></pre></section><section><h2><a href="/pemrograman/bash/string/">Mengolah teks</a></h2><pre class="kdd"><code>nama=<i class=s>"Siti Aminah"</i>
+<i class=t>echo</i> <i class=s>"Halo, $nama!"</i>
+<i class=t>echo</i> <i class=s>"Panjang: ${#nama}"</i>
+<i class=t>echo</i> <i class=s>"${nama^^}"</i>
+<i class=t>echo</i> <i class=s>"${nama:0:4}"</i></code></pre></section><section><h2><a href="/pemrograman/bash/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=t>read</i> <i class=d>-r</i> nama
+<i class=t>read</i> <i class=d>-r</i> lahir
+<i class=t>echo</i> <i class=s>"Halo, $nama!"</i>
+<i class=t>echo</i> <i class=s>"Tahun 2027 umurmu $((2027 - lahir))."</i></code></pre></section><section><h2><a href="/pemrograman/bash/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code>nilai=<i class=n>78</i>
+
+<i class=k>if</i> ((nilai &gt;= <i class=n>70</i><i class=d>))</i>; <i class=k>then</i>
+  <i class=t>echo</i> <i class=s>"Lulus"</i>
+<i class=k>else</i>
+  <i class=t>echo</i> <i class=s>"Belum lulus"</i>
+<i class=k>fi</i>
+
+<i class=k>if</i> ((nilai &gt;= <i class=n>85</i><i class=d>))</i>; <i class=k>then</i>
+  <i class=t>echo</i> <i class=s>"Predikat A"</i>
+<i class=k>elif</i> ((nilai &gt;= <i class=n>75</i><i class=d>))</i>; <i class=k>then</i>
+  <i class=t>echo</i> <i class=s>"Predikat B"</i>
+<i class=k>else</i>
+  <i class=t>echo</i> <i class=s>"Predikat C"</i>
+<i class=k>fi</i></code></pre></section><section><h2><a href="/pemrograman/bash/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code>hari=<i class=n>3</i>
+
+<i class=k>case</i> <i class=v>$h</i>ari <i class=k>in</i>
+  <i class=n>1</i>) nama=<i class=s>"Senin"</i> ;;
+  <i class=n>2</i>) nama=<i class=s>"Selasa"</i> ;;
+  <i class=n>3</i>) nama=<i class=s>"Rabu"</i> ;;
+  *) nama=<i class=s>"hari lain"</i> ;;
+<i class=k>esac</i>
+<i class=t>echo</i> <i class=s>"Hari ke-$hari: $nama"</i>
+
+<i class=k>case</i> <i class=v>$h</i>ari <i class=k>in</i>
+  <i class=n>6</i> | <i class=n>7</i>) <i class=t>echo</i> <i class=s>"Libur"</i> ;;
+  *) <i class=t>echo</i> <i class=s>"Masuk sekolah"</i> ;;
+<i class=k>esac</i></code></pre></section><section><h2><a href="/pemrograman/bash/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>for</i> i <i class=k>in</i> {<i class=n>1</i>..5}; <i class=k>do</i>
+  <i class=t>echo</i> <i class=d>-n</i> <i class=s>"$i "</i>
+<i class=k>done</i>
+<i class=t>echo</i>
+
+<i class=k>for</i> i <i class=k>in</i> {<i class=n>10</i>..2..2}; <i class=k>do</i>
+  <i class=t>echo</i> <i class=d>-n</i> <i class=s>"$i "</i>
+<i class=k>done</i>
+<i class=t>echo</i>
+
+bintang=<i class=s>""</i>
+<i class=k>for</i> i <i class=k>in</i> {<i class=n>1</i>..3}; <i class=k>do</i>
+  bintang+=<i class=s>"*"</i>
+  <i class=t>echo</i> <i class=s>"$bintang"</i>
+<i class=k>done</i></code></pre></section><section><h2><a href="/pemrograman/bash/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code>tabungan=<i class=n>10000</i>
+minggu=<i class=n>0</i>
+
+<i class=k>while</i> ((tabungan &lt; <i class=n>25000</i><i class=d>))</i>; <i class=k>do</i>
+  ((tabungan += <i class=n>5000</i><i class=d>))</i>
+  ((minggu += <i class=n>1</i><i class=d>))</i>
+  <i class=t>echo</i> <i class=s>"Minggu $minggu: $tabungan"</i>
+<i class=k>done</i>
+
+<i class=t>echo</i> <i class=s>"Cukup setelah $minggu minggu"</i></code></pre></section><section><h2><a href="/pemrograman/bash/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=f>sapa</i>() {
+  <i class=t>echo</i> <i class=s>"Halo, $1!"</i>
+}
+
+<i class=f>luas</i>() {
+  <i class=t>echo</i> <i class=d>$((</i><i class=v>$1</i> * <i class=v>$2</i><i class=d>))</i>
+}
+
+sapa <i class=s>"Andi"</i>
+sapa <i class=s>"Dewi"</i>
+<i class=t>echo</i> <i class=s>"Luas: $(luas 6 4)"</i></code></pre></section><section><h2><a href="/pemrograman/bash/array/">Daftar nilai</a></h2><pre class="kdd"><code>buah=(apel jeruk mangga)
+buah+=(langsat)
+
+<i class=t>echo</i> <i class=s>"Banyak buah: ${#buah[@]}"</i>
+<i class=t>echo</i> <i class=s>"Buah pertama: ${buah[0]}"</i>
+
+nomor=<i class=n>1</i>
+<i class=k>for</i> b <i class=k>in</i> <i class=s>"${buah[@]}"</i>; <i class=k>do</i>
+  <i class=t>echo</i> <i class=s>"$nomor. $b"</i>
+  ((nomor += <i class=n>1</i><i class=d>))</i>
+<i class=k>done</i></code></pre></section><section><h2><a href="/pemrograman/bash/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>declare</i> <i class=d>-A</i> stok=([beras]=<i class=n>10</i> [gula]=<i class=n>5</i>)
+stok[beras]=<i class=n>12</i>
+stok[kopi]=<i class=n>30</i>
+
+<i class=t>echo</i> <i class=s>"Stok gula: ${stok[gula]}"</i>
+<i class=k>if</i> [[ <i class=d>-v</i> stok[telur] ]]; <i class=k>then</i>
+  <i class=t>echo</i> <i class=s>"Telur ada? ya"</i>
+<i class=k>else</i>
+  <i class=t>echo</i> <i class=s>"Telur ada? tidak"</i>
+<i class=k>fi</i>
+
+<i class=k>for</i> nama <i class=k>in</i> <i class=d>$(</i><i class=t>printf</i> <i class=s>"%s\n"</i> <i class=s>"${!stok[@]}"</i> | <i class=t>sort</i>); <i class=k>do</i>
+  <i class=t>echo</i> <i class=s>"$nama: ${stok[$nama]}"</i>
+<i class=k>done</i></code></pre></section><section><h2><a href="/pemrograman/bash/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=f>ubah</i>() {
+  <i class=k>if</i> [[ <i class=v>$1</i> =~ ^[<i class=n>0</i>-9]+$ ]]; <i class=k>then</i>
+    <i class=t>echo</i> <i class=s>"Hasil: $(($1 * 10))"</i>
+  <i class=k>else</i>
+    <i class=t>echo</i> <i class=s>"\"$1\" bukan bilangan"</i>
+    <i class=k>return</i> <i class=n>1</i>
+  <i class=k>fi</i>
+}
+
+ubah <i class=s>"12"</i>
+ubah <i class=s>"12a"</i>
+<i class=t>echo</i> <i class=s>"Program tetap berjalan"</i></code></pre></section><section><h2><a href="/pemrograman/bash/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code>keranjang=(<i class=s>"Beras,2,15000"</i> <i class=s>"Gula,1,17500"</i> <i class=s>"Telur,10,2500"</i>)
+garis=<i class=s>"------------------------------"</i>
+total=<i class=n>0</i>
+
+<i class=t>echo</i> <i class=s>"WARUNG BU SARI"</i>
+<i class=t>echo</i> <i class=s>"$garis"</i>
+<i class=k>for</i> baris <i class=k>in</i> <i class=s>"${keranjang[@]}"</i>; <i class=k>do</i>
+  IFS=, <i class=t>read</i> <i class=d>-r</i> nama jumlah harga &lt;&lt;&lt; <i class=s>"$baris"</i>
+  subtotal=<i class=d>$((</i>jumlah * harga<i class=d>))</i>
+  ((total += subtotal<i class=d>))</i>
+  <i class=t>printf</i> <i class=s>"%-10s%2d x %5d%10d\n"</i> <i class=s>"$nama"</i> <i class=s>"$jumlah"</i> <i class=s>"$harga"</i> <i class=s>"$subtotal"</i>
+<i class=k>done</i>
+<i class=t>echo</i> <i class=s>"$garis"</i>
+
+diskon=<i class=n>0</i>
+((total &gt;= <i class=n>50000</i><i class=d>))</i> &amp;&amp; diskon=<i class=d>$((</i>total / <i class=n>10</i><i class=d>))</i>
+<i class=t>printf</i> <i class=s>"%-20s%10d\n"</i> <i class=s>"Total"</i> <i class=s>"$total"</i>
+<i class=t>printf</i> <i class=s>"%-20s%10d\n"</i> <i class=s>"Diskon 10%"</i> <i class=s>"$diskon"</i>
+<i class=t>printf</i> <i class=s>"%-20s%10d\n"</i> <i class=s>"Bayar"</i> <i class=s>"$((total - diskon))"</i></code></pre></section><section><h2><a href="/pemrograman/bash/pipa-dan-penyaring/">Pipa dan penyaring</a></h2><pre class="kdd"><code>log=<i class=s>"10.0.0.5 masuk
+10.0.0.9 gagal
+10.0.0.5 gagal
+10.0.0.9 gagal
+10.0.0.9 gagal"</i>
+
+<i class=t>echo</i> <i class=s>"Banyak gagal: $(echo "</i><i class=v>$l</i>og<i class=s>" | grep -c gagal)"</i>
+<i class=t>echo</i> <i class=s>"Gagal per alamat:"</i>
+<i class=t>echo</i> <i class=s>"$log"</i> | <i class=t>grep</i> gagal | <i class=t>cut</i> <i class=d>-d</i> <i class=s>" "</i> <i class=d>-f</i> <i class=n>1</i> | <i class=t>sort</i> | <i class=t>uniq</i> <i class=d>-c</i> | <i class=t>sort</i> <i class=d>-rn</i> | <i class=t>awk</i> <i class=s>'{ print $2, $1 }'</i></code></pre></section><section><h2><a href="/pemrograman/bash/bekerja-dengan-berkas/">Bekerja dengan berkas</a></h2><pre class="kdd"><code>folder=<i class=d>$(</i>mktemp <i class=d>-d</i>)
+<i class=t>cd</i> <i class=s>"$folder"</i> || <i class=k>exit</i> <i class=n>1</i>
+
+<i class=t>echo</i> <i class=s>"satu"</i> &gt; laporan1.txt
+<i class=t>echo</i> <i class=s>"dua"</i> &gt; laporan2.txt
+
+<i class=k>for</i> f <i class=k>in</i> *.txt; <i class=k>do</i>
+  <i class=t>mv</i> <i class=s>"$f"</i> <i class=s>"2027-${f%.txt}.md"</i>
+<i class=k>done</i>
+
+<i class=t>ls</i>
+[[ <i class=d>-f</i> laporan1.txt ]] &amp;&amp; <i class=t>echo</i> <i class=s>"Masih ada"</i> || <i class=t>echo</i> <i class=s>"Nama lama sudah tidak ada"</i>
+<i class=t>cd</i> / &amp;&amp; <i class=t>rm</i> <i class=d>-r</i> <i class=s>"$folder"</i></code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

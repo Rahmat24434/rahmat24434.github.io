@@ -1,0 +1,506 @@
+nama: Lua
+singkat: Lua
+tahun: 1993
+oleh: Roberto Ierusalimschy dan tim PUC-Rio, Brasil
+berkas: main.lua
+situs: https://www.lua.org/
+dok: https://www.lua.org/pil/contents.html
+sulit: 1
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Kecil dan sederhana, sering ditanam di dalam game.
+pakai: Skrip dalam game|Roblox|Pengaturan aplikasi|Alat kecil
+terkenal: Game di Roblox dibuat dengan Luau, turunan Lua.
+@@ tentang
+Lua berarti bulan dalam bahasa Portugis. Ukurannya sangat kecil, kurang dari satu megabita, sehingga mudah ditanam di dalam program lain. Karena itulah banyak game memakainya untuk mengatur musuh, misi, dan tampilan.
+
+Aturannya sedikit dan cepat dihafal. Satu wadah bernama tabel mengerjakan hampir semuanya: daftar, pasangan kunci dan nilai, sampai objek. Kalau kamu ingin membuat game di Roblox, mulailah dari sini.
+@@ pasang
+Untuk membuat game Roblox, pasang Roblox Studio dari create.roblox.com. Kodenya ditulis langsung di dalamnya.
+Untuk belajar Lua biasa, unduh dari lua.org/download.html, atau di Ubuntu `sudo apt install lua5.4`.
+Simpan sebagai `main.lua`, lalu jalankan dengan `lua main.lua`.
+@@ salah
+Indeks mulai dari 1: `buah[1]` adalah isi pertama. `buah[0]` kosong.
+Lupa local: Tanpa `local`, variabel terlihat di seluruh program dan bisa bentrok.
+Menyambung dengan +: Teks disambung dengan dua titik, `..`.
+Tidak sama dengan: Ditulis `~=`, bukan `!=`.
+@@ halo
+`print()` menampilkan lalu pindah baris. Komentar diawali dua tanda kurang, `--`. Titik koma tidak diperlukan.
+== contoh
+-- Baris ini komentar, tidak dijalankan
+print("Halo, dunia!")
+print("Ini program Lua pertamaku.")
+== jawab
+print("Selamat datang!")
+print("Aku belajar Lua.")
+@@ variabel
+Biasakan menulis `local` di depan setiap variabel baru. Tipenya tidak perlu ditulis.
+
+Teks disambung dengan `..`. Nilai `true` dan `false` harus diubah dulu dengan `tostring()` sebelum disambung.
+== contoh
+local nama = "Budi"
+local umur = 15
+local tinggi = 162.5
+local pelajar = true
+
+print("Nama: " .. nama)
+print("Umur: " .. umur)
+print("Tinggi: " .. tinggi)
+print("Pelajar: " .. tostring(pelajar))
+== jawab
+local barang = "Buku tulis"
+local harga = 4500
+print(barang .. " harganya " .. harga .. " rupiah")
+@@ hitung
+`/` selalu menghasilkan pecahan. Hasil bagi bulat memakai `//` dan sisanya `%`. Pangkat ditulis `^`.
+
+`string.format()` menyusun teks dengan pola, `%d` untuk bilangan bulat dan `%s` untuk teks.
+== contoh
+local a, b = 17, 5
+print(string.format("%d + %d = %d", a, b, a + b))
+print(string.format("%d - %d = %d", a, b, a - b))
+print(string.format("%d x %d = %d", a, b, a * b))
+print(string.format("%d : %d = %d sisa %d", a, b, a // b, a % b))
+print("Pecahan: " .. a / b)
+== jawab
+local menit = 250
+print(menit // 60 .. " jam " .. menit % 60 .. " menit")
+@@ teks
+Panjang teks ditulis dengan tanda pagar: `#nama`. Metodenya dipanggil dengan titik dua, `nama:upper()`. `nama:sub(1, 4)` mengambil huruf ke-1 sampai ke-4.
+== contoh
+local nama = "Siti Aminah"
+print("Halo, " .. nama .. "!")
+print("Panjang: " .. #nama)
+print(nama:upper())
+print(nama:sub(1, 4))
+== jawab
+local kata = "Kalimantan"
+print(#kata)
+print(kata:sub(1, 3):upper())
+@@ masukan
+`io.read()` membaca satu baris sebagai teks. `io.read("n")` langsung membaca bilangan. Teks diubah menjadi bilangan dengan `tonumber()`, dan hasilnya `nil` kalau gagal.
+== contoh
+local nama = io.read()
+local lahir = tonumber(io.read())
+print("Halo, " .. nama .. "!")
+print("Tahun 2027 umurmu " .. 2027 - lahir .. ".")
+== jawab
+local nama = io.read()
+local umur = tonumber(io.read())
+print(nama .. " tahun depan berumur " .. umur + 1 .. " tahun")
+@@ jika
+Bentuknya `if ... then`, `elseif ... then`, `else`, dan `end`. "Dan", "atau", "bukan" ditulis dengan kata: `and`, `or`, `not`.
+
+Di Lua hanya `nil` dan `false` yang dianggap salah. Angka 0 dianggap benar.
+== contoh
+local nilai = 78
+
+if nilai >= 70 then
+  print("Lulus")
+else
+  print("Belum lulus")
+end
+
+if nilai >= 85 then
+  print("Predikat A")
+elseif nilai >= 75 then
+  print("Predikat B")
+else
+  print("Predikat C")
+end
+== jawab
+local n = tonumber(io.read())
+if n % 2 == 0 then
+  print("Genap")
+else
+  print("Ganjil")
+end
+@@ pilihan
+Lua tidak punya `switch`. Gantinya, simpan pilihannya dalam tabel lalu ambil dengan nilainya. Kalau tidak ditemukan, hasilnya `nil`, dan `or` memberi cadangannya.
+== contoh
+local hari = 3
+local nama = { "Senin", "Selasa", "Rabu" }
+print("Hari ke-" .. hari .. ": " .. (nama[hari] or "hari lain"))
+
+local libur = { [6] = true, [7] = true }
+if libur[hari] then
+  print("Libur")
+else
+  print("Masuk sekolah")
+end
+== jawab
+local bulan = tonumber(io.read())
+local khusus = { [2] = 28, [4] = 30, [6] = 30, [9] = 30, [11] = 30 }
+print(khusus[bulan] or 31)
+@@ ulang
+`for i = 1, 5 do` berjalan dari 1 sampai 5, angka terakhirnya ikut. Angka ketiga adalah langkahnya, boleh negatif.
+
+`io.write()` menampilkan tanpa pindah baris, dan `("*"):rep(3)` mengulang teks tiga kali.
+== contoh
+for i = 1, 5 do
+  io.write(i, " ")
+end
+print()
+
+for i = 10, 2, -2 do
+  io.write(i, " ")
+end
+print()
+
+for i = 1, 3 do
+  print(("*"):rep(i))
+end
+== jawab
+local n = tonumber(io.read())
+for i = 1, 5 do
+  print(n .. " x " .. i .. " = " .. n * i)
+end
+@@ selama
+`while ... do ... end` memeriksa syarat di awal, `repeat ... until syarat` memeriksa di akhir dan berhenti kalau syaratnya benar. Lua tidak punya `+=`, jadi tulis lengkap `x = x + 1`.
+== contoh
+local tabungan = 10000
+local minggu = 0
+
+while tabungan < 25000 do
+  tabungan = tabungan + 5000
+  minggu = minggu + 1
+  print("Minggu " .. minggu .. ": " .. tabungan)
+end
+
+print("Cukup setelah " .. minggu .. " minggu")
+== jawab
+local jumlah = 0
+local n = tonumber(io.read())
+while n ~= 0 do
+  jumlah = jumlah + n
+  n = tonumber(io.read())
+end
+print(jumlah)
+@@ fungsi
+Fungsi dibuat dengan `function` dan ditutup `end`. Fungsi Lua boleh mengembalikan beberapa nilai sekaligus: `return a, b`.
+== contoh
+local function sapa(nama)
+  print("Halo, " .. nama .. "!")
+end
+
+local function luas(panjang, lebar)
+  return panjang * lebar
+end
+
+sapa("Andi")
+sapa("Dewi")
+print("Luas: " .. luas(6, 4))
+== jawab
+local function terbesar(a, b)
+  if a > b then
+    return a
+  end
+  return b
+end
+
+local x = tonumber(io.read())
+local y = tonumber(io.read())
+print(terbesar(x, y))
+@@ daftar
+Daftar dibuat dengan kurung kurawal dan disebut tabel. Indeksnya mulai dari 1. `table.insert()` menambah di belakang, `#buah` menghitung banyaknya, dan `ipairs()` mengunjungi isinya berurutan.
+== contoh
+local buah = { "apel", "jeruk", "mangga" }
+table.insert(buah, "langsat")
+
+print("Banyak buah: " .. #buah)
+print("Buah pertama: " .. buah[1])
+
+for i, b in ipairs(buah) do
+  print(i .. ". " .. b)
+end
+== jawab
+local n = tonumber(io.read())
+local data = {}
+for i = 1, n do
+  data[i] = tonumber(io.read())
+end
+for i = n, 1, -1 do
+  io.write(data[i], " ")
+end
+print()
+@@ pasangan
+Tabel juga menyimpan pasangan kunci dan nilai. `stok.gula` sama dengan `stok["gula"]`. Kunci yang tidak ada menghasilkan `nil`.
+
+`pairs()` mengunjungi semua pasangan, tetapi urutannya tidak pasti. Kumpulkan kuncinya lalu urutkan kalau perlu rapi.
+== contoh
+local stok = { beras = 10, gula = 5 }
+stok.beras = 12
+stok.kopi = 30
+
+print("Stok gula: " .. stok.gula)
+print("Telur ada? " .. (stok.telur and "ya" or "tidak"))
+
+local kunci = {}
+for k in pairs(stok) do
+  table.insert(kunci, k)
+end
+table.sort(kunci)
+for _, k in ipairs(kunci) do
+  print(k .. ": " .. stok[k])
+end
+== jawab
+local harga = { beras = 15000, gula = 17500, telur = 28000 }
+print(harga[io.read()] or "Tidak ada")
+@@ objek
+Lua tidak punya kelas, tetapi tabel bisa dibuat berperilaku seperti objek. `setmetatable()` dengan `__index` berarti "kalau tidak ada di tabel ini, cari di Kucing".
+
+Menulis metode dengan titik dua, `function Kucing:suara()`, otomatis menyediakan `self`.
+== contoh
+local Kucing = {}
+Kucing.__index = Kucing
+
+function Kucing.baru(nama, umur)
+  return setmetatable({ nama = nama, umur = umur }, Kucing)
+end
+
+function Kucing:suara()
+  print(self.nama .. ": Meong!")
+end
+
+function Kucing:ulang_tahun()
+  self.umur = self.umur + 1
+end
+
+local k = Kucing.baru("Belang", 2)
+print(k.nama .. " umur " .. k.umur .. " tahun")
+k:suara()
+k:ulang_tahun()
+print(k.nama .. " umur " .. k.umur .. " tahun")
+== jawab
+local Barang = {}
+Barang.__index = Barang
+
+function Barang.baru(nama, harga, jumlah)
+  return setmetatable({ nama = nama, harga = harga, jumlah = jumlah }, Barang)
+end
+
+function Barang:total()
+  return self.harga * self.jumlah
+end
+
+local nama = io.read()
+local harga = tonumber(io.read())
+local jumlah = tonumber(io.read())
+local b = Barang.baru(nama, harga, jumlah)
+print(b.nama .. ": " .. b:total())
+@@ galat
+`pcall()` memanggil fungsi dengan aman. Hasil pertamanya `true` kalau berhasil atau `false` kalau gagal, hasil keduanya adalah nilai atau pesan kesalahannya.
+
+`error("pesan", 0)` melempar kesalahan. Angka 0 mencegah Lua menambahkan nomor baris di depan pesannya.
+== contoh
+local function ubah(teks)
+  local angka = math.tointeger(tonumber(teks))
+  if not angka then
+    error('"' .. teks .. '" bukan bilangan', 0)
+  end
+  return angka
+end
+
+for _, teks in ipairs({ "12", "12a" }) do
+  local ok, hasil = pcall(ubah, teks)
+  if ok then
+    print("Hasil: " .. hasil * 10)
+  else
+    print(hasil)
+  end
+end
+print("Program tetap berjalan")
+== jawab
+local function bagi(a, b)
+  if b == 0 then
+    error("Tidak bisa dibagi nol", 0)
+  end
+  return a // b
+end
+
+local a = math.tointeger(tonumber(io.read()))
+local b = math.tointeger(tonumber(io.read()))
+local _, hasil = pcall(bagi, a, b)
+print(hasil)
+@@ nilai
+Fungsi adalah nilai biasa yang boleh disimpan dan diberikan. Lua tidak menyediakan `filter` dan `map`, tetapi keduanya mudah dibuat sendiri dalam beberapa baris.
+
+`table.concat()` menggabungkan isi tabel menjadi teks.
+== contoh
+local function saring(t, cocok)
+  local hasil = {}
+  for _, x in ipairs(t) do
+    if cocok(x) then table.insert(hasil, x) end
+  end
+  return hasil
+end
+
+local function ubah(t, f)
+  local hasil = {}
+  for i, x in ipairs(t) do hasil[i] = f(x) end
+  return hasil
+end
+
+local angka = { 3, 8, 5, 12, 7 }
+local jumlah = 0
+for _, x in ipairs(angka) do jumlah = jumlah + x end
+
+print("Lebih dari 5: " .. table.concat(saring(angka, function(x) return x > 5 end), " "))
+print("Dikali dua: " .. table.concat(ubah(angka, function(x) return x * 2 end), " "))
+print("Jumlah: " .. jumlah)
+== jawab
+local function olah(n, cocok, ubah)
+  local hasil = {}
+  for i = 1, n do
+    if cocok(i) then table.insert(hasil, ubah(i)) end
+  end
+  return hasil
+end
+
+local n = tonumber(io.read())
+local hasil = olah(n, function(x) return x % 2 == 0 end, function(x) return x * x end)
+print(table.concat(hasil, " "))
+@@ proyek
+`string.format()` memakai pola yang sama dengan C: `%-10s` rata kiri selebar 10, `%5d` rata kanan selebar 5, dan `%%` untuk tanda persen.
+== contoh
+local keranjang = {
+  { nama = "Beras", jumlah = 2, harga = 15000 },
+  { nama = "Gula", jumlah = 1, harga = 17500 },
+  { nama = "Telur", jumlah = 10, harga = 2500 },
+}
+local garis = ("-"):rep(30)
+local total = 0
+
+print("WARUNG BU SARI")
+print(garis)
+for _, b in ipairs(keranjang) do
+  local subtotal = b.jumlah * b.harga
+  total = total + subtotal
+  print(string.format("%-10s%2d x %5d%10d", b.nama, b.jumlah, b.harga, subtotal))
+end
+print(garis)
+
+local diskon = total >= 50000 and total // 10 or 0
+print(string.format("%-20s%10d", "Total", total))
+print(string.format("%-20s%10d", "Diskon 10%", diskon))
+print(string.format("%-20s%10d", "Bayar", total - diskon))
+== jawab
+local n = tonumber(io.read())
+local total = 0
+for _ = 1, n do
+  local nama = io.read()
+  local harga = math.tointeger(tonumber(io.read()))
+  local jumlah = math.tointeger(tonumber(io.read()))
+  local subtotal = harga * jumlah
+  total = total + subtotal
+  print(nama .. " = " .. subtotal)
+end
+print("Total = " .. total)
+if total >= 100000 then
+  local diskon = total // 10
+  print("Diskon = " .. diskon)
+  print("Bayar = " .. total - diskon)
+end
+@@ x-korutin | Coroutine | Fungsi yang bisa berhenti sejenak
+Coroutine adalah fungsi yang bisa berhenti di tengah jalan dengan `coroutine.yield()`, lalu dilanjutkan dari titik yang sama. Di dalam game, cara ini dipakai untuk adegan yang berjalan langkah demi langkah tanpa menghentikan seluruh permainan.
+== contoh
+local adegan = coroutine.wrap(function()
+  coroutine.yield("Pintu terbuka")
+  coroutine.yield("Musuh muncul")
+  return "Pertarungan dimulai"
+end)
+
+print(adegan())
+print("Pemain bergerak")
+print(adegan())
+print(adegan())
+== keluaran
+Pintu terbuka
+Pemain bergerak
+Musuh muncul
+Pertarungan dimulai
+== soal
+Buat coroutine yang menghasilkan bilangan Fibonacci satu per satu: 1, 1, 2, 3, 5, dan seterusnya. Baca `n`, tampilkan `n` bilangan pertama dalam satu baris.
+== petunjuk
+Di dalam `while true do`, panggil `coroutine.yield(a)`, lalu `a, b = b, a + b`.
+== jawab
+local fib = coroutine.wrap(function()
+  local a, b = 1, 1
+  while true do
+    coroutine.yield(a)
+    a, b = b, a + b
+  end
+end)
+
+local n = tonumber(io.read())
+local hasil = {}
+for i = 1, n do hasil[i] = fib() end
+print(table.concat(hasil, " "))
+== uji
+>>
+7
+<<
+1 1 2 3 5 8 13
+>>
+1
+<<
+1
+@@ x-game | Logika game sederhana | Putaran, musuh, dan nyawa
+Setiap game punya putaran utama: baca gerakan, hitung keadaan baru, tampilkan hasilnya. Contoh ini versi teksnya, tetapi susunannya sama dengan game sungguhan.
+
+Musuh disimpan sebagai tabel berisi nama, nyawa, dan serangannya, sehingga menambah musuh baru cukup menambah satu baris data.
+== contoh
+local pemain = { nyawa = 30, serang = 8 }
+local musuh = {
+  { nama = "Slime", nyawa = 10, serang = 2 },
+  { nama = "Goblin", nyawa = 16, serang = 5 },
+}
+
+for _, m in ipairs(musuh) do
+  local ronde = 0
+  while m.nyawa > 0 and pemain.nyawa > 0 do
+    ronde = ronde + 1
+    m.nyawa = m.nyawa - pemain.serang
+    if m.nyawa > 0 then
+      pemain.nyawa = pemain.nyawa - m.serang
+    end
+  end
+  print(m.nama .. " kalah dalam " .. ronde .. " ronde, nyawamu " .. pemain.nyawa)
+end
+== keluaran
+Slime kalah dalam 2 ronde, nyawamu 28
+Goblin kalah dalam 2 ronde, nyawamu 23
+== soal
+Pemain mulai dari posisi 0 dengan 3 nyawa. Setiap baris masukan: `kanan`, `kiri`, `jebakan` (nyawa berkurang 1), atau `selesai`. Permainan berhenti saat `selesai` atau nyawanya habis. Tampilkan posisi dan sisa nyawanya, misalnya `2 3`.
+== petunjuk
+Ulangi selama nyawa masih lebih dari 0, dan `break` kalau membaca `selesai`.
+== jawab
+local posisi, nyawa = 0, 3
+while nyawa > 0 do
+  local g = io.read()
+  if g == "kanan" then
+    posisi = posisi + 1
+  elseif g == "kiri" then
+    posisi = posisi - 1
+  elseif g == "jebakan" then
+    nyawa = nyawa - 1
+  else
+    break
+  end
+end
+print(posisi .. " " .. nyawa)
+== uji
+>>
+kanan
+kanan
+selesai
+<<
+2 3
+>>
+kanan
+jebakan
+jebakan
+kiri
+jebakan
+kanan
+<<
+0 0

@@ -1,0 +1,812 @@
+nama: C++
+singkat: C++
+tahun: 1985
+oleh: Bjarne Stroustrup, Bell Labs
+berkas: main.cpp
+situs: https://isocpp.org/
+dok: https://en.cppreference.com/w/cpp
+sulit: 5
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Secepat C dengan perkakas lebih lengkap, andalan game dan olimpiade.
+pakai: Mesin game|Aplikasi desktop berat|Robot dan sistem tertanam|Olimpiade informatika
+terkenal: Chrome dan mesin game Unreal Engine ditulis dengan C++.
+@@ tentang
+C++ berangkat dari C, lalu ditambah kelas, pustaka struktur data, dan banyak lagi. Kamu bisa menulis kode tingkat tinggi yang nyaman, tetapi tetap bisa turun sampai ke urusan memori kalau perlu.
+
+Bahasa ini besar dan butuh waktu untuk dikuasai. Kabar baiknya, sebagian kecil saja sudah cukup untuk memulai: `cout`, `vector`, `string`, dan `map`. Peserta olimpiade informatika menyukainya karena cepat dan pustakanya lengkap.
+@@ pasang
+Di Windows, pasang MSYS2 dari msys2.org, lalu jalankan `pacman -S mingw-w64-ucrt-x86_64-gcc`. Di Ubuntu cukup `sudo apt install build-essential`.
+Ketik `g++ --version` untuk memastikan kompilatornya terpasang.
+Kompilasi dengan `g++ -std=c++20 -Wall main.cpp -o main`, lalu jalankan `./main`.
+@@ salah
+Mencampur >> dan getline: Setelah `cin >> n`, tanda pindah baris masih tersisa. Panggil `cin.ignore()` dulu, atau pakai `cin >> ws`.
+Lupa titik koma setelah kelas: Kurung tutup `class` dan `struct` harus diikuti `;`.
+Pembagian bulat: `7 / 2` hasilnya 3. Tulis `7.0 / 2` untuk mendapat 3.5.
+Memakai new tanpa delete: Pakai `vector` atau `unique_ptr` supaya memorinya dilepas sendiri.
+@@ halo
+`cout` menampilkan ke layar. Tanda `<<` boleh dibaca "kirim ke". `"\n"` membuat pindah baris.
+
+Nama-nama dari pustaka bawaan berada di ruang nama `std`. Baris `using namespace std;` membuatmu tidak perlu menulis `std::` di mana-mana. Untuk latihan ini memudahkan, untuk proyek besar sebaiknya dihindari.
+== contoh
+#include <iostream>
+using namespace std;
+
+int main() {
+    // Baris ini komentar, tidak dijalankan
+    cout << "Halo, dunia!\n";
+    cout << "Ini program C++ pertamaku.\n";
+}
+== jawab
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Selamat datang!\n";
+    cout << "Aku belajar C++.\n";
+}
+@@ variabel
+Tipe dasarnya sama dengan C, ditambah `string` untuk teks. Kata `auto` meminta kompilator menebak tipenya dari nilai yang diberikan.
+
+`cout` menampilkan `bool` sebagai 1 atau 0. Kirim `boolalpha` lebih dulu supaya tampil sebagai `true` atau `false`.
+== contoh
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nama = "Budi";
+    int umur = 15;
+    double tinggi = 162.5;
+    auto pelajar = true;
+
+    cout << "Nama: " << nama << "\n";
+    cout << "Umur: " << umur << "\n";
+    cout << "Tinggi: " << tinggi << "\n";
+    cout << "Pelajar: " << boolalpha << pelajar << "\n";
+}
+== jawab
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string barang = "Buku tulis";
+    int harga = 4500;
+    cout << barang << " harganya " << harga << " rupiah\n";
+}
+@@ hitung
+Membagi dua `int` membuang pecahannya. `static_cast<double>(a)` mengubah `a` menjadi pecahan sebelum dibagi.
+== contoh
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 17, b = 5;
+    cout << a << " + " << b << " = " << a + b << "\n";
+    cout << a << " - " << b << " = " << a - b << "\n";
+    cout << a << " x " << b << " = " << a * b << "\n";
+    cout << a << " : " << b << " = " << a / b << " sisa " << a % b << "\n";
+    cout << "Pecahan: " << static_cast<double>(a) / b << "\n";
+}
+== jawab
+#include <iostream>
+using namespace std;
+
+int main() {
+    int menit = 250;
+    cout << menit / 60 << " jam " << menit % 60 << " menit\n";
+}
+@@ teks
+`string` jauh lebih nyaman daripada deretan `char` di C. Teks disambung dengan `+`, dibandingkan dengan `==`, dan dipotong dengan `substr(awal, banyak)`.
+
+Mengubah huruf besar dilakukan huruf demi huruf. `for (char &h : besar)` mengunjungi setiap huruf, dan tanda `&` membuat perubahannya langsung mengenai teks aslinya.
+== contoh
+#include <cctype>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nama = "Siti Aminah";
+    cout << "Halo, " + nama + "!\n";
+    cout << "Panjang: " << nama.length() << "\n";
+
+    string besar = nama;
+    for (char &h : besar) h = toupper(h);
+    cout << besar << "\n";
+    cout << nama.substr(0, 4) << "\n";
+}
+== jawab
+#include <cctype>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string kata = "Kalimantan";
+    string depan = kata.substr(0, 3);
+    for (char &h : depan) h = toupper(h);
+    cout << kata.length() << "\n" << depan << "\n";
+}
+@@ masukan
+`cin >> n` membaca satu kata atau satu bilangan dan berhenti di spasi. Untuk satu baris penuh, pakai `getline(cin, nama)`.
+
+Tipe variabelnya menentukan apa yang dibaca, jadi tidak perlu mengubah teks menjadi bilangan sendiri.
+== contoh
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nama;
+    int lahir;
+    getline(cin, nama);
+    cin >> lahir;
+    cout << "Halo, " << nama << "!\n";
+    cout << "Tahun 2027 umurmu " << 2027 - lahir << ".\n";
+}
+== jawab
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nama;
+    int umur;
+    getline(cin, nama);
+    cin >> umur;
+    cout << nama << " tahun depan berumur " << umur + 1 << " tahun\n";
+}
+@@ jika
+Bentuknya sama dengan C. "Dan" ditulis `&&`, "atau" ditulis `||`, "bukan" ditulis `!`.
+== contoh
+#include <iostream>
+using namespace std;
+
+int main() {
+    int nilai = 78;
+
+    if (nilai >= 70) {
+        cout << "Lulus\n";
+    } else {
+        cout << "Belum lulus\n";
+    }
+
+    if (nilai >= 85) {
+        cout << "Predikat A\n";
+    } else if (nilai >= 75) {
+        cout << "Predikat B\n";
+    } else {
+        cout << "Predikat C\n";
+    }
+}
+== jawab
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    cout << (n % 2 == 0 ? "Genap" : "Ganjil") << "\n";
+}
+@@ pilihan
+`switch` hanya menerima bilangan bulat, huruf tunggal, dan `enum`. Setiap `case` perlu `break`. Kalau pilihannya berupa teks, pakai `if` atau simpan dalam `map`.
+== contoh
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int hari = 3;
+    string nama;
+
+    switch (hari) {
+        case 1: nama = "Senin"; break;
+        case 2: nama = "Selasa"; break;
+        case 3: nama = "Rabu"; break;
+        default: nama = "hari lain";
+    }
+    cout << "Hari ke-" << hari << ": " << nama << "\n";
+
+    switch (hari) {
+        case 6:
+        case 7:
+            cout << "Libur\n";
+            break;
+        default:
+            cout << "Masuk sekolah\n";
+    }
+}
+== jawab
+#include <iostream>
+using namespace std;
+
+int main() {
+    int bulan;
+    cin >> bulan;
+    switch (bulan) {
+        case 2:
+            cout << 28 << "\n";
+            break;
+        case 4: case 6: case 9: case 11:
+            cout << 30 << "\n";
+            break;
+        default:
+            cout << 31 << "\n";
+    }
+}
+@@ ulang
+`for` di C++ sama dengan C. Ada juga bentuk pendek untuk mengunjungi isi wadah: `for (auto x : data)`. Kamu akan memakainya di pelajaran tentang daftar.
+
+`string(3, '*')` membuat teks berisi tiga bintang.
+== contoh
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 5; i++) cout << i << " ";
+    cout << "\n";
+
+    for (int i = 10; i > 0; i -= 2) cout << i << " ";
+    cout << "\n";
+
+    for (int i = 1; i <= 3; i++) {
+        cout << string(i, '*') << "\n";
+    }
+}
+== jawab
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i = 1; i <= 5; i++) {
+        cout << n << " x " << i << " = " << n * i << "\n";
+    }
+}
+@@ selama
+`while (cin >> n)` adalah pola yang sangat sering dipakai: membaca terus selama masih ada bilangan yang bisa dibaca.
+== contoh
+#include <iostream>
+using namespace std;
+
+int main() {
+    int tabungan = 10000;
+    int minggu = 0;
+
+    while (tabungan < 25000) {
+        tabungan += 5000;
+        minggu++;
+        cout << "Minggu " << minggu << ": " << tabungan << "\n";
+    }
+
+    cout << "Cukup setelah " << minggu << " minggu\n";
+}
+== jawab
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, jumlah = 0;
+    while (cin >> n && n != 0) {
+        jumlah += n;
+    }
+    cout << jumlah << "\n";
+}
+@@ fungsi
+Fungsi ditulis sebelum dipakai. Teks dan data besar sebaiknya diterima sebagai `const string &nama`: tanda `&` menghindari penyalinan, dan `const` berjanji tidak mengubahnya.
+
+Beberapa fungsi boleh bernama sama asal parameternya berbeda. Kompilator memilih sendiri yang cocok.
+== contoh
+#include <iostream>
+#include <string>
+using namespace std;
+
+void sapa(const string &nama) {
+    cout << "Halo, " << nama << "!\n";
+}
+
+int luas(int panjang, int lebar) {
+    return panjang * lebar;
+}
+
+int main() {
+    sapa("Andi");
+    sapa("Dewi");
+    cout << "Luas: " << luas(6, 4) << "\n";
+}
+== jawab
+#include <iostream>
+using namespace std;
+
+int terbesar(int a, int b) {
+    return a > b ? a : b;
+}
+
+int main() {
+    int x, y;
+    cin >> x >> y;
+    cout << terbesar(x, y) << "\n";
+}
+@@ daftar
+`vector` adalah array yang bisa memanjang sendiri. `push_back()` menambah isi di belakang, `size()` menghitung banyaknya.
+
+Mengambil isi dengan `buah[9]` tidak diperiksa batasnya. Kalau ingin aman, pakai `buah.at(9)` yang melempar kesalahan ketika indeksnya kelewatan.
+== contoh
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<string> buah = {"apel", "jeruk", "mangga"};
+    buah.push_back("langsat");
+
+    cout << "Banyak buah: " << buah.size() << "\n";
+    cout << "Buah pertama: " << buah[0] << "\n";
+
+    int nomor = 1;
+    for (const string &b : buah) {
+        cout << nomor++ << ". " << b << "\n";
+    }
+}
+== jawab
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> data(n);
+    for (int &x : data) cin >> x;
+    for (int i = n - 1; i >= 0; i--) cout << data[i] << " ";
+    cout << "\n";
+}
+@@ pasangan
+`map` menyimpan pasangan dan selalu terurut menurut kuncinya. `unordered_map` lebih cepat tetapi urutannya acak.
+
+Hati-hati, `stok["telur"]` akan membuat kunci baru kalau belum ada. Untuk memeriksa tanpa menambah, pakai `contains()` (sejak C++20) atau `count()`.
+== contoh
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    map<string, int> stok = {{"beras", 10}, {"gula", 5}};
+    stok["beras"] = 12;
+    stok["kopi"] = 30;
+
+    cout << "Stok gula: " << stok["gula"] << "\n";
+    cout << "Telur ada? " << (stok.contains("telur") ? "ya" : "tidak") << "\n";
+
+    for (const auto &[nama, jumlah] : stok) {
+        cout << nama << ": " << jumlah << "\n";
+    }
+}
+== jawab
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    map<string, int> harga = {{"beras", 15000}, {"gula", 17500}, {"telur", 28000}};
+    string barang;
+    cin >> barang;
+    auto letak = harga.find(barang);
+    if (letak != harga.end()) {
+        cout << letak->second << "\n";
+    } else {
+        cout << "Tidak ada\n";
+    }
+}
+@@ objek
+`class` dan `struct` hampir sama. Bedanya, isi `class` tertutup kecuali diberi `public:`, sedangkan isi `struct` terbuka.
+
+Konstruktor bernama sama dengan kelasnya. Bagian setelah titik dua, `: nama(n), umur(u)`, mengisi datanya sebelum badan konstruktor dijalankan.
+== contoh
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Kucing {
+public:
+    string nama;
+    int umur;
+
+    Kucing(string n, int u) : nama(n), umur(u) {}
+
+    void suara() const {
+        cout << nama << ": Meong!\n";
+    }
+
+    void ulangTahun() {
+        umur++;
+    }
+};
+
+int main() {
+    Kucing k("Belang", 2);
+    cout << k.nama << " umur " << k.umur << " tahun\n";
+    k.suara();
+    k.ulangTahun();
+    cout << k.nama << " umur " << k.umur << " tahun\n";
+}
+== jawab
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Barang {
+    int harga, jumlah;
+
+public:
+    string nama;
+
+    Barang(string n, int h, int j) : harga(h), jumlah(j), nama(n) {}
+
+    int total() const {
+        return harga * jumlah;
+    }
+};
+
+int main() {
+    string nama;
+    int harga, jumlah;
+    getline(cin, nama);
+    cin >> harga >> jumlah;
+    Barang b(nama, harga, jumlah);
+    cout << b.nama << ": " << b.total() << "\n";
+}
+@@ galat
+`stoi()` mengubah teks menjadi bilangan. Untuk `"12a"` ia berhenti di huruf dan mengembalikan 12, jadi periksa juga berapa huruf yang terbaca lewat parameter keduanya.
+
+Kesalahan dilempar dengan `throw` dan ditangkap `catch`. Tangkap sebagai `const exception &e`, lalu baca pesannya dengan `e.what()`.
+== contoh
+#include <iostream>
+#include <stdexcept>
+#include <string>
+using namespace std;
+
+int ubah(const string &teks) {
+    size_t terbaca = 0;
+    int angka = stoi(teks, &terbaca);
+    if (terbaca != teks.size()) throw invalid_argument("\"" + teks + "\" bukan bilangan");
+    return angka;
+}
+
+int main() {
+    for (string teks : {"12", "12a"}) {
+        try {
+            int hasil = ubah(teks) * 10;
+            cout << "Hasil: " << hasil << "\n";
+        } catch (const exception &e) {
+            cout << e.what() << "\n";
+        }
+    }
+    cout << "Program tetap berjalan\n";
+}
+== jawab
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+int bagi(int a, int b) {
+    if (b == 0) throw runtime_error("Tidak bisa dibagi nol");
+    return a / b;
+}
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    try {
+        cout << bagi(a, b) << "\n";
+    } catch (const exception &e) {
+        cout << e.what() << "\n";
+    }
+}
+@@ nilai
+Lambda ditulis `[](int x) { return x > 5; }`. Kurung siku di depan berisi variabel luar yang boleh dipakai di dalamnya, misalnya `[batas]`.
+
+Pustaka `<algorithm>` dan `<numeric>` menerima lambda untuk menyaring (`copy_if`), mengubah (`transform`), dan menjumlahkan (`accumulate`).
+== contoh
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <vector>
+using namespace std;
+
+void tampil(const vector<int> &d) {
+    for (int x : d) cout << " " << x;
+    cout << "\n";
+}
+
+int main() {
+    vector<int> angka = {3, 8, 5, 12, 7}, besar, duaKali;
+
+    copy_if(angka.begin(), angka.end(), back_inserter(besar), [](int x) { return x > 5; });
+    transform(angka.begin(), angka.end(), back_inserter(duaKali), [](int x) { return x * 2; });
+
+    cout << "Lebih dari 5:";
+    tampil(besar);
+    cout << "Dikali dua:";
+    tampil(duaKali);
+    cout << "Jumlah: " << accumulate(angka.begin(), angka.end(), 0) << "\n";
+}
+== jawab
+#include <algorithm>
+#include <iostream>
+#include <numeric>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> d(n);
+    iota(d.begin(), d.end(), 1);
+    erase_if(d, [](int x) { return x % 2 != 0; });
+    for_each(d.begin(), d.end(), [](int x) { cout << x * x << " "; });
+    cout << "\n";
+}
+@@ proyek
+`setw(10)` dari `<iomanip>` mengatur lebar kolom untuk satu nilai berikutnya. `left` membuatnya rata kiri dan `right` rata kanan, dan keduanya berlaku sampai diganti.
+== contoh
+#include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Barang {
+    string nama;
+    int jumlah;
+    int harga;
+
+    int subtotal() const { return jumlah * harga; }
+};
+
+int main() {
+    vector<Barang> keranjang = {{"Beras", 2, 15000}, {"Gula", 1, 17500}, {"Telur", 10, 2500}};
+    string garis(30, '-');
+    int total = 0;
+
+    cout << "WARUNG BU SARI\n" << garis << "\n";
+    for (const Barang &b : keranjang) {
+        cout << left << setw(10) << b.nama << right << setw(2) << b.jumlah << " x "
+             << setw(5) << b.harga << setw(10) << b.subtotal() << "\n";
+        total += b.subtotal();
+    }
+    cout << garis << "\n";
+
+    int diskon = total >= 50000 ? total / 10 : 0;
+    cout << left << setw(20) << "Total" << right << setw(10) << total << "\n";
+    cout << left << setw(20) << "Diskon 10%" << right << setw(10) << diskon << "\n";
+    cout << left << setw(20) << "Bayar" << right << setw(10) << total - diskon << "\n";
+}
+== jawab
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int n, total = 0;
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        string nama;
+        int harga, jumlah;
+        getline(cin >> ws, nama);
+        cin >> harga >> jumlah;
+        cout << nama << " = " << harga * jumlah << "\n";
+        total += harga * jumlah;
+    }
+    cout << "Total = " << total << "\n";
+    if (total >= 100000) {
+        cout << "Diskon = " << total / 10 << "\n";
+        cout << "Bayar = " << total - total / 10 << "\n";
+    }
+}
+@@ x-acuan | Reference dan pointer pintar | Berbagi data tanpa menyalin
+Tanda `&` pada parameter membuat fungsi bekerja langsung dengan variabel aslinya, tanpa disalin. Ini disebut reference, dan lebih aman daripada pointer karena tidak bisa kosong.
+
+Kalau memang perlu membuat objek di memori dinamis, pakai `unique_ptr`. Memorinya dilepas sendiri ketika pemiliknya hilang, jadi tidak ada `delete` yang terlupa.
+== contoh
+#include <iostream>
+#include <memory>
+#include <string>
+using namespace std;
+
+struct Lampu {
+    string ruang;
+    Lampu(string r) : ruang(r) { cout << ruang << " menyala\n"; }
+    ~Lampu() { cout << ruang << " padam\n"; }
+};
+
+void gandakan(int &x) {
+    x *= 2;
+}
+
+int main() {
+    int uang = 5000;
+    gandakan(uang);
+    cout << uang << "\n";
+
+    {
+        auto lampu = make_unique<Lampu>("Dapur");
+        cout << "Memasak di " << lampu->ruang << "\n";
+    }
+    cout << "Selesai\n";
+}
+== keluaran
+10000
+Dapur menyala
+Memasak di Dapur
+Dapur padam
+Selesai
+== soal
+Buat fungsi `void urutkan(int &a, int &b)` yang menukar isinya kalau `a` lebih besar daripada `b`. Baca dua bilangan, urutkan, lalu tampilkan dipisah spasi.
+== petunjuk
+Pustaka `<utility>` punya `swap(a, b)`.
+== jawab
+#include <iostream>
+#include <utility>
+using namespace std;
+
+void urutkan(int &a, int &b) {
+    if (a > b) swap(a, b);
+}
+
+int main() {
+    int x, y;
+    cin >> x >> y;
+    urutkan(x, y);
+    cout << x << " " << y << "\n";
+}
+== uji
+>>
+9
+4
+<<
+4 9
+>>
+1
+2
+<<
+1 2
+@@ x-templat | Template | Satu kode untuk banyak tipe
+`vector<int>` dan `vector<string>` berasal dari satu kode yang sama. Rahasianya adalah template. Kamu menulis fungsi dengan tipe `T`, dan kompilator membuatkan versinya untuk setiap tipe yang dipakai.
+== contoh
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+template <typename T>
+T terbesar(const vector<T> &data) {
+    T hasil = data[0];
+    for (const T &x : data) {
+        if (x > hasil) hasil = x;
+    }
+    return hasil;
+}
+
+int main() {
+    cout << terbesar(vector<int>{4, 9, 2}) << "\n";
+    cout << terbesar(vector<double>{1.5, 0.5}) << "\n";
+    cout << terbesar(vector<string>{"apel", "mangga", "jeruk"}) << "\n";
+}
+== keluaran
+9
+1.5
+mangga
+== soal
+Buat fungsi template `ulang(x, n)` yang menampilkan `x` sebanyak `n` kali dalam satu baris, dipisah spasi. Baca satu kata, satu bilangan bulat, dan `n`, lalu panggil untuk katanya dan untuk bilangannya.
+== petunjuk
+Parameternya `const T &x` dan `int n`.
+== jawab
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <typename T>
+void ulang(const T &x, int n) {
+    for (int i = 0; i < n; i++) cout << x << " ";
+    cout << "\n";
+}
+
+int main() {
+    string kata;
+    int angka, n;
+    cin >> kata >> angka >> n;
+    ulang(kata, n);
+    ulang(angka, n);
+}
+== uji
+>>
+hai
+7
+3
+<<
+hai hai hai
+7 7 7
+>>
+ok
+0
+1
+<<
+ok
+0
+@@ x-urut | Mengurutkan dan mencari | Perkakas dari pustaka standar
+`sort()` mengurutkan sebagian besar data latihan dalam sekejap, bahkan untuk ratusan ribu isi. Berikan lambda sebagai parameter ketiga untuk menentukan urutannya sendiri.
+
+Setelah terurut, `binary_search()` mencari dengan sangat cepat. `set` menyimpan nilai unik yang selalu terurut.
+== contoh
+#include <algorithm>
+#include <iostream>
+#include <set>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Siswa {
+    string nama;
+    int nilai;
+};
+
+int main() {
+    vector<Siswa> kelas = {{"Ani", 80}, {"Budi", 95}, {"Citra", 88}};
+    sort(kelas.begin(), kelas.end(), [](const Siswa &a, const Siswa &b) { return a.nilai > b.nilai; });
+    for (const auto &s : kelas) cout << s.nama << " " << s.nilai << "\n";
+
+    vector<int> d = {5, 3, 9, 3, 1};
+    sort(d.begin(), d.end());
+    cout << (binary_search(d.begin(), d.end(), 9) ? "9 ada" : "9 tidak ada") << "\n";
+
+    set<int> unik(d.begin(), d.end());
+    for (int x : unik) cout << x << " ";
+    cout << "\n";
+}
+== keluaran
+Budi 95
+Citra 88
+Ani 80
+9 ada
+1 3 5 9
+== soal
+Baca `n`, lalu `n` bilangan. Tampilkan bilangan yang berbeda dari yang terbesar ke yang terkecil, dipisah spasi.
+== petunjuk
+`set<int, greater<int>>` langsung mengurutkan dari yang besar.
+== jawab
+#include <functional>
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    int n, x;
+    cin >> n;
+    set<int, greater<int>> d;
+    while (n-- > 0 && cin >> x) d.insert(x);
+    for (int v : d) cout << v << " ";
+    cout << "\n";
+}
+== uji
+>>
+5
+3
+9
+3
+1
+9
+<<
+9 3 1
+>>
+1
+4
+<<
+4

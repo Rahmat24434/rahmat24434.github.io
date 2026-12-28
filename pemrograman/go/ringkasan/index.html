@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Go: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Go: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/go/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/go/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Go: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Go: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Go","item":"https://urusanku.id/pemrograman/go/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/go/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/go/">Go</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Go</h1><p>19 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/go/">Kembali ke pelajaran Go</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/go/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	<i class=c>// Baris ini komentar, tidak dijalankan</i>
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Halo, dunia!"</i>)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Ini program Go pertamaku."</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/go/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	nama := <i class=s>"Budi"</i>
+	<i class=k>var</i> umur <i class=t>int</i> = <i class=n>15</i>
+	tinggi := <i class=n>162.5</i>
+	pelajar := <i class=k>true</i>
+
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Nama:"</i>, nama)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Umur:"</i>, umur)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Tinggi:"</i>, tinggi)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Pelajar:"</i>, pelajar)
+}</code></pre></section><section><h2><a href="/pemrograman/go/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	a, b := <i class=n>17</i>, <i class=n>5</i>
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%d + %d = %d\n"</i>, a, b, a+b)
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%d - %d = %d\n"</i>, a, b, a-b)
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%d x %d = %d\n"</i>, a, b, a*b)
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%d : %d = %d sisa %d\n"</i>, a, b, a/b, a%b)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Pecahan:"</i>, <i class=t>float64</i>(a)/<i class=t>float64</i>(b))
+}</code></pre></section><section><h2><a href="/pemrograman/go/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"fmt"</i>
+	<i class=s>"strings"</i>
+)
+
+<i class=k>func</i> <i class=f>main</i>() {
+	nama := <i class=s>"Siti Aminah"</i>
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Halo, "</i> + nama + <i class=s>"!"</i>)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Panjang:"</i>, <i class=t>len</i>(nama))
+	<i class=t>fmt</i>.<i class=f>Println</i>(strings.<i class=f>ToUpper</i>(nama))
+	<i class=t>fmt</i>.<i class=f>Println</i>(nama[:<i class=n>4</i>])
+}</code></pre></section><section><h2><a href="/pemrograman/go/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"bufio"</i>
+	<i class=s>"fmt"</i>
+	<i class=s>"os"</i>
+	<i class=s>"strconv"</i>
+)
+
+<i class=k>func</i> <i class=f>main</i>() {
+	baca := bufio.<i class=f>NewScanner</i>(os.Stdin)
+	baca.<i class=f>Scan</i>()
+	nama := baca.<i class=f>Text</i>()
+	baca.<i class=f>Scan</i>()
+	lahir, _ := strconv.<i class=f>Atoi</i>(baca.<i class=f>Text</i>())
+
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"Halo, %s!\n"</i>, nama)
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"Tahun 2027 umurmu %d.\n"</i>, <i class=n>2027</i>-lahir)
+}</code></pre></section><section><h2><a href="/pemrograman/go/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	nilai := <i class=n>78</i>
+
+	<i class=k>if</i> nilai &gt;= <i class=n>70</i> {
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Lulus"</i>)
+	} <i class=k>else</i> {
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Belum lulus"</i>)
+	}
+
+	<i class=k>if</i> nilai &gt;= <i class=n>85</i> {
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Predikat A"</i>)
+	} <i class=k>else</i> <i class=k>if</i> nilai &gt;= <i class=n>75</i> {
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Predikat B"</i>)
+	} <i class=k>else</i> {
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Predikat C"</i>)
+	}
+}</code></pre></section><section><h2><a href="/pemrograman/go/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	hari := <i class=n>3</i>
+	<i class=k>var</i> nama <i class=t>string</i>
+
+	<i class=k>switch</i> hari {
+	<i class=k>case</i> <i class=n>1</i>:
+		nama = <i class=s>"Senin"</i>
+	<i class=k>case</i> <i class=n>2</i>:
+		nama = <i class=s>"Selasa"</i>
+	<i class=k>case</i> <i class=n>3</i>:
+		nama = <i class=s>"Rabu"</i>
+	<i class=k>default</i>:
+		nama = <i class=s>"hari lain"</i>
+	}
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"Hari ke-%d: %s\n"</i>, hari, nama)
+
+	<i class=k>switch</i> hari {
+	<i class=k>case</i> <i class=n>6</i>, <i class=n>7</i>:
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Libur"</i>)
+	<i class=k>default</i>:
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Masuk sekolah"</i>)
+	}
+}</code></pre></section><section><h2><a href="/pemrograman/go/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"fmt"</i>
+	<i class=s>"strings"</i>
+)
+
+<i class=k>func</i> <i class=f>main</i>() {
+	<i class=k>for</i> i := <i class=n>1</i>; i &lt;= <i class=n>5</i>; i++ {
+		<i class=t>fmt</i>.<i class=f>Print</i>(i, <i class=s>" "</i>)
+	}
+	<i class=t>fmt</i>.<i class=f>Println</i>()
+
+	<i class=k>for</i> i := <i class=n>10</i>; i &gt; <i class=n>0</i>; i -= <i class=n>2</i> {
+		<i class=t>fmt</i>.<i class=f>Print</i>(i, <i class=s>" "</i>)
+	}
+	<i class=t>fmt</i>.<i class=f>Println</i>()
+
+	<i class=k>for</i> i := <i class=n>1</i>; i &lt;= <i class=n>3</i>; i++ {
+		<i class=t>fmt</i>.<i class=f>Println</i>(strings.<i class=f>Repeat</i>(<i class=s>"*"</i>, i))
+	}
+}</code></pre></section><section><h2><a href="/pemrograman/go/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	tabungan := <i class=n>10000</i>
+	minggu := <i class=n>0</i>
+
+	<i class=k>for</i> tabungan &lt; <i class=n>25000</i> {
+		tabungan += <i class=n>5000</i>
+		minggu++
+		<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"Minggu %d: %d\n"</i>, minggu, tabungan)
+	}
+
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Cukup setelah"</i>, minggu, <i class=s>"minggu"</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/go/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>sapa</i>(nama <i class=t>string</i>) {
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"Halo, %s!\n"</i>, nama)
+}
+
+<i class=k>func</i> <i class=f>luas</i>(panjang, lebar <i class=t>int</i>) <i class=t>int</i> {
+	<i class=k>return</i> panjang * lebar
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	<i class=f>sapa</i>(<i class=s>"Andi"</i>)
+	<i class=f>sapa</i>(<i class=s>"Dewi"</i>)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Luas:"</i>, <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>))
+}</code></pre></section><section><h2><a href="/pemrograman/go/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	buah := []<i class=t>string</i>{<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>}
+	buah = <i class=t>append</i>(buah, <i class=s>"langsat"</i>)
+
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Banyak buah:"</i>, <i class=t>len</i>(buah))
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Buah pertama:"</i>, buah[<i class=n>0</i>])
+
+	<i class=k>for</i> i, b := <i class=k>range</i> buah {
+		<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%d. %s\n"</i>, i+<i class=n>1</i>, b)
+	}
+}</code></pre></section><section><h2><a href="/pemrograman/go/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"fmt"</i>
+	<i class=s>"sort"</i>
+)
+
+<i class=k>func</i> <i class=f>main</i>() {
+	stok := <i class=k>map</i>[<i class=t>string</i>]<i class=t>int</i>{<i class=s>"beras"</i>: <i class=n>10</i>, <i class=s>"gula"</i>: <i class=n>5</i>}
+	stok[<i class=s>"beras"</i>] = <i class=n>12</i>
+	stok[<i class=s>"kopi"</i>] = <i class=n>30</i>
+
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Stok gula:"</i>, stok[<i class=s>"gula"</i>])
+	<i class=k>if</i> _, ada := stok[<i class=s>"telur"</i>]; ada {
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Telur ada? ya"</i>)
+	} <i class=k>else</i> {
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Telur ada? tidak"</i>)
+	}
+
+	<i class=k>var</i> kunci []<i class=t>string</i>
+	<i class=k>for</i> k := <i class=k>range</i> stok {
+		kunci = <i class=t>append</i>(kunci, k)
+	}
+	sort.<i class=f>Strings</i>(kunci)
+	<i class=k>for</i> _, k := <i class=k>range</i> kunci {
+		<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%s: %d\n"</i>, k, stok[k])
+	}
+}</code></pre></section><section><h2><a href="/pemrograman/go/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>type</i> Kucing <i class=k>struct</i> {
+	Nama <i class=t>string</i>
+	Umur <i class=t>int</i>
+}
+
+<i class=k>func</i> (k Kucing) <i class=f>Suara</i>() {
+	<i class=t>fmt</i>.<i class=f>Println</i>(k.Nama + <i class=s>": Meong!"</i>)
+}
+
+<i class=k>func</i> (k *Kucing) <i class=f>UlangTahun</i>() {
+	k.Umur++
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	k := Kucing{Nama: <i class=s>"Belang"</i>, Umur: <i class=n>2</i>}
+	<i class=t>fmt</i>.<i class=f>Println</i>(k.Nama, <i class=s>"umur"</i>, k.Umur, <i class=s>"tahun"</i>)
+	k.<i class=f>Suara</i>()
+	k.<i class=f>UlangTahun</i>()
+	<i class=t>fmt</i>.<i class=f>Println</i>(k.Nama, <i class=s>"umur"</i>, k.Umur, <i class=s>"tahun"</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/go/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"fmt"</i>
+	<i class=s>"strconv"</i>
+)
+
+<i class=k>func</i> <i class=f>ubah</i>(teks <i class=t>string</i>) (<i class=t>int</i>, <i class=t>error</i>) {
+	angka, err := strconv.<i class=f>Atoi</i>(teks)
+	<i class=k>if</i> err != <i class=k>nil</i> {
+		<i class=k>return</i> <i class=n>0</i>, <i class=t>fmt</i>.<i class=f>Errorf</i>(<i class=s>"%q bukan bilangan"</i>, teks)
+	}
+	<i class=k>return</i> angka, <i class=k>nil</i>
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	<i class=k>for</i> _, teks := <i class=k>range</i> []<i class=t>string</i>{<i class=s>"12"</i>, <i class=s>"12a"</i>} {
+		angka, err := <i class=f>ubah</i>(teks)
+		<i class=k>if</i> err != <i class=k>nil</i> {
+			<i class=t>fmt</i>.<i class=f>Println</i>(err)
+			<i class=k>continue</i>
+		}
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Hasil:"</i>, angka*<i class=n>10</i>)
+	}
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Program tetap berjalan"</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/go/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> saring[T <i class=t>any</i>](data []T, cocok <i class=k>func</i>(T) <i class=t>bool</i>) []T {
+	<i class=k>var</i> hasil []T
+	<i class=k>for</i> _, x := <i class=k>range</i> data {
+		<i class=k>if</i> <i class=f>cocok</i>(x) {
+			hasil = <i class=t>append</i>(hasil, x)
+		}
+	}
+	<i class=k>return</i> hasil
+}
+
+<i class=k>func</i> <i class=f>tampil</i>(judul <i class=t>string</i>, data []<i class=t>int</i>) {
+	<i class=t>fmt</i>.<i class=f>Print</i>(judul)
+	<i class=k>for</i> _, x := <i class=k>range</i> data {
+		<i class=t>fmt</i>.<i class=f>Print</i>(<i class=s>" "</i>, x)
+	}
+	<i class=t>fmt</i>.<i class=f>Println</i>()
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	angka := []<i class=t>int</i>{<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>}
+	<i class=k>var</i> duaKali []<i class=t>int</i>
+	jumlah := <i class=n>0</i>
+	<i class=k>for</i> _, x := <i class=k>range</i> angka {
+		duaKali = <i class=t>append</i>(duaKali, x*<i class=n>2</i>)
+		jumlah += x
+	}
+
+	<i class=f>tampil</i>(<i class=s>"Lebih dari 5:"</i>, <i class=f>saring</i>(angka, <i class=k>func</i>(x <i class=t>int</i>) <i class=t>bool</i> { <i class=k>return</i> x &gt; <i class=n>5</i> }))
+	<i class=f>tampil</i>(<i class=s>"Dikali dua:"</i>, duaKali)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Jumlah:"</i>, jumlah)
+}</code></pre></section><section><h2><a href="/pemrograman/go/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"fmt"</i>
+	<i class=s>"strings"</i>
+)
+
+<i class=k>type</i> Barang <i class=k>struct</i> {
+	Nama          <i class=t>string</i>
+	Jumlah, Harga <i class=t>int</i>
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	keranjang := []Barang{{<i class=s>"Beras"</i>, <i class=n>2</i>, <i class=n>15000</i>}, {<i class=s>"Gula"</i>, <i class=n>1</i>, <i class=n>17500</i>}, {<i class=s>"Telur"</i>, <i class=n>10</i>, <i class=n>2500</i>}}
+	garis := strings.<i class=f>Repeat</i>(<i class=s>"-"</i>, <i class=n>30</i>)
+	total := <i class=n>0</i>
+
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"WARUNG BU SARI"</i>)
+	<i class=t>fmt</i>.<i class=f>Println</i>(garis)
+	<i class=k>for</i> _, b := <i class=k>range</i> keranjang {
+		subtotal := b.Jumlah * b.Harga
+		total += subtotal
+		<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%-10s%2d x %5d%10d\n"</i>, b.Nama, b.Jumlah, b.Harga, subtotal)
+	}
+	<i class=t>fmt</i>.<i class=f>Println</i>(garis)
+
+	diskon := <i class=n>0</i>
+	<i class=k>if</i> total &gt;= <i class=n>50000</i> {
+		diskon = total / <i class=n>10</i>
+	}
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%-20s%10d\n"</i>, <i class=s>"Total"</i>, total)
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%-20s%10d\n"</i>, <i class=s>"Diskon 10%"</i>, diskon)
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%-20s%10d\n"</i>, <i class=s>"Bayar"</i>, total-diskon)
+}</code></pre></section><section><h2><a href="/pemrograman/go/goroutine/">Goroutine</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"fmt"</i>
+	<i class=s>"sync"</i>
+	<i class=s>"time"</i>
+)
+
+<i class=k>func</i> <i class=f>main</i>() {
+	kota := []<i class=t>string</i>{<i class=s>"Tanjung"</i>, <i class=s>"Amuntai"</i>, <i class=s>"Barabai"</i>}
+	suhu := <i class=t>make</i>([]<i class=t>int</i>, <i class=t>len</i>(kota))
+	<i class=k>var</i> wg sync.WaitGroup
+
+	<i class=k>for</i> i, k := <i class=k>range</i> kota {
+		wg.<i class=f>Add</i>(<i class=n>1</i>)
+		<i class=k>go</i> <i class=k>func</i>() {
+			<i class=k>defer</i> wg.<i class=f>Done</i>()
+			time.<i class=f>Sleep</i>(<i class=n>50</i> * time.Millisecond) <i class=c>// seolah mengambil data</i>
+			suhu[i] = <i class=n>24</i> + <i class=t>len</i>(k)
+		}()
+	}
+	wg.<i class=f>Wait</i>()
+
+	<i class=k>for</i> i, k := <i class=k>range</i> kota {
+		<i class=t>fmt</i>.<i class=f>Println</i>(k, suhu[i])
+	}
+}</code></pre></section><section><h2><a href="/pemrograman/go/channel/">Channel</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>masak</i>(menu []<i class=t>string</i>, meja <i class=k>chan</i>&lt;- <i class=t>string</i>) {
+	<i class=k>for</i> _, m := <i class=k>range</i> menu {
+		meja &lt;- m + <i class=s>" siap"</i>
+	}
+	<i class=f>close</i>(meja)
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	meja := <i class=t>make</i>(<i class=k>chan</i> <i class=t>string</i>)
+	<i class=k>go</i> <i class=f>masak</i>([]<i class=t>string</i>{<i class=s>"Soto"</i>, <i class=s>"Nasi kuning"</i>, <i class=s>"Teh"</i>}, meja)
+
+	<i class=k>for</i> pesan := <i class=k>range</i> meja {
+		<i class=t>fmt</i>.<i class=f>Println</i>(pesan)
+	}
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Dapur tutup"</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/go/interface/">Interface</a></h2><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> (
+	<i class=s>"fmt"</i>
+	<i class=s>"math"</i>
+)
+
+<i class=k>type</i> Bentuk <i class=k>interface</i> {
+	<i class=f>Luas</i>() <i class=t>float64</i>
+}
+
+<i class=k>type</i> Persegi <i class=k>struct</i>{ Sisi <i class=t>float64</i> }
+<i class=k>type</i> Lingkaran <i class=k>struct</i>{ Jari <i class=t>float64</i> }
+
+<i class=k>func</i> (p Persegi) <i class=f>Luas</i>() <i class=t>float64</i>   { <i class=k>return</i> p.Sisi * p.Sisi }
+<i class=k>func</i> (l Lingkaran) <i class=f>Luas</i>() <i class=t>float64</i> { <i class=k>return</i> math.Pi * l.Jari * l.Jari }
+
+<i class=k>func</i> <i class=f>tampil</i>(b Bentuk) {
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"%T luasnya %.2f\n"</i>, b, b.<i class=f>Luas</i>())
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	<i class=f>tampil</i>(Persegi{<i class=n>5</i>})
+	<i class=f>tampil</i>(Lingkaran{<i class=n>7</i>})
+}</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

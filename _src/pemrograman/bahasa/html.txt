@@ -1,0 +1,365 @@
+nama: HTML
+singkat: HTML
+tahun: 1991
+oleh: Tim Berners-Lee
+berkas: index.html
+situs: https://html.spec.whatwg.org/
+dok: https://developer.mozilla.org/en-US/docs/Web/HTML
+sulit: 1
+tipe: Bahasa penanda, tanpa tipe data
+ringkas: Kerangka setiap halaman web yang pernah kamu buka.
+pakai: Halaman web|Isi surel|Tampilan aplikasi HP
+terkenal: Halaman web pertama di dunia, tahun 1991, seluruhnya HTML tanpa gaya apa pun.
+@@ tentang
+HTML menandai isi halaman: mana judul, mana paragraf, mana tautan. Penandanya disebut tag, ditulis di antara kurung sudut, dan kebanyakan berpasangan: `<p>` membuka paragraf, `</p>` menutupnya.
+
+HTML tidak bisa berhitung atau mengambil keputusan, jadi sebagian orang tidak menyebutnya bahasa pemrograman. Yang pasti, semua orang yang membuat halaman web mulai dari sini, lalu melanjutkan ke CSS untuk tampilan dan JavaScript untuk geraknya.
+@@ pasang
+Tidak ada yang perlu dipasang. Buka Notepad atau editor apa pun.
+Simpan berkasnya sebagai `index.html`.
+Klik dua kali berkasnya, dan browser akan menampilkannya.
+@@ salah
+Lupa tag penutup: `<b>` tanpa `</b>` membuat sisa halaman ikut tebal.
+Atribut tanpa kutip: Tulis `href="halaman.html"`, jangan `href=halaman.html`.
+Judul dipilih karena ukurannya: `h1` sampai `h6` menunjukkan tingkatan isi. Ukurannya diatur dengan CSS.
+Gambar tanpa alt: Orang yang memakai pembaca layar tidak tahu isi gambarnya.
+@@ x-kerangka | Kerangka halaman | Bagian yang selalu ada
+Setiap halaman punya kerangka yang sama. `<!DOCTYPE html>` memberi tahu browser bahwa ini HTML masa kini. `<head>` berisi keterangan tentang halaman, misalnya judul di tab browser. `<body>` berisi semua yang terlihat.
+
+Baris `viewport` membuat halaman tampil pas di layar HP.
+== contoh
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halaman pertamaku</title>
+</head>
+<body>
+  <h1>Halo, dunia!</h1>
+  <p>Ini halaman web pertamaku.</p>
+</body>
+</html>
+== soal
+Buat halaman lengkap dengan bahasa `id`, judul tab `Warung Bu Sari`, satu `h1` berisi `Warung Bu Sari`, dan satu paragraf berisi `Buka setiap hari`.
+== petunjuk
+Salin kerangkanya, lalu ganti isi `<title>`, `<h1>`, dan `<p>`.
+== awal
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+</head>
+<body>
+
+</body>
+</html>
+== jawab
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warung Bu Sari</title>
+</head>
+<body>
+  <h1>Warung Bu Sari</h1>
+  <p>Buka setiap hari</p>
+</body>
+</html>
+== periksa
+Bahasanya id :: document.documentElement.lang === 'id'
+Judul tab "Warung Bu Sari" :: document.title.trim() === 'Warung Bu Sari'
+Ada h1 "Warung Bu Sari" :: teks('h1') === 'Warung Bu Sari'
+Ada paragraf "Buka setiap hari" :: teks('p') === 'Buka setiap hari'
+@@ x-teks | Judul dan paragraf | h1, p, strong, dan em
+`h1` untuk judul utama, `h2` untuk judul bagian, dan seterusnya sampai `h6`. `p` untuk paragraf. Spasi dan baris baru di dalam kode dianggap satu spasi, jadi pindah paragraf harus dengan `<p>`.
+
+`strong` menandai yang penting dan tampil tebal. `em` memberi tekanan dan tampil miring. `br` memindahkan baris di dalam satu paragraf.
+== contoh
+<h1>Soto Banjar</h1>
+<p>Soto khas <strong>Kalimantan Selatan</strong> dengan kuah berempah.</p>
+
+<h2>Cara menyajikan</h2>
+<p>Sajikan <em>selagi panas</em> bersama ketupat.<br>Tambahkan jeruk nipis secukupnya.</p>
+== soal
+Buat judul utama `Jadwal Ronda`, judul bagian `Malam Senin`, dan paragraf berisi `Berkumpul di pos jam 21.00`. Bagian `jam 21.00` dibuat `strong`.
+== petunjuk
+Tag boleh berada di dalam tag lain, misalnya `<strong>` di dalam `<p>`.
+== jawab
+<h1>Jadwal Ronda</h1>
+<h2>Malam Senin</h2>
+<p>Berkumpul di pos <strong>jam 21.00</strong></p>
+== periksa
+Judul utamanya benar :: teks('h1') === 'Jadwal Ronda'
+Judul bagiannya benar :: teks('h2') === 'Malam Senin'
+Isi paragrafnya benar :: teks('p') === 'Berkumpul di pos jam 21.00'
+"jam 21.00" memakai strong :: teks('p strong') === 'jam 21.00'
+@@ x-tautan | Tautan | Berpindah ke halaman lain
+`<a href="alamat">` membuat tautan. Alamatnya bisa halaman lain di situsmu, situs lain, nomor telepon dengan `tel:`, atau surel dengan `mailto:`.
+
+Alamat yang diawali `#` menuju bagian di halaman yang sama, yaitu elemen dengan `id` yang cocok. `target="_blank"` membuka tab baru.
+== contoh
+<p>Hubungi kami di <a href="tel:+6281234567890">0812-3456-7890</a>
+atau lihat <a href="#menu">daftar menu</a>.</p>
+
+<p><a href="https://id.wikipedia.org/wiki/HTML" target="_blank">Baca tentang HTML di Wikipedia</a></p>
+
+<h2 id="menu">Daftar menu</h2>
+<p>Nasi kuning, soto, dan teh manis.</p>
+== soal
+Buat dua tautan. Yang pertama bertuliskan `Beranda` menuju `index.html`. Yang kedua bertuliskan `Kirim surel` menuju surel `halo@contoh.id`.
+== petunjuk
+Tautan surel ditulis `href="mailto:halo@contoh.id"`.
+== jawab
+<a href="index.html">Beranda</a>
+<a href="mailto:halo@contoh.id">Kirim surel</a>
+== periksa
+Ada dua tautan :: semua('a').length === 2
+"Beranda" menuju index.html :: semua('a').some((a) => a.textContent.trim() === 'Beranda' && a.getAttribute('href') === 'index.html')
+"Kirim surel" menuju halo@contoh.id :: semua('a').some((a) => a.textContent.trim() === 'Kirim surel' && a.getAttribute('href') === 'mailto:halo@contoh.id')
+@@ x-gambar | Gambar | img, alt, dan figure
+`<img>` menampilkan gambar dan tidak punya penutup. `src` berisi alamat gambarnya, `alt` berisi penjelasan untuk orang yang tidak bisa melihatnya. Isi `width` dan `height` supaya halaman tidak melompat saat gambarnya selesai dimuat.
+
+`<figure>` membungkus gambar bersama keterangannya, `<figcaption>`.
+== contoh
+<figure>
+  <img src="/pemrograman/gambar/kucing.svg" alt="Kucing oranye sedang duduk" width="180" height="180">
+  <figcaption>Belang, kucing penjaga warung</figcaption>
+</figure>
+== soal
+Tampilkan gambar `/pemrograman/gambar/rumah.svg` dengan lebar 200 dan tinggi 160, lengkap dengan `alt` berisi `Rumah panggung di tepi sungai`.
+== petunjuk
+Semua keterangannya ditulis sebagai atribut di dalam satu tag `<img>`.
+== jawab
+<img src="/pemrograman/gambar/rumah.svg" alt="Rumah panggung di tepi sungai" width="200" height="160">
+== periksa
+Alamat gambarnya benar :: atr('img', 'src') === '/pemrograman/gambar/rumah.svg'
+Ukurannya 200 x 160 :: atr('img', 'width') === '200' && atr('img', 'height') === '160'
+Penjelasan alt terisi :: atr('img', 'alt') === 'Rumah panggung di tepi sungai'
+@@ x-daftar | Daftar | ul, ol, dan li
+`<ul>` untuk daftar yang urutannya bebas, tampil dengan titik. `<ol>` untuk daftar berurutan, tampil dengan nomor. Setiap isinya ditulis dengan `<li>`.
+
+Daftar boleh berada di dalam `<li>` milik daftar lain.
+== contoh
+<h2>Bahan</h2>
+<ul>
+  <li>Beras</li>
+  <li>Santan</li>
+  <li>Kunyit</li>
+</ul>
+
+<h2>Langkah</h2>
+<ol>
+  <li>Cuci beras</li>
+  <li>Masak bersama santan dan kunyit</li>
+  <li>Sajikan hangat</li>
+</ol>
+== soal
+Buat daftar bernomor berisi tiga langkah: `Isi formulir`, `Bayar di loket`, dan `Ambil kartu`.
+== petunjuk
+Daftar bernomor memakai `<ol>`.
+== jawab
+<ol>
+  <li>Isi formulir</li>
+  <li>Bayar di loket</li>
+  <li>Ambil kartu</li>
+</ol>
+== periksa
+Memakai daftar bernomor :: ada('ol')
+Ada tiga langkah :: semua('ol > li').length === 3
+Isi dan urutannya benar :: semua('ol > li').map((x) => x.textContent.trim()).join('|') === 'Isi formulir|Bayar di loket|Ambil kartu'
+@@ x-tabel | Tabel | Baris, kolom, dan judul kolom
+Tabel disusun per baris. `<tr>` adalah satu baris, `<th>` judul kolom, dan `<td>` isi biasa. `<thead>` membungkus baris judul, `<tbody>` membungkus isinya.
+
+`colspan="2"` membuat satu kotak selebar dua kolom. Pakai tabel hanya untuk data, bukan untuk mengatur tata letak halaman.
+== contoh
+<table>
+  <thead>
+    <tr><th>Barang</th><th>Harga</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Beras 5 kg</td><td>78.000</td></tr>
+    <tr><td>Gula 1 kg</td><td>18.000</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th>Total</th><td>96.000</td></tr>
+  </tfoot>
+</table>
+== soal
+Buat tabel dengan judul kolom `Nama` dan `Nilai`, lalu dua baris isi: `Ani` 90 dan `Budi` 85.
+== petunjuk
+Satu `<tr>` untuk judul berisi dua `<th>`, lalu dua `<tr>` masing-masing berisi dua `<td>`.
+== jawab
+<table>
+  <thead>
+    <tr><th>Nama</th><th>Nilai</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ani</td><td>90</td></tr>
+    <tr><td>Budi</td><td>85</td></tr>
+  </tbody>
+</table>
+== periksa
+Judul kolomnya Nama dan Nilai :: semua('table th').map((x) => x.textContent.trim()).join() === 'Nama,Nilai'
+Ada tiga baris termasuk judul :: semua('table tr').length === 3
+Isinya benar :: semua('table td').map((x) => x.textContent.trim()).join() === 'Ani,90,Budi,85'
+@@ x-formulir | Formulir | Menerima isian pengunjung
+`<form>` membungkus isian. `<input>` punya banyak jenis lewat atribut `type`: `text`, `number`, `email`, `date`, `checkbox`, dan lainnya. Di HP, jenis yang tepat memunculkan papan ketik yang tepat juga.
+
+Setiap isian perlu `<label>`. Nilai `for` pada label harus sama dengan `id` isiannya, supaya labelnya bisa disentuh dan dibaca pembaca layar. `required` berarti wajib diisi.
+== contoh
+<form>
+  <p>
+    <label for="nama">Nama</label><br>
+    <input id="nama" name="nama" required>
+  </p>
+  <p>
+    <label for="umur">Umur</label><br>
+    <input id="umur" name="umur" type="number" min="1" max="120">
+  </p>
+  <p>
+    <label for="kota">Kecamatan</label><br>
+    <select id="kota" name="kota">
+      <option>Murung Pudak</option>
+      <option>Tanjung</option>
+      <option>Haruai</option>
+    </select>
+  </p>
+  <button>Daftar</button>
+</form>
+== soal
+Buat formulir berisi isian surel (`type="email"`, `id="surel"`, wajib diisi) lengkap dengan labelnya, dan sebuah tombol bertuliskan `Kirim`.
+== petunjuk
+`<label for="surel">` harus cocok dengan `id="surel"` di `<input>`.
+== jawab
+<form>
+  <label for="surel">Surel</label>
+  <input id="surel" name="surel" type="email" required>
+  <button>Kirim</button>
+</form>
+== periksa
+Isian berada di dalam form :: ada('form #surel')
+Jenisnya email dan wajib diisi :: atr('#surel', 'type') === 'email' && document.querySelector('#surel').required
+Labelnya terhubung :: ada('label[for="surel"]') && teks('label[for="surel"]') !== ''
+Ada tombol "Kirim" :: semua('form button').some((b) => b.textContent.trim() === 'Kirim')
+@@ x-bagian | Bagian halaman | header, nav, main, dan footer
+Halaman yang rapi dibagi dengan tag yang punya arti. `<header>` untuk kepala, `<nav>` untuk menu, `<main>` untuk isi utama, `<article>` untuk satu tulisan utuh, dan `<footer>` untuk kaki halaman.
+
+Tampilannya sama saja dengan `<div>`, tetapi mesin pencari dan pembaca layar jadi mengerti susunan halamanmu.
+== contoh
+<header>
+  <h1>Kabar Desa</h1>
+  <nav><a href="#berita">Berita</a> <a href="#kontak">Kontak</a></nav>
+</header>
+
+<main id="berita">
+  <article>
+    <h2>Panen raya minggu ini</h2>
+    <p>Warga mulai memanen padi di sawah utara.</p>
+  </article>
+</main>
+
+<footer id="kontak">
+  <p>Kantor desa buka Senin sampai Jumat.</p>
+</footer>
+== soal
+Susun halaman dengan `header` berisi `h1`, `nav` berisi dua tautan, `main` berisi minimal satu `article`, dan `footer`. Isinya bebas.
+== petunjuk
+`nav` boleh berada di dalam `header`.
+== jawab
+<header>
+  <h1>Kelas 7A</h1>
+  <nav><a href="#tugas">Tugas</a> <a href="#piket">Piket</a></nav>
+</header>
+<main>
+  <article id="tugas">
+    <h2>Tugas minggu ini</h2>
+    <p>Membuat laporan IPA.</p>
+  </article>
+</main>
+<footer id="piket">
+  <p>Piket hari ini: Ani dan Budi.</p>
+</footer>
+== periksa
+Ada header dengan h1 :: ada('header h1') && teks('header h1') !== ''
+Ada nav dengan dua tautan :: semua('nav a').length >= 2
+Ada article di dalam main :: ada('main article')
+Ada footer yang tidak kosong :: ada('footer') && teks('footer') !== ''
+@@ x-siap | Elemen siap pakai | details, progress, dan meter
+Beberapa elemen sudah punya perilaku sendiri tanpa JavaScript. `<details>` bisa dibuka dan ditutup, dan `<summary>` adalah judulnya. `<progress>` menampilkan kemajuan, `<meter>` menampilkan ukuran di antara batas bawah dan atas.
+== contoh
+<details>
+  <summary>Apakah menerima pesanan?</summary>
+  <p>Ya, pesan paling lambat sehari sebelumnya.</p>
+</details>
+
+<p>Tugas selesai: <progress value="3" max="5"></progress> 3 dari 5</p>
+<p>Isi tandon: <meter value="70" min="0" max="100"></meter> 70%</p>
+== soal
+Buat satu `details` dengan judul `Jam buka` dan isi paragraf `08.00 sampai 21.00`. Di bawahnya, buat `progress` bernilai 8 dari 10.
+== petunjuk
+Judul `details` ditulis di dalam `<summary>`.
+== jawab
+<details>
+  <summary>Jam buka</summary>
+  <p>08.00 sampai 21.00</p>
+</details>
+<progress value="8" max="10"></progress>
+== periksa
+Judulnya "Jam buka" :: teks('details summary') === 'Jam buka'
+Isinya benar :: teks('details p') === '08.00 sampai 21.00'
+Progress 8 dari 10 :: atr('progress', 'value') === '8' && atr('progress', 'max') === '10'
+@@ x-proyek | Proyek: halaman warung | Menyatukan semua yang sudah dipelajari
+Sekarang gabungkan semuanya menjadi satu halaman yang berguna. Halaman ini masih polos. Setelah belajar CSS, halaman yang sama bisa dibuat enak dilihat tanpa mengubah isinya.
+== contoh
+<header>
+  <h1>Warung Bu Sari</h1>
+  <p>Masakan Banjar sejak 1998</p>
+</header>
+
+<main>
+  <h2>Menu hari ini</h2>
+  <table>
+    <tr><th>Menu</th><th>Harga</th></tr>
+    <tr><td>Nasi kuning</td><td>12.000</td></tr>
+    <tr><td>Soto Banjar</td><td>18.000</td></tr>
+  </table>
+
+  <h2>Pesan</h2>
+  <form>
+    <label for="pesanan">Pesananmu</label>
+    <input id="pesanan" name="pesanan" required>
+    <button>Kirim</button>
+  </form>
+</main>
+
+<footer>
+  <p>Telepon: <a href="tel:+6281234567890">0812-3456-7890</a></p>
+</footer>
+== soal
+Buat halaman untuk toko apa saja. Syaratnya: ada `h1`, minimal dua `h2`, tabel dengan minimal tiga baris, sebuah gambar yang punya `alt`, dan tautan telepon (`tel:`) di `footer`.
+== petunjuk
+Mulai dari contoh, lalu ganti isinya dan tambahkan gambar, misalnya `/pemrograman/gambar/kucing.svg`.
+== jawab
+<header>
+  <h1>Toko Kucing Belang</h1>
+  <img src="/pemrograman/gambar/kucing.svg" alt="Kucing oranye sedang duduk" width="120" height="120">
+</header>
+<main>
+  <h2>Barang</h2>
+  <table>
+    <tr><th>Barang</th><th>Harga</th></tr>
+    <tr><td>Makanan kucing</td><td>25.000</td></tr>
+    <tr><td>Pasir</td><td>40.000</td></tr>
+  </table>
+  <h2>Jam buka</h2>
+  <p>Setiap hari jam 9 sampai 17.</p>
+</main>
+<footer><a href="tel:+6281234567890">Telepon kami</a></footer>
+== periksa
+Ada h1 dan minimal dua h2 :: ada('h1') && semua('h2').length >= 2
+Tabelnya minimal tiga baris :: semua('table tr').length >= 3
+Ada gambar dengan alt :: semua('img').some((x) => (x.getAttribute('alt') || '').trim() !== '')
+Ada tautan telepon di footer :: ada('footer a[href^="tel:"]')

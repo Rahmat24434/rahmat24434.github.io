@@ -1,0 +1,526 @@
+nama: Swift
+singkat: Swift
+tahun: 2014
+oleh: Chris Lattner dan tim Apple
+berkas: main.swift
+situs: https://www.swift.org/
+dok: https://docs.swift.org/swift-book/
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Bahasa Apple untuk membuat aplikasi iPhone, iPad, dan Mac.
+pakai: Aplikasi iPhone dan iPad|Aplikasi Mac|Apple Watch
+terkenal: Apple menganjurkan Swift untuk aplikasi baru di App Store.
+@@ tentang
+Swift dibuat Apple untuk menggantikan Objective-C yang sudah puluhan tahun. Bentuknya bersih, tipenya ketat, dan nilai kosong harus ditangani dengan sadar.
+
+Untuk membuat aplikasi iPhone kamu memerlukan komputer Mac. Tetapi bahasanya sendiri terbuka dan bisa dipelajari di mana saja, termasuk di halaman ini.
+@@ pasang
+Di Mac, pasang Xcode dari App Store. Di iPad dan Mac juga ada aplikasi Swift Playground.
+Di Windows dan Linux, unduh dari swift.org/install.
+Simpan sebagai `main.swift`, lalu jalankan dengan `swift main.swift`.
+@@ salah
+Membuka optional dengan !: `nilai!` menghentikan program kalau ternyata kosong. Pakai `if let` atau `??`.
+Mencampur Int dan Double: Swift tidak mengubah tipe diam-diam. Tulis `Double(a) / Double(b)`.
+Lupa label parameter: Fungsi `luas(panjang:lebar:)` dipanggil `luas(panjang: 6, lebar: 4)`.
+Mengubah let: `let` tidak bisa diisi ulang. Pakai `var`.
+@@ halo
+Tidak perlu `main`, tidak perlu titik koma. `print()` menampilkan lalu pindah baris. Teks harus diapit kutip dua.
+== contoh
+// Baris ini komentar, tidak dijalankan
+print("Halo, dunia!")
+print("Ini program Swift pertamaku.")
+== jawab
+print("Selamat datang!")
+print("Aku belajar Swift.")
+@@ variabel
+`let` untuk nilai tetap, `var` untuk yang berubah. Tipenya ditebak, atau ditulis setelah titik dua. Di dalam teks, `\(nama)` diganti dengan nilainya.
+== contoh
+let nama = "Budi"
+var umur = 15
+let tinggi: Double = 162.5
+let pelajar = true
+
+print("Nama: \(nama)")
+print("Umur: \(umur)")
+print("Tinggi: \(tinggi)")
+print("Pelajar: \(pelajar)")
+== jawab
+let barang = "Buku tulis"
+let harga = 4500
+print("\(barang) harganya \(harga) rupiah")
+@@ hitung
+Membagi dua `Int` membuang pecahannya. Untuk hasil lengkap, ubah keduanya menjadi `Double`. `quotientAndRemainder(dividingBy:)` memberi hasil bagi dan sisanya sekaligus.
+== contoh
+let a = 17
+let b = 5
+print("\(a) + \(b) = \(a + b)")
+print("\(a) - \(b) = \(a - b)")
+print("\(a) x \(b) = \(a * b)")
+print("\(a) : \(b) = \(a / b) sisa \(a % b)")
+print("Pecahan: \(Double(a) / Double(b))")
+== jawab
+let menit = 250
+print("\(menit / 60) jam \(menit % 60) menit")
+@@ teks
+Panjang teks ada di `count`, dan yang dihitung benar-benar hurufnya, emoji sekalipun. `prefix(4)` mengambil empat huruf pertama, `suffix(4)` empat huruf terakhir.
+
+Mengambil huruf dengan nomor indeks tidak bisa langsung, karena panjang setiap huruf bisa berbeda di memori.
+== contoh
+let nama = "Siti Aminah"
+print("Halo, " + nama + "!")
+print("Panjang: \(nama.count)")
+print(nama.uppercased())
+print(nama.prefix(4))
+== jawab
+let kata = "Kalimantan"
+print(kata.count)
+print(kata.prefix(3).uppercased())
+@@ masukan
+`readLine()` membaca satu baris dan hasilnya boleh kosong. `Int(teks)` juga boleh kosong, karena teksnya mungkin bukan bilangan. Tanda `??` memberi nilai cadangan untuk keduanya.
+== contoh
+let nama = readLine() ?? ""
+let lahir = Int(readLine() ?? "") ?? 0
+print("Halo, \(nama)!")
+print("Tahun 2027 umurmu \(2027 - lahir).")
+== jawab
+let nama = readLine() ?? ""
+let umur = Int(readLine() ?? "") ?? 0
+print("\(nama) tahun depan berumur \(umur + 1) tahun")
+@@ jika
+Syarat tidak perlu dikurung, tetapi kurung kurawalnya wajib. Syaratnya harus `Bool`, jadi `if angka` tanpa pembanding ditolak.
+== contoh
+let nilai = 78
+
+if nilai >= 70 {
+    print("Lulus")
+} else {
+    print("Belum lulus")
+}
+
+if nilai >= 85 {
+    print("Predikat A")
+} else if nilai >= 75 {
+    print("Predikat B")
+} else {
+    print("Predikat C")
+}
+== jawab
+let n = Int(readLine() ?? "") ?? 0
+if n % 2 == 0 {
+    print("Genap")
+} else {
+    print("Ganjil")
+}
+@@ pilihan
+`switch` di Swift harus mencakup semua kemungkinan, karena itu `default` hampir selalu diperlukan. Tidak ada `break`, dan kemungkinannya boleh dipisah koma atau berupa rentang `1...5`.
+== contoh
+let hari = 3
+let nama: String
+
+switch hari {
+case 1: nama = "Senin"
+case 2: nama = "Selasa"
+case 3: nama = "Rabu"
+default: nama = "hari lain"
+}
+print("Hari ke-\(hari): \(nama)")
+
+switch hari {
+case 6, 7:
+    print("Libur")
+default:
+    print("Masuk sekolah")
+}
+== jawab
+let bulan = Int(readLine() ?? "") ?? 0
+switch bulan {
+case 2:
+    print(28)
+case 4, 6, 9, 11:
+    print(30)
+default:
+    print(31)
+}
+@@ ulang
+`1...5` menyertakan angka terakhir, `1..<5` tidak. Untuk hitung mundur atau langkah tertentu, pakai `stride(from:to:by:)`.
+
+`terminator: " "` membuat `print()` tidak pindah baris.
+== contoh
+for i in 1...5 {
+    print(i, terminator: " ")
+}
+print()
+
+for i in stride(from: 10, to: 0, by: -2) {
+    print(i, terminator: " ")
+}
+print()
+
+for i in 1...3 {
+    print(String(repeating: "*", count: i))
+}
+== jawab
+let n = Int(readLine() ?? "") ?? 0
+for i in 1...5 {
+    print("\(n) x \(i) = \(n * i)")
+}
+@@ selama
+`while` memeriksa syarat di awal. Yang memeriksa di akhir bernama `repeat { } while syarat`.
+== contoh
+var tabungan = 10000
+var minggu = 0
+
+while tabungan < 25000 {
+    tabungan += 5000
+    minggu += 1
+    print("Minggu \(minggu): \(tabungan)")
+}
+
+print("Cukup setelah \(minggu) minggu")
+== jawab
+var jumlah = 0
+while let n = Int(readLine() ?? ""), n != 0 {
+    jumlah += n
+}
+print(jumlah)
+@@ fungsi
+Nama parameter ikut ditulis saat memanggil, sehingga pemanggilannya terbaca seperti kalimat. Kalau tidak ingin, beri garis bawah di depannya: `func sapa(_ nama: String)`.
+== contoh
+func sapa(_ nama: String) {
+    print("Halo, \(nama)!")
+}
+
+func luas(panjang: Int, lebar: Int) -> Int {
+    return panjang * lebar
+}
+
+sapa("Andi")
+sapa("Dewi")
+print("Luas: \(luas(panjang: 6, lebar: 4))")
+== jawab
+func terbesar(_ a: Int, _ b: Int) -> Int {
+    if a > b {
+        return a
+    }
+    return b
+}
+
+let x = Int(readLine() ?? "") ?? 0
+let y = Int(readLine() ?? "") ?? 0
+print(terbesar(x, y))
+@@ daftar
+Array ditulis dengan kurung siku. `append()` menambah isi di belakang, dan `enumerated()` memberi nomor urut beserta isinya. Array yang dibuat dengan `let` tidak bisa ditambah.
+== contoh
+var buah = ["apel", "jeruk", "mangga"]
+buah.append("langsat")
+
+print("Banyak buah: \(buah.count)")
+print("Buah pertama: \(buah[0])")
+
+for (i, b) in buah.enumerated() {
+    print("\(i + 1). \(b)")
+}
+== jawab
+let n = Int(readLine() ?? "") ?? 0
+var data: [Int] = []
+for _ in 0..<n {
+    data.append(Int(readLine() ?? "") ?? 0)
+}
+print(data.reversed().map { String($0) }.joined(separator: " "))
+@@ pasangan
+Dictionary ditulis dengan kurung siku dan titik dua. Mengambil isinya menghasilkan optional, karena kuncinya mungkin tidak ada.
+
+Urutan isinya acak. Pakai `sorted` kalau ingin menampilkannya urut.
+== contoh
+var stok = ["beras": 10, "gula": 5]
+stok["beras"] = 12
+stok["kopi"] = 30
+
+print("Stok gula: \(stok["gula"] ?? 0)")
+print("Telur ada? \(stok["telur"] != nil ? "ya" : "tidak")")
+
+for (nama, jumlah) in stok.sorted(by: { $0.key < $1.key }) {
+    print("\(nama): \(jumlah)")
+}
+== jawab
+let harga = ["beras": 15000, "gula": 17500, "telur": 28000]
+let barang = readLine() ?? ""
+if let h = harga[barang] {
+    print(h)
+} else {
+    print("Tidak ada")
+}
+@@ objek
+Swift punya `struct` dan `class`. `struct` disalin saat diberikan ke variabel lain, `class` dipakai bersama. Untuk data biasa, `struct` lebih dianjurkan.
+
+Metode `struct` yang mengubah isinya harus diberi tanda `mutating`. Konstruktornya dibuatkan otomatis.
+== contoh
+struct Kucing {
+    let nama: String
+    var umur: Int
+
+    func suara() {
+        print("\(nama): Meong!")
+    }
+
+    mutating func ulangTahun() {
+        umur += 1
+    }
+}
+
+var k = Kucing(nama: "Belang", umur: 2)
+print("\(k.nama) umur \(k.umur) tahun")
+k.suara()
+k.ulangTahun()
+print("\(k.nama) umur \(k.umur) tahun")
+== jawab
+struct Barang {
+    let nama: String
+    let harga: Int
+    let jumlah: Int
+
+    var total: Int { harga * jumlah }
+}
+
+let nama = readLine() ?? ""
+let harga = Int(readLine() ?? "") ?? 0
+let jumlah = Int(readLine() ?? "") ?? 0
+let b = Barang(nama: nama, harga: harga, jumlah: jumlah)
+print("\(b.nama): \(b.total)")
+@@ galat
+Fungsi yang bisa gagal diberi tanda `throws`, dan pemanggilannya diawali `try`. Kesalahannya sendiri biasanya berupa `enum`, supaya semua kemungkinannya jelas.
+
+Penanganannya memakai `do` dan `catch`.
+== contoh
+enum Kesalahan: Error {
+    case bukanBilangan(String)
+}
+
+func ubah(_ teks: String) throws -> Int {
+    guard let angka = Int(teks) else {
+        throw Kesalahan.bukanBilangan(teks)
+    }
+    return angka
+}
+
+for teks in ["12", "12a"] {
+    do {
+        let angka = try ubah(teks)
+        print("Hasil: \(angka * 10)")
+    } catch Kesalahan.bukanBilangan(let isi) {
+        print("\"\(isi)\" bukan bilangan")
+    } catch {
+        print("Kesalahan lain")
+    }
+}
+print("Program tetap berjalan")
+== jawab
+enum Kesalahan: Error {
+    case pembagiNol
+}
+
+func bagi(_ a: Int, _ b: Int) throws -> Int {
+    if b == 0 { throw Kesalahan.pembagiNol }
+    return a / b
+}
+
+let a = Int(readLine() ?? "") ?? 0
+let b = Int(readLine() ?? "") ?? 0
+do {
+    print(try bagi(a, b))
+} catch {
+    print("Tidak bisa dibagi nol")
+}
+@@ nilai
+Fungsi tanpa nama disebut closure dan ditulis dengan kurung kurawal. `$0` mewakili parameter pertama. Kalau closure adalah parameter terakhir, ia boleh ditulis di luar kurung.
+== contoh
+let angka = [3, 8, 5, 12, 7]
+
+func gabung(_ data: [Int]) -> String {
+    data.map { String($0) }.joined(separator: " ")
+}
+
+let besar = angka.filter { $0 > 5 }
+let duaKali = angka.map { $0 * 2 }
+let jumlah = angka.reduce(0, +)
+
+print("Lebih dari 5: \(gabung(besar))")
+print("Dikali dua: \(gabung(duaKali))")
+print("Jumlah: \(jumlah)")
+== jawab
+let n = Int(readLine() ?? "") ?? 0
+let hasil = (1...n).filter { $0 % 2 == 0 }.map { String($0 * $0) }
+print(hasil.joined(separator: " "))
+@@ proyek
+Swift tidak punya `padEnd` seperti JavaScript, jadi di sini dibuat dua fungsi kecil untuk meratakan kolom. `String(repeating:count:)` mengisi sisanya dengan spasi.
+== contoh
+struct Barang {
+    let nama: String
+    let jumlah: Int
+    let harga: Int
+    var subtotal: Int { jumlah * harga }
+}
+
+func kiri(_ t: String, _ lebar: Int) -> String {
+    t + String(repeating: " ", count: max(0, lebar - t.count))
+}
+
+func kanan(_ n: Int, _ lebar: Int) -> String {
+    let t = String(n)
+    return String(repeating: " ", count: max(0, lebar - t.count)) + t
+}
+
+let keranjang = [
+    Barang(nama: "Beras", jumlah: 2, harga: 15000),
+    Barang(nama: "Gula", jumlah: 1, harga: 17500),
+    Barang(nama: "Telur", jumlah: 10, harga: 2500),
+]
+let garis = String(repeating: "-", count: 30)
+
+print("WARUNG BU SARI")
+print(garis)
+for b in keranjang {
+    print(kiri(b.nama, 10) + kanan(b.jumlah, 2) + " x " + kanan(b.harga, 5) + kanan(b.subtotal, 10))
+}
+print(garis)
+
+let total = keranjang.reduce(0) { $0 + $1.subtotal }
+let diskon = total >= 50000 ? total / 10 : 0
+print(kiri("Total", 20) + kanan(total, 10))
+print(kiri("Diskon 10%", 20) + kanan(diskon, 10))
+print(kiri("Bayar", 20) + kanan(total - diskon, 10))
+== jawab
+func angka() -> Int { Int(readLine() ?? "") ?? 0 }
+
+let n = angka()
+var total = 0
+for _ in 0..<n {
+    let nama = readLine() ?? ""
+    let subtotal = angka() * angka()
+    total += subtotal
+    print("\(nama) = \(subtotal)")
+}
+print("Total = \(total)")
+if total >= 100000 {
+    let diskon = total / 10
+    print("Diskon = \(diskon)")
+    print("Bayar = \(total - diskon)")
+}
+@@ x-opsional | Optional | Nilai yang mungkin kosong
+Tipe `Int?` berarti "mungkin bilangan, mungkin kosong". Sebelum dipakai, isinya harus dibuka. `if let` membukanya untuk satu blok, `guard let` membukanya dan langsung keluar kalau kosong.
+
+`?.` memanggil hanya kalau ada isinya, dan `??` memberi cadangan.
+== contoh
+struct Orang {
+    let nama: String
+    let hp: String?
+}
+
+func hubungi(_ o: Orang) {
+    guard let hp = o.hp else {
+        print("\(o.nama) tidak punya nomor")
+        return
+    }
+    print("Menelepon \(o.nama) di \(hp)")
+}
+
+hubungi(Orang(nama: "Ani", hp: "0812345"))
+hubungi(Orang(nama: "Budi", hp: nil))
+
+let panjang = Orang(nama: "Citra", hp: nil).hp?.count ?? 0
+print("Panjang nomor: \(panjang)")
+== keluaran
+Menelepon Ani di 0812345
+Budi tidak punya nomor
+Panjang nomor: 0
+== soal
+Baca satu baris. Kalau isinya bilangan, tampilkan dua kali lipatnya. Kalau bukan, tampilkan `Bukan bilangan`.
+== petunjuk
+`if let n = Int(teks) { ... } else { ... }`.
+== jawab
+if let n = Int(readLine() ?? "") {
+    print(n * 2)
+} else {
+    print("Bukan bilangan")
+}
+== uji
+>>
+21
+<<
+42
+>>
+dua
+<<
+Bukan bilangan
+@@ x-protokol | Protocol dan enum | Kontrak dan pilihan pasti
+`protocol` mendaftar apa yang harus dimiliki sebuah tipe. `struct`, `class`, dan `enum` boleh memenuhinya.
+
+`enum` di Swift bisa membawa data dan punya metode sendiri, sehingga cocok untuk menggambarkan pilihan yang jumlahnya pasti.
+== contoh
+protocol Bentuk {
+    var luas: Double { get }
+}
+
+struct Persegi: Bentuk {
+    let sisi: Double
+    var luas: Double { sisi * sisi }
+}
+
+struct Segitiga: Bentuk {
+    let alas: Double, tinggi: Double
+    var luas: Double { alas * tinggi / 2 }
+}
+
+enum Bayar {
+    case tunai(Int)
+    case kartu(String)
+
+    var keterangan: String {
+        switch self {
+        case .tunai(let uang): return "Tunai \(uang)"
+        case .kartu(let nomor): return "Kartu berakhiran \(nomor.suffix(4))"
+        }
+    }
+}
+
+let daftar: [any Bentuk] = [Persegi(sisi: 5), Segitiga(alas: 6, tinggi: 4)]
+for b in daftar { print(b.luas) }
+print(Bayar.tunai(50000).keterangan)
+print(Bayar.kartu("12344417").keterangan)
+== keluaran
+25.0
+12.0
+Tunai 50000
+Kartu berakhiran 4417
+== soal
+Buat protocol `Ongkir` dengan `func hitung(_ berat: Int) -> Int`. `Reguler` bertarif 9000 per kg, `Kilat` 15000 per kg ditambah 5000. Baca jenisnya (`reguler` atau `kilat`) dan beratnya, lalu tampilkan ongkosnya.
+== petunjuk
+Simpan pilihannya dalam `let o: any Ongkir`.
+== jawab
+protocol Ongkir {
+    func hitung(_ berat: Int) -> Int
+}
+
+struct Reguler: Ongkir {
+    func hitung(_ berat: Int) -> Int { berat * 9000 }
+}
+
+struct Kilat: Ongkir {
+    func hitung(_ berat: Int) -> Int { berat * 15000 + 5000 }
+}
+
+let jenis = readLine() ?? ""
+let berat = Int(readLine() ?? "") ?? 0
+let o: any Ongkir = jenis == "kilat" ? Kilat() : Reguler()
+print(o.hitung(berat))
+== uji
+>>
+reguler
+3
+<<
+27000
+>>
+kilat
+2
+<<
+35000

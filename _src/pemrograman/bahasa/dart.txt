@@ -1,0 +1,645 @@
+nama: Dart
+singkat: Dart
+tahun: 2011
+oleh: Lars Bak dan Kasper Lund, Google
+berkas: main.dart
+situs: https://dart.dev/
+dok: https://dart.dev/language
+sulit: 2
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Bahasa di balik Flutter, satu kode untuk Android, iPhone, dan web.
+pakai: Aplikasi HP dengan Flutter|Aplikasi desktop|Halaman web
+terkenal: Semua aplikasi Flutter ditulis dengan Dart.
+@@ tentang
+Dart jarang dipelajari sendirian. Kebanyakan orang datang karena Flutter, kerangka dari Google untuk membuat aplikasi Android dan iPhone dari satu kode.
+
+Bentuknya akrab bagi yang pernah melihat Java atau JavaScript, jadi belajarnya cepat. Tipenya ketat dan menjaga dari nilai kosong, sehingga banyak kesalahan ketahuan sebelum aplikasinya dipasang di HP.
+@@ pasang
+Kalau tujuanmu membuat aplikasi, pasang Flutter dari docs.flutter.dev/get-started. Dart sudah ada di dalamnya.
+Ketik `dart --version` di terminal untuk memastikan.
+Simpan sebagai `main.dart`, lalu jalankan dengan `dart run main.dart`.
+@@ salah
+Lupa titik koma: Setiap perintah harus diakhiri `;`.
+Pembagian bulat: `/` selalu menghasilkan pecahan. Hasil bagi bulat memakai `~/`.
+Memakai ! sembarangan: `nilai!` menganggap isinya pasti ada. Kalau ternyata kosong, aplikasinya berhenti.
+Bingung final dan const: `final` diisi sekali saat berjalan, `const` nilainya harus sudah pasti sejak kompilasi.
+@@ halo
+Program mulai dari `void main()`. `print()` menampilkan lalu pindah baris. Teks boleh diapit kutip satu atau kutip dua. Kebiasaan di dunia Dart adalah kutip satu.
+== contoh
+void main() {
+  // Baris ini komentar, tidak dijalankan
+  print('Halo, dunia!');
+  print('Ini program Dart pertamaku.');
+}
+== jawab
+void main() {
+  print('Selamat datang!');
+  print('Aku belajar Dart.');
+}
+@@ variabel
+`var` menebak tipenya dari isi, dan setelah itu tipenya tetap. Kamu juga bisa menulis tipenya langsung: `String`, `int`, `double`, `bool`. Pakai `final` untuk nilai yang tidak diisi ulang.
+
+Di dalam teks, `$nama` diganti dengan nilainya.
+== contoh
+void main() {
+  final nama = 'Budi';
+  var umur = 15;
+  double tinggi = 162.5;
+  bool pelajar = true;
+
+  print('Nama: $nama');
+  print('Umur: $umur');
+  print('Tinggi: $tinggi');
+  print('Pelajar: $pelajar');
+}
+== jawab
+void main() {
+  final barang = 'Buku tulis';
+  final harga = 4500;
+  print('$barang harganya $harga rupiah');
+}
+@@ hitung
+Tanda `/` selalu menghasilkan pecahan, bahkan `10 / 5` hasilnya `2.0`. Hasil bagi bulat punya tandanya sendiri, `~/`. Sisa bagi tetap `%`.
+== contoh
+void main() {
+  var a = 17;
+  var b = 5;
+  print('$a + $b = ${a + b}');
+  print('$a - $b = ${a - b}');
+  print('$a x $b = ${a * b}');
+  print('$a : $b = ${a ~/ b} sisa ${a % b}');
+  print('Pecahan: ${a / b}');
+}
+== jawab
+void main() {
+  var menit = 250;
+  print('${menit ~/ 60} jam ${menit % 60} menit');
+}
+@@ teks
+`substring(0, 4)` mengambil dari indeks 0 sampai sebelum indeks 4. Dua teks yang ditulis berdampingan otomatis tersambung, dan teks beberapa baris diapit tiga kutip.
+== contoh
+void main() {
+  var nama = 'Siti Aminah';
+  print('Halo, ' + nama + '!');
+  print('Panjang: ${nama.length}');
+  print(nama.toUpperCase());
+  print(nama.substring(0, 4));
+}
+== jawab
+void main() {
+  var kata = 'Kalimantan';
+  print(kata.length);
+  print(kata.substring(0, 3).toUpperCase());
+}
+@@ masukan
+`stdin.readLineSync()` dari paket `dart:io` membaca satu baris. Hasilnya bisa `null` kalau tidak ada masukan, jadi beri cadangan dengan `??`.
+
+Di aplikasi Flutter, masukan datang dari `TextField`, bukan dari terminal.
+== contoh
+import 'dart:io';
+
+void main() {
+  var nama = stdin.readLineSync() ?? '';
+  var lahir = int.parse(stdin.readLineSync() ?? '0');
+  print('Halo, $nama!');
+  print('Tahun 2027 umurmu ${2027 - lahir}.');
+}
+== jawab
+import 'dart:io';
+
+void main() {
+  var nama = stdin.readLineSync() ?? '';
+  var umur = int.parse(stdin.readLineSync() ?? '0');
+  print('$nama tahun depan berumur ${umur + 1} tahun');
+}
+@@ jika
+Syaratnya harus bernilai `bool`. Angka 0 atau teks kosong tidak otomatis dianggap salah seperti di JavaScript.
+== contoh
+void main() {
+  var nilai = 78;
+
+  if (nilai >= 70) {
+    print('Lulus');
+  } else {
+    print('Belum lulus');
+  }
+
+  if (nilai >= 85) {
+    print('Predikat A');
+  } else if (nilai >= 75) {
+    print('Predikat B');
+  } else {
+    print('Predikat C');
+  }
+}
+== jawab
+import 'dart:io';
+
+void main() {
+  var n = int.parse(stdin.readLineSync() ?? '0');
+  print(n % 2 == 0 ? 'Genap' : 'Ganjil');
+}
+@@ pilihan
+Sejak Dart 3, `switch` bisa menghasilkan nilai dengan tanda panah. Beberapa kemungkinan digabung dengan `||`, dan `_` menangkap sisanya.
+
+Bentuk lama dengan `case` tetap ada dan tidak lagi memerlukan `break`.
+== contoh
+void main() {
+  var hari = 3;
+
+  var nama = switch (hari) {
+    1 => 'Senin',
+    2 => 'Selasa',
+    3 => 'Rabu',
+    _ => 'hari lain',
+  };
+  print('Hari ke-$hari: $nama');
+
+  switch (hari) {
+    case 6 || 7:
+      print('Libur');
+    default:
+      print('Masuk sekolah');
+  }
+}
+== jawab
+import 'dart:io';
+
+void main() {
+  var bulan = int.parse(stdin.readLineSync() ?? '0');
+  print(switch (bulan) {
+    2 => 28,
+    4 || 6 || 9 || 11 => 30,
+    _ => 31,
+  });
+}
+@@ ulang
+`print()` selalu pindah baris. Untuk menampilkan sebaris, kumpulkan dulu teksnya, atau pakai `stdout.write()`.
+
+Teks bisa dikalikan: `'*' * 3` menghasilkan tiga bintang.
+== contoh
+import 'dart:io';
+
+void main() {
+  for (var i = 1; i <= 5; i++) {
+    stdout.write('$i ');
+  }
+  print('');
+
+  for (var i = 10; i > 0; i -= 2) {
+    stdout.write('$i ');
+  }
+  print('');
+
+  for (var i = 1; i <= 3; i++) {
+    print('*' * i);
+  }
+}
+== jawab
+import 'dart:io';
+
+void main() {
+  var n = int.parse(stdin.readLineSync() ?? '0');
+  for (var i = 1; i <= 5; i++) {
+    print('$n x $i = ${n * i}');
+  }
+}
+@@ selama
+`while` memeriksa syarat sebelum setiap putaran, `do while` memeriksa sesudahnya. `break` keluar, `continue` lanjut ke putaran berikutnya.
+== contoh
+void main() {
+  var tabungan = 10000;
+  var minggu = 0;
+
+  while (tabungan < 25000) {
+    tabungan += 5000;
+    minggu++;
+    print('Minggu $minggu: $tabungan');
+  }
+
+  print('Cukup setelah $minggu minggu');
+}
+== jawab
+import 'dart:io';
+
+void main() {
+  var jumlah = 0;
+  var n = int.parse(stdin.readLineSync() ?? '0');
+  while (n != 0) {
+    jumlah += n;
+    n = int.parse(stdin.readLineSync() ?? '0');
+  }
+  print(jumlah);
+}
+@@ fungsi
+Tipe hasil ditulis di depan nama fungsi. Kalau isinya satu hitungan, pakai panah `=>`.
+
+Parameter dalam kurung kurawal disebut namanya saat dipanggil, misalnya `luas(panjang: 6, lebar: 4)`. Hampir semua widget Flutter memakai cara ini, jadi biasakan membacanya.
+== contoh
+void sapa(String nama) {
+  print('Halo, $nama!');
+}
+
+int luas({required int panjang, required int lebar}) => panjang * lebar;
+
+void main() {
+  sapa('Andi');
+  sapa('Dewi');
+  print('Luas: ${luas(panjang: 6, lebar: 4)}');
+}
+== jawab
+import 'dart:io';
+
+int terbesar(int a, int b) {
+  if (a > b) return a;
+  return b;
+}
+
+void main() {
+  var x = int.parse(stdin.readLineSync() ?? '0');
+  var y = int.parse(stdin.readLineSync() ?? '0');
+  print(terbesar(x, y));
+}
+@@ daftar
+Daftar di Dart bernama `List`. Tipe isinya ditulis di dalam `< >`, atau ditebak sendiri. `add()` menambah di belakang.
+
+Di dalam kurung siku kamu boleh menulis `if` dan `for`, misalnya `[for (var i in data) i * 2]`. Di Flutter, bentuk ini dipakai untuk membuat deretan widget.
+== contoh
+void main() {
+  var buah = ['apel', 'jeruk', 'mangga'];
+  buah.add('langsat');
+
+  print('Banyak buah: ${buah.length}');
+  print('Buah pertama: ${buah[0]}');
+
+  for (var i = 0; i < buah.length; i++) {
+    print('${i + 1}. ${buah[i]}');
+  }
+}
+== jawab
+import 'dart:io';
+
+int angka() => int.parse(stdin.readLineSync() ?? '0');
+
+void main() {
+  var n = angka();
+  var data = [for (var i = 0; i < n; i++) angka()];
+  print(data.reversed.join(' '));
+}
+@@ pasangan
+`Map` ditulis dengan kurung kurawal, kunci dan isinya dipisah titik dua. Kunci yang tidak ada menghasilkan `null`, jadi beri cadangan dengan `??`.
+== contoh
+void main() {
+  var stok = {'beras': 10, 'gula': 5};
+  stok['beras'] = 12;
+  stok['kopi'] = 30;
+
+  print('Stok gula: ${stok['gula']}');
+  print('Telur ada? ${stok.containsKey('telur') ? 'ya' : 'tidak'}');
+
+  stok.forEach((nama, jumlah) {
+    print('$nama: $jumlah');
+  });
+}
+== jawab
+import 'dart:io';
+
+void main() {
+  var harga = {'beras': 15000, 'gula': 17500, 'telur': 28000};
+  var barang = stdin.readLineSync() ?? '';
+  print(harga[barang] ?? 'Tidak ada');
+}
+@@ objek
+Konstruktor yang hanya mengisi data cukup ditulis satu baris: `Kucing(this.nama, this.umur);`. Objek dibuat tanpa `new`.
+
+Nama yang diawali garis bawah, seperti `_harga`, hanya terlihat di berkas yang sama.
+== contoh
+class Kucing {
+  final String nama;
+  int umur;
+
+  Kucing(this.nama, this.umur);
+
+  void suara() => print('$nama: Meong!');
+
+  void ulangTahun() {
+    umur++;
+  }
+}
+
+void main() {
+  var k = Kucing('Belang', 2);
+  print('${k.nama} umur ${k.umur} tahun');
+  k.suara();
+  k.ulangTahun();
+  print('${k.nama} umur ${k.umur} tahun');
+}
+== jawab
+import 'dart:io';
+
+class Barang {
+  final String nama;
+  final int _harga;
+  final int _jumlah;
+
+  Barang(this.nama, this._harga, this._jumlah);
+
+  int get total => _harga * _jumlah;
+}
+
+void main() {
+  var nama = stdin.readLineSync() ?? '';
+  var harga = int.parse(stdin.readLineSync() ?? '0');
+  var jumlah = int.parse(stdin.readLineSync() ?? '0');
+  var b = Barang(nama, harga, jumlah);
+  print('${b.nama}: ${b.total}');
+}
+@@ galat
+Kesalahan dilempar dengan `throw` dan ditangkap dengan `try`. Sebutkan jenisnya dengan `on`, misalnya `on FormatException`. Kalau perlu isi pesannya, tambahkan `catch (e)`.
+
+`int.tryParse()` mengembalikan `null` kalau gagal, tanpa melempar apa-apa.
+== contoh
+void ubah(String teks) {
+  try {
+    var angka = int.parse(teks);
+    print('Hasil: ${angka * 10}');
+  } on FormatException {
+    print('"$teks" bukan bilangan');
+  }
+}
+
+void main() {
+  ubah('12');
+  ubah('12a');
+  print('Program tetap berjalan');
+}
+== jawab
+import 'dart:io';
+
+int bagi(int a, int b) {
+  if (b == 0) throw ArgumentError('Tidak bisa dibagi nol');
+  return a ~/ b;
+}
+
+void main() {
+  var a = int.parse(stdin.readLineSync() ?? '0');
+  var b = int.parse(stdin.readLineSync() ?? '0');
+  try {
+    print(bagi(a, b));
+  } on ArgumentError catch (e) {
+    print(e.message);
+  }
+}
+@@ nilai
+`where()` menyaring, `map()` mengubah, dan `fold()` meringkas menjadi satu nilai. Hasil `where()` dan `map()` belum berupa daftar. Tambahkan `toList()` kalau memang memerlukan daftar.
+== contoh
+void main() {
+  var angka = [3, 8, 5, 12, 7];
+
+  var besar = angka.where((x) => x > 5);
+  var duaKali = angka.map((x) => x * 2);
+  var jumlah = angka.fold(0, (total, x) => total + x);
+
+  print('Lebih dari 5: ${besar.join(' ')}');
+  print('Dikali dua: ${duaKali.join(' ')}');
+  print('Jumlah: $jumlah');
+}
+== jawab
+import 'dart:io';
+
+void main() {
+  var n = int.parse(stdin.readLineSync() ?? '0');
+  var deret = List.generate(n, (i) => i + 1);
+  print(deret.where((x) => x.isEven).map((x) => x * x).join(' '));
+}
+@@ proyek
+`padRight(10)` menambah spasi di belakang dan `padLeft(5)` menambah di depan. Keduanya hanya ada pada teks, jadi bilangannya diubah dulu, misalnya dengan `'$harga'`.
+== contoh
+class Barang {
+  final String nama;
+  final int jumlah;
+  final int harga;
+
+  const Barang(this.nama, this.jumlah, this.harga);
+
+  int get subtotal => jumlah * harga;
+}
+
+String kolom(String kiri, int kanan) => kiri.padRight(20) + '$kanan'.padLeft(10);
+
+void main() {
+  const keranjang = [Barang('Beras', 2, 15000), Barang('Gula', 1, 17500), Barang('Telur', 10, 2500)];
+  final garis = '-' * 30;
+
+  print('WARUNG BU SARI');
+  print(garis);
+  for (final b in keranjang) {
+    final kiri = b.nama.padRight(10) + '${b.jumlah}'.padLeft(2) + ' x ' + '${b.harga}'.padLeft(5);
+    print(kolom(kiri, b.subtotal));
+  }
+  print(garis);
+
+  final total = keranjang.fold(0, (t, b) => t + b.subtotal);
+  final diskon = total >= 50000 ? total ~/ 10 : 0;
+  print(kolom('Total', total));
+  print(kolom('Diskon 10%', diskon));
+  print(kolom('Bayar', total - diskon));
+}
+== jawab
+import 'dart:io';
+
+String baris() => stdin.readLineSync() ?? '';
+int angka() => int.parse(baris());
+
+void main() {
+  var n = angka();
+  var total = 0;
+  for (var i = 0; i < n; i++) {
+    var nama = baris();
+    var subtotal = angka() * angka();
+    total += subtotal;
+    print('$nama = $subtotal');
+  }
+  print('Total = $total');
+  if (total >= 100000) {
+    var diskon = total ~/ 10;
+    print('Diskon = $diskon');
+    print('Bayar = ${total - diskon}');
+  }
+}
+@@ x-kosong | Null safety | Nilai yang boleh kosong
+Tipe biasa seperti `String` tidak bisa kosong. Tambahkan tanda tanya, `String?`, kalau memang boleh kosong. Setelah itu Dart memaksamu memeriksanya sebelum dipakai.
+
+`?.` memanggil hanya kalau ada isinya, `??` memberi cadangan, dan `??=` mengisi hanya kalau masih kosong.
+== contoh
+class Orang {
+  final String nama;
+  final String? hp;
+  Orang(this.nama, [this.hp]);
+}
+
+void main() {
+  for (var o in [Orang('Ani', '0812345'), Orang('Budi')]) {
+    print('${o.nama}: ${o.hp ?? 'tanpa nomor'} (${o.hp?.length ?? 0} angka)');
+  }
+
+  String? pesan;
+  pesan ??= 'Pesan awal';
+  pesan ??= 'Pesan ini diabaikan';
+  print(pesan);
+}
+== keluaran
+Ani: 0812345 (7 angka)
+Budi: tanpa nomor (0 angka)
+Pesan awal
+== soal
+Baca satu baris. Ubah menjadi bilangan dengan `int.tryParse()`. Tampilkan dua kali lipatnya, atau `Bukan bilangan` kalau gagal.
+== petunjuk
+Simpan hasilnya dalam variabel bertipe `int?`, lalu periksa `if (n == null)`.
+== jawab
+import 'dart:io';
+
+void main() {
+  int? n = int.tryParse(stdin.readLineSync() ?? '');
+  if (n == null) {
+    print('Bukan bilangan');
+  } else {
+    print(n * 2);
+  }
+}
+== uji
+>>
+21
+<<
+42
+>>
+dua
+<<
+Bukan bilangan
+@@ x-masa-depan | Future dan async | Menunggu data tanpa macet
+Mengambil data dari internet butuh waktu. Fungsinya mengembalikan `Future`, yaitu janji bahwa hasilnya menyusul. Di dalam fungsi `async`, kata `await` menunggu sampai hasilnya datang.
+
+Di Flutter, selama menunggu, layar tetap bisa digeser dan animasi tetap berjalan.
+== contoh
+Future<int> ambilHarga(String barang) async {
+  await Future.delayed(Duration(milliseconds: 100));
+  const daftar = {'beras': 15000, 'gula': 17500};
+  return daftar[barang] ?? (throw Exception('$barang tidak dijual'));
+}
+
+Future<void> main() async {
+  print('Mengambil harga');
+  var hasil = await Future.wait([ambilHarga('beras'), ambilHarga('gula')]);
+  print('Beras ${hasil[0]}, gula ${hasil[1]}');
+  try {
+    await ambilHarga('emas');
+  } catch (e) {
+    print(e);
+  }
+}
+== keluaran
+Mengambil harga
+Beras 15000, gula 17500
+Exception: emas tidak dijual
+== soal
+Buat fungsi `Future<int> kuadrat(int x)` yang menunggu 50 milidetik lalu mengembalikan `x * x`. Baca dua bilangan, tunggu keduanya, lalu tampilkan jumlah hasilnya.
+== petunjuk
+`await Future.delayed(Duration(milliseconds: 50));` menunggu sebentar.
+== jawab
+import 'dart:io';
+
+Future<int> kuadrat(int x) async {
+  await Future.delayed(Duration(milliseconds: 50));
+  return x * x;
+}
+
+Future<void> main() async {
+  var a = int.parse(stdin.readLineSync() ?? '0');
+  var b = int.parse(stdin.readLineSync() ?? '0');
+  var hasil = await Future.wait([kuadrat(a), kuadrat(b)]);
+  print(hasil[0] + hasil[1]);
+}
+== uji
+>>
+3
+4
+<<
+25
+>>
+-2
+5
+<<
+29
+@@ x-campuran | Mixin dan pewarisan | Berbagi kemampuan antarkelas
+Satu kelas hanya boleh mewarisi satu induk dengan `extends`. Untuk kemampuan yang dipakai banyak kelas berbeda, Dart menyediakan `mixin` yang ditempelkan dengan kata `with`.
+
+Di Flutter kamu akan melihat `extends StatelessWidget` di hampir setiap halaman.
+== contoh
+abstract class Hewan {
+  final String nama;
+  Hewan(this.nama);
+  String suara();
+}
+
+mixin BisaBerenang {
+  String berenang() => 'berenang';
+}
+
+class Ayam extends Hewan {
+  Ayam(super.nama);
+  @override
+  String suara() => 'kukuruyuk';
+}
+
+class Bebek extends Hewan with BisaBerenang {
+  Bebek(super.nama);
+  @override
+  String suara() => 'kwek';
+}
+
+void main() {
+  for (Hewan h in [Ayam('Jago'), Bebek('Dodo')]) {
+    print('${h.nama}: ${h.suara()}');
+    if (h is Bebek) print('${h.nama} bisa ${h.berenang()}');
+  }
+}
+== keluaran
+Jago: kukuruyuk
+Dodo: kwek
+Dodo bisa berenang
+== soal
+Buat kelas `Karyawan` dengan gaji pokok dan metode `gaji()`. Buat `Manajer` yang mewarisinya dengan tunjangan 2000000. Baca jabatan (`staf` atau `manajer`) dan gaji pokoknya, lalu tampilkan gajinya.
+== petunjuk
+Di `Manajer`, pakai `super.gaji() + 2000000`.
+== jawab
+import 'dart:io';
+
+class Karyawan {
+  final int pokok;
+  Karyawan(this.pokok);
+  int gaji() => pokok;
+}
+
+class Manajer extends Karyawan {
+  Manajer(super.pokok);
+  @override
+  int gaji() => super.gaji() + 2000000;
+}
+
+void main() {
+  var jabatan = stdin.readLineSync();
+  var pokok = int.parse(stdin.readLineSync() ?? '0');
+  var k = jabatan == 'manajer' ? Manajer(pokok) : Karyawan(pokok);
+  print(k.gaji());
+}
+== uji
+>>
+staf
+4000000
+<<
+4000000
+>>
+manajer
+7000000
+<<
+9000000

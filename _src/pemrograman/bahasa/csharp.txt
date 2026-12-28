@@ -1,0 +1,655 @@
+nama: C#
+singkat: C#
+tahun: 2000
+oleh: Anders Hejlsberg dan tim Microsoft
+berkas: Program.cs
+situs: https://dotnet.microsoft.com/id-id/languages/csharp
+dok: https://learn.microsoft.com/id-id/dotnet/csharp/
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Bahasa utama Unity dan aplikasi Windows, rapi dan lengkap.
+pakai: Game dengan Unity|Aplikasi Windows|Server web ASP.NET|Sistem perusahaan
+terkenal: Game yang dibuat dengan Unity diprogram dengan C#.
+@@ tentang
+C# (dibaca "si syarp") dibuat Microsoft untuk platform .NET. Bentuknya dekat dengan Java, tetapi lebih ringkas dan sering mendapat fitur baru lebih dulu.
+
+Dulu C# hanya untuk Windows. Sekarang .NET gratis, terbuka, dan berjalan juga di Linux serta macOS. Kalau kamu ingin membuat game dengan Unity, inilah bahasa yang kamu perlukan.
+@@ pasang
+Unduh .NET SDK dari dotnet.microsoft.com, lalu pasang.
+Ketik `dotnet --version` di terminal untuk memastikan pemasangannya berhasil.
+Buat proyek dengan `dotnet new console -o latihan`, masuk ke foldernya, lalu jalankan `dotnet run`.
+@@ salah
+Lupa using System: Tanpa itu `Console` tidak dikenal, kecuali di proyek baru yang menambahkannya otomatis.
+Huruf besar kecil: `Console.WriteLine` berbeda dengan `console.writeline`.
+Pembagian bulat: `7 / 2` hasilnya 3. Tulis `7.0 / 2` atau ubah dengan `(double)`.
+Teks yang mungkin kosong: `Console.ReadLine()` bisa mengembalikan `null`. Beri cadangan dengan `??`.
+@@ halo
+`Console.WriteLine()` menampilkan sesuatu lalu pindah baris. Sejak C# 9, kamu boleh langsung menulis perintah tanpa membuat kelas dan `Main` dulu.
+
+Setiap perintah diakhiri titik koma. Komentar diawali `//`.
+== contoh
+using System;
+
+// Baris ini komentar, tidak dijalankan
+Console.WriteLine("Halo, dunia!");
+Console.WriteLine("Ini program C# pertamaku.");
+== jawab
+using System;
+
+Console.WriteLine("Selamat datang!");
+Console.WriteLine("Aku belajar C#.");
+@@ variabel
+Tipe ditulis di depan nama: `string`, `int`, `double`, `bool`. Dengan `var`, tipenya ditebak dari nilai yang diberikan, dan setelah itu tidak bisa berubah.
+
+Tanda `$` di depan kutip membuat isi `{ }` diganti dengan nilainya.
+== contoh
+using System;
+
+string nama = "Budi";
+int umur = 15;
+double tinggi = 162.5;
+var pelajar = true;
+
+Console.WriteLine($"Nama: {nama}");
+Console.WriteLine($"Umur: {umur}");
+Console.WriteLine($"Tinggi: {tinggi}");
+Console.WriteLine($"Pelajar: {pelajar}");
+== jawab
+using System;
+
+string barang = "Buku tulis";
+int harga = 4500;
+Console.WriteLine($"{barang} harganya {harga} rupiah");
+@@ hitung
+Membagi dua `int` membuang pecahannya. Tulis `(double)a / b` untuk mendapat hasil lengkap. Untuk uang, C# punya tipe `decimal` yang tidak mengalami salah pembulatan seperti `double`.
+== contoh
+using System;
+
+int a = 17;
+int b = 5;
+Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} x {b} = {a * b}");
+Console.WriteLine($"{a} : {b} = {a / b} sisa {a % b}");
+Console.WriteLine($"Pecahan: {(double)a / b}");
+== jawab
+using System;
+
+int menit = 250;
+Console.WriteLine($"{menit / 60} jam {menit % 60} menit");
+@@ teks
+Panjang teks ada di `Length` tanpa kurung, karena itu properti. `ToUpper()` membuat huruf besar.
+
+Potongan teks bisa diambil dengan `Substring(0, 4)` atau bentuk yang lebih pendek, `nama[..4]`, yang berarti dari awal sampai sebelum indeks 4.
+== contoh
+using System;
+
+string nama = "Siti Aminah";
+Console.WriteLine("Halo, " + nama + "!");
+Console.WriteLine($"Panjang: {nama.Length}");
+Console.WriteLine(nama.ToUpper());
+Console.WriteLine(nama[..4]);
+== jawab
+using System;
+
+string kata = "Kalimantan";
+Console.WriteLine(kata.Length);
+Console.WriteLine(kata[..3].ToUpper());
+@@ masukan
+`Console.ReadLine()` membaca satu baris sebagai teks. Hasilnya bisa kosong (`null`) kalau tidak ada masukan lagi, jadi C# memintamu menyiapkan cadangan dengan `?? ""`.
+
+Ubah teks menjadi bilangan dengan `int.Parse()`.
+== contoh
+using System;
+
+string nama = Console.ReadLine() ?? "";
+int lahir = int.Parse(Console.ReadLine() ?? "0");
+Console.WriteLine($"Halo, {nama}!");
+Console.WriteLine($"Tahun 2027 umurmu {2027 - lahir}.");
+== jawab
+using System;
+
+string nama = Console.ReadLine() ?? "";
+int umur = int.Parse(Console.ReadLine() ?? "0");
+Console.WriteLine($"{nama} tahun depan berumur {umur + 1} tahun");
+@@ jika
+Bentuknya sama dengan Java dan C. C# juga bisa memeriksa rentang dengan kata biasa: `if (nilai is >= 75 and < 85)`.
+== contoh
+using System;
+
+int nilai = 78;
+
+if (nilai >= 70)
+{
+    Console.WriteLine("Lulus");
+}
+else
+{
+    Console.WriteLine("Belum lulus");
+}
+
+if (nilai >= 85)
+    Console.WriteLine("Predikat A");
+else if (nilai >= 75)
+    Console.WriteLine("Predikat B");
+else
+    Console.WriteLine("Predikat C");
+== jawab
+using System;
+
+int n = int.Parse(Console.ReadLine() ?? "0");
+Console.WriteLine(n % 2 == 0 ? "Genap" : "Ganjil");
+@@ pilihan
+Bentuk `switch` yang baru mengembalikan nilai: nilainya di depan, pilihannya dengan panah, dan `_` menangkap sisanya. Beberapa pilihan digabung dengan `or`.
+
+Bentuk lama dengan `case` dan `break` tetap bisa dipakai kalau isinya beberapa perintah.
+== contoh
+using System;
+
+int hari = 3;
+
+string nama = hari switch
+{
+    1 => "Senin",
+    2 => "Selasa",
+    3 => "Rabu",
+    _ => "hari lain",
+};
+Console.WriteLine($"Hari ke-{hari}: {nama}");
+
+switch (hari)
+{
+    case 6:
+    case 7:
+        Console.WriteLine("Libur");
+        break;
+    default:
+        Console.WriteLine("Masuk sekolah");
+        break;
+}
+== jawab
+using System;
+
+int bulan = int.Parse(Console.ReadLine() ?? "0");
+int hari = bulan switch
+{
+    2 => 28,
+    4 or 6 or 9 or 11 => 30,
+    _ => 31,
+};
+Console.WriteLine(hari);
+@@ ulang
+`Console.Write()` tanpa `Line` tidak pindah baris. `new string('*', 3)` membuat teks berisi tiga bintang.
+== contoh
+using System;
+
+for (int i = 1; i <= 5; i++)
+{
+    Console.Write($"{i} ");
+}
+Console.WriteLine();
+
+for (int i = 10; i > 0; i -= 2)
+{
+    Console.Write($"{i} ");
+}
+Console.WriteLine();
+
+for (int i = 1; i <= 3; i++)
+{
+    Console.WriteLine(new string('*', i));
+}
+== jawab
+using System;
+
+int n = int.Parse(Console.ReadLine() ?? "0");
+for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"{n} x {i} = {n * i}");
+}
+@@ selama
+`while` memeriksa syarat di awal, `do { } while ( );` di akhir. `break` keluar dari perulangan dan `continue` melompat ke putaran berikutnya.
+== contoh
+using System;
+
+int tabungan = 10000;
+int minggu = 0;
+
+while (tabungan < 25000)
+{
+    tabungan += 5000;
+    minggu++;
+    Console.WriteLine($"Minggu {minggu}: {tabungan}");
+}
+
+Console.WriteLine($"Cukup setelah {minggu} minggu");
+== jawab
+using System;
+
+int jumlah = 0;
+int n = int.Parse(Console.ReadLine() ?? "0");
+while (n != 0)
+{
+    jumlah += n;
+    n = int.Parse(Console.ReadLine() ?? "0");
+}
+Console.WriteLine(jumlah);
+@@ fungsi
+Fungsi di C# disebut metode. Kalau isinya satu hitungan, tulis dengan panah: `int Luas(int p, int l) => p * l;`.
+
+Nama metode biasanya diawali huruf besar. Parameter boleh disebut namanya saat dipanggil: `Luas(p: 6, l: 4)`.
+== contoh
+using System;
+
+Sapa("Andi");
+Sapa("Dewi");
+Console.WriteLine($"Luas: {Luas(6, 4)}");
+
+void Sapa(string nama)
+{
+    Console.WriteLine($"Halo, {nama}!");
+}
+
+int Luas(int panjang, int lebar) => panjang * lebar;
+== jawab
+using System;
+
+int x = int.Parse(Console.ReadLine() ?? "0");
+int y = int.Parse(Console.ReadLine() ?? "0");
+Console.WriteLine(Terbesar(x, y));
+
+int Terbesar(int a, int b)
+{
+    if (a > b) return a;
+    return b;
+}
+@@ daftar
+`List<string>` adalah daftar yang bisa bertambah. `Add()` menambah di belakang, `Count` menunjukkan banyaknya. Array biasa, `string[]`, panjangnya tetap dan memakai `Length`.
+== contoh
+using System;
+using System.Collections.Generic;
+
+var buah = new List<string> { "apel", "jeruk", "mangga" };
+buah.Add("langsat");
+
+Console.WriteLine($"Banyak buah: {buah.Count}");
+Console.WriteLine($"Buah pertama: {buah[0]}");
+
+for (int i = 0; i < buah.Count; i++)
+{
+    Console.WriteLine($"{i + 1}. {buah[i]}");
+}
+== jawab
+using System;
+using System.Collections.Generic;
+
+int n = int.Parse(Console.ReadLine() ?? "0");
+var data = new List<int>();
+for (int i = 0; i < n; i++)
+{
+    data.Add(int.Parse(Console.ReadLine() ?? "0"));
+}
+data.Reverse();
+Console.WriteLine(string.Join(" ", data));
+@@ pasangan
+`Dictionary<string, int>` menyimpan pasangan kunci dan nilai. Mengambil kunci yang tidak ada akan melempar kesalahan, jadi pakai `ContainsKey()` atau `TryGetValue()`.
+
+`TryGetValue()` memeriksa dan mengambil sekaligus. Hasilnya ditaruh di variabel setelah kata `out`.
+== contoh
+using System;
+using System.Collections.Generic;
+
+var stok = new Dictionary<string, int> { ["beras"] = 10, ["gula"] = 5 };
+stok["beras"] = 12;
+stok["kopi"] = 30;
+
+Console.WriteLine($"Stok gula: {stok["gula"]}");
+Console.WriteLine($"Telur ada? {(stok.ContainsKey("telur") ? "ya" : "tidak")}");
+
+foreach (var (nama, jumlah) in stok)
+{
+    Console.WriteLine($"{nama}: {jumlah}");
+}
+== jawab
+using System;
+using System.Collections.Generic;
+
+var harga = new Dictionary<string, int> { ["beras"] = 15000, ["gula"] = 17500, ["telur"] = 28000 };
+string barang = Console.ReadLine() ?? "";
+if (harga.TryGetValue(barang, out int h))
+    Console.WriteLine(h);
+else
+    Console.WriteLine("Tidak ada");
+@@ objek
+Data di dalam kelas biasanya dibuat sebagai properti dengan `{ get; set; }`. Tulis `private set` kalau hanya kelas itu sendiri yang boleh mengubahnya.
+
+Kelas ditulis di bagian bawah berkas, setelah perintah utama.
+== contoh
+using System;
+
+var k = new Kucing("Belang", 2);
+Console.WriteLine($"{k.Nama} umur {k.Umur} tahun");
+k.Suara();
+k.UlangTahun();
+Console.WriteLine($"{k.Nama} umur {k.Umur} tahun");
+
+class Kucing
+{
+    public string Nama { get; }
+    public int Umur { get; private set; }
+
+    public Kucing(string nama, int umur)
+    {
+        Nama = nama;
+        Umur = umur;
+    }
+
+    public void Suara() => Console.WriteLine($"{Nama}: Meong!");
+
+    public void UlangTahun() => Umur++;
+}
+== jawab
+using System;
+
+string nama = Console.ReadLine() ?? "";
+int harga = int.Parse(Console.ReadLine() ?? "0");
+int jumlah = int.Parse(Console.ReadLine() ?? "0");
+var b = new Barang(nama, harga, jumlah);
+Console.WriteLine($"{b.Nama}: {b.Total()}");
+
+class Barang
+{
+    public string Nama { get; }
+    private readonly int harga;
+    private readonly int jumlah;
+
+    public Barang(string nama, int harga, int jumlah)
+    {
+        Nama = nama;
+        this.harga = harga;
+        this.jumlah = jumlah;
+    }
+
+    public int Total() => harga * jumlah;
+}
+@@ galat
+`int.Parse("12a")` melempar `FormatException`. Kalau teksnya datang dari pengguna, `int.TryParse()` lebih tepat: ia tidak melempar apa-apa, hanya mengembalikan benar atau salah.
+== contoh
+using System;
+
+void Ubah(string teks)
+{
+    try
+    {
+        int angka = int.Parse(teks);
+        Console.WriteLine($"Hasil: {angka * 10}");
+    }
+    catch (FormatException)
+    {
+        Console.WriteLine($"\"{teks}\" bukan bilangan");
+    }
+}
+
+Ubah("12");
+Ubah("12a");
+Console.WriteLine("Program tetap berjalan");
+== jawab
+using System;
+
+int a = int.Parse(Console.ReadLine() ?? "0");
+int b = int.Parse(Console.ReadLine() ?? "0");
+try
+{
+    Console.WriteLine(a / b);
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Tidak bisa dibagi nol");
+}
+@@ nilai
+LINQ adalah salah satu fitur C# yang paling disukai. `Where()` menyaring, `Select()` mengubah, `Sum()` menjumlahkan. Semuanya bisa disambung dan bekerja untuk daftar apa pun.
+
+Tipe fungsi yang mengembalikan nilai ditulis `Func<int, bool>`: menerima `int`, menghasilkan `bool`.
+== contoh
+using System;
+using System.Linq;
+
+int[] angka = { 3, 8, 5, 12, 7 };
+Func<int, bool> lebihDariLima = x => x > 5;
+
+var besar = angka.Where(lebihDariLima);
+var duaKali = angka.Select(x => x * 2);
+
+Console.WriteLine($"Lebih dari 5: {string.Join(" ", besar)}");
+Console.WriteLine($"Dikali dua: {string.Join(" ", duaKali)}");
+Console.WriteLine($"Jumlah: {angka.Sum()}");
+== jawab
+using System;
+using System.Linq;
+
+int n = int.Parse(Console.ReadLine() ?? "0");
+var hasil = Enumerable.Range(1, n).Where(x => x % 2 == 0).Select(x => x * x);
+Console.WriteLine(string.Join(" ", hasil));
+@@ proyek
+Lebar kolom ditulis di dalam kurung kurawal setelah koma. `{nama,-10}` rata kiri selebar 10, `{harga,5}` rata kanan selebar 5.
+
+`record` membuat tipe data dalam satu baris, cocok untuk data yang tidak berubah.
+== contoh
+using System;
+using System.Linq;
+
+Barang[] keranjang = { new("Beras", 2, 15000), new("Gula", 1, 17500), new("Telur", 10, 2500) };
+string garis = new string('-', 30);
+
+Console.WriteLine("WARUNG BU SARI");
+Console.WriteLine(garis);
+foreach (var b in keranjang)
+{
+    Console.WriteLine($"{b.Nama,-10}{b.Jumlah,2} x {b.Harga,5}{b.Subtotal,10}");
+}
+Console.WriteLine(garis);
+
+int total = keranjang.Sum(b => b.Subtotal);
+int diskon = total >= 50000 ? total / 10 : 0;
+Console.WriteLine($"{"Total",-20}{total,10}");
+Console.WriteLine($"{"Diskon 10%",-20}{diskon,10}");
+Console.WriteLine($"{"Bayar",-20}{total - diskon,10}");
+
+record Barang(string Nama, int Jumlah, int Harga)
+{
+    public int Subtotal => Jumlah * Harga;
+}
+== jawab
+using System;
+
+int n = int.Parse(Console.ReadLine() ?? "0");
+int total = 0;
+for (int i = 0; i < n; i++)
+{
+    string nama = Console.ReadLine() ?? "";
+    int harga = int.Parse(Console.ReadLine() ?? "0");
+    int jumlah = int.Parse(Console.ReadLine() ?? "0");
+    int subtotal = harga * jumlah;
+    total += subtotal;
+    Console.WriteLine($"{nama} = {subtotal}");
+}
+Console.WriteLine($"Total = {total}");
+if (total >= 100000)
+{
+    int diskon = total / 10;
+    Console.WriteLine($"Diskon = {diskon}");
+    Console.WriteLine($"Bayar = {total - diskon}");
+}
+@@ x-linq | LINQ lebih jauh | Mengurutkan dan mengelompokkan
+Dengan LINQ, mengolah data terasa seperti menulis kueri basis data. `OrderByDescending()` mengurutkan dari yang besar, `GroupBy()` mengelompokkan, dan `Take()` mengambil beberapa yang pertama.
+== contoh
+using System;
+using System.Linq;
+
+var siswa = new[]
+{
+    new { Nama = "Ani", Kelas = "7A", Nilai = 90 },
+    new { Nama = "Budi", Kelas = "7B", Nilai = 75 },
+    new { Nama = "Citra", Kelas = "7A", Nilai = 84 },
+};
+
+foreach (var s in siswa.OrderByDescending(s => s.Nilai).Take(2))
+    Console.WriteLine($"{s.Nama} {s.Nilai}");
+
+foreach (var g in siswa.GroupBy(s => s.Kelas))
+    Console.WriteLine($"{g.Key}: {g.Count()} siswa, rata-rata {g.Average(s => s.Nilai)}");
+== keluaran
+Ani 90
+Citra 84
+7A: 2 siswa, rata-rata 87
+7B: 1 siswa, rata-rata 75
+== soal
+Baca satu baris berisi kata-kata. Tampilkan setiap kata berbeda beserta banyaknya, diurutkan menurut abjad, satu per baris, misalnya `apel 2`.
+== petunjuk
+`GroupBy(x => x)` lalu `OrderBy(g => g.Key)`.
+== jawab
+using System;
+using System.Linq;
+
+var kata = (Console.ReadLine() ?? "").Split(' ');
+foreach (var g in kata.GroupBy(x => x).OrderBy(g => g.Key))
+    Console.WriteLine($"{g.Key} {g.Count()}");
+== uji
+>>
+jeruk apel jeruk apel mangga
+<<
+apel 2
+jeruk 2
+mangga 1
+>>
+satu
+<<
+satu 1
+@@ x-waris | Pewarisan dan interface | Berbagi perilaku antarkelas
+Metode induk yang boleh diganti diberi tanda `virtual`, penggantinya diberi tanda `override`. Kelas `abstract` tidak bisa dibuat objeknya, hanya untuk diwarisi.
+
+Interface diawali huruf I menurut kebiasaan. Satu kelas boleh memenuhi banyak interface.
+== contoh
+using System;
+
+Hewan[] kandang = { new Ayam("Jago"), new Sapi("Moli") };
+foreach (var h in kandang)
+{
+    Console.WriteLine($"{h.Nama}: {h.Suara()}");
+    if (h is IDiperah p) Console.WriteLine($"{h.Nama} memberi {p.Liter} liter susu");
+}
+
+interface IDiperah { int Liter { get; } }
+
+abstract class Hewan(string nama)
+{
+    public string Nama => nama;
+    public abstract string Suara();
+}
+
+class Ayam(string nama) : Hewan(nama)
+{
+    public override string Suara() => "kukuruyuk";
+}
+
+class Sapi(string nama) : Hewan(nama), IDiperah
+{
+    public int Liter => 12;
+    public override string Suara() => "moo";
+}
+== keluaran
+Jago: kukuruyuk
+Moli: moo
+Moli memberi 12 liter susu
+== soal
+Buat kelas abstrak `Bentuk` dengan metode `double Luas()`, lalu `Persegi` dan `Segitiga` (alas dan tinggi). Baca jenisnya. Untuk `persegi` baca satu sisi, untuk `segitiga` baca alas dan tinggi. Tampilkan luasnya.
+== petunjuk
+Simpan hasilnya dalam variabel bertipe `Bentuk`, lalu panggil `Luas()`.
+== jawab
+using System;
+
+double Baca() => double.Parse(Console.ReadLine() ?? "0");
+string jenis = Console.ReadLine() ?? "";
+Bentuk b = jenis == "persegi" ? new Persegi(Baca()) : new Segitiga(Baca(), Baca());
+Console.WriteLine(b.Luas());
+
+abstract class Bentuk
+{
+    public abstract double Luas();
+}
+
+class Persegi(double sisi) : Bentuk
+{
+    public override double Luas() => sisi * sisi;
+}
+
+class Segitiga(double alas, double tinggi) : Bentuk
+{
+    public override double Luas() => alas * tinggi / 2;
+}
+== uji
+>>
+persegi
+5
+<<
+25
+>>
+segitiga
+6
+4
+<<
+12
+@@ x-async | async dan await | Mengerjakan beberapa hal bersamaan
+Mengunduh berkas atau membaca basis data butuh waktu. Dengan `async` dan `await`, program menunggu tanpa membekukan tampilannya.
+
+Metode asinkron mengembalikan `Task`. `Task.WhenAll()` menjalankan beberapa tugas bersamaan lalu menunggu semuanya selesai.
+== contoh
+using System;
+using System.Threading.Tasks;
+
+async Task<int> AmbilHarga(string barang, int tunda)
+{
+    await Task.Delay(tunda);
+    return barang.Length * 1000;
+}
+
+Console.WriteLine("Mulai");
+Task<int> beras = AmbilHarga("beras", 200);
+Task<int> gula = AmbilHarga("gula", 100);
+int[] hasil = await Task.WhenAll(beras, gula);
+Console.WriteLine($"Beras {hasil[0]}, gula {hasil[1]}");
+Console.WriteLine("Selesai");
+== keluaran
+Mulai
+Beras 5000, gula 4000
+Selesai
+== soal
+Lengkapi metode `KuadratAsync(int x)` yang menunggu 50 milidetik lalu mengembalikan `x * x`. Baca dua bilangan, jalankan keduanya bersamaan, lalu tampilkan jumlah hasilnya.
+== petunjuk
+`await Task.Delay(50);` menunggu tanpa membekukan program.
+== jawab
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+
+async Task<int> KuadratAsync(int x)
+{
+    await Task.Delay(50);
+    return x * x;
+}
+
+int a = int.Parse(Console.ReadLine() ?? "0");
+int b = int.Parse(Console.ReadLine() ?? "0");
+var hasil = await Task.WhenAll(KuadratAsync(a), KuadratAsync(b));
+Console.WriteLine(hasil.Sum());
+== uji
+>>
+3
+4
+<<
+25
+>>
+-2
+5
+<<
+29

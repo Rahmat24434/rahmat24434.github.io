@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lambda, filter, dan map dalam 36 Bahasa Pemrograman | Kodingku</title>
+<meta name="description" content="Lambda, filter, dan map ditulis dalam 36 bahasa pemrograman: Python, JavaScript, Java, C, C++, PHP, Go, dan lainnya. Program yang sama, supaya mudah dibandingkan.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/banding/lambda/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/banding/lambda/">
+<meta property="og:title" content="Lambda, filter, dan map dalam 36 Bahasa Pemrograman | Kodingku">
+<meta property="og:description" content="Lambda, filter, dan map ditulis dalam 36 bahasa pemrograman: Python, JavaScript, Java, C, C++, PHP, Go, dan lainnya. Program yang sama, supaya mudah dibandingkan.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Bandingkan","item":"https://urusanku.id/pemrograman/banding/"},{"@type":"ListItem","position":3,"name":"Fungsi sebagai nilai","item":"https://urusanku.id/pemrograman/banding/lambda/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/">Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/" aria-current=page>Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/banding/">Bandingkan</a> / Fungsi sebagai nilai</nav>
+<header class="kpl1"><h1>Fungsi sebagai nilai dalam 36 bahasa</h1><p>Semua program di halaman ini menampilkan hasil yang sama. Yang paling pendek 4 baris (Common Lisp), yang paling panjang 48 baris (Pascal).</p></header>
+<div class="cth" style="max-width:420px"><b>Hasilnya</b><pre>Lebih dari 5: 8 12 7
+Dikali dua: 6 16 10 24 14
+Jumlah: 35</pre></div>
+<div class="grd"><article id="python"><header><a href="/pemrograman/python/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>Py</b></span></a><h2><a href="/pemrograman/python/lambda/">Python</a></h2><small>8 baris</small></header><pre class="kdd"><code>angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+besar = <i class=t>filter</i>(<i class=k>lambda</i> x: x &gt; <i class=n>5</i>, angka)
+dua_kali = <i class=t>map</i>(<i class=k>lambda</i> x: x * <i class=n>2</i>, angka)
+
+<i class=t>print</i>(<i class=s>"Lebih dari 5:"</i>, *besar)
+<i class=t>print</i>(<i class=s>"Dikali dua:"</i>, *dua_kali)
+<i class=t>print</i>(<i class=s>"Jumlah:"</i>, <i class=t>sum</i>(angka))</code></pre></article><article id="javascript"><header><a href="/pemrograman/javascript/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>JS</b></span></a><h2><a href="/pemrograman/javascript/lambda/">JavaScript</a></h2><small>9 baris</small></header><pre class="kdd"><code><i class=k>const</i> angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+
+<i class=k>const</i> besar = angka.<i class=f>filter</i>((x) =&gt; x &gt; <i class=n>5</i>);
+<i class=k>const</i> duaKali = angka.<i class=f>map</i>((x) =&gt; x * <i class=n>2</i>);
+<i class=k>const</i> jumlah = angka.<i class=f>reduce</i>((total, x) =&gt; total + x, <i class=n>0</i>);
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Lebih dari 5: ${besar.join(" ")}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Dikali dua: ${duaKali.join(" ")}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Jumlah: ${jumlah}`</i>);</code></pre></article><article id="java"><header><a href="/pemrograman/java/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Java</b></span></a><h2><a href="/pemrograman/java/lambda/">Java</a></h2><small>20 baris</small></header><pre class="kdd"><code><i class=k>import</i> java.util.<i class=t>List</i>;
+<i class=k>import</i> java.util.stream.<i class=t>Collectors</i>;
+
+<i class=k>public</i> <i class=k>class</i> Main {
+    <i class=k>static</i> <i class=t>String</i> <i class=f>gabung</i>(<i class=t>List</i>&lt;<i class=t>Integer</i>&gt; data) {
+        <i class=k>return</i> data.<i class=f>stream</i>().<i class=f>map</i>(<i class=t>String</i>::valueOf).<i class=f>collect</i>(<i class=t>Collectors</i>.<i class=f>joining</i>(<i class=s>" "</i>));
+    }
+
+    <i class=k>public</i> <i class=k>static</i> <i class=k>void</i> <i class=f>main</i>(<i class=t>String</i>[] args) {
+        <i class=t>List</i>&lt;<i class=t>Integer</i>&gt; angka = <i class=t>List</i>.<i class=f>of</i>(<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>);
+
+        <i class=t>List</i>&lt;<i class=t>Integer</i>&gt; besar = angka.<i class=f>stream</i>().<i class=f>filter</i>(x -&gt; x &gt; <i class=n>5</i>).<i class=f>toList</i>();
+        <i class=t>List</i>&lt;<i class=t>Integer</i>&gt; duaKali = angka.<i class=f>stream</i>().<i class=f>map</i>(x -&gt; x * <i class=n>2</i>).<i class=f>toList</i>();
+        <i class=t>int</i> jumlah = angka.<i class=f>stream</i>().<i class=f>mapToInt</i>(x -&gt; x).<i class=f>sum</i>();
+
+        <i class=t>System</i>.out.<i class=f>println</i>(<i class=s>"Lebih dari 5: "</i> + <i class=f>gabung</i>(besar));
+        <i class=t>System</i>.out.<i class=f>println</i>(<i class=s>"Dikali dua: "</i> + <i class=f>gabung</i>(duaKali));
+        <i class=t>System</i>.out.<i class=f>println</i>(<i class=s>"Jumlah: "</i> + jumlah);
+    }
+}</code></pre></article><article id="c"><header><a href="/pemrograman/c/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>C</b></span></a><h2><a href="/pemrograman/c/lambda/">C</a></h2><small>25 baris</small></header><pre class="kdd"><code><i class=d>#include &lt;stdbool.h&gt;</i>
+<i class=d>#include &lt;stdio.h&gt;</i>
+
+<i class=t>bool</i> <i class=f>lebih_dari_lima</i>(<i class=t>int</i> x) { <i class=k>return</i> x &gt; <i class=n>5</i>; }
+<i class=t>bool</i> <i class=f>semua</i>(<i class=t>int</i> x) { (<i class=t>void</i>) x; <i class=k>return</i> <i class=k>true</i>; }
+<i class=t>int</i> <i class=f>sama</i>(<i class=t>int</i> x) { <i class=k>return</i> x; }
+<i class=t>int</i> <i class=f>dua_kali</i>(<i class=t>int</i> x) { <i class=k>return</i> x * <i class=n>2</i>; }
+
+<i class=t>void</i> <i class=f>tampilkan</i>(<i class=k>const</i> <i class=t>char</i> *judul, <i class=k>const</i> <i class=t>int</i> d[], <i class=t>int</i> n, <i class=t>bool</i> (*cocok)(<i class=t>int</i>), <i class=t>int</i> (*ubah)(<i class=t>int</i>)) {
+    <i class=f>printf</i>(<i class=s>"%s:"</i>, judul);
+    <i class=k>for</i> (<i class=t>int</i> i = <i class=n>0</i>; i &lt; n; i++) {
+        <i class=k>if</i> (<i class=f>cocok</i>(d[i])) <i class=f>printf</i>(<i class=s>" %d"</i>, <i class=f>ubah</i>(d[i]));
+    }
+    <i class=f>printf</i>(<i class=s>"\n"</i>);
+}
+
+<i class=t>int</i> <i class=f>main</i>(<i class=t>void</i>) {
+    <i class=t>int</i> angka[] = {<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>};
+    <i class=t>int</i> jumlah = <i class=n>0</i>;
+    <i class=f>tampilkan</i>(<i class=s>"Lebih dari 5"</i>, angka, <i class=n>5</i>, lebih_dari_lima, sama);
+    <i class=f>tampilkan</i>(<i class=s>"Dikali dua"</i>, angka, <i class=n>5</i>, semua, dua_kali);
+    <i class=k>for</i> (<i class=t>int</i> i = <i class=n>0</i>; i &lt; <i class=n>5</i>; i++) jumlah += angka[i];
+    <i class=f>printf</i>(<i class=s>"Jumlah: %d\n"</i>, jumlah);
+    <i class=k>return</i> <i class=n>0</i>;
+}</code></pre></article><article id="cpp"><header><a href="/pemrograman/cpp/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>C++</b></span></a><h2><a href="/pemrograman/cpp/lambda/">C++</a></h2><small>24 baris</small></header><pre class="kdd"><code><i class=d>#include &lt;algorithm&gt;</i>
+<i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;iterator&gt;</i>
+<i class=d>#include &lt;numeric&gt;</i>
+<i class=d>#include &lt;vector&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>void</i> <i class=f>tampil</i>(<i class=k>const</i> <i class=t>vector</i>&lt;<i class=t>int</i>&gt; &amp;d) {
+    <i class=k>for</i> (<i class=t>int</i> x : d) <i class=t>cout</i> &lt;&lt; <i class=s>" "</i> &lt;&lt; x;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"\n"</i>;
+}
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>vector</i>&lt;<i class=t>int</i>&gt; angka = {<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>}, besar, duaKali;
+
+    <i class=f>copy_if</i>(angka.<i class=f>begin</i>(), angka.<i class=f>end</i>(), <i class=f>back_inserter</i>(besar), [](<i class=t>int</i> x) { <i class=k>return</i> x &gt; <i class=n>5</i>; });
+    <i class=f>transform</i>(angka.<i class=f>begin</i>(), angka.<i class=f>end</i>(), <i class=f>back_inserter</i>(duaKali), [](<i class=t>int</i> x) { <i class=k>return</i> x * <i class=n>2</i>; });
+
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Lebih dari 5:"</i>;
+    <i class=f>tampil</i>(besar);
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Dikali dua:"</i>;
+    <i class=f>tampil</i>(duaKali);
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Jumlah: "</i> &lt;&lt; <i class=f>accumulate</i>(angka.<i class=f>begin</i>(), angka.<i class=f>end</i>(), <i class=n>0</i>) &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></article><article id="csharp"><header><a href="/pemrograman/csharp/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>C#</b></span></a><h2><a href="/pemrograman/csharp/lambda/">C#</a></h2><small>12 baris</small></header><pre class="kdd"><code><i class=k>using</i> System;
+<i class=k>using</i> System.Linq;
+
+<i class=t>int</i>[] angka = { <i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i> };
+<i class=t>Func</i>&lt;<i class=t>int</i>, <i class=t>bool</i>&gt; lebihDariLima = x =&gt; x &gt; <i class=n>5</i>;
+
+<i class=k>var</i> besar = angka.<i class=f>Where</i>(lebihDariLima);
+<i class=k>var</i> duaKali = angka.<i class=f>Select</i>(x =&gt; x * <i class=n>2</i>);
+
+<i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Lebih dari 5: {string.Join("</i> <i class=s>", besar)}"</i>);
+<i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Dikali dua: {string.Join("</i> <i class=s>", duaKali)}"</i>);
+<i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Jumlah: {angka.Sum()}"</i>);</code></pre></article><article id="php"><header><a href="/pemrograman/php/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>PHP</b></span></a><h2><a href="/pemrograman/php/lambda/">PHP</a></h2><small>9 baris</small></header><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$angka</i> = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+
+<i class=v>$besar</i> = <i class=f>array_filter</i>(<i class=v>$angka</i>, <i class=k>fn</i>(<i class=v>$x</i>) =&gt; <i class=v>$x</i> &gt; <i class=n>5</i>);
+<i class=v>$duaKali</i> = <i class=f>array_map</i>(<i class=k>fn</i>(<i class=v>$x</i>) =&gt; <i class=v>$x</i> * <i class=n>2</i>, <i class=v>$angka</i>);
+
+<i class=k>echo</i> <i class=s>"Lebih dari 5: "</i> . <i class=f>implode</i>(<i class=s>" "</i>, <i class=v>$besar</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Dikali dua: "</i> . <i class=f>implode</i>(<i class=s>" "</i>, <i class=v>$duaKali</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Jumlah: "</i> . <i class=f>array_sum</i>(<i class=v>$angka</i>) . <i class=s>"\n"</i>;</code></pre></article><article id="kotlin"><header><a href="/pemrograman/kotlin/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Kt</b></span></a><h2><a href="/pemrograman/kotlin/lambda/">Kotlin</a></h2><small>10 baris</small></header><pre class="kdd"><code><i class=k>fun</i> <i class=f>main</i>() {
+    <i class=k>val</i> angka = <i class=f>listOf</i>(<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>)
+
+    <i class=k>val</i> besar = angka.filter { it &gt; <i class=n>5</i> }
+    <i class=k>val</i> duaKali = angka.map { it * <i class=n>2</i> }
+
+    <i class=f>println</i>(<i class=s>"Lebih dari 5: ${besar.joinToString("</i> <i class=s>")}"</i>)
+    <i class=f>println</i>(<i class=s>"Dikali dua: ${duaKali.joinToString("</i> <i class=s>")}"</i>)
+    <i class=f>println</i>(<i class=s>"Jumlah: ${angka.sum()}"</i>)
+}</code></pre></article><article id="go"><header><a href="/pemrograman/go/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Go</b></span></a><h2><a href="/pemrograman/go/lambda/">Go</a></h2><small>35 baris</small></header><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> saring[T <i class=t>any</i>](data []T, cocok <i class=k>func</i>(T) <i class=t>bool</i>) []T {
+	<i class=k>var</i> hasil []T
+	<i class=k>for</i> _, x := <i class=k>range</i> data {
+		<i class=k>if</i> <i class=f>cocok</i>(x) {
+			hasil = <i class=t>append</i>(hasil, x)
+		}
+	}
+	<i class=k>return</i> hasil
+}
+
+<i class=k>func</i> <i class=f>tampil</i>(judul <i class=t>string</i>, data []<i class=t>int</i>) {
+	<i class=t>fmt</i>.<i class=f>Print</i>(judul)
+	<i class=k>for</i> _, x := <i class=k>range</i> data {
+		<i class=t>fmt</i>.<i class=f>Print</i>(<i class=s>" "</i>, x)
+	}
+	<i class=t>fmt</i>.<i class=f>Println</i>()
+}
+
+<i class=k>func</i> <i class=f>main</i>() {
+	angka := []<i class=t>int</i>{<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>}
+	<i class=k>var</i> duaKali []<i class=t>int</i>
+	jumlah := <i class=n>0</i>
+	<i class=k>for</i> _, x := <i class=k>range</i> angka {
+		duaKali = <i class=t>append</i>(duaKali, x*<i class=n>2</i>)
+		jumlah += x
+	}
+
+	<i class=f>tampil</i>(<i class=s>"Lebih dari 5:"</i>, <i class=f>saring</i>(angka, <i class=k>func</i>(x <i class=t>int</i>) <i class=t>bool</i> { <i class=k>return</i> x &gt; <i class=n>5</i> }))
+	<i class=f>tampil</i>(<i class=s>"Dikali dua:"</i>, duaKali)
+	<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Jumlah:"</i>, jumlah)
+}</code></pre></article><article id="typescript"><header><a href="/pemrograman/typescript/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>TS</b></span></a><h2><a href="/pemrograman/typescript/lambda/">TypeScript</a></h2><small>10 baris</small></header><pre class="kdd"><code><i class=k>const</i> angka: <i class=t>number</i>[] = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+<i class=k>const</i> lebihDariLima: (x: <i class=t>number</i>) =&gt; <i class=t>boolean</i> = (x) =&gt; x &gt; <i class=n>5</i>;
+
+<i class=k>const</i> besar = angka.<i class=f>filter</i>(lebihDariLima);
+<i class=k>const</i> duaKali = angka.<i class=f>map</i>((x) =&gt; x * <i class=n>2</i>);
+<i class=k>const</i> jumlah = angka.<i class=f>reduce</i>((total, x) =&gt; total + x, <i class=n>0</i>);
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Lebih dari 5: ${besar.join(" ")}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Dikali dua: ${duaKali.join(" ")}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Jumlah: ${jumlah}`</i>);</code></pre></article><article id="rust"><header><a href="/pemrograman/rust/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Rs</b></span></a><h2><a href="/pemrograman/rust/lambda/">Rust</a></h2><small>15 baris</small></header><pre class="kdd"><code><i class=k>fn</i> <i class=f>gabung</i>(data: &amp;[<i class=t>i32</i>]) -&gt; <i class=t>String</i> {
+    data.<i class=f>iter</i>().<i class=f>map</i>(|x| x.<i class=f>to_string</i>()).collect::&lt;<i class=t>Vec</i>&lt;_&gt;&gt;().<i class=f>join</i>(<i class=s>" "</i>)
+}
+
+<i class=k>fn</i> <i class=f>main</i>() {
+    <i class=k>let</i> angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+
+    <i class=k>let</i> besar: <i class=t>Vec</i>&lt;<i class=t>i32</i>&gt; = angka.<i class=f>iter</i>().<i class=f>copied</i>().<i class=f>filter</i>(|&amp;x| x &gt; <i class=n>5</i>).<i class=f>collect</i>();
+    <i class=k>let</i> dua_kali: <i class=t>Vec</i>&lt;<i class=t>i32</i>&gt; = angka.<i class=f>iter</i>().<i class=f>map</i>(|x| x * <i class=n>2</i>).<i class=f>collect</i>();
+    <i class=k>let</i> jumlah: <i class=t>i32</i> = angka.<i class=f>iter</i>().<i class=f>sum</i>();
+
+    <i class=f>println!</i>(<i class=s>"Lebih dari 5: {}"</i>, <i class=f>gabung</i>(&amp;besar));
+    <i class=f>println!</i>(<i class=s>"Dikali dua: {}"</i>, <i class=f>gabung</i>(&amp;dua_kali));
+    <i class=f>println!</i>(<i class=s>"Jumlah: {jumlah}"</i>);
+}</code></pre></article><article id="swift"><header><a href="/pemrograman/swift/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Swift</b></span></a><h2><a href="/pemrograman/swift/lambda/">Swift</a></h2><small>13 baris</small></header><pre class="kdd"><code><i class=k>let</i> angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+<i class=k>func</i> <i class=f>gabung</i>(_ data: [<i class=t>Int</i>]) -&gt; <i class=t>String</i> {
+    data.map { <i class=t>String</i>($0) }.<i class=f>joined</i>(separator: <i class=s>" "</i>)
+}
+
+<i class=k>let</i> besar = angka.filter { $0 &gt; <i class=n>5</i> }
+<i class=k>let</i> duaKali = angka.map { $0 * <i class=n>2</i> }
+<i class=k>let</i> jumlah = angka.<i class=f>reduce</i>(<i class=n>0</i>, +)
+
+<i class=f>print</i>(<i class=s>"Lebih dari 5: \(gabung(besar))"</i>)
+<i class=f>print</i>(<i class=s>"Dikali dua: \(gabung(duaKali))"</i>)
+<i class=f>print</i>(<i class=s>"Jumlah: \(jumlah)"</i>)</code></pre></article><article id="dart"><header><a href="/pemrograman/dart/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Dart</b></span></a><h2><a href="/pemrograman/dart/lambda/">Dart</a></h2><small>11 baris</small></header><pre class="kdd"><code><i class=k>void</i> <i class=f>main</i>() {
+  <i class=k>var</i> angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+
+  <i class=k>var</i> besar = angka.<i class=f>where</i>((x) =&gt; x &gt; <i class=n>5</i>);
+  <i class=k>var</i> duaKali = angka.<i class=f>map</i>((x) =&gt; x * <i class=n>2</i>);
+  <i class=k>var</i> jumlah = angka.<i class=f>fold</i>(<i class=n>0</i>, (total, x) =&gt; total + x);
+
+  <i class=f>print</i>(<i class=s>'Lebih dari 5: ${besar.join('</i> <i class=s>')}'</i>);
+  <i class=f>print</i>(<i class=s>'Dikali dua: ${duaKali.join('</i> <i class=s>')}'</i>);
+  <i class=f>print</i>(<i class=s>'Jumlah: $jumlah'</i>);
+}</code></pre></article><article id="ruby"><header><a href="/pemrograman/ruby/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Rb</b></span></a><h2><a href="/pemrograman/ruby/lambda/">Ruby</a></h2><small>8 baris</small></header><pre class="kdd"><code>angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+besar = angka.select { |x| x &gt; <i class=n>5</i> }
+dua_kali = angka.map { |x| x * <i class=n>2</i> }
+
+<i class=t>puts</i> <i class=s>"Lebih dari 5: #{besar.join(' ')}"</i>
+<i class=t>puts</i> <i class=s>"Dikali dua: #{dua_kali.join(' ')}"</i>
+<i class=t>puts</i> <i class=s>"Jumlah: #{angka.sum}"</i></code></pre></article><article id="r"><header><a href="/pemrograman/r/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>R</b></span></a><h2><a href="/pemrograman/r/lambda/">R</a></h2><small>8 baris</small></header><pre class="kdd"><code>angka &lt;- <i class=t>c</i>(<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>)
+
+besar &lt;- angka[angka &gt; <i class=n>5</i>]
+dua_kali &lt;- <i class=f>sapply</i>(angka, \(x) x * <i class=n>2</i>)
+
+<i class=t>cat</i>(<i class=s>"Lebih dari 5:"</i>, besar, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Dikali dua:"</i>, dua_kali, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Jumlah:"</i>, <i class=t>sum</i>(angka), <i class=s>"\n"</i>)</code></pre></article><article id="pascal"><header><a href="/pemrograman/pascal/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Pas</b></span></a><h2><a href="/pemrograman/pascal/lambda/">Pascal</a></h2><small>48 baris</small></header><pre class="kdd"><code><i class=k>program</i> Saring;
+<i class=k>type</i>
+  TCocok = <i class=k>function</i>(x: <i class=t>integer</i>): <i class=t>boolean</i>;
+  TUbah = <i class=k>function</i>(x: <i class=t>integer</i>): <i class=t>integer</i>;
+<i class=k>const</i>
+  angka: <i class=k>array</i>[<i class=n>1</i>..<i class=n>5</i>] <i class=k>of</i> <i class=t>integer</i> = (<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>);
+<i class=k>var</i>
+  i, jumlah: <i class=t>integer</i>;
+
+<i class=k>function</i> <i class=f>lebihLima</i>(x: <i class=t>integer</i>): <i class=t>boolean</i>;
+<i class=k>begin</i>
+  lebihLima := x &gt; <i class=n>5</i>;
+<i class=k>end</i>;
+
+<i class=k>function</i> <i class=f>semua</i>(x: <i class=t>integer</i>): <i class=t>boolean</i>;
+<i class=k>begin</i>
+  semua := x = x;
+<i class=k>end</i>;
+
+<i class=k>function</i> <i class=f>tetap</i>(x: <i class=t>integer</i>): <i class=t>integer</i>;
+<i class=k>begin</i>
+  tetap := x;
+<i class=k>end</i>;
+
+<i class=k>function</i> <i class=f>duaKali</i>(x: <i class=t>integer</i>): <i class=t>integer</i>;
+<i class=k>begin</i>
+  duaKali := x * <i class=n>2</i>;
+<i class=k>end</i>;
+
+<i class=k>procedure</i> <i class=f>tampil</i>(judul: <i class=t>string</i>; cocok: TCocok; ubah: TUbah);
+<i class=k>var</i>
+  j: <i class=t>integer</i>;
+<i class=k>begin</i>
+  <i class=t>write</i>(judul);
+  <i class=k>for</i> j := <i class=n>1</i> <i class=k>to</i> <i class=n>5</i> <i class=k>do</i>
+    <i class=k>if</i> <i class=f>cocok</i>(angka[j]) <i class=k>then</i>
+      <i class=t>write</i>(<i class=s>' '</i>, <i class=f>ubah</i>(angka[j]));
+  <i class=t>writeln</i>;
+<i class=k>end</i>;
+
+<i class=k>begin</i>
+  <i class=f>tampil</i>(<i class=s>'Lebih dari 5:'</i>, @lebihLima, @tetap);
+  <i class=f>tampil</i>(<i class=s>'Dikali dua:'</i>, @semua, @duaKali);
+  jumlah := <i class=n>0</i>;
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> <i class=n>5</i> <i class=k>do</i>
+    jumlah := jumlah + angka[i];
+  <i class=t>writeln</i>(<i class=s>'Jumlah: '</i>, jumlah);
+<i class=k>end</i>.</code></pre></article><article id="lua"><header><a href="/pemrograman/lua/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Lua</b></span></a><h2><a href="/pemrograman/lua/lambda/">Lua</a></h2><small>21 baris</small></header><pre class="kdd"><code><i class=k>local</i> <i class=k>function</i> <i class=f>saring</i>(t, cocok)
+  <i class=k>local</i> hasil = {}
+  <i class=k>for</i> _, x <i class=k>in</i> <i class=t>ipairs</i>(t) <i class=k>do</i>
+    <i class=k>if</i> <i class=f>cocok</i>(x) <i class=k>then</i> <i class=t>table</i>.<i class=f>insert</i>(hasil, x) <i class=k>end</i>
+  <i class=k>end</i>
+  <i class=k>return</i> hasil
+<i class=k>end</i>
+
+<i class=k>local</i> <i class=k>function</i> <i class=f>ubah</i>(t, f)
+  <i class=k>local</i> hasil = {}
+  <i class=k>for</i> i, x <i class=k>in</i> <i class=t>ipairs</i>(t) <i class=k>do</i> hasil[i] = <i class=f>f</i>(x) <i class=k>end</i>
+  <i class=k>return</i> hasil
+<i class=k>end</i>
+
+<i class=k>local</i> angka = { <i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i> }
+<i class=k>local</i> jumlah = <i class=n>0</i>
+<i class=k>for</i> _, x <i class=k>in</i> <i class=t>ipairs</i>(angka) <i class=k>do</i> jumlah = jumlah + x <i class=k>end</i>
+
+<i class=t>print</i>(<i class=s>"Lebih dari 5: "</i> .. <i class=t>table</i>.<i class=f>concat</i>(<i class=f>saring</i>(angka, <i class=k>function</i>(x) <i class=k>return</i> x &gt; <i class=n>5</i> <i class=k>end</i>), <i class=s>" "</i>))
+<i class=t>print</i>(<i class=s>"Dikali dua: "</i> .. <i class=t>table</i>.<i class=f>concat</i>(<i class=f>ubah</i>(angka, <i class=k>function</i>(x) <i class=k>return</i> x * <i class=n>2</i> <i class=k>end</i>), <i class=s>" "</i>))
+<i class=t>print</i>(<i class=s>"Jumlah: "</i> .. jumlah)</code></pre></article><article id="vb"><header><a href="/pemrograman/vb/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>VB</b></span></a><h2><a href="/pemrograman/vb/lambda/">Visual Basic</a></h2><small>15 baris</small></header><pre class="kdd"><code><i class=k>Imports</i> System
+<i class=k>Imports</i> System.Linq
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> angka = {<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>}
+
+        <i class=k>Dim</i> besar = angka.<i class=k>Where</i>(<i class=k>Function</i>(x) x &gt; <i class=n>5</i>)
+        <i class=k>Dim</i> duaKali = angka.<i class=k>Select</i>(<i class=k>Function</i>(x) x * <i class=n>2</i>)
+
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Lebih dari 5: {String.Join("</i> <i class=s>", besar)}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Dikali dua: {String.Join("</i> <i class=s>", duaKali)}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Jumlah: {angka.Sum()}"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></article><article id="basic"><header><a href="/pemrograman/basic/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Bas</b></span></a><h2><a href="/pemrograman/basic/lambda/">BASIC</a></h2><small>18 baris</small></header><pre class="kdd"><code><i class=k>PRINT</i> <i class=s>"Lebih dari 5:"</i>;
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>5</i>
+    <i class=k>READ</i> x
+    <i class=k>IF</i> x &gt; <i class=n>5</i> <i class=k>THEN</i> <i class=k>PRINT</i> <i class=t>STR$</i>(x);
+<i class=k>NEXT</i> i
+<i class=k>PRINT</i>
+
+<i class=k>RESTORE</i>
+<i class=k>PRINT</i> <i class=s>"Dikali dua:"</i>;
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>5</i>
+    <i class=k>READ</i> x
+    <i class=k>PRINT</i> <i class=t>STR$</i>(x * <i class=n>2</i>);
+    jumlah = jumlah + x
+<i class=k>NEXT</i> i
+<i class=k>PRINT</i>
+
+<i class=k>PRINT</i> <i class=s>"Jumlah:"</i>; jumlah
+<i class=k>DATA</i> <i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i></code></pre></article><article id="haskell"><header><a href="/pemrograman/haskell/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Hs</b></span></a><h2><a href="/pemrograman/haskell/lambda/">Haskell</a></h2><small>9 baris</small></header><pre class="kdd"><code><i class=f>gabung</i> :: [<i class=t>Int</i>] -&gt; <i class=t>String</i>
+<i class=f>gabung</i> = unwords . map show
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+  putStrLn (<i class=s>"Lebih dari 5: "</i> ++ gabung (filter (&gt; <i class=n>5</i>) angka))
+  putStrLn (<i class=s>"Dikali dua: "</i> ++ gabung (map (* <i class=n>2</i>) angka))
+  putStrLn (<i class=s>"Jumlah: "</i> ++ show (sum angka))</code></pre></article><article id="scala"><header><a href="/pemrograman/scala/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Sc</b></span></a><h2><a href="/pemrograman/scala/lambda/">Scala</a></h2><small>9 baris</small></header><pre class="kdd"><code><i class=d>@main</i> <i class=k>def</i> <i class=f>utama</i>(): <i class=t>Unit</i> =
+  <i class=k>val</i> angka = <i class=t>List</i>(<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>)
+
+  <i class=k>val</i> besar = angka.<i class=f>filter</i>(_ &gt; <i class=n>5</i>)
+  <i class=k>val</i> duaKali = angka.<i class=f>map</i>(_ * <i class=n>2</i>)
+
+  <i class=t>println</i>(<i class=s>s"Lebih dari 5: ${besar.mkString("</i> <i class=s>")}"</i>)
+  <i class=t>println</i>(<i class=s>s"Dikali dua: ${duaKali.mkString("</i> <i class=s>")}"</i>)
+  <i class=t>println</i>(<i class=s>s"Jumlah: ${angka.sum}"</i>)</code></pre></article><article id="julia"><header><a href="/pemrograman/julia/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>Jl</b></span></a><h2><a href="/pemrograman/julia/lambda/">Julia</a></h2><small>8 baris</small></header><pre class="kdd"><code>angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+besar = <i class=t>filter</i>(x -&gt; x &gt; <i class=n>5</i>, angka)
+dua_kali = angka .* <i class=n>2</i>
+
+<i class=t>println</i>(<i class=s>"Lebih dari 5: "</i>, <i class=f>join</i>(besar, <i class=s>" "</i>))
+<i class=t>println</i>(<i class=s>"Dikali dua: "</i>, <i class=f>join</i>(dua_kali, <i class=s>" "</i>))
+<i class=t>println</i>(<i class=s>"Jumlah: "</i>, <i class=t>sum</i>(angka))</code></pre></article><article id="perl"><header><a href="/pemrograman/perl/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Perl</b></span></a><h2><a href="/pemrograman/perl/lambda/">Perl</a></h2><small>12 baris</small></header><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+<i class=k>use</i> List::Util <i class=s>qw(sum)</i>;
+
+<i class=k>my</i> <i class=v>@angka</i> = (<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>);
+
+<i class=k>my</i> <i class=v>@besar</i> = <i class=t>grep</i> { <i class=v>$_</i> &gt; <i class=n>5</i> } <i class=v>@angka</i>;
+<i class=k>my</i> <i class=v>@dua_kali</i> = <i class=t>map</i> { <i class=v>$_</i> * <i class=n>2</i> } <i class=v>@angka</i>;
+
+<i class=t>print</i> <i class=s>"Lebih dari 5: @besar\n"</i>;
+<i class=t>print</i> <i class=s>"Dikali dua: @dua_kali\n"</i>;
+<i class=t>print</i> <i class=s>"Jumlah: "</i>, <i class=f>sum</i>(<i class=v>@angka</i>), <i class=s>"\n"</i>;</code></pre></article><article id="fortran"><header><a href="/pemrograman/fortran/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>For</b></span></a><h2><a href="/pemrograman/fortran/lambda/">Fortran</a></h2><small>7 baris</small></header><pre class="kdd"><code><i class=k>program</i> olah_angka
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: <i class=f>angka</i>(<i class=n>5</i>) = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+  <i class=k>print</i> <i class=s>'(a, *(1x, i0))'</i>, <i class=s>"Lebih dari 5:"</i>, <i class=f>pack</i>(angka, angka &gt; <i class=n>5</i>)
+  <i class=k>print</i> <i class=s>'(a, *(1x, i0))'</i>, <i class=s>"Dikali dua:"</i>, angka * <i class=n>2</i>
+  <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Jumlah: "</i>, <i class=t>sum</i>(angka)
+<i class=k>end</i> <i class=k>program</i> olah_angka</code></pre></article><article id="prolog"><header><a href="/pemrograman/prolog/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Pl</b></span></a><h2><a href="/pemrograman/prolog/lambda/">Prolog</a></h2><small>14 baris</small></header><pre class="kdd"><code><i class=k>:-</i> <i class=t>initialization</i>(main).
+
+<i class=f>tampil</i>(<i class=v>Judul</i>, <i class=v>Daftar</i>) <i class=k>:-</i>
+    <i class=f>atomic_list_concat</i>(<i class=v>Daftar</i>, <i class=s>' '</i>, <i class=v>Teks</i>),
+    <i class=t>format</i>(<i class=s>"~w ~w~n"</i>, [<i class=v>Judul</i>, <i class=v>Teks</i>]).
+
+main <i class=k>:-</i>
+    <i class=v>Angka</i> = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>],
+    <i class=t>include</i>([<i class=v>X</i>]&gt;&gt;(<i class=v>X</i> &gt; <i class=n>5</i>), <i class=v>Angka</i>, <i class=v>Besar</i>),
+    <i class=f>tampil</i>(<i class=s>"Lebih dari 5:"</i>, <i class=v>Besar</i>),
+    <i class=t>maplist</i>([<i class=v>X</i>, <i class=v>Y</i>]&gt;&gt;(<i class=v>Y</i> <i class=k>is</i> <i class=v>X</i> * <i class=n>2</i>), <i class=v>Angka</i>, <i class=v>Dua</i>),
+    <i class=f>tampil</i>(<i class=s>"Dikali dua:"</i>, <i class=v>Dua</i>),
+    <i class=t>sum_list</i>(<i class=v>Angka</i>, <i class=v>Jumlah</i>),
+    <i class=t>format</i>(<i class=s>"Jumlah: ~w~n"</i>, [<i class=v>Jumlah</i>]).</code></pre></article><article id="fsharp"><header><a href="/pemrograman/fsharp/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>F#</b></span></a><h2><a href="/pemrograman/fsharp/lambda/">F#</a></h2><small>9 baris</small></header><pre class="kdd"><code><i class=k>let</i> gabung data = data |&gt; <i class=t>List</i>.map <i class=t>string</i> |&gt; <i class=t>String</i>.concat <i class=s>" "</i>
+
+<i class=k>let</i> angka = [ <i class=n>3</i>; <i class=n>8</i>; <i class=n>5</i>; <i class=n>12</i>; <i class=n>7</i> ]
+<i class=k>let</i> besar = angka |&gt; <i class=t>List</i>.<i class=f>filter</i> (<i class=k>fun</i> x -&gt; x &gt; <i class=n>5</i>) |&gt; gabung
+<i class=k>let</i> duaKali = angka |&gt; <i class=t>List</i>.<i class=f>map</i> (<i class=k>fun</i> x -&gt; x * <i class=n>2</i>) |&gt; gabung
+
+<i class=t>printfn</i> <i class=s>$"Lebih dari 5: {besar}"</i>
+<i class=t>printfn</i> <i class=s>$"Dikali dua: {duaKali}"</i>
+<i class=t>printfn</i> <i class=s>$"Jumlah: {List.sum angka}"</i></code></pre></article><article id="lisp"><header><a href="/pemrograman/lisp/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Lisp</b></span></a><h2><a href="/pemrograman/lisp/lambda/">Common Lisp</a></h2><small>4 baris</small></header><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>angka</i> '(<i class=n>3</i> <i class=n>8</i> <i class=n>5</i> <i class=n>12</i> <i class=n>7</i>)))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Lebih dari 5:~{ ~a~}~%"</i> (<i class=f>remove-if-not</i> (<i class=k>lambda</i> (<i class=f>x</i>) (<i class=f>&gt;</i> x <i class=n>5</i>)) angka))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Dikali dua:~{ ~a~}~%"</i> (<i class=f>mapcar</i> (<i class=k>lambda</i> (<i class=f>x</i>) (<i class=f>*</i> x <i class=n>2</i>)) angka))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Jumlah: ~a~%"</i> (<i class=f>reduce</i> #'+ angka)))</code></pre></article><article id="clojure"><header><a href="/pemrograman/clojure/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Clj</b></span></a><h2><a href="/pemrograman/clojure/lambda/">Clojure</a></h2><small>7 baris</small></header><pre class="kdd"><code>(<i class=k>ns</i> contoh (<i class=k>:gen-class</i>))
+
+(<i class=k>defn</i> -main [&amp; _]
+  (<i class=k>let</i> [angka [<i class=n>3</i> <i class=n>8</i> <i class=n>5</i> <i class=n>12</i> <i class=n>7</i>]]
+    (<i class=f>apply</i> println <i class=s>"Lebih dari 5:"</i> (<i class=f>filter</i> #(<i class=f>&gt;</i> % <i class=n>5</i>) angka))
+    (<i class=f>apply</i> println <i class=s>"Dikali dua:"</i> (<i class=f>map</i> #(<i class=f>*</i> % <i class=n>2</i>) angka))
+    (<i class=f>println</i> <i class=s>"Jumlah:"</i> (<i class=f>reduce</i> + angka))))</code></pre></article><article id="scheme"><header><a href="/pemrograman/scheme/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Scm</b></span></a><h2><a href="/pemrograman/scheme/lambda/">Scheme</a></h2><small>10 baris</small></header><pre class="kdd"><code>(<i class=k>define</i> angka '(<i class=n>3</i> <i class=n>8</i> <i class=n>5</i> <i class=n>12</i> <i class=n>7</i>))
+
+(<i class=k>define</i> (<i class=f>tampil</i> judul daftar)
+  (<i class=f>display</i> judul)
+  (<i class=f>for-each</i> (<i class=k>lambda</i> (<i class=f>x</i>) (<i class=f>display</i> <i class=s>" "</i>) (<i class=f>display</i> x)) daftar)
+  (<i class=f>newline</i>))
+
+(<i class=f>tampil</i> <i class=s>"Lebih dari 5:"</i> (<i class=f>filter</i> (<i class=k>lambda</i> (<i class=f>x</i>) (<i class=f>&gt;</i> x <i class=n>5</i>)) angka))
+(<i class=f>tampil</i> <i class=s>"Dikali dua:"</i> (<i class=f>map</i> (<i class=k>lambda</i> (<i class=f>x</i>) (<i class=f>*</i> x <i class=n>2</i>)) angka))
+(<i class=f>tampil</i> <i class=s>"Jumlah:"</i> (<i class=f>list</i> (<i class=f>apply</i> + angka)))</code></pre></article><article id="ocaml"><header><a href="/pemrograman/ocaml/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>ML</b></span></a><h2><a href="/pemrograman/ocaml/lambda/">OCaml</a></h2><small>7 baris</small></header><pre class="kdd"><code><i class=k>let</i> gabung data = data |&gt; <i class=t>List</i>.map string_of_int |&gt; <i class=t>String</i>.concat <i class=s>" "</i>
+
+<i class=k>let</i> () =
+  <i class=k>let</i> angka = [ <i class=n>3</i>; <i class=n>8</i>; <i class=n>5</i>; <i class=n>12</i>; <i class=n>7</i> ] <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Lebih dari 5: %s\n"</i> (gabung (<i class=t>List</i>.filter (<i class=k>fun</i> x -&gt; x &gt; <i class=n>5</i>) angka));
+  <i class=t>Printf</i>.printf <i class=s>"Dikali dua: %s\n"</i> (gabung (<i class=t>List</i>.map (<i class=k>fun</i> x -&gt; x * <i class=n>2</i>) angka));
+  <i class=t>Printf</i>.printf <i class=s>"Jumlah: %d\n"</i> (<i class=t>List</i>.fold_left ( + ) <i class=n>0</i> angka)</code></pre></article><article id="d"><header><a href="/pemrograman/d/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>D</b></span></a><h2><a href="/pemrograman/d/lambda/">D</a></h2><small>9 baris</small></header><pre class="kdd"><code><i class=k>import</i> std.stdio, std.algorithm;
+
+<i class=k>void</i> <i class=f>main</i>() {
+    <i class=t>int</i>[] angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+
+    <i class=t>writefln</i>(<i class=s>"Lebih dari 5: %(%s %)"</i>, angka.<i class=f>filter!</i>(x =&gt; x &gt; <i class=n>5</i>));
+    <i class=t>writefln</i>(<i class=s>"Dikali dua: %(%s %)"</i>, angka.<i class=f>map!</i>(x =&gt; x * <i class=n>2</i>));
+    <i class=t>writeln</i>(<i class=s>"Jumlah: "</i>, angka.sum);
+}</code></pre></article><article id="nim"><header><a href="/pemrograman/nim/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Nim</b></span></a><h2><a href="/pemrograman/nim/lambda/">Nim</a></h2><small>7 baris</small></header><pre class="kdd"><code><i class=k>import</i> std/[sequtils, strutils, math]
+
+<i class=k>let</i> angka = @[<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+<i class=t>echo</i> <i class=s>"Lebih dari 5: "</i>, angka.<i class=f>filterIt</i>(it &gt; <i class=n>5</i>).<i class=f>join</i>(<i class=s>" "</i>)
+<i class=t>echo</i> <i class=s>"Dikali dua: "</i>, angka.<i class=f>mapIt</i>(it * <i class=n>2</i>).<i class=f>join</i>(<i class=s>" "</i>)
+<i class=t>echo</i> <i class=s>"Jumlah: "</i>, angka.sum</code></pre></article><article id="crystal"><header><a href="/pemrograman/crystal/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Cr</b></span></a><h2><a href="/pemrograman/crystal/lambda/">Crystal</a></h2><small>8 baris</small></header><pre class="kdd"><code>angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+besar = angka.<i class=k>select</i> { |x| x &gt; <i class=n>5</i> }
+dua_kali = angka.map { |x| x * <i class=n>2</i> }
+
+<i class=t>puts</i> <i class=s>"Lebih dari 5: #{besar.join("</i> <i class=s>")}"</i>
+<i class=t>puts</i> <i class=s>"Dikali dua: #{dua_kali.join("</i> <i class=s>")}"</i>
+<i class=t>puts</i> <i class=s>"Jumlah: #{angka.sum}"</i></code></pre></article><article id="groovy"><header><a href="/pemrograman/groovy/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Gvy</b></span></a><h2><a href="/pemrograman/groovy/lambda/">Groovy</a></h2><small>5 baris</small></header><pre class="kdd"><code><i class=k>def</i> angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+<i class=t>println</i> <i class=s>"Lebih dari 5: ${angka.findAll { it &gt; 5 }.join(' ')}"</i>
+<i class=t>println</i> <i class=s>"Dikali dua: ${angka.collect { it * 2 }.join(' ')}"</i>
+<i class=t>println</i> <i class=s>"Jumlah: ${angka.sum()}"</i></code></pre></article><article id="vala"><header><a href="/pemrograman/vala/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Vala</b></span></a><h2><a href="/pemrograman/vala/lambda/">Vala</a></h2><small>30 baris</small></header><pre class="kdd"><code><i class=k>delegate</i> <i class=t>bool</i> <i class=f>Syarat</i>(<i class=t>int</i> x);
+<i class=k>delegate</i> <i class=t>int</i> <i class=f>Pengubah</i>(<i class=t>int</i> x);
+
+<i class=t>int</i>[] <i class=f>saring</i>(<i class=t>int</i>[] data, Syarat cocok) {
+    <i class=t>int</i>[] hasil = {};
+    <i class=k>foreach</i> (<i class=t>int</i> x <i class=k>in</i> data) <i class=k>if</i> (<i class=f>cocok</i>(x)) hasil += x;
+    <i class=k>return</i> hasil;
+}
+
+<i class=t>int</i>[] <i class=f>ubah_semua</i>(<i class=t>int</i>[] data, Pengubah f) {
+    <i class=t>int</i>[] hasil = {};
+    <i class=k>foreach</i> (<i class=t>int</i> x <i class=k>in</i> data) hasil += <i class=f>f</i>(x);
+    <i class=k>return</i> hasil;
+}
+
+<i class=k>void</i> <i class=f>tampil</i>(<i class=t>string</i> judul, <i class=t>int</i>[] data) {
+    <i class=t>print</i>(judul);
+    <i class=k>foreach</i> (<i class=t>int</i> x <i class=k>in</i> data) <i class=t>print</i>(<i class=s>@" $x"</i>);
+    <i class=t>print</i>(<i class=s>"\n"</i>);
+}
+
+<i class=k>void</i> <i class=f>main</i>() {
+    <i class=t>int</i>[] angka = { <i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i> };
+    <i class=f>tampil</i>(<i class=s>"Lebih dari 5:"</i>, <i class=f>saring</i>(angka, x =&gt; x &gt; <i class=n>5</i>));
+    <i class=f>tampil</i>(<i class=s>"Dikali dua:"</i>, <i class=f>ubah_semua</i>(angka, x =&gt; x * <i class=n>2</i>));
+
+    <i class=t>int</i> jumlah = <i class=n>0</i>;
+    <i class=k>foreach</i> (<i class=t>int</i> x <i class=k>in</i> angka) jumlah += x;
+    <i class=t>print</i>(<i class=s>@"Jumlah: $jumlah\n"</i>);
+}</code></pre></article><article id="raku"><header><a href="/pemrograman/raku/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Raku</b></span></a><h2><a href="/pemrograman/raku/lambda/">Raku</a></h2><small>5 baris</small></header><pre class="kdd"><code><i class=k>my</i> <i class=v>@angka</i> = <i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>;
+
+<i class=k>say</i> <i class=s>"Lebih dari 5: {@angka.grep(* &gt; 5)}"</i>;
+<i class=k>say</i> <i class=s>"Dikali dua: {@angka.map(* * 2)}"</i>;
+<i class=k>say</i> <i class=s>"Jumlah: {@angka.sum}"</i>;</code></pre></article></div>
+<section class="lain"><h2>Topik lain</h2><ul><li><a href="/pemrograman/banding/halo-dunia/">Halo, dunia!</a></li><li><a href="/pemrograman/banding/variabel/">Variabel dan tipe data</a></li><li><a href="/pemrograman/banding/operasi-hitung/">Operasi hitung</a></li><li><a href="/pemrograman/banding/string/">Mengolah teks</a></li><li><a href="/pemrograman/banding/input/">Membaca masukan</a></li><li><a href="/pemrograman/banding/percabangan-if/">Percabangan if</a></li><li><a href="/pemrograman/banding/switch-case/">Memilih dari banyak kemungkinan</a></li><li><a href="/pemrograman/banding/perulangan-for/">Perulangan for</a></li><li><a href="/pemrograman/banding/perulangan-while/">Perulangan while</a></li><li><a href="/pemrograman/banding/fungsi/">Fungsi</a></li><li><a href="/pemrograman/banding/array/">Daftar nilai</a></li><li><a href="/pemrograman/banding/map/">Pasangan kunci dan nilai</a></li><li><a href="/pemrograman/banding/objek/">Objek dan struct</a></li><li><a href="/pemrograman/banding/menangani-kesalahan/">Menangani kesalahan</a></li><li><a href="/pemrograman/banding/lambda/" aria-current=page>Fungsi sebagai nilai</a></li><li><a href="/pemrograman/banding/proyek-struk/">Proyek: struk warung</a></li></ul></section>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

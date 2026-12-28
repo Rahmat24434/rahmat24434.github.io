@@ -1,0 +1,57 @@
+{
+"x-halo": {
+"h": "a1230536ad729f70d077ee052b8ef9a8f6c5a7da",
+"ok": true,
+"keluar": "Halo, dunia!"
+},
+"x-register": {
+"h": "42acb8107ffb4d5ea74f17649971434d65f87d6d",
+"ok": true,
+"keluar": "[kode keluar 40]"
+},
+"x-bagi": {
+"h": "f728ed5367ee112d5e2f491d4dbe23972388e53d",
+"ok": true,
+"keluar": "[kode keluar 10]"
+},
+"x-memori": {
+"h": "82806623d99178e221459a00b3cdfc959145d5e3",
+"ok": true,
+"keluar": "[kode keluar 8]"
+},
+"x-lompat": {
+"h": "69699b0afb67ba42b593600a81f9cb09a90e1897",
+"ok": true,
+"keluar": "Lulus"
+},
+"x-ulang": {
+"h": "b361dc2363eee5b0bd35927d000a941abdff94cd",
+"ok": true,
+"keluar": "*****"
+},
+"x-angka": {
+"h": "1bf33b89ff4c5f8021ce89becb2bdb4801a6a38c",
+"ok": true,
+"keluar": "725"
+},
+"x-larik": {
+"h": "125229c660cfa937db97bdcfaea9ba42f7ea9ec1",
+"ok": true,
+"keluar": "[kode keluar 35]"
+},
+"x-fungsi": {
+"h": "cfaec2ceabeb1de37c856d588abf311251ab8f73",
+"ok": true,
+"keluar": "[kode keluar 39]"
+},
+"x-masukan": {
+"h": "b4d2514e609457ba063e5c4b6547969009f504f2",
+"ok": true,
+"keluar": "Halo, Rina"
+},
+"x-proyek": {
+"h": "00150ac8b11504e9c06f0bbf4573aab17818edc2",
+"ok": true,
+"keluar": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35"
+}
+}

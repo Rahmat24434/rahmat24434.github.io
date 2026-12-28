@@ -1,0 +1,227 @@
+{
+"python": [
+"Python",
+"Mudah dibaca, cocok untuk bahasa pertama, data, dan kecerdasan buatan.",
+"py py jupyter"
+],
+"javascript": [
+"JavaScript",
+"Bahasa yang dipahami semua browser, dari tombol sampai aplikasi web.",
+"js js node"
+],
+"java": [
+"Java",
+"Rapi, ketat, dan jadi andalan sistem besar di bank serta perusahaan.",
+"java netbeans eclipse"
+],
+"c": [
+"C",
+"Dekat dengan mesin, cepat, dan jadi leluhur banyak bahasa lain.",
+"c"
+],
+"cpp": [
+"C++",
+"Secepat C dengan perkakas lebih lengkap, andalan game dan olimpiade.",
+"c++ cplusplus c plus plus dev cpp codeblocks"
+],
+"csharp": [
+"C#",
+"Bahasa utama Unity dan aplikasi Windows, rapi dan lengkap.",
+"c# c sharp unity dotnet"
+],
+"php": [
+"PHP",
+"Bahasa server web yang ada di hampir semua hosting Indonesia.",
+"php laravel codeigniter xampp"
+],
+"html": [
+"HTML",
+"Kerangka setiap halaman web yang pernah kamu buka.",
+"html website"
+],
+"css": [
+"CSS",
+"Mengatur warna, ukuran, dan susunan halaman web.",
+"css style tampilan website"
+],
+"sql": [
+"SQL",
+"Bahasa untuk bertanya kepada basis data.",
+"sql mysql sqlite postgresql database basis data"
+],
+"kotlin": [
+"Kotlin",
+"Bahasa utama aplikasi Android, ringkas dan menjaga dari nilai kosong.",
+"kt android"
+],
+"go": [
+"Go",
+"Sederhana, cepat dikompilasi, dan kuat untuk server.",
+"go golang"
+],
+"typescript": [
+"TypeScript",
+"JavaScript yang memeriksa tipe datamu sebelum programnya dijalankan.",
+"ts ts"
+],
+"rust": [
+"Rust",
+"Secepat C++ tanpa kesalahan memori, dengan kompilator yang cerewet.",
+"rs"
+],
+"swift": [
+"Swift",
+"Bahasa Apple untuk membuat aplikasi iPhone, iPad, dan Mac.",
+"swift ios iphone"
+],
+"dart": [
+"Dart",
+"Bahasa di balik Flutter, satu kode untuk Android, iPhone, dan web.",
+"dart flutter"
+],
+"ruby": [
+"Ruby",
+"Kodenya terbaca seperti kalimat, terkenal lewat Ruby on Rails.",
+"rb"
+],
+"r": [
+"R",
+"Dibuat untuk statistik, akrab dengan skripsi dan penelitian.",
+"r statistik rstudio"
+],
+"pascal": [
+"Pascal",
+"Dirancang untuk mengajar, masih dipakai di sekolah dan olimpiade.",
+"pas delphi turbo free pascal lazarus"
+],
+"lua": [
+"Lua",
+"Kecil dan sederhana, sering ditanam di dalam game.",
+"lua roblox luau"
+],
+"bash": [
+"Bash",
+"Bahasa terminal Linux, untuk merangkai perintah jadi otomatis.",
+"sh shell linux terminal"
+],
+"vb": [
+"Visual Basic",
+"Kata-katanya lengkap, dikenal lewat aplikasi Windows dan makro Excel.",
+"vb visual basic net vb6 vba"
+],
+"basic": [
+"BASIC",
+"Dibuat supaya mahasiswa bukan jurusan komputer bisa memprogram.",
+"bas qbasic gwbasic"
+],
+"assembly": [
+"Assembly",
+"Bicara langsung dengan prosesor, satu perintah demi satu.",
+"asm asm nasm rakitan"
+],
+"haskell": [
+"Haskell",
+"Fungsional murni, melatih cara berpikir yang benar-benar berbeda.",
+"hs"
+],
+"scala": [
+"Scala",
+"Menggabungkan gaya objek dan fungsional di atas mesin Java.",
+"sc"
+],
+"julia": [
+"Julia",
+"Semudah Python untuk ditulis, secepat C untuk hitungan ilmiah.",
+"jl"
+],
+"perl": [
+"Perl",
+"Jagoan mengolah teks dan log, lama jadi andalan admin server.",
+"perl"
+],
+"fortran": [
+"Fortran",
+"Bahasa tingkat tinggi tertua yang masih dipakai, jago hitungan ilmiah.",
+"for"
+],
+"cobol": [
+"COBOL",
+"Bahasa bisnis sejak 1959, masih mengurus transaksi bank.",
+"cob"
+],
+"prolog": [
+"Prolog",
+"Tulis fakta dan aturannya, komputer yang mencari jawabannya.",
+"pl"
+],
+"glsl": [
+"GLSL",
+"Menggambar dengan rumus, langsung di kartu grafis.",
+"glsl shader webgl"
+],
+"fsharp": [
+"F#",
+"Bahasa fungsional di dunia .NET, ringkas dan aman untuk data.",
+"f# f sharp"
+],
+"lisp": [
+"Common Lisp",
+"Keluarga bahasa tertua kedua, kodenya sendiri adalah data.",
+"lisp"
+],
+"clojure": [
+"Clojure",
+"Lisp masa kini di atas mesin Java, datanya tidak pernah berubah.",
+"clj"
+],
+"scheme": [
+"Scheme",
+"Lisp versi paling ringkas, dibuat untuk mengajarkan cara berpikir.",
+"scm"
+],
+"ocaml": [
+"OCaml",
+"Fungsional yang praktis, cepat, dan tipenya hampir tak terasa.",
+"ml"
+],
+"ada": [
+"Ada",
+"Ketat dan teliti, dipercaya untuk pesawat dan kereta.",
+"ada"
+],
+"d": [
+"D",
+"Rasa C++ yang dirapikan, cepat dan lebih nyaman.",
+"d"
+],
+"nim": [
+"Nim",
+"Ditulis seperti Python, hasilnya program cepat seperti C.",
+"nim"
+],
+"crystal": [
+"Crystal",
+"Seindah Ruby, tetapi dikompilasi menjadi program yang cepat.",
+"cr"
+],
+"zig": [
+"Zig",
+"Penerus semangat C, tanpa jebakan tersembunyi.",
+"zig"
+],
+"groovy": [
+"Groovy",
+"Java yang dipersingkat, sering ditemui di Gradle dan Jenkins.",
+"gvy"
+],
+"vala": [
+"Vala",
+"Rasanya seperti C#, hasilnya program C untuk desktop Linux.",
+"vala"
+],
+"raku": [
+"Raku",
+"Saudara muda Perl yang dirancang ulang dari nol.",
+"raku"
+]
+}

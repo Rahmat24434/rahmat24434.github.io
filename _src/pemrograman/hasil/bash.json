@@ -1,0 +1,82 @@
+{
+"halo": {
+"h": "deabea35ce4a29f73195539ca8bdeba15b02da59",
+"ok": true,
+"keluar": "Halo, dunia!\nIni program Bash pertamaku."
+},
+"variabel": {
+"h": "0bba3f3542d95432c44be0c4d1bec156c0c55ffc",
+"ok": true,
+"keluar": "Nama: Budi\nUmur: 15\nTinggi: 162.5\nPelajar: true"
+},
+"hitung": {
+"h": "7dd2e21368a81b04522945374b82393b722e11a4",
+"ok": true,
+"keluar": "17 + 5 = 22\n17 - 5 = 12\n17 x 5 = 85\n17 : 5 = 3 sisa 2\nPecahan: 3.4"
+},
+"teks": {
+"h": "9d55ea3dc89f6efd495b09a6911109e36a1424a9",
+"ok": true,
+"keluar": "Halo, Siti Aminah!\nPanjang: 11\nSITI AMINAH\nSiti"
+},
+"masukan": {
+"h": "071afec6559c131e0795bf8c9cc9bb590cc31c02",
+"ok": true,
+"keluar": "Halo, Rina!\nTahun 2027 umurmu 17."
+},
+"jika": {
+"h": "a133db300182b6248fe485ed49f605d91d5c59f7",
+"ok": true,
+"keluar": "Lulus\nPredikat B"
+},
+"pilihan": {
+"h": "d1faae3fbda18c7d3d189dce531102f1fb9b0905",
+"ok": true,
+"keluar": "Hari ke-3: Rabu\nMasuk sekolah"
+},
+"ulang": {
+"h": "d382f795041395fa69654df089b30e1383b72697",
+"ok": true,
+"keluar": "1 2 3 4 5\n10 8 6 4 2\n*\n**\n***"
+},
+"selama": {
+"h": "a30c17291f90712470f1936c56af4462daa403cf",
+"ok": true,
+"keluar": "Minggu 1: 15000\nMinggu 2: 20000\nMinggu 3: 25000\nCukup setelah 3 minggu"
+},
+"fungsi": {
+"h": "8429e019a2428d5c619cf2cd5976203bea42095f",
+"ok": true,
+"keluar": "Halo, Andi!\nHalo, Dewi!\nLuas: 24"
+},
+"daftar": {
+"h": "8f1e1f2afa5c9d8207fe560c41566f0146543735",
+"ok": true,
+"keluar": "Banyak buah: 4\nBuah pertama: apel\n1. apel\n2. jeruk\n3. mangga\n4. langsat"
+},
+"pasangan": {
+"h": "2fe1fea48731c6c77b9543c858f12774487e6ee3",
+"ok": true,
+"keluar": "Stok gula: 5\nTelur ada? tidak\nberas: 12\ngula: 5\nkopi: 30"
+},
+"galat": {
+"h": "dfadde72bbea8a1942c5a1314be78f3f58cb0c5f",
+"ok": true,
+"keluar": "Hasil: 120\n\"12a\" bukan bilangan\nProgram tetap berjalan"
+},
+"proyek": {
+"h": "372d48e5827decee86ec2ebe197eee640d09d145",
+"ok": true,
+"keluar": "WARUNG BU SARI\n------------------------------\nBeras      2 x 15000     30000\nGula       1 x 17500     17500\nTelur     10 x  2500     25000\n------------------------------\nTotal                    72500\nDiskon 10%                7250\nBayar                    65250"
+},
+"x-pipa": {
+"h": "a2a84c53c223581d09afb6c0bf65333f2004887c",
+"ok": true,
+"keluar": "Banyak gagal: 4\nGagal per alamat:\n10.0.0.9 3\n10.0.0.5 1"
+},
+"x-berkas": {
+"h": "68834ab0df6737b3aef8283ecb457ae0d6b742d6",
+"ok": true,
+"keluar": "2027-laporan1.md\n2027-laporan2.md\nNama lama sudah tidak ada"
+}
+}

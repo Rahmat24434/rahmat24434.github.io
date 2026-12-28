@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ekspresi reguler dengan Perl: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Ekspresi reguler dengan Perl: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/perl/ekspresi-reguler/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/perl/ekspresi-reguler/">
+<meta property="og:title" content="Ekspresi reguler dengan Perl: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Ekspresi reguler dengan Perl: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Ekspresi reguler dengan Perl","description":"Mencari pola di dalam teks","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Ekspresi reguler","url":"https://urusanku.id/pemrograman/perl/ekspresi-reguler/","isPartOf":{"@type":"Course","name":"Belajar Perl","url":"https://urusanku.id/pemrograman/perl/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Perl","item":"https://urusanku.id/pemrograman/perl/"},{"@type":"ListItem","position":3,"name":"Ekspresi reguler","item":"https://urusanku.id/pemrograman/perl/ekspresi-reguler/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/perl/">Perl</a> / Ekspresi reguler</nav>
+<header class="kpl1"><h1>Ekspresi reguler dengan Perl</h1><p>Mencari pola di dalam teks</p></header>
+<section class="dua"><div class="kiri"><p><code>=~ /pola/</code> memeriksa apakah teks cocok dengan pola. <code>\d+</code> berarti satu angka atau lebih, <code>\w+</code> huruf dan angka, <code>\s</code> spasi. Bagian yang dikurung bisa diambil lagi lewat <code>$1</code>, <code>$2</code>, dan seterusnya.</p><p><code>s/lama/baru/g</code> mengganti semua yang cocok.</p></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><div class="in"><pre><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$log</i> = <i class=s>"2027-01-15 08:30 ERROR basis data penuh"</i>;
+
+<i class=k>if</i> (<i class=v>$log</i> =~ <i class=s>/^(\d+)-(\d+)-(\d+) .* (ERROR|INFO) (.+)$/</i>) {
+    <i class=t>print</i> <i class=s>"Tanggal $3 bulan $2 tahun $1\n"</i>;
+    <i class=t>print</i> <i class=s>"$4: $5\n"</i>;
+}
+
+<i class=k>my</i> <i class=v>$teks</i> = <i class=s>"HP saya 0812-3456-7890"</i>;
+(<i class=k>my</i> <i class=v>$aman</i> = <i class=v>$teks</i>) =~ s/\d/<i class=k>x</i>/g;
+<i class=t>print</i> <i class=s>"$aman\n"</i>;
+
+<i class=k>my</i> <i class=v>@angka</i> = <i class=v>$teks</i> =~ <i class=s>/(\d+)/g</i>;
+<i class=t>print</i> <i class=t>scalar</i>(<i class=v>@angka</i>), <i class=s>" kelompok angka\n"</i>;
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs"><p>Hasil</p><pre>Tanggal 15 bulan 01 tahun 2027
+ERROR: basis data penuh
+HP saya xxxx-xxxx-xxxx
+3 kelompok angka</pre></div></div><p class="ks">Kode Perl dikompilasi di Compiler Explorer atau Wandbox, layanan umum yang gratis. Jangan menulis kata sandi atau data pribadi di dalam kode.</p></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Baca satu kalimat. Tampilkan jumlah semua bilangan yang ada di dalamnya. Untuk <code>beli 3 apel dan 12 jeruk</code>, hasilnya <code>15</code>.</p><div class="cth"><div class="dg"><div><b>Kalau masukannya</b><pre>beli 3 apel dan 12 jeruk</pre></div><div><b>Hasilnya</b><pre>15</pre></div></div></div><details class="pt"><summary>Petunjuk</summary><div><p><code>my @a = $teks =~ /(\d+)/g;</code> mengumpulkan semua bilangannya.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4</pre><div class="in"><pre><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=c># Baca satu baris: chomp(my $teks = &lt;STDIN&gt;);</i>
+</code></pre></div></div></div><div class="msk"><label for="ms-l">Masukan program</label><textarea id="ms-l" spellcheck="false">beli 3 apel dan 12 jeruk</textarea><small>Dipakai tombol Jalankan. Tombol Periksa memakai masukannya sendiri.</small></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/perl/proyek-struk/"><span>Sebelumnya</span><b>Proyek: struk warung</b></a><a href="/pemrograman/perl/"><span>Tamat</span><b>Semua pelajaran Perl</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"perl","n":"Perl","s":"ekspresi-reguler","j":"Ekspresi reguler","t":"x-regex","contoh":{"label":"Kode contoh","keluar":1},"latihan":{"jawab":"use strict;\nuse warnings;\n\nmy $teks = <STDIN>;\nmy $jumlah = 0;\n$jumlah += $_ for $teks =~ /(\\d+)/g;\nprint \"$jumlah\\n\";","label":"Kode jawaban","kunci":"perl/ekspresi-reguler","kasus":[["beli 3 apel dan 12 jeruk","15"],["tidak ada angka","0"]],"masuk":"beli 3 apel dan 12 jeruk"}}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

@@ -56,7 +56,7 @@
   var KRISIS = /\b(?:bunuh diri|akhiri hidup|mengakhiri hidup|pengen mati|ingin mati|mau mati|pingin mati|lebih baik mati|capek hidup|lelah hidup|gak mau hidup|tidak mau hidup|ga mau hidup|nyakitin diri|menyakiti diri|lukai diri|melukai diri|self ?harm)\b/;
   var KASAR = /\b(?:anjing|anjeng|asu|goblok|goblog|tolol|bangsat|kontol|memek|jancok|jancuk|babi|kampret|bego|tai|taik|bajingan|brengsek)\b/;
 
-  function rapi(s) { return ' ' + String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' dan ').replace(/([a-z])\1{2,}/g, '$1').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+  function rapi(s) { return ' ' + String(s).toLowerCase().replace(/\bc\+\+/g, 'cpp').replace(/\b([cf])#/g, '$1sharp').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' dan ').replace(/([a-z])\1{2,}/g, '$1').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
   function frasa(s) { FRASA.forEach(function (f) { s = s.replace(f[0], f[1]); }); return s.replace(/\s+/g, ' ').trim(); }
   var kosa = null; // kata yang dikenal di indeks: kata -> jumlah alat yang memuatnya
   function akar(t) {

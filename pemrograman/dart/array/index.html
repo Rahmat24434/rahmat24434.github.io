@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Array dan list di Dart: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Array dan list di Dart: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/dart/array/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/dart/array/">
+<meta property="og:title" content="Array dan list di Dart: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Array dan list di Dart: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Daftar nilai di Dart","description":"Array dan list","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Daftar nilai","url":"https://urusanku.id/pemrograman/dart/array/","isPartOf":{"@type":"Course","name":"Belajar Dart","url":"https://urusanku.id/pemrograman/dart/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Dart","item":"https://urusanku.id/pemrograman/dart/"},{"@type":"ListItem","position":3,"name":"Daftar nilai","item":"https://urusanku.id/pemrograman/dart/array/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/dart/">Dart</a> / Daftar nilai</nav>
+<header class="kpl1"><h1>Daftar nilai di Dart</h1><p>Array dan list</p></header>
+<section class="dua"><div class="kiri"><h2>Idenya</h2><p>Satu variabel menyimpan satu nilai. Kalau datanya banyak, misalnya nilai satu kelas, simpan dalam daftar. Bahasa yang berbeda menyebutnya array, list, slice, atau vektor.</p><p>Isi daftar punya nomor urut yang disebut indeks. Daftar paling sering dipakai bersama perulangan, supaya setiap isinya dikunjungi satu per satu.</p><h2>Di Dart</h2><p>Daftar di Dart bernama <code>List</code>. Tipe isinya ditulis di dalam <code>&lt; &gt;</code>, atau ditebak sendiri. <code>add()</code> menambah di belakang.</p><p>Di dalam kurung siku kamu boleh menulis <code>if</code> dan <code>for</code>, misalnya <code>[for (var i in data) i * 2]</code>. Di Flutter, bentuk ini dipakai untuk membuat deretan widget.</p></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><div class="in"><pre><code><i class=k>void</i> <i class=f>main</i>() {
+  <i class=k>var</i> buah = [<i class=s>'apel'</i>, <i class=s>'jeruk'</i>, <i class=s>'mangga'</i>];
+  buah.<i class=f>add</i>(<i class=s>'langsat'</i>);
+
+  <i class=f>print</i>(<i class=s>'Banyak buah: ${buah.length}'</i>);
+  <i class=f>print</i>(<i class=s>'Buah pertama: ${buah[0]}'</i>);
+
+  <i class=k>for</i> (<i class=k>var</i> i = <i class=n>0</i>; i &lt; buah.length; i++) {
+    <i class=f>print</i>(<i class=s>'${i + 1}. ${buah[i]}'</i>);
+  }
+}
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs"><p>Hasil</p><pre>Banyak buah: 4
+Buah pertama: apel
+1. apel
+2. jeruk
+3. mangga
+4. langsat</pre></div></div><p class="ks">Kode Dart dikompilasi di Compiler Explorer atau Wandbox, layanan umum yang gratis. Jangan menulis kata sandi atau data pribadi di dalam kode.</p></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Baca banyaknya data <code>n</code>, lalu <code>n</code> bilangan, masing-masing di barisnya sendiri. Tampilkan bilangan itu dari belakang ke depan dalam satu baris, dipisah spasi.</p><div class="cth"><div class="dg"><div><b>Kalau masukannya</b><pre>3
+10
+20
+30</pre></div><div><b>Hasilnya</b><pre>30 20 10</pre></div></div></div><details class="pt"><summary>Petunjuk</summary><div><p>Kumpulkan dulu semua bilangan ke dalam daftar. Setelah itu baru jalan dari indeks terakhir ke indeks pertama.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><div class="in"><pre><code><i class=k>import</i> <i class=s>'dart:io'</i>;
+
+<i class=k>void</i> <i class=f>main</i>() {
+  <i class=c>// Baca satu baris: stdin.readLineSync() ?? ''</i>
+  <i class=c>// Baca satu bilangan: int.parse(stdin.readLineSync() ?? '0')</i>
+
+}
+</code></pre></div></div></div><div class="msk"><label for="ms-l">Masukan program</label><textarea id="ms-l" spellcheck="false">3
+10
+20
+30</textarea><small>Dipakai tombol Jalankan. Tombol Periksa memakai masukannya sendiri.</small></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<section class="bnd" data-data="/pemrograman/data/" data-slug="array" data-k="daftar"><h2>Program yang sama di bahasa lain</h2>
+<div class="pilih" role="group" aria-label="Pilih bahasa pembanding"><button type="button" class="tb kecil" data-id="python" aria-pressed="true">Python</button><button type="button" class="tb kecil" data-id="javascript" aria-pressed="false">JavaScript</button><button type="button" class="tb kecil" data-id="java" aria-pressed="false">Java</button><button type="button" class="tb kecil" data-id="c" aria-pressed="false">C</button><button type="button" class="tb kecil" data-id="cpp" aria-pressed="false">C++</button><button type="button" class="tb kecil" data-id="csharp" aria-pressed="false">C#</button><button type="button" class="tb kecil" data-id="php" aria-pressed="false">PHP</button><button type="button" class="tb kecil" data-id="kotlin" aria-pressed="false">Kotlin</button><button type="button" class="tb kecil" data-id="go" aria-pressed="false">Go</button><button type="button" class="tb kecil" data-id="typescript" aria-pressed="false">TypeScript</button><button type="button" class="tb kecil" data-id="rust" aria-pressed="false">Rust</button><button type="button" class="tb kecil" data-id="swift" aria-pressed="false">Swift</button><button type="button" class="tb kecil" data-id="ruby" aria-pressed="false">Ruby</button><button type="button" class="tb kecil" data-id="r" aria-pressed="false">R</button><button type="button" class="tb kecil" data-id="pascal" aria-pressed="false">Pascal</button><button type="button" class="tb kecil" data-id="lua" aria-pressed="false">Lua</button><button type="button" class="tb kecil" data-id="bash" aria-pressed="false">Bash</button><button type="button" class="tb kecil" data-id="vb" aria-pressed="false">Visual Basic</button><button type="button" class="tb kecil" data-id="basic" aria-pressed="false">BASIC</button><button type="button" class="tb kecil" data-id="haskell" aria-pressed="false">Haskell</button><button type="button" class="tb kecil" data-id="scala" aria-pressed="false">Scala</button><button type="button" class="tb kecil" data-id="julia" aria-pressed="false">Julia</button><button type="button" class="tb kecil" data-id="perl" aria-pressed="false">Perl</button><button type="button" class="tb kecil" data-id="fortran" aria-pressed="false">Fortran</button><button type="button" class="tb kecil" data-id="cobol" aria-pressed="false">COBOL</button><button type="button" class="tb kecil" data-id="prolog" aria-pressed="false">Prolog</button><button type="button" class="tb kecil" data-id="fsharp" aria-pressed="false">F#</button><button type="button" class="tb kecil" data-id="lisp" aria-pressed="false">Common Lisp</button><button type="button" class="tb kecil" data-id="clojure" aria-pressed="false">Clojure</button><button type="button" class="tb kecil" data-id="scheme" aria-pressed="false">Scheme</button><button type="button" class="tb kecil" data-id="ocaml" aria-pressed="false">OCaml</button><button type="button" class="tb kecil" data-id="ada" aria-pressed="false">Ada</button><button type="button" class="tb kecil" data-id="d" aria-pressed="false">D</button><button type="button" class="tb kecil" data-id="nim" aria-pressed="false">Nim</button><button type="button" class="tb kecil" data-id="crystal" aria-pressed="false">Crystal</button><button type="button" class="tb kecil" data-id="zig" aria-pressed="false">Zig</button><button type="button" class="tb kecil" data-id="groovy" aria-pressed="false">Groovy</button><button type="button" class="tb kecil" data-id="vala" aria-pressed="false">Vala</button><button type="button" class="tb kecil" data-id="raku" aria-pressed="false">Raku</button></div>
+<div class="sj"><div><p><b>Dart</b></p><pre class="kdd"><code><i class=k>void</i> <i class=f>main</i>() {
+  <i class=k>var</i> buah = [<i class=s>'apel'</i>, <i class=s>'jeruk'</i>, <i class=s>'mangga'</i>];
+  buah.<i class=f>add</i>(<i class=s>'langsat'</i>);
+
+  <i class=f>print</i>(<i class=s>'Banyak buah: ${buah.length}'</i>);
+  <i class=f>print</i>(<i class=s>'Buah pertama: ${buah[0]}'</i>);
+
+  <i class=k>for</i> (<i class=k>var</i> i = <i class=n>0</i>; i &lt; buah.length; i++) {
+    <i class=f>print</i>(<i class=s>'${i + 1}. ${buah[i]}'</i>);
+  }
+}</code></pre></div><div data-kanan><p data-namakanan><b>Python</b><a href="/pemrograman/python/array/">Buka pelajarannya</a></p><pre class="kdd"><code>buah = [<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>]
+buah.<i class=f>append</i>(<i class=s>"langsat"</i>)
+
+<i class=t>print</i>(<i class=s>"Banyak buah:"</i>, <i class=t>len</i>(buah))
+<i class=t>print</i>(<i class=s>"Buah pertama:"</i>, buah[<i class=n>0</i>])
+
+<i class=k>for</i> nomor, b <i class=k>in</i> <i class=t>enumerate</i>(buah, start=<i class=n>1</i>):
+    <i class=t>print</i>(<i class=s>f"{nomor}. {b}"</i>)</code></pre></div></div>
+<p class="ks"><a href="/pemrograman/banding/array/">Lihat daftar nilai dalam 40 bahasa sekaligus</a></p></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/dart/fungsi/"><span>Sebelumnya</span><b>Fungsi</b></a><a href="/pemrograman/dart/map/"><span>Berikutnya</span><b>Pasangan kunci dan nilai</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"dart","n":"Dart","s":"array","j":"Daftar nilai","t":"daftar","contoh":{"label":"Kode contoh","keluar":1},"latihan":{"jawab":"import 'dart:io';\n\nint angka() => int.parse(stdin.readLineSync() ?? '0');\n\nvoid main() {\n  var n = angka();\n  var data = [for (var i = 0; i < n; i++) angka()];\n  print(data.reversed.join(' '));\n}","label":"Kode jawaban","kunci":"dart/array","kasus":[["3\n10\n20\n30","30 20 10"],["1\n5","5"]],"masuk":"3\n10\n20\n30"},"lanjut":["/pemrograman/dart/map/","Pasangan kunci dan nilai"]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

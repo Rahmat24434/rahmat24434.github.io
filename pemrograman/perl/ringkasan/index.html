@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Perl: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Perl: 17 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/perl/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/perl/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Perl: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Perl: 17 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Perl","item":"https://urusanku.id/pemrograman/perl/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/perl/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/perl/">Perl</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Perl</h1><p>17 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/perl/">Kembali ke pelajaran Perl</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/perl/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=c># Baris ini komentar, tidak dijalankan</i>
+<i class=t>print</i> <i class=s>"Halo, dunia!\n"</i>;
+<i class=t>print</i> <i class=s>"Ini program Perl pertamaku.\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$nama</i> = <i class=s>"Budi"</i>;
+<i class=k>my</i> <i class=v>$umur</i> = <i class=n>15</i>;
+<i class=k>my</i> <i class=v>$tinggi</i> = <i class=n>162.5</i>;
+<i class=k>my</i> <i class=v>$pelajar</i> = <i class=n>1</i>;
+
+<i class=t>print</i> <i class=s>"Nama: $nama\n"</i>;
+<i class=t>print</i> <i class=s>"Umur: $umur\n"</i>;
+<i class=t>print</i> <i class=s>"Tinggi: $tinggi\n"</i>;
+<i class=t>print</i> <i class=s>"Pelajar: "</i>, (<i class=v>$pelajar</i> ? <i class=s>"true"</i> : <i class=s>"false"</i>), <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> (<i class=v>$a1</i>, <i class=v>$b1</i>) = (<i class=n>17</i>, <i class=n>5</i>);
+<i class=t>print</i> <i class=s>"$a1 + $b1 = "</i>, <i class=v>$a1</i> + <i class=v>$b1</i>, <i class=s>"\n"</i>;
+<i class=t>print</i> <i class=s>"$a1 - $b1 = "</i>, <i class=v>$a1</i> - <i class=v>$b1</i>, <i class=s>"\n"</i>;
+<i class=t>print</i> <i class=s>"$a1 x $b1 = "</i>, <i class=v>$a1</i> * <i class=v>$b1</i>, <i class=s>"\n"</i>;
+<i class=t>print</i> <i class=s>"$a1 : $b1 = "</i>, <i class=t>int</i>(<i class=v>$a1</i> / <i class=v>$b1</i>), <i class=s>" sisa "</i>, <i class=v>$a1</i> % <i class=v>$b1</i>, <i class=s>"\n"</i>;
+<i class=t>print</i> <i class=s>"Pecahan: "</i>, <i class=v>$a1</i> / <i class=v>$b1</i>, <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$nama</i> = <i class=s>"Siti Aminah"</i>;
+<i class=t>print</i> <i class=s>"Halo, "</i> . <i class=v>$nama</i> . <i class=s>"!\n"</i>;
+<i class=t>print</i> <i class=s>"Panjang: "</i> . <i class=t>length</i>(<i class=v>$nama</i>) . <i class=s>"\n"</i>;
+<i class=t>print</i> <i class=t>uc</i>(<i class=v>$nama</i>) . <i class=s>"\n"</i>;
+<i class=t>print</i> <i class=t>substr</i>(<i class=v>$nama</i>, <i class=n>0</i>, <i class=n>4</i>) . <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=t>chomp</i>(<i class=k>my</i> <i class=v>$nama</i> = &lt;<i class=t>STDIN</i>&gt;);
+<i class=t>chomp</i>(<i class=k>my</i> <i class=v>$lahir</i> = &lt;<i class=t>STDIN</i>&gt;);
+<i class=t>print</i> <i class=s>"Halo, $nama!\n"</i>;
+<i class=t>print</i> <i class=s>"Tahun 2027 umurmu "</i>, <i class=n>2027</i> - <i class=v>$lahir</i>, <i class=s>".\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$nilai</i> = <i class=n>78</i>;
+
+<i class=k>if</i> (<i class=v>$nilai</i> &gt;= <i class=n>70</i>) {
+    <i class=t>print</i> <i class=s>"Lulus\n"</i>;
+} <i class=k>else</i> {
+    <i class=t>print</i> <i class=s>"Belum lulus\n"</i>;
+}
+
+<i class=k>if</i> (<i class=v>$nilai</i> &gt;= <i class=n>85</i>) {
+    <i class=t>print</i> <i class=s>"Predikat A\n"</i>;
+} <i class=k>elsif</i> (<i class=v>$nilai</i> &gt;= <i class=n>75</i>) {
+    <i class=t>print</i> <i class=s>"Predikat B\n"</i>;
+} <i class=k>else</i> {
+    <i class=t>print</i> <i class=s>"Predikat C\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/perl/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$hari</i> = <i class=n>3</i>;
+<i class=k>my</i> <i class=v>%nama</i> = (<i class=n>1</i> =&gt; <i class=s>"Senin"</i>, <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>, <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>);
+<i class=t>print</i> <i class=s>"Hari ke-$hari: "</i>, <i class=v>$nama</i>{<i class=v>$hari</i>} // <i class=s>"hari lain"</i>, <i class=s>"\n"</i>;
+
+<i class=k>my</i> <i class=v>%libur</i> = <i class=t>map</i> { <i class=v>$_</i> =&gt; <i class=n>1</i> } (<i class=n>6</i>, <i class=n>7</i>);
+<i class=t>print</i> <i class=v>$libur</i>{<i class=v>$hari</i>} ? <i class=s>"Libur\n"</i> : <i class=s>"Masuk sekolah\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=t>print</i> <i class=s>"$_ "</i> <i class=k>for</i> <i class=n>1</i>..<i class=n>5</i>;
+<i class=t>print</i> <i class=s>"\n"</i>;
+
+<i class=k>for</i> (<i class=k>my</i> <i class=v>$i</i> = <i class=n>10</i>; <i class=v>$i</i> &gt; <i class=n>0</i>; <i class=v>$i</i> -= <i class=n>2</i>) {
+    <i class=t>print</i> <i class=s>"$i "</i>;
+}
+<i class=t>print</i> <i class=s>"\n"</i>;
+
+<i class=k>for</i> <i class=k>my</i> <i class=v>$i</i> (<i class=n>1</i>..<i class=n>3</i>) {
+    <i class=t>print</i> <i class=s>"*"</i> <i class=k>x</i> <i class=v>$i</i>, <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/perl/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$tabungan</i> = <i class=n>10000</i>;
+<i class=k>my</i> <i class=v>$minggu</i> = <i class=n>0</i>;
+
+<i class=k>while</i> (<i class=v>$tabungan</i> &lt; <i class=n>25000</i>) {
+    <i class=v>$tabungan</i> += <i class=n>5000</i>;
+    <i class=v>$minggu</i>++;
+    <i class=t>print</i> <i class=s>"Minggu $minggu: $tabungan\n"</i>;
+}
+
+<i class=t>print</i> <i class=s>"Cukup setelah $minggu minggu\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>sub</i> sapa {
+    <i class=k>my</i> (<i class=v>$nama</i>) = <i class=v>@_</i>;
+    <i class=t>print</i> <i class=s>"Halo, $nama!\n"</i>;
+}
+
+<i class=k>sub</i> luas {
+    <i class=k>my</i> (<i class=v>$panjang</i>, <i class=v>$lebar</i>) = <i class=v>@_</i>;
+    <i class=k>return</i> <i class=v>$panjang</i> * <i class=v>$lebar</i>;
+}
+
+<i class=f>sapa</i>(<i class=s>"Andi"</i>);
+<i class=f>sapa</i>(<i class=s>"Dewi"</i>);
+<i class=t>print</i> <i class=s>"Luas: "</i>, <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>), <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>@buah</i> = (<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>);
+<i class=t>push</i> <i class=v>@buah</i>, <i class=s>"langsat"</i>;
+
+<i class=t>print</i> <i class=s>"Banyak buah: "</i>, <i class=t>scalar</i>(<i class=v>@buah</i>), <i class=s>"\n"</i>;
+<i class=t>print</i> <i class=s>"Buah pertama: $buah[0]\n"</i>;
+
+<i class=k>for</i> <i class=k>my</i> <i class=v>$i</i> (<i class=n>0</i>..<i class=v>$#buah</i>) {
+    <i class=t>print</i> <i class=v>$i</i> + <i class=n>1</i>, <i class=s>". $buah[$i]\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/perl/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>%stok</i> = (beras =&gt; <i class=n>10</i>, gula =&gt; <i class=n>5</i>);
+<i class=v>$stok</i>{beras} = <i class=n>12</i>;
+<i class=v>$stok</i>{kopi} = <i class=n>30</i>;
+
+<i class=t>print</i> <i class=s>"Stok gula: $stok{gula}\n"</i>;
+<i class=t>print</i> <i class=s>"Telur ada? "</i>, (<i class=t>exists</i> <i class=v>$stok</i>{telur} ? <i class=s>"ya"</i> : <i class=s>"tidak"</i>), <i class=s>"\n"</i>;
+
+<i class=k>for</i> <i class=k>my</i> <i class=v>$nama</i> (<i class=t>sort</i> <i class=t>keys</i> <i class=v>%stok</i>) {
+    <i class=t>print</i> <i class=s>"$nama: $stok{$nama}\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/perl/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>package</i> Kucing;
+
+<i class=k>sub</i> new {
+    <i class=k>my</i> (<i class=v>$kelas</i>, <i class=v>$nama</i>, <i class=v>$umur</i>) = <i class=v>@_</i>;
+    <i class=k>return</i> <i class=k>bless</i> { nama =&gt; <i class=v>$nama</i>, umur =&gt; <i class=v>$umur</i> }, <i class=v>$kelas</i>;
+}
+
+<i class=k>sub</i> suara {
+    <i class=k>my</i> (<i class=v>$self</i>) = <i class=v>@_</i>;
+    <i class=t>print</i> <i class=s>"$self-&gt;{nama}: Meong!\n"</i>;
+}
+
+<i class=k>sub</i> ulang_tahun {
+    <i class=k>my</i> (<i class=v>$self</i>) = <i class=v>@_</i>;
+    <i class=v>$self</i>-&gt;{umur}++;
+}
+
+<i class=k>package</i> main;
+
+<i class=k>my</i> <i class=v>$k</i> = Kucing-&gt;<i class=f>new</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=t>print</i> <i class=s>"$k-&gt;{nama} umur $k-&gt;{umur} tahun\n"</i>;
+<i class=v>$k</i>-&gt;suara;
+<i class=v>$k</i>-&gt;ulang_tahun;
+<i class=t>print</i> <i class=s>"$k-&gt;{nama} umur $k-&gt;{umur} tahun\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>sub</i> ubah {
+    <i class=k>my</i> (<i class=v>$teks</i>) = <i class=v>@_</i>;
+    <i class=k>die</i> <i class=s>"\"$teks\" bukan bilangan\n"</i> <i class=k>unless</i> <i class=v>$teks</i> =~ <i class=s>/^\d+$/</i>;
+    <i class=k>return</i> <i class=v>$teks</i> + <i class=n>0</i>;
+}
+
+<i class=k>for</i> <i class=k>my</i> <i class=v>$teks</i> (<i class=s>"12"</i>, <i class=s>"12a"</i>) {
+    <i class=k>my</i> <i class=v>$angka</i> = <i class=k>eval</i> { <i class=f>ubah</i>(<i class=v>$teks</i>) };
+    <i class=k>if</i> ($@) {
+        <i class=t>print</i> $@;
+    } <i class=k>else</i> {
+        <i class=t>print</i> <i class=s>"Hasil: "</i>, <i class=v>$angka</i> * <i class=n>10</i>, <i class=s>"\n"</i>;
+    }
+}
+<i class=t>print</i> <i class=s>"Program tetap berjalan\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+<i class=k>use</i> List::Util <i class=s>qw(sum)</i>;
+
+<i class=k>my</i> <i class=v>@angka</i> = (<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>);
+
+<i class=k>my</i> <i class=v>@besar</i> = <i class=t>grep</i> { <i class=v>$_</i> &gt; <i class=n>5</i> } <i class=v>@angka</i>;
+<i class=k>my</i> <i class=v>@dua_kali</i> = <i class=t>map</i> { <i class=v>$_</i> * <i class=n>2</i> } <i class=v>@angka</i>;
+
+<i class=t>print</i> <i class=s>"Lebih dari 5: @besar\n"</i>;
+<i class=t>print</i> <i class=s>"Dikali dua: @dua_kali\n"</i>;
+<i class=t>print</i> <i class=s>"Jumlah: "</i>, <i class=f>sum</i>(<i class=v>@angka</i>), <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>@keranjang</i> = (
+    { nama =&gt; <i class=s>"Beras"</i>, jumlah =&gt; <i class=n>2</i>, harga =&gt; <i class=n>15000</i> },
+    { nama =&gt; <i class=s>"Gula"</i>, jumlah =&gt; <i class=n>1</i>, harga =&gt; <i class=n>17500</i> },
+    { nama =&gt; <i class=s>"Telur"</i>, jumlah =&gt; <i class=n>10</i>, harga =&gt; <i class=n>2500</i> },
+);
+<i class=k>my</i> <i class=v>$garis</i> = <i class=s>"-"</i> <i class=k>x</i> <i class=n>30</i>;
+<i class=k>my</i> <i class=v>$total</i> = <i class=n>0</i>;
+
+<i class=t>print</i> <i class=s>"WARUNG BU SARI\n$garis\n"</i>;
+<i class=k>for</i> <i class=k>my</i> <i class=v>$b</i> (<i class=v>@keranjang</i>) {
+    <i class=k>my</i> <i class=v>$subtotal</i> = <i class=v>$b</i>-&gt;{jumlah} * <i class=v>$b</i>-&gt;{harga};
+    <i class=v>$total</i> += <i class=v>$subtotal</i>;
+    <i class=t>printf</i> <i class=s>"%-10s%2d x %5d%10d\n"</i>, <i class=v>$b</i>-&gt;{nama}, <i class=v>$b</i>-&gt;{jumlah}, <i class=v>$b</i>-&gt;{harga}, <i class=v>$subtotal</i>;
+}
+<i class=t>print</i> <i class=s>"$garis\n"</i>;
+
+<i class=k>my</i> <i class=v>$diskon</i> = <i class=v>$total</i> &gt;= <i class=n>50000</i> ? <i class=t>int</i>(<i class=v>$total</i> / <i class=n>10</i>) : <i class=n>0</i>;
+<i class=t>printf</i> <i class=s>"%-20s%10d\n"</i>, <i class=s>"Total"</i>, <i class=v>$total</i>;
+<i class=t>printf</i> <i class=s>"%-20s%10d\n"</i>, <i class=s>"Diskon 10%"</i>, <i class=v>$diskon</i>;
+<i class=t>printf</i> <i class=s>"%-20s%10d\n"</i>, <i class=s>"Bayar"</i>, <i class=v>$total</i> - <i class=v>$diskon</i>;</code></pre></section><section><h2><a href="/pemrograman/perl/ekspresi-reguler/">Ekspresi reguler</a></h2><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$log</i> = <i class=s>"2027-01-15 08:30 ERROR basis data penuh"</i>;
+
+<i class=k>if</i> (<i class=v>$log</i> =~ <i class=s>/^(\d+)-(\d+)-(\d+) .* (ERROR|INFO) (.+)$/</i>) {
+    <i class=t>print</i> <i class=s>"Tanggal $3 bulan $2 tahun $1\n"</i>;
+    <i class=t>print</i> <i class=s>"$4: $5\n"</i>;
+}
+
+<i class=k>my</i> <i class=v>$teks</i> = <i class=s>"HP saya 0812-3456-7890"</i>;
+(<i class=k>my</i> <i class=v>$aman</i> = <i class=v>$teks</i>) =~ s/\d/<i class=k>x</i>/g;
+<i class=t>print</i> <i class=s>"$aman\n"</i>;
+
+<i class=k>my</i> <i class=v>@angka</i> = <i class=v>$teks</i> =~ <i class=s>/(\d+)/g</i>;
+<i class=t>print</i> <i class=t>scalar</i>(<i class=v>@angka</i>), <i class=s>" kelompok angka\n"</i>;</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas CSS: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) CSS: 11 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/css/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/css/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas CSS: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) CSS: 11 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"CSS","item":"https://urusanku.id/pemrograman/css/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/css/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/css/">CSS</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas CSS</h1><p>11 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/css/">Kembali ke pelajaran CSS</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/css/memilih-elemen/">Memilih elemen</a></h2><pre class="kdd"><code><i class=k>h1</i> {
+  <i class=t>color</i>: darkred;
+}
+
+<i class=k>.info</i> {
+  <i class=t>color</i>: green;
+  <i class=t>font-weight</i>: bold;
+}
+
+<i class=k>.menu li:first-child</i> {
+  <i class=t>background</i>: gold;
+}</code></pre></section><section><h2><a href="/pemrograman/css/warna-dan-latar/">Warna dan latar</a></h2><pre class="kdd"><code><i class=k>.spanduk</i> {
+<i class=k>  background: linear-gradient(120deg</i>, <i class=n>#0f766e</i>, <i class=n>#1d4ed8</i>);
+  <i class=t>color</i>: white;
+  <i class=t>padding</i>: <i class=n>24px</i>;
+}
+
+<i class=k>.spanduk p</i> {
+  <i class=t>color</i>: <i class=f>rgb</i>(<i class=n>255</i> <i class=n>255</i> <i class=n>255</i> / <i class=n>80%</i>);
+}</code></pre></section><section><h2><a href="/pemrograman/css/huruf-dan-teks/">Huruf dan teks</a></h2><pre class="kdd"><code><i class=k>article</i> {
+<i class=k>  font-family: Georgia</i>, serif;
+  <i class=t>max-width</i>: <i class=n>65ch</i>;
+}
+
+<i class=k>h1</i> {
+  <i class=t>font-size</i>: <i class=n>2rem</i>;
+  <i class=t>line-height</i>: <i class=n>1.2</i>;
+}
+
+<i class=k>p</i> {
+  <i class=t>font-size</i>: <i class=n>1.1rem</i>;
+  <i class=t>line-height</i>: <i class=n>1.7</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/css/model-kotak/">Model kotak</a></h2><pre class="kdd"><code><i class=k>.kartu</i> {
+  <i class=t>box-sizing</i>: border-box;
+  <i class=t>width</i>: <i class=n>240px</i>;
+  <i class=t>padding</i>: <i class=n>16px</i> <i class=n>20px</i>;
+  <i class=t>margin</i>: <i class=n>0</i> <i class=n>0</i> <i class=n>12px</i>;
+  <i class=t>border</i>: <i class=n>2px</i> solid <i class=n>#d97706</i>;
+  <i class=t>border-radius</i>: <i class=n>12px</i>;
+}
+
+<i class=k>.kartu h2</i> {
+  <i class=t>margin</i>: <i class=n>0</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/css/menata-sebaris/">Menata sebaris</a></h2><pre class="kdd"><code><i class=k>.atas</i> {
+  <i class=t>display</i>: flex;
+  <i class=t>justify-content</i>: space-between;
+  <i class=t>align-items</i>: center;
+  <i class=t>padding</i>: <i class=n>12px</i> <i class=n>16px</i>;
+  <i class=t>background</i>: <i class=n>#fef3c7</i>;
+}
+
+<i class=k>.menu</i> {
+  <i class=t>display</i>: flex;
+  <i class=t>gap</i>: <i class=n>16px</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/css/menata-berpetak/">Menata berpetak</a></h2><pre class="kdd"><code><i class=k>.rak</i> {
+  <i class=t>display</i>: grid;
+<i class=k>  grid-template-columns: repeat(auto-fill</i>, <i class=f>minmax</i>(<i class=n>110px</i>, <i class=n>1fr</i>));
+  <i class=t>gap</i>: <i class=n>10px</i>;
+}
+
+<i class=k>.rak div</i> {
+  <i class=t>padding</i>: <i class=n>20px</i> <i class=n>10px</i>;
+  <i class=t>text-align</i>: center;
+  <i class=t>background</i>: <i class=n>#dbeafe</i>;
+  <i class=t>border-radius</i>: <i class=n>8px</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/css/menempatkan-elemen/">Menempatkan elemen</a></h2><pre class="kdd"><code><i class=k>.produk</i> {
+  <i class=t>position</i>: relative;
+  <i class=t>width</i>: <i class=n>220px</i>;
+  <i class=t>padding</i>: <i class=n>20px</i>;
+  <i class=t>background</i>: <i class=n>#ecfccb</i>;
+}
+
+<i class=k>.tanda</i> {
+  <i class=t>position</i>: absolute;
+  <i class=t>top</i>: <i class=n>10px</i>;
+  <i class=t>right</i>: <i class=n>10px</i>;
+  <i class=t>padding</i>: <i class=n>2px</i> <i class=n>10px</i>;
+  <i class=t>background</i>: crimson;
+  <i class=t>color</i>: white;
+  <i class=t>border-radius</i>: <i class=n>99px</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/css/transisi-dan-animasi/">Transisi dan animasi</a></h2><pre class="kdd"><code><i class=k>.tombol</i> {
+  <i class=t>padding</i>: <i class=n>12px</i> <i class=n>20px</i>;
+  <i class=t>background</i>: <i class=n>#1d4ed8</i>;
+  <i class=t>color</i>: white;
+  <i class=t>border</i>: <i class=n>0</i>;
+  <i class=t>border-radius</i>: <i class=n>8px</i>;
+<i class=k>  transition: background 0.2s</i>, transform <i class=n>0.2s</i>;
+}
+
+<i class=k>.tombol:hover</i> {
+  <i class=t>background</i>: <i class=n>#1e3a8a</i>;
+  <i class=t>transform</i>: <i class=f>translateY</i>(<i class=n>-2px</i>);
+}
+
+<i class=k>.bola</i> {
+  <i class=t>width</i>: <i class=n>40px</i>;
+  <i class=t>height</i>: <i class=n>40px</i>;
+  <i class=t>margin-top</i>: <i class=n>24px</i>;
+  <i class=t>border-radius</i>: <i class=n>50%</i>;
+  <i class=t>background</i>: orange;
+  <i class=t>animation</i>: lompat <i class=n>1s</i> infinite alternate ease-in;
+}
+
+<i class=d>@keyframes</i> lompat {
+<i class=k>  from</i> { <i class=t>transform</i>: <i class=f>translateY</i>(<i class=n>0</i>); }
+<i class=k>  to</i> { <i class=t>transform</i>: <i class=f>translateY</i>(<i class=n>60px</i>); }
+}
+
+<i class=d>@media</i> (prefers-reduced-motion: reduce) {
+<i class=k>  .bola</i> { <i class=t>animation</i>: none; }
+}</code></pre></section><section><h2><a href="/pemrograman/css/menyesuaikan-layar/">Menyesuaikan layar</a></h2><pre class="kdd"><code><i class=k>.kartu</i> {
+  <i class=t>background</i>: <i class=n>#fff7ed</i>;
+}
+
+<i class=k>.foto</i> {
+  <i class=t>padding</i>: <i class=n>30px</i>;
+  <i class=t>background</i>: <i class=n>#fdba74</i>;
+  <i class=t>text-align</i>: center;
+}
+
+<i class=k>.isi</i> {
+  <i class=t>padding</i>: <i class=n>16px</i>;
+}
+
+<i class=d>@media</i> (min-width: <i class=n>420px</i>) {
+<i class=k>  .kartu</i> {
+    <i class=t>display</i>: flex;
+  }
+<i class=k>  .foto</i> {
+    <i class=t>width</i>: <i class=n>160px</i>;
+  }
+}</code></pre></section><section><h2><a href="/pemrograman/css/variabel-dan-mode-gelap/">Variabel dan mode gelap</a></h2><pre class="kdd"><code><i class=k>:root</i> {
+  <i class=v>--latar</i>: <i class=n>#fffbeb</i>;
+  <i class=v>--tulisan</i>: <i class=n>#1f2937</i>;
+  <i class=v>--utama</i>: <i class=n>#b45309</i>;
+}
+
+<i class=d>@media</i> (prefers-color-scheme: dark) {
+<i class=k>  :root</i> {
+    <i class=v>--latar</i>: <i class=n>#1f2937</i>;
+    <i class=v>--tulisan</i>: <i class=n>#f3f4f6</i>;
+    <i class=v>--utama</i>: <i class=n>#fbbf24</i>;
+  }
+}
+
+<i class=k>.halaman</i> {
+  <i class=t>padding</i>: <i class=n>24px</i>;
+  <i class=t>background</i>: <i class=f>var</i>(<i class=v>--latar</i>);
+  <i class=t>color</i>: <i class=f>var</i>(<i class=v>--tulisan</i>);
+}
+
+<i class=k>h1</i> {
+  <i class=t>color</i>: <i class=f>var</i>(<i class=v>--utama</i>);
+}</code></pre></section><section><h2><a href="/pemrograman/css/proyek-kartu-produk/">Proyek: kartu produk</a></h2><pre class="kdd"><code><i class=k>.kartu</i> {
+  <i class=t>width</i>: <i class=n>260px</i>;
+  <i class=t>overflow</i>: hidden;
+  <i class=t>border-radius</i>: <i class=n>16px</i>;
+  <i class=t>background</i>: white;
+  <i class=t>color</i>: <i class=n>#1c1917</i>;
+  <i class=t>box-shadow</i>: <i class=n>0</i> <i class=n>8px</i> <i class=n>24px</i> <i class=f>rgb</i>(<i class=n>0</i> <i class=n>0</i> <i class=n>0</i> / <i class=n>18%</i>);
+<i class=k>  font-family: system-ui</i>, sans-serif;
+  <i class=t>transition</i>: transform <i class=n>0.2s</i>;
+}
+
+<i class=k>.kartu:hover</i> {
+  <i class=t>transform</i>: <i class=f>translateY</i>(<i class=n>-4px</i>);
+}
+
+<i class=k>.foto</i> {
+  <i class=t>position</i>: relative;
+  <i class=t>height</i>: <i class=n>140px</i>;
+<i class=k>  background: radial-gradient(circle at 50% 60%</i>, <i class=n>#fbbf24</i>, <i class=n>#b45309</i>);
+}
+
+<i class=k>.tanda</i> {
+  <i class=t>position</i>: absolute;
+  <i class=t>top</i>: <i class=n>12px</i>;
+  <i class=t>left</i>: <i class=n>12px</i>;
+  <i class=t>padding</i>: <i class=n>4px</i> <i class=n>12px</i>;
+  <i class=t>border-radius</i>: <i class=n>99px</i>;
+  <i class=t>background</i>: <i class=n>#166534</i>;
+  <i class=t>color</i>: white;
+  <i class=t>font-size</i>: <i class=n>0.8rem</i>;
+}
+
+<i class=k>.isi</i> {
+  <i class=t>padding</i>: <i class=n>16px</i>;
+}
+
+<i class=k>.isi h2</i> {
+  <i class=t>margin</i>: <i class=n>0</i> <i class=n>0</i> <i class=n>4px</i>;
+  <i class=t>font-size</i>: <i class=n>1.1rem</i>;
+}
+
+<i class=k>.harga</i> {
+  <i class=t>margin</i>: <i class=n>0</i> <i class=n>0</i> <i class=n>14px</i>;
+  <i class=t>font-size</i>: <i class=n>1.3rem</i>;
+  <i class=t>font-weight</i>: <i class=n>700</i>;
+}
+
+<i class=k>.isi button</i> {
+  <i class=t>width</i>: <i class=n>100%</i>;
+  <i class=t>padding</i>: <i class=n>12px</i>;
+  <i class=t>border</i>: <i class=n>0</i>;
+  <i class=t>border-radius</i>: <i class=n>10px</i>;
+  <i class=t>background</i>: <i class=n>#166534</i>;
+  <i class=t>color</i>: white;
+  <i class=t>font-weight</i>: <i class=n>600</i>;
+}</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+@@ python
+== k0
+# Tulis programmu di sini
+
+== k1
+# Baca satu baris: input()
+# Baca satu bilangan: int(input())
+
+@@ javascript
+== k0
+// Tulis programmu di sini
+
+== k1
+// Baca satu baris: prompt()
+// Baca satu bilangan: Number(prompt())
+
+@@ typescript
+== k0
+// Tulis programmu di sini
+
+== k1
+// Baca satu baris: prompt() ?? ""
+// Baca satu bilangan: Number(prompt())
+
+@@ java
+== k0
+public class Main {
+    public static void main(String[] args) {
+        // Tulis programmu di sini
+
+    }
+}
+== k1
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        // Baca satu baris: sc.nextLine()
+        // Baca satu bilangan: Integer.parseInt(sc.nextLine())
+
+    }
+}
+@@ c
+== k0
+#include <stdio.h>
+
+int main(void) {
+    // Tulis programmu di sini
+
+    return 0;
+}
+== k1
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    // Baca satu bilangan: scanf("%d", &n);
+    // Baca satu baris: fgets(teks, sizeof teks, stdin);
+
+    return 0;
+}
+@@ cpp
+== k0
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    // Tulis programmu di sini
+
+}
+== k1
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    // Baca satu bilangan: cin >> n;
+    // Baca satu baris: getline(cin, teks);
+
+}
+@@ csharp
+== k0
+using System;
+
+// Tulis programmu di sini
+Console.WriteLine();
+
+== k1
+using System;
+
+// Baca satu baris: Console.ReadLine() ?? ""
+// Baca satu bilangan: int.Parse(Console.ReadLine() ?? "0")
+Console.WriteLine();
+
+@@ php
+== k0
+<?php
+// Tulis programmu di sini
+
+== k1
+<?php
+// Baca satu baris: trim(fgets(STDIN))
+// Baca satu bilangan: (int) fgets(STDIN)
+
+@@ kotlin
+== k0
+fun main() {
+    // Tulis programmu di sini
+
+}
+== k1
+fun main() {
+    // Baca satu baris: readln()
+    // Baca satu bilangan: readln().toInt()
+
+}
+@@ go
+== k0
+package main
+
+import "fmt"
+
+func main() {
+	// Tulis programmu di sini
+	fmt.Println()
+}
+== k1
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+)
+
+var ketik = bufio.NewScanner(os.Stdin)
+
+func bacaTeks() string {
+	ketik.Scan()
+	return ketik.Text()
+}
+
+func bacaAngka() int {
+	n, _ := strconv.Atoi(bacaTeks())
+	return n
+}
+
+func main() {
+	// Baca satu baris: bacaTeks()
+	// Baca satu bilangan: bacaAngka()
+	fmt.Println()
+}
+@@ rust
+== k0
+fn main() {
+    // Tulis programmu di sini
+
+}
+== k1
+use std::io;
+
+fn baca() -> String {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().to_string()
+}
+
+fn main() {
+    // Baca satu baris: baca()
+    // Baca satu bilangan: baca().parse::<i32>().unwrap()
+
+}
+@@ swift
+== k0
+// Tulis programmu di sini
+
+== k1
+// Baca satu baris: readLine() ?? ""
+// Baca satu bilangan: Int(readLine() ?? "") ?? 0
+
+@@ dart
+== k0
+void main() {
+  // Tulis programmu di sini
+
+}
+== k1
+import 'dart:io';
+
+void main() {
+  // Baca satu baris: stdin.readLineSync() ?? ''
+  // Baca satu bilangan: int.parse(stdin.readLineSync() ?? '0')
+
+}
+@@ ruby
+== k0
+# Tulis programmu di sini
+
+== k1
+# Baca satu baris: gets.chomp
+# Baca satu bilangan: gets.to_i
+
+@@ r
+== k0
+# Tulis programmu di sini
+
+== k1
+baris <- readLines("stdin")
+# Baris pertama: baris[1]
+# Baris pertama sebagai bilangan: as.numeric(baris[1])
+
+@@ pascal
+== k0
+program Latihan;
+begin
+  { Tulis programmu di sini }
+
+end.
+== k1
+program Latihan;
+var
+  n: longint;
+begin
+  { Baca satu bilangan: readln(n); }
+
+end.
+@@ lua
+== k0
+-- Tulis programmu di sini
+
+== k1
+-- Baca satu baris: io.read()
+-- Baca satu bilangan: tonumber(io.read())
+
+@@ bash
+== k0
+# Tulis programmu di sini
+
+== k1
+# Baca satu baris: read -r nama
+
+@@ vb
+== k0
+Imports System
+
+Module Program
+    Sub Main()
+        ' Tulis programmu di sini
+
+    End Sub
+End Module
+== k1
+Imports System
+
+Module Program
+    Sub Main()
+        ' Baca satu baris: Console.ReadLine()
+        ' Baca satu bilangan: Integer.Parse(Console.ReadLine())
+
+    End Sub
+End Module
+@@ basic
+== k0
+' Tulis programmu di sini
+
+== k1
+' Baca satu baris: LINE INPUT teks$
+' Baca satu bilangan: INPUT "", n
+
+@@ haskell
+== k0
+main :: IO ()
+main = do
+  -- Tulis programmu di sini
+  putStrLn ""
+== k1
+main :: IO ()
+main = do
+  -- Baca satu baris: nama <- getLine
+  -- Baca satu bilangan: n <- readLn :: IO Int
+  putStrLn ""
+@@ scala
+== k0
+@main def utama(): Unit =
+  // Tulis programmu di sini
+  println()
+== k1
+import scala.io.StdIn.{readInt, readLine}
+
+@main def utama(): Unit =
+  // Baca satu baris: readLine()
+  // Baca satu bilangan: readInt()
+  println()
+@@ julia
+== k0
+# Tulis programmu di sini
+
+== k1
+# Baca satu baris: readline()
+# Baca satu bilangan: parse(Int, readline())
+
+@@ perl
+== k0
+use strict;
+use warnings;
+
+# Tulis programmu di sini
+
+== k1
+use strict;
+use warnings;
+
+# Baca satu baris: chomp(my $teks = <STDIN>);
+
+@@ fortran
+== k0
+program latihan
+  implicit none
+  ! Tulis programmu di sini
+
+end program latihan
+== k1
+program latihan
+  implicit none
+  integer :: n
+  ! Baca satu bilangan: read *, n
+  ! Baca satu baris: read '(a)', teks
+
+end program latihan
+@@ cobol
+== k0
+IDENTIFICATION DIVISION.
+PROGRAM-ID. LATIHAN.
+PROCEDURE DIVISION.
+    *> Tulis programmu di sini
+    STOP RUN.
+== k1
+IDENTIFICATION DIVISION.
+PROGRAM-ID. LATIHAN.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 N  PIC S9(6).
+PROCEDURE DIVISION.
+    *> Baca satu nilai: ACCEPT N
+    STOP RUN.
+@@ prolog
+== k0
+:- initialization(main).
+
+main :-
+    format("~n").
+== k1
+:- initialization(main).
+
+baca_angka(N) :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris).
+
+main :-
+    baca_angka(N),
+    format("~w~n", [N]).
+@@ fsharp
+== k0
+// Tulis programmu di sini
+
+== k1
+open System
+
+// Baca satu baris: Console.ReadLine()
+// Baca satu bilangan: int (Console.ReadLine())
+
+@@ lisp
+== k0
+; Tulis programmu di sini
+
+== k1
+; Baca satu baris: (read-line)
+; Baca satu bilangan: (read)
+
+@@ clojure
+== k0
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  ; Tulis programmu di sini
+  (println ""))
+== k1
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  ; Baca satu baris: (read-line)
+  ; Baca satu bilangan: (parse-long (read-line))
+  (println ""))
+@@ scheme
+== k0
+; Tulis programmu di sini
+
+== k1
+; Baca satu baris: (read-line)
+; Baca satu bilangan: (string->number (read-line))
+
+@@ ocaml
+== k0
+let () =
+  (* Tulis programmu di sini *)
+  print_endline ""
+== k1
+let () =
+  (* Baca satu baris: read_line () *)
+  (* Baca satu bilangan: read_int () *)
+  print_endline ""
+@@ ada
+== k0
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+begin
+   --  Tulis programmu di sini
+   New_Line;
+end Example;
+== k1
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   N : constant Integer := Integer'Value (Get_Line);
+begin
+   --  Bilangan pertama sudah dibaca ke N
+   Put_Line (Integer'Image (N));
+end Example;
+@@ d
+== k0
+import std.stdio;
+
+void main() {
+    // Tulis programmu di sini
+
+}
+== k1
+import std.stdio, std.string, std.conv;
+
+void main() {
+    // Baca satu baris: readln().strip
+    // Baca satu bilangan: readln().strip.to!int
+
+}
+@@ nim
+== k0
+# Tulis programmu di sini
+
+== k1
+import std/strutils
+
+# Baca satu baris: stdin.readLine
+# Baca satu bilangan: stdin.readLine.parseInt
+
+@@ crystal
+== k0
+# Tulis programmu di sini
+
+== k1
+# Baca satu baris: read_line
+# Baca satu bilangan: read_line.to_i
+
+@@ zig
+== k0
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    try out.print("\n", .{});
+    try out.flush();
+}
+== k1
+const std = @import("std");
+
+fn baris(r: *std.Io.Reader) ![]const u8 {
+    return (try r.takeDelimiter('\n')) orelse "";
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const n = try std.fmt.parseInt(i32, try baris(&ketik.interface), 10);
+    try out.print("{d}\n", .{n});
+    try out.flush();
+}
+@@ groovy
+== k0
+// Tulis programmu di sini
+
+== k1
+def baca = System.in.newReader()
+// Baca satu baris: baca.readLine()
+// Baca satu bilangan: baca.readLine() as int
+
+@@ vala
+== k0
+void main() {
+    // Tulis programmu di sini
+
+}
+== k1
+void main() {
+    // Baca satu baris: stdin.read_line()
+    // Baca satu bilangan: int.parse(stdin.read_line())
+
+}
+@@ raku
+== k0
+# Tulis programmu di sini
+
+== k1
+# Baca satu baris: get
+# Baca satu bilangan: get.Int
+
+@@ sql
+== k0
+-- Tulis kuerimu di sini
+
+@@ html
+== k0
+<!-- Tulis HTML-mu di sini -->
+
+@@ css
+== k0
+/* Tulis CSS-mu di sini */
+
+@@ glsl
+== k0
+precision mediump float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+void main() {
+  gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+}
+@@ assembly
+== k0
+section .text
+    global _start
+
+_start:
+    mov rax, 60
+    xor rdi, rdi
+    syscall

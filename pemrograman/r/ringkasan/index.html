@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas R: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) R: 18 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/r/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/r/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas R: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) R: 18 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"R","item":"https://urusanku.id/pemrograman/r/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/r/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/r/">R</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas R</h1><p>18 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/r/">Kembali ke pelajaran R</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/r/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c># Baris ini komentar, tidak dijalankan</i>
+<i class=t>cat</i>(<i class=s>"Halo, dunia!\n"</i>)
+<i class=t>cat</i>(<i class=s>"Ini program R pertamaku.\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code>nama &lt;- <i class=s>"Budi"</i>
+umur &lt;- <i class=n>15</i>
+tinggi &lt;- <i class=n>162.5</i>
+pelajar &lt;- <i class=k>TRUE</i>
+
+<i class=t>cat</i>(<i class=s>"Nama:"</i>, nama, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Umur:"</i>, umur, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Tinggi:"</i>, tinggi, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Pelajar:"</i>, pelajar, <i class=s>"\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code>a &lt;- <i class=n>17</i>
+b &lt;- <i class=n>5</i>
+<i class=t>cat</i>(a, <i class=s>"+"</i>, b, <i class=s>"="</i>, a + b, <i class=s>"\n"</i>)
+<i class=t>cat</i>(a, <i class=s>"-"</i>, b, <i class=s>"="</i>, a - b, <i class=s>"\n"</i>)
+<i class=t>cat</i>(a, <i class=s>"x"</i>, b, <i class=s>"="</i>, a * b, <i class=s>"\n"</i>)
+<i class=t>cat</i>(a, <i class=s>":"</i>, b, <i class=s>"="</i>, a %/% b, <i class=s>"sisa"</i>, a %% b, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Pecahan:"</i>, a / b, <i class=s>"\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/string/">Mengolah teks</a></h2><pre class="kdd"><code>nama &lt;- <i class=s>"Siti Aminah"</i>
+<i class=t>cat</i>(<i class=t>paste0</i>(<i class=s>"Halo, "</i>, nama, <i class=s>"!"</i>), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Panjang:"</i>, <i class=f>nchar</i>(nama), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=f>toupper</i>(nama), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=f>substr</i>(nama, <i class=n>1</i>, <i class=n>4</i>), <i class=s>"\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/input/">Membaca masukan</a></h2><pre class="kdd"><code>baris &lt;- <i class=t>readLines</i>(<i class=s>"stdin"</i>)
+nama &lt;- baris[<i class=n>1</i>]
+lahir &lt;- <i class=f>as.numeric</i>(baris[<i class=n>2</i>])
+<i class=t>cat</i>(<i class=s>"Halo, "</i>, nama, <i class=s>"!\n"</i>, sep = <i class=s>""</i>)
+<i class=t>cat</i>(<i class=s>"Tahun 2027 umurmu "</i>, <i class=n>2027</i> - lahir, <i class=s>".\n"</i>, sep = <i class=s>""</i>)</code></pre></section><section><h2><a href="/pemrograman/r/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code>nilai &lt;- <i class=n>78</i>
+
+<i class=k>if</i> (nilai &gt;= <i class=n>70</i>) {
+  <i class=t>cat</i>(<i class=s>"Lulus\n"</i>)
+} <i class=k>else</i> {
+  <i class=t>cat</i>(<i class=s>"Belum lulus\n"</i>)
+}
+
+<i class=k>if</i> (nilai &gt;= <i class=n>85</i>) {
+  <i class=t>cat</i>(<i class=s>"Predikat A\n"</i>)
+} <i class=k>else</i> <i class=k>if</i> (nilai &gt;= <i class=n>75</i>) {
+  <i class=t>cat</i>(<i class=s>"Predikat B\n"</i>)
+} <i class=k>else</i> {
+  <i class=t>cat</i>(<i class=s>"Predikat C\n"</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/r/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code>hari &lt;- <i class=n>3</i>
+nama &lt;- <i class=f>switch</i>(<i class=f>as.character</i>(hari), <i class=s>"1"</i> = <i class=s>"Senin"</i>, <i class=s>"2"</i> = <i class=s>"Selasa"</i>, <i class=s>"3"</i> = <i class=s>"Rabu"</i>, <i class=s>"hari lain"</i>)
+<i class=t>cat</i>(<i class=s>"Hari ke-"</i>, hari, <i class=s>": "</i>, nama, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+
+<i class=t>cat</i>(<i class=f>switch</i>(<i class=f>as.character</i>(hari), <i class=s>"6"</i> = , <i class=s>"7"</i> = <i class=s>"Libur"</i>, <i class=s>"Masuk sekolah"</i>), <i class=s>"\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=t>cat</i>(<i class=n>1</i>:<i class=n>5</i>, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=t>seq</i>(<i class=n>10</i>, <i class=n>2</i>, by = -<i class=n>2</i>), <i class=s>"\n"</i>)
+
+<i class=k>for</i> (i <i class=k>in</i> <i class=n>1</i>:<i class=n>3</i>) {
+  <i class=t>cat</i>(<i class=f>strrep</i>(<i class=s>"*"</i>, i), <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/r/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code>tabungan &lt;- <i class=n>10000</i>
+minggu &lt;- <i class=n>0</i>
+
+<i class=k>while</i> (tabungan &lt; <i class=n>25000</i>) {
+  tabungan &lt;- tabungan + <i class=n>5000</i>
+  minggu &lt;- minggu + <i class=n>1</i>
+  <i class=t>cat</i>(<i class=s>"Minggu "</i>, minggu, <i class=s>": "</i>, tabungan, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+}
+
+<i class=t>cat</i>(<i class=s>"Cukup setelah"</i>, minggu, <i class=s>"minggu\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/fungsi/">Fungsi</a></h2><pre class="kdd"><code>sapa &lt;- <i class=k>function</i>(nama) {
+  <i class=t>cat</i>(<i class=s>"Halo, "</i>, nama, <i class=s>"!\n"</i>, sep = <i class=s>""</i>)
+}
+
+luas &lt;- <i class=k>function</i>(panjang, lebar) {
+  panjang * lebar
+}
+
+<i class=f>sapa</i>(<i class=s>"Andi"</i>)
+<i class=f>sapa</i>(<i class=s>"Dewi"</i>)
+<i class=t>cat</i>(<i class=s>"Luas:"</i>, <i class=f>luas</i>(panjang = <i class=n>6</i>, lebar = <i class=n>4</i>), <i class=s>"\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/array/">Daftar nilai</a></h2><pre class="kdd"><code>buah &lt;- <i class=t>c</i>(<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>)
+buah &lt;- <i class=t>c</i>(buah, <i class=s>"langsat"</i>)
+
+<i class=t>cat</i>(<i class=s>"Banyak buah:"</i>, <i class=t>length</i>(buah), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Buah pertama:"</i>, buah[<i class=n>1</i>], <i class=s>"\n"</i>)
+
+<i class=k>for</i> (i <i class=k>in</i> <i class=f>seq_along</i>(buah)) {
+  <i class=t>cat</i>(i, <i class=s>". "</i>, buah[i], <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/r/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code>stok &lt;- <i class=t>c</i>(beras = <i class=n>10</i>, gula = <i class=n>5</i>)
+stok[<i class=s>"beras"</i>] &lt;- <i class=n>12</i>
+stok[<i class=s>"kopi"</i>] &lt;- <i class=n>30</i>
+
+<i class=t>cat</i>(<i class=s>"Stok gula:"</i>, stok[[<i class=s>"gula"</i>]], <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Telur ada?"</i>, <i class=k>if</i> (<i class=s>"telur"</i> %<i class=k>in</i>% <i class=t>names</i>(stok)) <i class=s>"ya"</i> <i class=k>else</i> <i class=s>"tidak"</i>, <i class=s>"\n"</i>)
+
+<i class=k>for</i> (nama <i class=k>in</i> <i class=t>names</i>(stok)) {
+  <i class=t>cat</i>(nama, <i class=s>": "</i>, stok[[nama]], <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+}</code></pre></section><section><h2><a href="/pemrograman/r/objek/">Objek dan struct</a></h2><pre class="kdd"><code>kucing &lt;- <i class=k>function</i>(nama, umur) <i class=t>list</i>(nama = nama, umur = umur)
+
+suara &lt;- <i class=k>function</i>(k) <i class=t>cat</i>(k$nama, <i class=s>": Meong!\n"</i>, sep = <i class=s>""</i>)
+
+ulang_tahun &lt;- <i class=k>function</i>(k) {
+  k$umur &lt;- k$umur + <i class=n>1</i>
+  k
+}
+
+k &lt;- <i class=f>kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>cat</i>(k$nama, <i class=s>"umur"</i>, k$umur, <i class=s>"tahun\n"</i>)
+<i class=f>suara</i>(k)
+k &lt;- <i class=f>ulang_tahun</i>(k)
+<i class=t>cat</i>(k$nama, <i class=s>"umur"</i>, k$umur, <i class=s>"tahun\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code>ubah &lt;- <i class=k>function</i>(teks) {
+  angka &lt;- <i class=f>suppressWarnings</i>(<i class=f>as.integer</i>(teks))
+  <i class=k>if</i> (<i class=f>is.na</i>(angka)) <i class=f>stop</i>(<i class=t>paste0</i>(<i class=s>'"'</i>, teks, <i class=s>'" bukan bilangan'</i>))
+  angka
+}
+
+<i class=k>for</i> (teks <i class=k>in</i> <i class=t>c</i>(<i class=s>"12"</i>, <i class=s>"12a"</i>)) {
+  <i class=f>tryCatch</i>({
+    angka &lt;- <i class=f>ubah</i>(teks)
+    <i class=t>cat</i>(<i class=s>"Hasil:"</i>, angka * <i class=n>10</i>, <i class=s>"\n"</i>)
+  }, error = <i class=k>function</i>(e) <i class=t>cat</i>(<i class=f>conditionMessage</i>(e), <i class=s>"\n"</i>))
+}
+<i class=t>cat</i>(<i class=s>"Program tetap berjalan\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code>angka &lt;- <i class=t>c</i>(<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>)
+
+besar &lt;- angka[angka &gt; <i class=n>5</i>]
+dua_kali &lt;- <i class=f>sapply</i>(angka, \(x) x * <i class=n>2</i>)
+
+<i class=t>cat</i>(<i class=s>"Lebih dari 5:"</i>, besar, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Dikali dua:"</i>, dua_kali, <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Jumlah:"</i>, <i class=t>sum</i>(angka), <i class=s>"\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code>keranjang &lt;- <i class=t>data.frame</i>(
+  nama = <i class=t>c</i>(<i class=s>"Beras"</i>, <i class=s>"Gula"</i>, <i class=s>"Telur"</i>),
+  jumlah = <i class=t>c</i>(<i class=n>2</i>, <i class=n>1</i>, <i class=n>10</i>),
+  harga = <i class=t>c</i>(<i class=n>15000</i>, <i class=n>17500</i>, <i class=n>2500</i>)
+)
+keranjang$subtotal &lt;- keranjang$jumlah * keranjang$harga
+garis &lt;- <i class=f>strrep</i>(<i class=s>"-"</i>, <i class=n>30</i>)
+
+<i class=t>cat</i>(<i class=s>"WARUNG BU SARI\n"</i>)
+<i class=t>cat</i>(garis, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+<i class=f>with</i>(keranjang, <i class=t>cat</i>(<i class=t>sprintf</i>(<i class=s>"%-10s%2.0f x %5.0f%10.0f\n"</i>, nama, jumlah, harga, subtotal), sep = <i class=s>""</i>))
+<i class=t>cat</i>(garis, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+
+total &lt;- <i class=t>sum</i>(keranjang$subtotal)
+diskon &lt;- <i class=k>if</i> (total &gt;= <i class=n>50000</i>) total %/% <i class=n>10</i> <i class=k>else</i> <i class=n>0</i>
+<i class=t>cat</i>(<i class=t>sprintf</i>(<i class=s>"%-20s%10.0f\n"</i>, <i class=t>c</i>(<i class=s>"Total"</i>, <i class=s>"Diskon 10%"</i>, <i class=s>"Bayar"</i>), <i class=t>c</i>(total, diskon, total - diskon)), sep = <i class=s>""</i>)</code></pre></section><section><h2><a href="/pemrograman/r/data-frame/">Data frame</a></h2><pre class="kdd"><code>siswa &lt;- <i class=t>data.frame</i>(
+  nama = <i class=t>c</i>(<i class=s>"Ani"</i>, <i class=s>"Budi"</i>, <i class=s>"Citra"</i>, <i class=s>"Dodi"</i>),
+  kelas = <i class=t>c</i>(<i class=s>"7A"</i>, <i class=s>"7B"</i>, <i class=s>"7A"</i>, <i class=s>"7B"</i>),
+  nilai = <i class=t>c</i>(<i class=n>90</i>, <i class=n>75</i>, <i class=n>84</i>, <i class=n>61</i>)
+)
+
+<i class=t>print</i>(siswa[siswa$nilai &gt;= <i class=n>80</i>, ])
+<i class=t>print</i>(<i class=f>aggregate</i>(nilai ~ kelas, data = siswa, FUN = <i class=t>mean</i>))
+<i class=t>cat</i>(<i class=s>"Tertinggi:"</i>, siswa$nama[<i class=f>which.max</i>(siswa$nilai)], <i class=s>"\n"</i>)</code></pre></section><section><h2><a href="/pemrograman/r/statistik-dasar/">Statistik dasar</a></h2><pre class="kdd"><code>tinggi &lt;- <i class=t>c</i>(<i class=n>150</i>, <i class=n>155</i>, <i class=n>160</i>, <i class=n>165</i>, <i class=n>170</i>)
+berat &lt;- <i class=t>c</i>(<i class=n>45</i>, <i class=n>50</i>, <i class=n>54</i>, <i class=n>61</i>, <i class=n>65</i>)
+
+<i class=t>cat</i>(<i class=s>"Rata-rata:"</i>, <i class=t>mean</i>(berat), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Median:"</i>, <i class=f>median</i>(berat), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Simpangan baku:"</i>, <i class=f>round</i>(<i class=f>sd</i>(berat), <i class=n>2</i>), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Korelasi:"</i>, <i class=f>round</i>(<i class=f>cor</i>(tinggi, berat), <i class=n>3</i>), <i class=s>"\n"</i>)
+
+garis &lt;- <i class=f>lm</i>(berat ~ tinggi)
+<i class=t>cat</i>(<i class=s>"Kemiringan:"</i>, <i class=f>round</i>(<i class=f>coef</i>(garis)[[<i class=s>"tinggi"</i>]], <i class=n>2</i>), <i class=s>"\n"</i>)
+<i class=t>cat</i>(<i class=s>"Perkiraan untuk 175 cm:"</i>, <i class=f>round</i>(<i class=f>predict</i>(garis, <i class=t>data.frame</i>(tinggi = <i class=n>175</i>)), <i class=n>1</i>), <i class=s>"\n"</i>)</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas OCaml: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) OCaml: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/ocaml/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/ocaml/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas OCaml: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) OCaml: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"OCaml","item":"https://urusanku.id/pemrograman/ocaml/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/ocaml/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/ocaml/">OCaml</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas OCaml</h1><p>16 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/ocaml/">Kembali ke pelajaran OCaml</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/ocaml/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c>(* Baris ini komentar, tidak dijalankan *)</i>
+<i class=k>let</i> () =
+  print_endline <i class=s>"Halo, dunia!"</i>;
+  print_endline <i class=s>"Ini program OCaml pertamaku."</i></code></pre></section><section><h2><a href="/pemrograman/ocaml/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> nama = <i class=s>"Budi"</i> <i class=k>in</i>
+  <i class=k>let</i> umur = <i class=n>15</i> <i class=k>in</i>
+  <i class=k>let</i> tinggi = <i class=n>162.5</i> <i class=k>in</i>
+  <i class=k>let</i> pelajar = <i class=k>true</i> <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Nama: %s\n"</i> nama;
+  <i class=t>Printf</i>.printf <i class=s>"Umur: %d\n"</i> umur;
+  <i class=t>Printf</i>.printf <i class=s>"Tinggi: %.1f\n"</i> tinggi;
+  <i class=t>Printf</i>.printf <i class=s>"Pelajar: %b\n"</i> pelajar</code></pre></section><section><h2><a href="/pemrograman/ocaml/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> a = <i class=n>17</i> <i class=k>and</i> b = <i class=n>5</i> <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"%d + %d = %d\n"</i> a b (a + b);
+  <i class=t>Printf</i>.printf <i class=s>"%d - %d = %d\n"</i> a b (a - b);
+  <i class=t>Printf</i>.printf <i class=s>"%d x %d = %d\n"</i> a b (a * b);
+  <i class=t>Printf</i>.printf <i class=s>"%d : %d = %d sisa %d\n"</i> a b (a / b) (a mod b);
+  <i class=t>Printf</i>.printf <i class=s>"Pecahan: %.1f\n"</i> (float_of_int a /. float_of_int b)</code></pre></section><section><h2><a href="/pemrograman/ocaml/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> nama = <i class=s>"Siti Aminah"</i> <i class=k>in</i>
+  print_endline (<i class=s>"Halo, "</i> ^ nama ^ <i class=s>"!"</i>);
+  <i class=t>Printf</i>.printf <i class=s>"Panjang: %d\n"</i> (<i class=t>String</i>.length nama);
+  print_endline (<i class=t>String</i>.uppercase_ascii nama);
+  print_endline (<i class=t>String</i>.sub nama <i class=n>0</i> <i class=n>4</i>)</code></pre></section><section><h2><a href="/pemrograman/ocaml/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> nama = read_line () <i class=k>in</i>
+  <i class=k>let</i> lahir = read_int () <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Halo, %s!\n"</i> nama;
+  <i class=t>Printf</i>.printf <i class=s>"Tahun 2027 umurmu %d.\n"</i> (<i class=n>2027</i> - lahir)</code></pre></section><section><h2><a href="/pemrograman/ocaml/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> nilai = <i class=n>78</i> <i class=k>in</i>
+  print_endline (<i class=k>if</i> nilai &gt;= <i class=n>70</i> <i class=k>then</i> <i class=s>"Lulus"</i> <i class=k>else</i> <i class=s>"Belum lulus"</i>);
+  <i class=k>let</i> predikat =
+    <i class=k>if</i> nilai &gt;= <i class=n>85</i> <i class=k>then</i> <i class=s>"A"</i>
+    <i class=k>else</i> <i class=k>if</i> nilai &gt;= <i class=n>75</i> <i class=k>then</i> <i class=s>"B"</i>
+    <i class=k>else</i> <i class=s>"C"</i>
+  <i class=k>in</i>
+  print_endline (<i class=s>"Predikat "</i> ^ predikat)</code></pre></section><section><h2><a href="/pemrograman/ocaml/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> hari = <i class=n>3</i> <i class=k>in</i>
+  <i class=k>let</i> nama =
+    <i class=k>match</i> hari <i class=k>with</i>
+    | <i class=n>1</i> -&gt; <i class=s>"Senin"</i>
+    | <i class=n>2</i> -&gt; <i class=s>"Selasa"</i>
+    | <i class=n>3</i> -&gt; <i class=s>"Rabu"</i>
+    | _ -&gt; <i class=s>"hari lain"</i>
+  <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Hari ke-%d: %s\n"</i> hari nama;
+  print_endline (<i class=k>match</i> hari <i class=k>with</i> <i class=n>6</i> | <i class=n>7</i> -&gt; <i class=s>"Libur"</i> | _ -&gt; <i class=s>"Masuk sekolah"</i>)</code></pre></section><section><h2><a href="/pemrograman/ocaml/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>for</i> i = <i class=n>1</i> <i class=k>to</i> <i class=n>5</i> <i class=k>do</i>
+    <i class=t>Printf</i>.printf <i class=s>"%d "</i> i
+  <i class=k>done</i>;
+  print_newline ();
+  <i class=k>for</i> i = <i class=n>5</i> <i class=k>downto</i> <i class=n>1</i> <i class=k>do</i>
+    <i class=t>Printf</i>.printf <i class=s>"%d "</i> (i * <i class=n>2</i>)
+  <i class=k>done</i>;
+  print_newline ();
+  <i class=k>for</i> i = <i class=n>1</i> <i class=k>to</i> <i class=n>3</i> <i class=k>do</i>
+    print_endline (<i class=t>String</i>.make i <i class=s>'*'</i>)
+  <i class=k>done</i></code></pre></section><section><h2><a href="/pemrograman/ocaml/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> tabungan = <i class=t>ref</i> <i class=n>10000</i> <i class=k>in</i>
+  <i class=k>let</i> minggu = <i class=t>ref</i> <i class=n>0</i> <i class=k>in</i>
+  <i class=k>while</i> !tabungan &lt; <i class=n>25000</i> <i class=k>do</i>
+    tabungan := !tabungan + <i class=n>5000</i>;
+    minggu := !minggu + <i class=n>1</i>;
+    <i class=t>Printf</i>.printf <i class=s>"Minggu %d: %d\n"</i> !minggu !tabungan
+  <i class=k>done</i>;
+  <i class=t>Printf</i>.printf <i class=s>"Cukup setelah %d minggu\n"</i> !minggu</code></pre></section><section><h2><a href="/pemrograman/ocaml/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>let</i> sapa nama = <i class=t>Printf</i>.printf <i class=s>"Halo, %s!\n"</i> nama
+
+<i class=k>let</i> luas panjang lebar = panjang * lebar
+
+<i class=k>let</i> () =
+  sapa <i class=s>"Andi"</i>;
+  sapa <i class=s>"Dewi"</i>;
+  <i class=t>Printf</i>.printf <i class=s>"Luas: %d\n"</i> (luas <i class=n>6</i> <i class=n>4</i>)</code></pre></section><section><h2><a href="/pemrograman/ocaml/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> buah = [ <i class=s>"apel"</i>; <i class=s>"jeruk"</i>; <i class=s>"mangga"</i> ] @ [ <i class=s>"langsat"</i> ] <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Banyak buah: %d\n"</i> (<i class=t>List</i>.length buah);
+  <i class=t>Printf</i>.printf <i class=s>"Buah pertama: %s\n"</i> (<i class=t>List</i>.hd buah);
+  <i class=t>List</i>.iteri (<i class=k>fun</i> i b -&gt; <i class=t>Printf</i>.printf <i class=s>"%d. %s\n"</i> (i + <i class=n>1</i>) b) buah</code></pre></section><section><h2><a href="/pemrograman/ocaml/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>module</i> Peta = Map.Make (<i class=t>String</i>)
+
+<i class=k>let</i> () =
+  <i class=k>let</i> stok =
+    Peta.empty |&gt; Peta.add <i class=s>"beras"</i> <i class=n>10</i> |&gt; Peta.add <i class=s>"gula"</i> <i class=n>5</i> |&gt; Peta.add <i class=s>"beras"</i> <i class=n>12</i> |&gt; Peta.add <i class=s>"kopi"</i> <i class=n>30</i>
+  <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Stok gula: %d\n"</i> (Peta.find <i class=s>"gula"</i> stok);
+  <i class=t>Printf</i>.printf <i class=s>"Telur ada? %s\n"</i> (<i class=k>if</i> Peta.mem <i class=s>"telur"</i> stok <i class=k>then</i> <i class=s>"ya"</i> <i class=k>else</i> <i class=s>"tidak"</i>);
+  Peta.iter (<i class=k>fun</i> nama jumlah -&gt; <i class=t>Printf</i>.printf <i class=s>"%s: %d\n"</i> nama jumlah) stok</code></pre></section><section><h2><a href="/pemrograman/ocaml/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>type</i> kucing = { nama : <i class=t>string</i>; umur : <i class=t>int</i> }
+
+<i class=k>let</i> keterangan k = <i class=t>Printf</i>.printf <i class=s>"%s umur %d tahun\n"</i> k.nama k.umur
+<i class=k>let</i> suara k = <i class=t>Printf</i>.printf <i class=s>"%s: Meong!\n"</i> k.nama
+<i class=k>let</i> ulang_tahun k = { k <i class=k>with</i> umur = k.umur + <i class=n>1</i> }
+
+<i class=k>let</i> () =
+  <i class=k>let</i> k = { nama = <i class=s>"Belang"</i>; umur = <i class=n>2</i> } <i class=k>in</i>
+  keterangan k;
+  suara k;
+  keterangan (ulang_tahun k)</code></pre></section><section><h2><a href="/pemrograman/ocaml/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>let</i> ubah teks =
+  <i class=k>match</i> int_of_string_opt teks <i class=k>with</i>
+  | <i class=t>Some</i> angka -&gt; <i class=t>Printf</i>.printf <i class=s>"Hasil: %d\n"</i> (angka * <i class=n>10</i>)
+  | <i class=t>None</i> -&gt; <i class=t>Printf</i>.printf <i class=s>"\"%s\" bukan bilangan\n"</i> teks
+
+<i class=k>let</i> () =
+  <i class=t>List</i>.iter ubah [ <i class=s>"12"</i>; <i class=s>"12a"</i> ];
+  print_endline <i class=s>"Program tetap berjalan"</i></code></pre></section><section><h2><a href="/pemrograman/ocaml/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>let</i> gabung data = data |&gt; <i class=t>List</i>.map string_of_int |&gt; <i class=t>String</i>.concat <i class=s>" "</i>
+
+<i class=k>let</i> () =
+  <i class=k>let</i> angka = [ <i class=n>3</i>; <i class=n>8</i>; <i class=n>5</i>; <i class=n>12</i>; <i class=n>7</i> ] <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Lebih dari 5: %s\n"</i> (gabung (<i class=t>List</i>.filter (<i class=k>fun</i> x -&gt; x &gt; <i class=n>5</i>) angka));
+  <i class=t>Printf</i>.printf <i class=s>"Dikali dua: %s\n"</i> (gabung (<i class=t>List</i>.map (<i class=k>fun</i> x -&gt; x * <i class=n>2</i>) angka));
+  <i class=t>Printf</i>.printf <i class=s>"Jumlah: %d\n"</i> (<i class=t>List</i>.fold_left ( + ) <i class=n>0</i> angka)</code></pre></section><section><h2><a href="/pemrograman/ocaml/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>type</i> barang = { nama : <i class=t>string</i>; jumlah : <i class=t>int</i>; harga : <i class=t>int</i> }
+
+<i class=k>let</i> subtotal b = b.jumlah * b.harga
+<i class=k>let</i> kolom judul nilai = <i class=t>Printf</i>.printf <i class=s>"%-20s%10d\n"</i> judul nilai
+
+<i class=k>let</i> () =
+  <i class=k>let</i> keranjang =
+    [ { nama = <i class=s>"Beras"</i>; jumlah = <i class=n>2</i>; harga = <i class=n>15000</i> };
+      { nama = <i class=s>"Gula"</i>; jumlah = <i class=n>1</i>; harga = <i class=n>17500</i> };
+      { nama = <i class=s>"Telur"</i>; jumlah = <i class=n>10</i>; harga = <i class=n>2500</i> } ]
+  <i class=k>in</i>
+  <i class=k>let</i> garis = <i class=t>String</i>.make <i class=n>30</i> <i class=s>'-'</i> <i class=k>in</i>
+  <i class=k>let</i> total = <i class=t>List</i>.fold_left (<i class=k>fun</i> t b -&gt; t + subtotal b) <i class=n>0</i> keranjang <i class=k>in</i>
+  <i class=k>let</i> diskon = <i class=k>if</i> total &gt;= <i class=n>50000</i> <i class=k>then</i> total / <i class=n>10</i> <i class=k>else</i> <i class=n>0</i> <i class=k>in</i>
+  print_endline <i class=s>"WARUNG BU SARI"</i>;
+  print_endline garis;
+  <i class=t>List</i>.iter (<i class=k>fun</i> b -&gt; <i class=t>Printf</i>.printf <i class=s>"%-10s%2d x %5d%10d\n"</i> b.nama b.jumlah b.harga (subtotal b)) keranjang;
+  print_endline garis;
+  kolom <i class=s>"Total"</i> total;
+  kolom <i class=s>"Diskon 10%"</i> diskon;
+  kolom <i class=s>"Bayar"</i> (total - diskon)</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

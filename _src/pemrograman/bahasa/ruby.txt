@@ -1,0 +1,449 @@
+nama: Ruby
+singkat: Rb
+tahun: 1995
+oleh: Yukihiro Matsumoto
+berkas: main.rb
+situs: https://www.ruby-lang.org/id/
+dok: https://www.ruby-lang.org/id/documentation/quickstart/
+sulit: 2
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Kodenya terbaca seperti kalimat, terkenal lewat Ruby on Rails.
+pakai: Situs web dengan Rails|Otomatisasi|Purwarupa cepat
+terkenal: GitHub dan Shopify dibangun dengan Ruby on Rails.
+@@ tentang
+Pembuat Ruby ingin bahasa yang membuat programer senang. Hasilnya kode yang ringkas dan enak dibaca, dengan banyak cara untuk mengatakan hal yang sama.
+
+Di Ruby semua hal adalah objek, bahkan bilangan. Kamu bisa menulis `3.times` atau `5.even?`. Namanya melejit berkat Ruby on Rails, kerangka web yang membuat situs lengkap bisa jadi dalam hitungan hari.
+@@ pasang
+Di Windows, pasang RubyInstaller dari rubyinstaller.org. Di Ubuntu cukup `sudo apt install ruby-full`.
+Ketik `ruby -v` di terminal untuk memastikan.
+Simpan sebagai `main.rb`, lalu jalankan dengan `ruby main.rb`. Untuk mencoba-coba baris demi baris, ketik `irb`.
+@@ salah
+Lupa end: Setiap `if`, `def`, `class`, `while`, dan `do` harus ditutup dengan `end`.
+Lupa chomp: `gets` membawa tanda pindah baris. Bersihkan dengan `gets.chomp`.
+Pembagian bulat: `7 / 2` hasilnya 3. Tulis `7 / 2.0` atau `7.fdiv(2)`.
+Kutip satu untuk sisipan: `#{nama}` hanya diganti di dalam kutip dua.
+@@ halo
+`puts` menampilkan lalu pindah baris, `print` menampilkan tanpa pindah baris. Tanda kurungnya boleh dihilangkan. Komentar diawali `#`.
+== contoh
+# Baris ini komentar, tidak dijalankan
+puts "Halo, dunia!"
+puts "Ini program Ruby pertamaku."
+== jawab
+puts "Selamat datang!"
+puts "Aku belajar Ruby."
+@@ variabel
+Variabel langsung dibuat saat diisi, tanpa kata pembuka dan tanpa tipe. Di dalam kutip dua, `#{nama}` diganti dengan nilainya.
+
+Nama yang diawali huruf besar, seperti `PI`, dianggap tetapan yang tidak seharusnya berubah.
+== contoh
+nama = "Budi"
+umur = 15
+tinggi = 162.5
+pelajar = true
+
+puts "Nama: #{nama}"
+puts "Umur: #{umur}"
+puts "Tinggi: #{tinggi}"
+puts "Pelajar: #{pelajar}"
+== jawab
+barang = "Buku tulis"
+harga = 4500
+puts "#{barang} harganya #{harga} rupiah"
+@@ hitung
+Membagi dua bilangan bulat membuang pecahannya. Pakai `fdiv` untuk hasil lengkap. `divmod` memberi hasil bagi dan sisanya sekaligus.
+== contoh
+a = 17
+b = 5
+puts "#{a} + #{b} = #{a + b}"
+puts "#{a} - #{b} = #{a - b}"
+puts "#{a} x #{b} = #{a * b}"
+puts "#{a} : #{b} = #{a / b} sisa #{a % b}"
+puts "Pecahan: #{a.fdiv(b)}"
+== jawab
+jam, menit = 250.divmod(60)
+puts "#{jam} jam #{menit} menit"
+@@ teks
+Teks adalah objek dengan banyak metode: `length`, `upcase`, `reverse`, `capitalize`. Potongan diambil dengan `nama[0, 4]`, artinya mulai dari indeks 0 sebanyak 4 huruf.
+== contoh
+nama = "Siti Aminah"
+puts "Halo, " + nama + "!"
+puts "Panjang: #{nama.length}"
+puts nama.upcase
+puts nama[0, 4]
+== jawab
+kata = "Kalimantan"
+puts kata.length
+puts kata[0, 3].upcase
+@@ masukan
+`gets` membaca satu baris lengkap dengan tanda pindah barisnya. `chomp` membuang tanda itu, dan `to_i` mengubah teks menjadi bilangan bulat.
+
+`"abc".to_i` tidak menimbulkan kesalahan, hasilnya 0. Kalau ingin ketat, pakai `Integer("abc")`.
+== contoh
+nama = gets.chomp
+lahir = gets.to_i
+puts "Halo, #{nama}!"
+puts "Tahun 2027 umurmu #{2027 - lahir}."
+== jawab
+nama = gets.chomp
+umur = gets.to_i
+puts "#{nama} tahun depan berumur #{umur + 1} tahun"
+@@ jika
+Bentuknya `if`, `elsif` (tanpa huruf e kedua), `else`, dan ditutup `end`. Untuk satu perintah, syaratnya boleh ditaruh di belakang: `puts "Lulus" if nilai >= 70`.
+
+`unless` adalah kebalikan `if`: dikerjakan kalau syaratnya salah.
+== contoh
+nilai = 78
+
+if nilai >= 70
+  puts "Lulus"
+else
+  puts "Belum lulus"
+end
+
+if nilai >= 85
+  puts "Predikat A"
+elsif nilai >= 75
+  puts "Predikat B"
+else
+  puts "Predikat C"
+end
+== jawab
+n = gets.to_i
+puts n.even? ? "Genap" : "Ganjil"
+@@ pilihan
+`case` memeriksa satu nilai dengan beberapa `when`. Kemungkinannya boleh dipisah koma atau berupa rentang seperti `1..5`. Hasilnya bisa langsung disimpan.
+== contoh
+hari = 3
+
+nama = case hari
+       when 1 then "Senin"
+       when 2 then "Selasa"
+       when 3 then "Rabu"
+       else "hari lain"
+       end
+puts "Hari ke-#{hari}: #{nama}"
+
+case hari
+when 6, 7
+  puts "Libur"
+else
+  puts "Masuk sekolah"
+end
+== jawab
+bulan = gets.to_i
+puts case bulan
+     when 2 then 28
+     when 4, 6, 9, 11 then 30
+     else 31
+     end
+@@ ulang
+Orang Ruby jarang memakai `for`. Yang lebih umum adalah metode milik bilangan: `1.upto(5)`, `10.step(1, -2)`, atau `5.times`. Bagian `do |i| ... end` disebut blok, dan `i` berisi hitungannya.
+== contoh
+1.upto(5) { |i| print i, " " }
+puts
+
+10.step(1, -2) { |i| print i, " " }
+puts
+
+1.upto(3) do |i|
+  puts "*" * i
+end
+== jawab
+n = gets.to_i
+1.upto(5) do |i|
+  puts "#{n} x #{i} = #{n * i}"
+end
+@@ selama
+`while` mengulang selama syaratnya benar, `until` mengulang sampai syaratnya benar. `loop do ... end` berputar terus sampai `break`.
+== contoh
+tabungan = 10000
+minggu = 0
+
+while tabungan < 25000
+  tabungan += 5000
+  minggu += 1
+  puts "Minggu #{minggu}: #{tabungan}"
+end
+
+puts "Cukup setelah #{minggu} minggu"
+== jawab
+jumlah = 0
+until (n = gets.to_i).zero?
+  jumlah += n
+end
+puts jumlah
+@@ fungsi
+Fungsi dibuat dengan `def` dan ditutup `end`. Nilai baris terakhir otomatis menjadi hasilnya, jadi `return` hanya ditulis kalau ingin keluar lebih awal.
+
+Kebiasaannya, metode yang menjawab ya atau tidak diberi nama berakhiran tanda tanya, seperti `lulus?`.
+== contoh
+def sapa(nama)
+  puts "Halo, #{nama}!"
+end
+
+def luas(panjang, lebar)
+  panjang * lebar
+end
+
+sapa("Andi")
+sapa("Dewi")
+puts "Luas: #{luas(6, 4)}"
+== jawab
+def terbesar(a, b)
+  a > b ? a : b
+end
+
+x = gets.to_i
+y = gets.to_i
+puts terbesar(x, y)
+@@ daftar
+`<<` menambah isi di belakang. `first` dan `last` mengambil ujungnya. `each_with_index` memberi isi dan nomor urutnya, sedangkan `each.with_index(1)` mulai menghitung dari 1.
+== contoh
+buah = ["apel", "jeruk", "mangga"]
+buah << "langsat"
+
+puts "Banyak buah: #{buah.size}"
+puts "Buah pertama: #{buah.first}"
+
+buah.each.with_index(1) do |b, nomor|
+  puts "#{nomor}. #{b}"
+end
+== jawab
+n = gets.to_i
+data = Array.new(n) { gets.to_i }
+puts data.reverse.join(" ")
+@@ pasangan
+Pasangan kunci dan nilai bernama Hash. Kuncinya sering berupa simbol, seperti `:beras`, yaitu nama ringan yang diawali titik dua. Menulis `beras: 10` sama dengan `:beras => 10`.
+
+`fetch` memungkinkanmu memberi nilai cadangan.
+== contoh
+stok = { beras: 10, gula: 5 }
+stok[:beras] = 12
+stok[:kopi] = 30
+
+puts "Stok gula: #{stok[:gula]}"
+puts "Telur ada? #{stok.key?(:telur) ? 'ya' : 'tidak'}"
+
+stok.each do |nama, jumlah|
+  puts "#{nama}: #{jumlah}"
+end
+== jawab
+harga = { "beras" => 15000, "gula" => 17500, "telur" => 28000 }
+puts harga.fetch(gets.chomp, "Tidak ada")
+@@ objek
+Data milik objek diawali `@` dan tidak terlihat dari luar. `attr_reader` membuat pembacanya, `attr_accessor` membuat pembaca sekaligus pengisinya. `initialize` dijalankan saat objek dibuat dengan `.new`.
+== contoh
+class Kucing
+  attr_reader :nama, :umur
+
+  def initialize(nama, umur)
+    @nama = nama
+    @umur = umur
+  end
+
+  def suara
+    puts "#{@nama}: Meong!"
+  end
+
+  def ulang_tahun
+    @umur += 1
+  end
+end
+
+k = Kucing.new("Belang", 2)
+puts "#{k.nama} umur #{k.umur} tahun"
+k.suara
+k.ulang_tahun
+puts "#{k.nama} umur #{k.umur} tahun"
+== jawab
+class Barang
+  attr_reader :nama
+
+  def initialize(nama, harga, jumlah)
+    @nama = nama
+    @harga = harga
+    @jumlah = jumlah
+  end
+
+  def total
+    @harga * @jumlah
+  end
+end
+
+b = Barang.new(gets.chomp, gets.to_i, gets.to_i)
+puts "#{b.nama}: #{b.total}"
+@@ galat
+Kesalahan ditangkap dengan `rescue`. Di dalam `def`, kamu tidak perlu menulis `begin` dulu. `ensure` selalu dijalankan di akhir, dan `raise` melempar kesalahan buatan sendiri.
+== contoh
+def ubah(teks)
+  angka = Integer(teks)
+  puts "Hasil: #{angka * 10}"
+rescue ArgumentError
+  puts "\"#{teks}\" bukan bilangan"
+end
+
+ubah("12")
+ubah("12a")
+puts "Program tetap berjalan"
+== jawab
+a = gets.to_i
+b = gets.to_i
+begin
+  puts a / b
+rescue ZeroDivisionError
+  puts "Tidak bisa dibagi nol"
+end
+@@ nilai
+Blok adalah ciri khas Ruby. `select` menyaring, `map` mengubah, dan `sum` menjumlahkan. Kalau hanya memanggil satu metode, tulis singkat: `map(&:to_s)`.
+
+Fungsi yang disimpan dalam variabel dibuat dengan `->(x) { x * 2 }` dan dipanggil dengan `.call`.
+== contoh
+angka = [3, 8, 5, 12, 7]
+
+besar = angka.select { |x| x > 5 }
+dua_kali = angka.map { |x| x * 2 }
+
+puts "Lebih dari 5: #{besar.join(' ')}"
+puts "Dikali dua: #{dua_kali.join(' ')}"
+puts "Jumlah: #{angka.sum}"
+== jawab
+n = gets.to_i
+puts (1..n).select(&:even?).map { |x| x * x }.join(" ")
+@@ proyek
+`ljust(10)` membuat teks rata kiri selebar 10 dan `rjust(5)` rata kanan selebar 5. Ruby juga punya `format("%-10s", nama)` dengan pola yang sama seperti C.
+
+`Struct.new` membuat kelas data singkat, dan bisa diberi metode lewat blok.
+== contoh
+Barang = Struct.new(:nama, :jumlah, :harga) do
+  def subtotal = jumlah * harga
+end
+
+keranjang = [Barang.new("Beras", 2, 15000), Barang.new("Gula", 1, 17500), Barang.new("Telur", 10, 2500)]
+garis = "-" * 30
+
+puts "WARUNG BU SARI", garis
+keranjang.each do |b|
+  puts format("%-10s%2d x %5d%10d", b.nama, b.jumlah, b.harga, b.subtotal)
+end
+puts garis
+
+total = keranjang.sum(&:subtotal)
+diskon = total >= 50000 ? total / 10 : 0
+puts "Total".ljust(20) + total.to_s.rjust(10)
+puts "Diskon 10%".ljust(20) + diskon.to_s.rjust(10)
+puts "Bayar".ljust(20) + (total - diskon).to_s.rjust(10)
+== jawab
+n = gets.to_i
+total = 0
+n.times do
+  nama = gets.chomp
+  harga = gets.to_i
+  jumlah = gets.to_i
+  subtotal = harga * jumlah
+  total += subtotal
+  puts "#{nama} = #{subtotal}"
+end
+puts "Total = #{total}"
+if total >= 100000
+  diskon = total / 10
+  puts "Diskon = #{diskon}"
+  puts "Bayar = #{total - diskon}"
+end
+@@ x-blok | Blok dan yield | Menitipkan kode ke dalam metode
+Metode boleh menerima blok dan menjalankannya dengan `yield`. Dengan cara ini kamu bisa membuat perintah baru yang terasa seperti bawaan bahasanya.
+
+`block_given?` memeriksa apakah pemanggilnya membawa blok.
+== contoh
+def ulangi(kali)
+  kali.times { |i| yield i + 1 }
+end
+
+def bingkai
+  puts "=" * 12
+  yield
+  puts "=" * 12
+end
+
+ulangi(3) { |n| puts "Putaran #{n}" }
+bingkai { puts "Pengumuman" }
+== keluaran
+Putaran 1
+Putaran 2
+Putaran 3
+============
+Pengumuman
+============
+== soal
+Buat metode `saring(daftar)` yang mengembalikan isi daftar yang bloknya bernilai benar, tanpa memakai `select`. Baca satu baris bilangan dipisah spasi, tampilkan yang lebih dari 10, dipisah spasi.
+== petunjuk
+Siapkan array kosong, lalu `hasil << x if yield(x)`.
+== jawab
+def saring(daftar)
+  hasil = []
+  daftar.each { |x| hasil << x if yield(x) }
+  hasil
+end
+
+angka = gets.split.map(&:to_i)
+puts saring(angka) { |x| x > 10 }.join(" ")
+== uji
+>>
+4 15 8 23
+<<
+15 23
+>>
+11 2 30
+<<
+11 30
+@@ x-modul | Modul | Kemampuan yang bisa ditempel
+Modul berisi kumpulan metode yang bisa ditempelkan ke banyak kelas dengan `include`. Dengan satu metode `<=>`, modul bawaan `Comparable` langsung memberi kelasmu semua tanda pembanding.
+== contoh
+class Versi
+  include Comparable
+  attr_reader :angka
+
+  def initialize(teks) = @angka = teks.split(".").map(&:to_i)
+
+  def <=>(lain) = angka <=> lain.angka
+
+  def to_s = angka.join(".")
+end
+
+a = Versi.new("1.9")
+b = Versi.new("1.10")
+puts a < b
+puts [b, a].min
+puts b.between?(Versi.new("1.0"), Versi.new("2.0"))
+== keluaran
+true
+1.9
+true
+== soal
+Buat modul `Rupiah` dengan metode `rupiah` yang menampilkan `total` dengan titik ribuan, misalnya `Rp15.000`. Tempelkan ke kelas `Nota` yang punya `total`. Baca totalnya dari masukan.
+== petunjuk
+`total.to_s.reverse.scan(/\d{1,3}/).join(".").reverse` menyisipkan titik setiap tiga angka.
+== jawab
+module Rupiah
+  def rupiah
+    "Rp" + total.to_s.reverse.scan(/\d{1,3}/).join(".").reverse
+  end
+end
+
+class Nota
+  include Rupiah
+  attr_reader :total
+
+  def initialize(total) = @total = total
+end
+
+puts Nota.new(gets.to_i).rupiah
+== uji
+>>
+15000
+<<
+Rp15.000
+>>
+2750500
+<<
+Rp2.750.500

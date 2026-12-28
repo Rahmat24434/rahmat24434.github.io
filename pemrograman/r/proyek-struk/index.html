@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proyek: struk warung dengan R: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Proyek: struk warung dengan R: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/r/proyek-struk/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/r/proyek-struk/">
+<meta property="og:title" content="Proyek: struk warung dengan R: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Proyek: struk warung dengan R: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Proyek: struk warung dengan R","description":"Menyatukan semua yang sudah dipelajari","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Proyek: struk warung","url":"https://urusanku.id/pemrograman/r/proyek-struk/","isPartOf":{"@type":"Course","name":"Belajar R","url":"https://urusanku.id/pemrograman/r/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"R","item":"https://urusanku.id/pemrograman/r/"},{"@type":"ListItem","position":3,"name":"Proyek: struk warung","item":"https://urusanku.id/pemrograman/r/proyek-struk/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/r/">R</a> / Proyek: struk warung</nav>
+<header class="kpl1"><h1>Proyek: struk warung dengan R</h1><p>Menyatukan semua yang sudah dipelajari</p></header>
+<section class="dua"><div class="kiri"><h2>Idenya</h2><p>Sekarang semua bagian dipakai bersama: objek untuk barang, daftar untuk keranjang, perulangan untuk menjumlahkan, percabangan untuk diskon, dan format teks supaya kolomnya lurus.</p><p>Struk belanja kelihatan sederhana, tetapi pola di dalamnya sama dengan program kasir sungguhan: baca data, olah, lalu tampilkan dengan rapi.</p><h2>Di R</h2><p><code>sprintf()</code> menyusun teks dengan pola seperti di C. Karena bekerja pada vektor, satu <code>sprintf()</code> langsung menghasilkan semua baris struk sekaligus.</p><p>Data yang berbentuk tabel disimpan dalam <code>data.frame()</code>, dan setiap kolomnya adalah vektor.</p></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><div class="in"><pre><code>keranjang &lt;- <i class=t>data.frame</i>(
+  nama = <i class=t>c</i>(<i class=s>"Beras"</i>, <i class=s>"Gula"</i>, <i class=s>"Telur"</i>),
+  jumlah = <i class=t>c</i>(<i class=n>2</i>, <i class=n>1</i>, <i class=n>10</i>),
+  harga = <i class=t>c</i>(<i class=n>15000</i>, <i class=n>17500</i>, <i class=n>2500</i>)
+)
+keranjang$subtotal &lt;- keranjang$jumlah * keranjang$harga
+garis &lt;- <i class=f>strrep</i>(<i class=s>"-"</i>, <i class=n>30</i>)
+
+<i class=t>cat</i>(<i class=s>"WARUNG BU SARI\n"</i>)
+<i class=t>cat</i>(garis, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+<i class=f>with</i>(keranjang, <i class=t>cat</i>(<i class=t>sprintf</i>(<i class=s>"%-10s%2.0f x %5.0f%10.0f\n"</i>, nama, jumlah, harga, subtotal), sep = <i class=s>""</i>))
+<i class=t>cat</i>(garis, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+
+total &lt;- <i class=t>sum</i>(keranjang$subtotal)
+diskon &lt;- <i class=k>if</i> (total &gt;= <i class=n>50000</i>) total %/% <i class=n>10</i> <i class=k>else</i> <i class=n>0</i>
+<i class=t>cat</i>(<i class=t>sprintf</i>(<i class=s>"%-20s%10.0f\n"</i>, <i class=t>c</i>(<i class=s>"Total"</i>, <i class=s>"Diskon 10%"</i>, <i class=s>"Bayar"</i>), <i class=t>c</i>(total, diskon, total - diskon)), sep = <i class=s>""</i>)
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs"><p>Hasil</p><pre>WARUNG BU SARI
+------------------------------
+Beras      2 x 15000     30000
+Gula       1 x 17500     17500
+Telur     10 x  2500     25000
+------------------------------
+Total                    72500
+Diskon 10%                7250
+Bayar                    65250</pre></div></div><p class="ks">Kode R dikompilasi di Compiler Explorer atau Wandbox, layanan umum yang gratis. Jangan menulis kata sandi atau data pribadi di dalam kode.</p></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Baca banyaknya barang <code>n</code>. Untuk setiap barang, baca nama, harga, dan jumlah, masing-masing di barisnya sendiri. Tampilkan subtotal tiap barang seperti <code>Beras = 30000</code>, lalu <code>Total = ...</code>. Kalau totalnya 100000 atau lebih, tampilkan juga <code>Diskon = ...</code> sebesar 10 persen dan <code>Bayar = ...</code>.</p><div class="cth"><div class="dg"><div><b>Kalau masukannya</b><pre>2
+Beras
+15000
+2
+Gula pasir
+17500
+1</pre></div><div><b>Hasilnya</b><pre>Beras = 30000
+Gula pasir = 17500
+Total = 47500</pre></div></div></div><details class="pt"><summary>Petunjuk</summary><div><p>Kerjakan bertahap. Pastikan subtotalnya benar dulu, baru totalnya, terakhir diskonnya.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4</pre><div class="in"><pre><code>baris &lt;- <i class=t>readLines</i>(<i class=s>"stdin"</i>)
+<i class=c># Baris pertama: baris[1]</i>
+<i class=c># Baris pertama sebagai bilangan: as.numeric(baris[1])</i>
+
+</code></pre></div></div></div><div class="msk"><label for="ms-l">Masukan program</label><textarea id="ms-l" spellcheck="false">2
+Beras
+15000
+2
+Gula pasir
+17500
+1</textarea><small>Dipakai tombol Jalankan. Tombol Periksa memakai masukannya sendiri.</small></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<section class="bnd" data-data="/pemrograman/data/" data-slug="proyek-struk" data-k="proyek"><h2>Program yang sama di bahasa lain</h2>
+<div class="pilih" role="group" aria-label="Pilih bahasa pembanding"><button type="button" class="tb kecil" data-id="python" aria-pressed="true">Python</button><button type="button" class="tb kecil" data-id="javascript" aria-pressed="false">JavaScript</button><button type="button" class="tb kecil" data-id="java" aria-pressed="false">Java</button><button type="button" class="tb kecil" data-id="c" aria-pressed="false">C</button><button type="button" class="tb kecil" data-id="cpp" aria-pressed="false">C++</button><button type="button" class="tb kecil" data-id="csharp" aria-pressed="false">C#</button><button type="button" class="tb kecil" data-id="php" aria-pressed="false">PHP</button><button type="button" class="tb kecil" data-id="kotlin" aria-pressed="false">Kotlin</button><button type="button" class="tb kecil" data-id="go" aria-pressed="false">Go</button><button type="button" class="tb kecil" data-id="typescript" aria-pressed="false">TypeScript</button><button type="button" class="tb kecil" data-id="rust" aria-pressed="false">Rust</button><button type="button" class="tb kecil" data-id="swift" aria-pressed="false">Swift</button><button type="button" class="tb kecil" data-id="dart" aria-pressed="false">Dart</button><button type="button" class="tb kecil" data-id="ruby" aria-pressed="false">Ruby</button><button type="button" class="tb kecil" data-id="pascal" aria-pressed="false">Pascal</button><button type="button" class="tb kecil" data-id="lua" aria-pressed="false">Lua</button><button type="button" class="tb kecil" data-id="bash" aria-pressed="false">Bash</button><button type="button" class="tb kecil" data-id="vb" aria-pressed="false">Visual Basic</button><button type="button" class="tb kecil" data-id="basic" aria-pressed="false">BASIC</button><button type="button" class="tb kecil" data-id="haskell" aria-pressed="false">Haskell</button><button type="button" class="tb kecil" data-id="scala" aria-pressed="false">Scala</button><button type="button" class="tb kecil" data-id="julia" aria-pressed="false">Julia</button><button type="button" class="tb kecil" data-id="perl" aria-pressed="false">Perl</button><button type="button" class="tb kecil" data-id="fortran" aria-pressed="false">Fortran</button><button type="button" class="tb kecil" data-id="cobol" aria-pressed="false">COBOL</button><button type="button" class="tb kecil" data-id="prolog" aria-pressed="false">Prolog</button><button type="button" class="tb kecil" data-id="fsharp" aria-pressed="false">F#</button><button type="button" class="tb kecil" data-id="lisp" aria-pressed="false">Common Lisp</button><button type="button" class="tb kecil" data-id="clojure" aria-pressed="false">Clojure</button><button type="button" class="tb kecil" data-id="scheme" aria-pressed="false">Scheme</button><button type="button" class="tb kecil" data-id="ocaml" aria-pressed="false">OCaml</button><button type="button" class="tb kecil" data-id="ada" aria-pressed="false">Ada</button><button type="button" class="tb kecil" data-id="d" aria-pressed="false">D</button><button type="button" class="tb kecil" data-id="nim" aria-pressed="false">Nim</button><button type="button" class="tb kecil" data-id="crystal" aria-pressed="false">Crystal</button><button type="button" class="tb kecil" data-id="zig" aria-pressed="false">Zig</button><button type="button" class="tb kecil" data-id="groovy" aria-pressed="false">Groovy</button><button type="button" class="tb kecil" data-id="vala" aria-pressed="false">Vala</button><button type="button" class="tb kecil" data-id="raku" aria-pressed="false">Raku</button></div>
+<div class="sj"><div><p><b>R</b></p><pre class="kdd"><code>keranjang &lt;- <i class=t>data.frame</i>(
+  nama = <i class=t>c</i>(<i class=s>"Beras"</i>, <i class=s>"Gula"</i>, <i class=s>"Telur"</i>),
+  jumlah = <i class=t>c</i>(<i class=n>2</i>, <i class=n>1</i>, <i class=n>10</i>),
+  harga = <i class=t>c</i>(<i class=n>15000</i>, <i class=n>17500</i>, <i class=n>2500</i>)
+)
+keranjang$subtotal &lt;- keranjang$jumlah * keranjang$harga
+garis &lt;- <i class=f>strrep</i>(<i class=s>"-"</i>, <i class=n>30</i>)
+
+<i class=t>cat</i>(<i class=s>"WARUNG BU SARI\n"</i>)
+<i class=t>cat</i>(garis, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+<i class=f>with</i>(keranjang, <i class=t>cat</i>(<i class=t>sprintf</i>(<i class=s>"%-10s%2.0f x %5.0f%10.0f\n"</i>, nama, jumlah, harga, subtotal), sep = <i class=s>""</i>))
+<i class=t>cat</i>(garis, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+
+total &lt;- <i class=t>sum</i>(keranjang$subtotal)
+diskon &lt;- <i class=k>if</i> (total &gt;= <i class=n>50000</i>) total %/% <i class=n>10</i> <i class=k>else</i> <i class=n>0</i>
+<i class=t>cat</i>(<i class=t>sprintf</i>(<i class=s>"%-20s%10.0f\n"</i>, <i class=t>c</i>(<i class=s>"Total"</i>, <i class=s>"Diskon 10%"</i>, <i class=s>"Bayar"</i>), <i class=t>c</i>(total, diskon, total - diskon)), sep = <i class=s>""</i>)</code></pre></div><div data-kanan><p data-namakanan><b>Python</b><a href="/pemrograman/python/proyek-struk/">Buka pelajarannya</a></p><pre class="kdd"><code><i class=k>from</i> dataclasses <i class=k>import</i> dataclass
+
+<i class=d>@dataclass</i>
+<i class=k>class</i> Barang:
+    nama: <i class=t>str</i>
+    jumlah: <i class=t>int</i>
+    harga: <i class=t>int</i>
+
+    <i class=k>def</i> <i class=f>subtotal</i>(<i class=t>self</i>):
+        <i class=k>return</i> <i class=t>self</i>.jumlah * <i class=t>self</i>.harga
+
+keranjang = [<i class=f>Barang</i>(<i class=s>"Beras"</i>, <i class=n>2</i>, <i class=n>15000</i>), <i class=f>Barang</i>(<i class=s>"Gula"</i>, <i class=n>1</i>, <i class=n>17500</i>), <i class=f>Barang</i>(<i class=s>"Telur"</i>, <i class=n>10</i>, <i class=n>2500</i>)]
+garis = <i class=s>"-"</i> * <i class=n>30</i>
+
+<i class=t>print</i>(<i class=s>"WARUNG BU SARI"</i>)
+<i class=t>print</i>(garis)
+<i class=k>for</i> b <i class=k>in</i> keranjang:
+    <i class=t>print</i>(<i class=s>f"{b.nama:&lt;10}{b.jumlah:&gt;2} x {b.harga:&gt;5}{b.subtotal():&gt;10}"</i>)
+<i class=t>print</i>(garis)
+
+total = <i class=t>sum</i>(b.<i class=f>subtotal</i>() <i class=k>for</i> b <i class=k>in</i> keranjang)
+diskon = total // <i class=n>10</i> <i class=k>if</i> total &gt;= <i class=n>50000</i> <i class=k>else</i> <i class=n>0</i>
+<i class=t>print</i>(<i class=s>f"{'Total':&lt;20}{total:&gt;10}"</i>)
+<i class=t>print</i>(<i class=s>f"{'Diskon 10%':&lt;20}{diskon:&gt;10}"</i>)
+<i class=t>print</i>(<i class=s>f"{'Bayar':&lt;20}{total - diskon:&gt;10}"</i>)</code></pre></div></div>
+<p class="ks"><a href="/pemrograman/banding/proyek-struk/">Lihat proyek: struk warung dalam 40 bahasa sekaligus</a></p></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/r/lambda/"><span>Sebelumnya</span><b>Fungsi sebagai nilai</b></a><a href="/pemrograman/r/data-frame/"><span>Berikutnya</span><b>Data frame</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"r","n":"R","s":"proyek-struk","j":"Proyek: struk warung","t":"proyek","contoh":{"label":"Kode contoh","keluar":1},"latihan":{"jawab":"baris <- readLines(\"stdin\")\nn <- as.numeric(baris[1])\ntotal <- 0\nfor (i in seq_len(n)) {\n  j <- (i - 1) * 3 + 2\n  subtotal <- as.numeric(baris[j + 1]) * as.numeric(baris[j + 2])\n  total <- total + subtotal\n  cat(sprintf(\"%s = %.0f\\n\", baris[j], subtotal))\n}\ncat(sprintf(\"Total = %.0f\\n\", total))\nif (total >= 100000) {\n  diskon <- total %/% 10\n  cat(sprintf(\"Diskon = %.0f\\nBayar = %.0f\\n\", diskon, total - diskon))\n}","label":"Kode jawaban","kunci":"r/proyek-struk","kasus":[["2\nBeras\n15000\n2\nGula pasir\n17500\n1","Beras = 30000\nGula pasir = 17500\nTotal = 47500"],["1\nKopi\n50000\n3","Kopi = 150000\nTotal = 150000\nDiskon = 15000\nBayar = 135000"]],"masuk":"2\nBeras\n15000\n2\nGula pasir\n17500\n1"},"lanjut":["/pemrograman/r/data-frame/","Data frame"]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

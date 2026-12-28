@@ -1,0 +1,329 @@
+nama: Crystal
+singkat: Cr
+tahun: 2014
+oleh: Ary Borenszweig dan Manas Technology, Argentina
+berkas: main.cr
+situs: https://crystal-lang.org/
+dok: https://crystal-lang.org/reference/
+sulit: 2
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Seindah Ruby, tetapi dikompilasi menjadi program yang cepat.
+pakai: Server web|Perkakas baris perintah
+terkenal: Sengaja dibuat semirip mungkin dengan Ruby.
+@@ tentang
+Pembuat Crystal menyukai Ruby, tetapi ingin programnya cepat dan kesalahan tipenya ketahuan lebih awal. Jadilah bahasa yang kelihatannya hampir sama dengan Ruby, padahal di baliknya kompilator memeriksa setiap tipe.
+
+Kamu jarang perlu menulis tipe karena ditebak sendiri. Kalau sebuah nilai mungkin kosong, kompilator memaksamu menanganinya.
+@@ pasang
+Ikuti petunjuk di crystal-lang.org/install. Untuk Windows dan Linux tersedia paket siap pakai.
+Ketik `crystal --version` untuk memastikan.
+Simpan sebagai `main.cr`, lalu jalankan dengan `crystal run main.cr`.
+@@ salah
+Mengabaikan nilai kosong: `gets` bisa menghasilkan `nil`. Pakai `gets.to_s` atau `gets || ""`.
+Kutip satu untuk teks: `'a'` hanya untuk satu huruf. Teks memakai kutip dua.
+Pembagian: `/` menghasilkan pecahan, hasil bagi bulat ditulis `//`.
+Lupa end: Setiap `if`, `def`, `class`, dan `do` ditutup `end`.
+@@ halo
+`puts` menampilkan lalu pindah baris, sama seperti Ruby. Teks harus memakai kutip dua.
+== contoh
+# Baris ini komentar, tidak dijalankan
+puts "Halo, dunia!"
+puts "Ini program Crystal pertamaku."
+== jawab
+puts "Selamat datang!"
+puts "Aku belajar Crystal."
+@@ variabel
+Variabel langsung diisi. Tipenya ditebak kompilator, dan `#{nama}` di dalam teks diganti dengan nilainya.
+== contoh
+nama = "Budi"
+umur = 15
+tinggi = 162.5
+pelajar = true
+
+puts "Nama: #{nama}"
+puts "Umur: #{umur}"
+puts "Tinggi: #{tinggi}"
+puts "Pelajar: #{pelajar}"
+== jawab
+barang = "Buku tulis"
+harga = 4500
+puts "#{barang} harganya #{harga} rupiah"
+@@ hitung
+Berbeda dengan Ruby, `/` di Crystal selalu menghasilkan pecahan. Hasil bagi bulat ditulis `//`, sisanya `%`.
+== contoh
+a = 17
+b = 5
+puts "#{a} + #{b} = #{a + b}"
+puts "#{a} - #{b} = #{a - b}"
+puts "#{a} x #{b} = #{a * b}"
+puts "#{a} : #{b} = #{a // b} sisa #{a % b}"
+puts "Pecahan: #{a / b}"
+== jawab
+menit = 250
+puts "#{menit // 60} jam #{menit % 60} menit"
+@@ teks
+Metodenya sama dengan Ruby, tetapi panjang teks bernama `size`. `nama[0, 4]` mengambil 4 huruf mulai dari indeks 0.
+== contoh
+nama = "Siti Aminah"
+puts "Halo, " + nama + "!"
+puts "Panjang: #{nama.size}"
+puts nama.upcase
+puts nama[0, 4]
+== jawab
+kata = "Kalimantan"
+puts kata.size
+puts kata[0, 3].upcase
+@@ masukan
+`gets` mungkin menghasilkan `nil`, jadi pakai `.to_s` supaya selalu menjadi teks. `read_line` lebih ringkas: ia selalu mengembalikan teks dan sudah membuang tanda pindah barisnya.
+== contoh
+nama = read_line
+lahir = read_line.to_i
+puts "Halo, #{nama}!"
+puts "Tahun 2027 umurmu #{2027 - lahir}."
+== jawab
+nama = read_line
+umur = read_line.to_i
+puts "#{nama} tahun depan berumur #{umur + 1} tahun"
+@@ jika
+Bentuknya sama dengan Ruby: `if`, `elsif`, `else`, `end`.
+== contoh
+nilai = 78
+
+if nilai >= 70
+  puts "Lulus"
+else
+  puts "Belum lulus"
+end
+
+if nilai >= 85
+  puts "Predikat A"
+elsif nilai >= 75
+  puts "Predikat B"
+else
+  puts "Predikat C"
+end
+== jawab
+n = read_line.to_i
+puts n.even? ? "Genap" : "Ganjil"
+@@ pilihan
+`case` memeriksa satu nilai dengan `when`, boleh dipisah koma. Hasilnya bisa langsung disimpan.
+== contoh
+hari = 3
+nama = case hari
+       when 1 then "Senin"
+       when 2 then "Selasa"
+       when 3 then "Rabu"
+       else        "hari lain"
+       end
+puts "Hari ke-#{hari}: #{nama}"
+
+case hari
+when 6, 7 then puts "Libur"
+else           puts "Masuk sekolah"
+end
+== jawab
+case read_line.to_i
+when 2           then puts 28
+when 4, 6, 9, 11 then puts 30
+else                  puts 31
+end
+@@ ulang
+Seperti Ruby, perulangan biasanya memakai metode bilangan dan rentang: `(1..5).each`. `step` mengatur langkahnya.
+== contoh
+(1..5).each { |i| print i, " " }
+puts
+
+10.step(to: 1, by: -2) { |i| print i, " " }
+puts
+
+(1..3).each do |i|
+  puts "*" * i
+end
+== jawab
+n = read_line.to_i
+(1..5).each do |i|
+  puts "#{n} x #{i} = #{n * i}"
+end
+@@ selama
+`while` dan `until` ditutup `end`. `loop do` berputar terus sampai `break`.
+== contoh
+tabungan = 10000
+minggu = 0
+
+while tabungan < 25000
+  tabungan += 5000
+  minggu += 1
+  puts "Minggu #{minggu}: #{tabungan}"
+end
+
+puts "Cukup setelah #{minggu} minggu"
+== jawab
+jumlah = 0
+loop do
+  n = read_line.to_i
+  break if n == 0
+  jumlah += n
+end
+puts jumlah
+@@ fungsi
+Fungsi dibuat dengan `def`. Tipe parameter boleh ditulis, `def luas(p : Int32)`, dan berguna supaya pesan kesalahannya lebih jelas. Baris terakhir menjadi hasilnya.
+== contoh
+def sapa(nama)
+  puts "Halo, #{nama}!"
+end
+
+def luas(panjang : Int32, lebar : Int32) : Int32
+  panjang * lebar
+end
+
+sapa "Andi"
+sapa "Dewi"
+puts "Luas: #{luas(6, 4)}"
+== jawab
+def terbesar(a, b)
+  a > b ? a : b
+end
+
+x = read_line.to_i
+y = read_line.to_i
+puts terbesar(x, y)
+@@ daftar
+Array ditulis dengan kurung siku, dan `<<` menambah isi. Array kosong harus diberi tipe, misalnya `[] of Int32`, karena kompilator tidak bisa menebaknya.
+== contoh
+buah = ["apel", "jeruk", "mangga"]
+buah << "langsat"
+
+puts "Banyak buah: #{buah.size}"
+puts "Buah pertama: #{buah.first}"
+
+buah.each_with_index(1) do |b, nomor|
+  puts "#{nomor}. #{b}"
+end
+== jawab
+n = read_line.to_i
+data = Array.new(n) { read_line.to_i }
+puts data.reverse.join(" ")
+@@ pasangan
+Hash ditulis dengan `=>`. `has_key?` memeriksa kuncinya dan `fetch` memberi cadangan.
+== contoh
+stok = {"beras" => 10, "gula" => 5}
+stok["beras"] = 12
+stok["kopi"] = 30
+
+puts "Stok gula: #{stok["gula"]}"
+puts "Telur ada? #{stok.has_key?("telur") ? "ya" : "tidak"}"
+
+stok.each do |nama, jumlah|
+  puts "#{nama}: #{jumlah}"
+end
+== jawab
+harga = {"beras" => 15000, "gula" => 17500, "telur" => 28000}
+puts harga.fetch(read_line, "Tidak ada")
+@@ objek
+`getter` dan `property` membuat pembaca isi objek. Menulis `@nama : String` di parameter `initialize` sekaligus menyimpannya.
+== contoh
+class Kucing
+  getter nama, umur
+
+  def initialize(@nama : String, @umur : Int32)
+  end
+
+  def suara
+    puts "#{@nama}: Meong!"
+  end
+
+  def ulang_tahun
+    @umur += 1
+  end
+end
+
+k = Kucing.new("Belang", 2)
+puts "#{k.nama} umur #{k.umur} tahun"
+k.suara
+k.ulang_tahun
+puts "#{k.nama} umur #{k.umur} tahun"
+== jawab
+class Barang
+  getter nama
+
+  def initialize(@nama : String, @harga : Int32, @jumlah : Int32)
+  end
+
+  def total
+    @harga * @jumlah
+  end
+end
+
+b = Barang.new(read_line, read_line.to_i, read_line.to_i)
+puts "#{b.nama}: #{b.total}"
+@@ galat
+Kesalahan ditangkap dengan `rescue`, dan di dalam `def` tidak perlu `begin`. `to_i?` dengan tanda tanya mengembalikan `nil` kalau gagal, tanpa melempar kesalahan.
+== contoh
+def ubah(teks)
+  angka = teks.to_i
+  puts "Hasil: #{angka * 10}"
+rescue ArgumentError
+  puts "\"#{teks}\" bukan bilangan"
+end
+
+ubah "12"
+ubah "12a"
+puts "Program tetap berjalan"
+== jawab
+a = read_line.to_i
+b = read_line.to_i
+begin
+  puts a // b
+rescue DivisionByZeroError
+  puts "Tidak bisa dibagi nol"
+end
+@@ nilai
+`select`, `map`, dan `sum` bekerja seperti di Ruby. Bentuk singkat memanggil satu metode adalah `map(&.to_s)`, dengan titik di dalamnya.
+== contoh
+angka = [3, 8, 5, 12, 7]
+
+besar = angka.select { |x| x > 5 }
+dua_kali = angka.map { |x| x * 2 }
+
+puts "Lebih dari 5: #{besar.join(" ")}"
+puts "Dikali dua: #{dua_kali.join(" ")}"
+puts "Jumlah: #{angka.sum}"
+== jawab
+n = read_line.to_i
+puts (1..n).select(&.even?).map { |x| x * x }.join(" ")
+@@ proyek
+`record` membuat tipe data dalam satu baris dan boleh diberi metode. `printf` memakai pola yang sama dengan C.
+== contoh
+record Barang, nama : String, jumlah : Int32, harga : Int32 do
+  def subtotal
+    jumlah * harga
+  end
+end
+
+keranjang = [Barang.new("Beras", 2, 15000), Barang.new("Gula", 1, 17500), Barang.new("Telur", 10, 2500)]
+garis = "-" * 30
+
+puts "WARUNG BU SARI", garis
+keranjang.each do |b|
+  printf "%-10s%2d x %5d%10d\n", b.nama, b.jumlah, b.harga, b.subtotal
+end
+puts garis
+
+total = keranjang.sum(&.subtotal)
+diskon = total >= 50000 ? total // 10 : 0
+{"Total" => total, "Diskon 10%" => diskon, "Bayar" => total - diskon}.each do |judul, nilai|
+  puts judul.ljust(20) + nilai.to_s.rjust(10)
+end
+== jawab
+total = 0
+read_line.to_i.times do
+  nama = read_line
+  subtotal = read_line.to_i * read_line.to_i
+  total += subtotal
+  puts "#{nama} = #{subtotal}"
+end
+puts "Total = #{total}"
+if total >= 100000
+  puts "Diskon = #{total // 10}"
+  puts "Bayar = #{total - total // 10}"
+end

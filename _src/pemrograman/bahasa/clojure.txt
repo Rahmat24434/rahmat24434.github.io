@@ -1,0 +1,367 @@
+nama: Clojure
+singkat: Clj
+tahun: 2007
+oleh: Rich Hickey
+berkas: contoh.clj
+situs: https://clojure.org/
+dok: https://clojure.org/guides/learn/clojure
+sulit: 4
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Lisp masa kini di atas mesin Java, datanya tidak pernah berubah.
+pakai: Server dan sistem keuangan|Pengolahan data|Purwarupa
+terkenal: Bank digital Nubank di Brasil memakai Clojure.
+@@ tentang
+Di Clojure semuanya ditulis di dalam kurung, dengan nama fungsi paling depan: `(+ 1 2)`. Bentuk ini warisan Lisp dari tahun 1958. Begitu terbiasa, kamu tidak perlu lagi menghafal urutan hitung atau kata kunci khusus.
+
+Datanya tidak pernah berubah. Menambah isi ke daftar menghasilkan daftar baru, yang lama tetap utuh. Karena itu program yang mengerjakan banyak hal sekaligus jadi lebih mudah dipercaya.
+@@ pasang
+Pasang Java lebih dulu, lalu ikuti petunjuk di clojure.org/guides/install_clojure.
+Ketik `clj` untuk membuka tempat mencoba-coba.
+Simpan sebagai `contoh.clj`, lalu jalankan dengan `clj -M -m contoh`.
+@@ salah
+Kurung di tempat yang salah: `(f x)` memanggil fungsi `f`. Kurung tambahan `((f x))` memanggil hasilnya sebagai fungsi lagi.
+Koma: Koma dianggap spasi, jadi boleh ditulis dan boleh tidak.
+Pembagian menghasilkan pecahan biasa: `(/ 17 5)` hasilnya `17/5`. Pakai `double` untuk mendapat 3.4.
+Menganggap def seperti variabel: Nilai biasanya diberi nama dengan `let`, bukan diisi ulang.
+@@ halo
+Baris `ns` memberi nama berkasnya, dan `-main` adalah fungsi yang dijalankan pertama kali. `println` menampilkan lalu pindah baris. Komentar diawali titik koma.
+== contoh
+(ns contoh (:gen-class))
+
+; Baris ini komentar, tidak dijalankan
+(defn -main [& _]
+  (println "Halo, dunia!")
+  (println "Ini program Clojure pertamaku."))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (println "Selamat datang!")
+  (println "Aku belajar Clojure."))
+@@ variabel
+`let` memberi nama pada beberapa nilai sekaligus, di dalam kurung siku. Nama itu berlaku sampai kurung penutup `let`. `println` memberi spasi di antara nilai-nilainya.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [nama "Budi"
+        umur 15
+        tinggi 162.5
+        pelajar true]
+    (println "Nama:" nama)
+    (println "Umur:" umur)
+    (println "Tinggi:" tinggi)
+    (println "Pelajar:" pelajar)))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [barang "Buku tulis"
+        harga 4500]
+    (println barang "harganya" harga "rupiah")))
+@@ hitung
+Tanda hitung ditulis paling depan: `(+ a b)`. Kelebihannya, boleh lebih dari dua nilai: `(+ 1 2 3 4)`. `quot` memberi hasil bagi bulat, `rem` sisanya.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [a 17
+        b 5]
+    (println a "+" b "=" (+ a b))
+    (println a "-" b "=" (- a b))
+    (println a "x" b "=" (* a b))
+    (println a ":" b "=" (quot a b) "sisa" (rem a b))
+    (println "Pecahan:" (double (/ a b)))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [menit 250]
+    (println (quot menit 60) "jam" (rem menit 60) "menit")))
+@@ teks
+`str` menyambung nilai apa saja menjadi teks. `count` menghitung panjang, `subs` mengambil potongan, dan fungsi lain ada di `clojure.string`, yang di sini diberi nama pendek `s`.
+== contoh
+(ns contoh (:gen-class) (:require [clojure.string :as s]))
+
+(defn -main [& _]
+  (let [nama "Siti Aminah"]
+    (println (str "Halo, " nama "!"))
+    (println "Panjang:" (count nama))
+    (println (s/upper-case nama))
+    (println (subs nama 0 4))))
+== jawab
+(ns contoh (:gen-class) (:require [clojure.string :as s]))
+
+(defn -main [& _]
+  (let [kata "Kalimantan"]
+    (println (count kata))
+    (println (s/upper-case (subs kata 0 3)))))
+@@ masukan
+`(read-line)` membaca satu baris teks, dan `parse-long` mengubahnya menjadi bilangan bulat. Kalau teksnya bukan bilangan, hasilnya `nil`.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [nama (read-line)
+        lahir (parse-long (read-line))]
+    (println (str "Halo, " nama "!"))
+    (println (str "Tahun 2027 umurmu " (- 2027 lahir) "."))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [nama (read-line)
+        umur (parse-long (read-line))]
+    (println nama "tahun depan berumur" (inc umur) "tahun")))
+@@ jika
+`(if syarat ya tidak)` menghasilkan salah satu dari dua nilai. Untuk banyak syarat, pakai `cond`, dan `:else` menangkap sisanya.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [nilai 78]
+    (println (if (>= nilai 70) "Lulus" "Belum lulus"))
+    (println "Predikat"
+             (cond
+               (>= nilai 85) "A"
+               (>= nilai 75) "B"
+               :else "C"))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (println (if (even? (parse-long (read-line))) "Genap" "Ganjil")))
+@@ pilihan
+`case` mencocokkan satu nilai. Beberapa kemungkinan ditulis dalam satu kurung, `(6 7)`, dan nilai terakhir tanpa pasangan menjadi cadangannya.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [hari 3
+        nama (case hari
+               1 "Senin"
+               2 "Selasa"
+               3 "Rabu"
+               "hari lain")]
+    (println (str "Hari ke-" hari ": " nama))
+    (println (case hari
+               (6 7) "Libur"
+               "Masuk sekolah"))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (println (case (parse-long (read-line))
+             2 28
+             (4 6 9 11) 30
+             31)))
+@@ ulang
+`doseq` mengunjungi setiap isi deretan. `(range 1 6)` membuat 1 sampai 5, dan angka ketiga pada `range` adalah langkahnya. `apply str` menyambung isi daftar menjadi satu teks.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (doseq [i (range 1 6)] (print i ""))
+  (println)
+  (doseq [i (range 10 0 -2)] (print i ""))
+  (println)
+  (doseq [i (range 1 4)]
+    (println (apply str (repeat i "*")))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [n (parse-long (read-line))]
+    (doseq [i (range 1 6)]
+      (println n "x" i "=" (* n i)))))
+@@ selama
+Karena nilai tidak berubah, pengganti `while` adalah `loop` dan `recur`. `loop` menyiapkan nilai awal, `recur` mengulang dari sana dengan nilai baru.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (loop [tabungan 10000
+         minggu 0]
+    (if (< tabungan 25000)
+      (let [baru (+ tabungan 5000)
+            ke (inc minggu)]
+        (println (str "Minggu " ke ": " baru))
+        (recur baru ke))
+      (println "Cukup setelah" minggu "minggu"))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (loop [jumlah 0]
+    (let [n (parse-long (read-line))]
+      (if (zero? n)
+        (println jumlah)
+        (recur (+ jumlah n))))))
+@@ fungsi
+`(defn nama [parameter] isi)` membuat fungsi. Nilai terakhir menjadi hasilnya. Kebiasaannya, kata dalam nama fungsi dipisah tanda hubung, misalnya `hitung-luas`.
+== contoh
+(ns contoh (:gen-class))
+
+(defn sapa [nama]
+  (println (str "Halo, " nama "!")))
+
+(defn luas [panjang lebar]
+  (* panjang lebar))
+
+(defn -main [& _]
+  (sapa "Andi")
+  (sapa "Dewi")
+  (println "Luas:" (luas 6 4)))
+== jawab
+(ns contoh (:gen-class))
+
+(defn terbesar [a b]
+  (if (> a b) a b))
+
+(defn -main [& _]
+  (let [x (parse-long (read-line))
+        y (parse-long (read-line))]
+    (println (terbesar x y))))
+@@ daftar
+Daftar yang paling sering dipakai adalah vektor, ditulis dengan kurung siku. `conj` menghasilkan vektor baru dengan tambahan di belakang. `map-indexed` memberi nomor urut mulai dari 0.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [buah (conj ["apel" "jeruk" "mangga"] "langsat")]
+    (println "Banyak buah:" (count buah))
+    (println "Buah pertama:" (first buah))
+    (doseq [[i b] (map-indexed vector buah)]
+      (println (str (inc i) ". " b)))))
+== jawab
+(ns contoh (:gen-class) (:require [clojure.string :as s]))
+
+(defn -main [& _]
+  (let [n (parse-long (read-line))
+        data (vec (repeatedly n read-line))]
+    (println (s/join " " (rseq data)))))
+@@ pasangan
+Map ditulis dengan kurung kurawal. Kuncinya biasanya berupa keyword seperti `:gula`, yang sekaligus bisa dipakai sebagai fungsi pengambil: `(:gula stok)`. `assoc` menghasilkan map baru.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [stok (assoc {:beras 10 :gula 5} :beras 12 :kopi 30)]
+    (println "Stok gula:" (:gula stok))
+    (println "Telur ada?" (if (contains? stok :telur) "ya" "tidak"))
+    (doseq [[nama jumlah] (sort stok)]
+      (println (str (name nama) ": " jumlah)))))
+== jawab
+(ns contoh (:gen-class))
+
+(def harga {"beras" 15000 "gula" 17500 "telur" 28000})
+
+(defn -main [& _]
+  (println (get harga (read-line) "Tidak ada")))
+@@ objek
+Data biasanya cukup disimpan dalam map biasa, dan fungsinya menerima map itu. `update` menghasilkan map baru dengan satu isi yang sudah diolah, di contoh ditambah satu dengan `inc`.
+== contoh
+(ns contoh (:gen-class))
+
+(defn keterangan [k] (println (:nama k) "umur" (:umur k) "tahun"))
+(defn suara [k] (println (str (:nama k) ": Meong!")))
+(defn ulang-tahun [k] (update k :umur inc))
+
+(defn -main [& _]
+  (let [k {:nama "Belang" :umur 2}]
+    (keterangan k)
+    (suara k)
+    (keterangan (ulang-tahun k))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn total [b] (* (:harga b) (:jumlah b)))
+
+(defn -main [& _]
+  (let [b {:nama (read-line)
+           :harga (parse-long (read-line))
+           :jumlah (parse-long (read-line))}]
+    (println (str (:nama b) ": " (total b)))))
+@@ galat
+`parse-long` mengembalikan `nil` kalau gagal, dan `nil` dianggap salah, jadi `if-let` cukup untuk menanganinya. Kesalahan dari Java ditangkap dengan `try` dan `catch`.
+== contoh
+(ns contoh (:gen-class))
+
+(defn ubah [teks]
+  (if-let [angka (parse-long teks)]
+    (println "Hasil:" (* angka 10))
+    (println (str "\"" teks "\" bukan bilangan"))))
+
+(defn -main [& _]
+  (ubah "12")
+  (ubah "12a")
+  (println "Program tetap berjalan"))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [a (parse-long (read-line))
+        b (parse-long (read-line))]
+    (println (try
+               (quot a b)
+               (catch ArithmeticException _ "Tidak bisa dibagi nol")))))
+@@ nilai
+`filter`, `map`, dan `reduce` adalah alat sehari-hari di sini. Fungsi pendek ditulis `#(* % 2)`, dan `%` mewakili masukannya. `apply println` membuka isi daftar menjadi masukan `println`.
+== contoh
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [angka [3 8 5 12 7]]
+    (apply println "Lebih dari 5:" (filter #(> % 5) angka))
+    (apply println "Dikali dua:" (map #(* % 2) angka))
+    (println "Jumlah:" (reduce + angka))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn -main [& _]
+  (let [n (parse-long (read-line))]
+    (->> (range 1 (inc n))
+         (filter even?)
+         (map #(* % %))
+         (apply println))))
+@@ proyek
+`format` memakai pola yang sama dengan C dan Java. Keranjangnya vektor berisi map, dan `{:keys [nama jumlah harga]}` langsung membongkar isi map menjadi tiga nama.
+== contoh
+(ns contoh (:gen-class))
+
+(def keranjang
+  [{:nama "Beras" :jumlah 2 :harga 15000}
+   {:nama "Gula" :jumlah 1 :harga 17500}
+   {:nama "Telur" :jumlah 10 :harga 2500}])
+
+(defn subtotal [{:keys [jumlah harga]}] (* jumlah harga))
+(defn kolom [judul nilai] (println (format "%-20s%10d" judul nilai)))
+
+(defn -main [& _]
+  (let [garis (apply str (repeat 30 "-"))
+        total (reduce + (map subtotal keranjang))
+        diskon (if (>= total 50000) (quot total 10) 0)]
+    (println "WARUNG BU SARI")
+    (println garis)
+    (doseq [{:keys [nama jumlah harga] :as b} keranjang]
+      (println (format "%-10s%2d x %5d%10d" nama jumlah harga (subtotal b))))
+    (println garis)
+    (kolom "Total" total)
+    (kolom "Diskon 10%" diskon)
+    (kolom "Bayar" (- total diskon))))
+== jawab
+(ns contoh (:gen-class))
+
+(defn belanja []
+  (let [nama (read-line)
+        subtotal (* (parse-long (read-line)) (parse-long (read-line)))]
+    (println nama "=" subtotal)
+    subtotal))
+
+(defn -main [& _]
+  (let [n (parse-long (read-line))
+        total (reduce + (doall (repeatedly n belanja)))]
+    (println "Total =" total)
+    (when (>= total 100000)
+      (println "Diskon =" (quot total 10))
+      (println "Bayar =" (- total (quot total 10))))))

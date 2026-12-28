@@ -1,0 +1,97 @@
+{
+"halo": {
+"h": "0920c187e8892f7e4f1e4ea5b575461d5bb33571",
+"ok": true,
+"keluar": "Halo, dunia!\nIni program PHP pertamaku."
+},
+"variabel": {
+"h": "ef0f81bd437615a5e5ff8a41a528def1b68b1c8f",
+"ok": true,
+"keluar": "Nama: Budi\nUmur: 15\nTinggi: 162.5\nPelajar: true"
+},
+"hitung": {
+"h": "a1bd4e41ecc3fc373659788138e6e2e285055698",
+"ok": true,
+"keluar": "17 + 5 = 22\n17 - 5 = 12\n17 x 5 = 85\n17 : 5 = 3 sisa 2\nPecahan: 3.4"
+},
+"teks": {
+"h": "0e62076422d446444bcfe7388b34ef02ca66113b",
+"ok": true,
+"keluar": "Halo, Siti Aminah!\nPanjang: 11\nSITI AMINAH\nSiti"
+},
+"masukan": {
+"h": "e83a609090b75e130dbf9ba00440bb8b10184248",
+"ok": true,
+"keluar": "Halo, Rina!\nTahun 2027 umurmu 17."
+},
+"jika": {
+"h": "f4dbefca66df7cbabdd7f23a691a0ef68b4bb8f5",
+"ok": true,
+"keluar": "Lulus\nPredikat B"
+},
+"pilihan": {
+"h": "dbcc8151b634200c4ffbdf49354d159d73dd3735",
+"ok": true,
+"keluar": "Hari ke-3: Rabu\nMasuk sekolah"
+},
+"ulang": {
+"h": "8f287c2db643c841f0969fe070f7e164d0924360",
+"ok": true,
+"keluar": "1 2 3 4 5\n10 8 6 4 2\n*\n**\n***"
+},
+"selama": {
+"h": "a07244be73fcd3c69275159256374c9116688005",
+"ok": true,
+"keluar": "Minggu 1: 15000\nMinggu 2: 20000\nMinggu 3: 25000\nCukup setelah 3 minggu"
+},
+"fungsi": {
+"h": "0e26382f2c4cfa6cb30421486c19c8a28f8900bc",
+"ok": true,
+"keluar": "Halo, Andi!\nHalo, Dewi!\nLuas: 24"
+},
+"daftar": {
+"h": "2f63e718213023b4920efb038f5015c4f4d50d3e",
+"ok": true,
+"keluar": "Banyak buah: 4\nBuah pertama: apel\n1. apel\n2. jeruk\n3. mangga\n4. langsat"
+},
+"pasangan": {
+"h": "9c687f9350a3beb134f2ae8435271d4a4bdb1943",
+"ok": true,
+"keluar": "Stok gula: 5\nTelur ada? tidak\nberas: 12\ngula: 5\nkopi: 30"
+},
+"objek": {
+"h": "79c42658e7e2e333a4c5769068cfbb46f479e451",
+"ok": true,
+"keluar": "Belang umur 2 tahun\nBelang: Meong!\nBelang umur 3 tahun"
+},
+"galat": {
+"h": "caca58099f9ce4788129629d77d972840eb38ca9",
+"ok": true,
+"keluar": "Hasil: 120\n\"12a\" bukan bilangan\nProgram tetap berjalan"
+},
+"nilai": {
+"h": "d13ecdc4da8e2741757fca74d815fadb00f65c06",
+"ok": true,
+"keluar": "Lebih dari 5: 8 12 7\nDikali dua: 6 16 10 24 14\nJumlah: 35"
+},
+"proyek": {
+"h": "c173a5f4fb4a5b5fc90a8002982bbdb206678ba5",
+"ok": true,
+"keluar": "WARUNG BU SARI\n------------------------------\nBeras      2 x 15000     30000\nGula       1 x 17500     17500\nTelur     10 x  2500     25000\n------------------------------\nTotal                    72500\nDiskon 10%                7250\nBayar                    65250"
+},
+"x-html": {
+"h": "96f9a4cc50e31b5f8677128a2d03336799da0408",
+"ok": true,
+"keluar": "<h1>Menu Hari Ini</h1>\n<ul>\n  <li>Nasi kuning: Rp12.000</li>\n  <li>Soto Banjar: Rp18.000</li>\n  <li>Es kelapa: Rp8.000</li>\n</ul>"
+},
+"x-formulir": {
+"h": "88ad15503a6d694596af072fcdbf6e9d5ba9d863",
+"ok": true,
+"keluar": "Terima kasih, Rina (17 tahun)"
+},
+"x-json": {
+"h": "b9ddbbd228930964e37bbc1da4eb3ef5b141ba81",
+"ok": true,
+"keluar": "{\"sukses\":true,\"data\":[{\"nama\":\"Ani\",\"nilai\":90},{\"nama\":\"Budi\",\"nilai\":75}]}\nSuhu di Tanjung 31 derajat"
+}
+}

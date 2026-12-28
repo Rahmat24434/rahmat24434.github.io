@@ -1,0 +1,796 @@
+nama: Assembly
+singkat: Asm
+tahun: 1947
+oleh: Kathleen Booth, untuk komputer ARC di London
+berkas: main.asm
+situs: https://www.nasm.us/
+dok: https://www.nasm.us/doc/
+sulit: 5
+tipe: Tanpa tipe, hanya ukuran
+ringkas: Bicara langsung dengan prosesor, satu perintah demi satu.
+pakai: Bagian inti sistem operasi|Perangkat kecil|Memahami cara kerja komputer
+terkenal: Sebagian besar kode game RollerCoaster Tycoon ditulis dengan assembly oleh satu orang.
+@@ tentang
+Prosesor hanya mengerti angka. Assembly memberi nama untuk angka-angka itu: `mov` memindahkan nilai, `add` menjumlahkan, `jmp` melompat. Satu baris assembly menjadi satu perintah prosesor, tidak lebih.
+
+Hampir tidak ada orang yang membuat aplikasi penuh dengan assembly sekarang. Tetapi setelah mempelajarinya, kamu akan paham apa yang terjadi di balik semua bahasa lain. Contoh di sini memakai assembly x86-64 gaya NASM untuk Linux, dan dijalankan di komputer tiruan di dalam browser. Tombol "Langkah demi langkah" memperlihatkan isi register setelah setiap perintah.
+@@ pasang
+Di Ubuntu, jalankan `sudo apt install nasm`. Di Windows, pakai WSL supaya mendapat Linux di dalamnya.
+Rakit dengan `nasm -f elf64 main.asm`.
+Sambung dan jalankan dengan `ld main.o -o main && ./main`.
+@@ salah
+Tertukar alamat dan isi: `mov rax, angka` mengambil alamatnya, `mov rax, [angka]` mengambil isinya.
+Lupa mengosongkan rdx: Sebelum `div`, tulis `xor rdx, rdx`.
+Register berubah setelah syscall: `rax`, `rcx`, dan `r11` tidak bisa dipercaya isinya setelah `syscall`.
+Lupa mengakhiri program: Tanpa panggilan exit, prosesor terus membaca sampah setelah perintah terakhir.
+@@ x-halo | Menampilkan teks | Meminta tolong sistem operasi
+Assembly tidak punya perintah cetak. Program meminta sistem operasi mengerjakannya lewat `syscall`. Nomor permintaannya ditaruh di `rax`: 1 untuk menulis, 60 untuk selesai.
+
+Untuk menulis, `rdi` berisi tujuannya (1 berarti layar), `rsi` alamat teksnya, dan `rdx` panjangnya. `$ - pesan` menghitung panjang itu untuk kita. Angka 10 di belakang teks adalah tanda pindah baris.
+== contoh
+section .data
+    pesan   db "Halo, dunia!", 10
+    panjang equ $ - pesan
+
+section .text
+    global _start
+
+_start:
+    mov rax, 1          ; permintaan nomor 1: tulis
+    mov rdi, 1          ; tujuannya layar
+    mov rsi, pesan      ; alamat teksnya
+    mov rdx, panjang    ; panjang teksnya
+    syscall
+
+    mov rax, 60         ; permintaan nomor 60: selesai
+    xor rdi, rdi        ; kode keluar 0, artinya baik-baik saja
+    syscall
+== keluaran
+Halo, dunia!
+== soal
+Tampilkan dua baris: `Selamat datang!` lalu `Aku belajar Assembly.`
+== petunjuk
+Satu teks boleh berisi dua baris: `db "baris satu", 10, "baris dua", 10`.
+== uji
+>>
+<<
+Selamat datang!
+Aku belajar Assembly.
+== jawab
+section .data
+    pesan   db "Selamat datang!", 10, "Aku belajar Assembly.", 10
+    panjang equ $ - pesan
+
+section .text
+    global _start
+
+_start:
+    mov rax, 1
+    mov rdi, 1
+    mov rsi, pesan
+    mov rdx, panjang
+    syscall
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+@@ x-register | Register dan hitungan | mov, add, sub, dan imul
+Register adalah tempat menyimpan nilai di dalam prosesor. Jumlahnya sedikit, tetapi sangat cepat: `rax`, `rbx`, `rcx`, `rdx`, `rsi`, `rdi`, dan `r8` sampai `r15` yang paling sering dipakai.
+
+Perintahnya selalu berbentuk tujuan dulu, baru sumber. `add rax, rbx` artinya rax ditambah rbx, hasilnya di rax. Hasilnya di sini kita lihat lewat kode keluar, yaitu nilai `rdi` saat program selesai.
+== contoh
+section .text
+    global _start
+
+_start:
+    mov rax, 17
+    mov rbx, 5
+    add rax, rbx        ; rax = 22
+    sub rax, 2          ; rax = 20
+    imul rax, 2         ; rax = 40
+
+    mov rdi, rax        ; kode keluar = 40
+    mov rax, 60
+    syscall
+== keluaran
+[kode keluar 40]
+== soal
+Hitung `(7 + 5) x 3 - 4` dengan register, lalu keluarkan hasilnya sebagai kode keluar.
+== petunjuk
+Mulai dengan `mov rax, 7`, lalu `add`, `imul`, dan `sub`. Terakhir pindahkan hasilnya ke `rdi`.
+== awal
+section .text
+    global _start
+
+_start:
+    mov rax, 7
+
+    mov rdi, rax
+    mov rax, 60
+    syscall
+== uji
+>>
+<<
+[kode keluar 32]
+== jawab
+section .text
+    global _start
+
+_start:
+    mov rax, 7
+    add rax, 5
+    imul rax, 3
+    sub rax, 4
+
+    mov rdi, rax
+    mov rax, 60
+    syscall
+@@ x-bagi | Membagi | div memberi hasil bagi dan sisa sekaligus
+`div rbx` membagi gabungan `rdx` dan `rax` dengan `rbx`. Hasil baginya masuk ke `rax` dan sisanya ke `rdx`. Karena `rdx` ikut dibagi, kosongkan dulu dengan `xor rdx, rdx`.
+
+Meng-`xor` sebuah register dengan dirinya sendiri selalu menghasilkan 0. Cara ini lebih pendek daripada `mov rdx, 0`.
+== contoh
+section .text
+    global _start
+
+_start:
+    mov rax, 250        ; 250 menit
+    mov rbx, 60
+    xor rdx, rdx        ; kosongkan rdx dulu
+    div rbx             ; rax = 4 jam, rdx = 10 menit
+
+    mov rdi, rdx        ; kode keluar = sisa menitnya
+    mov rax, 60
+    syscall
+== keluaran
+[kode keluar 10]
+== soal
+Ada 200 permen dibagi rata untuk 23 anak. Keluarkan jumlah permen yang diterima tiap anak sebagai kode keluar.
+== petunjuk
+Hasil baginya ada di `rax`. Pindahkan ke `rdi` sebelum mengisi `rax` dengan 60.
+== uji
+>>
+<<
+[kode keluar 8]
+== jawab
+section .text
+    global _start
+
+_start:
+    mov rax, 200
+    mov rbx, 23
+    xor rdx, rdx
+    div rbx
+
+    mov rdi, rax
+    mov rax, 60
+    syscall
+@@ x-memori | Menyimpan di memori | .data, .bss, dan kurung siku
+Nilai yang sudah diketahui sejak awal ditulis di `.data`. Tempat kosong yang akan diisi nanti disiapkan di `.bss`. `dq` berarti satu nilai berukuran 8 bita, `db` berarti 1 bita.
+
+Kurung siku berarti "isi dari alamat ini". `mov rax, [stok]` membaca isinya, dan `mov [hasil], rax` menulis ke sana.
+== contoh
+section .data
+    stok    dq 12
+    terjual dq 5
+
+section .bss
+    sisa    resq 1
+
+section .text
+    global _start
+
+_start:
+    mov rax, [stok]
+    sub rax, [terjual]
+    mov [sisa], rax     ; simpan ke memori
+    add qword [sisa], 1 ; ubah langsung di memori
+
+    mov rdi, [sisa]     ; 12 - 5 + 1 = 8
+    mov rax, 60
+    syscall
+== keluaran
+[kode keluar 8]
+== soal
+Di `.data` ada `panjang dq 9` dan `lebar dq 7`. Hitung luasnya, simpan ke `luas` di `.bss`, lalu keluarkan isinya sebagai kode keluar.
+== petunjuk
+`imul rax, [lebar]` boleh dipakai, karena salah satu operandnya register.
+== awal
+section .data
+    panjang dq 9
+    lebar   dq 7
+
+section .bss
+    luas    resq 1
+
+section .text
+    global _start
+
+_start:
+
+    mov rdi, [luas]
+    mov rax, 60
+    syscall
+== uji
+>>
+<<
+[kode keluar 63]
+== jawab
+section .data
+    panjang dq 9
+    lebar   dq 7
+
+section .bss
+    luas    resq 1
+
+section .text
+    global _start
+
+_start:
+    mov rax, [panjang]
+    imul rax, [lebar]
+    mov [luas], rax
+
+    mov rdi, [luas]
+    mov rax, 60
+    syscall
+@@ x-lompat | Membandingkan dan melompat | cmp, jge, dan jmp
+Tidak ada `if` di sini. Yang ada adalah `cmp`, yang membandingkan dua nilai dan mencatat hasilnya di tanda-tanda prosesor, lalu lompatan bersyarat yang membaca tanda itu.
+
+`jge` melompat kalau lebih besar atau sama, `jl` kalau lebih kecil, `je` kalau sama, dan `jne` kalau berbeda. `jmp` selalu melompat.
+== contoh
+section .data
+    lulus   db "Lulus", 10
+    p1      equ $ - lulus
+    belum   db "Belum lulus", 10
+    p2      equ $ - belum
+
+section .text
+    global _start
+
+_start:
+    mov rbx, 78
+    cmp rbx, 70
+    jge ya              ; kalau rbx >= 70, lompat ke ya
+
+    mov rsi, belum
+    mov rdx, p2
+    jmp tampil
+
+ya:
+    mov rsi, lulus
+    mov rdx, p1
+
+tampil:
+    mov rax, 1
+    mov rdi, 1
+    syscall
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+== keluaran
+Lulus
+== soal
+Ada dua nilai, `a dq 34` dan `b dq 58`. Keluarkan yang terbesar sebagai kode keluar. Programmu harus tetap benar kalau angkanya ditukar.
+== petunjuk
+Taruh `a` di `rdi`, bandingkan dengan `b`, dan ganti `rdi` hanya kalau `b` lebih besar.
+== awal
+section .data
+    a dq 34
+    b dq 58
+
+section .text
+    global _start
+
+_start:
+    mov rdi, [a]
+
+    mov rax, 60
+    syscall
+== uji
+>>
+<<
+[kode keluar 58]
+== jawab
+section .data
+    a dq 34
+    b dq 58
+
+section .text
+    global _start
+
+_start:
+    mov rdi, [a]
+    mov rbx, [b]
+    cmp rdi, rbx
+    jge selesai
+    mov rdi, rbx
+
+selesai:
+    mov rax, 60
+    syscall
+@@ x-ulang | Mengulang | Lompat kembali ke atas
+Pengulangan adalah lompatan ke belakang. Siapkan hitungan di sebuah register, kerjakan isinya, kurangi hitungannya, lalu lompat lagi selama belum nol.
+
+`dec` mengurangi satu dan sekaligus mencatat apakah hasilnya nol, jadi langsung bisa diikuti `jnz` (lompat kalau bukan nol). Label yang diawali titik hanya berlaku di bawah label utamanya.
+== contoh
+section .data
+    bintang db "*"
+    baris   db 10
+
+section .text
+    global _start
+
+_start:
+    mov rbx, 5          ; hitungan: lima kali
+
+.ulang:
+    mov rax, 1
+    mov rdi, 1
+    mov rsi, bintang
+    mov rdx, 1
+    syscall
+    dec rbx
+    jnz .ulang          ; belum nol, ulangi
+
+    mov rax, 1
+    mov rsi, baris
+    syscall
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+== keluaran
+*****
+== soal
+Jumlahkan bilangan 1 sampai 20 dengan pengulangan, lalu keluarkan jumlahnya sebagai kode keluar.
+== petunjuk
+Satu register untuk hitungan dari 20 turun ke 0, satu lagi untuk jumlahnya. Tambahkan hitungannya di setiap putaran.
+== uji
+>>
+<<
+[kode keluar 210]
+== jawab
+section .text
+    global _start
+
+_start:
+    mov rcx, 20
+    xor rdi, rdi
+
+.ulang:
+    add rdi, rcx
+    dec rcx
+    jnz .ulang
+
+    mov rax, 60
+    syscall
+@@ x-angka | Menampilkan bilangan | Mengubah angka menjadi huruf
+Layar hanya menerima huruf. Untuk menampilkan 725, kita harus mengubahnya menjadi huruf `7`, `2`, dan `5` sendiri.
+
+Caranya: bagi dengan 10 berulang kali. Sisanya adalah angka paling belakang. Tambahkan `'0'` supaya menjadi huruf, lalu tulis dari belakang ke depan.
+== contoh
+section .bss
+    teks    resb 20
+
+section .text
+    global _start
+
+_start:
+    mov rax, 725
+    mov rsi, teks + 19  ; mulai dari ujung belakang
+    mov byte [rsi], 10  ; pindah baris di paling akhir
+    mov rbx, 10
+
+.angka:
+    xor rdx, rdx
+    div rbx             ; rdx = angka paling belakang
+    add dl, '0'         ; jadikan huruf
+    dec rsi
+    mov [rsi], dl
+    test rax, rax       ; masih ada sisa?
+    jnz .angka
+
+    mov rdx, teks + 20  ; panjang = akhir - awal
+    sub rdx, rsi
+    mov rax, 1
+    mov rdi, 1
+    syscall
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+== keluaran
+725
+== soal
+Tampilkan hasil `123 x 456` di layar.
+== petunjuk
+Hitung dulu dengan `imul`, lalu pakai cara yang sama seperti contoh.
+== uji
+>>
+<<
+56088
+== jawab
+section .bss
+    teks    resb 20
+
+section .text
+    global _start
+
+_start:
+    mov rax, 123
+    imul rax, 456
+    mov rsi, teks + 19
+    mov byte [rsi], 10
+    mov rbx, 10
+
+.angka:
+    xor rdx, rdx
+    div rbx
+    add dl, '0'
+    dec rsi
+    mov [rsi], dl
+    test rax, rax
+    jnz .angka
+
+    mov rdx, teks + 20
+    sub rdx, rsi
+    mov rax, 1
+    mov rdi, 1
+    syscall
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+@@ x-larik | Menjelajahi daftar | Alamat yang dihitung
+Daftar di memori hanyalah nilai yang berjajar. Kalau setiap nilai berukuran 8 bita, isi ke-i berada di `awal + i * 8`. Prosesor bisa menghitung alamat itu sendiri: `[nilai + rcx * 8]`.
+== contoh
+section .data
+    nilai   dq 3, 8, 5, 12, 7
+    banyak  equ ($ - nilai) / 8
+
+section .text
+    global _start
+
+_start:
+    xor rcx, rcx        ; nomor urut
+    xor rdi, rdi        ; jumlah
+
+.ulang:
+    add rdi, [nilai + rcx * 8]
+    inc rcx
+    cmp rcx, banyak
+    jl .ulang
+
+    mov rax, 60         ; 3 + 8 + 5 + 12 + 7 = 35
+    syscall
+== keluaran
+[kode keluar 35]
+== soal
+Cari nilai terbesar di daftar `41, 17, 96, 58, 23` dan keluarkan sebagai kode keluar.
+== petunjuk
+Mulai dengan isi pertama sebagai yang terbesar. Kunjungi sisanya, dan ganti kalau ada yang lebih besar.
+== awal
+section .data
+    nilai   dq 41, 17, 96, 58, 23
+    banyak  equ ($ - nilai) / 8
+
+section .text
+    global _start
+
+_start:
+    mov rdi, [nilai]
+
+    mov rax, 60
+    syscall
+== uji
+>>
+<<
+[kode keluar 96]
+== jawab
+section .data
+    nilai   dq 41, 17, 96, 58, 23
+    banyak  equ ($ - nilai) / 8
+
+section .text
+    global _start
+
+_start:
+    mov rdi, [nilai]
+    mov rcx, 1
+
+.ulang:
+    mov rax, [nilai + rcx * 8]
+    cmp rax, rdi
+    jle .lewat
+    mov rdi, rax
+.lewat:
+    inc rcx
+    cmp rcx, banyak
+    jl .ulang
+
+    mov rax, 60
+    syscall
+@@ x-fungsi | Fungsi dan tumpukan | call, ret, push, dan pop
+`call` melompat ke sebuah label sambil menyimpan alamat pulang di tumpukan. `ret` mengambil alamat itu lalu kembali. Dengan begitu, bagian yang sama bisa dipakai berkali-kali.
+
+Kebiasaannya, masukan pertama lewat `rdi`, kedua lewat `rsi`, dan hasilnya di `rax`. Kalau fungsimu memakai register lain yang masih diperlukan, simpan dulu dengan `push` dan kembalikan dengan `pop`, dalam urutan terbalik.
+== contoh
+section .text
+    global _start
+
+_start:
+    mov rdi, 6
+    mov rsi, 4
+    call luas           ; rax = 24
+    push rax            ; simpan hasil pertama
+
+    mov rdi, 5
+    mov rsi, 3
+    call luas           ; rax = 15
+
+    pop rdi             ; ambil kembali 24
+    add rdi, rax        ; 24 + 15 = 39
+    mov rax, 60
+    syscall
+
+luas:
+    mov rax, rdi
+    imul rax, rsi
+    ret
+== keluaran
+[kode keluar 39]
+== soal
+Buat fungsi `kuadrat` yang menerima bilangan di `rdi` dan mengembalikan kuadratnya di `rax`. Pakai untuk menghitung `5 x 5 + 12 x 12`, lalu keluarkan hasilnya sebagai kode keluar.
+== petunjuk
+Simpan hasil pertama dengan `push rax` sebelum memanggil fungsinya lagi.
+== uji
+>>
+<<
+[kode keluar 169]
+== jawab
+section .text
+    global _start
+
+_start:
+    mov rdi, 5
+    call kuadrat
+    push rax
+
+    mov rdi, 12
+    call kuadrat
+
+    pop rdi
+    add rdi, rax
+    mov rax, 60
+    syscall
+
+kuadrat:
+    mov rax, rdi
+    imul rax, rax
+    ret
+@@ x-masukan | Membaca ketikan | syscall nomor 0
+Permintaan nomor 0 membaca ketikan ke memori. `rsi` berisi alamat tempat menampungnya, `rdx` ukuran maksimalnya, dan setelah selesai `rax` berisi banyaknya bita yang dibaca, termasuk tanda pindah baris.
+== contoh
+section .data
+    halo    db "Halo, "
+    p_halo  equ $ - halo
+
+section .bss
+    nama    resb 64
+
+section .text
+    global _start
+
+_start:
+    xor rax, rax        ; permintaan nomor 0: baca
+    xor rdi, rdi        ; dari papan ketik
+    mov rsi, nama
+    mov rdx, 64
+    syscall
+    mov r12, rax        ; simpan panjangnya
+
+    mov rax, 1
+    mov rdi, 1
+    mov rsi, halo
+    mov rdx, p_halo
+    syscall
+
+    mov rax, 1
+    mov rsi, nama
+    mov rdx, r12
+    syscall
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+== masukan
+Rina
+== keluaran
+Halo, Rina
+== soal
+Baca satu baris huruf kecil, lalu tampilkan dalam huruf besar. Masukannya hanya berisi huruf a sampai z.
+== petunjuk
+Huruf besar bernilai 32 lebih kecil dari huruf kecilnya. Kunjungi setiap huruf dan kurangi 32, tetapi jangan ubah tanda pindah baris (nilai 10).
+== uji
+>>
+tabalong
+<<
+TABALONG
+>>
+abcxyz
+<<
+ABCXYZ
+== jawab
+section .bss
+    teks    resb 64
+
+section .text
+    global _start
+
+_start:
+    xor rax, rax
+    xor rdi, rdi
+    mov rsi, teks
+    mov rdx, 64
+    syscall
+    mov r12, rax
+    xor rcx, rcx
+
+.ulang:
+    cmp rcx, r12
+    jge .tampil
+    cmp byte [teks + rcx], 'a'
+    jl .lewat
+    sub byte [teks + rcx], 32
+.lewat:
+    inc rcx
+    jmp .ulang
+
+.tampil:
+    mov rax, 1
+    mov rdi, 1
+    mov rsi, teks
+    mov rdx, r12
+    syscall
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+@@ x-proyek | Proyek: tabel perkalian | Menyatukan semua yang sudah dipelajari
+Program ini menampilkan perkalian 7. Di dalamnya ada fungsi `tulis_angka` yang memakai cara mengubah bilangan menjadi huruf dari pelajaran sebelumnya, dan fungsi `tulis` untuk teks biasa.
+
+Coba tekan "Langkah demi langkah" dan perhatikan `rsp` naik turun setiap kali ada `call` dan `ret`.
+== contoh
+section .data
+    kali    db " x "
+    sama    db " = "
+    baris   db 10
+
+section .bss
+    teks    resb 20
+
+section .text
+    global _start
+
+_start:
+    mov r12, 7          ; bilangan yang dikalikan
+    mov r13, 1          ; pengali
+
+.ulang:
+    mov rax, r12
+    call tulis_angka
+    mov rsi, kali
+    mov rdx, 3
+    call tulis
+    mov rax, r13
+    call tulis_angka
+    mov rsi, sama
+    mov rdx, 3
+    call tulis
+    mov rax, r12
+    imul rax, r13
+    call tulis_angka
+    mov rsi, baris
+    mov rdx, 1
+    call tulis
+    inc r13
+    cmp r13, 5
+    jle .ulang
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+
+tulis:                  ; rsi = alamat, rdx = panjang
+    mov rax, 1
+    mov rdi, 1
+    syscall
+    ret
+
+tulis_angka:            ; rax = bilangan
+    mov rsi, teks + 20
+    mov rbx, 10
+.bagi:
+    xor rdx, rdx
+    div rbx
+    add dl, '0'
+    dec rsi
+    mov [rsi], dl
+    test rax, rax
+    jnz .bagi
+    mov rdx, teks + 20
+    sub rdx, rsi
+    call tulis
+    ret
+== keluaran
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+== soal
+Tampilkan bilangan 10 sampai 1, satu per baris, dengan pengulangan dan fungsi `tulis_angka`.
+== petunjuk
+Salin fungsi `tulis` dan `tulis_angka`, lalu pakai satu register sebagai hitungan yang turun dari 10.
+== uji
+>>
+<<
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+== jawab
+section .data
+    baris   db 10
+
+section .bss
+    teks    resb 20
+
+section .text
+    global _start
+
+_start:
+    mov r12, 10
+
+.ulang:
+    mov rax, r12
+    call tulis_angka
+    mov rsi, baris
+    mov rdx, 1
+    call tulis
+    dec r12
+    jnz .ulang
+
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+
+tulis:
+    mov rax, 1
+    mov rdi, 1
+    syscall
+    ret
+
+tulis_angka:
+    mov rsi, teks + 20
+    mov rbx, 10
+.bagi:
+    xor rdx, rdx
+    div rbx
+    add dl, '0'
+    dec rsi
+    mov [rsi], dl
+    test rax, rax
+    jnz .bagi
+    mov rdx, teks + 20
+    sub rdx, rsi
+    call tulis
+    ret

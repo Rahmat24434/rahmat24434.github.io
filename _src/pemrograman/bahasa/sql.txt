@@ -1,0 +1,359 @@
+nama: SQL
+singkat: SQL
+tahun: 1974
+oleh: Donald Chamberlin dan Raymond Boyce di IBM
+berkas: kueri.sql
+situs: https://sqlite.org/
+dok: https://sqlite.org/lang.html
+sulit: 1
+tipe: Tipe ditentukan per kolom tabel
+ringkas: Bahasa untuk bertanya kepada basis data.
+pakai: Semua aplikasi yang menyimpan data|Laporan dan analisis|Aplikasi kasir dan sekolah
+terkenal: Hampir setiap HP menyimpan puluhan basis data SQLite, misalnya untuk kontak dan pesan.
+@@ tentang
+Hampir semua aplikasi menyimpan datanya di basis data: daftar siswa, barang di toko, pesan di HP. SQL adalah bahasa untuk mengambil dan mengubah data itu, dan bentuknya hampir sama di mana pun kamu memakainya, dari MySQL sampai PostgreSQL.
+
+Kamu cukup menyebut data apa yang diinginkan, misalnya "nama barang yang stoknya di bawah 10". Cara mencarinya diurus basis data. Semua contoh di sini memakai basis data sebuah toko kecil dan jalan langsung di perangkatmu dengan SQLite.
+@@ pasang
+Cara termudah, pasang DB Browser for SQLite dari sqlitebrowser.org.
+Buat basis data baru, lalu buka tab "Execute SQL" untuk menulis perintah.
+Di Python, modul `sqlite3` sudah tersedia tanpa memasang apa pun.
+@@ salah
+Kutip dua untuk teks: Teks memakai kutip satu, `'Tanjung'`. Kutip dua dipakai untuk nama kolom.
+UPDATE tanpa WHERE: Semua baris ikut berubah. Tulis `WHERE` lebih dulu, baru `SET`.
+Memeriksa kosong dengan =: Data kosong diperiksa dengan `IS NULL`, bukan `= NULL`.
+Mencampur kolom biasa dan ringkasan: Kolom yang tidak diringkas harus ikut ditulis di `GROUP BY`.
+@@ x-pilih | Mengambil data | SELECT dan FROM
+Data disimpan dalam tabel, mirip lembar di Excel. `SELECT` menyebut kolom yang ingin dilihat, `FROM` menyebut tabelnya. Tanda bintang berarti semua kolom.
+
+Basis data toko ini punya empat tabel: `produk`, `pelanggan`, `pesanan`, dan `detail`.
+== contoh
+SELECT nama, harga
+FROM produk;
+== soal
+Tampilkan `nama` dan `kota` semua pelanggan.
+== petunjuk
+Tabelnya `pelanggan`. Pisahkan dua nama kolom dengan koma.
+== jawab
+SELECT nama, kota
+FROM pelanggan;
+@@ x-saring | Menyaring baris | WHERE, AND, dan OR
+`WHERE` hanya mengambil baris yang memenuhi syarat. Bilangan dibandingkan dengan `<`, `>`, `>=`, dan seterusnya. Teks dibandingkan dengan `=` dan diapit kutip satu.
+
+Dua syarat digabung dengan `AND` kalau keduanya harus benar, atau `OR` kalau cukup salah satu.
+== contoh
+SELECT nama, stok
+FROM produk
+WHERE kategori = 'Sembako' AND stok < 30;
+== soal
+Tampilkan `nama` dan `harga` produk yang harganya lebih dari 20000 atau kategorinya `Lainnya`.
+== petunjuk
+Tulis dua syaratnya, lalu sambung dengan `OR`.
+== jawab
+SELECT nama, harga
+FROM produk
+WHERE harga > 20000 OR kategori = 'Lainnya';
+@@ x-pola | Mencari tulisan | LIKE, IN, dan BETWEEN
+`LIKE` mencari pola tulisan. Tanda persen mewakili huruf apa saja, berapa pun banyaknya: `'Pak%'` cocok dengan semua yang diawali Pak.
+
+`IN` memeriksa apakah nilainya ada di sebuah daftar, dan `BETWEEN` memeriksa rentang, termasuk kedua ujungnya.
+== contoh
+SELECT nama
+FROM produk
+WHERE nama LIKE '%kg%';
+
+SELECT nama, kota
+FROM pelanggan
+WHERE kota IN ('Kelua', 'Haruai');
+== soal
+Tampilkan `id_pesanan` dan `tanggal` pesanan yang dibuat antara 1 sampai 15 November 2026.
+== petunjuk
+Tanggal disimpan sebagai teks `2026-11-01`, jadi bisa dibandingkan langsung dengan `BETWEEN`.
+== jawab
+SELECT id_pesanan, tanggal
+FROM pesanan
+WHERE tanggal BETWEEN '2026-11-01' AND '2026-11-15';
+@@ x-urut | Mengurutkan | ORDER BY dan LIMIT
+`ORDER BY` mengurutkan hasil. Tanpa tambahan, urutannya dari kecil ke besar. Tambahkan `DESC` untuk besar ke kecil. `LIMIT` membatasi banyaknya baris.
+
+Boleh mengurutkan menurut dua kolom. Kolom kedua dipakai kalau kolom pertamanya sama.
+== contoh
+SELECT nama, harga
+FROM produk
+ORDER BY harga DESC
+LIMIT 3;
+== soal
+Tampilkan `nama` dan `stok` lima produk dengan stok paling sedikit, dari yang paling sedikit.
+== petunjuk
+Stok paling sedikit berarti urutannya dari kecil ke besar, jadi `DESC` tidak diperlukan.
+== urut
+== jawab
+SELECT nama, stok
+FROM produk
+ORDER BY stok
+LIMIT 5;
+@@ x-hitung | Menghitung di dalam kueri | Rumus dan nama kolom baru
+Kolom hasil boleh berupa hitungan. `AS` memberi nama pada kolom itu supaya judulnya enak dibaca, dan nama itu bisa langsung dipakai di `ORDER BY`.
+== contoh
+SELECT nama, harga * stok AS nilai_stok
+FROM produk
+WHERE kategori = 'Minuman'
+ORDER BY nilai_stok DESC;
+== soal
+Semua harga akan dinaikkan 10 persen. Tampilkan `nama`, `harga`, dan harga barunya dengan nama kolom `harga_baru`.
+== petunjuk
+`harga * 110 / 100` memberi harga setelah naik 10 persen.
+== jawab
+SELECT nama, harga, harga * 110 / 100 AS harga_baru
+FROM produk;
+@@ x-ringkas | Meringkas data | COUNT, SUM, AVG, MIN, dan MAX
+Fungsi ringkasan mengolah banyak baris menjadi satu nilai. `COUNT(*)` menghitung baris, `SUM` menjumlahkan, `AVG` rata-rata, `MIN` dan `MAX` terkecil dan terbesar.
+== contoh
+SELECT COUNT(*) AS banyak,
+       SUM(stok) AS total_stok,
+       MIN(harga) AS termurah,
+       MAX(harga) AS termahal
+FROM produk;
+== soal
+Untuk produk kategori `Kebersihan` saja, tampilkan banyaknya produk dan rata-rata harganya yang dibulatkan dengan `ROUND(..., 0)`.
+== petunjuk
+`WHERE` tetap bisa dipakai bersama fungsi ringkasan. Barisnya disaring dulu, baru diringkas.
+== jawab
+SELECT COUNT(*), ROUND(AVG(harga), 0)
+FROM produk
+WHERE kategori = 'Kebersihan';
+@@ x-kelompok | Mengelompokkan | GROUP BY dan HAVING
+`GROUP BY` membagi baris ke dalam kelompok, lalu fungsi ringkasan bekerja untuk tiap kelompok. Hasilnya satu baris per kelompok.
+
+`HAVING` menyaring kelompoknya. Bedanya dengan `WHERE`: `WHERE` menyaring baris sebelum dikelompokkan, `HAVING` menyaring sesudahnya.
+== contoh
+SELECT kategori, COUNT(*) AS banyak, SUM(stok) AS total_stok
+FROM produk
+GROUP BY kategori
+HAVING COUNT(*) > 1
+ORDER BY total_stok DESC;
+== soal
+Tampilkan `kota` dan banyaknya pelanggan di tiap kota.
+== petunjuk
+Kelompokkan menurut `kota`, lalu hitung barisnya dengan `COUNT(*)`.
+== jawab
+SELECT kota, COUNT(*)
+FROM pelanggan
+GROUP BY kota;
+@@ x-gabung | Menggabungkan dua tabel | JOIN
+Tabel `pesanan` hanya menyimpan nomor pelanggan, bukan namanya. `JOIN` memasangkan baris dari dua tabel yang nomornya sama, dan `ON` menyebut kolom mana yang harus cocok.
+
+Nama tabel bisa disingkat, misalnya `pesanan o`. Setelah itu kolomnya ditulis `o.tanggal`.
+== contoh
+SELECT o.id_pesanan, o.tanggal, p.nama
+FROM pesanan o
+JOIN pelanggan p ON p.id_pelanggan = o.id_pelanggan
+ORDER BY o.tanggal
+LIMIT 5;
+== soal
+Tabel `detail` berisi produk apa saja di setiap pesanan. Tampilkan `nama` produk dan `jumlah` untuk pesanan nomor 2.
+== petunjuk
+Gabungkan `detail` dengan `produk` lewat `id_produk`, lalu saring `id_pesanan = 2`.
+== jawab
+SELECT p.nama, d.jumlah
+FROM detail d
+JOIN produk p ON p.id_produk = d.id_produk
+WHERE d.id_pesanan = 2;
+@@ x-kiri | Yang tidak punya pasangan | LEFT JOIN dan NULL
+`JOIN` biasa membuang baris yang tidak punya pasangan. `LEFT JOIN` tetap menampilkan semua baris dari tabel kiri, dan kolom dari tabel kanan berisi `NULL` kalau pasangannya tidak ada.
+
+`NULL` artinya kosong atau tidak diketahui. Memeriksanya harus dengan `IS NULL`.
+== contoh
+SELECT p.nama, COUNT(o.id_pesanan) AS banyak_pesanan
+FROM pelanggan p
+LEFT JOIN pesanan o ON o.id_pelanggan = p.id_pelanggan
+GROUP BY p.id_pelanggan
+ORDER BY banyak_pesanan;
+== soal
+Tampilkan `nama` produk yang belum pernah dipesan siapa pun.
+== petunjuk
+`LEFT JOIN` dari `produk` ke `detail`, lalu ambil yang `d.id_produk IS NULL`.
+== jawab
+SELECT p.nama
+FROM produk p
+LEFT JOIN detail d ON d.id_produk = p.id_produk
+WHERE d.id_produk IS NULL;
+@@ x-banyak | Menggabungkan banyak tabel | Siapa membeli apa
+`JOIN` bisa disambung sebanyak yang diperlukan. Bacalah satu per satu: mulai dari pesanan, tambahkan nama pelanggannya, tambahkan rinciannya, lalu tambahkan nama produknya.
+== contoh
+SELECT pl.nama AS pelanggan, pr.nama AS produk, d.jumlah
+FROM pesanan o
+JOIN pelanggan pl ON pl.id_pelanggan = o.id_pelanggan
+JOIN detail d ON d.id_pesanan = o.id_pesanan
+JOIN produk pr ON pr.id_produk = d.id_produk
+WHERE pl.kota = 'Tanjung'
+ORDER BY o.id_pesanan, pr.nama;
+== soal
+Tampilkan `nama` pelanggan dan total belanjanya sepanjang masa (harga dikali jumlah, dijumlahkan). Urutkan dari yang terbesar. Pelanggan yang belum pernah belanja tidak perlu tampil.
+== petunjuk
+Sambungkan keempat tabel seperti contoh, lalu `GROUP BY` pelanggannya dan pakai `SUM(pr.harga * d.jumlah)`.
+== urut
+== jawab
+SELECT pl.nama, SUM(pr.harga * d.jumlah) AS total
+FROM pelanggan pl
+JOIN pesanan o ON o.id_pelanggan = pl.id_pelanggan
+JOIN detail d ON d.id_pesanan = o.id_pesanan
+JOIN produk pr ON pr.id_produk = d.id_produk
+GROUP BY pl.id_pelanggan
+ORDER BY total DESC;
+@@ x-kasus | Memberi keterangan | CASE WHEN
+`CASE` memilih nilai menurut syarat, seperti `if` di bahasa lain. Syaratnya diperiksa dari atas, dan `ELSE` menangkap sisanya. Jangan lupa penutupnya, `END`.
+== contoh
+SELECT nama, stok,
+       CASE
+         WHEN stok = 0 THEN 'Habis'
+         WHEN stok < 10 THEN 'Hampir habis'
+         ELSE 'Aman'
+       END AS keterangan
+FROM produk
+ORDER BY stok
+LIMIT 5;
+== soal
+Tampilkan `nama` produk dan kelompok harganya: `Murah` kalau di bawah 10000, `Sedang` kalau di bawah 25000, selain itu `Mahal`.
+== petunjuk
+Cukup dua `WHEN` dan satu `ELSE`, karena syarat diperiksa berurutan.
+== jawab
+SELECT nama,
+       CASE
+         WHEN harga < 10000 THEN 'Murah'
+         WHEN harga < 25000 THEN 'Sedang'
+         ELSE 'Mahal'
+       END AS kelompok
+FROM produk;
+@@ x-dalam | Kueri di dalam kueri | Membandingkan dengan hasil lain
+Sebuah kueri bisa dipakai di dalam kueri lain, asal diapit kurung. Yang di dalam dikerjakan lebih dulu, lalu hasilnya dipakai yang di luar.
+== contoh
+SELECT nama, harga
+FROM produk
+WHERE harga > (SELECT AVG(harga) FROM produk);
+== soal
+Tampilkan `nama` pelanggan yang pernah memesan pada Desember 2026.
+== petunjuk
+Kueri di dalam mengambil `id_pelanggan` dari `pesanan` dengan `tanggal LIKE '2026-12%'`. Yang di luar memakai `IN`.
+== jawab
+SELECT nama
+FROM pelanggan
+WHERE id_pelanggan IN (SELECT id_pelanggan FROM pesanan WHERE tanggal LIKE '2026-12%');
+@@ x-dengan | Memecah kueri panjang | WITH
+`WITH` memberi nama pada hasil sebuah kueri, lalu nama itu dipakai seperti tabel biasa. Kueri yang panjang jadi bisa dibaca bertahap.
+== contoh
+WITH terjual AS (
+  SELECT id_produk, SUM(jumlah) AS banyak
+  FROM detail
+  GROUP BY id_produk
+)
+SELECT p.nama, t.banyak
+FROM terjual t
+JOIN produk p ON p.id_produk = t.id_produk
+WHERE t.banyak >= 3
+ORDER BY t.banyak DESC, p.nama;
+== soal
+Buat dengan `WITH` sebuah hasil bernama `nilai` berisi `id_pesanan` dan total harganya. Dari situ, tampilkan rata-rata total semua pesanan, dibulatkan tanpa angka di belakang koma.
+== petunjuk
+Di dalam `WITH`: `SELECT d.id_pesanan, SUM(p.harga * d.jumlah) AS total ... GROUP BY d.id_pesanan`. Di luar: `SELECT ROUND(AVG(total), 0) FROM nilai`.
+== jawab
+WITH nilai AS (
+  SELECT d.id_pesanan, SUM(p.harga * d.jumlah) AS total
+  FROM detail d
+  JOIN produk p ON p.id_produk = d.id_produk
+  GROUP BY d.id_pesanan
+)
+SELECT ROUND(AVG(total), 0)
+FROM nilai;
+@@ x-jendela | Peringkat dan jumlah berjalan | Fungsi jendela
+Fungsi ringkasan biasa menyatukan baris. Dengan `OVER`, ringkasannya dihitung tetapi setiap baris tetap tampil. Dari sinilah peringkat dan jumlah berjalan dibuat.
+
+`PARTITION BY` memulai hitungan baru untuk tiap kelompok, dan `ORDER BY` di dalamnya menentukan urutannya.
+== contoh
+SELECT kategori, nama, harga,
+       RANK() OVER (PARTITION BY kategori ORDER BY harga DESC) AS peringkat
+FROM produk
+ORDER BY kategori, peringkat;
+== soal
+Tampilkan `tanggal`, `id_pesanan`, dan jumlah berjalan banyaknya pesanan sampai baris itu, urut menurut `id_pesanan`.
+== petunjuk
+`COUNT(*) OVER (ORDER BY id_pesanan)` menghitung baris dari awal sampai baris sekarang.
+== urut
+== jawab
+SELECT tanggal, id_pesanan, COUNT(*) OVER (ORDER BY id_pesanan) AS sampai_sini
+FROM pesanan
+ORDER BY id_pesanan;
+@@ x-tabel | Membuat tabel | CREATE TABLE dan INSERT
+`CREATE TABLE` membuat tabel baru. Setiap kolom punya nama dan tipe. `PRIMARY KEY` menandai kolom yang nilainya tidak boleh kembar, dan `NOT NULL` berarti wajib diisi.
+
+`INSERT INTO` menambahkan baris. Beberapa baris bisa ditulis sekaligus, dipisah koma.
+== contoh
+CREATE TABLE karyawan (
+  id_karyawan INTEGER PRIMARY KEY,
+  nama TEXT NOT NULL,
+  upah INTEGER DEFAULT 100000
+);
+
+INSERT INTO karyawan (id_karyawan, nama, upah)
+VALUES (1, 'Rudi', 120000),
+       (2, 'Lina', 135000);
+INSERT INTO karyawan (id_karyawan, nama) VALUES (3, 'Tono');
+
+SELECT * FROM karyawan;
+== soal
+Buat tabel `rak` dengan kolom `id_rak` (INTEGER, kunci utama) dan `nama` (TEXT, wajib diisi). Isi dua baris: nomor 1 bernama `Depan`, nomor 2 bernama `Gudang`.
+== petunjuk
+Satu `CREATE TABLE`, lalu satu `INSERT INTO` dengan dua baris nilai.
+== periksaq
+SELECT id_rak, nama FROM rak ORDER BY id_rak
+== jawab
+CREATE TABLE rak (
+  id_rak INTEGER PRIMARY KEY,
+  nama TEXT NOT NULL
+);
+INSERT INTO rak VALUES (1, 'Depan'), (2, 'Gudang');
+@@ x-ubah | Mengubah dan menghapus | UPDATE dan DELETE
+`UPDATE` mengubah nilai, `DELETE` menghapus baris. Keduanya hampir selalu memakai `WHERE`. Tanpa itu, seluruh isi tabel ikut berubah atau hilang.
+
+Kebiasaan yang aman: tulis dulu sebagai `SELECT` dengan `WHERE` yang sama, periksa barisnya, baru ganti menjadi `UPDATE` atau `DELETE`.
+== contoh
+UPDATE produk SET stok = stok + 24 WHERE nama = 'Kopi bubuk';
+DELETE FROM produk WHERE kategori = 'Lainnya';
+
+SELECT nama, kategori, stok
+FROM produk
+WHERE kategori IN ('Minuman', 'Lainnya');
+== soal
+Turunkan harga semua produk `Sembako` sebesar 1000, lalu hapus produk yang stoknya 0.
+== petunjuk
+Dua perintah terpisah, masing-masing diakhiri titik koma.
+== periksaq
+SELECT id_produk, harga, stok FROM produk ORDER BY id_produk
+== jawab
+UPDATE produk SET harga = harga - 1000 WHERE kategori = 'Sembako';
+DELETE FROM produk WHERE stok = 0;
+@@ x-laporan | Proyek: laporan bulanan | Menyatukan semua yang sudah dipelajari
+Pemilik toko ingin tahu penjualan setiap bulan. `substr(tanggal, 1, 7)` mengambil tahun dan bulannya saja, jadi pesanan bisa dikelompokkan per bulan.
+
+Laporan seperti ini yang setiap hari dibuat orang dengan SQL di kantor, toko, dan sekolah.
+== contoh
+SELECT substr(o.tanggal, 1, 7) AS bulan,
+       COUNT(DISTINCT o.id_pesanan) AS pesanan,
+       SUM(d.jumlah) AS barang,
+       SUM(p.harga * d.jumlah) AS penjualan
+FROM pesanan o
+JOIN detail d ON d.id_pesanan = o.id_pesanan
+JOIN produk p ON p.id_produk = d.id_produk
+GROUP BY bulan
+ORDER BY bulan;
+== soal
+Buat laporan per `kategori`: nama kategori, banyaknya barang terjual, dan nilai penjualannya. Urutkan dari penjualan terbesar.
+== petunjuk
+Cukup `detail` dan `produk`. Kelompokkan menurut `p.kategori`.
+== urut
+== jawab
+SELECT p.kategori, SUM(d.jumlah) AS terjual, SUM(p.harga * d.jumlah) AS penjualan
+FROM detail d
+JOIN produk p ON p.id_produk = d.id_produk
+GROUP BY p.kategori
+ORDER BY penjualan DESC;

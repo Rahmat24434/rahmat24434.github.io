@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bagian halaman di HTML: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Bagian halaman di HTML: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/html/bagian-halaman/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/html/bagian-halaman/">
+<meta property="og:title" content="Bagian halaman di HTML: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Bagian halaman di HTML: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Bagian halaman di HTML","description":"header, nav, main, dan footer","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Bagian halaman","url":"https://urusanku.id/pemrograman/html/bagian-halaman/","isPartOf":{"@type":"Course","name":"Belajar HTML","url":"https://urusanku.id/pemrograman/html/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"HTML","item":"https://urusanku.id/pemrograman/html/"},{"@type":"ListItem","position":3,"name":"Bagian halaman","item":"https://urusanku.id/pemrograman/html/bagian-halaman/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/html/">HTML</a> / Bagian halaman</nav>
+<header class="kpl1"><h1>Bagian halaman di HTML</h1><p>header, nav, main, dan footer</p></header>
+<section class="dua"><div class="kiri"><p>Halaman yang rapi dibagi dengan tag yang punya arti. <code>&lt;header&gt;</code> untuk kepala, <code>&lt;nav&gt;</code> untuk menu, <code>&lt;main&gt;</code> untuk isi utama, <code>&lt;article&gt;</code> untuk satu tulisan utuh, dan <code>&lt;footer&gt;</code> untuk kaki halaman.</p><p>Tampilannya sama saja dengan <code>&lt;div&gt;</code>, tetapi mesin pencari dan pembaca layar jadi mengerti susunan halamanmu.</p></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><div class="in"><pre><code><i class=k>&lt;header</i><i class=k>&gt;</i>
+  <i class=k>&lt;h1</i><i class=k>&gt;</i>Kabar Desa<i class=k>&lt;/h1</i><i class=k>&gt;</i>
+  <i class=k>&lt;nav</i><i class=k>&gt;</i><i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"#berita"</i><i class=k>&gt;</i>Berita<i class=k>&lt;/a</i><i class=k>&gt;</i> <i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"#kontak"</i><i class=k>&gt;</i>Kontak<i class=k>&lt;/a</i><i class=k>&gt;</i><i class=k>&lt;/nav</i><i class=k>&gt;</i>
+<i class=k>&lt;/header</i><i class=k>&gt;</i>
+
+<i class=k>&lt;main</i> <i class=t>id</i>=<i class=s>"berita"</i><i class=k>&gt;</i>
+  <i class=k>&lt;article</i><i class=k>&gt;</i>
+    <i class=k>&lt;h2</i><i class=k>&gt;</i>Panen raya minggu ini<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+    <i class=k>&lt;p</i><i class=k>&gt;</i>Warga mulai memanen padi di sawah utara.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+  <i class=k>&lt;/article</i><i class=k>&gt;</i>
+<i class=k>&lt;/main</i><i class=k>&gt;</i>
+
+<i class=k>&lt;footer</i> <i class=t>id</i>=<i class=s>"kontak"</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>Kantor desa buka Senin sampai Jumat.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;/footer</i><i class=k>&gt;</i>
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div></div></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Susun halaman dengan <code>header</code> berisi <code>h1</code>, <code>nav</code> berisi dua tautan, <code>main</code> berisi minimal satu <code>article</code>, dan <code>footer</code>. Isinya bebas.</p><ul class="ks" style="padding-left:1.2em"><li>Ada header dengan h1</li><li>Ada nav dengan dua tautan</li><li>Ada article di dalam main</li><li>Ada footer yang tidak kosong</li></ul><details class="pt"><summary>Petunjuk</summary><div><p><code>nav</code> boleh berada di dalam <code>header</code>.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2</pre><div class="in"><pre><code><i class=c>&lt;!-- Tulis HTML-mu di sini --&gt;</i>
+
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Lihat hasil</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/html/formulir/"><span>Sebelumnya</span><b>Formulir</b></a><a href="/pemrograman/html/elemen-siap-pakai/"><span>Berikutnya</span><b>Elemen siap pakai</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"html","n":"HTML","s":"bagian-halaman","j":"Bagian halaman","t":"x-bagian","contoh":{"label":"Kode contoh","web":1,"mulai":1},"latihan":{"jawab":"<header>\n  <h1>Kelas 7A\u003c/h1>\n  <nav><a href=\"#tugas\">Tugas\u003c/a> <a href=\"#piket\">Piket\u003c/a>\u003c/nav>\n\u003c/header>\n<main>\n  <article id=\"tugas\">\n    <h2>Tugas minggu ini\u003c/h2>\n    <p>Membuat laporan IPA.\u003c/p>\n  \u003c/article>\n\u003c/main>\n<footer id=\"piket\">\n  <p>Piket hari ini: Ani dan Budi.\u003c/p>\n\u003c/footer>","label":"Kode jawaban","kunci":"html/bagian-halaman","web":1,"periksa":[["Ada header dengan h1","ada('header h1') && teks('header h1') !== ''"],["Ada nav dengan dua tautan","semua('nav a').length >= 2"],["Ada article di dalam main","ada('main article')"],["Ada footer yang tidak kosong","ada('footer') && teks('footer') !== ''"]]},"lanjut":["/pemrograman/html/elemen-siap-pakai/","Elemen siap pakai"]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

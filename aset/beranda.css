@@ -102,6 +102,29 @@
 .bs-meteran input:focus-visible { outline: 3px solid #1c2429; outline-offset: -3px; border-radius: 0; }
 
 /* Dimensiku: warung kecil yang bisa diputar */
+/* Kodingku: layar kecil dan papan ketik, satu tombol satu bahasa */
+@font-face { font-family: KdJudul; src: url(/pemrograman/aset/kd-judul.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: KdKode; src: url(/pemrograman/aset/kd-kode.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+.bs-koding { background: #ffd05a; color: #18222c; }
+.bs-koding p { color: #43361a; }
+.bs-koding .cip a { background: rgba(24, 34, 44, 0.12); }
+.bs-koding .cip a:hover { background: #18222c; color: #fff; }
+.bs-koding h3 .umur { color: #fff; background: #18222c; }
+.bs-koding :focus-visible { outline-color: #18222c; }
+.kd { margin: 24px var(--pd) var(--pd); background: #22303c; border-radius: 22px; padding: 14px; box-shadow: inset 0 2px 0 #3d4f5f, 0 9px 0 -2px #18222c; min-width: 0; }
+.kd-layar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: #121b24; border-radius: 12px; padding: 12px 12px 12px 18px; min-height: 68px; color: #a2db90; }
+.kd-layar code { flex: 1 1 200px; min-width: 0; font: 400 clamp(0.95rem, 0.8rem + 0.6vw, 1.2rem)/1.4 KdKode, ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.kd-layar a { flex: none; background: #ffd05a; color: #18222c; font-weight: 700; text-decoration: none; padding: 9px 16px 10px; border-radius: 10px; }
+.kd-layar a:hover { background: #fff; }
+.kd-papan { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px 8px; margin-top: 13px; }
+.kd-papan button { position: relative; height: 58px; border: 0; padding: 0; border-radius: 10px; background: var(--b); box-shadow: 0 1px 0 1px rgba(12, 18, 24, 0.5), 0 3px 0 1px rgba(12, 18, 24, 0.35); cursor: pointer; color: #18222c; transition: transform 0.07s, box-shadow 0.07s; }
+.kd-papan span { position: absolute; inset: 2px 5px 9px; border-radius: 7px; background: var(--a); display: grid; place-items: center; font: 800 1.15rem/1 KdJudul, var(--huruf); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.kd-papan button:hover { filter: brightness(1.06); }
+.kd-papan button:active, .kd-papan button[aria-pressed=true] { transform: translateY(4px); box-shadow: 0 0 0 1px rgba(12, 18, 24, 0.6); }
+.kd-papan button:active span, .kd-papan button[aria-pressed=true] span { inset: 4px 5px 5px; }
+.kd :focus-visible { outline-color: #fff; }
+@media (min-width: 900px) { .bs-koding { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; } .bs-koding .bs-teks { padding-bottom: var(--pd); } .kd { margin: var(--pd) var(--pd) calc(var(--pd) + 6px) 0; } .bs-koding h3 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); } }
+
 .bs-tiga { background: #b9e8ef; color: #07282f; align-content: center; }
 .bs-tiga .cip a { background: #fff; }
 .bs-tiga .cip a:hover { background: #07282f; color: #fff; }

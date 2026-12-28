@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transisi dan animasi di CSS: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Transisi dan animasi di CSS: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/css/transisi-dan-animasi/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/css/transisi-dan-animasi/">
+<meta property="og:title" content="Transisi dan animasi di CSS: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Transisi dan animasi di CSS: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Transisi dan animasi di CSS","description":"Perubahan yang halus","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Transisi dan animasi","url":"https://urusanku.id/pemrograman/css/transisi-dan-animasi/","isPartOf":{"@type":"Course","name":"Belajar CSS","url":"https://urusanku.id/pemrograman/css/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"CSS","item":"https://urusanku.id/pemrograman/css/"},{"@type":"ListItem","position":3,"name":"Transisi dan animasi","item":"https://urusanku.id/pemrograman/css/transisi-dan-animasi/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/css/">CSS</a> / Transisi dan animasi</nav>
+<header class="kpl1"><h1>Transisi dan animasi di CSS</h1><p>Perubahan yang halus</p></header>
+<section class="dua"><div class="kiri"><p><code>transition</code> membuat perubahan nilai berjalan halus, misalnya saat tombol disentuh. <code>@keyframes</code> membuat gerak yang berjalan sendiri: tulis keadaan di awal, di tengah, dan di akhir, lalu pasang dengan <code>animation</code>.</p><p>Hormati pengunjung yang tidak nyaman dengan gerakan. <code>prefers-reduced-motion</code> memberi tahu kapan animasi sebaiknya dimatikan.</p><details class="pt"><summary>HTML yang dipakai</summary><div><pre><code><i class=k>&lt;button</i> <i class=t>class</i>=<i class=s>"tombol"</i><i class=k>&gt;</i>Pesan sekarang<i class=k>&lt;/button</i><i class=k>&gt;</i>
+<i class=k>&lt;div</i> <i class=t>class</i>=<i class=s>"bola"</i><i class=k>&gt;</i><i class=k>&lt;/div</i><i class=k>&gt;</i></code></pre></div></details></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31</pre><div class="in"><pre><code><i class=k>.tombol</i> {
+  <i class=t>padding</i>: <i class=n>12px</i> <i class=n>20px</i>;
+  <i class=t>background</i>: <i class=n>#1d4ed8</i>;
+  <i class=t>color</i>: white;
+  <i class=t>border</i>: <i class=n>0</i>;
+  <i class=t>border-radius</i>: <i class=n>8px</i>;
+<i class=k>  transition: background 0.2s</i>, transform <i class=n>0.2s</i>;
+}
+
+<i class=k>.tombol:hover</i> {
+  <i class=t>background</i>: <i class=n>#1e3a8a</i>;
+  <i class=t>transform</i>: <i class=f>translateY</i>(<i class=n>-2px</i>);
+}
+
+<i class=k>.bola</i> {
+  <i class=t>width</i>: <i class=n>40px</i>;
+  <i class=t>height</i>: <i class=n>40px</i>;
+  <i class=t>margin-top</i>: <i class=n>24px</i>;
+  <i class=t>border-radius</i>: <i class=n>50%</i>;
+  <i class=t>background</i>: orange;
+  <i class=t>animation</i>: lompat <i class=n>1s</i> infinite alternate ease-in;
+}
+
+<i class=d>@keyframes</i> lompat {
+<i class=k>  from</i> { <i class=t>transform</i>: <i class=f>translateY</i>(<i class=n>0</i>); }
+<i class=k>  to</i> { <i class=t>transform</i>: <i class=f>translateY</i>(<i class=n>60px</i>); }
+}
+
+<i class=d>@media</i> (prefers-reduced-motion: reduce) {
+<i class=k>  .bola</i> { <i class=t>animation</i>: none; }
+}
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div></div></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Buat animasi bernama <code>putar</code> yang memutar <code>.bola</code> dari 0 sampai <code>360deg</code>, dan pasang ke <code>.bola</code> dengan lama 2 detik dan berulang terus. Beri <code>.bola</code> ukuran 60 x 60px dan warna latar apa saja.</p><ul class="ks" style="padding-left:1.2em"><li>Ukurannya 60 x 60</li><li>Memakai animasi putar</li><li>Lamanya 2 detik dan berulang terus</li><li>Bolanya berputar</li></ul><details class="pt"><summary>HTML yang dipakai</summary><div><pre><code><i class=k>&lt;button</i> <i class=t>class</i>=<i class=s>"tombol"</i><i class=k>&gt;</i>Pesan sekarang<i class=k>&lt;/button</i><i class=k>&gt;</i>
+<i class=k>&lt;div</i> <i class=t>class</i>=<i class=s>"bola"</i><i class=k>&gt;</i><i class=k>&lt;/div</i><i class=k>&gt;</i></code></pre></div></details><details class="pt"><summary>Petunjuk</summary><div><p><code>@keyframes putar { to { transform: rotate(360deg); } }</code>, lalu <code>animation: putar 2s infinite linear</code>.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2</pre><div class="in"><pre><code><i class=c>/* Tulis CSS-mu di sini */</i>
+
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Lihat hasil</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/css/menempatkan-elemen/"><span>Sebelumnya</span><b>Menempatkan elemen</b></a><a href="/pemrograman/css/menyesuaikan-layar/"><span>Berikutnya</span><b>Menyesuaikan layar</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"css","n":"CSS","s":"transisi-dan-animasi","j":"Transisi dan animasi","t":"x-gerak","contoh":{"label":"Kode contoh","web":1,"html":"<button class=\"tombol\">Pesan sekarang\u003c/button>\n<div class=\"bola\">\u003c/div>","mulai":1,"lebarHP":1},"latihan":{"jawab":".bola {\n  width: 60px;\n  height: 60px;\n  background: teal;\n  animation: putar 2s infinite linear;\n}\n@keyframes putar {\n  from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }\n}","label":"Kode jawaban","kunci":"css/transisi-dan-animasi","web":1,"html":"<button class=\"tombol\">Pesan sekarang\u003c/button>\n<div class=\"bola\">\u003c/div>","periksa":[["Ukurannya 60 x 60","document.querySelector('.bola').offsetWidth === 60 && document.querySelector('.bola').offsetHeight === 60"],["Memakai animasi putar","gaya('.bola', 'animation-name') === 'putar'"],["Lamanya 2 detik dan berulang terus","gaya('.bola', 'animation-duration') === '2s' && gaya('.bola', 'animation-iteration-count') === 'infinite'"],["Bolanya berputar","document.getAnimations().some((a) => a.effect && a.effect.getKeyframes().some((k) => /rotate/.test(k.transform || k.rotate || '')))"]]},"lanjut":["/pemrograman/css/menyesuaikan-layar/","Menyesuaikan layar"]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

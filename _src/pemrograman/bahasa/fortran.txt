@@ -1,0 +1,547 @@
+nama: Fortran
+singkat: For
+tahun: 1957
+oleh: John Backus dan tim IBM
+berkas: main.f90
+situs: https://fortran-lang.org/
+dok: https://fortran-lang.org/learn/
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Bahasa tingkat tinggi tertua yang masih dipakai, jago hitungan ilmiah.
+pakai: Prakiraan cuaca|Fisika dan teknik|Komputer super
+terkenal: LAPACK, pustaka aljabar yang dipakai banyak program lain, ditulis dengan Fortran.
+@@ tentang
+Nama Fortran singkatan dari Formula Translation. Tujuannya sejak awal adalah menerjemahkan rumus menjadi program, dan sampai sekarang hitungan berat seperti prakiraan cuaca masih banyak yang memakainya.
+
+Fortran yang modern sudah jauh berbeda dari versi kartu berlubang. Operasi pada seluruh array ditulis satu baris, dan kompilatornya sangat pandai membuat kode yang cepat. Contoh di sini memakai gaya Fortran 90 ke atas.
+@@ pasang
+Di Ubuntu, jalankan `sudo apt install gfortran`. Di Windows, pasang lewat MSYS2.
+Ketik `gfortran --version` untuk memastikan.
+Kompilasi dengan `gfortran main.f90 -o main`, lalu jalankan `./main`.
+@@ salah
+Lupa implicit none: Tanpa itu, variabel yang salah ketik dianggap variabel baru tanpa peringatan.
+Indeks mulai dari 1: `a(1)` adalah isi pertama.
+Teks berekor spasi: `character(len=20)` selalu berisi 20 huruf. Pakai `trim()` saat menampilkan.
+print memberi spasi di depan: Pakai `print '(a)', teks` supaya rata kiri.
+@@ halo
+Program diapit `program nama` dan `end program`. `print '(a)', ...` menampilkan teks tanpa spasi tambahan, dan huruf `a` berarti teks. Komentar diawali tanda seru.
+== contoh
+program halo
+  implicit none
+  ! Baris ini komentar, tidak dijalankan
+  print '(a)', "Halo, dunia!"
+  print '(a)', "Ini program Fortran pertamaku."
+end program halo
+== jawab
+program sapa
+  implicit none
+  print '(a)', "Selamat datang!"
+  print '(a)', "Aku belajar Fortran."
+end program sapa
+@@ variabel
+Semua variabel didaftar di atas dengan `tipe :: nama`. Di dalam pola `print`, `a` untuk teks, `i0` untuk bilangan bulat, dan `f0.1` untuk pecahan dengan satu angka di belakang koma.
+
+Benar dan salah ditulis `.true.` dan `.false.` dengan titik di kedua sisinya. `merge(a, b, syarat)` memilih salah satu dari dua nilai.
+== contoh
+program data_diri
+  implicit none
+  character(len=20) :: nama = "Budi"
+  integer :: umur = 15
+  real :: tinggi = 162.5
+  logical :: pelajar = .true.
+
+  print '(a, a)', "Nama: ", trim(nama)
+  print '(a, i0)', "Umur: ", umur
+  print '(a, f0.1)', "Tinggi: ", tinggi
+  print '(a, a)', "Pelajar: ", trim(merge("true ", "false", pelajar))
+end program data_diri
+== jawab
+program belanja
+  implicit none
+  character(len=20) :: barang = "Buku tulis"
+  integer :: harga = 4500
+  print '(a, a, i0, a)', trim(barang), " harganya ", harga, " rupiah"
+end program belanja
+@@ hitung
+Membagi dua `integer` membuang pecahannya. Ubah dulu dengan `real()` untuk hasil lengkap. Sisa bagi memakai fungsi `mod()`, pangkat ditulis `**`.
+== contoh
+program hitung
+  implicit none
+  integer :: a = 17, b = 5
+  print '(i0, a, i0, a, i0)', a, " + ", b, " = ", a + b
+  print '(i0, a, i0, a, i0)', a, " - ", b, " = ", a - b
+  print '(i0, a, i0, a, i0)', a, " x ", b, " = ", a * b
+  print '(i0, a, i0, a, i0, a, i0)', a, " : ", b, " = ", a / b, " sisa ", mod(a, b)
+  print '(a, f3.1)', "Pecahan: ", real(a) / b
+end program hitung
+== jawab
+program waktu
+  implicit none
+  integer :: menit = 250
+  print '(i0, a, i0, a)', menit / 60, " jam ", mod(menit, 60), " menit"
+end program waktu
+@@ teks
+Teks disambung dengan `//`, dan potongannya diambil dengan `nama(1:4)`. `len_trim()` menghitung panjang tanpa spasi sisa.
+
+Fortran tidak punya fungsi huruf besar bawaan. Di contoh, huruf diubah satu per satu lewat nomor kodenya: selisih huruf kecil dan besar selalu 32.
+== contoh
+program teks
+  implicit none
+  character(len=20) :: nama = "Siti Aminah", besar
+  integer :: i
+
+  print '(a)', "Halo, " // trim(nama) // "!"
+  print '(a, i0)', "Panjang: ", len_trim(nama)
+
+  besar = nama
+  do i = 1, len_trim(besar)
+    if (besar(i:i) >= "a" .and. besar(i:i) <= "z") besar(i:i) = achar(iachar(besar(i:i)) - 32)
+  end do
+  print '(a)', trim(besar)
+  print '(a)', nama(1:4)
+end program teks
+== jawab
+program kata_besar
+  implicit none
+  character(len=20) :: kata = "Kalimantan"
+  character(len=3) :: depan
+  integer :: i
+
+  print '(i0)', len_trim(kata)
+  depan = kata(1:3)
+  do i = 1, 3
+    if (depan(i:i) >= "a") depan(i:i) = achar(iachar(depan(i:i)) - 32)
+  end do
+  print '(a)', depan
+end program kata_besar
+@@ masukan
+`read '(a)', nama` membaca satu baris teks utuh. Untuk bilangan cukup `read *, n`, dan bintang berarti "bentuknya bebas".
+== contoh
+program masukan
+  implicit none
+  character(len=50) :: nama
+  integer :: lahir
+  read '(a)', nama
+  read *, lahir
+  print '(a)', "Halo, " // trim(nama) // "!"
+  print '(a, i0, a)', "Tahun 2027 umurmu ", 2027 - lahir, "."
+end program masukan
+== jawab
+program tahun_depan
+  implicit none
+  character(len=50) :: nama
+  integer :: umur
+  read '(a)', nama
+  read *, umur
+  print '(a, a, i0, a)', trim(nama), " tahun depan berumur ", umur + 1, " tahun"
+end program tahun_depan
+@@ jika
+Bentuknya `if (...) then`, `else if`, `else`, dan `end if`. Untuk satu perintah, cukup `if (syarat) perintah` di satu baris. "Dan" ditulis `.and.`, "atau" ditulis `.or.`
+== contoh
+program cek_nilai
+  implicit none
+  integer :: nilai = 78
+
+  if (nilai >= 70) then
+    print '(a)', "Lulus"
+  else
+    print '(a)', "Belum lulus"
+  end if
+
+  if (nilai >= 85) then
+    print '(a)', "Predikat A"
+  else if (nilai >= 75) then
+    print '(a)', "Predikat B"
+  else
+    print '(a)', "Predikat C"
+  end if
+end program cek_nilai
+== jawab
+program genap_ganjil
+  implicit none
+  integer :: n
+  read *, n
+  if (mod(n, 2) == 0) then
+    print '(a)', "Genap"
+  else
+    print '(a)', "Ganjil"
+  end if
+end program genap_ganjil
+@@ pilihan
+`select case` memeriksa satu nilai. Pilihan ditulis di dalam kurung, boleh dipisah koma atau berupa rentang `(1:5)`. `case default` menangkap sisanya.
+== contoh
+program nama_hari
+  implicit none
+  integer :: hari = 3
+  character(len=10) :: nama
+
+  select case (hari)
+  case (1)
+    nama = "Senin"
+  case (2)
+    nama = "Selasa"
+  case (3)
+    nama = "Rabu"
+  case default
+    nama = "hari lain"
+  end select
+  print '(a, i0, a, a)', "Hari ke-", hari, ": ", trim(nama)
+
+  select case (hari)
+  case (6, 7)
+    print '(a)', "Libur"
+  case default
+    print '(a)', "Masuk sekolah"
+  end select
+end program nama_hari
+== jawab
+program banyak_hari
+  implicit none
+  integer :: bulan
+  read *, bulan
+  select case (bulan)
+  case (2)
+    print '(i0)', 28
+  case (4, 6, 9, 11)
+    print '(i0)', 30
+  case default
+    print '(i0)', 31
+  end select
+end program banyak_hari
+@@ ulang
+Perulangan ditulis `do i = 1, 5` dan ditutup `end do`. Angka ketiga adalah langkahnya. Untuk menampilkan deretan dalam satu baris, ada bentuk ringkas di dalam `print`: `(i, i = 1, 5)`.
+== contoh
+program ulang
+  implicit none
+  integer :: i
+  print '(*(i0, 1x))', (i, i = 1, 5)
+  print '(*(i0, 1x))', (i, i = 10, 2, -2)
+  do i = 1, 3
+    print '(a)', repeat("*", i)
+  end do
+end program ulang
+== jawab
+program perkalian
+  implicit none
+  integer :: n, i
+  read *, n
+  do i = 1, 5
+    print '(i0, a, i0, a, i0)', n, " x ", i, " = ", n * i
+  end do
+end program perkalian
+@@ selama
+`do while (syarat)` memeriksa di awal. `do` tanpa apa-apa berputar terus sampai bertemu `exit`. Melompat ke putaran berikutnya memakai `cycle`.
+== contoh
+program menabung
+  implicit none
+  integer :: tabungan = 10000, minggu = 0
+
+  do while (tabungan < 25000)
+    tabungan = tabungan + 5000
+    minggu = minggu + 1
+    print '(a, i0, a, i0)', "Minggu ", minggu, ": ", tabungan
+  end do
+
+  print '(a, i0, a)', "Cukup setelah ", minggu, " minggu"
+end program menabung
+== jawab
+program jumlahkan
+  implicit none
+  integer :: n, jumlah = 0
+  do
+    read *, n
+    if (n == 0) exit
+    jumlah = jumlah + n
+  end do
+  print '(i0)', jumlah
+end program jumlahkan
+@@ fungsi
+`function` mengembalikan nilai, `subroutine` tidak dan dipanggil dengan `call`. Keduanya ditulis setelah kata `contains`. `intent(in)` menandai parameter yang hanya dibaca.
+== contoh
+program fungsi
+  implicit none
+  call sapa("Andi")
+  call sapa("Dewi")
+  print '(a, i0)', "Luas: ", luas(6, 4)
+
+contains
+
+  subroutine sapa(nama)
+    character(len=*), intent(in) :: nama
+    print '(a)', "Halo, " // nama // "!"
+  end subroutine sapa
+
+  integer function luas(panjang, lebar)
+    integer, intent(in) :: panjang, lebar
+    luas = panjang * lebar
+  end function luas
+
+end program fungsi
+== jawab
+program cari_terbesar
+  implicit none
+  integer :: x, y
+  read *, x
+  read *, y
+  print '(i0)', terbesar(x, y)
+
+contains
+
+  integer function terbesar(a, b)
+    integer, intent(in) :: a, b
+    if (a > b) then
+      terbesar = a
+    else
+      terbesar = b
+    end if
+  end function terbesar
+
+end program cari_terbesar
+@@ daftar
+Array ditulis dengan tipe dan ukurannya. Kalau ukurannya baru diketahui saat berjalan, tambahkan `allocatable`. Mengisi ulang array seperti itu dengan `[buah, isi_baru]` otomatis memanjangkannya.
+
+`data(n:1:-1)` mengambil isinya dari belakang.
+== contoh
+program daftar_buah
+  implicit none
+  character(len=10), allocatable :: buah(:)
+  integer :: i
+
+  buah = [character(len=10) :: "apel", "jeruk", "mangga"]
+  buah = [character(len=10) :: buah, "langsat"]
+
+  print '(a, i0)', "Banyak buah: ", size(buah)
+  print '(a, a)', "Buah pertama: ", trim(buah(1))
+  do i = 1, size(buah)
+    print '(i0, a, a)', i, ". ", trim(buah(i))
+  end do
+end program daftar_buah
+== jawab
+program terbalik
+  implicit none
+  integer :: n, i
+  integer, allocatable :: data(:)
+  read *, n
+  allocate(data(n))
+  do i = 1, n
+    read *, data(i)
+  end do
+  print '(*(i0, 1x))', data(n:1:-1)
+end program terbalik
+@@ pasangan
+Fortran tidak menyediakan map. Untuk data sedikit, simpan kunci dan nilainya di dua array sejajar, lalu cari nomor urutnya dengan `findloc()`. Hasilnya 0 kalau tidak ada.
+== contoh
+program catat_stok
+  implicit none
+  character(len=10) :: nama(3) = [character(len=10) :: "beras", "gula", "kopi"]
+  integer :: jumlah(3) = [10, 5, 30]
+  integer :: i
+
+  jumlah(cari("beras")) = 12
+  print '(a, i0)', "Stok gula: ", jumlah(cari("gula"))
+  print '(a, a)', "Telur ada? ", trim(merge("ya   ", "tidak", cari("telur") > 0))
+  do i = 1, 3
+    print '(a, a, i0)', trim(nama(i)), ": ", jumlah(i)
+  end do
+
+contains
+
+  integer function cari(kunci)
+    character(len=*), intent(in) :: kunci
+    integer :: j
+    cari = 0
+    do j = 1, size(nama)
+      if (nama(j) == kunci) cari = j
+    end do
+  end function cari
+
+end program catat_stok
+== jawab
+program cari_harga
+  implicit none
+  character(len=10) :: nama(3) = [character(len=10) :: "beras", "gula", "telur"]
+  integer :: harga(3) = [15000, 17500, 28000]
+  character(len=10) :: barang
+  integer :: i
+
+  read '(a)', barang
+  do i = 1, 3
+    if (nama(i) == barang) then
+      print '(i0)', harga(i)
+      stop
+    end if
+  end do
+  print '(a)', "Tidak ada"
+end program cari_harga
+@@ objek
+`type` menyatukan data yang berhubungan, dan isinya diambil dengan tanda persen: `k%umur`. Prosedur bisa ditempelkan ke tipe itu dengan `procedure`, lalu dipanggil dengan `call k%suara()`.
+
+Tipe yang punya prosedur harus ditulis di dalam `module`.
+== contoh
+module peliharaan
+  implicit none
+  type :: kucing
+    character(len=10) :: nama
+    integer :: umur
+  contains
+    procedure :: suara, ulang_tahun, keterangan
+  end type kucing
+
+contains
+
+  subroutine suara(self)
+    class(kucing), intent(in) :: self
+    print '(a)', trim(self%nama) // ": Meong!"
+  end subroutine suara
+
+  subroutine ulang_tahun(self)
+    class(kucing), intent(inout) :: self
+    self%umur = self%umur + 1
+  end subroutine ulang_tahun
+
+  subroutine keterangan(self)
+    class(kucing), intent(in) :: self
+    print '(a, a, i0, a)', trim(self%nama), " umur ", self%umur, " tahun"
+  end subroutine keterangan
+
+end module peliharaan
+
+program utama
+  use peliharaan
+  implicit none
+  type(kucing) :: k
+  k = kucing("Belang", 2)
+  call k%keterangan()
+  call k%suara()
+  call k%ulang_tahun()
+  call k%keterangan()
+end program utama
+== jawab
+program kasir
+  implicit none
+  type :: barang
+    character(len=50) :: nama
+    integer :: harga
+    integer :: jumlah
+  end type barang
+  type(barang) :: b
+
+  read '(a)', b%nama
+  read *, b%harga
+  read *, b%jumlah
+  print '(a, a, i0)', trim(b%nama), ": ", total(b)
+
+contains
+
+  integer function total(x)
+    type(barang), intent(in) :: x
+    total = x%harga * x%jumlah
+  end function total
+
+end program kasir
+@@ galat
+Perintah baca dan tulis menerima `iostat=kode`. Kalau berhasil, kodenya 0. Teks bisa dibaca seolah-olah berkas, dan begitulah cara mengubah teks menjadi bilangan di Fortran.
+
+Membagi bilangan bulat dengan nol menghentikan program, jadi periksa dulu pembaginya.
+== contoh
+program aman
+  implicit none
+  call ubah("12")
+  call ubah("12a")
+  print '(a)', "Program tetap berjalan"
+
+contains
+
+  subroutine ubah(teks)
+    character(len=*), intent(in) :: teks
+    integer :: angka, kode
+    read (teks, *, iostat=kode) angka
+    if (kode == 0) then
+      print '(a, i0)', "Hasil: ", angka * 10
+    else
+      print '(a)', '"' // teks // '" bukan bilangan'
+    end if
+  end subroutine ubah
+
+end program aman
+== jawab
+program bagi_aman
+  implicit none
+  integer :: a, b
+  read *, a
+  read *, b
+  if (b == 0) then
+    print '(a)', "Tidak bisa dibagi nol"
+  else
+    print '(i0)', a / b
+  end if
+end program bagi_aman
+@@ nilai
+Hitungan pada array berlaku untuk semua isinya sekaligus: `angka * 2` mengalikan semuanya, `sum(angka)` menjumlahkan, dan `pack(angka, angka > 5)` menyaring. Tidak perlu lambda maupun perulangan.
+== contoh
+program olah_angka
+  implicit none
+  integer :: angka(5) = [3, 8, 5, 12, 7]
+  print '(a, *(1x, i0))', "Lebih dari 5:", pack(angka, angka > 5)
+  print '(a, *(1x, i0))', "Dikali dua:", angka * 2
+  print '(a, i0)', "Jumlah: ", sum(angka)
+end program olah_angka
+== jawab
+program kuadrat_genap
+  implicit none
+  integer :: n, i
+  integer, allocatable :: x(:)
+  read *, n
+  x = [(i, i = 1, n)]
+  print '(*(i0, 1x))', pack(x, mod(x, 2) == 0) ** 2
+end program kuadrat_genap
+@@ proyek
+Pola `print` menentukan lebar kolom: `a10` teks selebar 10 (rata kanan), `i5` bilangan selebar 5. Supaya nama barang rata kiri, simpan dalam `character(len=10)` yang sisanya otomatis spasi.
+== contoh
+program struk
+  implicit none
+  type :: barang
+    character(len=10) :: nama
+    integer :: jumlah, harga
+  end type barang
+  type(barang) :: keranjang(3)
+  character(len=20) :: judul(3) = [character(len=20) :: "Total", "Diskon 10%", "Bayar"]
+  integer :: i, total, diskon, nilai(3)
+
+  keranjang = [barang("Beras", 2, 15000), barang("Gula", 1, 17500), barang("Telur", 10, 2500)]
+
+  print '(a)', "WARUNG BU SARI"
+  print '(a)', repeat("-", 30)
+  do i = 1, 3
+    associate (b => keranjang(i))
+      print '(a, i2, a, i5, i10)', b%nama, b%jumlah, " x ", b%harga, b%jumlah * b%harga
+    end associate
+  end do
+  print '(a)', repeat("-", 30)
+
+  total = sum(keranjang%jumlah * keranjang%harga)
+  diskon = merge(total / 10, 0, total >= 50000)
+  nilai = [total, diskon, total - diskon]
+  do i = 1, 3
+    print '(a, i10)', judul(i), nilai(i)
+  end do
+end program struk
+== jawab
+program nota
+  implicit none
+  character(len=50) :: nama
+  integer :: n, i, harga, jumlah, total = 0
+  read *, n
+  do i = 1, n
+    read '(a)', nama
+    read *, harga
+    read *, jumlah
+    print '(a, a, i0)', trim(nama), " = ", harga * jumlah
+    total = total + harga * jumlah
+  end do
+  print '(a, i0)', "Total = ", total
+  if (total >= 100000) then
+    print '(a, i0)', "Diskon = ", total / 10
+    print '(a, i0)', "Bayar = ", total - total / 10
+  end if
+end program nota

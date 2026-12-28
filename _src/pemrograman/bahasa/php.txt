@@ -1,0 +1,534 @@
+nama: PHP
+singkat: PHP
+tahun: 1995
+oleh: Rasmus Lerdorf
+berkas: index.php
+situs: https://www.php.net/
+dok: https://www.php.net/manual/en/
+sulit: 2
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Bahasa server web yang ada di hampir semua hosting Indonesia.
+pakai: Situs web|Sistem informasi sekolah dan kantor|Toko online|API
+terkenal: WordPress dan Wikipedia berjalan dengan PHP.
+@@ tentang
+PHP dibuat khusus untuk web. Kodenya berjalan di server, menyusun halaman HTML, lalu mengirimkannya ke browser. Pengunjung hanya melihat hasil jadinya, bukan kode PHP-nya.
+
+Di Indonesia PHP sangat umum, karena hosting murah hampir selalu mendukungnya dan banyak sistem informasi memakai Laravel atau CodeIgniter. PHP versi 8 jauh lebih cepat dan lebih rapi daripada PHP yang sering dibahas di tutorial lama.
+@@ pasang
+Di Windows, cara termudah adalah memasang Laragon atau XAMPP. Keduanya sudah berisi PHP, server web, dan basis data.
+Buka terminal, ketik `php -v` untuk memastikan PHP terpasang.
+Masuk ke folder proyek, jalankan `php -S localhost:8000`, lalu buka alamat itu di browser.
+@@ salah
+Lupa tanda dolar: Semua variabel diawali `$`, termasuk saat dibaca.
+Menyambung teks dengan +: Di PHP teks disambung dengan titik, `$a . $b`. Tanda `+` hanya untuk bilangan.
+Menampilkan masukan mentah: Bungkus dengan `htmlspecialchars()` sebelum ditampilkan di halaman, supaya tidak bisa disusupi kode.
+Menyusun SQL dengan menyambung teks: Pakai prepared statement. Kalau tidak, basis datamu bisa dibobol lewat kolom pencarian.
+@@ halo
+Kode PHP diawali `<?php`. `echo` menampilkan tulisan, tetapi tidak pindah baris sendiri, jadi tambahkan `\n`. Di halaman web, `\n` hanya merapikan kode HTML. Untuk pindah baris yang kelihatan, pakai `<br>`.
+
+Setiap perintah wajib diakhiri titik koma. Komentar diawali `//` atau `#`.
+== contoh
+<?php
+// Baris ini komentar, tidak dijalankan
+echo "Halo, dunia!\n";
+echo "Ini program PHP pertamaku.\n";
+== jawab
+<?php
+echo "Selamat datang!\n";
+echo "Aku belajar PHP.\n";
+@@ variabel
+Nama variabel selalu diawali `$`. Tipenya tidak perlu ditulis. Di dalam kutip dua, nama variabel langsung diganti dengan isinya. Di dalam kutip satu, tidak.
+
+`echo true` menampilkan `1` dan `echo false` tidak menampilkan apa-apa. Untuk melihat nilai benar atau salah, pakai `var_export()`.
+== contoh
+<?php
+$nama = "Budi";
+$umur = 15;
+$tinggi = 162.5;
+$pelajar = true;
+
+echo "Nama: $nama\n";
+echo "Umur: $umur\n";
+echo "Tinggi: $tinggi\n";
+echo "Pelajar: " . var_export($pelajar, true) . "\n";
+== jawab
+<?php
+$barang = "Buku tulis";
+$harga = 4500;
+echo "$barang harganya $harga rupiah\n";
+@@ hitung
+`/` menghasilkan pecahan kalau tidak habis dibagi. Hasil bagi bulat didapat dengan fungsi `intdiv()`, sisanya dengan `%`.
+
+Hitungan tidak bisa ditulis langsung di dalam kutip. Sambungkan dengan titik, atau simpan dulu dalam variabel.
+== contoh
+<?php
+$a = 17;
+$b = 5;
+echo "$a + $b = " . ($a + $b) . "\n";
+echo "$a - $b = " . ($a - $b) . "\n";
+echo "$a x $b = " . ($a * $b) . "\n";
+echo "$a : $b = " . intdiv($a, $b) . " sisa " . ($a % $b) . "\n";
+echo "Pecahan: " . ($a / $b) . "\n";
+== jawab
+<?php
+$menit = 250;
+$jam = intdiv($menit, 60);
+$sisa = $menit % 60;
+echo "$jam jam $sisa menit\n";
+@@ teks
+Teks disambung dengan titik. Fungsi teks PHP dipanggil dari depan, bukan lewat titik seperti di JavaScript: `strlen($nama)` menghitung panjang, `strtoupper($nama)` membuat huruf besar, dan `substr($nama, 0, 4)` mengambil empat huruf mulai dari indeks 0.
+
+Untuk huruf di luar abjad biasa, misalnya é atau aksara Arab, pakai versi berawalan `mb_`, seperti `mb_strlen()`.
+== contoh
+<?php
+$nama = "Siti Aminah";
+echo "Halo, " . $nama . "!\n";
+echo "Panjang: " . strlen($nama) . "\n";
+echo strtoupper($nama) . "\n";
+echo substr($nama, 0, 4) . "\n";
+== jawab
+<?php
+$kata = "Kalimantan";
+echo strlen($kata) . "\n";
+echo strtoupper(substr($kata, 0, 3)) . "\n";
+@@ masukan
+Di terminal, satu baris dibaca dengan `fgets(STDIN)`. Baris itu masih membawa tanda pindah baris di ujungnya, jadi bersihkan dengan `trim()`. Ubah menjadi bilangan dengan `(int)`.
+
+Di halaman web, masukan datang dari formulir melalui `$_GET` dan `$_POST`. Bagian itu ada di pelajaran tersendiri.
+== contoh
+<?php
+$nama = trim(fgets(STDIN));
+$lahir = (int) fgets(STDIN);
+echo "Halo, $nama!\n";
+echo "Tahun 2027 umurmu " . (2027 - $lahir) . ".\n";
+== jawab
+<?php
+$nama = trim(fgets(STDIN));
+$umur = (int) fgets(STDIN) + 1;
+echo "$nama tahun depan berumur $umur tahun\n";
+@@ jika
+Bentuknya `if`, `elseif`, dan `else`. Bandingkan dengan `===` supaya tipenya ikut diperiksa. Dengan `==`, teks `"1"` dan bilangan `1` dianggap sama.
+== contoh
+<?php
+$nilai = 78;
+
+if ($nilai >= 70) {
+    echo "Lulus\n";
+} else {
+    echo "Belum lulus\n";
+}
+
+if ($nilai >= 85) {
+    echo "Predikat A\n";
+} elseif ($nilai >= 75) {
+    echo "Predikat B\n";
+} else {
+    echo "Predikat C\n";
+}
+== jawab
+<?php
+$n = (int) fgets(STDIN);
+if ($n % 2 === 0) {
+    echo "Genap\n";
+} else {
+    echo "Ganjil\n";
+}
+@@ pilihan
+PHP 8 punya `match`, yang langsung mengembalikan nilai. Beberapa kemungkinan dipisah koma, dan `default` menangkap sisanya. Tidak ada `break` yang bisa terlupa.
+
+Kode lama memakai `switch`, bentuknya sama dengan di JavaScript.
+== contoh
+<?php
+$hari = 3;
+
+$nama = match ($hari) {
+    1 => "Senin",
+    2 => "Selasa",
+    3 => "Rabu",
+    default => "hari lain",
+};
+echo "Hari ke-$hari: $nama\n";
+
+echo match ($hari) {
+    6, 7 => "Libur",
+    default => "Masuk sekolah",
+};
+echo "\n";
+== jawab
+<?php
+$bulan = (int) fgets(STDIN);
+echo match ($bulan) {
+    2 => 28,
+    4, 6, 9, 11 => 30,
+    default => 31,
+};
+echo "\n";
+@@ ulang
+`for` berisi nilai awal, syarat, dan perubahan, dipisah titik koma. Karena `echo` tidak pindah baris sendiri, menampilkan beberapa hal dalam satu baris jadi mudah.
+
+`str_repeat("*", 3)` mengulang teks tiga kali.
+== contoh
+<?php
+for ($i = 1; $i <= 5; $i++) {
+    echo "$i ";
+}
+echo "\n";
+
+for ($i = 10; $i > 0; $i -= 2) {
+    echo "$i ";
+}
+echo "\n";
+
+for ($i = 1; $i <= 3; $i++) {
+    echo str_repeat("*", $i) . "\n";
+}
+== jawab
+<?php
+$n = (int) fgets(STDIN);
+for ($i = 1; $i <= 5; $i++) {
+    echo "$n x $i = " . ($n * $i) . "\n";
+}
+@@ selama
+`while` memeriksa syarat sebelum setiap putaran, `do { } while ( );` memeriksanya di akhir. `break` keluar dari perulangan.
+== contoh
+<?php
+$tabungan = 10000;
+$minggu = 0;
+
+while ($tabungan < 25000) {
+    $tabungan += 5000;
+    $minggu++;
+    echo "Minggu $minggu: $tabungan\n";
+}
+
+echo "Cukup setelah $minggu minggu\n";
+== jawab
+<?php
+$jumlah = 0;
+$n = (int) fgets(STDIN);
+while ($n !== 0) {
+    $jumlah += $n;
+    $n = (int) fgets(STDIN);
+}
+echo "$jumlah\n";
+@@ fungsi
+Fungsi dibuat dengan `function`. Tipe parameter dan hasilnya boleh ditulis, dan sebaiknya memang ditulis. Kalau yang masuk tidak cocok, PHP langsung memberi tahu.
+
+Variabel di luar fungsi tidak terlihat dari dalam. Berikan lewat parameter.
+== contoh
+<?php
+function sapa(string $nama): void {
+    echo "Halo, $nama!\n";
+}
+
+function luas(int $panjang, int $lebar): int {
+    return $panjang * $lebar;
+}
+
+sapa("Andi");
+sapa("Dewi");
+echo "Luas: " . luas(6, 4) . "\n";
+== jawab
+<?php
+function terbesar(int $a, int $b): int {
+    if ($a > $b) {
+        return $a;
+    }
+    return $b;
+}
+
+$x = (int) fgets(STDIN);
+$y = (int) fgets(STDIN);
+echo terbesar($x, $y) . "\n";
+@@ daftar
+Daftar di PHP bernama array, ditulis dengan kurung siku. Menambah isi di belakang cukup dengan `$buah[] = "langsat"`. Banyaknya dihitung dengan `count()`.
+
+`foreach` mengunjungi setiap isi. Bentuk `$i => $b` memberi nomor indeks sekaligus isinya.
+== contoh
+<?php
+$buah = ["apel", "jeruk", "mangga"];
+$buah[] = "langsat";
+
+echo "Banyak buah: " . count($buah) . "\n";
+echo "Buah pertama: $buah[0]\n";
+
+foreach ($buah as $i => $b) {
+    echo ($i + 1) . ". $b\n";
+}
+== jawab
+<?php
+$n = (int) fgets(STDIN);
+$data = [];
+for ($i = 0; $i < $n; $i++) {
+    $data[] = (int) fgets(STDIN);
+}
+echo implode(" ", array_reverse($data)) . "\n";
+@@ pasangan
+Di PHP, daftar dan pasangan kunci-nilai memakai tipe yang sama, yaitu array. Kuncinya ditulis dengan `=>`. `isset()` memeriksa apakah sebuah kunci ada, dan `??` memberi cadangan kalau tidak ada.
+== contoh
+<?php
+$stok = ["beras" => 10, "gula" => 5];
+$stok["beras"] = 12;
+$stok["kopi"] = 30;
+
+echo "Stok gula: " . $stok["gula"] . "\n";
+echo "Telur ada? " . (isset($stok["telur"]) ? "ya" : "tidak") . "\n";
+
+foreach ($stok as $nama => $jumlah) {
+    echo "$nama: $jumlah\n";
+}
+== jawab
+<?php
+$harga = ["beras" => 15000, "gula" => 17500, "telur" => 28000];
+$barang = trim(fgets(STDIN));
+echo ($harga[$barang] ?? "Tidak ada") . "\n";
+@@ objek
+Isi dan metode objek dipanggil dengan panah `->`, bukan titik. Menulis `public` di parameter `__construct` sekaligus membuat dan mengisi propertinya, fitur yang ada sejak PHP 8.
+== contoh
+<?php
+class Kucing {
+    public function __construct(
+        public string $nama,
+        public int $umur,
+    ) {}
+
+    public function suara(): void {
+        echo "{$this->nama}: Meong!\n";
+    }
+
+    public function ulangTahun(): void {
+        $this->umur++;
+    }
+}
+
+$k = new Kucing("Belang", 2);
+echo "{$k->nama} umur {$k->umur} tahun\n";
+$k->suara();
+$k->ulangTahun();
+echo "{$k->nama} umur {$k->umur} tahun\n";
+== jawab
+<?php
+class Barang {
+    public function __construct(
+        public string $nama,
+        private int $harga,
+        private int $jumlah,
+    ) {}
+
+    public function total(): int {
+        return $this->harga * $this->jumlah;
+    }
+}
+
+$b = new Barang(trim(fgets(STDIN)), (int) fgets(STDIN), (int) fgets(STDIN));
+echo "{$b->nama}: {$b->total()}\n";
+@@ galat
+`(int) "12a"` diam-diam menghasilkan 12, jadi teks dari pengguna harus diperiksa dulu, misalnya dengan `ctype_digit()` atau `is_numeric()`. Kalau tidak cocok, lempar kesalahan dengan `throw`.
+
+`intdiv()` melempar `DivisionByZeroError` sendiri saat pembaginya nol, tinggal ditangkap dengan `catch`.
+== contoh
+<?php
+function ubah(string $teks): int {
+    if (!ctype_digit($teks)) {
+        throw new InvalidArgumentException("\"$teks\" bukan bilangan");
+    }
+    return (int) $teks;
+}
+
+foreach (["12", "12a"] as $teks) {
+    try {
+        echo "Hasil: " . ubah($teks) * 10 . "\n";
+    } catch (InvalidArgumentException $e) {
+        echo $e->getMessage() . "\n";
+    }
+}
+echo "Program tetap berjalan\n";
+== jawab
+<?php
+$a = (int) fgets(STDIN);
+$b = (int) fgets(STDIN);
+try {
+    echo intdiv($a, $b) . "\n";
+} catch (DivisionByZeroError $e) {
+    echo "Tidak bisa dibagi nol\n";
+}
+@@ nilai
+Fungsi pendek ditulis dengan `fn($x) => $x * 2`. Yang perlu diingat, urutan parameternya tidak seragam: `array_filter()` menerima array dulu baru fungsinya, sedangkan `array_map()` menerima fungsinya dulu.
+
+`implode(" ", $daftar)` menggabungkan isi array menjadi satu teks.
+== contoh
+<?php
+$angka = [3, 8, 5, 12, 7];
+
+$besar = array_filter($angka, fn($x) => $x > 5);
+$duaKali = array_map(fn($x) => $x * 2, $angka);
+
+echo "Lebih dari 5: " . implode(" ", $besar) . "\n";
+echo "Dikali dua: " . implode(" ", $duaKali) . "\n";
+echo "Jumlah: " . array_sum($angka) . "\n";
+== jawab
+<?php
+$n = (int) fgets(STDIN);
+$genap = array_filter(range(1, $n), fn($x) => $x % 2 === 0);
+echo implode(" ", array_map(fn($x) => $x * $x, $genap)) . "\n";
+@@ proyek
+`printf()` menampilkan teks dengan pola. `%-10s` berarti teks rata kiri selebar 10, `%5d` bilangan rata kanan selebar 5, dan tanda persen sungguhan ditulis `%%`. Pola yang sama dipakai juga di C, Java, dan banyak bahasa lain.
+== contoh
+<?php
+$keranjang = [
+    ["nama" => "Beras", "jumlah" => 2, "harga" => 15000],
+    ["nama" => "Gula", "jumlah" => 1, "harga" => 17500],
+    ["nama" => "Telur", "jumlah" => 10, "harga" => 2500],
+];
+$garis = str_repeat("-", 30) . "\n";
+$total = 0;
+
+echo "WARUNG BU SARI\n" . $garis;
+foreach ($keranjang as $b) {
+    $subtotal = $b["jumlah"] * $b["harga"];
+    $total += $subtotal;
+    printf("%-10s%2d x %5d%10d\n", $b["nama"], $b["jumlah"], $b["harga"], $subtotal);
+}
+echo $garis;
+
+$diskon = $total >= 50000 ? intdiv($total, 10) : 0;
+printf("%-20s%10d\n", "Total", $total);
+printf("%-20s%10d\n", "Diskon 10%", $diskon);
+printf("%-20s%10d\n", "Bayar", $total - $diskon);
+== jawab
+<?php
+$n = (int) fgets(STDIN);
+$total = 0;
+for ($i = 0; $i < $n; $i++) {
+    $nama = trim(fgets(STDIN));
+    $harga = (int) fgets(STDIN);
+    $jumlah = (int) fgets(STDIN);
+    $subtotal = $harga * $jumlah;
+    $total += $subtotal;
+    echo "$nama = $subtotal\n";
+}
+echo "Total = $total\n";
+if ($total >= 100000) {
+    $diskon = intdiv($total, 10);
+    echo "Diskon = $diskon\n";
+    echo "Bayar = " . ($total - $diskon) . "\n";
+}
+@@ x-html | Menyusun halaman HTML | PHP di tengah-tengah HTML
+Inilah kegunaan asli PHP. Berkasnya berisi HTML biasa, dan kode PHP disisipkan di antara `<?php` dan `?>`. `<?= $nama ?>` adalah cara singkat untuk menampilkan nilai.
+
+Bentuk `foreach (...):` dan `endforeach` lebih enak dibaca di tengah HTML daripada kurung kurawal. Tekan Jalankan untuk melihat halamannya.
+== contoh
+<?php
+$judul = "Menu Hari Ini";
+$menu = ["Nasi kuning" => 12000, "Soto Banjar" => 18000, "Es kelapa" => 8000];
+?>
+<h1><?= $judul ?></h1>
+<ul>
+<?php foreach ($menu as $nama => $harga): ?>
+  <li><?= $nama ?>: Rp<?= number_format($harga, 0, ",", ".") ?></li>
+<?php endforeach; ?>
+</ul>
+== keluaran
+<h1>Menu Hari Ini</h1>
+<ul>
+  <li>Nasi kuning: Rp12.000</li>
+  <li>Soto Banjar: Rp18.000</li>
+  <li>Es kelapa: Rp8.000</li>
+</ul>
+== soal
+Baca satu nama dari masukan. Tampilkan `<p>Halo, NAMA</p>`, dan pastikan tanda `<` serta `>` di dalam nama tidak dianggap sebagai HTML.
+== petunjuk
+`htmlspecialchars()` mengubah `<` menjadi `&lt;` sehingga tampil sebagai tulisan biasa.
+== jawab
+<?php
+$nama = trim(fgets(STDIN));
+echo "<p>Halo, " . htmlspecialchars($nama) . "</p>\n";
+== uji
+>>
+Budi
+<<
+<p>Halo, Budi</p>
+>>
+<b>Ani</b>
+<<
+<p>Halo, &lt;b&gt;Ani&lt;/b&gt;</p>
+@@ x-formulir | Menerima data formulir | $_GET dan $_POST
+Saat formulir dikirim, PHP menaruh isinya di array `$_GET` atau `$_POST`, tergantung metode formulirnya. Kuncinya sama dengan atribut `name` pada kolom.
+
+Jangan pernah percaya begitu saja pada isinya. Periksa apakah datanya ada, buang spasi berlebih, lalu pastikan bentuknya sesuai. Di contoh ini `$_GET` diisi sendiri seolah-olah formulirnya baru dikirim.
+== contoh
+<?php
+// Seolah pengunjung membuka index.php?nama=Rina&umur=17
+$_GET = ["nama" => " Rina ", "umur" => "17"];
+
+$nama = trim($_GET["nama"] ?? "");
+$umur = filter_var($_GET["umur"] ?? "", FILTER_VALIDATE_INT);
+
+if ($nama === "") {
+    echo "Nama wajib diisi\n";
+} elseif ($umur === false || $umur < 1) {
+    echo "Umur harus berupa bilangan\n";
+} else {
+    echo "Terima kasih, $nama ($umur tahun)\n";
+}
+== keluaran
+Terima kasih, Rina (17 tahun)
+== soal
+Baris masukan berbentuk seperti alamat web: `nama=Ani&umur=20`. Ubah menjadi array, lalu tampilkan `Ani berumur 20 tahun`. Kalau `umur` tidak ada, tampilkan `Data belum lengkap`.
+== petunjuk
+`parse_str($teks, $hasil)` mengisi `$hasil` dengan pasangan kunci dan nilainya.
+== jawab
+<?php
+parse_str(trim(fgets(STDIN)), $data);
+if (isset($data["nama"], $data["umur"])) {
+    echo "{$data["nama"]} berumur {$data["umur"]} tahun\n";
+} else {
+    echo "Data belum lengkap\n";
+}
+== uji
+>>
+nama=Ani&umur=20
+<<
+Ani berumur 20 tahun
+>>
+nama=Budi
+<<
+Data belum lengkap
+>>
+nama=Siti+Aminah&umur=31
+<<
+Siti Aminah berumur 31 tahun
+@@ x-json | Membuat API dengan JSON | Mengirim data ke aplikasi lain
+API adalah halaman yang isinya data, bukan tampilan. Aplikasi HP dan JavaScript mengambil datanya dari sana. `json_encode()` mengubah array menjadi JSON, `json_decode($teks, true)` mengubahnya kembali menjadi array.
+
+Di server sungguhan, kirim juga `header("Content-Type: application/json")` sebelum menampilkan apa pun.
+== contoh
+<?php
+$siswa = [
+    ["nama" => "Ani", "nilai" => 90],
+    ["nama" => "Budi", "nilai" => 75],
+];
+echo json_encode(["sukses" => true, "data" => $siswa]) . "\n";
+
+$balasan = json_decode('{"kota":"Tanjung","suhu":31}', true);
+echo "Suhu di {$balasan["kota"]} {$balasan["suhu"]} derajat\n";
+== keluaran
+{"sukses":true,"data":[{"nama":"Ani","nilai":90},{"nama":"Budi","nilai":75}]}
+Suhu di Tanjung 31 derajat
+== soal
+Baca satu baris JSON berisi `nama` dan `nilai` (array bilangan). Tampilkan nama dan nilai tertingginya, misalnya `Ani 95`.
+== petunjuk
+Fungsi `max()` menerima satu array dan mengembalikan isi terbesarnya.
+== jawab
+<?php
+$d = json_decode(trim(fgets(STDIN)), true);
+echo $d["nama"] . " " . max($d["nilai"]) . "\n";
+== uji
+>>
+{"nama":"Ani","nilai":[80,95,72]}
+<<
+Ani 95
+>>
+{"nama":"Budi","nilai":[60]}
+<<
+Budi 60

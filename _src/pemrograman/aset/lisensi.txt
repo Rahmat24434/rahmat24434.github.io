@@ -1,0 +1,18 @@
+KODINGKU - LISENSI MESIN DAN HURUF
+
+Pelajaran, contoh, latihan, penerjemah BASIC, dan komputer kecil untuk assembly dibuat sendiri oleh Rahmat Ridhatullah.
+
+Mesin yang disimpan di situs ini (/pemrograman/mesin/):
+- wasmoon 1.16 (Lua 5.4 dalam WebAssembly) - MIT, Copyright (c) Ceifa. Lua - MIT, Copyright (c) Lua.org, PUC-Rio.
+- php-wasm 0.2.0 (PHP 8.4) - Apache License 2.0 atau GPL-2.0, Copyright Sean Morris. PHP - PHP License 3.01, Copyright (c) The PHP Group.
+- SWI-Prolog 8.3.1 dari paket swipl-wasm - BSD-2-Clause, Copyright (c) Jan Wielemaker dan para penyumbang SWI-Prolog.
+- BiwaScheme 0.8.3 - MIT, Copyright (c) Yutaka HARA.
+- TypeScript 5.9.3 - Apache License 2.0, Copyright (c) Microsoft Corporation.
+- SQLite lewat sql.js - MIT (sql.js), SQLite berada di domain umum.
+
+Mesin yang dimuat dari tempat lain:
+- Pyodide (CPython dalam WebAssembly) - MPL-2.0, dari cdn.jsdelivr.net.
+- Kompilator untuk bahasa lain dijalankan oleh Compiler Explorer (godbolt.org) dan Wandbox (wandbox.org).
+
+Huruf: Recursive - SIL Open Font License 1.1, Copyright 2020 The Recursive Project Authors (https://github.com/arrowtype/recursive).
+Ikon: Lucide - ISC License, Copyright (c) Lucide Contributors.

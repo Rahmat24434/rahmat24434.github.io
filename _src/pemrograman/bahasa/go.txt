@@ -1,0 +1,917 @@
+nama: Go
+singkat: Go
+tahun: 2009
+oleh: Robert Griesemer, Rob Pike, dan Ken Thompson, Google
+berkas: main.go
+situs: https://go.dev/
+dok: https://go.dev/tour/
+sulit: 2
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Sederhana, cepat dikompilasi, dan kuat untuk server.
+pakai: Server dan API|Perkakas baris perintah|Layanan awan|Sistem berskala besar
+terkenal: Docker dan Kubernetes ditulis dengan Go.
+@@ tentang
+Go dibuat di Google oleh orang-orang yang lelah menunggu kompilasi. Bahasanya sengaja dibuat kecil: hanya ada satu jenis perulangan, tidak ada kelas, dan gaya penulisannya diseragamkan oleh alat bawaan bernama `gofmt`.
+
+Hasil kompilasinya satu berkas yang langsung bisa dijalankan tanpa memasang apa-apa di server. Ditambah goroutine untuk mengerjakan banyak hal sekaligus, Go jadi pilihan utama untuk layanan di internet.
+@@ pasang
+Unduh pemasang dari go.dev/dl, lalu pasang seperti biasa.
+Ketik `go version` di terminal untuk memastikan.
+Simpan sebagai `main.go`, lalu jalankan dengan `go run main.go`. Untuk membuat berkas programnya, pakai `go build main.go`.
+@@ salah
+Variabel tidak terpakai: Go menolak mengompilasi kalau ada variabel atau impor yang tidak dipakai. Hapus, atau ganti namanya dengan `_`.
+Bingung := dan = : `:=` membuat variabel baru, `=` mengisi yang sudah ada.
+Nama huruf kecil tidak terlihat: Hanya nama berawalan huruf besar yang bisa dipakai dari paket lain.
+Mengabaikan err: Periksa `if err != nil` setiap kali fungsi mengembalikan kesalahan.
+@@ halo
+Setiap berkas diawali nama paket. Program yang bisa dijalankan memakai `package main` dan punya fungsi `main`. Fungsi cetak ada di paket `fmt`.
+
+Tidak ada titik koma di akhir baris. Kurung kurawal pembuka harus berada di baris yang sama dengan `func`.
+== contoh
+package main
+
+import "fmt"
+
+func main() {
+	// Baris ini komentar, tidak dijalankan
+	fmt.Println("Halo, dunia!")
+	fmt.Println("Ini program Go pertamaku.")
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Selamat datang!")
+	fmt.Println("Aku belajar Go.")
+}
+@@ variabel
+Di dalam fungsi, variabel dibuat dengan `:=` dan tipenya ditebak dari isinya. Bentuk lengkapnya `var umur int = 15`, tipenya ditulis di belakang nama.
+
+`Println()` memberi spasi di antara nilai yang dipisah koma. Variabel yang dibuat tetapi tidak dipakai dianggap kesalahan.
+== contoh
+package main
+
+import "fmt"
+
+func main() {
+	nama := "Budi"
+	var umur int = 15
+	tinggi := 162.5
+	pelajar := true
+
+	fmt.Println("Nama:", nama)
+	fmt.Println("Umur:", umur)
+	fmt.Println("Tinggi:", tinggi)
+	fmt.Println("Pelajar:", pelajar)
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	barang := "Buku tulis"
+	harga := 4500
+	fmt.Println(barang, "harganya", harga, "rupiah")
+}
+@@ hitung
+Membagi dua `int` membuang pecahannya. Go tidak pernah mengubah tipe bilangan diam-diam, jadi untuk mendapat pecahan kedua bilangannya harus diubah sendiri dengan `float64()`.
+
+`Printf()` memakai penanda tempat seperti C: `%d` untuk bilangan bulat, `%s` untuk teks, `%v` untuk apa saja.
+== contoh
+package main
+
+import "fmt"
+
+func main() {
+	a, b := 17, 5
+	fmt.Printf("%d + %d = %d\n", a, b, a+b)
+	fmt.Printf("%d - %d = %d\n", a, b, a-b)
+	fmt.Printf("%d x %d = %d\n", a, b, a*b)
+	fmt.Printf("%d : %d = %d sisa %d\n", a, b, a/b, a%b)
+	fmt.Println("Pecahan:", float64(a)/float64(b))
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	menit := 250
+	fmt.Println(menit/60, "jam", menit%60, "menit")
+}
+@@ teks
+Fungsi pengolah teks ada di paket `strings`. `len()` menghitung banyaknya byte, bukan huruf, jadi untuk teks berisi é atau emoji pakai `utf8.RuneCountInString()`.
+
+Potongan teks diambil dengan `nama[:4]`.
+== contoh
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+	nama := "Siti Aminah"
+	fmt.Println("Halo, " + nama + "!")
+	fmt.Println("Panjang:", len(nama))
+	fmt.Println(strings.ToUpper(nama))
+	fmt.Println(nama[:4])
+}
+== jawab
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+	kata := "Kalimantan"
+	fmt.Println(len(kata))
+	fmt.Println(strings.ToUpper(kata[:3]))
+}
+@@ masukan
+`bufio.Scanner` membaca masukan baris demi baris. Panggil `Scan()` untuk maju ke baris berikutnya, lalu `Text()` untuk mengambil isinya.
+
+`strconv.Atoi()` mengubah teks menjadi bilangan dan mengembalikan dua nilai: hasilnya dan kesalahannya. Garis bawah `_` berarti nilai itu sengaja diabaikan.
+== contoh
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+)
+
+func main() {
+	baca := bufio.NewScanner(os.Stdin)
+	baca.Scan()
+	nama := baca.Text()
+	baca.Scan()
+	lahir, _ := strconv.Atoi(baca.Text())
+
+	fmt.Printf("Halo, %s!\n", nama)
+	fmt.Printf("Tahun 2027 umurmu %d.\n", 2027-lahir)
+}
+== jawab
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+)
+
+func main() {
+	baca := bufio.NewScanner(os.Stdin)
+	baca.Scan()
+	nama := baca.Text()
+	baca.Scan()
+	umur, _ := strconv.Atoi(baca.Text())
+	fmt.Printf("%s tahun depan berumur %d tahun\n", nama, umur+1)
+}
+@@ jika
+Syarat `if` tidak memakai kurung, tetapi kurung kurawalnya wajib. `else` harus ditulis di baris yang sama dengan kurung tutup sebelumnya.
+
+Sebelum syarat, boleh ada satu perintah singkat: `if n := hitung(); n > 5 { }`.
+== contoh
+package main
+
+import "fmt"
+
+func main() {
+	nilai := 78
+
+	if nilai >= 70 {
+		fmt.Println("Lulus")
+	} else {
+		fmt.Println("Belum lulus")
+	}
+
+	if nilai >= 85 {
+		fmt.Println("Predikat A")
+	} else if nilai >= 75 {
+		fmt.Println("Predikat B")
+	} else {
+		fmt.Println("Predikat C")
+	}
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	if n%2 == 0 {
+		fmt.Println("Genap")
+	} else {
+		fmt.Println("Ganjil")
+	}
+}
+@@ pilihan
+`switch` di Go berhenti sendiri setelah satu `case`, jadi tidak perlu `break`. Beberapa kemungkinan dipisah koma.
+
+`switch` tanpa nilai juga boleh. Isinya jadi deretan syarat, pengganti `if` yang bertingkat-tingkat.
+== contoh
+package main
+
+import "fmt"
+
+func main() {
+	hari := 3
+	var nama string
+
+	switch hari {
+	case 1:
+		nama = "Senin"
+	case 2:
+		nama = "Selasa"
+	case 3:
+		nama = "Rabu"
+	default:
+		nama = "hari lain"
+	}
+	fmt.Printf("Hari ke-%d: %s\n", hari, nama)
+
+	switch hari {
+	case 6, 7:
+		fmt.Println("Libur")
+	default:
+		fmt.Println("Masuk sekolah")
+	}
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	var bulan int
+	fmt.Scan(&bulan)
+	switch bulan {
+	case 2:
+		fmt.Println(28)
+	case 4, 6, 9, 11:
+		fmt.Println(30)
+	default:
+		fmt.Println(31)
+	}
+}
+@@ ulang
+Go hanya punya `for`. Bentuk tiga bagiannya sama dengan C, tanpa kurung. Bentuk lainnya kamu temui di pelajaran berikutnya.
+
+Sejak Go 1.22, `for i := range 5` mengulang lima kali dengan `i` dari 0 sampai 4.
+== contoh
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+	for i := 1; i <= 5; i++ {
+		fmt.Print(i, " ")
+	}
+	fmt.Println()
+
+	for i := 10; i > 0; i -= 2 {
+		fmt.Print(i, " ")
+	}
+	fmt.Println()
+
+	for i := 1; i <= 3; i++ {
+		fmt.Println(strings.Repeat("*", i))
+	}
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	for i := 1; i <= 5; i++ {
+		fmt.Printf("%d x %d = %d\n", n, i, n*i)
+	}
+}
+@@ selama
+Tidak ada kata `while` di Go. Tulis `for` dengan satu syarat saja, artinya sama persis. `for` tanpa syarat berputar terus sampai bertemu `break`.
+== contoh
+package main
+
+import "fmt"
+
+func main() {
+	tabungan := 10000
+	minggu := 0
+
+	for tabungan < 25000 {
+		tabungan += 5000
+		minggu++
+		fmt.Printf("Minggu %d: %d\n", minggu, tabungan)
+	}
+
+	fmt.Println("Cukup setelah", minggu, "minggu")
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	jumlah := 0
+	for {
+		var n int
+		fmt.Scan(&n)
+		if n == 0 {
+			break
+		}
+		jumlah += n
+	}
+	fmt.Println(jumlah)
+}
+@@ fungsi
+Tipe parameter ditulis setelah namanya, tipe hasil setelah kurung tutup. Kalau beberapa parameter bertipe sama, tipenya cukup ditulis sekali di belakang.
+
+Fungsi Go boleh mengembalikan lebih dari satu nilai. Kebiasaan ini akan sering kamu lihat pada penanganan kesalahan.
+== contoh
+package main
+
+import "fmt"
+
+func sapa(nama string) {
+	fmt.Printf("Halo, %s!\n", nama)
+}
+
+func luas(panjang, lebar int) int {
+	return panjang * lebar
+}
+
+func main() {
+	sapa("Andi")
+	sapa("Dewi")
+	fmt.Println("Luas:", luas(6, 4))
+}
+== jawab
+package main
+
+import "fmt"
+
+func terbesar(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+func main() {
+	var x, y int
+	fmt.Scan(&x, &y)
+	fmt.Println(terbesar(x, y))
+}
+@@ daftar
+Daftar yang bisa bertambah disebut slice, ditulis `[]string`. `append()` mengembalikan slice baru, jadi hasilnya harus disimpan kembali ke variabel yang sama.
+
+`for i, b := range buah` memberi nomor indeks dan isinya. Kalau indeksnya tidak dipakai, tulis `_`.
+== contoh
+package main
+
+import "fmt"
+
+func main() {
+	buah := []string{"apel", "jeruk", "mangga"}
+	buah = append(buah, "langsat")
+
+	fmt.Println("Banyak buah:", len(buah))
+	fmt.Println("Buah pertama:", buah[0])
+
+	for i, b := range buah {
+		fmt.Printf("%d. %s\n", i+1, b)
+	}
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	data := make([]int, n)
+	for i := range data {
+		fmt.Scan(&data[i])
+	}
+	for i := n - 1; i >= 0; i-- {
+		fmt.Print(data[i], " ")
+	}
+	fmt.Println()
+}
+@@ pasangan
+Tipe `map[string]int` berarti kunci teks dan isi bilangan. Mengambil dengan dua variabel, `harga, ada := peta["gula"]`, memberi tahu apakah kuncinya memang ada.
+
+Urutan isi map sengaja diacak setiap kali diulang. Kalau perlu urut, kumpulkan kuncinya lalu urutkan dulu.
+== contoh
+package main
+
+import (
+	"fmt"
+	"sort"
+)
+
+func main() {
+	stok := map[string]int{"beras": 10, "gula": 5}
+	stok["beras"] = 12
+	stok["kopi"] = 30
+
+	fmt.Println("Stok gula:", stok["gula"])
+	if _, ada := stok["telur"]; ada {
+		fmt.Println("Telur ada? ya")
+	} else {
+		fmt.Println("Telur ada? tidak")
+	}
+
+	var kunci []string
+	for k := range stok {
+		kunci = append(kunci, k)
+	}
+	sort.Strings(kunci)
+	for _, k := range kunci {
+		fmt.Printf("%s: %d\n", k, stok[k])
+	}
+}
+== jawab
+package main
+
+import "fmt"
+
+func main() {
+	harga := map[string]int{"beras": 15000, "gula": 17500, "telur": 28000}
+	var barang string
+	fmt.Scan(&barang)
+	if h, ada := harga[barang]; ada {
+		fmt.Println(h)
+	} else {
+		fmt.Println("Tidak ada")
+	}
+}
+@@ objek
+Go tidak punya kelas. Data disatukan dalam `struct`, dan metodenya ditulis terpisah dengan menyebut pemiliknya di depan nama: `func (k Kucing) Suara()`.
+
+Kalau metode perlu mengubah isinya, pemiliknya ditulis sebagai pointer, `(k *Kucing)`. Tanpa bintang, yang diubah hanya salinannya.
+== contoh
+package main
+
+import "fmt"
+
+type Kucing struct {
+	Nama string
+	Umur int
+}
+
+func (k Kucing) Suara() {
+	fmt.Println(k.Nama + ": Meong!")
+}
+
+func (k *Kucing) UlangTahun() {
+	k.Umur++
+}
+
+func main() {
+	k := Kucing{Nama: "Belang", Umur: 2}
+	fmt.Println(k.Nama, "umur", k.Umur, "tahun")
+	k.Suara()
+	k.UlangTahun()
+	fmt.Println(k.Nama, "umur", k.Umur, "tahun")
+}
+== jawab
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+)
+
+type Barang struct {
+	Nama          string
+	Harga, Jumlah int
+}
+
+func (b Barang) Total() int {
+	return b.Harga * b.Jumlah
+}
+
+func main() {
+	baca := bufio.NewScanner(os.Stdin)
+	baris := func() string { baca.Scan(); return baca.Text() }
+	angka := func() int { n, _ := strconv.Atoi(baris()); return n }
+
+	b := Barang{Nama: baris(), Harga: angka(), Jumlah: angka()}
+	fmt.Printf("%s: %d\n", b.Nama, b.Total())
+}
+@@ galat
+Di Go, kesalahan adalah nilai biasa. Fungsi yang bisa gagal mengembalikan `error` sebagai hasil terakhir, dan pemanggilnya langsung memeriksa `if err != nil`.
+
+Kelihatannya cerewet, tetapi setiap kemungkinan gagal jadi tampak jelas di kode. Buat kesalahanmu sendiri dengan `errors.New()` atau `fmt.Errorf()`.
+== contoh
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func ubah(teks string) (int, error) {
+	angka, err := strconv.Atoi(teks)
+	if err != nil {
+		return 0, fmt.Errorf("%q bukan bilangan", teks)
+	}
+	return angka, nil
+}
+
+func main() {
+	for _, teks := range []string{"12", "12a"} {
+		angka, err := ubah(teks)
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
+		fmt.Println("Hasil:", angka*10)
+	}
+	fmt.Println("Program tetap berjalan")
+}
+== jawab
+package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+func bagi(a, b int) (int, error) {
+	if b == 0 {
+		return 0, errors.New("Tidak bisa dibagi nol")
+	}
+	return a / b, nil
+}
+
+func main() {
+	var a, b int
+	fmt.Scan(&a, &b)
+	hasil, err := bagi(a, b)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(hasil)
+}
+@@ nilai
+Fungsi bisa disimpan dalam variabel dan diberikan ke fungsi lain. Go tidak menyediakan `filter` dan `map` untuk slice, jadi orang menulisnya sendiri atau cukup memakai perulangan biasa.
+
+`[]int` di dalam tanda `[ ]` setelah nama fungsi adalah parameter tipe, fitur generik yang ada sejak Go 1.18.
+== contoh
+package main
+
+import "fmt"
+
+func saring[T any](data []T, cocok func(T) bool) []T {
+	var hasil []T
+	for _, x := range data {
+		if cocok(x) {
+			hasil = append(hasil, x)
+		}
+	}
+	return hasil
+}
+
+func tampil(judul string, data []int) {
+	fmt.Print(judul)
+	for _, x := range data {
+		fmt.Print(" ", x)
+	}
+	fmt.Println()
+}
+
+func main() {
+	angka := []int{3, 8, 5, 12, 7}
+	var duaKali []int
+	jumlah := 0
+	for _, x := range angka {
+		duaKali = append(duaKali, x*2)
+		jumlah += x
+	}
+
+	tampil("Lebih dari 5:", saring(angka, func(x int) bool { return x > 5 }))
+	tampil("Dikali dua:", duaKali)
+	fmt.Println("Jumlah:", jumlah)
+}
+== jawab
+package main
+
+import "fmt"
+
+func olah(n int, cocok func(int) bool, ubah func(int) int) {
+	for i := 1; i <= n; i++ {
+		if cocok(i) {
+			fmt.Print(ubah(i), " ")
+		}
+	}
+	fmt.Println()
+}
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	olah(n, func(x int) bool { return x%2 == 0 }, func(x int) int { return x * x })
+}
+@@ proyek
+`Printf()` di Go memakai pola yang sama dengan C: `%-10s` rata kiri selebar 10, `%5d` rata kanan selebar 5, dan `%%` untuk tanda persen.
+== contoh
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+type Barang struct {
+	Nama          string
+	Jumlah, Harga int
+}
+
+func main() {
+	keranjang := []Barang{{"Beras", 2, 15000}, {"Gula", 1, 17500}, {"Telur", 10, 2500}}
+	garis := strings.Repeat("-", 30)
+	total := 0
+
+	fmt.Println("WARUNG BU SARI")
+	fmt.Println(garis)
+	for _, b := range keranjang {
+		subtotal := b.Jumlah * b.Harga
+		total += subtotal
+		fmt.Printf("%-10s%2d x %5d%10d\n", b.Nama, b.Jumlah, b.Harga, subtotal)
+	}
+	fmt.Println(garis)
+
+	diskon := 0
+	if total >= 50000 {
+		diskon = total / 10
+	}
+	fmt.Printf("%-20s%10d\n", "Total", total)
+	fmt.Printf("%-20s%10d\n", "Diskon 10%", diskon)
+	fmt.Printf("%-20s%10d\n", "Bayar", total-diskon)
+}
+== jawab
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+)
+
+func main() {
+	baca := bufio.NewScanner(os.Stdin)
+	baris := func() string { baca.Scan(); return baca.Text() }
+	angka := func() int { n, _ := strconv.Atoi(baris()); return n }
+
+	total := 0
+	for n := angka(); n > 0; n-- {
+		nama := baris()
+		subtotal := angka() * angka()
+		total += subtotal
+		fmt.Println(nama, "=", subtotal)
+	}
+	fmt.Println("Total =", total)
+	if total >= 100000 {
+		fmt.Println("Diskon =", total/10)
+		fmt.Println("Bayar =", total-total/10)
+	}
+}
+@@ x-goroutine | Goroutine | Mengerjakan banyak hal sekaligus
+Kata `go` di depan pemanggilan fungsi menjalankannya di samping program utama. Goroutine sangat ringan, ribuan pun tidak masalah.
+
+Program utama tidak menunggu. `sync.WaitGroup` dipakai untuk menghitung berapa pekerjaan yang belum selesai, dan `Wait()` menahan program sampai semuanya beres.
+== contoh
+package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+)
+
+func main() {
+	kota := []string{"Tanjung", "Amuntai", "Barabai"}
+	suhu := make([]int, len(kota))
+	var wg sync.WaitGroup
+
+	for i, k := range kota {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			time.Sleep(50 * time.Millisecond) // seolah mengambil data
+			suhu[i] = 24 + len(k)
+		}()
+	}
+	wg.Wait()
+
+	for i, k := range kota {
+		fmt.Println(k, suhu[i])
+	}
+}
+== keluaran
+Tanjung 31
+Amuntai 31
+Barabai 31
+== soal
+Baca `n`. Hitung kuadrat 1 sampai `n` dengan satu goroutine untuk setiap bilangan, simpan di slice, lalu tampilkan jumlahnya setelah semuanya selesai.
+== petunjuk
+Setiap goroutine mengisi indeksnya sendiri, jadi tidak saling berebut.
+== jawab
+package main
+
+import (
+	"fmt"
+	"sync"
+)
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	hasil := make([]int, n)
+	var wg sync.WaitGroup
+	for i := range hasil {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			hasil[i] = (i + 1) * (i + 1)
+		}()
+	}
+	wg.Wait()
+
+	jumlah := 0
+	for _, x := range hasil {
+		jumlah += x
+	}
+	fmt.Println(jumlah)
+}
+== uji
+>>
+3
+<<
+14
+>>
+10
+<<
+385
+@@ x-kanal | Channel | Mengirim data antargoroutine
+Channel adalah pipa antargoroutine. `pipa <- x` memasukkan data, `<-pipa` mengambilnya. Pengambil akan menunggu sampai ada isinya.
+
+Kalau pengirimnya sudah selesai, tutup dengan `close(pipa)`. Setelah itu `for x := range pipa` berhenti sendiri.
+== contoh
+package main
+
+import "fmt"
+
+func masak(menu []string, meja chan<- string) {
+	for _, m := range menu {
+		meja <- m + " siap"
+	}
+	close(meja)
+}
+
+func main() {
+	meja := make(chan string)
+	go masak([]string{"Soto", "Nasi kuning", "Teh"}, meja)
+
+	for pesan := range meja {
+		fmt.Println(pesan)
+	}
+	fmt.Println("Dapur tutup")
+}
+== keluaran
+Soto siap
+Nasi kuning siap
+Teh siap
+Dapur tutup
+== soal
+Buat fungsi `hitungMundur(n int, pipa chan<- int)` yang mengirim `n` sampai 1 ke channel lalu menutupnya. Baca `n`, jalankan sebagai goroutine, dan tampilkan semua isinya dalam satu baris.
+== petunjuk
+Terima datanya dengan `for x := range pipa`.
+== jawab
+package main
+
+import "fmt"
+
+func hitungMundur(n int, pipa chan<- int) {
+	for i := n; i >= 1; i-- {
+		pipa <- i
+	}
+	close(pipa)
+}
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+	pipa := make(chan int)
+	go hitungMundur(n, pipa)
+	for x := range pipa {
+		fmt.Print(x, " ")
+	}
+	fmt.Println()
+}
+== uji
+>>
+5
+<<
+5 4 3 2 1
+>>
+1
+<<
+1
+@@ x-antarmuka | Interface | Cukup punya metodenya
+Interface di Go dipenuhi secara diam-diam. Tidak ada kata `implements`. Tipe apa pun yang punya metode yang diminta otomatis cocok.
+
+Karena itu interface Go biasanya kecil, sering hanya satu metode, dan ditulis di tempat yang memakainya.
+== contoh
+package main
+
+import (
+	"fmt"
+	"math"
+)
+
+type Bentuk interface {
+	Luas() float64
+}
+
+type Persegi struct{ Sisi float64 }
+type Lingkaran struct{ Jari float64 }
+
+func (p Persegi) Luas() float64   { return p.Sisi * p.Sisi }
+func (l Lingkaran) Luas() float64 { return math.Pi * l.Jari * l.Jari }
+
+func tampil(b Bentuk) {
+	fmt.Printf("%T luasnya %.2f\n", b, b.Luas())
+}
+
+func main() {
+	tampil(Persegi{5})
+	tampil(Lingkaran{7})
+}
+== keluaran
+main.Persegi luasnya 25.00
+main.Lingkaran luasnya 153.94
+== soal
+Buat interface `Ongkir` dengan metode `Hitung(berat int) int`. `Reguler` bertarif 9000 per kg, `Kilat` 15000 per kg ditambah 5000. Baca jenisnya (`reguler` atau `kilat`) dan beratnya, lalu tampilkan ongkosnya.
+== petunjuk
+`type Reguler struct{}` sudah cukup, tidak perlu ada isinya.
+== jawab
+package main
+
+import "fmt"
+
+type Ongkir interface {
+	Hitung(berat int) int
+}
+
+type Reguler struct{}
+type Kilat struct{}
+
+func (Reguler) Hitung(berat int) int { return berat * 9000 }
+func (Kilat) Hitung(berat int) int   { return berat*15000 + 5000 }
+
+func main() {
+	var jenis string
+	var berat int
+	fmt.Scan(&jenis, &berat)
+	var o Ongkir = Reguler{}
+	if jenis == "kilat" {
+		o = Kilat{}
+	}
+	fmt.Println(o.Hitung(berat))
+}
+== uji
+>>
+reguler
+3
+<<
+27000
+>>
+kilat
+2
+<<
+35000

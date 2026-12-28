@@ -1,0 +1,497 @@
+nama: Perl
+singkat: Perl
+tahun: 1987
+oleh: Larry Wall
+berkas: main.pl
+situs: https://www.perl.org/
+dok: https://perldoc.perl.org/perlintro
+sulit: 3
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Jagoan mengolah teks dan log, lama jadi andalan admin server.
+pakai: Mengolah teks dan log|Mengelola server|Bioinformatika
+terkenal: Banyak skrip bawaan Linux dan Git ditulis dengan Perl.
+@@ tentang
+Perl dibuat untuk menyaring laporan yang panjang. Kemampuannya mencari pola teks begitu berpengaruh sampai-sampai regex di banyak bahasa lain meniru gaya Perl.
+
+Di tahun 1990-an Perl menghidupi banyak situs web. Sekarang pemakaiannya lebih sempit, tetapi skripnya masih bertebaran di server. Semboyannya "selalu ada lebih dari satu cara", dan memang begitu kenyataannya.
+@@ pasang
+Di Linux dan macOS, Perl biasanya sudah ada. Ketik `perl -v` untuk memeriksa.
+Di Windows, pasang Strawberry Perl dari strawberryperl.com.
+Simpan sebagai `main.pl`, lalu jalankan dengan `perl main.pl`.
+@@ salah
+Lupa use strict: Tanpa `use strict;` salah ketik nama variabel tidak diberitahukan.
+Salah tanda di depan nama: `$nama` untuk satu nilai, `@buah` untuk daftar, `%stok` untuk pasangan. Mengambil satu isi daftar tetap memakai `$buah[0]`.
+Membandingkan teks dengan ==: Teks memakai `eq` dan `ne`, bilangan memakai `==` dan `!=`.
+Lupa chomp: Baris masukan membawa tanda pindah baris di ujungnya.
+@@ halo
+`print` tidak pindah baris sendiri, jadi tambahkan `\n`. `say` melakukannya untukmu, tetapi harus diaktifkan dengan `use feature 'say'`.
+
+`use strict` dan `use warnings` sebaiknya selalu ada di awal setiap program.
+== contoh
+use strict;
+use warnings;
+
+# Baris ini komentar, tidak dijalankan
+print "Halo, dunia!\n";
+print "Ini program Perl pertamaku.\n";
+== jawab
+use strict;
+use warnings;
+
+print "Selamat datang!\n";
+print "Aku belajar Perl.\n";
+@@ variabel
+Variabel berisi satu nilai diawali `$` dan dibuat dengan `my`. Di dalam kutip dua, `$nama` langsung diganti dengan isinya.
+
+Perl tidak punya tipe khusus untuk benar dan salah. Angka 0, teks kosong, dan nilai yang belum diisi dianggap salah, selain itu benar.
+== contoh
+use strict;
+use warnings;
+
+my $nama = "Budi";
+my $umur = 15;
+my $tinggi = 162.5;
+my $pelajar = 1;
+
+print "Nama: $nama\n";
+print "Umur: $umur\n";
+print "Tinggi: $tinggi\n";
+print "Pelajar: ", ($pelajar ? "true" : "false"), "\n";
+== jawab
+use strict;
+use warnings;
+
+my $barang = "Buku tulis";
+my $harga = 4500;
+print "$barang harganya $harga rupiah\n";
+@@ hitung
+`/` menghasilkan pecahan kalau tidak habis dibagi. Buang pecahannya dengan `int()`. Sisa bagi memakai `%` dan pangkat `**`.
+== contoh
+use strict;
+use warnings;
+
+my ($a1, $b1) = (17, 5);
+print "$a1 + $b1 = ", $a1 + $b1, "\n";
+print "$a1 - $b1 = ", $a1 - $b1, "\n";
+print "$a1 x $b1 = ", $a1 * $b1, "\n";
+print "$a1 : $b1 = ", int($a1 / $b1), " sisa ", $a1 % $b1, "\n";
+print "Pecahan: ", $a1 / $b1, "\n";
+== jawab
+use strict;
+use warnings;
+
+my $menit = 250;
+print int($menit / 60), " jam ", $menit % 60, " menit\n";
+@@ teks
+Teks disambung dengan titik. `length`, `uc` untuk huruf besar, dan `substr($nama, 0, 4)` untuk mengambil potongannya.
+== contoh
+use strict;
+use warnings;
+
+my $nama = "Siti Aminah";
+print "Halo, " . $nama . "!\n";
+print "Panjang: " . length($nama) . "\n";
+print uc($nama) . "\n";
+print substr($nama, 0, 4) . "\n";
+== jawab
+use strict;
+use warnings;
+
+my $kata = "Kalimantan";
+print length($kata), "\n";
+print uc(substr($kata, 0, 3)), "\n";
+@@ masukan
+`<STDIN>` membaca satu baris lengkap dengan tanda pindah barisnya, dan `chomp` membuangnya. Teks berisi angka langsung bisa dihitung tanpa diubah dulu.
+== contoh
+use strict;
+use warnings;
+
+chomp(my $nama = <STDIN>);
+chomp(my $lahir = <STDIN>);
+print "Halo, $nama!\n";
+print "Tahun 2027 umurmu ", 2027 - $lahir, ".\n";
+== jawab
+use strict;
+use warnings;
+
+chomp(my $nama = <STDIN>);
+chomp(my $umur = <STDIN>);
+print "$nama tahun depan berumur ", $umur + 1, " tahun\n";
+@@ jika
+Bentuknya `if`, `elsif`, dan `else`. Syaratnya boleh ditaruh di belakang untuk satu perintah: `print "Lulus\n" if $nilai >= 70;`.
+
+Ingat, teks dibandingkan dengan `eq`, bukan `==`.
+== contoh
+use strict;
+use warnings;
+
+my $nilai = 78;
+
+if ($nilai >= 70) {
+    print "Lulus\n";
+} else {
+    print "Belum lulus\n";
+}
+
+if ($nilai >= 85) {
+    print "Predikat A\n";
+} elsif ($nilai >= 75) {
+    print "Predikat B\n";
+} else {
+    print "Predikat C\n";
+}
+== jawab
+use strict;
+use warnings;
+
+my $n = <STDIN>;
+print $n % 2 == 0 ? "Genap\n" : "Ganjil\n";
+@@ pilihan
+Perl tidak punya `switch` yang mapan. Cara yang umum adalah menyimpan pilihannya dalam hash, lalu mengambilnya dengan kuncinya. Tanda `//` memberi cadangan kalau kuncinya tidak ada.
+== contoh
+use strict;
+use warnings;
+
+my $hari = 3;
+my %nama = (1 => "Senin", 2 => "Selasa", 3 => "Rabu");
+print "Hari ke-$hari: ", $nama{$hari} // "hari lain", "\n";
+
+my %libur = map { $_ => 1 } (6, 7);
+print $libur{$hari} ? "Libur\n" : "Masuk sekolah\n";
+== jawab
+use strict;
+use warnings;
+
+chomp(my $bulan = <STDIN>);
+my %hari = (2 => 28, 4 => 30, 6 => 30, 9 => 30, 11 => 30);
+print $hari{$bulan} // 31, "\n";
+@@ ulang
+`1..5` membuat deretan 1 sampai 5, dan `for my $i (1..5)` mengunjunginya satu per satu. Bentuk tiga bagian seperti di C juga tersedia.
+
+`"*" x 3` mengulang teks tiga kali.
+== contoh
+use strict;
+use warnings;
+
+print "$_ " for 1..5;
+print "\n";
+
+for (my $i = 10; $i > 0; $i -= 2) {
+    print "$i ";
+}
+print "\n";
+
+for my $i (1..3) {
+    print "*" x $i, "\n";
+}
+== jawab
+use strict;
+use warnings;
+
+chomp(my $n = <STDIN>);
+for my $i (1..5) {
+    print "$n x $i = ", $n * $i, "\n";
+}
+@@ selama
+`while` mengulang selama syaratnya benar, `until` sampai syaratnya benar. Keluar dari perulangan memakai kata `last`, dan lanjut ke putaran berikutnya memakai `next`.
+== contoh
+use strict;
+use warnings;
+
+my $tabungan = 10000;
+my $minggu = 0;
+
+while ($tabungan < 25000) {
+    $tabungan += 5000;
+    $minggu++;
+    print "Minggu $minggu: $tabungan\n";
+}
+
+print "Cukup setelah $minggu minggu\n";
+== jawab
+use strict;
+use warnings;
+
+my $jumlah = 0;
+while (my $n = <STDIN>) {
+    last if $n == 0;
+    $jumlah += $n;
+}
+print "$jumlah\n";
+@@ fungsi
+Fungsi dibuat dengan `sub`. Semua yang diterima ada di daftar `@_`, biasanya langsung dibongkar di baris pertama: `my ($p, $l) = @_;`.
+== contoh
+use strict;
+use warnings;
+
+sub sapa {
+    my ($nama) = @_;
+    print "Halo, $nama!\n";
+}
+
+sub luas {
+    my ($panjang, $lebar) = @_;
+    return $panjang * $lebar;
+}
+
+sapa("Andi");
+sapa("Dewi");
+print "Luas: ", luas(6, 4), "\n";
+== jawab
+use strict;
+use warnings;
+
+sub terbesar {
+    my ($x, $y) = @_;
+    return $x > $y ? $x : $y;
+}
+
+chomp(my $p = <STDIN>);
+chomp(my $q = <STDIN>);
+print terbesar($p, $q), "\n";
+@@ daftar
+Daftar diawali `@`, satu isinya diambil dengan `$`: `$buah[0]`. `push` menambah di belakang. `scalar(@buah)` menghitung isinya, dan `$#buah` adalah indeks terakhirnya.
+== contoh
+use strict;
+use warnings;
+
+my @buah = ("apel", "jeruk", "mangga");
+push @buah, "langsat";
+
+print "Banyak buah: ", scalar(@buah), "\n";
+print "Buah pertama: $buah[0]\n";
+
+for my $i (0..$#buah) {
+    print $i + 1, ". $buah[$i]\n";
+}
+== jawab
+use strict;
+use warnings;
+
+my $n = <STDIN>;
+my @data;
+for (1..$n) {
+    chomp(my $x = <STDIN>);
+    push @data, $x;
+}
+print join(" ", reverse @data), "\n";
+@@ pasangan
+Pasangan kunci dan nilai bernama hash, diawali `%`. Satu isinya diambil dengan kurung kurawal: `$stok{gula}`. `exists` memeriksa kuncinya, dan `sort keys %stok` memberi semua kunci yang sudah terurut.
+== contoh
+use strict;
+use warnings;
+
+my %stok = (beras => 10, gula => 5);
+$stok{beras} = 12;
+$stok{kopi} = 30;
+
+print "Stok gula: $stok{gula}\n";
+print "Telur ada? ", (exists $stok{telur} ? "ya" : "tidak"), "\n";
+
+for my $nama (sort keys %stok) {
+    print "$nama: $stok{$nama}\n";
+}
+== jawab
+use strict;
+use warnings;
+
+my %harga = (beras => 15000, gula => 17500, telur => 28000);
+chomp(my $barang = <STDIN>);
+print $harga{$barang} // "Tidak ada", "\n";
+@@ objek
+Kelas di Perl adalah `package`, dan objeknya hash yang "diberkati" dengan `bless`. Metode menerima objeknya sendiri sebagai parameter pertama, biasanya diberi nama `$self`.
+== contoh
+use strict;
+use warnings;
+
+package Kucing;
+
+sub new {
+    my ($kelas, $nama, $umur) = @_;
+    return bless { nama => $nama, umur => $umur }, $kelas;
+}
+
+sub suara {
+    my ($self) = @_;
+    print "$self->{nama}: Meong!\n";
+}
+
+sub ulang_tahun {
+    my ($self) = @_;
+    $self->{umur}++;
+}
+
+package main;
+
+my $k = Kucing->new("Belang", 2);
+print "$k->{nama} umur $k->{umur} tahun\n";
+$k->suara;
+$k->ulang_tahun;
+print "$k->{nama} umur $k->{umur} tahun\n";
+== jawab
+use strict;
+use warnings;
+
+package Barang;
+
+sub new {
+    my ($kelas, $nama, $harga, $jumlah) = @_;
+    return bless { nama => $nama, harga => $harga, jumlah => $jumlah }, $kelas;
+}
+
+sub total {
+    my ($self) = @_;
+    return $self->{harga} * $self->{jumlah};
+}
+
+package main;
+
+chomp(my @isi = <STDIN>);
+my $b = Barang->new(@isi[0..2]);
+print "$b->{nama}: ", $b->total, "\n";
+@@ galat
+`die` menghentikan program dengan pesan. Kalau dibungkus `eval { }`, programnya tidak berhenti dan pesannya tersimpan di `$@`.
+
+Akhiri pesannya dengan `\n` supaya Perl tidak menambahkan nomor baris.
+== contoh
+use strict;
+use warnings;
+
+sub ubah {
+    my ($teks) = @_;
+    die "\"$teks\" bukan bilangan\n" unless $teks =~ /^\d+$/;
+    return $teks + 0;
+}
+
+for my $teks ("12", "12a") {
+    my $angka = eval { ubah($teks) };
+    if ($@) {
+        print $@;
+    } else {
+        print "Hasil: ", $angka * 10, "\n";
+    }
+}
+print "Program tetap berjalan\n";
+== jawab
+use strict;
+use warnings;
+
+my $x = <STDIN>;
+my $y = <STDIN>;
+my $hasil = eval { int($x / $y) };
+print $@ ? "Tidak bisa dibagi nol\n" : "$hasil\n";
+@@ nilai
+`grep` menyaring dan `map` mengubah. Di dalam kurung kurawalnya, `$_` adalah isi yang sedang diolah. Fungsi tanpa nama dibuat dengan `sub { ... }` dan dipanggil dengan panah: `$f->(5)`.
+== contoh
+use strict;
+use warnings;
+use List::Util qw(sum);
+
+my @angka = (3, 8, 5, 12, 7);
+
+my @besar = grep { $_ > 5 } @angka;
+my @dua_kali = map { $_ * 2 } @angka;
+
+print "Lebih dari 5: @besar\n";
+print "Dikali dua: @dua_kali\n";
+print "Jumlah: ", sum(@angka), "\n";
+== jawab
+use strict;
+use warnings;
+
+my $n = <STDIN>;
+my @hasil = map { $_ * $_ } grep { $_ % 2 == 0 } 1..$n;
+print "@hasil\n";
+@@ proyek
+`printf` memakai pola yang sama dengan C. Keranjangnya berupa daftar berisi hash, dan setiap hash dibuat dengan kurung kurawal, lalu diambil isinya dengan panah.
+== contoh
+use strict;
+use warnings;
+
+my @keranjang = (
+    { nama => "Beras", jumlah => 2, harga => 15000 },
+    { nama => "Gula", jumlah => 1, harga => 17500 },
+    { nama => "Telur", jumlah => 10, harga => 2500 },
+);
+my $garis = "-" x 30;
+my $total = 0;
+
+print "WARUNG BU SARI\n$garis\n";
+for my $b (@keranjang) {
+    my $subtotal = $b->{jumlah} * $b->{harga};
+    $total += $subtotal;
+    printf "%-10s%2d x %5d%10d\n", $b->{nama}, $b->{jumlah}, $b->{harga}, $subtotal;
+}
+print "$garis\n";
+
+my $diskon = $total >= 50000 ? int($total / 10) : 0;
+printf "%-20s%10d\n", "Total", $total;
+printf "%-20s%10d\n", "Diskon 10%", $diskon;
+printf "%-20s%10d\n", "Bayar", $total - $diskon;
+== jawab
+use strict;
+use warnings;
+
+chomp(my $n = <STDIN>);
+my $total = 0;
+for (1..$n) {
+    chomp(my $nama = <STDIN>);
+    chomp(my $harga = <STDIN>);
+    chomp(my $jumlah = <STDIN>);
+    my $subtotal = $harga * $jumlah;
+    $total += $subtotal;
+    print "$nama = $subtotal\n";
+}
+print "Total = $total\n";
+if ($total >= 100000) {
+    my $diskon = int($total / 10);
+    print "Diskon = $diskon\n";
+    print "Bayar = ", $total - $diskon, "\n";
+}
+@@ x-regex | Ekspresi reguler | Mencari pola di dalam teks
+`=~ /pola/` memeriksa apakah teks cocok dengan pola. `\d+` berarti satu angka atau lebih, `\w+` huruf dan angka, `\s` spasi. Bagian yang dikurung bisa diambil lagi lewat `$1`, `$2`, dan seterusnya.
+
+`s/lama/baru/g` mengganti semua yang cocok.
+== contoh
+use strict;
+use warnings;
+
+my $log = "2027-01-15 08:30 ERROR basis data penuh";
+
+if ($log =~ /^(\d+)-(\d+)-(\d+) .* (ERROR|INFO) (.+)$/) {
+    print "Tanggal $3 bulan $2 tahun $1\n";
+    print "$4: $5\n";
+}
+
+my $teks = "HP saya 0812-3456-7890";
+(my $aman = $teks) =~ s/\d/x/g;
+print "$aman\n";
+
+my @angka = $teks =~ /(\d+)/g;
+print scalar(@angka), " kelompok angka\n";
+== keluaran
+Tanggal 15 bulan 01 tahun 2027
+ERROR: basis data penuh
+HP saya xxxx-xxxx-xxxx
+3 kelompok angka
+== soal
+Baca satu kalimat. Tampilkan jumlah semua bilangan yang ada di dalamnya. Untuk `beli 3 apel dan 12 jeruk`, hasilnya `15`.
+== petunjuk
+`my @a = $teks =~ /(\d+)/g;` mengumpulkan semua bilangannya.
+== jawab
+use strict;
+use warnings;
+
+my $teks = <STDIN>;
+my $jumlah = 0;
+$jumlah += $_ for $teks =~ /(\d+)/g;
+print "$jumlah\n";
+== uji
+>>
+beli 3 apel dan 12 jeruk
+<<
+15
+>>
+tidak ada angka
+<<
+0

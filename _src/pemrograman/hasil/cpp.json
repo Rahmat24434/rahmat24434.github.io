@@ -1,0 +1,97 @@
+{
+"halo": {
+"h": "1693b7abad16dd213e67f1d618d9bb0d50128a2c",
+"ok": true,
+"keluar": "Halo, dunia!\nIni program C++ pertamaku."
+},
+"variabel": {
+"h": "a82cfd7d4a347b3b4daf8968eedf7c4e841185a5",
+"ok": true,
+"keluar": "Nama: Budi\nUmur: 15\nTinggi: 162.5\nPelajar: true"
+},
+"hitung": {
+"h": "24ad0ca0039bb630a1abf11fe3850dd50e9bb138",
+"ok": true,
+"keluar": "17 + 5 = 22\n17 - 5 = 12\n17 x 5 = 85\n17 : 5 = 3 sisa 2\nPecahan: 3.4"
+},
+"teks": {
+"h": "43380046830107bccdebf0745675f9c1c9ef95e8",
+"ok": true,
+"keluar": "Halo, Siti Aminah!\nPanjang: 11\nSITI AMINAH\nSiti"
+},
+"masukan": {
+"h": "0388ad97b94c36b569520a438677c9b07fa8b2eb",
+"ok": true,
+"keluar": "Halo, Rina!\nTahun 2027 umurmu 17."
+},
+"jika": {
+"h": "4ad4abd0f5338e084b2538c713debe11e5e0b9ed",
+"ok": true,
+"keluar": "Lulus\nPredikat B"
+},
+"pilihan": {
+"h": "05b091fdd66f5d826e3bf16b2d6fa211955e03f2",
+"ok": true,
+"keluar": "Hari ke-3: Rabu\nMasuk sekolah"
+},
+"ulang": {
+"h": "d315043635f779ab93a2a9e96794b16f92118ece",
+"ok": true,
+"keluar": "1 2 3 4 5\n10 8 6 4 2\n*\n**\n***"
+},
+"selama": {
+"h": "041ead556abd943e4e86e79a11a69e5970724f5f",
+"ok": true,
+"keluar": "Minggu 1: 15000\nMinggu 2: 20000\nMinggu 3: 25000\nCukup setelah 3 minggu"
+},
+"fungsi": {
+"h": "8b082b0a03e9770c66caef989ea045ebd2be6855",
+"ok": true,
+"keluar": "Halo, Andi!\nHalo, Dewi!\nLuas: 24"
+},
+"daftar": {
+"h": "8c6ec7cb5704caa0f2ddbe3cc1c820b3e0afbb5e",
+"ok": true,
+"keluar": "Banyak buah: 4\nBuah pertama: apel\n1. apel\n2. jeruk\n3. mangga\n4. langsat"
+},
+"pasangan": {
+"h": "2b8362c98faed6f15315ae305002cf4255ab7c07",
+"ok": true,
+"keluar": "Stok gula: 5\nTelur ada? tidak\nberas: 12\ngula: 5\nkopi: 30"
+},
+"objek": {
+"h": "ed72b4201bc5560f86b2af9642c5676b08597990",
+"ok": true,
+"keluar": "Belang umur 2 tahun\nBelang: Meong!\nBelang umur 3 tahun"
+},
+"galat": {
+"h": "4ab1f0511ac25419b646c1c7ecbf91cc6c45072f",
+"ok": true,
+"keluar": "Hasil: 120\n\"12a\" bukan bilangan\nProgram tetap berjalan"
+},
+"nilai": {
+"h": "9eb679dc0b768166561dfe460c65a4e9776455d7",
+"ok": true,
+"keluar": "Lebih dari 5: 8 12 7\nDikali dua: 6 16 10 24 14\nJumlah: 35"
+},
+"proyek": {
+"h": "36b8306eb0627c65582889aae16d0b28b9d7fbfa",
+"ok": true,
+"keluar": "WARUNG BU SARI\n------------------------------\nBeras      2 x 15000     30000\nGula       1 x 17500     17500\nTelur     10 x  2500     25000\n------------------------------\nTotal                    72500\nDiskon 10%                7250\nBayar                    65250"
+},
+"x-acuan": {
+"h": "b1d191ced954bb266fc6aa1fc53eb5333790077b",
+"ok": true,
+"keluar": "10000\nDapur menyala\nMemasak di Dapur\nDapur padam\nSelesai"
+},
+"x-templat": {
+"h": "e5353c66dc2acf7da2644826d7310d0e72b51fcd",
+"ok": true,
+"keluar": "9\n1.5\nmangga"
+},
+"x-urut": {
+"h": "24c2ce8bd95dae0d0370a1337c6b57e0890fd99e",
+"ok": true,
+"keluar": "Budi 95\nCitra 88\nAni 80\n9 ada\n1 3 5 9"
+}
+}

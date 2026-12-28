@@ -1,0 +1,466 @@
+nama: Vala
+singkat: Vala
+tahun: 2006
+oleh: Jürg Billeter dan Raffaele Sandrini
+berkas: main.vala
+situs: https://vala.dev/
+dok: https://docs.vala.dev/
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Rasanya seperti C#, hasilnya program C untuk desktop Linux.
+pakai: Aplikasi desktop GNOME|Program Linux yang ringan
+terkenal: Hampir semua aplikasi bawaan elementary OS ditulis dengan Vala.
+@@ tentang
+Vala punya bentuk yang mirip C#, tetapi tidak membutuhkan mesin tambahan untuk berjalan. Kompilatornya mengubah kode Vala menjadi kode C, lalu C itu dijadikan program biasa.
+
+Kegunaannya khusus: membuat aplikasi desktop Linux dengan pustaka GTK. Kalau kamu memakai Ubuntu, Fedora, atau elementary OS dan ingin membuat aplikasi sendiri, Vala layak dicoba.
+@@ pasang
+Di Ubuntu, jalankan `sudo apt install valac`.
+Simpan sebagai `main.vala`, lalu jalankan dengan `valac main.vala && ./main`.
+@@ salah
+Lupa tanda @ untuk sisipan: `@"Halo $nama"` diganti isinya, `"Halo $nama"` tidak.
+Membagi dua bilangan bulat: `17 / 5` hasilnya 3. Tulis `17 / 5.0` untuk 3.4.
+Bilangan desimal panjang: Pakai `"%.1f".printf(x)` supaya tidak muncul banyak angka di belakang koma.
+Lupa titik koma: Setiap perintah diakhiri `;`.
+@@ halo
+Program dimulai dari fungsi `main`. `print` tidak pindah baris sendiri, jadi `\n` ditulis di akhir teks.
+== contoh
+// Baris ini komentar, tidak dijalankan
+void main() {
+    print("Halo, dunia!\n");
+    print("Ini program Vala pertamaku.\n");
+}
+== jawab
+void main() {
+    print("Selamat datang!\n");
+    print("Aku belajar Vala.\n");
+}
+@@ variabel
+Tipe ditulis di depan nama, atau pakai `var` supaya ditebak sendiri. Teks yang diawali `@` boleh berisi `$nama`, dan isinya akan disisipkan.
+== contoh
+void main() {
+    string nama = "Budi";
+    int umur = 15;
+    double tinggi = 162.5;
+    bool pelajar = true;
+
+    print(@"Nama: $nama\n");
+    print(@"Umur: $umur\n");
+    print("Tinggi: %.1f\n", tinggi);
+    print(@"Pelajar: $pelajar\n");
+}
+== jawab
+void main() {
+    var barang = "Buku tulis";
+    var harga = 4500;
+    print(@"$barang harganya $harga rupiah\n");
+}
+@@ hitung
+Bagi dua bilangan bulat dan hasilnya ikut bulat. Di dalam teks berawalan `@`, hitungan ditulis di dalam `$(...)`.
+== contoh
+void main() {
+    int a = 17;
+    int b = 5;
+    print(@"$a + $b = $(a + b)\n");
+    print(@"$a - $b = $(a - b)\n");
+    print(@"$a x $b = $(a * b)\n");
+    print(@"$a : $b = $(a / b) sisa $(a % b)\n");
+    print("Pecahan: %.1f\n", (double) a / b);
+}
+== jawab
+void main() {
+    int menit = 250;
+    print(@"$(menit / 60) jam $(menit % 60) menit\n");
+}
+@@ teks
+`length` berisi panjang teks, `up()` membuat huruf besar, dan `substring(0, 4)` mengambil empat huruf mulai dari posisi 0.
+== contoh
+void main() {
+    string nama = "Siti Aminah";
+    print("Halo, " + nama + "!\n");
+    print(@"Panjang: $(nama.length)\n");
+    print(nama.up() + "\n");
+    print(nama.substring(0, 4) + "\n");
+}
+== jawab
+void main() {
+    string kata = "Kalimantan";
+    print(@"$(kata.length)\n");
+    print(kata.substring(0, 3).up() + "\n");
+}
+@@ masukan
+`stdin.read_line()` membaca satu baris teks. `int.parse` mengubahnya menjadi bilangan bulat.
+== contoh
+void main() {
+    string nama = stdin.read_line();
+    int lahir = int.parse(stdin.read_line());
+    print(@"Halo, $nama!\n");
+    print(@"Tahun 2027 umurmu $(2027 - lahir).\n");
+}
+== jawab
+void main() {
+    string nama = stdin.read_line();
+    int umur = int.parse(stdin.read_line());
+    print(@"$nama tahun depan berumur $(umur + 1) tahun\n");
+}
+@@ jika
+Syarat ditulis di dalam kurung. Untuk memilih satu dari dua nilai, ada bentuk pendek `syarat ? ya : tidak`.
+== contoh
+void main() {
+    int nilai = 78;
+
+    if (nilai >= 70) {
+        print("Lulus\n");
+    } else {
+        print("Belum lulus\n");
+    }
+
+    if (nilai >= 85) {
+        print("Predikat A\n");
+    } else if (nilai >= 75) {
+        print("Predikat B\n");
+    } else {
+        print("Predikat C\n");
+    }
+}
+== jawab
+void main() {
+    int n = int.parse(stdin.read_line());
+    print(n % 2 == 0 ? "Genap\n" : "Ganjil\n");
+}
+@@ pilihan
+`switch` mencocokkan satu nilai. Setiap cabang diakhiri `break`, dan beberapa `case` boleh ditumpuk. `switch` juga bisa dipakai untuk teks.
+== contoh
+void main() {
+    int hari = 3;
+    string nama;
+    switch (hari) {
+        case 1: nama = "Senin"; break;
+        case 2: nama = "Selasa"; break;
+        case 3: nama = "Rabu"; break;
+        default: nama = "hari lain"; break;
+    }
+    print(@"Hari ke-$hari: $nama\n");
+
+    switch (hari) {
+        case 6:
+        case 7:
+            print("Libur\n");
+            break;
+        default:
+            print("Masuk sekolah\n");
+            break;
+    }
+}
+== jawab
+void main() {
+    int bulan = int.parse(stdin.read_line());
+    int hari;
+    switch (bulan) {
+        case 2: hari = 28; break;
+        case 4: case 6: case 9: case 11: hari = 30; break;
+        default: hari = 31; break;
+    }
+    print(@"$hari\n");
+}
+@@ ulang
+Kepala `for` berisi nilai awal, syarat, dan perubahan setiap putaran. `string.nfill(3, '*')` membuat teks berisi tiga bintang.
+== contoh
+void main() {
+    for (int i = 1; i <= 5; i++) print(@"$i ");
+    print("\n");
+
+    for (int i = 10; i >= 1; i -= 2) print(@"$i ");
+    print("\n");
+
+    for (int i = 1; i <= 3; i++) print(string.nfill(i, '*') + "\n");
+}
+== jawab
+void main() {
+    int n = int.parse(stdin.read_line());
+    for (int i = 1; i <= 5; i++) print(@"$n x $i = $(n * i)\n");
+}
+@@ selama
+`while` mengulang selama syaratnya benar.
+== contoh
+void main() {
+    int tabungan = 10000;
+    int minggu = 0;
+
+    while (tabungan < 25000) {
+        tabungan += 5000;
+        minggu++;
+        print(@"Minggu $minggu: $tabungan\n");
+    }
+
+    print(@"Cukup setelah $minggu minggu\n");
+}
+== jawab
+void main() {
+    int jumlah = 0;
+    int n = int.parse(stdin.read_line());
+    while (n != 0) {
+        jumlah += n;
+        n = int.parse(stdin.read_line());
+    }
+    print(@"$jumlah\n");
+}
+@@ fungsi
+Tipe hasil ditulis di depan nama fungsi, dan `void` berarti tidak menghasilkan apa-apa. Parameter boleh punya nilai bawaan, misalnya `string nama = "kamu"`.
+== contoh
+void sapa(string nama) {
+    print(@"Halo, $nama!\n");
+}
+
+int luas(int panjang, int lebar) {
+    return panjang * lebar;
+}
+
+void main() {
+    sapa("Andi");
+    sapa("Dewi");
+    print(@"Luas: $(luas(6, 4))\n");
+}
+== jawab
+int terbesar(int a, int b) {
+    return a > b ? a : b;
+}
+
+void main() {
+    int x = int.parse(stdin.read_line());
+    int y = int.parse(stdin.read_line());
+    print(@"$(terbesar(x, y))\n");
+}
+@@ daftar
+Array bisa ditambah isinya dengan `+=`, dan `foreach` mengunjungi setiap isinya. Untuk daftar yang lebih lengkap, orang biasanya memakai pustaka Gee.
+== contoh
+void main() {
+    string[] buah = { "apel", "jeruk", "mangga" };
+    buah += "langsat";
+
+    print(@"Banyak buah: $(buah.length)\n");
+    print(@"Buah pertama: $(buah[0])\n");
+
+    int nomor = 1;
+    foreach (string b in buah) {
+        print(@"$nomor. $b\n");
+        nomor++;
+    }
+}
+== jawab
+void main() {
+    int n = int.parse(stdin.read_line());
+    string[] data = {};
+    for (int i = 0; i < n; i++) data += stdin.read_line();
+
+    string[] balik = {};
+    for (int i = n - 1; i >= 0; i--) balik += data[i];
+    print(string.joinv(" ", balik) + "\n");
+}
+@@ pasangan
+`HashTable` menyimpan pasangan nama dan nilai. Dua fungsi di dalam kurungnya memberi tahu cara membandingkan teks: `str_hash` dan `str_equal`.
+== contoh
+void main() {
+    var stok = new HashTable<string, int>(str_hash, str_equal);
+    stok["beras"] = 10;
+    stok["gula"] = 5;
+    stok["beras"] = 12;
+    stok["kopi"] = 30;
+
+    print(@"Stok gula: $(stok["gula"])\n");
+    print("Telur ada? %s\n", "telur" in stok ? "ya" : "tidak");
+
+    var urut = stok.get_keys();
+    urut.sort(strcmp);
+    foreach (string nama in urut) {
+        print(@"$nama: $(stok[nama])\n");
+    }
+}
+== jawab
+void main() {
+    var harga = new HashTable<string, int>(str_hash, str_equal);
+    harga["beras"] = 15000;
+    harga["gula"] = 17500;
+    harga["telur"] = 28000;
+
+    string cari = stdin.read_line();
+    if (cari in harga) {
+        print(@"$(harga[cari])\n");
+    } else {
+        print("Tidak ada\n");
+    }
+}
+@@ objek
+Kelas ditulis mirip C#. `{ get; set; }` membuat properti yang bisa dibaca dan diubah. Pembuatnya memakai nama kelasnya sendiri.
+== contoh
+class Kucing : Object {
+    public string nama { get; set; }
+    public int umur { get; set; }
+
+    public Kucing(string nama, int umur) {
+        this.nama = nama;
+        this.umur = umur;
+    }
+
+    public void suara() {
+        print(@"$nama: Meong!\n");
+    }
+
+    public void ulang_tahun() {
+        umur++;
+    }
+}
+
+void main() {
+    var k = new Kucing("Belang", 2);
+    print(@"$(k.nama) umur $(k.umur) tahun\n");
+    k.suara();
+    k.ulang_tahun();
+    print(@"$(k.nama) umur $(k.umur) tahun\n");
+}
+== jawab
+class Barang : Object {
+    public string nama;
+    public int harga;
+    public int jumlah;
+
+    public int total() {
+        return harga * jumlah;
+    }
+}
+
+void main() {
+    var b = new Barang();
+    b.nama = stdin.read_line();
+    b.harga = int.parse(stdin.read_line());
+    b.jumlah = int.parse(stdin.read_line());
+    print(@"$(b.nama): $(b.total())\n");
+}
+@@ galat
+`int.try_parse` mencoba mengubah teks dan menjawab berhasil atau tidak, hasilnya diletakkan di parameter `out`. Kesalahan jenis lain ditangkap dengan `try` dan `catch`, dan harus dibuat dengan `throw`.
+== contoh
+void ubah(string teks) {
+    int angka;
+    if (int.try_parse(teks, out angka)) {
+        print(@"Hasil: $(angka * 10)\n");
+    } else {
+        print(@"\"$teks\" bukan bilangan\n");
+    }
+}
+
+void main() {
+    ubah("12");
+    ubah("12a");
+    print("Program tetap berjalan\n");
+}
+== jawab
+errordomain HitungError { DIBAGI_NOL }
+
+int bagi(int a, int b) throws HitungError {
+    if (b == 0) throw new HitungError.DIBAGI_NOL("Tidak bisa dibagi nol");
+    return a / b;
+}
+
+void main() {
+    int a = int.parse(stdin.read_line());
+    int b = int.parse(stdin.read_line());
+    try {
+        print(@"$(bagi(a, b))\n");
+    } catch (HitungError e) {
+        print(e.message + "\n");
+    }
+}
+@@ nilai
+Fungsi bisa dijadikan nilai lewat `delegate`. Di sini `saring` dan `ubah_semua` menerima fungsi pendek berbentuk `x => x * 2`.
+== contoh
+delegate bool Syarat(int x);
+delegate int Pengubah(int x);
+
+int[] saring(int[] data, Syarat cocok) {
+    int[] hasil = {};
+    foreach (int x in data) if (cocok(x)) hasil += x;
+    return hasil;
+}
+
+int[] ubah_semua(int[] data, Pengubah f) {
+    int[] hasil = {};
+    foreach (int x in data) hasil += f(x);
+    return hasil;
+}
+
+void tampil(string judul, int[] data) {
+    print(judul);
+    foreach (int x in data) print(@" $x");
+    print("\n");
+}
+
+void main() {
+    int[] angka = { 3, 8, 5, 12, 7 };
+    tampil("Lebih dari 5:", saring(angka, x => x > 5));
+    tampil("Dikali dua:", ubah_semua(angka, x => x * 2));
+
+    int jumlah = 0;
+    foreach (int x in angka) jumlah += x;
+    print(@"Jumlah: $jumlah\n");
+}
+== jawab
+void main() {
+    int n = int.parse(stdin.read_line());
+    for (int x = 2; x <= n; x += 2) print(@"$(x * x) ");
+    print("\n");
+}
+@@ proyek
+Pola `print("%-10s%5d", ...)` sama dengan `printf` di C. `struct` cocok untuk data kecil seperti satu barang di keranjang.
+== contoh
+struct Barang {
+    public string nama;
+    public int jumlah;
+    public int harga;
+
+    public int subtotal() {
+        return jumlah * harga;
+    }
+}
+
+void kolom(string judul, int nilai) {
+    print("%-20s%10d\n", judul, nilai);
+}
+
+void main() {
+    Barang[] keranjang = {
+        Barang() { nama = "Beras", jumlah = 2, harga = 15000 },
+        Barang() { nama = "Gula", jumlah = 1, harga = 17500 },
+        Barang() { nama = "Telur", jumlah = 10, harga = 2500 }
+    };
+    string garis = string.nfill(30, '-');
+    int total = 0;
+
+    print(@"WARUNG BU SARI\n$garis\n");
+    foreach (Barang b in keranjang) {
+        print("%-10s%2d x %5d%10d\n", b.nama, b.jumlah, b.harga, b.subtotal());
+        total += b.subtotal();
+    }
+    print(garis + "\n");
+
+    int diskon = total >= 50000 ? total / 10 : 0;
+    kolom("Total", total);
+    kolom("Diskon 10%", diskon);
+    kolom("Bayar", total - diskon);
+}
+== jawab
+void main() {
+    int n = int.parse(stdin.read_line());
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        string nama = stdin.read_line();
+        int harga = int.parse(stdin.read_line());
+        int subtotal = harga * int.parse(stdin.read_line());
+        total += subtotal;
+        print(@"$nama = $subtotal\n");
+    }
+    print(@"Total = $total\n");
+    if (total >= 100000) {
+        print(@"Diskon = $(total / 10)\n");
+        print(@"Bayar = $(total - total / 10)\n");
+    }
+}

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Pascal: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Pascal: 18 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/pascal/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/pascal/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Pascal: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Pascal: 18 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Pascal","item":"https://urusanku.id/pemrograman/pascal/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/pascal/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/pascal/">Pascal</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Pascal</h1><p>18 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/pascal/">Kembali ke pelajaran Pascal</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/pascal/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=k>program</i> Halo;
+<i class=k>begin</i>
+  <i class=c>// Baris ini komentar, tidak dijalankan</i>
+  <i class=t>writeln</i>(<i class=s>'Halo, dunia!'</i>);
+  <i class=t>writeln</i>(<i class=s>'Ini program Pascal pertamaku.'</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>program</i> Data;
+<i class=k>var</i>
+  nama: <i class=t>string</i>;
+  umur: <i class=t>integer</i>;
+  tinggi: <i class=t>real</i>;
+  pelajar: <i class=t>boolean</i>;
+<i class=k>begin</i>
+  nama := <i class=s>'Budi'</i>;
+  umur := <i class=n>15</i>;
+  tinggi := <i class=n>162.5</i>;
+  pelajar := <i class=t>true</i>;
+
+  <i class=t>writeln</i>(<i class=s>'Nama: '</i>, nama);
+  <i class=t>writeln</i>(<i class=s>'Umur: '</i>, umur);
+  <i class=t>writeln</i>(<i class=s>'Tinggi: '</i>, tinggi:<i class=n>0</i>:<i class=n>1</i>);
+  <i class=t>writeln</i>(<i class=s>'Pelajar: '</i>, pelajar);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>program</i> Hitung;
+<i class=k>var</i>
+  a, b: <i class=t>integer</i>;
+<i class=k>begin</i>
+  a := <i class=n>17</i>;
+  b := <i class=n>5</i>;
+  <i class=t>writeln</i>(a, <i class=s>' + '</i>, b, <i class=s>' = '</i>, a + b);
+  <i class=t>writeln</i>(a, <i class=s>' - '</i>, b, <i class=s>' = '</i>, a - b);
+  <i class=t>writeln</i>(a, <i class=s>' x '</i>, b, <i class=s>' = '</i>, a * b);
+  <i class=t>writeln</i>(a, <i class=s>' : '</i>, b, <i class=s>' = '</i>, a <i class=k>div</i> b, <i class=s>' sisa '</i>, a <i class=k>mod</i> b);
+  <i class=t>writeln</i>(<i class=s>'Pecahan: '</i>, a / b:<i class=n>0</i>:<i class=n>1</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>program</i> Teks;
+<i class=k>uses</i> SysUtils;
+<i class=k>var</i>
+  nama: <i class=t>string</i>;
+<i class=k>begin</i>
+  nama := <i class=s>'Siti Aminah'</i>;
+  <i class=t>writeln</i>(<i class=s>'Halo, '</i> + nama + <i class=s>'!'</i>);
+  <i class=t>writeln</i>(<i class=s>'Panjang: '</i>, <i class=t>length</i>(nama));
+  <i class=t>writeln</i>(<i class=f>UpperCase</i>(nama));
+  <i class=t>writeln</i>(<i class=f>copy</i>(nama, <i class=n>1</i>, <i class=n>4</i>));
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>program</i> Masukan;
+<i class=k>var</i>
+  nama: <i class=t>string</i>;
+  lahir: <i class=t>integer</i>;
+<i class=k>begin</i>
+  <i class=t>readln</i>(nama);
+  <i class=t>readln</i>(lahir);
+  <i class=t>writeln</i>(<i class=s>'Halo, '</i>, nama, <i class=s>'!'</i>);
+  <i class=t>writeln</i>(<i class=s>'Tahun 2027 umurmu '</i>, <i class=n>2027</i> - lahir, <i class=s>'.'</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>program</i> CekNilai;
+<i class=k>var</i>
+  nilai: <i class=t>integer</i>;
+<i class=k>begin</i>
+  nilai := <i class=n>78</i>;
+
+  <i class=k>if</i> nilai &gt;= <i class=n>70</i> <i class=k>then</i>
+    <i class=t>writeln</i>(<i class=s>'Lulus'</i>)
+  <i class=k>else</i>
+    <i class=t>writeln</i>(<i class=s>'Belum lulus'</i>);
+
+  <i class=k>if</i> nilai &gt;= <i class=n>85</i> <i class=k>then</i>
+    <i class=t>writeln</i>(<i class=s>'Predikat A'</i>)
+  <i class=k>else</i> <i class=k>if</i> nilai &gt;= <i class=n>75</i> <i class=k>then</i>
+    <i class=t>writeln</i>(<i class=s>'Predikat B'</i>)
+  <i class=k>else</i>
+    <i class=t>writeln</i>(<i class=s>'Predikat C'</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>program</i> NamaHari;
+<i class=k>var</i>
+  hari: <i class=t>integer</i>;
+  nama: <i class=t>string</i>;
+<i class=k>begin</i>
+  hari := <i class=n>3</i>;
+
+  <i class=k>case</i> hari <i class=k>of</i>
+    <i class=n>1</i>: nama := <i class=s>'Senin'</i>;
+    <i class=n>2</i>: nama := <i class=s>'Selasa'</i>;
+    <i class=n>3</i>: nama := <i class=s>'Rabu'</i>;
+  <i class=k>else</i>
+    nama := <i class=s>'hari lain'</i>;
+  <i class=k>end</i>;
+  <i class=t>writeln</i>(<i class=s>'Hari ke-'</i>, hari, <i class=s>': '</i>, nama);
+
+  <i class=k>case</i> hari <i class=k>of</i>
+    <i class=n>6</i>, <i class=n>7</i>: <i class=t>writeln</i>(<i class=s>'Libur'</i>);
+  <i class=k>else</i>
+    <i class=t>writeln</i>(<i class=s>'Masuk sekolah'</i>);
+  <i class=k>end</i>;
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>program</i> Ulang;
+<i class=k>var</i>
+  i, j: <i class=t>integer</i>;
+<i class=k>begin</i>
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> <i class=n>5</i> <i class=k>do</i>
+    <i class=t>write</i>(i, <i class=s>' '</i>);
+  <i class=t>writeln</i>;
+
+  <i class=k>for</i> i := <i class=n>5</i> <i class=k>downto</i> <i class=n>1</i> <i class=k>do</i>
+    <i class=t>write</i>(i * <i class=n>2</i>, <i class=s>' '</i>);
+  <i class=t>writeln</i>;
+
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> <i class=n>3</i> <i class=k>do</i>
+  <i class=k>begin</i>
+    <i class=k>for</i> j := <i class=n>1</i> <i class=k>to</i> i <i class=k>do</i>
+      <i class=t>write</i>(<i class=s>'*'</i>);
+    <i class=t>writeln</i>;
+  <i class=k>end</i>;
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>program</i> Menabung;
+<i class=k>var</i>
+  tabungan, minggu: <i class=t>integer</i>;
+<i class=k>begin</i>
+  tabungan := <i class=n>10000</i>;
+  minggu := <i class=n>0</i>;
+
+  <i class=k>while</i> tabungan &lt; <i class=n>25000</i> <i class=k>do</i>
+  <i class=k>begin</i>
+    tabungan := tabungan + <i class=n>5000</i>;
+    minggu := minggu + <i class=n>1</i>;
+    <i class=t>writeln</i>(<i class=s>'Minggu '</i>, minggu, <i class=s>': '</i>, tabungan);
+  <i class=k>end</i>;
+
+  <i class=t>writeln</i>(<i class=s>'Cukup setelah '</i>, minggu, <i class=s>' minggu'</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>program</i> Fungsi;
+
+<i class=k>procedure</i> <i class=f>sapa</i>(nama: <i class=t>string</i>);
+<i class=k>begin</i>
+  <i class=t>writeln</i>(<i class=s>'Halo, '</i>, nama, <i class=s>'!'</i>);
+<i class=k>end</i>;
+
+<i class=k>function</i> <i class=f>luas</i>(panjang, lebar: <i class=t>integer</i>): <i class=t>integer</i>;
+<i class=k>begin</i>
+  luas := panjang * lebar;
+<i class=k>end</i>;
+
+<i class=k>begin</i>
+  <i class=f>sapa</i>(<i class=s>'Andi'</i>);
+  <i class=f>sapa</i>(<i class=s>'Dewi'</i>);
+  <i class=t>writeln</i>(<i class=s>'Luas: '</i>, <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>));
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>program</i> DaftarBuah;
+<i class=k>var</i>
+  buah: <i class=k>array</i>[<i class=n>1</i>..<i class=n>10</i>] <i class=k>of</i> <i class=t>string</i>;
+  n, i: <i class=t>integer</i>;
+<i class=k>begin</i>
+  buah[<i class=n>1</i>] := <i class=s>'apel'</i>;
+  buah[<i class=n>2</i>] := <i class=s>'jeruk'</i>;
+  buah[<i class=n>3</i>] := <i class=s>'mangga'</i>;
+  n := <i class=n>3</i>;
+
+  n := n + <i class=n>1</i>;
+  buah[n] := <i class=s>'langsat'</i>;
+
+  <i class=t>writeln</i>(<i class=s>'Banyak buah: '</i>, n);
+  <i class=t>writeln</i>(<i class=s>'Buah pertama: '</i>, buah[<i class=n>1</i>]);
+
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> n <i class=k>do</i>
+    <i class=t>writeln</i>(i, <i class=s>'. '</i>, buah[i]);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>program</i> CatatStok;
+<i class=k>var</i>
+  nama: <i class=k>array</i>[<i class=n>1</i>..<i class=n>10</i>] <i class=k>of</i> <i class=t>string</i>;
+  jumlah: <i class=k>array</i>[<i class=n>1</i>..<i class=n>10</i>] <i class=k>of</i> <i class=t>integer</i>;
+  n, i: <i class=t>integer</i>;
+
+<i class=k>function</i> <i class=f>cari</i>(kunci: <i class=t>string</i>): <i class=t>integer</i>;
+<i class=k>var</i>
+  j: <i class=t>integer</i>;
+<i class=k>begin</i>
+  cari := <i class=n>0</i>;
+  <i class=k>for</i> j := <i class=n>1</i> <i class=k>to</i> n <i class=k>do</i>
+    <i class=k>if</i> nama[j] = kunci <i class=k>then</i>
+      cari := j;
+<i class=k>end</i>;
+
+<i class=k>begin</i>
+  nama[<i class=n>1</i>] := <i class=s>'beras'</i>;
+  jumlah[<i class=n>1</i>] := <i class=n>10</i>;
+  nama[<i class=n>2</i>] := <i class=s>'gula'</i>;
+  jumlah[<i class=n>2</i>] := <i class=n>5</i>;
+  n := <i class=n>2</i>;
+
+  jumlah[<i class=f>cari</i>(<i class=s>'beras'</i>)] := <i class=n>12</i>;
+  n := n + <i class=n>1</i>;
+  nama[n] := <i class=s>'kopi'</i>;
+  jumlah[n] := <i class=n>30</i>;
+
+  <i class=t>writeln</i>(<i class=s>'Stok gula: '</i>, jumlah[<i class=f>cari</i>(<i class=s>'gula'</i>)]);
+  <i class=k>if</i> <i class=f>cari</i>(<i class=s>'telur'</i>) &gt; <i class=n>0</i> <i class=k>then</i>
+    <i class=t>writeln</i>(<i class=s>'Telur ada? ya'</i>)
+  <i class=k>else</i>
+    <i class=t>writeln</i>(<i class=s>'Telur ada? tidak'</i>);
+
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> n <i class=k>do</i>
+    <i class=t>writeln</i>(nama[i], <i class=s>': '</i>, jumlah[i]);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>program</i> Peliharaan;
+<i class=k>type</i>
+  TKucing = <i class=k>record</i>
+    nama: <i class=t>string</i>;
+    umur: <i class=t>integer</i>;
+  <i class=k>end</i>;
+
+<i class=k>procedure</i> <i class=f>suara</i>(k: TKucing);
+<i class=k>begin</i>
+  <i class=t>writeln</i>(k.nama, <i class=s>': Meong!'</i>);
+<i class=k>end</i>;
+
+<i class=k>procedure</i> <i class=f>ulangTahun</i>(<i class=k>var</i> k: TKucing);
+<i class=k>begin</i>
+  k.umur := k.umur + <i class=n>1</i>;
+<i class=k>end</i>;
+
+<i class=k>var</i>
+  k: TKucing;
+<i class=k>begin</i>
+  k.nama := <i class=s>'Belang'</i>;
+  k.umur := <i class=n>2</i>;
+  <i class=t>writeln</i>(k.nama, <i class=s>' umur '</i>, k.umur, <i class=s>' tahun'</i>);
+  <i class=f>suara</i>(k);
+  <i class=f>ulangTahun</i>(k);
+  <i class=t>writeln</i>(k.nama, <i class=s>' umur '</i>, k.umur, <i class=s>' tahun'</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>program</i> Aman;
+
+<i class=k>procedure</i> <i class=f>ubah</i>(teks: <i class=t>string</i>);
+<i class=k>var</i>
+  angka, kode: <i class=t>integer</i>;
+<i class=k>begin</i>
+  <i class=f>val</i>(teks, angka, kode);
+  <i class=k>if</i> kode = <i class=n>0</i> <i class=k>then</i>
+    <i class=t>writeln</i>(<i class=s>'Hasil: '</i>, angka * <i class=n>10</i>)
+  <i class=k>else</i>
+    <i class=t>writeln</i>(<i class=s>'"'</i>, teks, <i class=s>'" bukan bilangan'</i>);
+<i class=k>end</i>;
+
+<i class=k>begin</i>
+  <i class=f>ubah</i>(<i class=s>'12'</i>);
+  <i class=f>ubah</i>(<i class=s>'12a'</i>);
+  <i class=t>writeln</i>(<i class=s>'Program tetap berjalan'</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>program</i> Saring;
+<i class=k>type</i>
+  TCocok = <i class=k>function</i>(x: <i class=t>integer</i>): <i class=t>boolean</i>;
+  TUbah = <i class=k>function</i>(x: <i class=t>integer</i>): <i class=t>integer</i>;
+<i class=k>const</i>
+  angka: <i class=k>array</i>[<i class=n>1</i>..<i class=n>5</i>] <i class=k>of</i> <i class=t>integer</i> = (<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>);
+<i class=k>var</i>
+  i, jumlah: <i class=t>integer</i>;
+
+<i class=k>function</i> <i class=f>lebihLima</i>(x: <i class=t>integer</i>): <i class=t>boolean</i>;
+<i class=k>begin</i>
+  lebihLima := x &gt; <i class=n>5</i>;
+<i class=k>end</i>;
+
+<i class=k>function</i> <i class=f>semua</i>(x: <i class=t>integer</i>): <i class=t>boolean</i>;
+<i class=k>begin</i>
+  semua := x = x;
+<i class=k>end</i>;
+
+<i class=k>function</i> <i class=f>tetap</i>(x: <i class=t>integer</i>): <i class=t>integer</i>;
+<i class=k>begin</i>
+  tetap := x;
+<i class=k>end</i>;
+
+<i class=k>function</i> <i class=f>duaKali</i>(x: <i class=t>integer</i>): <i class=t>integer</i>;
+<i class=k>begin</i>
+  duaKali := x * <i class=n>2</i>;
+<i class=k>end</i>;
+
+<i class=k>procedure</i> <i class=f>tampil</i>(judul: <i class=t>string</i>; cocok: TCocok; ubah: TUbah);
+<i class=k>var</i>
+  j: <i class=t>integer</i>;
+<i class=k>begin</i>
+  <i class=t>write</i>(judul);
+  <i class=k>for</i> j := <i class=n>1</i> <i class=k>to</i> <i class=n>5</i> <i class=k>do</i>
+    <i class=k>if</i> <i class=f>cocok</i>(angka[j]) <i class=k>then</i>
+      <i class=t>write</i>(<i class=s>' '</i>, <i class=f>ubah</i>(angka[j]));
+  <i class=t>writeln</i>;
+<i class=k>end</i>;
+
+<i class=k>begin</i>
+  <i class=f>tampil</i>(<i class=s>'Lebih dari 5:'</i>, @lebihLima, @tetap);
+  <i class=f>tampil</i>(<i class=s>'Dikali dua:'</i>, @semua, @duaKali);
+  jumlah := <i class=n>0</i>;
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> <i class=n>5</i> <i class=k>do</i>
+    jumlah := jumlah + angka[i];
+  <i class=t>writeln</i>(<i class=s>'Jumlah: '</i>, jumlah);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>program</i> Struk;
+<i class=k>type</i>
+  TBarang = <i class=k>record</i>
+    nama: <i class=t>string</i>;
+    jumlah, harga: <i class=t>longint</i>;
+  <i class=k>end</i>;
+<i class=k>const</i>
+  keranjang: <i class=k>array</i>[<i class=n>1</i>..<i class=n>3</i>] <i class=k>of</i> TBarang = (
+    (nama: <i class=s>'Beras'</i>; jumlah: <i class=n>2</i>; harga: <i class=n>15000</i>),
+    (nama: <i class=s>'Gula'</i>; jumlah: <i class=n>1</i>; harga: <i class=n>17500</i>),
+    (nama: <i class=s>'Telur'</i>; jumlah: <i class=n>10</i>; harga: <i class=n>2500</i>)
+  );
+  garis = <i class=s>'------------------------------'</i>;
+<i class=k>var</i>
+  i: <i class=t>integer</i>;
+  subtotal, total, diskon: <i class=t>longint</i>;
+
+<i class=k>function</i> <i class=f>rataKiri</i>(teks: <i class=t>string</i>; lebar: <i class=t>integer</i>): <i class=t>string</i>;
+<i class=k>begin</i>
+  <i class=k>while</i> <i class=t>length</i>(teks) &lt; lebar <i class=k>do</i>
+    teks := teks + <i class=s>' '</i>;
+  rataKiri := teks;
+<i class=k>end</i>;
+
+<i class=k>begin</i>
+  total := <i class=n>0</i>;
+  <i class=t>writeln</i>(<i class=s>'WARUNG BU SARI'</i>);
+  <i class=t>writeln</i>(garis);
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> <i class=n>3</i> <i class=k>do</i>
+    <i class=k>with</i> keranjang[i] <i class=k>do</i>
+    <i class=k>begin</i>
+      subtotal := jumlah * harga;
+      total := total + subtotal;
+      <i class=t>writeln</i>(<i class=f>rataKiri</i>(nama, <i class=n>10</i>), jumlah:<i class=n>2</i>, <i class=s>' x '</i>, harga:<i class=n>5</i>, subtotal:<i class=n>10</i>);
+    <i class=k>end</i>;
+  <i class=t>writeln</i>(garis);
+
+  diskon := <i class=n>0</i>;
+  <i class=k>if</i> total &gt;= <i class=n>50000</i> <i class=k>then</i>
+    diskon := total <i class=k>div</i> <i class=n>10</i>;
+  <i class=t>writeln</i>(<i class=f>rataKiri</i>(<i class=s>'Total'</i>, <i class=n>20</i>), total:<i class=n>10</i>);
+  <i class=t>writeln</i>(<i class=f>rataKiri</i>(<i class=s>'Diskon 10%'</i>, <i class=n>20</i>), diskon:<i class=n>10</i>);
+  <i class=t>writeln</i>(<i class=f>rataKiri</i>(<i class=s>'Bayar'</i>, <i class=n>20</i>), total - diskon:<i class=n>10</i>);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/parameter-var/">Parameter var</a></h2><pre class="kdd"><code><i class=k>program</i> Tukar;
+<i class=k>var</i>
+  x, y: <i class=t>integer</i>;
+
+<i class=k>procedure</i> <i class=f>tukar</i>(<i class=k>var</i> a, b: <i class=t>integer</i>);
+<i class=k>var</i>
+  sementara: <i class=t>integer</i>;
+<i class=k>begin</i>
+  sementara := a;
+  a := b;
+  b := sementara;
+<i class=k>end</i>;
+
+<i class=k>procedure</i> <i class=f>gagal</i>(a: <i class=t>integer</i>);
+<i class=k>begin</i>
+  a := <i class=n>100</i>;
+<i class=k>end</i>;
+
+<i class=k>begin</i>
+  x := <i class=n>3</i>;
+  y := <i class=n>7</i>;
+  <i class=f>tukar</i>(x, y);
+  <i class=t>writeln</i>(<i class=s>'x = '</i>, x, <i class=s>', y = '</i>, y);
+  <i class=f>gagal</i>(x);
+  <i class=t>writeln</i>(<i class=s>'x tetap '</i>, x);
+<i class=k>end</i>.</code></pre></section><section><h2><a href="/pemrograman/pascal/mengurutkan-data/">Mengurutkan data</a></h2><pre class="kdd"><code><i class=k>program</i> Gelembung;
+<i class=k>const</i>
+  n = <i class=n>5</i>;
+<i class=k>var</i>
+  d: <i class=k>array</i>[<i class=n>1</i>..n] <i class=k>of</i> <i class=t>integer</i> = (<i class=n>5</i>, <i class=n>2</i>, <i class=n>9</i>, <i class=n>1</i>, <i class=n>7</i>);
+  i, j, k, t: <i class=t>integer</i>;
+<i class=k>begin</i>
+  <i class=k>for</i> i := <i class=n>1</i> <i class=k>to</i> n - <i class=n>1</i> <i class=k>do</i>
+  <i class=k>begin</i>
+    <i class=k>for</i> j := <i class=n>1</i> <i class=k>to</i> n - i <i class=k>do</i>
+      <i class=k>if</i> d[j] &gt; d[j + <i class=n>1</i>] <i class=k>then</i>
+      <i class=k>begin</i>
+        t := d[j];
+        d[j] := d[j + <i class=n>1</i>];
+        d[j + <i class=n>1</i>] := t;
+      <i class=k>end</i>;
+    <i class=t>write</i>(<i class=s>'Putaran '</i>, i, <i class=s>':'</i>);
+    <i class=k>for</i> k := <i class=n>1</i> <i class=k>to</i> n <i class=k>do</i>
+      <i class=t>write</i>(<i class=s>' '</i>, d[k]);
+    <i class=t>writeln</i>;
+  <i class=k>end</i>;
+<i class=k>end</i>.</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

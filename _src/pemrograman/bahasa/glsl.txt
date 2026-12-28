@@ -1,0 +1,416 @@
+nama: GLSL
+singkat: GLSL
+tahun: 2004
+oleh: Grup Khronos, untuk OpenGL
+berkas: gambar.frag
+situs: https://www.khronos.org/opengl/
+dok: https://thebookofshaders.com/
+sulit: 4
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Menggambar dengan rumus, langsung di kartu grafis.
+pakai: Efek dalam game|Latar bergerak di web|Filter foto dan video
+terkenal: Cahaya, bayangan, dan air di game masa kini dihitung program kecil seperti ini.
+@@ tentang
+GLSL dipakai untuk menulis shader, yaitu program kecil yang berjalan di kartu grafis. Programnya dijalankan sekali untuk setiap titik di layar, semuanya bersamaan. Tugasnya hanya satu: menentukan warna titik itu.
+
+Jadi tidak ada perintah "gambar lingkaran". Yang ada adalah pertanyaan untuk setiap titik: "apakah kamu berada di dalam lingkaran?" Setelah terbiasa dengan cara berpikir ini, gambar yang rumit pun bisa dibuat dari beberapa baris rumus.
+@@ pasang
+Tidak ada yang perlu dipasang. Semua browser masa kini sudah mendukung shader lewat WebGL.
+Di sini tersedia dua nilai siap pakai: `u_ukuran` berisi lebar dan tinggi gambar, `u_waktu` berisi detik sejak dimulai.
+Di situs lain namanya bisa berbeda, misalnya `u_resolution` dan `u_time`, atau `iResolution` dan `iTime`.
+@@ salah
+Bilangan tanpa titik: Tulis `1.0`, bukan `1`. GLSL membedakan bilangan bulat dan pecahan dengan ketat.
+Lupa precision: Baris `precision mediump float;` wajib ada di atas.
+Gambar gepeng: Kalikan koordinat x dengan perbandingan lebar dan tinggi supaya lingkaran tidak jadi lonjong.
+Nilai warna sampai 255: Di sini warna bernilai 0.0 sampai 1.0.
+@@ x-warna | Satu warna untuk semua titik | gl_FragColor
+Fungsi `main` dijalankan untuk setiap titik, dan warna titik itu ditaruh di `gl_FragColor`. Isinya `vec4`, empat bilangan: merah, hijau, biru, dan ketebalan, masing-masing 0.0 sampai 1.0.
+== gambar
+== contoh
+precision mediump float;
+
+void main() {
+  gl_FragColor = vec4(1.0, 0.6, 0.1, 1.0);
+}
+== soal
+Buat semua titik berwarna biru kehijauan: merah 0.0, hijau 0.5, biru 0.5.
+== petunjuk
+Ubah tiga bilangan pertama di dalam `vec4`.
+== jawab
+precision mediump float;
+
+void main() {
+  gl_FragColor = vec4(0.0, 0.5, 0.5, 1.0);
+}
+@@ x-gradasi | Gradasi | Warna yang bergantung pada letak
+`gl_FragCoord.xy` berisi letak titik dalam piksel. Dibagi dengan `u_ukuran`, hasilnya menjadi 0.0 di kiri bawah sampai 1.0 di kanan atas, berapa pun ukuran gambarnya. Nilai ini biasa diberi nama `uv`.
+
+`mix(a, b, t)` mencampur dua warna. Kalau `t` 0.0 hasilnya `a`, kalau 1.0 hasilnya `b`, dan di antaranya campuran keduanya.
+== gambar
+== contoh
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+
+  vec3 bawah = vec3(1.0, 0.55, 0.2);
+  vec3 atas = vec3(0.1, 0.2, 0.5);
+  vec3 warna = mix(bawah, atas, uv.y);
+
+  gl_FragColor = vec4(warna, 1.0);
+}
+== soal
+Buat gradasi mendatar: hitam di kiri, putih di kanan.
+== petunjuk
+Pakai `uv.x` sebagai merah, hijau, dan biru sekaligus: `vec3(uv.x)`.
+== awal
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+  gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+}
+== jawab
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+  gl_FragColor = vec4(vec3(uv.x), 1.0);
+}
+@@ x-batas | Batas yang tegas | step dan smoothstep
+`step(0.5, x)` menghasilkan 0.0 kalau `x` di bawah 0.5, dan 1.0 kalau di atasnya. Hasilnya batas yang tegas, cocok untuk membuat garis dan kotak.
+
+`smoothstep(0.4, 0.6, x)` melakukan hal yang sama tetapi dengan peralihan halus di antara dua batasnya.
+== gambar
+== contoh
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+
+  // 1.0 di bagian atas, 0.0 di bagian bawah
+  float atas = step(0.5, uv.y);
+
+  vec3 merah = vec3(0.85, 0.1, 0.1);
+  vec3 putih = vec3(1.0);
+  gl_FragColor = vec4(mix(putih, merah, atas), 1.0);
+}
+== soal
+Buat tiga lajur tegak sama lebar, dari kiri: hijau (0.0, 0.6, 0.3), putih, dan merah (0.8, 0.1, 0.1).
+== petunjuk
+Batasnya di `1.0 / 3.0` dan `2.0 / 3.0`. Campur hijau ke putih di batas pertama, lalu hasilnya ke merah di batas kedua.
+== awal
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+  vec3 hijau = vec3(0.0, 0.6, 0.3);
+  vec3 putih = vec3(1.0);
+  vec3 merah = vec3(0.8, 0.1, 0.1);
+
+  gl_FragColor = vec4(hijau, 1.0);
+}
+== jawab
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+  vec3 hijau = vec3(0.0, 0.6, 0.3);
+  vec3 putih = vec3(1.0);
+  vec3 merah = vec3(0.8, 0.1, 0.1);
+
+  vec3 warna = mix(hijau, putih, step(1.0 / 3.0, uv.x));
+  warna = mix(warna, merah, step(2.0 / 3.0, uv.x));
+  gl_FragColor = vec4(warna, 1.0);
+}
+@@ x-lingkaran | Lingkaran | Jarak dari titik tengah
+Lingkaran adalah semua titik yang jaraknya dari pusat kurang dari jari-jarinya. `length(p)` memberi jarak titik `p` dari pusat (0, 0).
+
+Supaya pusatnya di tengah gambar, kurangi `uv` dengan 0.5. Lalu kalikan x dengan perbandingan lebar dan tinggi supaya lingkarannya bulat.
+== gambar
+== contoh
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran - 0.5;
+  p.x *= u_ukuran.x / u_ukuran.y;
+
+  float jarak = length(p);
+  float dalam_lingkaran = 1.0 - smoothstep(0.3, 0.31, jarak);
+
+  vec3 latar = vec3(0.05, 0.1, 0.25);
+  vec3 bulan = vec3(1.0, 0.95, 0.75);
+  gl_FragColor = vec4(mix(latar, bulan, dalam_lingkaran), 1.0);
+}
+== soal
+Buat cincin putih di latar hitam: putih kalau jarak dari pusat antara 0.2 dan 0.35, selain itu hitam.
+== petunjuk
+`step(0.2, jarak)` bernilai 1.0 di luar 0.2. Kurangi dengan `step(0.35, jarak)` dan yang tersisa hanya cincinnya.
+== awal
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran - 0.5;
+  p.x *= u_ukuran.x / u_ukuran.y;
+  float jarak = length(p);
+
+  gl_FragColor = vec4(vec3(jarak), 1.0);
+}
+== jawab
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran - 0.5;
+  p.x *= u_ukuran.x / u_ukuran.y;
+  float jarak = length(p);
+
+  float cincin = step(0.2, jarak) - step(0.35, jarak);
+  gl_FragColor = vec4(vec3(cincin), 1.0);
+}
+@@ x-ulang | Pola berulang | fract dan floor
+`fract(x)` membuang bagian bulatnya dan menyisakan bagian pecahannya. Kalau koordinat dikalikan 6 lalu di-`fract`, gambarnya terbagi menjadi enam petak yang isinya sama.
+
+`floor(x)` memberi nomor petaknya. Dari nomor itu, setiap petak bisa dibuat berbeda.
+== gambar
+== contoh
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran.y * 6.0;
+  vec2 petak = floor(p);
+  vec2 dalam_petak = fract(p) - 0.5;
+
+  float titik = 1.0 - smoothstep(0.28, 0.32, length(dalam_petak));
+  vec3 warna = vec3(petak.x / 8.0, 0.4, petak.y / 6.0);
+
+  gl_FragColor = vec4(mix(vec3(1.0, 0.97, 0.9), warna, titik), 1.0);
+}
+== soal
+Buat papan catur hitam putih. Pakai `p` seperti contoh (dikalikan 6.0). Petak putih kalau jumlah nomor kolom dan barisnya ganjil, hitam kalau genap.
+== petunjuk
+`mod(petak.x + petak.y, 2.0)` menghasilkan 0.0 atau 1.0.
+== awal
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran.y * 6.0;
+  vec2 petak = floor(p);
+
+  gl_FragColor = vec4(vec3(0.5), 1.0);
+}
+== jawab
+precision mediump float;
+uniform vec2 u_ukuran;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran.y * 6.0;
+  vec2 petak = floor(p);
+
+  gl_FragColor = vec4(vec3(mod(petak.x + petak.y, 2.0)), 1.0);
+}
+@@ x-gerak | Gerak | Memakai waktu
+`u_waktu` terus bertambah selama gambar tampil. `sin(u_waktu)` naik turun antara -1.0 dan 1.0, jadi cocok untuk gerak bolak-balik.
+
+`cos` untuk x dan `sin` untuk y dengan sudut yang sama menghasilkan gerak melingkar.
+== gambar
+== contoh
+precision mediump float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+float bulat(vec2 p, float jari) {
+  return 1.0 - smoothstep(jari, jari + 0.01, length(p));
+}
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran - 0.5;
+  p.x *= u_ukuran.x / u_ukuran.y;
+
+  vec2 bumi = 0.32 * vec2(cos(u_waktu), sin(u_waktu));
+  vec2 bulan = bumi + 0.1 * vec2(cos(u_waktu * 4.0), sin(u_waktu * 4.0));
+
+  vec3 warna = vec3(0.02, 0.03, 0.1);
+  warna = mix(warna, vec3(1.0, 0.8, 0.2), bulat(p, 0.12));
+  warna = mix(warna, vec3(0.2, 0.5, 1.0), bulat(p - bumi, 0.045));
+  warna = mix(warna, vec3(0.8), bulat(p - bulan, 0.018));
+  gl_FragColor = vec4(warna, 1.0);
+}
+== soal
+Buat lingkaran putih berjari-jari 0.1 di latar hitam yang bergerak ke kiri dan kanan. Letak pusatnya `x = 0.4 * sin(u_waktu)` dan `y = 0.0`.
+== petunjuk
+Geser titiknya sebelum menghitung jarak: `length(p - vec2(0.4 * sin(u_waktu), 0.0))`.
+== awal
+precision mediump float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran - 0.5;
+  p.x *= u_ukuran.x / u_ukuran.y;
+
+  float bola = 1.0 - step(0.1, length(p));
+  gl_FragColor = vec4(vec3(bola), 1.0);
+}
+== jawab
+precision mediump float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran - 0.5;
+  p.x *= u_ukuran.x / u_ukuran.y;
+
+  vec2 pusat = vec2(0.4 * sin(u_waktu), 0.0);
+  float bola = 1.0 - step(0.1, length(p - pusat));
+  gl_FragColor = vec4(vec3(bola), 1.0);
+}
+@@ x-acak | Acak yang alami | Awan dari noise
+Kartu grafis tidak punya fungsi acak, jadi dibuat sendiri dari rumus yang hasilnya terlihat acak. Angka acak di sudut-sudut petak lalu dihaluskan menjadi noise.
+
+Kalau beberapa noise dengan ukuran berbeda ditumpuk, hasilnya menyerupai awan, gunung, atau asap. Cara ini dipakai hampir semua game untuk membuat pemandangan.
+== gambar
+== contoh
+precision highp float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+float acak(vec2 p) {
+  return fract(sin(dot(p, vec2(12.9898, 78.233))) * 4375.85);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = smoothstep(0.0, 1.0, fract(p));
+  float bawah = mix(acak(i), acak(i + vec2(1.0, 0.0)), f.x);
+  float atas = mix(acak(i + vec2(0.0, 1.0)), acak(i + vec2(1.0, 1.0)), f.x);
+  return mix(bawah, atas, f.y);
+}
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran.y * 3.0;
+  p.x += u_waktu * 0.2;
+
+  float awan = 0.0;
+  float besar = 0.5;
+  for (int i = 0; i < 5; i++) {
+    awan += besar * noise(p);
+    p *= 2.0;
+    besar *= 0.5;
+  }
+
+  vec3 langit = vec3(0.25, 0.55, 0.9);
+  gl_FragColor = vec4(mix(langit, vec3(1.0), smoothstep(0.4, 0.8, awan)), 1.0);
+}
+== soal
+Pakai fungsi `noise` yang tersedia. Tampilkan satu lapis noise dalam abu-abu, dengan koordinat `p = gl_FragCoord.xy / u_ukuran.y * 5.0`.
+== petunjuk
+Cukup satu baris: `gl_FragColor = vec4(vec3(noise(p)), 1.0);`
+== awal
+precision highp float;
+uniform vec2 u_ukuran;
+
+float acak(vec2 p) {
+  return fract(sin(dot(p, vec2(12.9898, 78.233))) * 4375.85);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = smoothstep(0.0, 1.0, fract(p));
+  float bawah = mix(acak(i), acak(i + vec2(1.0, 0.0)), f.x);
+  float atas = mix(acak(i + vec2(0.0, 1.0)), acak(i + vec2(1.0, 1.0)), f.x);
+  return mix(bawah, atas, f.y);
+}
+
+void main() {
+  gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+}
+== jawab
+precision highp float;
+uniform vec2 u_ukuran;
+
+float acak(vec2 p) {
+  return fract(sin(dot(p, vec2(12.9898, 78.233))) * 4375.85);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = smoothstep(0.0, 1.0, fract(p));
+  float bawah = mix(acak(i), acak(i + vec2(1.0, 0.0)), f.x);
+  float atas = mix(acak(i + vec2(0.0, 1.0)), acak(i + vec2(1.0, 1.0)), f.x);
+  return mix(bawah, atas, f.y);
+}
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran.y * 5.0;
+  gl_FragColor = vec4(vec3(noise(p)), 1.0);
+}
+@@ x-proyek | Proyek: matahari terbenam | Menyatukan semua yang sudah dipelajari
+Pemandangan ini dibuat dari empat bagian yang sudah kamu kenal: gradasi langit, lingkaran matahari, garis gunung dari `sin`, dan pantulan di air yang bergoyang mengikuti waktu.
+
+Ubah angkanya sedikit demi sedikit dan lihat apa yang berubah. Begitulah kebanyakan orang menulis shader.
+== gambar
+== contoh
+precision mediump float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+vec3 pemandangan(vec2 p) {
+  vec3 warna = mix(vec3(1.0, 0.55, 0.25), vec3(0.25, 0.15, 0.45), clamp(p.y * 1.6, 0.0, 1.0));
+  float matahari = 1.0 - smoothstep(0.115, 0.125, length(p - vec2(0.0, 0.14)));
+  warna = mix(warna, vec3(1.0, 0.9, 0.5), matahari);
+  float gunung = 0.07 + 0.05 * sin(p.x * 7.0) + 0.02 * sin(p.x * 17.0 + 1.0);
+  warna = mix(vec3(0.2, 0.1, 0.25), warna, smoothstep(gunung, gunung + 0.006, p.y));
+  return warna;
+}
+
+void main() {
+  vec2 p = gl_FragCoord.xy / u_ukuran - 0.5;
+  p.x *= u_ukuran.x / u_ukuran.y;
+
+  vec3 warna;
+  if (p.y > 0.0) {
+    warna = pemandangan(p);
+  } else {
+    vec2 q = vec2(p.x + 0.015 * sin(p.y * 90.0 + u_waktu * 3.0), -p.y);
+    warna = pemandangan(q) * 0.7 + vec3(0.0, 0.02, 0.06);
+  }
+  gl_FragColor = vec4(warna, 1.0);
+}
+== soal
+Buat bendera Merah Putih yang berkibar. Mulai dari `uv`, geser tingginya dengan `uv.y += 0.05 * sin(uv.x * 8.0 + u_waktu * 3.0)`. Merah (0.85, 0.1, 0.1) kalau `uv.y` lebih dari 0.5, putih kalau tidak.
+== petunjuk
+Geser dulu `uv.y`-nya, baru tentukan warnanya dengan `step(0.5, uv.y)`.
+== awal
+precision mediump float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+
+  vec3 merah = vec3(0.85, 0.1, 0.1);
+  gl_FragColor = vec4(merah, 1.0);
+}
+== jawab
+precision mediump float;
+uniform vec2 u_ukuran;
+uniform float u_waktu;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_ukuran;
+  uv.y += 0.05 * sin(uv.x * 8.0 + u_waktu * 3.0);
+
+  vec3 merah = vec3(0.85, 0.1, 0.1);
+  gl_FragColor = vec4(mix(vec3(1.0), merah, step(0.5, uv.y)), 1.0);
+}

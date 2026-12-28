@@ -1,0 +1,289 @@
+nama: Common Lisp
+singkat: Lisp
+tahun: 1984
+oleh: Komite Common Lisp, dari Lisp karya John McCarthy tahun 1958
+berkas: main.lisp
+situs: https://common-lisp.net/
+dok: https://lisp-lang.org/learn/getting-started/
+sulit: 4
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Keluarga bahasa tertua kedua, kodenya sendiri adalah data.
+pakai: Riset kecerdasan buatan|Sistem aturan|Belajar konsep pemrograman
+terkenal: Lisp jadi bahasa utama riset kecerdasan buatan selama puluhan tahun.
+@@ tentang
+Lisp lahir tahun 1958, hanya setahun setelah Fortran. Banyak hal yang sekarang dianggap biasa pertama kali muncul di sini, misalnya percabangan `if` bertingkat, rekursi, dan pembersihan memori otomatis.
+
+Semua kode ditulis sebagai daftar di dalam kurung. Karena kodenya berbentuk sama dengan datanya, program Lisp bisa menulis dan mengubah program lain. Contoh di sini memakai SBCL, kompilator Common Lisp yang paling banyak dipakai.
+@@ pasang
+Di Ubuntu, jalankan `sudo apt install sbcl`. Untuk sistem lain, unduh dari sbcl.org.
+Ketik `sbcl` untuk mencoba-coba, keluar dengan `(quit)`.
+Simpan sebagai `main.lisp`, lalu jalankan dengan `sbcl --script main.lisp`.
+@@ salah
+Menghitung kurung: Pakai editor yang menandai pasangan kurung. Jangan menghitung sendiri.
+Tanda petik untuk daftar data: `'(1 2 3)` adalah data. Tanpa petik, Lisp mengira `1` nama fungsi.
+Nama jadi huruf besar: Lisp mengubah nama simbol menjadi huruf besar saat ditampilkan.
+Lupa ~%: `format` tidak pindah baris sendiri. Tambahkan `~%`.
+@@ halo
+`(format t "...~%")` menampilkan teks, dan `~%` berarti pindah baris. Komentar diawali titik koma.
+== contoh
+; Baris ini komentar, tidak dijalankan
+(format t "Halo, dunia!~%")
+(format t "Ini program Common Lisp pertamaku.~%")
+== jawab
+(format t "Selamat datang!~%")
+(format t "Aku belajar Common Lisp.~%")
+@@ variabel
+`let` memberi nama pada beberapa nilai. Di dalam `format`, `~a` diganti dengan nilai berikutnya. Benar ditulis `t`, salah ditulis `nil`.
+== contoh
+(let ((nama "Budi")
+      (umur 15)
+      (tinggi 162.5)
+      (pelajar t))
+  (format t "Nama: ~a~%" nama)
+  (format t "Umur: ~a~%" umur)
+  (format t "Tinggi: ~a~%" tinggi)
+  (format t "Pelajar: ~a~%" pelajar))
+== jawab
+(let ((barang "Buku tulis")
+      (harga 4500))
+  (format t "~a harganya ~a rupiah~%" barang harga))
+@@ hitung
+Tanda hitung ditulis paling depan. `(/ 17 5)` menghasilkan pecahan biasa `17/5`, tanpa kehilangan ketelitian. `floor` memberi hasil bagi bulat, `mod` sisanya, dan `float` mengubahnya menjadi desimal.
+== contoh
+(let ((a 17)
+      (b 5))
+  (format t "~a + ~a = ~a~%" a b (+ a b))
+  (format t "~a - ~a = ~a~%" a b (- a b))
+  (format t "~a x ~a = ~a~%" a b (* a b))
+  (format t "~a : ~a = ~a sisa ~a~%" a b (floor a b) (mod a b))
+  (format t "Pecahan: ~a~%" (float (/ a b))))
+== jawab
+(let ((menit 250))
+  (format t "~a jam ~a menit~%" (floor menit 60) (mod menit 60)))
+@@ teks
+`concatenate 'string` menyambung teks, `length` menghitung panjang, `string-upcase` membuat huruf besar, dan `subseq` mengambil potongan.
+== contoh
+(let ((nama "Siti Aminah"))
+  (format t "~a~%" (concatenate 'string "Halo, " nama "!"))
+  (format t "Panjang: ~a~%" (length nama))
+  (format t "~a~%" (string-upcase nama))
+  (format t "~a~%" (subseq nama 0 4)))
+== jawab
+(let ((kata "Kalimantan"))
+  (format t "~a~%" (length kata))
+  (format t "~a~%" (string-upcase (subseq kata 0 3))))
+@@ masukan
+`(read-line)` membaca satu baris teks. `(read)` lebih istimewa: ia membaca satu nilai Lisp, jadi angka langsung menjadi bilangan.
+== contoh
+(let* ((nama (read-line))
+       (lahir (read)))
+  (format t "Halo, ~a!~%" nama)
+  (format t "Tahun 2027 umurmu ~a.~%" (- 2027 lahir)))
+== jawab
+(let* ((nama (read-line))
+       (umur (read)))
+  (format t "~a tahun depan berumur ~a tahun~%" nama (+ umur 1)))
+@@ jika
+`(if syarat ya tidak)` memilih satu dari dua. Untuk banyak syarat, `cond` memeriksa dari atas ke bawah, dan `t` di baris terakhir menangkap sisanya.
+== contoh
+(let ((nilai 78))
+  (format t "~a~%" (if (>= nilai 70) "Lulus" "Belum lulus"))
+  (format t "Predikat ~a~%"
+          (cond ((>= nilai 85) "A")
+                ((>= nilai 75) "B")
+                (t "C"))))
+== jawab
+(format t "~a~%" (if (evenp (read)) "Genap" "Ganjil"))
+@@ pilihan
+`case` mencocokkan satu nilai. Beberapa kemungkinan ditulis dalam satu kurung, dan `otherwise` menangkap sisanya.
+== contoh
+(let ((hari 3))
+  (format t "Hari ke-~a: ~a~%" hari
+          (case hari
+            (1 "Senin")
+            (2 "Selasa")
+            (3 "Rabu")
+            (otherwise "hari lain")))
+  (format t "~a~%"
+          (case hari
+            ((6 7) "Libur")
+            (otherwise "Masuk sekolah"))))
+== jawab
+(format t "~a~%"
+        (case (read)
+          (2 28)
+          ((4 6 9 11) 30)
+          (otherwise 31)))
+@@ ulang
+Makro `loop` punya bahasa kecilnya sendiri: `for i from 1 to 5`, `downfrom 10 to 1 by 2`. Terbaca seperti kalimat, dan kemampuannya sangat banyak.
+== contoh
+(loop for i from 1 to 5 do (format t "~a " i))
+(terpri)
+
+(loop for i from 10 downto 1 by 2 do (format t "~a " i))
+(terpri)
+
+(loop for i from 1 to 3
+      do (format t "~a~%" (make-string i :initial-element #\*)))
+== jawab
+(let ((n (read)))
+  (loop for i from 1 to 5
+        do (format t "~a x ~a = ~a~%" n i (* n i))))
+@@ selama
+`loop while syarat do ...` mengulang selama syaratnya benar. Nilai diubah dengan `setf`, atau ditambah dengan `incf`.
+== contoh
+(let ((tabungan 10000)
+      (minggu 0))
+  (loop while (< tabungan 25000)
+        do (incf tabungan 5000)
+           (incf minggu)
+           (format t "Minggu ~a: ~a~%" minggu tabungan))
+  (format t "Cukup setelah ~a minggu~%" minggu))
+== jawab
+(format t "~a~%"
+        (loop for n = (read)
+              until (zerop n)
+              sum n))
+@@ fungsi
+`(defun nama (parameter) isi)` membuat fungsi. Nilai terakhir menjadi hasilnya.
+== contoh
+(defun sapa (nama)
+  (format t "Halo, ~a!~%" nama))
+
+(defun luas (panjang lebar)
+  (* panjang lebar))
+
+(sapa "Andi")
+(sapa "Dewi")
+(format t "Luas: ~a~%" (luas 6 4))
+== jawab
+(defun terbesar (a b)
+  (if (> a b) a b))
+
+(let* ((x (read))
+       (y (read)))
+  (format t "~a~%" (terbesar x y)))
+@@ daftar
+Daftar adalah struktur utama Lisp. `(list ...)` membuatnya, `append` menyambung dua daftar, `first` mengambil isi pertama, dan `loop for b in buah` mengunjungi setiap isinya.
+== contoh
+(let ((buah (append (list "apel" "jeruk" "mangga") (list "langsat"))))
+  (format t "Banyak buah: ~a~%" (length buah))
+  (format t "Buah pertama: ~a~%" (first buah))
+  (loop for b in buah
+        for nomor from 1
+        do (format t "~a. ~a~%" nomor b)))
+== jawab
+(let* ((n (read))
+       (data (loop repeat n collect (read))))
+  (format t "~{~a ~}~%" (reverse data)))
+@@ pasangan
+Tabel hash dibuat dengan `make-hash-table`. Kuncinya berupa teks, jadi tambahkan `:test 'equal`. `gethash` mengambil isinya, dan digabung dengan `setf` untuk mengisinya.
+== contoh
+(let ((stok (make-hash-table :test 'equal)))
+  (setf (gethash "beras" stok) 10)
+  (setf (gethash "gula" stok) 5)
+  (setf (gethash "beras" stok) 12)
+  (setf (gethash "kopi" stok) 30)
+
+  (format t "Stok gula: ~a~%" (gethash "gula" stok))
+  (format t "Telur ada? ~a~%" (if (gethash "telur" stok) "ya" "tidak"))
+  (loop for nama in (sort (loop for k being the hash-keys of stok collect k) #'string<)
+        do (format t "~a: ~a~%" nama (gethash nama stok))))
+== jawab
+(let* ((harga '(("beras" . 15000) ("gula" . 17500) ("telur" . 28000)))
+       (ketemu (assoc (read-line) harga :test #'string=)))
+  (format t "~a~%" (if ketemu (cdr ketemu) "Tidak ada")))
+@@ objek
+`defstruct` membuat tipe data sekaligus semua fungsinya: `make-kucing` untuk membuat, `kucing-nama` untuk membaca. Untuk kebutuhan yang lebih lengkap ada CLOS, sistem objek Common Lisp.
+== contoh
+(defstruct kucing nama umur)
+
+(defun keterangan (k)
+  (format t "~a umur ~a tahun~%" (kucing-nama k) (kucing-umur k)))
+
+(defun suara (k)
+  (format t "~a: Meong!~%" (kucing-nama k)))
+
+(let ((k (make-kucing :nama "Belang" :umur 2)))
+  (keterangan k)
+  (suara k)
+  (incf (kucing-umur k))
+  (keterangan k))
+== jawab
+(defstruct barang nama harga jumlah)
+
+(defun total (b)
+  (* (barang-harga b) (barang-jumlah b)))
+
+(let* ((nama (read-line))
+       (harga (read))
+       (jumlah (read))
+       (b (make-barang :nama nama :harga harga :jumlah jumlah)))
+  (format t "~a: ~a~%" (barang-nama b) (total b)))
+@@ galat
+`handler-case` menjalankan sebuah perintah dan menangkap kesalahan menurut jenisnya. `parse-integer` menimbulkan kesalahan kalau teksnya bukan bilangan.
+== contoh
+(defun ubah (teks)
+  (handler-case
+      (format t "Hasil: ~a~%" (* 10 (parse-integer teks)))
+    (error ()
+      (format t "\"~a\" bukan bilangan~%" teks))))
+
+(ubah "12")
+(ubah "12a")
+(format t "Program tetap berjalan~%")
+== jawab
+(let* ((a (read))
+       (b (read)))
+  (format t "~a~%"
+          (handler-case (floor a b)
+            (division-by-zero () "Tidak bisa dibagi nol"))))
+@@ nilai
+`remove-if-not` menyaring, `mapcar` mengubah setiap isi, dan `reduce` meringkas. Fungsi tanpa nama ditulis dengan `lambda`. Tanda `#'` berarti "fungsinya", bukan nilainya.
+
+Pola `~{ ~a~}` pada `format` menampilkan setiap isi daftar.
+== contoh
+(let ((angka '(3 8 5 12 7)))
+  (format t "Lebih dari 5:~{ ~a~}~%" (remove-if-not (lambda (x) (> x 5)) angka))
+  (format t "Dikali dua:~{ ~a~}~%" (mapcar (lambda (x) (* x 2)) angka))
+  (format t "Jumlah: ~a~%" (reduce #'+ angka)))
+== jawab
+(let ((n (read)))
+  (format t "~{~a ~}~%"
+          (loop for x from 1 to n
+                when (evenp x) collect (* x x))))
+@@ proyek
+Lebar kolom ditulis di dalam pola `format`: `~10a` teks rata kiri selebar 10, `~5d` bilangan rata kanan selebar 5.
+== contoh
+(defstruct barang nama jumlah harga)
+
+(defun subtotal (b) (* (barang-jumlah b) (barang-harga b)))
+(defun kolom (judul nilai) (format t "~20a~10d~%" judul nilai))
+
+(let* ((keranjang (list (make-barang :nama "Beras" :jumlah 2 :harga 15000)
+                        (make-barang :nama "Gula" :jumlah 1 :harga 17500)
+                        (make-barang :nama "Telur" :jumlah 10 :harga 2500)))
+       (garis (make-string 30 :initial-element #\-))
+       (total (reduce #'+ (mapcar #'subtotal keranjang)))
+       (diskon (if (>= total 50000) (floor total 10) 0)))
+  (format t "WARUNG BU SARI~%~a~%" garis)
+  (dolist (b keranjang)
+    (format t "~10a~2d x ~5d~10d~%" (barang-nama b) (barang-jumlah b) (barang-harga b) (subtotal b)))
+  (format t "~a~%" garis)
+  (kolom "Total" total)
+  (kolom "Diskon 10%" diskon)
+  (kolom "Bayar" (- total diskon)))
+== jawab
+(let ((n (parse-integer (read-line)))
+      (total 0))
+  (dotimes (i n)
+    (let* ((nama (read-line))
+           (harga (parse-integer (read-line)))
+           (jumlah (parse-integer (read-line)))
+           (subtotal (* harga jumlah)))
+      (incf total subtotal)
+      (format t "~a = ~a~%" nama subtotal)))
+  (format t "Total = ~a~%" total)
+  (when (>= total 100000)
+    (format t "Diskon = ~a~%" (floor total 10))
+    (format t "Bayar = ~a~%" (- total (floor total 10)))))

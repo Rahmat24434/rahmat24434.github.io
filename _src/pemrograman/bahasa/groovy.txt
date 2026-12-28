@@ -1,0 +1,331 @@
+nama: Groovy
+singkat: Gvy
+tahun: 2003
+oleh: James Strachan
+berkas: main.groovy
+situs: https://groovy-lang.org/
+dok: https://groovy-lang.org/learn.html
+sulit: 2
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Java yang dipersingkat, sering ditemui di Gradle dan Jenkins.
+pakai: Skrip Gradle|Otomatisasi Jenkins|Skrip di dunia Java
+terkenal: Gradle, alat pembangun aplikasi Android, awalnya memakai Groovy untuk skripnya.
+@@ tentang
+Groovy berjalan di mesin yang sama dengan Java, dan hampir semua kode Java bisa langsung dijalankan di sini. Bedanya, banyak yang boleh dihilangkan: titik koma, tanda kurung, kelas pembungkus, bahkan tipe data.
+
+Jarang ada yang membuat aplikasi penuh dengan Groovy. Yang lebih sering, orang menemuinya di berkas `build.gradle` atau pipeline Jenkins, lalu perlu paham sedikit untuk mengubahnya.
+@@ pasang
+Pasang Java lebih dulu, lalu unduh Groovy dari groovy.apache.org/download.html.
+Ketik `groovy --version` untuk memastikan.
+Simpan sebagai `main.groovy`, lalu jalankan dengan `groovy main.groovy`.
+@@ salah
+Kutip satu untuk sisipan: `"$nama"` diganti isinya, `'$nama'` tidak.
+Pembagian: `17 / 5` hasilnya 3.4. Hasil bagi bulat memakai `intdiv()`.
+Lupa def: Tanpa `def`, variabel jadi terlihat di seluruh skrip.
+Membandingkan dengan equals: Di Groovy `==` sudah membandingkan isi.
+@@ halo
+Tidak perlu kelas maupun `main`. `println` menampilkan lalu pindah baris, dan kurungnya boleh dihilangkan.
+== contoh
+// Baris ini komentar, tidak dijalankan
+println "Halo, dunia!"
+println "Ini program Groovy pertamaku."
+== jawab
+println "Selamat datang!"
+println "Aku belajar Groovy."
+@@ variabel
+`def` membuat variabel tanpa menyebut tipenya. Menulis tipe seperti di Java juga boleh. Di dalam kutip dua, `$nama` diganti dengan isinya.
+== contoh
+def nama = "Budi"
+int umur = 15
+def tinggi = 162.5
+def pelajar = true
+
+println "Nama: $nama"
+println "Umur: $umur"
+println "Tinggi: $tinggi"
+println "Pelajar: $pelajar"
+== jawab
+def barang = "Buku tulis"
+def harga = 4500
+println "$barang harganya $harga rupiah"
+@@ hitung
+`/` menghasilkan pecahan yang tepat. Hasil bagi bulat didapat dengan `a.intdiv(b)`, dan sisanya dengan `%`.
+== contoh
+def a = 17
+def b = 5
+println "$a + $b = ${a + b}"
+println "$a - $b = ${a - b}"
+println "$a x $b = ${a * b}"
+println "$a : $b = ${a.intdiv(b)} sisa ${a % b}"
+println "Pecahan: ${a / b}"
+== jawab
+def menit = 250
+println "${menit.intdiv(60)} jam ${menit % 60} menit"
+@@ teks
+Semua metode teks Java tersedia, ditambah kurung siku untuk memotong: `nama[0..3]` mengambil indeks 0 sampai 3, dan indeks minus dihitung dari belakang.
+== contoh
+def nama = "Siti Aminah"
+println "Halo, " + nama + "!"
+println "Panjang: ${nama.length()}"
+println nama.toUpperCase()
+println nama[0..3]
+== jawab
+def kata = "Kalimantan"
+println kata.length()
+println kata[0..2].toUpperCase()
+@@ masukan
+`System.in.newReader()` membuat pembaca, lalu `readLine()` mengambil satu baris. Ubah menjadi bilangan dengan `as int`.
+== contoh
+def baca = System.in.newReader()
+def nama = baca.readLine()
+def lahir = baca.readLine() as int
+println "Halo, $nama!"
+println "Tahun 2027 umurmu ${2027 - lahir}."
+== jawab
+def baca = System.in.newReader()
+def nama = baca.readLine()
+def umur = baca.readLine() as int
+println "$nama tahun depan berumur ${umur + 1} tahun"
+@@ jika
+Bentuknya sama dengan Java. Bedanya, nilai kosong, angka 0, dan daftar kosong otomatis dianggap salah.
+== contoh
+def nilai = 78
+
+if (nilai >= 70) {
+    println "Lulus"
+} else {
+    println "Belum lulus"
+}
+
+if (nilai >= 85) {
+    println "Predikat A"
+} else if (nilai >= 75) {
+    println "Predikat B"
+} else {
+    println "Predikat C"
+}
+== jawab
+def n = System.in.newReader().readLine() as int
+println n % 2 == 0 ? "Genap" : "Ganjil"
+@@ pilihan
+`switch` di Groovy menerima apa saja sebagai pilihan: nilai, rentang `1..5`, atau daftar `[6, 7]`. `break` tetap diperlukan.
+== contoh
+def hari = 3
+def nama = [1: "Senin", 2: "Selasa", 3: "Rabu"].get(hari, "hari lain")
+println "Hari ke-$hari: $nama"
+
+switch (hari) {
+    case [6, 7]:
+        println "Libur"
+        break
+    default:
+        println "Masuk sekolah"
+}
+== jawab
+def bulan = System.in.newReader().readLine() as int
+switch (bulan) {
+    case 2:
+        println 28
+        break
+    case [4, 6, 9, 11]:
+        println 30
+        break
+    default:
+        println 31
+}
+@@ ulang
+`for (i in 1..5)` mengunjungi rentang. `10.step(0, -2) { ... }` menghitung mundur dengan langkah dua. Bagian dalam kurung kurawal adalah closure, dan `it` berisi hitungannya.
+== contoh
+for (i in 1..5) print "$i "
+println()
+
+10.step(0, -2) { print "$it " }
+println()
+
+(1..3).each { println "*" * it }
+== jawab
+def n = System.in.newReader().readLine() as int
+for (i in 1..5) println "$n x $i = ${n * i}"
+@@ selama
+`while` sama dengan di Java.
+== contoh
+def tabungan = 10000
+def minggu = 0
+
+while (tabungan < 25000) {
+    tabungan += 5000
+    minggu++
+    println "Minggu $minggu: $tabungan"
+}
+
+println "Cukup setelah $minggu minggu"
+== jawab
+def baca = System.in.newReader()
+def jumlah = 0
+def n
+while ((n = baca.readLine() as int) != 0) {
+    jumlah += n
+}
+println jumlah
+@@ fungsi
+Fungsi dibuat dengan `def`, dan nilai baris terakhirnya menjadi hasil. Parameter boleh punya nilai bawaan.
+== contoh
+def sapa(nama) {
+    println "Halo, $nama!"
+}
+
+def luas(panjang, lebar) {
+    panjang * lebar
+}
+
+sapa "Andi"
+sapa "Dewi"
+println "Luas: ${luas(6, 4)}"
+== jawab
+def terbesar(a, b) {
+    a > b ? a : b
+}
+
+def baca = System.in.newReader()
+def x = baca.readLine() as int
+def y = baca.readLine() as int
+println terbesar(x, y)
+@@ daftar
+Daftar ditulis dengan kurung siku, dan `<<` menambah isi di belakang. `eachWithIndex` memberi isi dan nomor urutnya.
+== contoh
+def buah = ["apel", "jeruk", "mangga"]
+buah << "langsat"
+
+println "Banyak buah: ${buah.size()}"
+println "Buah pertama: ${buah[0]}"
+
+buah.eachWithIndex { b, i -> println "${i + 1}. $b" }
+== jawab
+def baca = System.in.newReader()
+def n = baca.readLine() as int
+def data = (1..n).collect { baca.readLine() }
+println data.reverse().join(" ")
+@@ pasangan
+Map ditulis dengan kurung siku dan titik dua, `[beras: 10]`. Isinya diambil dengan titik atau kurung siku, dan urutan masuknya diingat.
+== contoh
+def stok = [beras: 10, gula: 5]
+stok.beras = 12
+stok.kopi = 30
+
+println "Stok gula: ${stok.gula}"
+println "Telur ada? ${stok.containsKey('telur') ? 'ya' : 'tidak'}"
+
+stok.each { nama, jumlah -> println "$nama: $jumlah" }
+== jawab
+def harga = [beras: 15000, gula: 17500, telur: 28000]
+println harga[System.in.newReader().readLine()] ?: "Tidak ada"
+@@ objek
+Isi kelas cukup ditulis namanya. Groovy otomatis membuatkan konstruktor bernama: `new Kucing(nama: "Belang", umur: 2)`.
+== contoh
+class Kucing {
+    String nama
+    int umur
+
+    def suara() {
+        println "$nama: Meong!"
+    }
+
+    def ulangTahun() {
+        umur++
+    }
+}
+
+def k = new Kucing(nama: "Belang", umur: 2)
+println "$k.nama umur $k.umur tahun"
+k.suara()
+k.ulangTahun()
+println "$k.nama umur $k.umur tahun"
+== jawab
+class Barang {
+    String nama
+    int harga
+    int jumlah
+
+    int total() { harga * jumlah }
+}
+
+def baca = System.in.newReader()
+def b = new Barang(nama: baca.readLine(), harga: baca.readLine() as int, jumlah: baca.readLine() as int)
+println "$b.nama: ${b.total()}"
+@@ galat
+`try` dan `catch` sama dengan di Java. Untuk teks, `isInteger()` memeriksa dulu apakah bisa diubah menjadi bilangan.
+== contoh
+def ubah(teks) {
+    try {
+        println "Hasil: ${(teks as int) * 10}"
+    } catch (NumberFormatException e) {
+        println "\"$teks\" bukan bilangan"
+    }
+}
+
+ubah "12"
+ubah "12a"
+println "Program tetap berjalan"
+== jawab
+def baca = System.in.newReader()
+def a = baca.readLine() as int
+def b = baca.readLine() as int
+try {
+    println a.intdiv(b)
+} catch (ArithmeticException e) {
+    println "Tidak bisa dibagi nol"
+}
+@@ nilai
+`findAll` menyaring, `collect` mengubah, dan `sum` menjumlahkan. Di dalam closure, `it` mewakili isi yang sedang diolah.
+== contoh
+def angka = [3, 8, 5, 12, 7]
+
+println "Lebih dari 5: ${angka.findAll { it > 5 }.join(' ')}"
+println "Dikali dua: ${angka.collect { it * 2 }.join(' ')}"
+println "Jumlah: ${angka.sum()}"
+== jawab
+def n = System.in.newReader().readLine() as int
+println((1..n).findAll { it % 2 == 0 }.collect { it * it }.join(" "))
+@@ proyek
+`padRight(10)` dan `padLeft(5)` meratakan kolom. `printf` dengan pola gaya C juga tersedia.
+== contoh
+class Barang {
+    String nama
+    int jumlah
+    int harga
+
+    int getSubtotal() { jumlah * harga }
+}
+
+def keranjang = [
+    new Barang(nama: "Beras", jumlah: 2, harga: 15000),
+    new Barang(nama: "Gula", jumlah: 1, harga: 17500),
+    new Barang(nama: "Telur", jumlah: 10, harga: 2500),
+]
+def garis = "-" * 30
+
+println "WARUNG BU SARI"
+println garis
+keranjang.each { printf "%-10s%2d x %5d%10d%n", it.nama, it.jumlah, it.harga, it.subtotal }
+println garis
+
+int total = keranjang.sum { it.subtotal }
+int diskon = total >= 50000 ? total.intdiv(10) : 0
+["Total": total, "Diskon 10%": diskon, "Bayar": total - diskon].each { judul, nilai ->
+    println judul.padRight(20) + nilai.toString().padLeft(10)
+}
+== jawab
+def baca = System.in.newReader()
+int n = baca.readLine() as int
+int total = 0
+n.times {
+    def nama = baca.readLine()
+    int subtotal = (baca.readLine() as int) * (baca.readLine() as int)
+    total += subtotal
+    println "$nama = $subtotal"
+}
+println "Total = $total"
+if (total >= 100000) {
+    println "Diskon = ${total.intdiv(10)}"
+    println "Bayar = ${total - total.intdiv(10)}"
+}

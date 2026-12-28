@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas C++: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) C++: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/cpp/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/cpp/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas C++: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) C++: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"C++","item":"https://urusanku.id/pemrograman/cpp/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/cpp/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/cpp/">C++</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas C++</h1><p>19 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/cpp/">Kembali ke pelajaran C++</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/cpp/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=c>// Baris ini komentar, tidak dijalankan</i>
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Halo, dunia!\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Ini program C++ pertamaku.\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>string</i> nama = <i class=s>"Budi"</i>;
+    <i class=t>int</i> umur = <i class=n>15</i>;
+    <i class=t>double</i> tinggi = <i class=n>162.5</i>;
+    <i class=k>auto</i> pelajar = <i class=k>true</i>;
+
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Nama: "</i> &lt;&lt; nama &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Umur: "</i> &lt;&lt; umur &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Tinggi: "</i> &lt;&lt; tinggi &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Pelajar: "</i> &lt;&lt; boolalpha &lt;&lt; pelajar &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>int</i> a = <i class=n>17</i>, b = <i class=n>5</i>;
+    <i class=t>cout</i> &lt;&lt; a &lt;&lt; <i class=s>" + "</i> &lt;&lt; b &lt;&lt; <i class=s>" = "</i> &lt;&lt; a + b &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; a &lt;&lt; <i class=s>" - "</i> &lt;&lt; b &lt;&lt; <i class=s>" = "</i> &lt;&lt; a - b &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; a &lt;&lt; <i class=s>" x "</i> &lt;&lt; b &lt;&lt; <i class=s>" = "</i> &lt;&lt; a * b &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; a &lt;&lt; <i class=s>" : "</i> &lt;&lt; b &lt;&lt; <i class=s>" = "</i> &lt;&lt; a / b &lt;&lt; <i class=s>" sisa "</i> &lt;&lt; a % b &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Pecahan: "</i> &lt;&lt; static_cast&lt;<i class=t>double</i>&gt;(a) / b &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=d>#include &lt;cctype&gt;</i>
+<i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>string</i> nama = <i class=s>"Siti Aminah"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Halo, "</i> + nama + <i class=s>"!\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Panjang: "</i> &lt;&lt; nama.<i class=f>length</i>() &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=t>string</i> besar = nama;
+    <i class=k>for</i> (<i class=t>char</i> &amp;h : besar) h = <i class=f>toupper</i>(h);
+    <i class=t>cout</i> &lt;&lt; besar &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; nama.<i class=f>substr</i>(<i class=n>0</i>, <i class=n>4</i>) &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>string</i> nama;
+    <i class=t>int</i> lahir;
+    <i class=f>getline</i>(<i class=t>cin</i>, nama);
+    <i class=t>cin</i> &gt;&gt; lahir;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Halo, "</i> &lt;&lt; nama &lt;&lt; <i class=s>"!\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Tahun 2027 umurmu "</i> &lt;&lt; <i class=n>2027</i> - lahir &lt;&lt; <i class=s>".\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>int</i> nilai = <i class=n>78</i>;
+
+    <i class=k>if</i> (nilai &gt;= <i class=n>70</i>) {
+        <i class=t>cout</i> &lt;&lt; <i class=s>"Lulus\n"</i>;
+    } <i class=k>else</i> {
+        <i class=t>cout</i> &lt;&lt; <i class=s>"Belum lulus\n"</i>;
+    }
+
+    <i class=k>if</i> (nilai &gt;= <i class=n>85</i>) {
+        <i class=t>cout</i> &lt;&lt; <i class=s>"Predikat A\n"</i>;
+    } <i class=k>else</i> <i class=k>if</i> (nilai &gt;= <i class=n>75</i>) {
+        <i class=t>cout</i> &lt;&lt; <i class=s>"Predikat B\n"</i>;
+    } <i class=k>else</i> {
+        <i class=t>cout</i> &lt;&lt; <i class=s>"Predikat C\n"</i>;
+    }
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>int</i> hari = <i class=n>3</i>;
+    <i class=t>string</i> nama;
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+        <i class=k>default</i>: nama = <i class=s>"hari lain"</i>;
+    }
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Hari ke-"</i> &lt;&lt; hari &lt;&lt; <i class=s>": "</i> &lt;&lt; nama &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>6</i>:
+        <i class=k>case</i> <i class=n>7</i>:
+            <i class=t>cout</i> &lt;&lt; <i class=s>"Libur\n"</i>;
+            <i class=k>break</i>;
+        <i class=k>default</i>:
+            <i class=t>cout</i> &lt;&lt; <i class=s>"Masuk sekolah\n"</i>;
+    }
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=k>for</i> (<i class=t>int</i> i = <i class=n>1</i>; i &lt;= <i class=n>5</i>; i++) <i class=t>cout</i> &lt;&lt; i &lt;&lt; <i class=s>" "</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=k>for</i> (<i class=t>int</i> i = <i class=n>10</i>; i &gt; <i class=n>0</i>; i -= <i class=n>2</i>) <i class=t>cout</i> &lt;&lt; i &lt;&lt; <i class=s>" "</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=k>for</i> (<i class=t>int</i> i = <i class=n>1</i>; i &lt;= <i class=n>3</i>; i++) {
+        <i class=t>cout</i> &lt;&lt; <i class=t>string</i>(i, <i class=s>'*'</i>) &lt;&lt; <i class=s>"\n"</i>;
+    }
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>int</i> tabungan = <i class=n>10000</i>;
+    <i class=t>int</i> minggu = <i class=n>0</i>;
+
+    <i class=k>while</i> (tabungan &lt; <i class=n>25000</i>) {
+        tabungan += <i class=n>5000</i>;
+        minggu++;
+        <i class=t>cout</i> &lt;&lt; <i class=s>"Minggu "</i> &lt;&lt; minggu &lt;&lt; <i class=s>": "</i> &lt;&lt; tabungan &lt;&lt; <i class=s>"\n"</i>;
+    }
+
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Cukup setelah "</i> &lt;&lt; minggu &lt;&lt; <i class=s>" minggu\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>void</i> <i class=f>sapa</i>(<i class=k>const</i> <i class=t>string</i> &amp;nama) {
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Halo, "</i> &lt;&lt; nama &lt;&lt; <i class=s>"!\n"</i>;
+}
+
+<i class=t>int</i> <i class=f>luas</i>(<i class=t>int</i> panjang, <i class=t>int</i> lebar) {
+    <i class=k>return</i> panjang * lebar;
+}
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=f>sapa</i>(<i class=s>"Andi"</i>);
+    <i class=f>sapa</i>(<i class=s>"Dewi"</i>);
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Luas: "</i> &lt;&lt; <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>) &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=d>#include &lt;vector&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>vector</i>&lt;<i class=t>string</i>&gt; buah = {<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>};
+    buah.<i class=f>push_back</i>(<i class=s>"langsat"</i>);
+
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Banyak buah: "</i> &lt;&lt; buah.<i class=f>size</i>() &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Buah pertama: "</i> &lt;&lt; buah[<i class=n>0</i>] &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=t>int</i> nomor = <i class=n>1</i>;
+    <i class=k>for</i> (<i class=k>const</i> <i class=t>string</i> &amp;b : buah) {
+        <i class=t>cout</i> &lt;&lt; nomor++ &lt;&lt; <i class=s>". "</i> &lt;&lt; b &lt;&lt; <i class=s>"\n"</i>;
+    }
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;map&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>map</i>&lt;<i class=t>string</i>, <i class=t>int</i>&gt; stok = {{<i class=s>"beras"</i>, <i class=n>10</i>}, {<i class=s>"gula"</i>, <i class=n>5</i>}};
+    stok[<i class=s>"beras"</i>] = <i class=n>12</i>;
+    stok[<i class=s>"kopi"</i>] = <i class=n>30</i>;
+
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Stok gula: "</i> &lt;&lt; stok[<i class=s>"gula"</i>] &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Telur ada? "</i> &lt;&lt; (stok.<i class=f>contains</i>(<i class=s>"telur"</i>) ? <i class=s>"ya"</i> : <i class=s>"tidak"</i>) &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=k>for</i> (<i class=k>const</i> <i class=k>auto</i> &amp;[nama, jumlah] : stok) {
+        <i class=t>cout</i> &lt;&lt; nama &lt;&lt; <i class=s>": "</i> &lt;&lt; jumlah &lt;&lt; <i class=s>"\n"</i>;
+    }
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=k>class</i> Kucing {
+<i class=k>public</i>:
+    <i class=t>string</i> nama;
+    <i class=t>int</i> umur;
+
+    <i class=f>Kucing</i>(<i class=t>string</i> n, <i class=t>int</i> u) : <i class=f>nama</i>(n), <i class=f>umur</i>(u) {}
+
+    <i class=t>void</i> <i class=f>suara</i>() <i class=k>const</i> {
+        <i class=t>cout</i> &lt;&lt; nama &lt;&lt; <i class=s>": Meong!\n"</i>;
+    }
+
+    <i class=t>void</i> <i class=f>ulangTahun</i>() {
+        umur++;
+    }
+};
+
+<i class=t>int</i> <i class=f>main</i>() {
+    Kucing <i class=f>k</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+    <i class=t>cout</i> &lt;&lt; k.nama &lt;&lt; <i class=s>" umur "</i> &lt;&lt; k.umur &lt;&lt; <i class=s>" tahun\n"</i>;
+    k.<i class=f>suara</i>();
+    k.<i class=f>ulangTahun</i>();
+    <i class=t>cout</i> &lt;&lt; k.nama &lt;&lt; <i class=s>" umur "</i> &lt;&lt; k.umur &lt;&lt; <i class=s>" tahun\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;stdexcept&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>ubah</i>(<i class=k>const</i> <i class=t>string</i> &amp;teks) {
+    <i class=t>size_t</i> terbaca = <i class=n>0</i>;
+    <i class=t>int</i> angka = <i class=f>stoi</i>(teks, &amp;terbaca);
+    <i class=k>if</i> (terbaca != teks.<i class=f>size</i>()) <i class=k>throw</i> <i class=f>invalid_argument</i>(<i class=s>"\""</i> + teks + <i class=s>"\" bukan bilangan"</i>);
+    <i class=k>return</i> angka;
+}
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=k>for</i> (<i class=t>string</i> teks : {<i class=s>"12"</i>, <i class=s>"12a"</i>}) {
+        <i class=k>try</i> {
+            <i class=t>int</i> hasil = <i class=f>ubah</i>(teks) * <i class=n>10</i>;
+            <i class=t>cout</i> &lt;&lt; <i class=s>"Hasil: "</i> &lt;&lt; hasil &lt;&lt; <i class=s>"\n"</i>;
+        } <i class=k>catch</i> (<i class=k>const</i> exception &amp;e) {
+            <i class=t>cout</i> &lt;&lt; e.<i class=f>what</i>() &lt;&lt; <i class=s>"\n"</i>;
+        }
+    }
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Program tetap berjalan\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=d>#include &lt;algorithm&gt;</i>
+<i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;iterator&gt;</i>
+<i class=d>#include &lt;numeric&gt;</i>
+<i class=d>#include &lt;vector&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>void</i> <i class=f>tampil</i>(<i class=k>const</i> <i class=t>vector</i>&lt;<i class=t>int</i>&gt; &amp;d) {
+    <i class=k>for</i> (<i class=t>int</i> x : d) <i class=t>cout</i> &lt;&lt; <i class=s>" "</i> &lt;&lt; x;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"\n"</i>;
+}
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>vector</i>&lt;<i class=t>int</i>&gt; angka = {<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>}, besar, duaKali;
+
+    <i class=f>copy_if</i>(angka.<i class=f>begin</i>(), angka.<i class=f>end</i>(), <i class=f>back_inserter</i>(besar), [](<i class=t>int</i> x) { <i class=k>return</i> x &gt; <i class=n>5</i>; });
+    <i class=f>transform</i>(angka.<i class=f>begin</i>(), angka.<i class=f>end</i>(), <i class=f>back_inserter</i>(duaKali), [](<i class=t>int</i> x) { <i class=k>return</i> x * <i class=n>2</i>; });
+
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Lebih dari 5:"</i>;
+    <i class=f>tampil</i>(besar);
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Dikali dua:"</i>;
+    <i class=f>tampil</i>(duaKali);
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Jumlah: "</i> &lt;&lt; <i class=f>accumulate</i>(angka.<i class=f>begin</i>(), angka.<i class=f>end</i>(), <i class=n>0</i>) &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=d>#include &lt;iomanip&gt;</i>
+<i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=d>#include &lt;vector&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=k>struct</i> Barang {
+    <i class=t>string</i> nama;
+    <i class=t>int</i> jumlah;
+    <i class=t>int</i> harga;
+
+    <i class=t>int</i> <i class=f>subtotal</i>() <i class=k>const</i> { <i class=k>return</i> jumlah * harga; }
+};
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>vector</i>&lt;Barang&gt; keranjang = {{<i class=s>"Beras"</i>, <i class=n>2</i>, <i class=n>15000</i>}, {<i class=s>"Gula"</i>, <i class=n>1</i>, <i class=n>17500</i>}, {<i class=s>"Telur"</i>, <i class=n>10</i>, <i class=n>2500</i>}};
+    <i class=t>string</i> <i class=f>garis</i>(<i class=n>30</i>, <i class=s>'-'</i>);
+    <i class=t>int</i> total = <i class=n>0</i>;
+
+    <i class=t>cout</i> &lt;&lt; <i class=s>"WARUNG BU SARI\n"</i> &lt;&lt; garis &lt;&lt; <i class=s>"\n"</i>;
+    <i class=k>for</i> (<i class=k>const</i> Barang &amp;b : keranjang) {
+        <i class=t>cout</i> &lt;&lt; left &lt;&lt; <i class=f>setw</i>(<i class=n>10</i>) &lt;&lt; b.nama &lt;&lt; right &lt;&lt; <i class=f>setw</i>(<i class=n>2</i>) &lt;&lt; b.jumlah &lt;&lt; <i class=s>" x "</i>
+             &lt;&lt; <i class=f>setw</i>(<i class=n>5</i>) &lt;&lt; b.harga &lt;&lt; <i class=f>setw</i>(<i class=n>10</i>) &lt;&lt; b.<i class=f>subtotal</i>() &lt;&lt; <i class=s>"\n"</i>;
+        total += b.<i class=f>subtotal</i>();
+    }
+    <i class=t>cout</i> &lt;&lt; garis &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=t>int</i> diskon = total &gt;= <i class=n>50000</i> ? total / <i class=n>10</i> : <i class=n>0</i>;
+    <i class=t>cout</i> &lt;&lt; left &lt;&lt; <i class=f>setw</i>(<i class=n>20</i>) &lt;&lt; <i class=s>"Total"</i> &lt;&lt; right &lt;&lt; <i class=f>setw</i>(<i class=n>10</i>) &lt;&lt; total &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; left &lt;&lt; <i class=f>setw</i>(<i class=n>20</i>) &lt;&lt; <i class=s>"Diskon 10%"</i> &lt;&lt; right &lt;&lt; <i class=f>setw</i>(<i class=n>10</i>) &lt;&lt; diskon &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; left &lt;&lt; <i class=f>setw</i>(<i class=n>20</i>) &lt;&lt; <i class=s>"Bayar"</i> &lt;&lt; right &lt;&lt; <i class=f>setw</i>(<i class=n>10</i>) &lt;&lt; total - diskon &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/reference-dan-pointer-pintar/">Reference dan pointer pintar</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;memory&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=k>struct</i> Lampu {
+    <i class=t>string</i> ruang;
+    <i class=f>Lampu</i>(<i class=t>string</i> r) : <i class=f>ruang</i>(r) { <i class=t>cout</i> &lt;&lt; ruang &lt;&lt; <i class=s>" menyala\n"</i>; }
+    ~<i class=f>Lampu</i>() { <i class=t>cout</i> &lt;&lt; ruang &lt;&lt; <i class=s>" padam\n"</i>; }
+};
+
+<i class=t>void</i> <i class=f>gandakan</i>(<i class=t>int</i> &amp;x) {
+    x *= <i class=n>2</i>;
+}
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>int</i> uang = <i class=n>5000</i>;
+    <i class=f>gandakan</i>(uang);
+    <i class=t>cout</i> &lt;&lt; uang &lt;&lt; <i class=s>"\n"</i>;
+
+    {
+        <i class=k>auto</i> lampu = make_unique&lt;Lampu&gt;(<i class=s>"Dapur"</i>);
+        <i class=t>cout</i> &lt;&lt; <i class=s>"Memasak di "</i> &lt;&lt; lampu-&gt;ruang &lt;&lt; <i class=s>"\n"</i>;
+    }
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Selesai\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/template/">Template</a></h2><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=d>#include &lt;vector&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=k>template</i> &lt;<i class=k>typename</i> T&gt;
+T <i class=f>terbesar</i>(<i class=k>const</i> <i class=t>vector</i>&lt;T&gt; &amp;data) {
+    T hasil = data[<i class=n>0</i>];
+    <i class=k>for</i> (<i class=k>const</i> T &amp;x : data) {
+        <i class=k>if</i> (x &gt; hasil) hasil = x;
+    }
+    <i class=k>return</i> hasil;
+}
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>cout</i> &lt;&lt; <i class=f>terbesar</i>(<i class=t>vector</i>&lt;<i class=t>int</i>&gt;{<i class=n>4</i>, <i class=n>9</i>, <i class=n>2</i>}) &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=f>terbesar</i>(<i class=t>vector</i>&lt;<i class=t>double</i>&gt;{<i class=n>1.5</i>, <i class=n>0.5</i>}) &lt;&lt; <i class=s>"\n"</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=f>terbesar</i>(<i class=t>vector</i>&lt;<i class=t>string</i>&gt;{<i class=s>"apel"</i>, <i class=s>"mangga"</i>, <i class=s>"jeruk"</i>}) &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/cpp/mengurutkan-dan-mencari/">Mengurutkan dan mencari</a></h2><pre class="kdd"><code><i class=d>#include &lt;algorithm&gt;</i>
+<i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;set&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=d>#include &lt;vector&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=k>struct</i> Siswa {
+    <i class=t>string</i> nama;
+    <i class=t>int</i> nilai;
+};
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>vector</i>&lt;Siswa&gt; kelas = {{<i class=s>"Ani"</i>, <i class=n>80</i>}, {<i class=s>"Budi"</i>, <i class=n>95</i>}, {<i class=s>"Citra"</i>, <i class=n>88</i>}};
+    <i class=f>sort</i>(kelas.<i class=f>begin</i>(), kelas.<i class=f>end</i>(), [](<i class=k>const</i> Siswa &amp;a, <i class=k>const</i> Siswa &amp;b) { <i class=k>return</i> a.nilai &gt; b.nilai; });
+    <i class=k>for</i> (<i class=k>const</i> <i class=k>auto</i> &amp;s : kelas) <i class=t>cout</i> &lt;&lt; s.nama &lt;&lt; <i class=s>" "</i> &lt;&lt; s.nilai &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=t>vector</i>&lt;<i class=t>int</i>&gt; d = {<i class=n>5</i>, <i class=n>3</i>, <i class=n>9</i>, <i class=n>3</i>, <i class=n>1</i>};
+    <i class=f>sort</i>(d.<i class=f>begin</i>(), d.<i class=f>end</i>());
+    <i class=t>cout</i> &lt;&lt; (<i class=f>binary_search</i>(d.<i class=f>begin</i>(), d.<i class=f>end</i>(), <i class=n>9</i>) ? <i class=s>"9 ada"</i> : <i class=s>"9 tidak ada"</i>) &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=t>set</i>&lt;<i class=t>int</i>&gt; <i class=f>unik</i>(d.<i class=f>begin</i>(), d.<i class=f>end</i>());
+    <i class=k>for</i> (<i class=t>int</i> x : unik) <i class=t>cout</i> &lt;&lt; x &lt;&lt; <i class=s>" "</i>;
+    <i class=t>cout</i> &lt;&lt; <i class=s>"\n"</i>;
+}</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+nama: Bash
+singkat: Sh
+tahun: 1989
+oleh: Brian Fox, proyek GNU
+berkas: main.sh
+situs: https://www.gnu.org/software/bash/
+dok: https://www.gnu.org/software/bash/manual/
+sulit: 3
+tipe: Semua nilai adalah teks
+ringkas: Bahasa terminal Linux, untuk merangkai perintah jadi otomatis.
+pakai: Mengelola server|Mencadangkan berkas|Memasang aplikasi otomatis
+terkenal: Terbuka secara bawaan di terminal sebagian besar distro Linux.
+@@ tentang
+Setiap kali membuka terminal Linux, kamu sebenarnya sudah berbicara dengan Bash. Skrip Bash hanyalah deretan perintah terminal yang disimpan dalam berkas, ditambah variabel, percabangan, dan perulangan.
+
+Bash unggul untuk merangkai program lain: ambil hasil perintah ini, saring dengan yang itu, simpan ke berkas. Untuk hitungan rumit atau program besar, pakai bahasa lain.
+@@ pasang
+Di Linux dan macOS, Bash sudah tersedia. Buka aplikasi Terminal.
+Di Windows, pasang WSL dengan mengetik `wsl --install` di PowerShell, atau pakai Git Bash.
+Simpan sebagai `main.sh`, lalu jalankan dengan `bash main.sh`.
+@@ salah
+Spasi di sekitar =: `nama="Budi"` benar, `nama = "Budi"` dianggap menjalankan perintah bernama nama.
+Lupa kutip dua: Tulis `"$nama"`. Tanpa kutip, teks yang berisi spasi terpecah menjadi beberapa bagian.
+Kurang spasi di dalam [ ]: Harus ada spasi setelah `[` dan sebelum `]`.
+Membandingkan bilangan dengan >: Di dalam `[ ]` pakai `-gt`, `-lt`, dan `-eq`. Di dalam `(( ))` baru boleh `>`.
+@@ halo
+`echo` menampilkan tulisan lalu pindah baris. Komentar diawali `#`. Baris `#!/bin/bash` di paling atas memberi tahu sistem program apa yang harus menjalankan berkas ini.
+== contoh
+#!/bin/bash
+# Baris ini komentar, tidak dijalankan
+echo "Halo, dunia!"
+echo "Ini program Bash pertamaku."
+== jawab
+echo "Selamat datang!"
+echo "Aku belajar Bash."
+@@ variabel
+Mengisi variabel tidak boleh memakai spasi di sekitar tanda sama dengan. Membacanya memakai `$` di depan nama.
+
+Bash menganggap semua nilai sebagai teks. Di dalam kutip dua, `$nama` diganti dengan isinya. Di dalam kutip satu tidak.
+== contoh
+nama="Budi"
+umur=15
+tinggi=162.5
+pelajar=true
+
+echo "Nama: $nama"
+echo "Umur: $umur"
+echo "Tinggi: $tinggi"
+echo "Pelajar: $pelajar"
+== jawab
+barang="Buku tulis"
+harga=4500
+echo "$barang harganya $harga rupiah"
+@@ hitung
+Hitungan ditulis di dalam `$(( ))` dan hanya mengenal bilangan bulat. Untuk pecahan, serahkan ke program lain, misalnya `awk`.
+== contoh
+a=17
+b=5
+echo "$a + $b = $((a + b))"
+echo "$a - $b = $((a - b))"
+echo "$a x $b = $((a * b))"
+echo "$a : $b = $((a / b)) sisa $((a % b))"
+echo "Pecahan: $(awk "BEGIN { print $a / $b }")"
+== jawab
+menit=250
+echo "$((menit / 60)) jam $((menit % 60)) menit"
+@@ teks
+Mengolah teks dilakukan di dalam `${ }`. `${#nama}` adalah panjangnya, `${nama^^}` membuat huruf besar, dan `${nama:0:4}` mengambil 4 huruf mulai dari indeks 0.
+== contoh
+nama="Siti Aminah"
+echo "Halo, $nama!"
+echo "Panjang: ${#nama}"
+echo "${nama^^}"
+echo "${nama:0:4}"
+== jawab
+kata="Kalimantan"
+echo "${#kata}"
+depan="${kata:0:3}"
+echo "${depan^^}"
+@@ masukan
+`read nama` membaca satu baris ke variabel. Opsi `-r` mencegah garis miring terbalik diubah, dan `-p "Nama: "` menampilkan pertanyaan lebih dulu.
+== contoh
+read -r nama
+read -r lahir
+echo "Halo, $nama!"
+echo "Tahun 2027 umurmu $((2027 - lahir))."
+== jawab
+read -r nama
+read -r umur
+echo "$nama tahun depan berumur $((umur + 1)) tahun"
+@@ jika
+Untuk bilangan, tulis syaratnya di dalam `(( ))` supaya bisa memakai `>=` seperti biasa. Untuk teks dan berkas, pakai `[[ ]]`, misalnya `[[ $nama == "Ani" ]]` atau `[[ -f data.txt ]]` untuk memeriksa apakah berkasnya ada.
+
+Penutupnya `fi`, yaitu `if` dibaca terbalik.
+== contoh
+nilai=78
+
+if ((nilai >= 70)); then
+  echo "Lulus"
+else
+  echo "Belum lulus"
+fi
+
+if ((nilai >= 85)); then
+  echo "Predikat A"
+elif ((nilai >= 75)); then
+  echo "Predikat B"
+else
+  echo "Predikat C"
+fi
+== jawab
+read -r n
+if ((n % 2 == 0)); then
+  echo "Genap"
+else
+  echo "Ganjil"
+fi
+@@ pilihan
+`case` mencocokkan nilai dengan pola. Setiap pilihan ditutup dua titik koma `;;`, beberapa pola dipisah garis tegak, dan `*` menangkap sisanya. Seluruhnya ditutup `esac`.
+== contoh
+hari=3
+
+case $hari in
+  1) nama="Senin" ;;
+  2) nama="Selasa" ;;
+  3) nama="Rabu" ;;
+  *) nama="hari lain" ;;
+esac
+echo "Hari ke-$hari: $nama"
+
+case $hari in
+  6 | 7) echo "Libur" ;;
+  *) echo "Masuk sekolah" ;;
+esac
+== jawab
+read -r bulan
+case $bulan in
+  2) echo 28 ;;
+  4 | 6 | 9 | 11) echo 30 ;;
+  *) echo 31 ;;
+esac
+@@ ulang
+`for i in 1 2 3` mengunjungi daftar kata. `{1..5}` membuat deretannya untukmu, dan `{10..2..2}` menghitung mundur dengan langkah dua. Yang paling sering dipakai justru `for f in *.txt`, mengunjungi semua berkas teks di folder itu.
+== contoh
+for i in {1..5}; do
+  echo -n "$i "
+done
+echo
+
+for i in {10..2..2}; do
+  echo -n "$i "
+done
+echo
+
+bintang=""
+for i in {1..3}; do
+  bintang+="*"
+  echo "$bintang"
+done
+== jawab
+read -r n
+for i in {1..5}; do
+  echo "$n x $i = $((n * i))"
+done
+@@ selama
+`while` mengulang selama syaratnya benar. `while read -r baris` adalah pola penting untuk mengolah berkas baris demi baris.
+== contoh
+tabungan=10000
+minggu=0
+
+while ((tabungan < 25000)); do
+  ((tabungan += 5000))
+  ((minggu += 1))
+  echo "Minggu $minggu: $tabungan"
+done
+
+echo "Cukup setelah $minggu minggu"
+== jawab
+jumlah=0
+while read -r n && ((n != 0)); do
+  ((jumlah += n))
+done
+echo "$jumlah"
+@@ fungsi
+Fungsi Bash tidak mendaftar parameternya. Yang diterima ada di `$1`, `$2`, dan seterusnya, sedangkan `$#` berisi banyaknya.
+
+`return` hanya untuk kode berhasil atau gagal. Untuk mengembalikan nilai, tampilkan dengan `echo` lalu tangkap dengan `$( )`.
+== contoh
+sapa() {
+  echo "Halo, $1!"
+}
+
+luas() {
+  echo $(($1 * $2))
+}
+
+sapa "Andi"
+sapa "Dewi"
+echo "Luas: $(luas 6 4)"
+== jawab
+terbesar() {
+  if (($1 > $2)); then
+    echo "$1"
+  else
+    echo "$2"
+  fi
+}
+
+read -r x
+read -r y
+terbesar "$x" "$y"
+@@ daftar
+Array ditulis dengan kurung biasa dan dipisah spasi. `${#buah[@]}` menghitung isinya, `"${buah[@]}"` berarti semua isinya. Kutip dua di sekitarnya penting supaya isi yang mengandung spasi tidak terpecah.
+== contoh
+buah=(apel jeruk mangga)
+buah+=(langsat)
+
+echo "Banyak buah: ${#buah[@]}"
+echo "Buah pertama: ${buah[0]}"
+
+nomor=1
+for b in "${buah[@]}"; do
+  echo "$nomor. $b"
+  ((nomor += 1))
+done
+== jawab
+read -r n
+data=()
+for ((i = 0; i < n; i++)); do
+  read -r x
+  data+=("$x")
+done
+for ((i = n - 1; i >= 0; i--)); do
+  echo -n "${data[i]} "
+done
+echo
+@@ pasangan
+Pasangan kunci dan nilai harus dibuat dengan `declare -A`. `${!stok[@]}` memberi semua kuncinya, tetapi urutannya acak, jadi di contoh kuncinya diurutkan dulu dengan perintah `sort`.
+
+`${harga[$b]:-Tidak ada}` memberi cadangan kalau kuncinya kosong.
+== contoh
+declare -A stok=([beras]=10 [gula]=5)
+stok[beras]=12
+stok[kopi]=30
+
+echo "Stok gula: ${stok[gula]}"
+if [[ -v stok[telur] ]]; then
+  echo "Telur ada? ya"
+else
+  echo "Telur ada? tidak"
+fi
+
+for nama in $(printf "%s\n" "${!stok[@]}" | sort); do
+  echo "$nama: ${stok[$nama]}"
+done
+== jawab
+declare -A harga=([beras]=15000 [gula]=17500 [telur]=28000)
+read -r barang
+echo "${harga[$barang]:-Tidak ada}"
+@@ galat
+Setiap perintah selesai dengan sebuah kode. 0 berarti berhasil, selain itu gagal. Kode terakhir tersimpan di `$?`, dan `if perintah; then` langsung memeriksanya.
+
+`&&` menjalankan perintah berikutnya hanya kalau yang sebelumnya berhasil, `||` hanya kalau gagal.
+== contoh
+ubah() {
+  if [[ $1 =~ ^[0-9]+$ ]]; then
+    echo "Hasil: $(($1 * 10))"
+  else
+    echo "\"$1\" bukan bilangan"
+    return 1
+  fi
+}
+
+ubah "12"
+ubah "12a"
+echo "Program tetap berjalan"
+== jawab
+bagi() {
+  if (($2 == 0)); then
+    return 1
+  fi
+  echo $(($1 / $2))
+}
+
+read -r a
+read -r b
+bagi "$a" "$b" || echo "Tidak bisa dibagi nol"
+@@ proyek
+`printf` di Bash memakai pola yang sama dengan C. `%-10s` rata kiri selebar 10 dan `%5d` rata kanan selebar 5.
+
+Data belanjaan ditulis sebagai baris teks yang dipisah koma, lalu dipecah dengan `IFS=, read`. Begitulah berkas CSV sederhana biasanya dibaca di Bash.
+== contoh
+keranjang=("Beras,2,15000" "Gula,1,17500" "Telur,10,2500")
+garis="------------------------------"
+total=0
+
+echo "WARUNG BU SARI"
+echo "$garis"
+for baris in "${keranjang[@]}"; do
+  IFS=, read -r nama jumlah harga <<< "$baris"
+  subtotal=$((jumlah * harga))
+  ((total += subtotal))
+  printf "%-10s%2d x %5d%10d\n" "$nama" "$jumlah" "$harga" "$subtotal"
+done
+echo "$garis"
+
+diskon=0
+((total >= 50000)) && diskon=$((total / 10))
+printf "%-20s%10d\n" "Total" "$total"
+printf "%-20s%10d\n" "Diskon 10%" "$diskon"
+printf "%-20s%10d\n" "Bayar" "$((total - diskon))"
+== jawab
+read -r n
+total=0
+for ((i = 0; i < n; i++)); do
+  read -r nama
+  read -r harga
+  read -r jumlah
+  echo "$nama = $((harga * jumlah))"
+  ((total += harga * jumlah))
+done
+echo "Total = $total"
+if ((total >= 100000)); then
+  echo "Diskon = $((total / 10))"
+  echo "Bayar = $((total - total / 10))"
+fi
+@@ x-pipa | Pipa dan penyaring | Menyambung perintah
+Kekuatan terminal ada di tanda `|`. Hasil perintah di kiri langsung menjadi masukan perintah di kanan. `grep` menyaring baris, `sort` mengurutkan, `uniq -c` menghitung yang sama, dan `head` mengambil beberapa baris pertama.
+
+`>` menyimpan hasil ke berkas dengan menimpanya, `>>` menambahkan di belakang.
+== contoh
+log="10.0.0.5 masuk
+10.0.0.9 gagal
+10.0.0.5 gagal
+10.0.0.9 gagal
+10.0.0.9 gagal"
+
+echo "Banyak gagal: $(echo "$log" | grep -c gagal)"
+echo "Gagal per alamat:"
+echo "$log" | grep gagal | cut -d " " -f 1 | sort | uniq -c | sort -rn | awk '{ print $2, $1 }'
+== keluaran
+Banyak gagal: 4
+Gagal per alamat:
+10.0.0.9 3
+10.0.0.5 1
+== soal
+Setiap baris masukan berisi satu nama buah. Tampilkan buah yang paling sering muncul beserta banyaknya, misalnya `apel 3`.
+== petunjuk
+Rangkaiannya `sort | uniq -c | sort -rn | head -n 1`, lalu tukar kolomnya dengan `awk`.
+== jawab
+sort | uniq -c | sort -rn | head -n 1 | awk '{ print $2, $1 }'
+== uji
+>>
+apel
+jeruk
+apel
+mangga
+apel
+<<
+apel 3
+>>
+langsat
+<<
+langsat 1
+@@ x-berkas | Bekerja dengan berkas | Membuat, memeriksa, mengganti nama
+Skrip Bash paling sering dipakai untuk urusan berkas. `mktemp -d` membuat folder sementara yang aman dipakai untuk mencoba. `${f%.txt}` membuang akhiran nama berkas.
+
+Hati-hati dengan `rm`. Berkas yang dihapus dari terminal tidak masuk ke tempat sampah.
+== contoh
+folder=$(mktemp -d)
+cd "$folder" || exit 1
+
+echo "satu" > laporan1.txt
+echo "dua" > laporan2.txt
+
+for f in *.txt; do
+  mv "$f" "2027-${f%.txt}.md"
+done
+
+ls
+[[ -f laporan1.txt ]] && echo "Masih ada" || echo "Nama lama sudah tidak ada"
+cd / && rm -r "$folder"
+== keluaran
+2027-laporan1.md
+2027-laporan2.md
+Nama lama sudah tidak ada
+== soal
+Baca satu nama berkas seperti `foto.liburan.jpg`. Tampilkan nama tanpa akhirannya di baris pertama dan akhirannya di baris kedua.
+== petunjuk
+`${f%.*}` membuang bagian setelah titik terakhir, `${f##*.}` menyisakan bagian itu saja.
+== jawab
+read -r f
+echo "${f%.*}"
+echo "${f##*.}"
+== uji
+>>
+foto.liburan.jpg
+<<
+foto.liburan
+jpg
+>>
+surat.docx
+<<
+surat
+docx

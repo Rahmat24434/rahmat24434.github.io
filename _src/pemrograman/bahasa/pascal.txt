@@ -1,0 +1,803 @@
+nama: Pascal
+singkat: Pas
+tahun: 1970
+oleh: Niklaus Wirth
+berkas: main.pas
+situs: https://www.freepascal.org/
+dok: https://www.freepascal.org/docs.html
+sulit: 2
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Dirancang untuk mengajar, masih dipakai di sekolah dan olimpiade.
+pakai: Pelajaran algoritma|Olimpiade informatika|Aplikasi desktop dengan Lazarus dan Delphi
+terkenal: Total Commander, pengelola berkas yang sudah lama beredar, dibuat dengan Delphi.
+@@ tentang
+Pascal dibuat Niklaus Wirth untuk mengajarkan cara memprogram yang teratur. Kata-katanya lengkap: `begin`, `end`, `then`, `repeat until`. Karena itu programnya terbaca hampir seperti kalimat bahasa Inggris.
+
+Banyak orang Indonesia mengenal pemrograman pertama kali lewat Turbo Pascal di sekolah. Penerusnya, Free Pascal, gratis dan masih diperbarui. Untuk aplikasi bertampilan jendela ada Lazarus dan Delphi.
+@@ pasang
+Pasang Lazarus dari lazarus-ide.org. Di dalamnya sudah ada Free Pascal lengkap dengan editornya.
+Kalau hanya perlu kompilatornya, unduh dari freepascal.org.
+Simpan sebagai `main.pas`, kompilasi dengan `fpc main.pas`, lalu jalankan berkas `main`.
+@@ salah
+Memakai = untuk mengisi: Mengisi variabel memakai `:=`. Tanda `=` hanya untuk membandingkan.
+Titik koma sebelum else: Perintah tepat sebelum `else` tidak boleh diakhiri titik koma.
+Variabel ditulis di tengah: Semua variabel didaftar di bagian `var`, sebelum `begin`.
+Lupa titik di akhir: Program ditutup dengan `end.`, memakai titik.
+Nama program sama dengan variabel: `program Nilai;` lalu `var nilai: integer;` ditolak, karena Pascal menganggap keduanya nama yang sama.
+@@ halo
+Program diapit `begin` dan `end.` dengan titik di akhir. `writeln` menampilkan lalu pindah baris. Teks diapit kutip satu.
+
+Pascal tidak membedakan huruf besar dan kecil, jadi `WriteLn` dan `writeln` sama saja.
+== contoh
+program Halo;
+begin
+  // Baris ini komentar, tidak dijalankan
+  writeln('Halo, dunia!');
+  writeln('Ini program Pascal pertamaku.');
+end.
+== jawab
+program Sapa;
+begin
+  writeln('Selamat datang!');
+  writeln('Aku belajar Pascal.');
+end.
+@@ variabel
+Semua variabel didaftar dulu di bagian `var` beserta tipenya, baru diisi dengan `:=`. Tipe yang umum: `integer`, `real`, `boolean`, dan `string`.
+
+`tinggi:0:1` berarti tampilkan dengan satu angka di belakang koma. Tanpa itu, bilangan pecahan tampil dalam bentuk ilmiah seperti 1.625E+002.
+== contoh
+program Data;
+var
+  nama: string;
+  umur: integer;
+  tinggi: real;
+  pelajar: boolean;
+begin
+  nama := 'Budi';
+  umur := 15;
+  tinggi := 162.5;
+  pelajar := true;
+
+  writeln('Nama: ', nama);
+  writeln('Umur: ', umur);
+  writeln('Tinggi: ', tinggi:0:1);
+  writeln('Pelajar: ', pelajar);
+end.
+== jawab
+program Belanja;
+var
+  barang: string;
+  harga: integer;
+begin
+  barang := 'Buku tulis';
+  harga := 4500;
+  writeln(barang, ' harganya ', harga, ' rupiah');
+end.
+@@ hitung
+`/` selalu menghasilkan pecahan. Hasil bagi bulat ditulis dengan kata `div`, dan sisanya dengan `mod`.
+== contoh
+program Hitung;
+var
+  a, b: integer;
+begin
+  a := 17;
+  b := 5;
+  writeln(a, ' + ', b, ' = ', a + b);
+  writeln(a, ' - ', b, ' = ', a - b);
+  writeln(a, ' x ', b, ' = ', a * b);
+  writeln(a, ' : ', b, ' = ', a div b, ' sisa ', a mod b);
+  writeln('Pecahan: ', a / b:0:1);
+end.
+== jawab
+program Waktu;
+var
+  menit: integer;
+begin
+  menit := 250;
+  writeln(menit div 60, ' jam ', menit mod 60, ' menit');
+end.
+@@ teks
+Huruf dalam teks dihitung mulai dari 1. `copy(nama, 1, 4)` mengambil 4 huruf mulai dari huruf pertama. `length()` menghitung panjangnya.
+
+`upCase()` hanya untuk satu huruf. Untuk seluruh teks, pakai `UpperCase()` dari unit `SysUtils`.
+== contoh
+program Teks;
+uses SysUtils;
+var
+  nama: string;
+begin
+  nama := 'Siti Aminah';
+  writeln('Halo, ' + nama + '!');
+  writeln('Panjang: ', length(nama));
+  writeln(UpperCase(nama));
+  writeln(copy(nama, 1, 4));
+end.
+== jawab
+program OlahKata;
+uses SysUtils;
+var
+  kata: string;
+begin
+  kata := 'Kalimantan';
+  writeln(length(kata));
+  writeln(UpperCase(copy(kata, 1, 3)));
+end.
+@@ masukan
+`readln(nama)` membaca satu baris ke dalam variabel. Kalau variabelnya bertipe `integer`, teksnya langsung diubah menjadi bilangan.
+== contoh
+program Masukan;
+var
+  nama: string;
+  lahir: integer;
+begin
+  readln(nama);
+  readln(lahir);
+  writeln('Halo, ', nama, '!');
+  writeln('Tahun 2027 umurmu ', 2027 - lahir, '.');
+end.
+== jawab
+program TahunDepan;
+var
+  nama: string;
+  umur: integer;
+begin
+  readln(nama);
+  readln(umur);
+  writeln(nama, ' tahun depan berumur ', umur + 1, ' tahun');
+end.
+@@ jika
+Bentuknya `if syarat then ... else ...`. Perintah sebelum `else` tidak diakhiri titik koma, karena `if` dan `else` masih satu kalimat.
+
+Kalau isinya lebih dari satu perintah, apit dengan `begin` dan `end`. Tidak sama dengan ditulis `<>`.
+== contoh
+program CekNilai;
+var
+  nilai: integer;
+begin
+  nilai := 78;
+
+  if nilai >= 70 then
+    writeln('Lulus')
+  else
+    writeln('Belum lulus');
+
+  if nilai >= 85 then
+    writeln('Predikat A')
+  else if nilai >= 75 then
+    writeln('Predikat B')
+  else
+    writeln('Predikat C');
+end.
+== jawab
+program GenapGanjil;
+var
+  n: integer;
+begin
+  readln(n);
+  if n mod 2 = 0 then
+    writeln('Genap')
+  else
+    writeln('Ganjil');
+end.
+@@ pilihan
+`case nilai of` mencocokkan satu nilai dengan beberapa pilihan. Pilihan boleh dipisah koma atau berupa rentang seperti `1..5`. Bagian `else` menangkap sisanya, dan seluruhnya ditutup `end`.
+== contoh
+program NamaHari;
+var
+  hari: integer;
+  nama: string;
+begin
+  hari := 3;
+
+  case hari of
+    1: nama := 'Senin';
+    2: nama := 'Selasa';
+    3: nama := 'Rabu';
+  else
+    nama := 'hari lain';
+  end;
+  writeln('Hari ke-', hari, ': ', nama);
+
+  case hari of
+    6, 7: writeln('Libur');
+  else
+    writeln('Masuk sekolah');
+  end;
+end.
+== jawab
+program BanyakHari;
+var
+  bulan: integer;
+begin
+  readln(bulan);
+  case bulan of
+    2: writeln(28);
+    4, 6, 9, 11: writeln(30);
+  else
+    writeln(31);
+  end;
+end.
+@@ ulang
+`for i := 1 to 5 do` menghitung naik, `for i := 5 downto 1 do` menghitung turun. Langkahnya selalu satu. Untuk langkah dua, hitung dari penghitungnya, seperti `i * 2` di contoh.
+
+`write` tanpa `ln` tidak pindah baris.
+== contoh
+program Ulang;
+var
+  i, j: integer;
+begin
+  for i := 1 to 5 do
+    write(i, ' ');
+  writeln;
+
+  for i := 5 downto 1 do
+    write(i * 2, ' ');
+  writeln;
+
+  for i := 1 to 3 do
+  begin
+    for j := 1 to i do
+      write('*');
+    writeln;
+  end;
+end.
+== jawab
+program Perkalian;
+var
+  n, i: integer;
+begin
+  readln(n);
+  for i := 1 to 5 do
+    writeln(n, ' x ', i, ' = ', n * i);
+end.
+@@ selama
+`while syarat do` memeriksa di awal. `repeat ... until syarat` memeriksa di akhir dan berhenti kalau syaratnya sudah benar, kebalikan dari `while`.
+== contoh
+program Menabung;
+var
+  tabungan, minggu: integer;
+begin
+  tabungan := 10000;
+  minggu := 0;
+
+  while tabungan < 25000 do
+  begin
+    tabungan := tabungan + 5000;
+    minggu := minggu + 1;
+    writeln('Minggu ', minggu, ': ', tabungan);
+  end;
+
+  writeln('Cukup setelah ', minggu, ' minggu');
+end.
+== jawab
+program Jumlahkan;
+var
+  n, jumlah: integer;
+begin
+  jumlah := 0;
+  repeat
+    readln(n);
+    jumlah := jumlah + n;
+  until n = 0;
+  writeln(jumlah);
+end.
+@@ fungsi
+Pascal membedakan `function`, yang mengembalikan nilai, dan `procedure`, yang tidak. Hasil fungsi diisi ke nama fungsinya sendiri, atau ke `Result`.
+
+Semuanya ditulis di atas `begin` utama.
+== contoh
+program Fungsi;
+
+procedure sapa(nama: string);
+begin
+  writeln('Halo, ', nama, '!');
+end;
+
+function luas(panjang, lebar: integer): integer;
+begin
+  luas := panjang * lebar;
+end;
+
+begin
+  sapa('Andi');
+  sapa('Dewi');
+  writeln('Luas: ', luas(6, 4));
+end.
+== jawab
+program CariTerbesar;
+
+function terbesar(a, b: integer): integer;
+begin
+  if a > b then
+    terbesar := a
+  else
+    terbesar := b;
+end;
+
+var
+  x, y: integer;
+begin
+  readln(x);
+  readln(y);
+  writeln(terbesar(x, y));
+end.
+@@ daftar
+Array biasa ditulis dengan batasnya, `array[1..10] of string`. Batas bawahnya boleh berapa saja, biasanya 1.
+
+Array yang panjangnya bisa diatur ditulis tanpa batas, `array of string`. Panjangnya ditentukan dengan `SetLength()`, dan indeksnya mulai dari 0.
+== contoh
+program DaftarBuah;
+var
+  buah: array[1..10] of string;
+  n, i: integer;
+begin
+  buah[1] := 'apel';
+  buah[2] := 'jeruk';
+  buah[3] := 'mangga';
+  n := 3;
+
+  n := n + 1;
+  buah[n] := 'langsat';
+
+  writeln('Banyak buah: ', n);
+  writeln('Buah pertama: ', buah[1]);
+
+  for i := 1 to n do
+    writeln(i, '. ', buah[i]);
+end.
+== jawab
+program Terbalik;
+var
+  data: array[1..100] of integer;
+  n, i: integer;
+begin
+  readln(n);
+  for i := 1 to n do
+    readln(data[i]);
+  for i := n downto 1 do
+    write(data[i], ' ');
+  writeln;
+end.
+@@ pasangan
+Pascal standar tidak punya map bawaan. Cara yang dipakai di pelajaran sekolah adalah dua array sejajar: satu untuk kunci, satu untuk nilai, lalu dicari satu per satu.
+
+Free Pascal menyediakan `TStringList` dan pustaka `fgl` untuk kebutuhan yang lebih besar.
+== contoh
+program CatatStok;
+var
+  nama: array[1..10] of string;
+  jumlah: array[1..10] of integer;
+  n, i: integer;
+
+function cari(kunci: string): integer;
+var
+  j: integer;
+begin
+  cari := 0;
+  for j := 1 to n do
+    if nama[j] = kunci then
+      cari := j;
+end;
+
+begin
+  nama[1] := 'beras';
+  jumlah[1] := 10;
+  nama[2] := 'gula';
+  jumlah[2] := 5;
+  n := 2;
+
+  jumlah[cari('beras')] := 12;
+  n := n + 1;
+  nama[n] := 'kopi';
+  jumlah[n] := 30;
+
+  writeln('Stok gula: ', jumlah[cari('gula')]);
+  if cari('telur') > 0 then
+    writeln('Telur ada? ya')
+  else
+    writeln('Telur ada? tidak');
+
+  for i := 1 to n do
+    writeln(nama[i], ': ', jumlah[i]);
+end.
+== jawab
+program CariHarga;
+const
+  nama: array[1..3] of string = ('beras', 'gula', 'telur');
+  harga: array[1..3] of integer = (15000, 17500, 28000);
+var
+  barang: string;
+  i: integer;
+  ada: boolean;
+begin
+  readln(barang);
+  ada := false;
+  for i := 1 to 3 do
+    if nama[i] = barang then
+    begin
+      writeln(harga[i]);
+      ada := true;
+    end;
+  if not ada then
+    writeln('Tidak ada');
+end.
+@@ objek
+`record` menyatukan beberapa data menjadi satu tipe baru. Prosedur yang harus mengubah isinya menerima parameter dengan `var` di depannya. Tanpa `var`, yang diubah hanya salinannya.
+
+Free Pascal dan Delphi juga punya `class` untuk pemrograman berorientasi objek.
+== contoh
+program Peliharaan;
+type
+  TKucing = record
+    nama: string;
+    umur: integer;
+  end;
+
+procedure suara(k: TKucing);
+begin
+  writeln(k.nama, ': Meong!');
+end;
+
+procedure ulangTahun(var k: TKucing);
+begin
+  k.umur := k.umur + 1;
+end;
+
+var
+  k: TKucing;
+begin
+  k.nama := 'Belang';
+  k.umur := 2;
+  writeln(k.nama, ' umur ', k.umur, ' tahun');
+  suara(k);
+  ulangTahun(k);
+  writeln(k.nama, ' umur ', k.umur, ' tahun');
+end.
+== jawab
+program Kasir;
+type
+  TBarang = record
+    nama: string;
+    harga, jumlah: integer;
+  end;
+
+function total(b: TBarang): integer;
+begin
+  total := b.harga * b.jumlah;
+end;
+
+var
+  b: TBarang;
+begin
+  readln(b.nama);
+  readln(b.harga);
+  readln(b.jumlah);
+  writeln(b.nama, ': ', total(b));
+end.
+@@ galat
+`val(teks, angka, kode)` mencoba mengubah teks menjadi bilangan. Kalau berhasil, `kode` berisi 0. Kalau gagal, `kode` berisi nomor huruf yang bermasalah.
+
+Di Free Pascal dan Delphi ada juga `try ... except`, seperti di bahasa lain.
+== contoh
+program Aman;
+
+procedure ubah(teks: string);
+var
+  angka, kode: integer;
+begin
+  val(teks, angka, kode);
+  if kode = 0 then
+    writeln('Hasil: ', angka * 10)
+  else
+    writeln('"', teks, '" bukan bilangan');
+end;
+
+begin
+  ubah('12');
+  ubah('12a');
+  writeln('Program tetap berjalan');
+end.
+== jawab
+program Bagi;
+uses SysUtils;
+var
+  a, b: integer;
+begin
+  readln(a);
+  readln(b);
+  try
+    writeln(a div b);
+  except
+    on EDivByZero do
+      writeln('Tidak bisa dibagi nol');
+  end;
+end.
+@@ nilai
+Fungsi bisa diberikan ke fungsi lain asal tipenya didaftarkan dulu, misalnya `TCocok = function(x: integer): boolean`. Tanda `@` di depan nama fungsi berarti "fungsinya sendiri", bukan hasil pemanggilannya.
+== contoh
+program Saring;
+type
+  TCocok = function(x: integer): boolean;
+  TUbah = function(x: integer): integer;
+const
+  angka: array[1..5] of integer = (3, 8, 5, 12, 7);
+var
+  i, jumlah: integer;
+
+function lebihLima(x: integer): boolean;
+begin
+  lebihLima := x > 5;
+end;
+
+function semua(x: integer): boolean;
+begin
+  semua := x = x;
+end;
+
+function tetap(x: integer): integer;
+begin
+  tetap := x;
+end;
+
+function duaKali(x: integer): integer;
+begin
+  duaKali := x * 2;
+end;
+
+procedure tampil(judul: string; cocok: TCocok; ubah: TUbah);
+var
+  j: integer;
+begin
+  write(judul);
+  for j := 1 to 5 do
+    if cocok(angka[j]) then
+      write(' ', ubah(angka[j]));
+  writeln;
+end;
+
+begin
+  tampil('Lebih dari 5:', @lebihLima, @tetap);
+  tampil('Dikali dua:', @semua, @duaKali);
+  jumlah := 0;
+  for i := 1 to 5 do
+    jumlah := jumlah + angka[i];
+  writeln('Jumlah: ', jumlah);
+end.
+== jawab
+program Kuadrat;
+type
+  TUbah = function(x: integer): integer;
+var
+  n: integer;
+
+function kuadrat(x: integer): integer;
+begin
+  kuadrat := x * x;
+end;
+
+procedure olahGenap(batas: integer; ubah: TUbah);
+var
+  i: integer;
+begin
+  for i := 1 to batas do
+    if i mod 2 = 0 then
+      write(ubah(i), ' ');
+  writeln;
+end;
+
+begin
+  readln(n);
+  olahGenap(n, @kuadrat);
+end.
+@@ proyek
+Lebar kolom ditulis setelah titik dua: `harga:5` rata kanan selebar 5. Untuk rata kiri tidak ada bentuk singkatnya, jadi di contoh dibuat fungsi `rataKiri` yang menambah spasi di belakang.
+== contoh
+program Struk;
+type
+  TBarang = record
+    nama: string;
+    jumlah, harga: longint;
+  end;
+const
+  keranjang: array[1..3] of TBarang = (
+    (nama: 'Beras'; jumlah: 2; harga: 15000),
+    (nama: 'Gula'; jumlah: 1; harga: 17500),
+    (nama: 'Telur'; jumlah: 10; harga: 2500)
+  );
+  garis = '------------------------------';
+var
+  i: integer;
+  subtotal, total, diskon: longint;
+
+function rataKiri(teks: string; lebar: integer): string;
+begin
+  while length(teks) < lebar do
+    teks := teks + ' ';
+  rataKiri := teks;
+end;
+
+begin
+  total := 0;
+  writeln('WARUNG BU SARI');
+  writeln(garis);
+  for i := 1 to 3 do
+    with keranjang[i] do
+    begin
+      subtotal := jumlah * harga;
+      total := total + subtotal;
+      writeln(rataKiri(nama, 10), jumlah:2, ' x ', harga:5, subtotal:10);
+    end;
+  writeln(garis);
+
+  diskon := 0;
+  if total >= 50000 then
+    diskon := total div 10;
+  writeln(rataKiri('Total', 20), total:10);
+  writeln(rataKiri('Diskon 10%', 20), diskon:10);
+  writeln(rataKiri('Bayar', 20), total - diskon:10);
+end.
+== jawab
+program Belanja;
+var
+  n, i: integer;
+  nama: string;
+  harga, jumlah, total: longint;
+begin
+  readln(n);
+  total := 0;
+  for i := 1 to n do
+  begin
+    readln(nama);
+    readln(harga);
+    readln(jumlah);
+    writeln(nama, ' = ', harga * jumlah);
+    total := total + harga * jumlah;
+  end;
+  writeln('Total = ', total);
+  if total >= 100000 then
+  begin
+    writeln('Diskon = ', total div 10);
+    writeln('Bayar = ', total - total div 10);
+  end;
+end.
+@@ x-parameter | Parameter var | Prosedur yang mengubah variabel aslinya
+Secara bawaan, prosedur menerima salinan. Dengan `var` di depan parameter, prosedur bekerja langsung pada variabel milik pemanggil. Menukar isi dua variabel adalah contoh yang selalu muncul di pelajaran algoritma.
+== contoh
+program Tukar;
+var
+  x, y: integer;
+
+procedure tukar(var a, b: integer);
+var
+  sementara: integer;
+begin
+  sementara := a;
+  a := b;
+  b := sementara;
+end;
+
+procedure gagal(a: integer);
+begin
+  a := 100;
+end;
+
+begin
+  x := 3;
+  y := 7;
+  tukar(x, y);
+  writeln('x = ', x, ', y = ', y);
+  gagal(x);
+  writeln('x tetap ', x);
+end.
+== keluaran
+x = 7, y = 3
+x tetap 7
+== soal
+Buat prosedur `urutkan(var a, b: integer)` yang menukar isinya kalau `a` lebih besar daripada `b`. Baca dua bilangan, urutkan, lalu tampilkan dipisah spasi.
+== petunjuk
+Isinya sama dengan `tukar`, hanya dibungkus `if a > b then begin ... end`.
+== jawab
+program Urut;
+var
+  x, y: integer;
+
+procedure urutkan(var a, b: integer);
+var
+  t: integer;
+begin
+  if a > b then
+  begin
+    t := a;
+    a := b;
+    b := t;
+  end;
+end;
+
+begin
+  readln(x);
+  readln(y);
+  urutkan(x, y);
+  writeln(x, ' ', y);
+end.
+== uji
+>>
+9
+4
+<<
+4 9
+>>
+1
+2
+<<
+1 2
+@@ x-urut | Mengurutkan data | Bubble sort langkah demi langkah
+Mengurutkan adalah latihan klasik. Bubble sort membandingkan dua isi yang bersebelahan dan menukarnya kalau terbalik. Setelah satu kali jalan, nilai terbesar pasti sudah berada di ujung kanan.
+
+Cara ini mudah dipahami tetapi lambat untuk data besar. Untuk olimpiade, pelajari juga quicksort.
+== contoh
+program Gelembung;
+const
+  n = 5;
+var
+  d: array[1..n] of integer = (5, 2, 9, 1, 7);
+  i, j, k, t: integer;
+begin
+  for i := 1 to n - 1 do
+  begin
+    for j := 1 to n - i do
+      if d[j] > d[j + 1] then
+      begin
+        t := d[j];
+        d[j] := d[j + 1];
+        d[j + 1] := t;
+      end;
+    write('Putaran ', i, ':');
+    for k := 1 to n do
+      write(' ', d[k]);
+    writeln;
+  end;
+end.
+== keluaran
+Putaran 1: 2 5 1 7 9
+Putaran 2: 2 1 5 7 9
+Putaran 3: 1 2 5 7 9
+Putaran 4: 1 2 5 7 9
+== soal
+Baca `n`, lalu `n` bilangan. Tampilkan dari yang terbesar ke yang terkecil, dipisah spasi.
+== petunjuk
+Balik arah perbandingannya: tukar kalau `d[j] < d[j + 1]`.
+== jawab
+program Turun;
+var
+  d: array[1..100] of integer;
+  n, i, j, t: integer;
+begin
+  readln(n);
+  for i := 1 to n do
+    readln(d[i]);
+  for i := 1 to n - 1 do
+    for j := 1 to n - i do
+      if d[j] < d[j + 1] then
+      begin
+        t := d[j];
+        d[j] := d[j + 1];
+        d[j + 1] := t;
+      end;
+  for i := 1 to n do
+    write(d[i], ' ');
+  writeln;
+end.
+== uji
+>>
+4
+3
+10
+-2
+7
+<<
+10 7 3 -2
+>>
+1
+5
+<<
+5

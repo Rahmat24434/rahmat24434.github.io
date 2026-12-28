@@ -1,0 +1,362 @@
+nama: Nim
+singkat: Nim
+tahun: 2008
+oleh: Andreas Rumpf
+berkas: main.nim
+situs: https://nim-lang.org/
+dok: https://nim-lang.org/docs/tut1.html
+sulit: 2
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Ditulis seperti Python, hasilnya program cepat seperti C.
+pakai: Perkakas kecil|Game|Program yang harus cepat
+terkenal: Kodenya diterjemahkan dulu ke C, lalu dikompilasi.
+@@ tentang
+Nim mencoba mengambil yang terbaik dari dua dunia. Penulisannya bersih dan memakai jorokan seperti Python, tetapi kompilatornya mengubah kode itu menjadi C sehingga hasil akhirnya kecil dan cepat.
+
+Tipenya tetap diperiksa sebelum program berjalan. Komunitasnya tidak besar, tetapi untuk membuat perkakas yang ringan, Nim menyenangkan.
+@@ pasang
+Ikuti petunjuk di nim-lang.org/install.html.
+Ketik `nim --version` untuk memastikan.
+Simpan sebagai `main.nim`, lalu jalankan dengan `nim r main.nim`.
+@@ salah
+Menyambung dengan +: Teks disambung dengan `&`.
+Lupa result: Di dalam fungsi, variabel `result` sudah tersedia dan otomatis dikembalikan.
+Pembagian bulat: `/` menghasilkan pecahan, hasil bagi bulat ditulis `div`.
+Mengubah let: `let` hanya diisi sekali. Pakai `var` untuk yang berubah.
+@@ halo
+`echo` menampilkan lalu pindah baris, dan tanda kurungnya boleh dihilangkan. Komentar diawali `#`.
+== contoh
+# Baris ini komentar, tidak dijalankan
+echo "Halo, dunia!"
+echo "Ini program Nim pertamaku."
+== jawab
+echo "Selamat datang!"
+echo "Aku belajar Nim."
+@@ variabel
+`let` untuk nilai yang diisi sekali, `var` untuk yang berubah, `const` untuk nilai yang sudah pasti sejak kompilasi. `echo` menampilkan beberapa nilai yang dipisah koma tanpa spasi tambahan.
+== contoh
+let nama = "Budi"
+var umur = 15
+let tinggi: float = 162.5
+let pelajar = true
+
+echo "Nama: ", nama
+echo "Umur: ", umur
+echo "Tinggi: ", tinggi
+echo "Pelajar: ", pelajar
+== jawab
+let barang = "Buku tulis"
+let harga = 4500
+echo barang, " harganya ", harga, " rupiah"
+@@ hitung
+`/` selalu menghasilkan pecahan. Hasil bagi bulat ditulis `div`, sisanya `mod`. Huruf `&` di depan kutip, setelah mengimpor `strformat`, membuat `{ }` diganti dengan nilainya.
+== contoh
+import std/strformat
+
+let a = 17
+let b = 5
+echo &"{a} + {b} = {a + b}"
+echo &"{a} - {b} = {a - b}"
+echo &"{a} x {b} = {a * b}"
+echo &"{a} : {b} = {a div b} sisa {a mod b}"
+echo "Pecahan: ", a / b
+== jawab
+let menit = 250
+echo menit div 60, " jam ", menit mod 60, " menit"
+@@ teks
+`len` menghitung panjang, `toUpperAscii` dari `strutils` membuat huruf besar. `nama[0..3]` mengambil indeks 0 sampai 3, dan angka terakhirnya ikut.
+== contoh
+import std/strutils
+
+let nama = "Siti Aminah"
+echo "Halo, " & nama & "!"
+echo "Panjang: ", nama.len
+echo nama.toUpperAscii
+echo nama[0..3]
+== jawab
+import std/strutils
+
+let kata = "Kalimantan"
+echo kata.len
+echo kata[0..2].toUpperAscii
+@@ masukan
+`stdin.readLine` membaca satu baris, dan `parseInt` dari `strutils` mengubahnya menjadi bilangan.
+== contoh
+import std/strutils
+
+let nama = stdin.readLine
+let lahir = stdin.readLine.parseInt
+echo "Halo, ", nama, "!"
+echo "Tahun 2027 umurmu ", 2027 - lahir, "."
+== jawab
+import std/strutils
+
+let nama = stdin.readLine
+let umur = stdin.readLine.parseInt
+echo nama, " tahun depan berumur ", umur + 1, " tahun"
+@@ jika
+Bentuknya sama dengan Python: `if`, `elif`, `else`, diakhiri titik dua, isinya menjorok dua spasi.
+== contoh
+let nilai = 78
+
+if nilai >= 70:
+  echo "Lulus"
+else:
+  echo "Belum lulus"
+
+if nilai >= 85:
+  echo "Predikat A"
+elif nilai >= 75:
+  echo "Predikat B"
+else:
+  echo "Predikat C"
+== jawab
+import std/strutils
+
+let n = stdin.readLine.parseInt
+echo if n mod 2 == 0: "Genap" else: "Ganjil"
+@@ pilihan
+`case` memeriksa satu nilai dengan `of`. Beberapa nilai dipisah koma, dan rentang ditulis `1..5`. Semua kemungkinan harus tertangani, jadi `else` biasanya diperlukan.
+== contoh
+let hari = 3
+let nama = case hari
+  of 1: "Senin"
+  of 2: "Selasa"
+  of 3: "Rabu"
+  else: "hari lain"
+echo "Hari ke-", hari, ": ", nama
+
+case hari
+of 6, 7: echo "Libur"
+else: echo "Masuk sekolah"
+== jawab
+import std/strutils
+
+case stdin.readLine.parseInt
+of 2: echo 28
+of 4, 6, 9, 11: echo 30
+else: echo 31
+@@ ulang
+`1..5` menyertakan angka terakhir, `1..<5` tidak. `countdown(10, 1, 2)` menghitung mundur dengan langkah dua. `stdout.write` tidak pindah baris.
+== contoh
+import std/strutils
+
+for i in 1..5:
+  stdout.write i, " "
+echo ""
+
+for i in countdown(10, 1, 2):
+  stdout.write i, " "
+echo ""
+
+for i in 1..3:
+  echo "*".repeat(i)
+== jawab
+import std/strutils
+
+let n = stdin.readLine.parseInt
+for i in 1..5:
+  echo n, " x ", i, " = ", n * i
+@@ selama
+`while` memeriksa syarat di awal. `break` dan `continue` bekerja seperti biasa.
+== contoh
+var tabungan = 10000
+var minggu = 0
+
+while tabungan < 25000:
+  tabungan += 5000
+  minggu += 1
+  echo "Minggu ", minggu, ": ", tabungan
+
+echo "Cukup setelah ", minggu, " minggu"
+== jawab
+import std/strutils
+
+var jumlah = 0
+while true:
+  let n = stdin.readLine.parseInt
+  if n == 0: break
+  jumlah += n
+echo jumlah
+@@ fungsi
+Fungsi dibuat dengan `proc`. Tipe parameter dan hasilnya ditulis. Nilai terakhir otomatis menjadi hasilnya, atau isi variabel bawaan bernama `result`.
+== contoh
+proc sapa(nama: string) =
+  echo "Halo, ", nama, "!"
+
+proc luas(panjang, lebar: int): int =
+  panjang * lebar
+
+sapa("Andi")
+sapa "Dewi"
+echo "Luas: ", luas(6, 4)
+== jawab
+import std/strutils
+
+proc terbesar(a, b: int): int =
+  if a > b: a else: b
+
+let x = stdin.readLine.parseInt
+let y = stdin.readLine.parseInt
+echo terbesar(x, y)
+@@ daftar
+Daftar yang bisa bertambah bernama `seq`, ditulis dengan `@[ ]`. `add` menambah di belakang. `for i, b in buah` memberi indeks dan isinya.
+== contoh
+var buah = @["apel", "jeruk", "mangga"]
+buah.add "langsat"
+
+echo "Banyak buah: ", buah.len
+echo "Buah pertama: ", buah[0]
+
+for i, b in buah:
+  echo i + 1, ". ", b
+== jawab
+import std/[strutils, algorithm]
+
+let n = stdin.readLine.parseInt
+var data: seq[string]
+for _ in 1..n:
+  data.add stdin.readLine
+echo data.reversed.join(" ")
+@@ pasangan
+`toOrderedTable` membuat tabel yang mengingat urutan masuknya. `hasKey` memeriksa kuncinya, dan `getOrDefault` memberi cadangan.
+== contoh
+import std/tables
+
+var stok = {"beras": 10, "gula": 5}.toOrderedTable
+stok["beras"] = 12
+stok["kopi"] = 30
+
+echo "Stok gula: ", stok["gula"]
+echo "Telur ada? ", if stok.hasKey("telur"): "ya" else: "tidak"
+
+for nama, jumlah in stok:
+  echo nama, ": ", jumlah
+== jawab
+import std/tables
+
+let harga = {"beras": 15000, "gula": 17500, "telur": 28000}.toTable
+let barang = stdin.readLine
+if barang in harga:
+  echo harga[barang]
+else:
+  echo "Tidak ada"
+@@ objek
+`type ... = object` membuat tipe data baru. Fungsinya ditulis terpisah, tetapi bisa dipanggil dari belakang objeknya: `k.suara`. Parameter yang boleh diubah diberi tanda `var`.
+== contoh
+type Kucing = object
+  nama: string
+  umur: int
+
+proc suara(k: Kucing) =
+  echo k.nama, ": Meong!"
+
+proc ulangTahun(k: var Kucing) =
+  k.umur += 1
+
+var k = Kucing(nama: "Belang", umur: 2)
+echo k.nama, " umur ", k.umur, " tahun"
+k.suara
+k.ulangTahun
+echo k.nama, " umur ", k.umur, " tahun"
+== jawab
+import std/strutils
+
+type Barang = object
+  nama: string
+  harga, jumlah: int
+
+proc total(b: Barang): int = b.harga * b.jumlah
+
+let nama = stdin.readLine
+let harga = stdin.readLine.parseInt
+let jumlah = stdin.readLine.parseInt
+let b = Barang(nama: nama, harga: harga, jumlah: jumlah)
+echo b.nama, ": ", b.total
+@@ galat
+Bentuknya `try` dan `except`, sama dengan Python. `parseInt` melempar `ValueError` kalau teksnya bukan bilangan.
+== contoh
+import std/strutils
+
+proc ubah(teks: string) =
+  try:
+    echo "Hasil: ", teks.parseInt * 10
+  except ValueError:
+    echo "\"", teks, "\" bukan bilangan"
+
+ubah "12"
+ubah "12a"
+echo "Program tetap berjalan"
+== jawab
+import std/strutils
+
+proc bagi(a, b: int): int =
+  if b == 0:
+    raise newException(ValueError, "Tidak bisa dibagi nol")
+  a div b
+
+let a = stdin.readLine.parseInt
+let b = stdin.readLine.parseInt
+try:
+  echo bagi(a, b)
+except ValueError as e:
+  echo e.msg
+@@ nilai
+Modul `sequtils` punya `filterIt` dan `mapIt`. Kata `it` mewakili isi yang sedang diolah. Modul `sugar` menyediakan panah `x => x * 2` untuk fungsi tanpa nama.
+== contoh
+import std/[sequtils, strutils, math]
+
+let angka = @[3, 8, 5, 12, 7]
+
+echo "Lebih dari 5: ", angka.filterIt(it > 5).join(" ")
+echo "Dikali dua: ", angka.mapIt(it * 2).join(" ")
+echo "Jumlah: ", angka.sum
+== jawab
+import std/[sequtils, strutils]
+
+let n = stdin.readLine.parseInt
+echo toSeq(1..n).filterIt(it mod 2 == 0).mapIt(it * it).join(" ")
+@@ proyek
+Lebar kolom ditulis setelah titik dua di dalam `{ }`: `{nama:<10}` rata kiri selebar 10, `{harga:>5}` rata kanan selebar 5.
+== contoh
+import std/[strformat, strutils]
+
+type Barang = object
+  nama: string
+  jumlah, harga: int
+
+let keranjang = [
+  Barang(nama: "Beras", jumlah: 2, harga: 15000),
+  Barang(nama: "Gula", jumlah: 1, harga: 17500),
+  Barang(nama: "Telur", jumlah: 10, harga: 2500),
+]
+let garis = "-".repeat(30)
+var total = 0
+
+echo "WARUNG BU SARI"
+echo garis
+for b in keranjang:
+  let subtotal = b.jumlah * b.harga
+  total += subtotal
+  echo &"{b.nama:<10}{b.jumlah:>2} x {b.harga:>5}{subtotal:>10}"
+echo garis
+
+let diskon = if total >= 50000: total div 10 else: 0
+for (judul, nilai) in [("Total", total), ("Diskon 10%", diskon), ("Bayar", total - diskon)]:
+  echo &"{judul:<20}{nilai:>10}"
+== jawab
+import std/strutils
+
+proc angka(): int = stdin.readLine.parseInt
+
+var total = 0
+for _ in 1..angka():
+  let nama = stdin.readLine
+  let harga = angka()
+  let jumlah = angka()
+  total += harga * jumlah
+  echo nama, " = ", harga * jumlah
+echo "Total = ", total
+if total >= 100000:
+  echo "Diskon = ", total div 10
+  echo "Bayar = ", total - total div 10

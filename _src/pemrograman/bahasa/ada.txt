@@ -1,0 +1,652 @@
+nama: Ada
+singkat: Ada
+tahun: 1980
+oleh: Jean Ichbiah, atas permintaan Departemen Pertahanan Amerika Serikat
+berkas: example.adb
+situs: https://ada-lang.io/
+dok: https://learn.adacore.com/
+sulit: 4
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Ketat dan teliti, dipercaya untuk pesawat dan kereta.
+pakai: Penerbangan|Kereta|Satelit|Sistem yang tidak boleh gagal
+terkenal: Dipakai di perangkat lunak penerbangan, kereta, dan antariksa.
+@@ tentang
+Ada dinamai dari Ada Lovelace, yang sering disebut programer pertama di dunia. Bahasa ini dirancang untuk sistem yang tidak boleh salah, jadi kompilatornya memeriksa sebanyak mungkin sebelum programnya berjalan.
+
+Kodenya panjang karena semuanya harus jelas. Sebagai imbalannya, banyak kesalahan yang di bahasa lain baru ketahuan saat program berhenti, di sini sudah ditolak sejak awal.
+@@ pasang
+Di Ubuntu, jalankan `sudo apt install gnat`. Untuk sistem lain, lihat ada-lang.io.
+Ketik `gnatmake --version` untuk memastikan.
+Nama berkas harus sama dengan nama prosedurnya. Prosedur `Example` disimpan di `example.adb`, lalu kompilasi dengan `gnatmake example.adb`.
+@@ salah
+Memakai = untuk mengisi: Mengisi memakai `:=`, membandingkan memakai `=`.
+Mencampur tipe: `Integer` dan `Float` tidak bisa dihitung bersama tanpa diubah dulu.
+Spasi di depan bilangan: `Integer'Image (5)` menghasilkan `" 5"` dengan spasi di depan.
+Nama berkas: Harus sama dengan nama prosedur utamanya, semuanya huruf kecil.
+@@ halo
+`with` dan `use` di atas meminjam paket untuk menampilkan teks. Programnya sebuah `procedure`, isinya di antara `begin` dan `end`. Komentar diawali `--`.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+begin
+   -- Baris ini komentar, tidak dijalankan
+   Put_Line ("Halo, dunia!");
+   Put_Line ("Ini program Ada pertamaku.");
+end Example;
+== jawab
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+begin
+   Put_Line ("Selamat datang!");
+   Put_Line ("Aku belajar Ada.");
+end Example;
+@@ variabel
+Variabel didaftar sebelum `begin`: `Umur : Integer := 15;`. Teks disambung dengan `&`, dan nilai lain diubah dulu menjadi teks dengan `'Image`.
+
+`'Image` menyisakan tempat untuk tanda minus, jadi bilangan positif diawali satu spasi. Karena itu di contoh tidak ada spasi setelah titik dua.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   Nama    : constant String := "Budi";
+   Umur    : constant Integer := 15;
+   type Senti is delta 0.1 digits 5;
+   Tinggi  : constant Senti := 162.5;
+   Pelajar : constant Boolean := True;
+begin
+   Put_Line ("Nama: " & Nama);
+   Put_Line ("Umur:" & Umur'Image);
+   Put_Line ("Tinggi:" & Tinggi'Image);
+   Put_Line ("Pelajar: " & Pelajar'Image);
+end Example;
+== jawab
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   Barang : constant String := "Buku tulis";
+   Harga  : constant Integer := 4500;
+begin
+   Put_Line (Barang & " harganya" & Harga'Image & " rupiah");
+end Example;
+@@ hitung
+Membagi dua `Integer` menghasilkan `Integer`. Sisanya ditulis `mod`. Untuk pecahan, ubah kedua bilangannya menjadi `Float`.
+
+Paket `Ada.Float_Text_IO` menampilkan pecahan dengan jumlah angka yang ditentukan: `Fore` di depan koma, `Aft` di belakangnya.
+== contoh
+with Ada.Text_IO;       use Ada.Text_IO;
+with Ada.Float_Text_IO; use Ada.Float_Text_IO;
+
+procedure Example is
+   A : constant Integer := 17;
+   B : constant Integer := 5;
+begin
+   Put_Line ("17 + 5 =" & Integer'Image (A + B));
+   Put_Line ("17 - 5 =" & Integer'Image (A - B));
+   Put_Line ("17 x 5 =" & Integer'Image (A * B));
+   Put_Line ("17 : 5 =" & Integer'Image (A / B) & " sisa" & Integer'Image (A mod B));
+   Put ("Pecahan: ");
+   Put (Float (A) / Float (B), Fore => 1, Aft => 1, Exp => 0);
+   New_Line;
+end Example;
+== jawab
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+   Menit : constant Integer := 250;
+begin
+   Put (Menit / 60, Width => 1);
+   Put (" jam ");
+   Put (Menit mod 60, Width => 1);
+   Put_Line (" menit");
+end Example;
+@@ teks
+Teks di Ada panjangnya tetap dan indeksnya mulai dari 1. `Nama'Length` adalah panjangnya, `Nama (1 .. 4)` potongannya. `To_Upper` ada di paket `Ada.Characters.Handling`.
+== contoh
+with Ada.Text_IO;             use Ada.Text_IO;
+with Ada.Characters.Handling; use Ada.Characters.Handling;
+
+procedure Example is
+   Nama : constant String := "Siti Aminah";
+begin
+   Put_Line ("Halo, " & Nama & "!");
+   Put_Line ("Panjang:" & Integer'Image (Nama'Length));
+   Put_Line (To_Upper (Nama));
+   Put_Line (Nama (1 .. 4));
+end Example;
+== jawab
+with Ada.Text_IO;             use Ada.Text_IO;
+with Ada.Integer_Text_IO;     use Ada.Integer_Text_IO;
+with Ada.Characters.Handling; use Ada.Characters.Handling;
+
+procedure Example is
+   Kata : constant String := "Kalimantan";
+begin
+   Put (Kata'Length, Width => 1);
+   New_Line;
+   Put_Line (To_Upper (Kata (1 .. 3)));
+end Example;
+@@ masukan
+`Get_Line` membaca satu baris teks. `Integer'Value` mengubah teks menjadi bilangan, kebalikan dari `'Image`.
+== contoh
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+   Nama  : constant String := Get_Line;
+   Lahir : constant Integer := Integer'Value (Get_Line);
+begin
+   Put_Line ("Halo, " & Nama & "!");
+   Put ("Tahun 2027 umurmu ");
+   Put (2027 - Lahir, Width => 1);
+   Put_Line (".");
+end Example;
+== jawab
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   Nama : constant String := Get_Line;
+   Umur : constant Integer := Integer'Value (Get_Line);
+begin
+   Put_Line (Nama & " tahun depan berumur" & Integer'Image (Umur + 1) & " tahun");
+end Example;
+@@ jika
+Bentuknya `if ... then`, `elsif`, `else`, dan `end if;`. "Dan" ditulis `and then`, "atau" ditulis `or else`. Tidak sama dengan ditulis `/=`.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   Nilai : constant Integer := 78;
+begin
+   if Nilai >= 70 then
+      Put_Line ("Lulus");
+   else
+      Put_Line ("Belum lulus");
+   end if;
+
+   if Nilai >= 85 then
+      Put_Line ("Predikat A");
+   elsif Nilai >= 75 then
+      Put_Line ("Predikat B");
+   else
+      Put_Line ("Predikat C");
+   end if;
+end Example;
+== jawab
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   N : constant Integer := Integer'Value (Get_Line);
+begin
+   if N mod 2 = 0 then
+      Put_Line ("Genap");
+   else
+      Put_Line ("Ganjil");
+   end if;
+end Example;
+@@ pilihan
+`case` harus mencakup semua kemungkinan nilai, dan kompilator memeriksanya. Pilihan digabung dengan `|` atau berupa rentang `1 .. 5`. `when others` menangkap sisanya.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   Hari : constant Integer := 3;
+begin
+   Put ("Hari ke-3: ");
+   case Hari is
+      when 1      => Put_Line ("Senin");
+      when 2      => Put_Line ("Selasa");
+      when 3      => Put_Line ("Rabu");
+      when others => Put_Line ("hari lain");
+   end case;
+
+   case Hari is
+      when 6 | 7  => Put_Line ("Libur");
+      when others => Put_Line ("Masuk sekolah");
+   end case;
+end Example;
+== jawab
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   Bulan : constant Integer := Integer'Value (Get_Line);
+begin
+   case Bulan is
+      when 2              => Put_Line ("28");
+      when 4 | 6 | 9 | 11 => Put_Line ("30");
+      when others         => Put_Line ("31");
+   end case;
+end Example;
+@@ ulang
+`for I in 1 .. 5 loop` berjalan dari 1 sampai 5, dan `reverse` membaliknya. Langkahnya selalu satu, jadi untuk langkah dua hitung sendiri dari `I`.
+== contoh
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+begin
+   for I in 1 .. 5 loop
+      Put (I, Width => 1);
+      Put (" ");
+   end loop;
+   New_Line;
+
+   for I in reverse 1 .. 5 loop
+      Put (I * 2, Width => 1);
+      Put (" ");
+   end loop;
+   New_Line;
+
+   for I in 1 .. 3 loop
+      for J in 1 .. I loop
+         Put ("*");
+      end loop;
+      New_Line;
+   end loop;
+end Example;
+== jawab
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+   N : constant Integer := Integer'Value (Get_Line);
+begin
+   for I in 1 .. 5 loop
+      Put (N, Width => 1);
+      Put_Line (" x" & I'Image & " =" & Integer'Image (N * I));
+   end loop;
+end Example;
+@@ selama
+`while syarat loop ... end loop;` memeriksa di awal. `loop` tanpa syarat berputar terus sampai `exit when syarat;`, yang boleh ditaruh di mana saja di dalamnya.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   Tabungan : Integer := 10_000;
+   Minggu   : Integer := 0;
+begin
+   while Tabungan < 25_000 loop
+      Tabungan := Tabungan + 5_000;
+      Minggu := Minggu + 1;
+      Put_Line ("Minggu" & Minggu'Image & ":" & Tabungan'Image);
+   end loop;
+   Put_Line ("Cukup setelah" & Minggu'Image & " minggu");
+end Example;
+== jawab
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+   N      : Integer;
+   Jumlah : Integer := 0;
+begin
+   loop
+      Get (N);
+      exit when N = 0;
+      Jumlah := Jumlah + N;
+   end loop;
+   Put (Jumlah, Width => 1);
+   New_Line;
+end Example;
+@@ fungsi
+`function` mengembalikan nilai dengan `return`, `procedure` tidak. Keduanya ditulis di bagian deklarasi, sebelum `begin`. Fungsi yang isinya satu hitungan bisa diringkas: `function Luas (P, L : Integer) return Integer is (P * L);`.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+
+   procedure Sapa (Nama : String) is
+   begin
+      Put_Line ("Halo, " & Nama & "!");
+   end Sapa;
+
+   function Luas (Panjang, Lebar : Integer) return Integer is
+   begin
+      return Panjang * Lebar;
+   end Luas;
+
+begin
+   Sapa ("Andi");
+   Sapa ("Dewi");
+   Put_Line ("Luas:" & Integer'Image (Luas (6, 4)));
+end Example;
+== jawab
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+
+   function Terbesar (A, B : Integer) return Integer is
+   begin
+      if A > B then
+         return A;
+      end if;
+      return B;
+   end Terbesar;
+
+   X, Y : Integer;
+begin
+   Get (X);
+   Get (Y);
+   Put (Terbesar (X, Y), Width => 1);
+   New_Line;
+end Example;
+@@ daftar
+Array panjangnya tetap. Untuk daftar yang bisa bertambah, pakai `Vectors`. Karena teks di Ada berbeda-beda panjangnya, yang dipakai adalah `Indefinite_Vectors`.
+
+Paket umum seperti ini harus "dicetak" dulu untuk tipe tertentu dengan `is new`.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+with Ada.Containers.Indefinite_Vectors;
+
+procedure Example is
+   package Daftar is new Ada.Containers.Indefinite_Vectors (Positive, String);
+   Buah : Daftar.Vector;
+begin
+   Buah.Append ("apel");
+   Buah.Append ("jeruk");
+   Buah.Append ("mangga");
+   Buah.Append ("langsat");
+
+   Put_Line ("Banyak buah:" & Buah.Length'Image);
+   Put_Line ("Buah pertama: " & Buah (1));
+
+   for I in 1 .. Integer (Buah.Length) loop
+      declare
+         Nomor : constant String := I'Image;
+      begin
+         Put_Line (Nomor (2 .. Nomor'Last) & ". " & Buah (I));
+      end;
+   end loop;
+end Example;
+== jawab
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+   N : Integer;
+begin
+   Get (N);
+   declare
+      Data : array (1 .. N) of Integer;
+   begin
+      for X of Data loop
+         Get (X);
+      end loop;
+      for I in reverse Data'Range loop
+         Put (Data (I), Width => 1);
+         Put (" ");
+      end loop;
+      New_Line;
+   end;
+end Example;
+@@ pasangan
+Map yang selalu terurut ada di `Indefinite_Ordered_Maps`. `Include` menambah atau mengganti, `Contains` memeriksa. Perulangan `for C in Peta.Iterate` memberi penunjuk ke setiap pasangan.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+with Ada.Containers.Indefinite_Ordered_Maps;
+
+procedure Example is
+   package Peta is new Ada.Containers.Indefinite_Ordered_Maps (String, Integer);
+   Stok : Peta.Map;
+begin
+   Stok.Include ("beras", 10);
+   Stok.Include ("gula", 5);
+   Stok.Include ("beras", 12);
+   Stok.Include ("kopi", 30);
+
+   Put_Line ("Stok gula:" & Integer'Image (Stok ("gula")));
+   Put_Line ("Telur ada? " & (if Stok.Contains ("telur") then "ya" else "tidak"));
+
+   for C in Stok.Iterate loop
+      Put_Line (Peta.Key (C) & ":" & Integer'Image (Peta.Element (C)));
+   end loop;
+end Example;
+== jawab
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+with Ada.Containers.Indefinite_Ordered_Maps;
+
+procedure Example is
+   package Peta is new Ada.Containers.Indefinite_Ordered_Maps (String, Integer);
+   Harga : Peta.Map;
+begin
+   Harga.Include ("beras", 15_000);
+   Harga.Include ("gula", 17_500);
+   Harga.Include ("telur", 28_000);
+   declare
+      Barang : constant String := Get_Line;
+   begin
+      if Harga.Contains (Barang) then
+         Put (Harga (Barang), Width => 1);
+         New_Line;
+      else
+         Put_Line ("Tidak ada");
+      end if;
+   end;
+end Example;
+@@ objek
+`record` menyatukan data. Parameter bertanda `in out` boleh diubah oleh prosedurnya, sedangkan `in` hanya boleh dibaca. Untuk pewarisan, Ada punya `tagged record`.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   type Kucing is record
+      Nama : String (1 .. 6);
+      Umur : Natural;
+   end record;
+
+   procedure Keterangan (K : in Kucing) is
+   begin
+      Put_Line (K.Nama & " umur" & K.Umur'Image & " tahun");
+   end Keterangan;
+
+   procedure Suara (K : in Kucing) is
+   begin
+      Put_Line (K.Nama & ": Meong!");
+   end Suara;
+
+   procedure Ulang_Tahun (K : in out Kucing) is
+   begin
+      K.Umur := K.Umur + 1;
+   end Ulang_Tahun;
+
+   K : Kucing := (Nama => "Belang", Umur => 2);
+begin
+   Keterangan (K);
+   Suara (K);
+   Ulang_Tahun (K);
+   Keterangan (K);
+end Example;
+== jawab
+with Ada.Text_IO;           use Ada.Text_IO;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+
+procedure Example is
+   type Barang is record
+      Nama   : Unbounded_String;
+      Harga  : Natural;
+      Jumlah : Natural;
+   end record;
+
+   function Total (B : Barang) return Natural is (B.Harga * B.Jumlah);
+
+   B : Barang;
+begin
+   B.Nama := To_Unbounded_String (Get_Line);
+   B.Harga := Natural'Value (Get_Line);
+   B.Jumlah := Natural'Value (Get_Line);
+   Put_Line (To_String (B.Nama) & ":" & Natural'Image (Total (B)));
+end Example;
+@@ galat
+Kesalahan disebut exception dan ditangani di bagian `exception`, tepat sebelum `end`. `Integer'Value ("12a")` dan pembagian dengan nol sama-sama menimbulkan `Constraint_Error`.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+
+   procedure Ubah (Teks : String) is
+      Angka : Integer;
+   begin
+      Angka := Integer'Value (Teks);
+      Put_Line ("Hasil:" & Integer'Image (Angka * 10));
+   exception
+      when Constraint_Error =>
+         Put_Line ("""" & Teks & """ bukan bilangan");
+   end Ubah;
+
+begin
+   Ubah ("12");
+   Ubah ("12a");
+   Put_Line ("Program tetap berjalan");
+end Example;
+== jawab
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+   A, B : Integer;
+begin
+   Get (A);
+   Get (B);
+   Put (A / B, Width => 1);
+   New_Line;
+exception
+   when Constraint_Error =>
+      Put_Line ("Tidak bisa dibagi nol");
+end Example;
+@@ proyek
+`Put` untuk bilangan menerima `Width`, lebar kolomnya, dan selalu rata kanan. Nama barang disimpan dalam `String (1 .. 10)` yang diisi spasi, sehingga otomatis rata kiri.
+== contoh
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+
+procedure Example is
+   type Barang is record
+      Nama   : String (1 .. 10);
+      Jumlah : Natural;
+      Harga  : Natural;
+   end record;
+
+   Keranjang : constant array (1 .. 3) of Barang :=
+     (("Beras     ", 2, 15_000), ("Gula      ", 1, 17_500), ("Telur     ", 10, 2_500));
+   Garis  : constant String (1 .. 30) := (others => '-');
+   Total  : Natural := 0;
+   Diskon : Natural := 0;
+
+   procedure Kolom (Judul : String; Nilai : Natural) is
+      Kiri : String (1 .. 20) := (others => ' ');
+   begin
+      Kiri (1 .. Judul'Length) := Judul;
+      Put (Kiri);
+      Put (Nilai, Width => 10);
+      New_Line;
+   end Kolom;
+
+begin
+   Put_Line ("WARUNG BU SARI");
+   Put_Line (Garis);
+   for B of Keranjang loop
+      Put (B.Nama);
+      Put (B.Jumlah, Width => 2);
+      Put (" x ");
+      Put (B.Harga, Width => 5);
+      Put (B.Jumlah * B.Harga, Width => 10);
+      New_Line;
+      Total := Total + B.Jumlah * B.Harga;
+   end loop;
+   Put_Line (Garis);
+
+   if Total >= 50_000 then
+      Diskon := Total / 10;
+   end if;
+   Kolom ("Total", Total);
+   Kolom ("Diskon 10%", Diskon);
+   Kolom ("Bayar", Total - Diskon);
+end Example;
+== jawab
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   N     : constant Natural := Natural'Value (Get_Line);
+   Total : Natural := 0;
+begin
+   for I in 1 .. N loop
+      declare
+         Nama   : constant String := Get_Line;
+         Harga  : constant Natural := Natural'Value (Get_Line);
+         Jumlah : constant Natural := Natural'Value (Get_Line);
+      begin
+         Put_Line (Nama & " =" & Natural'Image (Harga * Jumlah));
+         Total := Total + Harga * Jumlah;
+      end;
+   end loop;
+   Put_Line ("Total =" & Total'Image);
+   if Total >= 100_000 then
+      Put_Line ("Diskon =" & Natural'Image (Total / 10));
+      Put_Line ("Bayar =" & Natural'Image (Total - Total / 10));
+   end if;
+end Example;
+@@ x-rentang | Tipe dengan batas | Kesalahan yang dicegah oleh tipe
+Di Ada kamu bisa membuat tipe dengan batas sendiri, misalnya umur antara 0 dan 150. Nilai di luar batas langsung menimbulkan `Constraint_Error`, jadi data yang mustahil tidak sempat menyebar ke seluruh program.
+== contoh
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   subtype Persen is Integer range 0 .. 100;
+   type Lampu is (Merah, Kuning, Hijau);
+
+   procedure Isi (Nilai : Integer) is
+      P : Persen;
+   begin
+      P := Nilai;
+      Put_Line ("Terisi" & P'Image & " persen");
+   exception
+      when Constraint_Error =>
+         Put_Line ("Di luar batas:" & Nilai'Image);
+   end Isi;
+begin
+   Isi (80);
+   Isi (120);
+   for L in Lampu loop
+      Put_Line (L'Image);
+   end loop;
+end Example;
+== keluaran
+Terisi 80 persen
+Di luar batas: 120
+MERAH
+KUNING
+HIJAU
+== soal
+Buat tipe `Nilai_Ujian` dengan batas 0 sampai 100. Baca satu bilangan. Tampilkan `Sah` kalau masuk batas, atau `Tidak sah` kalau tidak.
+== petunjuk
+`if N in Nilai_Ujian then` memeriksa tanpa menimbulkan kesalahan.
+== jawab
+with Ada.Text_IO; use Ada.Text_IO;
+
+procedure Example is
+   subtype Nilai_Ujian is Integer range 0 .. 100;
+   N : constant Integer := Integer'Value (Get_Line);
+begin
+   if N in Nilai_Ujian then
+      Put_Line ("Sah");
+   else
+      Put_Line ("Tidak sah");
+   end if;
+end Example;
+== uji
+>>
+85
+<<
+Sah
+>>
+101
+<<
+Tidak sah
+>>
+-3
+<<
+Tidak sah

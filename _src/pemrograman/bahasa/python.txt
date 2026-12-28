@@ -1,0 +1,506 @@
+nama: Python
+singkat: Py
+tahun: 1991
+oleh: Guido van Rossum
+berkas: main.py
+situs: https://www.python.org/
+dok: https://docs.python.org/3/tutorial/
+sulit: 1
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Mudah dibaca, cocok untuk bahasa pertama, data, dan kecerdasan buatan.
+pakai: Analisis data|Kecerdasan buatan|Server web|Otomatisasi pekerjaan kantor
+terkenal: Bagian belakang Instagram dibangun dengan Django, kerangka web dari dunia Python.
+@@ tentang
+Python dirancang supaya kodenya enak dibaca manusia. Tidak ada kurung kurawal dan titik koma di mana-mana. Kelompok perintah ditandai dengan jorokan empat spasi, jadi bentuk kodenya sudah rapi dari awal.
+
+Kekuatan terbesarnya ada di pustaka. Untuk hampir semua urusan, dari membaca Excel sampai melatih model AI, sudah ada pustaka siap pakai. Kelemahannya kecepatan: untuk hitungan yang berat, Python biasanya meminjam tenaga pustaka yang ditulis dalam C.
+@@ pasang
+Unduh pemasang dari python.org/downloads. Di Windows, centang `Add python.exe to PATH` sebelum menekan Install.
+Buka terminal, ketik `python --version`. Di macOS dan Linux perintahnya `python3 --version`.
+Simpan kodemu sebagai `main.py`, lalu jalankan dengan `python main.py`.
+@@ salah
+Lupa titik dua: Baris `if`, `for`, `while`, dan `def` harus diakhiri tanda `:`.
+Jorokan tidak sama: Semua baris dalam satu kelompok harus menjorok dengan jumlah spasi yang sama. Jangan campur tab dan spasi.
+Menghitung hasil input(): `input()` selalu mengembalikan teks. Ubah dulu dengan `int()` atau `float()`.
+Memakai = untuk membandingkan: Satu tanda `=` untuk mengisi, dua tanda `==` untuk membandingkan.
+@@ halo
+`print()` menampilkan sesuatu lalu pindah baris. Teks boleh diapit kutip dua atau kutip satu, asal pembuka dan penutupnya sama.
+
+Komentar diawali tanda `#`. Python tidak memerlukan titik koma di akhir baris.
+== contoh
+# Baris ini komentar, tidak dijalankan
+print("Halo, dunia!")
+print("Ini program Python pertamaku.")
+== jawab
+print("Selamat datang!")
+print("Aku belajar Python.")
+@@ variabel
+Variabel langsung dibuat saat pertama kali diisi, tanpa menulis tipenya. Python mengenali sendiri tipenya: `str` untuk teks, `int` untuk bilangan bulat, `float` untuk pecahan, dan `bool` untuk `True` atau `False`.
+
+Huruf `f` di depan kutip membuat isi `{ }` diganti dengan nilai variabelnya. Bentuk ini disebut f-string.
+== contoh
+nama = "Budi"
+umur = 15
+tinggi = 162.5
+pelajar = True
+
+print(f"Nama: {nama}")
+print(f"Umur: {umur}")
+print(f"Tinggi: {tinggi}")
+print(f"Pelajar: {pelajar}")
+== jawab
+barang = "Buku tulis"
+harga = 4500
+print(f"{barang} harganya {harga} rupiah")
+@@ hitung
+Pembagian dengan `/` selalu menghasilkan pecahan. Kalau yang kamu perlukan hasil bagi bulat, pakai `//`. Sisa baginya diambil dengan `%`, dan pangkat ditulis `**`.
+== contoh
+a = 17
+b = 5
+print(f"{a} + {b} = {a + b}")
+print(f"{a} - {b} = {a - b}")
+print(f"{a} x {b} = {a * b}")
+print(f"{a} : {b} = {a // b} sisa {a % b}")
+print(f"Pecahan: {a / b}")
+== jawab
+menit = 250
+jam = menit // 60
+sisa = menit % 60
+print(f"{jam} jam {sisa} menit")
+@@ teks
+Panjang teks dihitung dengan `len()`. Potongannya diambil dengan kurung siku: `nama[0:4]` berarti dari indeks 0 sampai sebelum indeks 4. Kalau mulai dari awal, angka nolnya boleh dihilangkan.
+
+Metode seperti `.upper()` tidak mengubah teks aslinya, melainkan membuat teks baru.
+== contoh
+nama = "Siti Aminah"
+print("Halo, " + nama + "!")
+print("Panjang:", len(nama))
+print(nama.upper())
+print(nama[:4])
+== jawab
+kata = "Kalimantan"
+print(len(kata))
+print(kata[:3].upper())
+@@ masukan
+`input()` menunggu satu baris ketikan lalu mengembalikannya sebagai teks. Kalimat di dalam kurungnya ditampilkan sebagai pertanyaan, dan boleh dikosongkan.
+
+Bungkus dengan `int()` kalau yang dibaca bilangan bulat.
+== contoh
+nama = input()
+lahir = int(input())
+print(f"Halo, {nama}!")
+print(f"Tahun 2027 umurmu {2027 - lahir}.")
+== jawab
+nama = input()
+umur = int(input())
+print(f"{nama} tahun depan berumur {umur + 1} tahun")
+@@ jika
+Bentuknya `if`, `elif`, dan `else`, masing-masing diakhiri titik dua. Isinya ditulis menjorok. Syarat digabung dengan kata biasa: `and`, `or`, dan `not`.
+
+Python juga bisa membandingkan rentang seperti di pelajaran matematika: `75 <= nilai < 85`.
+== contoh
+nilai = 78
+
+if nilai >= 70:
+    print("Lulus")
+else:
+    print("Belum lulus")
+
+if nilai >= 85:
+    print("Predikat A")
+elif nilai >= 75:
+    print("Predikat B")
+else:
+    print("Predikat C")
+== jawab
+n = int(input())
+if n % 2 == 0:
+    print("Genap")
+else:
+    print("Ganjil")
+@@ pilihan
+Sejak Python 3.10 ada `match` dan `case`. Beberapa kemungkinan digabung dengan tanda `|`, dan `case _` menangkap semua yang tidak cocok.
+
+Kamu tidak perlu menulis `break`. Setelah satu `case` cocok, pemeriksaannya langsung selesai.
+== contoh
+hari = 3
+
+match hari:
+    case 1: nama = "Senin"
+    case 2: nama = "Selasa"
+    case 3: nama = "Rabu"
+    case _: nama = "hari lain"
+print(f"Hari ke-{hari}: {nama}")
+
+match hari:
+    case 6 | 7:
+        print("Libur")
+    case _:
+        print("Masuk sekolah")
+== jawab
+bulan = int(input())
+match bulan:
+    case 2:
+        print(28)
+    case 4 | 6 | 9 | 11:
+        print(30)
+    case _:
+        print(31)
+@@ ulang
+`for` di Python berjalan melewati isi sesuatu, misalnya deretan bilangan dari `range()`. `range(1, 6)` menghasilkan 1 sampai 5, karena angka terakhirnya tidak ikut. Angka ketiganya adalah langkah, boleh negatif untuk hitung mundur.
+
+`end=" "` membuat `print()` tidak pindah baris.
+== contoh
+for i in range(1, 6):
+    print(i, end=" ")
+print()
+
+for i in range(10, 0, -2):
+    print(i, end=" ")
+print()
+
+for baris in range(1, 4):
+    print("*" * baris)
+== jawab
+n = int(input())
+for i in range(1, 6):
+    print(f"{n} x {i} = {n * i}")
+@@ selama
+`while` memeriksa syarat sebelum setiap putaran. `+=` adalah cara singkat untuk menambah isi variabel.
+
+Kalau perulangannya harus berhenti di tengah jalan, pakai `break`. Untuk melompat ke putaran berikutnya, pakai `continue`.
+== contoh
+tabungan = 10000
+minggu = 0
+
+while tabungan < 25000:
+    tabungan += 5000
+    minggu += 1
+    print(f"Minggu {minggu}: {tabungan}")
+
+print(f"Cukup setelah {minggu} minggu")
+== jawab
+jumlah = 0
+n = int(input())
+while n != 0:
+    jumlah += n
+    n = int(input())
+print(jumlah)
+@@ fungsi
+Fungsi dibuat dengan `def`. `return` mengembalikan hasil ke pemanggil. Tanpa `return`, fungsi mengembalikan `None`.
+
+Parameter boleh punya nilai bawaan, misalnya `def sapa(nama="teman")`. Saat dipanggil, namanya boleh disebut supaya jelas: `luas(panjang=6, lebar=4)`.
+== contoh
+def sapa(nama):
+    print(f"Halo, {nama}!")
+
+def luas(panjang, lebar):
+    return panjang * lebar
+
+sapa("Andi")
+sapa("Dewi")
+print("Luas:", luas(6, 4))
+== jawab
+def terbesar(a, b):
+    if a > b:
+        return a
+    return b
+
+x = int(input())
+y = int(input())
+print(terbesar(x, y))
+@@ daftar
+Daftar di Python bernama list dan ditulis dengan kurung siku. `append()` menambah isi di belakang, `len()` menghitung banyaknya.
+
+Untuk mendapatkan nomor urut sekaligus isinya, pakai `enumerate()`. Indeks negatif dihitung dari belakang, jadi `buah[-1]` adalah isi terakhir.
+== contoh
+buah = ["apel", "jeruk", "mangga"]
+buah.append("langsat")
+
+print("Banyak buah:", len(buah))
+print("Buah pertama:", buah[0])
+
+for nomor, b in enumerate(buah, start=1):
+    print(f"{nomor}. {b}")
+== jawab
+n = int(input())
+data = []
+for _ in range(n):
+    data.append(int(input()))
+data.reverse()
+print(*data)
+@@ pasangan
+Pasangan kunci dan nilai di Python bernama dictionary, ditulis dengan kurung kurawal. Kata `in` memeriksa apakah sebuah kunci ada.
+
+`.get(kunci, cadangan)` mengambil nilai tanpa membuat program berhenti ketika kuncinya tidak ada. `.items()` memberi kunci dan nilainya sekaligus.
+== contoh
+stok = {"beras": 10, "gula": 5}
+stok["beras"] = 12
+stok["kopi"] = 30
+
+print("Stok gula:", stok["gula"])
+print("Telur ada?", "ya" if "telur" in stok else "tidak")
+
+for nama, jumlah in stok.items():
+    print(f"{nama}: {jumlah}")
+== jawab
+harga = {"beras": 15000, "gula": 17500, "telur": 28000}
+barang = input()
+print(harga.get(barang, "Tidak ada"))
+@@ objek
+Objek dibuat dari cetakan bernama `class`. `__init__` dijalankan saat objek baru dibuat, dan `self` menunjuk ke objek itu sendiri. Setiap metode menerima `self` sebagai parameter pertama.
+== contoh
+class Kucing:
+    def __init__(self, nama, umur):
+        self.nama = nama
+        self.umur = umur
+
+    def suara(self):
+        print(f"{self.nama}: Meong!")
+
+    def ulang_tahun(self):
+        self.umur += 1
+
+k = Kucing("Belang", 2)
+print(f"{k.nama} umur {k.umur} tahun")
+k.suara()
+k.ulang_tahun()
+print(f"{k.nama} umur {k.umur} tahun")
+== jawab
+class Barang:
+    def __init__(self, nama, harga, jumlah):
+        self.nama = nama
+        self.harga = harga
+        self.jumlah = jumlah
+
+    def total(self):
+        return self.harga * self.jumlah
+
+b = Barang(input(), int(input()), int(input()))
+print(f"{b.nama}: {b.total()}")
+@@ galat
+Perintah yang berisiko diletakkan di dalam `try`. Kalau terjadi kesalahan, Python melompat ke `except` yang jenisnya cocok, lalu program lanjut seperti biasa.
+
+Sebutkan jenis kesalahannya, misalnya `ValueError` atau `ZeroDivisionError`. Menangkap semua kesalahan tanpa pilih-pilih membuat salah ketikmu sendiri ikut tersembunyi.
+== contoh
+def ubah(teks):
+    try:
+        angka = int(teks)
+        print("Hasil:", angka * 10)
+    except ValueError:
+        print(f'"{teks}" bukan bilangan')
+
+ubah("12")
+ubah("12a")
+print("Program tetap berjalan")
+== jawab
+a = int(input())
+b = int(input())
+try:
+    print(a // b)
+except ZeroDivisionError:
+    print("Tidak bisa dibagi nol")
+@@ nilai
+Fungsi tanpa nama ditulis dengan `lambda`. `filter()` menyaring, `map()` mengubah setiap isi, dan `sum()` menjumlahkan.
+
+Tanda `*` di depan daftar saat memanggil `print()` membuat isinya ditampilkan satu per satu, dipisah spasi.
+== contoh
+angka = [3, 8, 5, 12, 7]
+
+besar = filter(lambda x: x > 5, angka)
+dua_kali = map(lambda x: x * 2, angka)
+
+print("Lebih dari 5:", *besar)
+print("Dikali dua:", *dua_kali)
+print("Jumlah:", sum(angka))
+== jawab
+n = int(input())
+genap = filter(lambda x: x % 2 == 0, range(1, n + 1))
+print(*map(lambda x: x * x, genap))
+@@ proyek
+Format angka di dalam f-string mengatur lebar kolom. `{nama:<10}` rata kiri selebar 10 huruf, `{harga:>5}` rata kanan selebar 5.
+
+`@dataclass` menuliskan `__init__` untukmu, cocok untuk kelas yang isinya cuma data.
+== contoh
+from dataclasses import dataclass
+
+@dataclass
+class Barang:
+    nama: str
+    jumlah: int
+    harga: int
+
+    def subtotal(self):
+        return self.jumlah * self.harga
+
+keranjang = [Barang("Beras", 2, 15000), Barang("Gula", 1, 17500), Barang("Telur", 10, 2500)]
+garis = "-" * 30
+
+print("WARUNG BU SARI")
+print(garis)
+for b in keranjang:
+    print(f"{b.nama:<10}{b.jumlah:>2} x {b.harga:>5}{b.subtotal():>10}")
+print(garis)
+
+total = sum(b.subtotal() for b in keranjang)
+diskon = total // 10 if total >= 50000 else 0
+print(f"{'Total':<20}{total:>10}")
+print(f"{'Diskon 10%':<20}{diskon:>10}")
+print(f"{'Bayar':<20}{total - diskon:>10}")
+== jawab
+n = int(input())
+total = 0
+for _ in range(n):
+    nama = input()
+    harga = int(input())
+    jumlah = int(input())
+    subtotal = harga * jumlah
+    total += subtotal
+    print(f"{nama} = {subtotal}")
+print(f"Total = {total}")
+if total >= 100000:
+    diskon = total // 10
+    print(f"Diskon = {diskon}")
+    print(f"Bayar = {total - diskon}")
+@@ x-komprehensi | List comprehension | Membuat daftar dalam satu baris
+List comprehension membuat daftar baru dari daftar lama dalam satu baris. Bacanya dari tengah: untuk setiap `x` di dalam `angka`, kalau syaratnya cocok, ambil `x * x`.
+
+Bentuk ini lebih sering dipakai di Python daripada `map()` dan `filter()`, karena lebih mudah dibaca. Dictionary juga bisa dibuat dengan cara yang sama.
+== contoh
+angka = [1, 2, 3, 4, 5, 6]
+
+kuadrat = [x * x for x in angka]
+genap = [x for x in angka if x % 2 == 0]
+panjang = {kata: len(kata) for kata in ["satu", "dua", "tiga"]}
+
+print(kuadrat)
+print(genap)
+print(panjang)
+== keluaran
+[1, 4, 9, 16, 25, 36]
+[2, 4, 6]
+{'satu': 4, 'dua': 3, 'tiga': 4}
+== soal
+Baca satu kalimat. Tampilkan panjang setiap katanya sebagai list, misalnya `[3, 6]` untuk `aku pulang`.
+== petunjuk
+`kalimat.split()` memecah kalimat menjadi daftar kata.
+== jawab
+kalimat = input()
+print([len(kata) for kata in kalimat.split()])
+== uji
+>>
+aku pulang
+<<
+[3, 6]
+>>
+belajar python itu menyenangkan
+<<
+[7, 6, 3, 12]
+@@ x-modul | Modul bawaan | Meminjam kemampuan dengan import
+Python membawa ratusan modul siap pakai. Tulis `import nama_modul`, lalu panggil isinya dengan titik. Kalau hanya perlu satu dua hal, pakai `from modul import nama`.
+
+Modul dari pihak lain, seperti pandas, dipasang lebih dulu di komputermu dengan `pip install pandas`.
+== contoh
+import math
+from datetime import date
+
+print(math.sqrt(144))
+print(round(math.pi, 4))
+
+merdeka = date(1945, 8, 17)
+seabad = date(2045, 8, 17)
+print("Jarak:", (seabad - merdeka).days, "hari")
+print(merdeka.strftime("%d-%m-%Y"))
+== keluaran
+12.0
+3.1416
+Jarak: 36525 hari
+17-08-1945
+== soal
+Baca jari-jari lingkaran. Tampilkan luasnya dengan dua angka di belakang koma. Untuk masukan `7`, hasilnya `153.94`.
+== petunjuk
+Luas lingkaran adalah pi dikali kuadrat jari-jari. Format dua angka di belakang koma ditulis `:.2f`.
+== jawab
+import math
+r = float(input())
+print(f"{math.pi * r ** 2:.2f}")
+== uji
+>>
+7
+<<
+153.94
+>>
+2.5
+<<
+19.63
+@@ x-tupel | Tuple, set, dan bongkar pasang | Wadah selain list
+Tuple ditulis dengan kurung biasa dan isinya tidak bisa diubah. Isinya bisa langsung dibongkar ke beberapa variabel sekaligus. Itu juga cara menukar dua variabel tanpa kotak bantu.
+
+Set hanya menyimpan nilai yang berbeda-beda, jadi cocok untuk membuang data kembar.
+== contoh
+titik = (3, 7)
+x, y = titik
+print(x, y)
+
+x, y = y, x
+print(x, y)
+
+hadir = ["Ani", "Budi", "Ani", "Citra", "Budi"]
+unik = sorted(set(hadir))
+print(len(unik), "orang:", ", ".join(unik))
+== keluaran
+3 7
+7 3
+3 orang: Ani, Budi, Citra
+== soal
+Baca satu baris berisi nama buah yang dipisah spasi. Tampilkan nama yang berbeda, diurutkan menurut abjad, dipisah spasi.
+== petunjuk
+Pecah dengan `split()`, buang yang kembar dengan `set()`, lalu urutkan dengan `sorted()`.
+== jawab
+buah = input().split()
+print(*sorted(set(buah)))
+== uji
+>>
+jeruk apel jeruk mangga apel
+<<
+apel jeruk mangga
+>>
+langsat
+<<
+langsat
+@@ x-json | Membaca dan menulis JSON | Bertukar data dengan aplikasi lain
+JSON adalah format teks yang dipakai hampir semua aplikasi untuk bertukar data. `json.loads()` mengubah teks JSON menjadi dictionary dan list. `json.dumps()` melakukan sebaliknya.
+
+Saat membaca berkas, namanya mirip tanpa huruf s: `json.load(berkas)`.
+== contoh
+import json
+
+teks = '{"kota": "Tanjung", "suhu": [31, 29, 30]}'
+data = json.loads(teks)
+
+print(data["kota"])
+print("Rata-rata:", sum(data["suhu"]) / len(data["suhu"]))
+
+data["cerah"] = True
+print(json.dumps(data))
+== keluaran
+Tanjung
+Rata-rata: 30.0
+{"kota": "Tanjung", "suhu": [31, 29, 30], "cerah": true}
+== soal
+Baca satu baris JSON berisi objek dengan `nama` dan `nilai` (sebuah daftar bilangan). Tampilkan nama dan nilai tertingginya, misalnya `Ani 95`.
+== petunjuk
+Setelah diubah dengan `json.loads()`, ambil daftarnya lalu pakai `max()`.
+== jawab
+import json
+d = json.loads(input())
+print(d["nama"], max(d["nilai"]))
+== uji
+>>
+{"nama": "Ani", "nilai": [80, 95, 72]}
+<<
+Ani 95
+>>
+{"nama": "Budi", "nilai": [60]}
+<<
+Budi 60

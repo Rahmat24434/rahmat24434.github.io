@@ -38,7 +38,7 @@
   };
 
   function norm(s) {
-    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    return String(s).toLowerCase().replace(/\bc\+\+/g, 'cpp').replace(/\b([cf])#/g, '$1sharp').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/([a-z])([0-9])/g, '$1 $2').replace(/([0-9])([a-z])/g, '$1 $2')
       .replace(/[^a-z0-9]+/g, ' ').trim();
   }
@@ -557,6 +557,6 @@
     var v = e.viewTransition, u = e.activation && e.activation.entry && e.activation.entry.url;
     if (!v) return;
     [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () { /* memang dilewati */ }); });
-    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|buku|makalah|perbaikan|lagu|hapus-akun|loker|kodepos|undangan|u|sim|dokumen|desain|3d|video|fotoku|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|buku|makalah|perbaikan|pemrograman|kodingku|lagu|hapus-akun|loker|kodepos|undangan|u|sim|dokumen|desain|3d|video|fotoku|admin)\//.test(new URL(u).pathname)) v.skipTransition();
   });
 })();

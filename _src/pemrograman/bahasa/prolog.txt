@@ -1,0 +1,675 @@
+nama: Prolog
+singkat: Pl
+tahun: 1972
+oleh: Alain Colmerauer dan Philippe Roussel
+berkas: main.pl
+situs: https://www.swi-prolog.org/
+dok: https://www.swi-prolog.org/pldoc/man?section=quickstart
+sulit: 4
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Tulis fakta dan aturannya, komputer yang mencari jawabannya.
+pakai: Sistem pakar|Mengolah bahasa manusia|Belajar logika
+terkenal: Watson, komputer IBM yang menang kuis Jeopardy tahun 2011, sebagian memakai Prolog.
+@@ tentang
+Di bahasa lain kamu menulis langkah-langkah. Di Prolog kamu menulis apa yang benar: "Budi ayah Siti", "seseorang adalah kakek kalau ia ayah dari orang tua seseorang". Setelah itu kamu bertanya, dan Prolog mencari sendiri semua jawaban yang cocok.
+
+Cara berpikirnya memang berbeda, jadi wajar kalau awalnya terasa aneh. Sebaiknya mulai dari pelajaran tentang fakta dan aturan di bagian bawah daftar pelajaran, baru kembali ke yang lain. Contoh di sini jalan di perangkatmu memakai SWI-Prolog.
+@@ pasang
+Unduh SWI-Prolog dari swi-prolog.org/download/stable, atau di Ubuntu jalankan `sudo apt install swi-prolog`.
+Simpan sebagai `main.pl`, lalu jalankan dengan `swipl main.pl`.
+Untuk bertanya, ketik pertanyaannya setelah tanda `?-` dan akhiri dengan titik.
+@@ salah
+Huruf besar berarti variabel: `Budi` adalah variabel, `budi` adalah nama. Untuk teks, pakai `"Budi"`.
+Lupa titik: Setiap fakta dan aturan diakhiri titik. Bagian di dalamnya dipisah koma.
+Memakai = untuk berhitung: `X = 2 + 3` menyimpan bentuk `2+3`. Untuk menghitung, tulis `X is 2 + 3`.
+Mengubah variabel: Variabel hanya bisa diisi sekali. Untuk nilai baru, pakai nama baru.
+@@ halo
+Program dimulai dari `main`, yang didaftarkan di baris pertama. `format` menampilkan teks dan `~n` berarti pindah baris. Tanda `:-` dibaca "benar kalau", dan komentar diawali tanda persen.
+== contoh
+:- initialization(main).
+
+% Baris ini komentar, tidak dijalankan
+main :-
+    format("Halo, dunia!~n"),
+    format("Ini program Prolog pertamaku.~n").
+== jawab
+:- initialization(main).
+
+main :-
+    format("Selamat datang!~n"),
+    format("Aku belajar Prolog.~n").
+@@ variabel
+Nama variabel diawali huruf besar. `~w` di dalam `format` diganti dengan isi daftar di belakangnya, berurutan.
+== contoh
+:- initialization(main).
+
+main :-
+    Nama = "Budi",
+    Umur = 15,
+    Tinggi = 162.5,
+    Pelajar = true,
+    format("Nama: ~w~n", [Nama]),
+    format("Umur: ~w~n", [Umur]),
+    format("Tinggi: ~w~n", [Tinggi]),
+    format("Pelajar: ~w~n", [Pelajar]).
+== jawab
+:- initialization(main).
+
+main :-
+    Barang = "Buku tulis",
+    Harga = 4500,
+    format("~w harganya ~w rupiah~n", [Barang, Harga]).
+@@ hitung
+Hitungan hanya dikerjakan kalau memakai `is`. `//` memberi hasil bagi bulat dan `mod` sisanya.
+== contoh
+:- initialization(main).
+
+main :-
+    A = 17,
+    B = 5,
+    Tambah is A + B,
+    Kurang is A - B,
+    Kali is A * B,
+    Bagi is A // B,
+    Sisa is A mod B,
+    Pecahan is A / B,
+    format("~w + ~w = ~w~n", [A, B, Tambah]),
+    format("~w - ~w = ~w~n", [A, B, Kurang]),
+    format("~w x ~w = ~w~n", [A, B, Kali]),
+    format("~w : ~w = ~w sisa ~w~n", [A, B, Bagi, Sisa]),
+    format("Pecahan: ~w~n", [Pecahan]).
+== jawab
+:- initialization(main).
+
+main :-
+    Menit = 250,
+    Jam is Menit // 60,
+    Sisa is Menit mod 60,
+    format("~w jam ~w menit~n", [Jam, Sisa]).
+@@ teks
+Setiap perintah teks menaruh hasilnya di parameter terakhir. `string_concat(A, B, C)` artinya "C adalah gabungan A dan B".
+== contoh
+:- initialization(main).
+
+main :-
+    Nama = "Siti Aminah",
+    string_concat("Halo, ", Nama, Awal),
+    string_concat(Awal, "!", Sapaan),
+    format("~w~n", [Sapaan]),
+    string_length(Nama, Panjang),
+    format("Panjang: ~w~n", [Panjang]),
+    string_upper(Nama, Besar),
+    format("~w~n", [Besar]),
+    sub_string(Nama, 0, 4, _, Depan),
+    format("~w~n", [Depan]).
+== jawab
+:- initialization(main).
+
+main :-
+    Kata = "Kalimantan",
+    string_length(Kata, Panjang),
+    format("~w~n", [Panjang]),
+    sub_string(Kata, 0, 3, _, Tiga),
+    string_upper(Tiga, Besar),
+    format("~w~n", [Besar]).
+@@ masukan
+`read_line_to_string(user_input, X)` membaca satu baris. `number_string(N, X)` mengubah teks menjadi bilangan. Kita kumpulkan keduanya menjadi aturan kecil bernama `baca_angka`.
+== contoh
+:- initialization(main).
+
+baca_angka(N) :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris).
+
+main :-
+    read_line_to_string(user_input, Nama),
+    baca_angka(Lahir),
+    Umur is 2027 - Lahir,
+    format("Halo, ~w!~n", [Nama]),
+    format("Tahun 2027 umurmu ~w.~n", [Umur]).
+== jawab
+:- initialization(main).
+
+main :-
+    read_line_to_string(user_input, Nama),
+    read_line_to_string(user_input, Baris),
+    number_string(Umur, Baris),
+    Depan is Umur + 1,
+    format("~w tahun depan berumur ~w tahun~n", [Nama, Depan]).
+@@ jika
+Bentuk `( Syarat -> Ya ; Tidak )` adalah jika-maka-kalau tidak. Beberapa syarat disusun berurutan, dan yang pertama cocok dipakai. Perhatikan, lebih besar atau sama dengan ditulis `>=`, tetapi kurang dari atau sama dengan ditulis `=<`.
+== contoh
+:- initialization(main).
+
+predikat(Nilai, "A") :- Nilai >= 85, !.
+predikat(Nilai, "B") :- Nilai >= 75, !.
+predikat(_, "C").
+
+main :-
+    Nilai = 78,
+    (   Nilai >= 70
+    ->  format("Lulus~n")
+    ;   format("Belum lulus~n")
+    ),
+    predikat(Nilai, P),
+    format("Predikat ~w~n", [P]).
+== jawab
+:- initialization(main).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris),
+    (   N mod 2 =:= 0
+    ->  format("Genap~n")
+    ;   format("Ganjil~n")
+    ).
+@@ pilihan
+Pilihan paling wajar ditulis sebagai fakta. `nama_hari(3, "Rabu")` artinya hari ketiga bernama Rabu, lalu Prolog mencari fakta yang cocok.
+== contoh
+:- initialization(main).
+
+nama_hari(1, "Senin") :- !.
+nama_hari(2, "Selasa") :- !.
+nama_hari(3, "Rabu") :- !.
+nama_hari(_, "hari lain").
+
+main :-
+    Hari = 3,
+    nama_hari(Hari, Nama),
+    format("Hari ke-~w: ~w~n", [Hari, Nama]),
+    (   member(Hari, [6, 7])
+    ->  format("Libur~n")
+    ;   format("Masuk sekolah~n")
+    ).
+== jawab
+:- initialization(main).
+
+jumlah_hari(2, 28) :- !.
+jumlah_hari(Bulan, 30) :- member(Bulan, [4, 6, 9, 11]), !.
+jumlah_hari(_, 31).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    number_string(Bulan, Baris),
+    jumlah_hari(Bulan, Hari),
+    format("~w~n", [Hari]).
+@@ ulang
+`between(1, 5, I)` punya lima jawaban, yaitu 1 sampai 5. `forall` menjalankan sebuah perintah untuk setiap jawaban itu.
+== contoh
+:- initialization(main).
+
+bintang(N) :-
+    forall(between(1, N, _), write('*')),
+    nl.
+
+main :-
+    forall(between(1, 5, I), format("~w ", [I])),
+    nl,
+    forall(member(I, [10, 8, 6, 4, 2]), format("~w ", [I])),
+    nl,
+    forall(between(1, 3, I), bintang(I)).
+== jawab
+:- initialization(main).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris),
+    forall(between(1, 5, I),
+           ( Hasil is N * I,
+             format("~w x ~w = ~w~n", [N, I, Hasil]) )).
+@@ selama
+Pengulangan dengan nilai yang terus berubah ditulis sebagai aturan yang memanggil dirinya sendiri. Aturan pertama menangani saat berhenti, aturan kedua melanjutkan.
+== contoh
+:- initialization(main).
+
+menabung(Tabungan, Minggu) :-
+    Tabungan >= 25000, !,
+    format("Cukup setelah ~w minggu~n", [Minggu]).
+menabung(Tabungan, Minggu) :-
+    Baru is Tabungan + 5000,
+    Ke is Minggu + 1,
+    format("Minggu ~w: ~w~n", [Ke, Baru]),
+    menabung(Baru, Ke).
+
+main :-
+    menabung(10000, 0).
+== jawab
+:- initialization(main).
+
+jumlahkan(Sekarang) :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris),
+    (   N =:= 0
+    ->  format("~w~n", [Sekarang])
+    ;   Baru is Sekarang + N,
+        jumlahkan(Baru)
+    ).
+
+main :-
+    jumlahkan(0).
+@@ fungsi
+Prolog tidak punya fungsi yang mengembalikan nilai. Yang ada adalah aturan, dan hasilnya ditaruh di parameter terakhir. `luas(P, L, Hasil)` dibaca "Hasil adalah luas dari P dan L".
+== contoh
+:- initialization(main).
+
+sapa(Nama) :-
+    format("Halo, ~w!~n", [Nama]).
+
+luas(Panjang, Lebar, Hasil) :-
+    Hasil is Panjang * Lebar.
+
+main :-
+    sapa("Andi"),
+    sapa("Dewi"),
+    luas(6, 4, L),
+    format("Luas: ~w~n", [L]).
+== jawab
+:- initialization(main).
+
+terbesar(A, B, A) :- A > B, !.
+terbesar(_, B, B).
+
+baca_angka(N) :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris).
+
+main :-
+    baca_angka(X),
+    baca_angka(Y),
+    terbesar(X, Y, Z),
+    format("~w~n", [Z]).
+@@ daftar
+Daftar ditulis dengan kurung siku. `[Pertama|Sisa]` memisahkan isi pertama dari sisanya, dan pola ini dipakai di hampir semua aturan tentang daftar. `nth1` memberi isi beserta nomornya.
+== contoh
+:- initialization(main).
+
+main :-
+    append(["apel", "jeruk", "mangga"], ["langsat"], Buah),
+    length(Buah, Banyak),
+    format("Banyak buah: ~w~n", [Banyak]),
+    Buah = [Pertama|_],
+    format("Buah pertama: ~w~n", [Pertama]),
+    forall(nth1(I, Buah, B), format("~w. ~w~n", [I, B])).
+== jawab
+:- initialization(main).
+
+baca_daftar(0, []) :- !.
+baca_daftar(N, [X|Sisa]) :-
+    read_line_to_string(user_input, X),
+    M is N - 1,
+    baca_daftar(M, Sisa).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris),
+    baca_daftar(N, Data),
+    reverse(Data, Balik),
+    atomic_list_concat(Balik, ' ', Teks),
+    format("~w~n", [Teks]).
+@@ pasangan
+Pasangan nama dan nilai adalah fakta. Fakta yang boleh berubah didaftarkan dengan `dynamic`, dihapus dengan `retract`, dan ditambah dengan `assertz` atau `asserta`.
+== contoh
+:- initialization(main).
+:- dynamic stok/2.
+
+stok(beras, 10).
+stok(gula, 5).
+
+main :-
+    retract(stok(beras, _)),
+    asserta(stok(beras, 12)),
+    assertz(stok(kopi, 30)),
+    stok(gula, Gula),
+    format("Stok gula: ~w~n", [Gula]),
+    ( stok(telur, _) -> Ada = ya ; Ada = tidak ),
+    format("Telur ada? ~w~n", [Ada]),
+    forall(stok(Nama, Jumlah), format("~w: ~w~n", [Nama, Jumlah])).
+== jawab
+:- initialization(main).
+
+harga("beras", 15000).
+harga("gula", 17500).
+harga("telur", 28000).
+
+main :-
+    read_line_to_string(user_input, Nama),
+    (   harga(Nama, H)
+    ->  format("~w~n", [H])
+    ;   format("Tidak ada~n")
+    ).
+@@ objek
+Benda dengan beberapa isi ditulis sebagai satu bentuk, misalnya `kucing("Belang", 2)`. Aturan `ulang_tahun` tidak mengubah kucing lama, tetapi menghasilkan kucing baru yang lebih tua setahun.
+== contoh
+:- initialization(main).
+
+keterangan(kucing(Nama, Umur)) :-
+    format("~w umur ~w tahun~n", [Nama, Umur]).
+
+suara(kucing(Nama, _)) :-
+    format("~w: Meong!~n", [Nama]).
+
+ulang_tahun(kucing(Nama, Umur), kucing(Nama, Baru)) :-
+    Baru is Umur + 1.
+
+main :-
+    K = kucing("Belang", 2),
+    keterangan(K),
+    suara(K),
+    ulang_tahun(K, K2),
+    keterangan(K2).
+== jawab
+:- initialization(main).
+
+total(barang(_, Harga, Jumlah), Total) :-
+    Total is Harga * Jumlah.
+
+baca_angka(N) :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris).
+
+main :-
+    read_line_to_string(user_input, Nama),
+    baca_angka(Harga),
+    baca_angka(Jumlah),
+    total(barang(Nama, Harga, Jumlah), Total),
+    format("~w: ~w~n", [Nama, Total]).
+@@ galat
+`atom_number` tidak cocok kalau teksnya bukan bilangan, jadi cukup diperiksa. Kesalahan yang menghentikan program ditangkap dengan `catch(Perintah, Kesalahan, Penanganan)`.
+== contoh
+:- initialization(main).
+
+ubah(Teks) :-
+    (   atom_number(Teks, Angka)
+    ->  Hasil is Angka * 10,
+        format("Hasil: ~w~n", [Hasil])
+    ;   format("\"~w\" bukan bilangan~n", [Teks])
+    ).
+
+main :-
+    ubah('12'),
+    ubah('12a'),
+    format("Program tetap berjalan~n").
+== jawab
+:- initialization(main).
+
+baca_angka(N) :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris).
+
+main :-
+    baca_angka(A),
+    baca_angka(B),
+    catch(( Hasil is A // B, format("~w~n", [Hasil]) ),
+          error(evaluation_error(zero_divisor), _),
+          format("Tidak bisa dibagi nol~n")).
+@@ nilai
+`include` menyaring, `maplist` mengubah setiap isi, dan `sum_list` menjumlahkan. Tanda `>>` membuat aturan pendek tanpa nama: `[X, Y]>>(Y is X * 2)`.
+== contoh
+:- initialization(main).
+
+tampil(Judul, Daftar) :-
+    atomic_list_concat(Daftar, ' ', Teks),
+    format("~w ~w~n", [Judul, Teks]).
+
+main :-
+    Angka = [3, 8, 5, 12, 7],
+    include([X]>>(X > 5), Angka, Besar),
+    tampil("Lebih dari 5:", Besar),
+    maplist([X, Y]>>(Y is X * 2), Angka, Dua),
+    tampil("Dikali dua:", Dua),
+    sum_list(Angka, Jumlah),
+    format("Jumlah: ~w~n", [Jumlah]).
+== jawab
+:- initialization(main).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris),
+    findall(K, ( between(1, N, X), X mod 2 =:= 0, K is X * X ), Daftar),
+    atomic_list_concat(Daftar, ' ', Teks),
+    format("~w~n", [Teks]).
+@@ proyek
+`format` punya pengatur kolom. `~10|` berarti "sampai kolom 10", `~5+` berarti "lima kolom lagi", dan `~t` adalah tempat spasi pengisinya: sebelum angka supaya rata kanan, sesudah teks supaya rata kiri.
+== contoh
+:- initialization(main).
+
+barang("Beras", 2, 15000).
+barang("Gula", 1, 17500).
+barang("Telur", 10, 2500).
+
+garis :- forall(between(1, 30, _), write('-')), nl.
+kolom(Judul, Nilai) :- format("~w~t~20|~t~w~10+~n", [Judul, Nilai]).
+diskon(Total, D) :- Total >= 50000, !, D is Total // 10.
+diskon(_, 0).
+
+main :-
+    format("WARUNG BU SARI~n"),
+    garis,
+    forall(barang(Nama, J, H),
+           ( S is J * H,
+             format("~w~t~10|~t~w~2+ x ~t~w~8+~t~w~10+~n", [Nama, J, H, S]) )),
+    garis,
+    findall(S, ( barang(_, J, H), S is J * H ), Semua),
+    sum_list(Semua, Total),
+    diskon(Total, Diskon),
+    Bayar is Total - Diskon,
+    kolom("Total", Total),
+    kolom("Diskon 10%", Diskon),
+    kolom("Bayar", Bayar).
+== jawab
+:- initialization(main).
+
+baca_angka(N) :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris).
+
+belanja(0, Total, Total) :- !.
+belanja(N, Sekarang, Total) :-
+    read_line_to_string(user_input, Nama),
+    baca_angka(Harga),
+    baca_angka(Jumlah),
+    Subtotal is Harga * Jumlah,
+    format("~w = ~w~n", [Nama, Subtotal]),
+    Baru is Sekarang + Subtotal,
+    M is N - 1,
+    belanja(M, Baru, Total).
+
+main :-
+    baca_angka(N),
+    belanja(N, 0, Total),
+    format("Total = ~w~n", [Total]),
+    (   Total >= 100000
+    ->  Diskon is Total // 10,
+        Bayar is Total - Diskon,
+        format("Diskon = ~w~nBayar = ~w~n", [Diskon, Bayar])
+    ;   true
+    ).
+@@ x-fakta | Fakta dan pertanyaan | Menulis apa yang benar, lalu bertanya
+Fakta ditulis seperti kalimat pendek: `suka(budi, bakso)` artinya Budi suka bakso. Nama ditulis dengan huruf kecil karena huruf besar berarti "belum tahu siapa".
+
+Pertanyaan memakai bentuk yang sama, tetapi bagian yang belum tahu ditulis dengan variabel. `suka(Siapa, bakso)` berarti "siapa saja yang suka bakso?", dan Prolog menemukan semuanya.
+== contoh
+:- initialization(main).
+
+suka(budi, bakso).
+suka(budi, soto).
+suka(siti, bakso).
+suka(andi, sate).
+
+main :-
+    format("Yang suka bakso:~n"),
+    forall(suka(Siapa, bakso), format("- ~w~n", [Siapa])),
+    format("Kesukaan budi:~n"),
+    forall(suka(budi, Apa), format("- ~w~n", [Apa])).
+== keluaran
+Yang suka bakso:
+- budi
+- siti
+Kesukaan budi:
+- bakso
+- soto
+== soal
+Tersedia fakta `ibukota(provinsi, kota)`. Baca nama provinsi, lalu tampilkan ibu kotanya. Kalau tidak ada di fakta, tampilkan `Belum tahu`.
+== petunjuk
+Ubah teks masukan menjadi nama dengan `atom_string(Nama, Baris)`, lalu tanyakan `ibukota(Nama, Kota)` di dalam bentuk jika-maka.
+== awal
+:- initialization(main).
+
+ibukota(kalsel, banjarbaru).
+ibukota(kaltim, samarinda).
+ibukota(kalteng, palangkaraya).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    atom_string(Provinsi, Baris),
+    format("~w~n", [Provinsi]).
+== uji
+>>
+kalsel
+<<
+banjarbaru
+>>
+kaltim
+<<
+samarinda
+>>
+bali
+<<
+Belum tahu
+== jawab
+:- initialization(main).
+
+ibukota(kalsel, banjarbaru).
+ibukota(kaltim, samarinda).
+ibukota(kalteng, palangkaraya).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    atom_string(Provinsi, Baris),
+    (   ibukota(Provinsi, Kota)
+    ->  format("~w~n", [Kota])
+    ;   format("Belum tahu~n")
+    ).
+@@ x-aturan | Aturan keluarga | Menyimpulkan hal baru dari fakta
+Dari fakta siapa orang tua siapa, kita bisa menulis aturan tentang kakek, nenek, dan saudara. `kakek(K, C) :- ayah(K, O), orang_tua(O, C)` dibaca: K adalah kakek C kalau K ayah dari O, dan O orang tua dari C.
+
+Koma berarti "dan". Beberapa aturan dengan nama sama berarti "atau". Tidak ada satu pun langkah pencarian yang perlu ditulis.
+== contoh
+:- initialization(main).
+
+ayah(harun, budi).
+ayah(harun, ani).
+ayah(budi, siti).
+ibu(ani, rudi).
+
+orang_tua(O, A) :- ayah(O, A).
+orang_tua(O, A) :- ibu(O, A).
+kakek(K, C) :- ayah(K, O), orang_tua(O, C).
+saudara(X, Y) :- ayah(A, X), ayah(A, Y), X \= Y.
+
+main :-
+    forall(kakek(K, C), format("~w kakek ~w~n", [K, C])),
+    forall(saudara(X, Y), format("~w saudara ~w~n", [X, Y])).
+== keluaran
+harun kakek siti
+harun kakek rudi
+budi saudara ani
+ani saudara budi
+== soal
+Lengkapi aturan `sepupu(X, Y)`: X dan Y sepupu kalau orang tua X bersaudara dengan orang tua Y. Baca satu nama, lalu tampilkan semua sepupunya.
+== petunjuk
+`sepupu(X, Y) :- orang_tua(A, X), orang_tua(B, Y), saudara(A, B).`
+== awal
+:- initialization(main).
+
+ayah(harun, budi).
+ayah(harun, ani).
+ayah(budi, siti).
+ibu(ani, rudi).
+ibu(ani, dewi).
+
+orang_tua(O, A) :- ayah(O, A).
+orang_tua(O, A) :- ibu(O, A).
+saudara(X, Y) :- ayah(A, X), ayah(A, Y), X \= Y.
+
+main :-
+    read_line_to_string(user_input, Baris),
+    atom_string(Nama, Baris),
+    format("~w~n", [Nama]).
+== uji
+>>
+siti
+<<
+rudi
+dewi
+>>
+rudi
+<<
+siti
+== jawab
+:- initialization(main).
+
+ayah(harun, budi).
+ayah(harun, ani).
+ayah(budi, siti).
+ibu(ani, rudi).
+ibu(ani, dewi).
+
+orang_tua(O, A) :- ayah(O, A).
+orang_tua(O, A) :- ibu(O, A).
+saudara(X, Y) :- ayah(A, X), ayah(A, Y), X \= Y.
+sepupu(X, Y) :- orang_tua(A, X), orang_tua(B, Y), saudara(A, B).
+
+main :-
+    read_line_to_string(user_input, Baris),
+    atom_string(Nama, Baris),
+    forall(sepupu(Nama, S), format("~w~n", [S])).
+@@ x-cari | Mencari jawaban teka-teki | Prolog mencoba semua kemungkinan sendiri
+Kalau sebuah pilihan ternyata tidak cocok, Prolog mundur dan mencoba pilihan berikutnya. Kemampuan ini membuat teka-teki cukup ditulis syaratnya saja.
+
+Contoh ini mencari dua bilangan 1 sampai 20 yang jumlahnya 20 dan hasil kalinya 96.
+== contoh
+:- initialization(main).
+
+cocok(X, Y) :-
+    between(1, 20, X),
+    between(X, 20, Y),
+    X + Y =:= 20,
+    X * Y =:= 96.
+
+main :-
+    forall(cocok(X, Y), format("~w dan ~w~n", [X, Y])).
+== keluaran
+8 dan 12
+== soal
+Baca sebuah bilangan N. Tampilkan semua segitiga siku-siku dengan sisi bulat A, B, C yang C-nya paling besar N, dan A kurang dari B. Satu segitiga per baris, dari C terkecil.
+== petunjuk
+Mulai dari `between(1, N, C)`, lalu `between(1, C, B)`, lalu `between(1, B, A)`, dan syaratnya `A*A + B*B =:= C*C`.
+== uji
+>>
+10
+<<
+3 4 5
+6 8 10
+>>
+20
+<<
+3 4 5
+6 8 10
+5 12 13
+9 12 15
+8 15 17
+12 16 20
+== jawab
+:- initialization(main).
+
+siku(N, A, B, C) :-
+    between(1, N, C),
+    between(1, C, B),
+    between(1, B, A),
+    A * A + B * B =:= C * C.
+
+main :-
+    read_line_to_string(user_input, Baris),
+    number_string(N, Baris),
+    forall(siku(N, A, B, C), format("~w ~w ~w~n", [A, B, C])).

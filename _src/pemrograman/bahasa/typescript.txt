@@ -1,0 +1,540 @@
+nama: TypeScript
+singkat: TS
+tahun: 2012
+oleh: Anders Hejlsberg dan tim Microsoft
+berkas: main.ts
+situs: https://www.typescriptlang.org/
+dok: https://www.typescriptlang.org/docs/handbook/intro.html
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: JavaScript yang memeriksa tipe datamu sebelum programnya dijalankan.
+pakai: Aplikasi web besar|Server Node.js|Kerja tim|Pustaka JavaScript
+terkenal: Visual Studio Code dan Angular ditulis dengan TypeScript.
+@@ tentang
+TypeScript adalah JavaScript ditambah keterangan tipe. Kamu menuliskan bahwa sebuah variabel berisi teks atau bilangan, lalu kompilatornya memberi tahu kalau ada yang tidak cocok, sebelum programnya sempat dijalankan.
+
+Setelah diperiksa, keterangan tipenya dibuang dan yang tersisa adalah JavaScript biasa. Karena itu semua yang kamu tahu tentang JavaScript tetap berlaku di sini.
+@@ pasang
+Pasang Node.js versi LTS dari nodejs.org.
+Di folder proyekmu, jalankan `npm install typescript`.
+Periksa kodenya dengan `npx tsc --noEmit main.ts`. Node.js terbaru bisa langsung menjalankannya dengan `node main.ts`.
+@@ salah
+Menulis any di mana-mana: Tipe `any` mematikan pemeriksaan. Kalau memang belum tahu tipenya, pakai `unknown`.
+Mengira tipenya masih ada saat berjalan: Tipe hilang setelah kompilasi. Data dari internet tetap harus diperiksa sendiri.
+Lupa kemungkinan null: Hasil `prompt()` atau `find()` bisa kosong. Periksa dulu, atau beri cadangan dengan `??`.
+Tipe huruf besar: Tulis `string` dan `number`, bukan `String` dan `Number`.
+@@ halo
+Program TypeScript paling sederhana sama persis dengan JavaScript. Berkasnya berakhiran `.ts`.
+
+Bedanya, sebelum dijalankan kodenya diperiksa dulu. Coba ubah `console.log` menjadi `console.lok` dan lihat pesannya.
+== contoh
+// Baris ini komentar, tidak dijalankan
+console.log("Halo, dunia!");
+console.log("Ini program TypeScript pertamaku.");
+== jawab
+console.log("Selamat datang!");
+console.log("Aku belajar TypeScript.");
+@@ variabel
+Tipe ditulis setelah nama variabel, dipisah titik dua. Tiga yang paling sering dipakai: `string`, `number`, dan `boolean`.
+
+Kalau variabel langsung diisi, tipenya bisa ditebak sendiri, jadi keterangannya boleh tidak ditulis.
+== contoh
+const nama: string = "Budi";
+let umur: number = 15;
+const tinggi: number = 162.5;
+const pelajar = true; // ditebak sebagai boolean
+
+console.log(`Nama: ${nama}`);
+console.log(`Umur: ${umur}`);
+console.log(`Tinggi: ${tinggi}`);
+console.log(`Pelajar: ${pelajar}`);
+== jawab
+const barang: string = "Buku tulis";
+const harga: number = 4500;
+console.log(`${barang} harganya ${harga} rupiah`);
+@@ hitung
+Aturan hitungnya sama dengan JavaScript: hanya ada satu tipe bilangan, `number`. Hasil bagi bulat didapat dengan `Math.trunc()`.
+
+Bedanya, TypeScript menolak hitungan yang tidak masuk akal, misalnya teks dikurangi bilangan.
+== contoh
+const a: number = 17;
+const b: number = 5;
+console.log(`${a} + ${b} = ${a + b}`);
+console.log(`${a} - ${b} = ${a - b}`);
+console.log(`${a} x ${b} = ${a * b}`);
+console.log(`${a} : ${b} = ${Math.trunc(a / b)} sisa ${a % b}`);
+console.log(`Pecahan: ${a / b}`);
+== jawab
+const menit: number = 250;
+const jam: number = Math.trunc(menit / 60);
+console.log(`${jam} jam ${menit % 60} menit`);
+@@ teks
+Semua metode teks JavaScript tersedia. Karena tipenya diketahui, editormu bisa menampilkan daftar metode yang cocok begitu kamu mengetik titik.
+== contoh
+const nama: string = "Siti Aminah";
+console.log("Halo, " + nama + "!");
+console.log(`Panjang: ${nama.length}`);
+console.log(nama.toUpperCase());
+console.log(nama.slice(0, 4));
+== jawab
+const kata: string = "Kalimantan";
+console.log(kata.length);
+console.log(kata.slice(0, 3).toUpperCase());
+@@ masukan
+`prompt()` bisa mengembalikan `null` ketika pengguna menekan Batal. TypeScript memaksamu memikirkannya. Cara paling singkat adalah memberi cadangan dengan `??`: kalau kirinya kosong, pakai yang kanan.
+== contoh
+const nama: string = prompt("Siapa namamu?") ?? "";
+const lahir: number = Number(prompt("Tahun lahir?"));
+console.log(`Halo, ${nama}!`);
+console.log(`Tahun 2027 umurmu ${2027 - lahir}.`);
+== jawab
+const nama: string = prompt() ?? "";
+const umur: number = Number(prompt());
+console.log(`${nama} tahun depan berumur ${umur + 1} tahun`);
+@@ jika
+Bentuknya sama dengan JavaScript. Yang menarik, TypeScript ikut membaca syaratnya. Di dalam `if (nama !== null)`, ia tahu bahwa `nama` pasti berisi teks. Kemampuan ini disebut penyempitan tipe.
+== contoh
+const nilai: number = 78;
+
+if (nilai >= 70) {
+  console.log("Lulus");
+} else {
+  console.log("Belum lulus");
+}
+
+if (nilai >= 85) {
+  console.log("Predikat A");
+} else if (nilai >= 75) {
+  console.log("Predikat B");
+} else {
+  console.log("Predikat C");
+}
+== jawab
+const n: number = Number(prompt());
+if (n % 2 === 0) {
+  console.log("Genap");
+} else {
+  console.log("Ganjil");
+}
+@@ pilihan
+`switch` sama dengan di JavaScript, termasuk kewajiban menulis `break`.
+
+Kalau pilihannya sedikit dan pasti, tuliskan sebagai tipe gabungan, misalnya `type Arah = "kiri" | "kanan"`. Salah ketik nama arahnya langsung ketahuan.
+== contoh
+const hari: number = 3;
+let nama: string;
+
+switch (hari) {
+  case 1: nama = "Senin"; break;
+  case 2: nama = "Selasa"; break;
+  case 3: nama = "Rabu"; break;
+  default: nama = "hari lain";
+}
+console.log(`Hari ke-${hari}: ${nama}`);
+
+switch (hari) {
+  case 6:
+  case 7:
+    console.log("Libur");
+    break;
+  default:
+    console.log("Masuk sekolah");
+}
+== jawab
+const bulan: number = Number(prompt());
+switch (bulan) {
+  case 2:
+    console.log(28);
+    break;
+  case 4:
+  case 6:
+  case 9:
+  case 11:
+    console.log(30);
+    break;
+  default:
+    console.log(31);
+}
+@@ ulang
+`for` di TypeScript sama dengan JavaScript. Penghitung `i` otomatis dianggap `number`, jadi tidak perlu ditulis tipenya.
+== contoh
+let baris: string = "";
+for (let i = 1; i <= 5; i++) {
+  baris += i + " ";
+}
+console.log(baris);
+
+baris = "";
+for (let i = 10; i > 0; i -= 2) {
+  baris += i + " ";
+}
+console.log(baris);
+
+for (let i = 1; i <= 3; i++) {
+  console.log("*".repeat(i));
+}
+== jawab
+const n: number = Number(prompt());
+for (let i = 1; i <= 5; i++) {
+  console.log(`${n} x ${i} = ${n * i}`);
+}
+@@ selama
+`while` mengulang selama syaratnya benar. Pastikan variabel di dalam syaratnya berubah di setiap putaran.
+== contoh
+let tabungan: number = 10000;
+let minggu: number = 0;
+
+while (tabungan < 25000) {
+  tabungan += 5000;
+  minggu++;
+  console.log(`Minggu ${minggu}: ${tabungan}`);
+}
+
+console.log(`Cukup setelah ${minggu} minggu`);
+== jawab
+let jumlah: number = 0;
+let n: number = Number(prompt());
+while (n !== 0) {
+  jumlah += n;
+  n = Number(prompt());
+}
+console.log(jumlah);
+@@ fungsi
+Di fungsilah TypeScript paling terasa. Setiap parameter diberi tipe, dan tipe hasilnya ditulis setelah kurung tutup. `void` berarti fungsi itu tidak mengembalikan apa-apa.
+
+Memanggil `luas("6", 4)` langsung ditolak, padahal di JavaScript biasa kesalahan itu baru ketahuan saat hasilnya aneh.
+== contoh
+function sapa(nama: string): void {
+  console.log(`Halo, ${nama}!`);
+}
+
+const luas = (panjang: number, lebar: number): number => panjang * lebar;
+
+sapa("Andi");
+sapa("Dewi");
+console.log(`Luas: ${luas(6, 4)}`);
+== jawab
+function terbesar(a: number, b: number): number {
+  return a > b ? a : b;
+}
+
+const x: number = Number(prompt());
+const y: number = Number(prompt());
+console.log(terbesar(x, y));
+@@ daftar
+Array ditulis dengan tipe isinya diikuti kurung siku: `string[]` adalah daftar teks, `number[]` daftar bilangan. Mencampur isinya langsung ditolak.
+== contoh
+const buah: string[] = ["apel", "jeruk", "mangga"];
+buah.push("langsat");
+
+console.log(`Banyak buah: ${buah.length}`);
+console.log(`Buah pertama: ${buah[0]}`);
+
+buah.forEach((b, i) => {
+  console.log(`${i + 1}. ${b}`);
+});
+== jawab
+const n: number = Number(prompt());
+const data: number[] = [];
+for (let i = 0; i < n; i++) {
+  data.push(Number(prompt()));
+}
+console.log(data.reverse().join(" "));
+@@ pasangan
+`Record<string, number>` berarti objek yang kuncinya teks dan isinya bilangan. `Map<string, number>` artinya sama, tetapi memakai `Map`.
+
+`Map.get()` bisa mengembalikan `undefined`, dan TypeScript mengingatkanmu untuk menanganinya.
+== contoh
+const stok: Record<string, number> = { beras: 10, gula: 5 };
+stok.beras = 12;
+stok.kopi = 30;
+
+console.log(`Stok gula: ${stok.gula}`);
+console.log(`Telur ada? ${"telur" in stok ? "ya" : "tidak"}`);
+
+for (const [nama, jumlah] of Object.entries(stok)) {
+  console.log(`${nama}: ${jumlah}`);
+}
+== jawab
+const harga = new Map<string, number>([["beras", 15000], ["gula", 17500], ["telur", 28000]]);
+const barang: string = prompt() ?? "";
+console.log(harga.get(barang) ?? "Tidak ada");
+@@ objek
+Setiap isi kelas diberi tipe. Kata `private` membuat isinya hanya bisa dipakai dari dalam kelas, dan `readonly` membuatnya tidak bisa diubah setelah dibuat.
+== contoh
+class Kucing {
+  readonly nama: string;
+  umur: number;
+
+  constructor(nama: string, umur: number) {
+    this.nama = nama;
+    this.umur = umur;
+  }
+
+  suara(): void {
+    console.log(`${this.nama}: Meong!`);
+  }
+
+  ulangTahun(): void {
+    this.umur++;
+  }
+}
+
+const k = new Kucing("Belang", 2);
+console.log(`${k.nama} umur ${k.umur} tahun`);
+k.suara();
+k.ulangTahun();
+console.log(`${k.nama} umur ${k.umur} tahun`);
+== jawab
+class Barang {
+  constructor(public nama: string, private harga: number, private jumlah: number) {}
+
+  total(): number {
+    return this.harga * this.jumlah;
+  }
+}
+
+const b = new Barang(prompt() ?? "", Number(prompt()), Number(prompt()));
+console.log(`${b.nama}: ${b.total()}`);
+@@ galat
+Kesalahan yang ditangkap `catch` bertipe `unknown`, karena siapa pun bisa melempar apa pun. Periksa dulu dengan `instanceof Error` sebelum membaca pesannya.
+== contoh
+function ubah(teks: string): number {
+  const angka = Number(teks);
+  if (Number.isNaN(angka)) {
+    throw new Error(`"${teks}" bukan bilangan`);
+  }
+  return angka;
+}
+
+for (const teks of ["12", "12a"]) {
+  try {
+    console.log(`Hasil: ${ubah(teks) * 10}`);
+  } catch (e) {
+    if (e instanceof Error) console.log(e.message);
+  }
+}
+console.log("Program tetap berjalan");
+== jawab
+function bagi(a: number, b: number): number {
+  if (b === 0) throw new Error("Tidak bisa dibagi nol");
+  return Math.trunc(a / b);
+}
+
+const a: number = Number(prompt());
+const b: number = Number(prompt());
+try {
+  console.log(bagi(a, b));
+} catch (e) {
+  if (e instanceof Error) console.log(e.message);
+}
+@@ nilai
+Fungsi juga punya tipe. `(x: number) => boolean` dibaca "fungsi yang menerima bilangan dan mengembalikan benar atau salah". Saat memakai `filter()` dan `map()`, tipe parameternya ditebak dari isi array.
+== contoh
+const angka: number[] = [3, 8, 5, 12, 7];
+const lebihDariLima: (x: number) => boolean = (x) => x > 5;
+
+const besar = angka.filter(lebihDariLima);
+const duaKali = angka.map((x) => x * 2);
+const jumlah = angka.reduce((total, x) => total + x, 0);
+
+console.log(`Lebih dari 5: ${besar.join(" ")}`);
+console.log(`Dikali dua: ${duaKali.join(" ")}`);
+console.log(`Jumlah: ${jumlah}`);
+== jawab
+const n: number = Number(prompt());
+const deret: number[] = Array.from({ length: n }, (_, i) => i + 1);
+console.log(deret.filter((x) => x % 2 === 0).map((x) => x * x).join(" "));
+@@ proyek
+`interface` mendaftar isi yang wajib dimiliki sebuah objek. Kalau satu barang lupa diberi harga, kesalahannya muncul saat kamu mengetik, bukan saat pembeli sudah menunggu di kasir.
+== contoh
+interface Barang {
+  nama: string;
+  jumlah: number;
+  harga: number;
+}
+
+const keranjang: Barang[] = [
+  { nama: "Beras", jumlah: 2, harga: 15000 },
+  { nama: "Gula", jumlah: 1, harga: 17500 },
+  { nama: "Telur", jumlah: 10, harga: 2500 },
+];
+const garis = "-".repeat(30);
+const kanan = (isi: number, lebar: number): string => String(isi).padStart(lebar);
+
+console.log("WARUNG BU SARI");
+console.log(garis);
+for (const b of keranjang) {
+  console.log(b.nama.padEnd(10) + kanan(b.jumlah, 2) + " x " + kanan(b.harga, 5) + kanan(b.jumlah * b.harga, 10));
+}
+console.log(garis);
+
+const total = keranjang.reduce((t, b) => t + b.jumlah * b.harga, 0);
+const diskon = total >= 50000 ? total * 0.1 : 0;
+console.log("Total".padEnd(20) + kanan(total, 10));
+console.log("Diskon 10%".padEnd(20) + kanan(diskon, 10));
+console.log("Bayar".padEnd(20) + kanan(total - diskon, 10));
+== jawab
+const n: number = Number(prompt());
+let total = 0;
+for (let i = 0; i < n; i++) {
+  const nama: string = prompt() ?? "";
+  const harga: number = Number(prompt());
+  const jumlah: number = Number(prompt());
+  const subtotal = harga * jumlah;
+  total += subtotal;
+  console.log(`${nama} = ${subtotal}`);
+}
+console.log(`Total = ${total}`);
+if (total >= 100000) {
+  const diskon = Math.trunc(total / 10);
+  console.log(`Diskon = ${diskon}`);
+  console.log(`Bayar = ${total - diskon}`);
+}
+@@ x-gabungan | Tipe gabungan | Satu variabel, beberapa kemungkinan
+Tanda `|` menggabungkan tipe. `string | number` berarti boleh teks, boleh bilangan. Yang lebih berguna lagi adalah gabungan bentuk objek yang dibedakan oleh satu penanda, misalnya `jenis`.
+
+Setelah penandanya diperiksa, TypeScript tahu persis isi apa saja yang tersedia.
+== contoh
+type Bangun =
+  | { jenis: "lingkaran"; jari: number }
+  | { jenis: "persegi"; sisi: number }
+  | { jenis: "segitiga"; alas: number; tinggi: number };
+
+function luas(b: Bangun): number {
+  switch (b.jenis) {
+    case "lingkaran": return Math.PI * b.jari ** 2;
+    case "persegi": return b.sisi ** 2;
+    case "segitiga": return (b.alas * b.tinggi) / 2;
+  }
+}
+
+const daftar: Bangun[] = [
+  { jenis: "lingkaran", jari: 7 },
+  { jenis: "persegi", sisi: 5 },
+  { jenis: "segitiga", alas: 6, tinggi: 4 },
+];
+for (const b of daftar) {
+  console.log(`${b.jenis}: ${luas(b).toFixed(2)}`);
+}
+== keluaran
+lingkaran: 153.94
+persegi: 25.00
+segitiga: 12.00
+== soal
+Buat tipe gabungan `Bayar`: `{ cara: "tunai"; uang: number }` atau `{ cara: "kartu"; nomor: string }`. Baca cara bayarnya, lalu isinya. Tampilkan `Tunai 50000` atau `Kartu berakhiran 4417` (empat angka terakhir).
+== petunjuk
+`nomor.slice(-4)` mengambil empat huruf terakhir.
+== jawab
+type Bayar = { cara: "tunai"; uang: number } | { cara: "kartu"; nomor: string };
+
+function tulis(b: Bayar): string {
+  if (b.cara === "tunai") return `Tunai ${b.uang}`;
+  return `Kartu berakhiran ${b.nomor.slice(-4)}`;
+}
+
+const cara = prompt();
+const isi: string = prompt() ?? "";
+const bayar: Bayar = cara === "tunai" ? { cara: "tunai", uang: Number(isi) } : { cara: "kartu", nomor: isi };
+console.log(tulis(bayar));
+== uji
+>>
+tunai
+50000
+<<
+Tunai 50000
+>>
+kartu
+123456784417
+<<
+Kartu berakhiran 4417
+@@ x-generik | Generik | Satu fungsi untuk banyak tipe
+Kadang sebuah fungsi bekerja untuk tipe apa saja, misalnya "ambil isi terakhir". Generik memberi nama sementara untuk tipe itu, biasanya `T`. Tipe yang masuk akan sama dengan tipe yang keluar.
+
+Tanpa generik, kamu terpaksa memakai `any` dan kehilangan pemeriksaan.
+== contoh
+function terakhir<T>(daftar: T[]): T | undefined {
+  return daftar[daftar.length - 1];
+}
+
+class Tumpukan<T> {
+  private isi: T[] = [];
+  taruh(x: T): void { this.isi.push(x); }
+  ambil(): T | undefined { return this.isi.pop(); }
+}
+
+console.log(terakhir([10, 20, 30]));
+console.log(terakhir(["apel", "jeruk"]));
+
+const piring = new Tumpukan<string>();
+piring.taruh("piring besar");
+piring.taruh("piring kecil");
+console.log(piring.ambil());
+== keluaran
+30
+jeruk
+piring kecil
+== soal
+Buat fungsi generik `tukar<A, B>` yang menerima dua nilai dan mengembalikan pasangan terbalik `[B, A]`. Baca dua baris, tukar, lalu tampilkan keduanya dipisah spasi.
+== petunjuk
+Tipe pasangan ditulis `[B, A]`. Hasilnya bisa dibongkar dengan `const [p, q] = tukar(...)`.
+== jawab
+function tukar<A, B>(a: A, b: B): [B, A] {
+  return [b, a];
+}
+
+const [p, q] = tukar(prompt() ?? "", prompt() ?? "");
+console.log(p, q);
+== uji
+>>
+kiri
+kanan
+<<
+kanan kiri
+>>
+satu
+dua
+<<
+dua satu
+@@ x-opsional | Isi yang boleh kosong | Tanda tanya dan nilai cadangan
+Tanda tanya setelah nama, `hp?: string`, berarti isi itu boleh tidak ada. Untuk membacanya dengan aman ada dua alat: `orang.alamat?.kota` berhenti tanpa kesalahan kalau alamatnya kosong, dan `??` memberi nilai cadangan.
+== contoh
+interface Orang {
+  nama: string;
+  hp?: string;
+  alamat?: { kota: string };
+}
+
+const daftar: Orang[] = [
+  { nama: "Ani", hp: "0812", alamat: { kota: "Tanjung" } },
+  { nama: "Budi" },
+];
+
+for (const o of daftar) {
+  console.log(`${o.nama}, ${o.hp ?? "tanpa HP"}, ${o.alamat?.kota ?? "kota tidak diketahui"}`);
+}
+== keluaran
+Ani, 0812, Tanjung
+Budi, tanpa HP, kota tidak diketahui
+== soal
+Baca nama, lalu nomor HP yang boleh kosong. Simpan dalam objek dengan `hp?: string`. Tampilkan `Ani (0812)` kalau ada nomornya, atau `Budi (tanpa nomor)` kalau kosong.
+== petunjuk
+Ubah teks kosong menjadi `undefined` saat mengisi objeknya: `hp: hp || undefined`.
+== jawab
+interface Orang { nama: string; hp?: string }
+
+const nama = prompt() ?? "";
+const hp = prompt() ?? "";
+const o: Orang = { nama, hp: hp || undefined };
+console.log(`${o.nama} (${o.hp ?? "tanpa nomor"})`);
+== uji
+>>
+Ani
+0812
+<<
+Ani (0812)
+>>
+Budi
+
+<<
+Budi (tanpa nomor)

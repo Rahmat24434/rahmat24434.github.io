@@ -41,6 +41,12 @@
     var tp = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; tp.disconnect(); muat().then(function () { var t0 = 0; (function l(t) { if (pegang || P.classList.contains('pernah')) return; if (!t0) t0 = t; var p = Math.min(1, Math.max(0, (t - t0 - 250) / 2600)); a = N * (1 - Math.pow(1 - p, 3)); gambar(); if (p < 1) jln = requestAnimationFrame(l); else a = 0; })(performance.now()); }, function () { /* abaikan */ }); }, { threshold: .55 }); tp.observe(P);
   })();
 
+  // Kodingku: tombol bahasa mengganti baris program di layar kecil
+  var KD = d.querySelector('[data-koding]');
+  if (KD) (function () { var k = KD.querySelector('code'), t = KD.querySelector('.kd-layar a'), jm = 0;
+    KD.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; KD.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); t.href = '/pemrograman/' + b.getAttribute('data-id') + '/'; t.textContent = 'Belajar ' + b.getAttribute('data-nm'); var s = b.getAttribute('data-kd'), i = 0; clearInterval(jm); if (diam) { k.textContent = s; return; } k.textContent = ''; jm = setInterval(function () { i += 2; k.textContent = s.slice(0, i); if (i >= s.length) clearInterval(jm); }, 16); });
+  })();
+
   // radio: jarum digeser, jenis siaran terdekat menyala dan tombolnya ikut berganti
   var Z = d.querySelector('[data-dial]');
   if (Z) (function () { var r = Z.querySelector('input'), l = Z.querySelectorAll('a'), t = d.querySelector('.rd-nyala');

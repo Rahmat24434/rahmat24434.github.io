@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Fortran: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Fortran: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/fortran/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/fortran/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Fortran: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Fortran: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Fortran","item":"https://urusanku.id/pemrograman/fortran/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/fortran/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/fortran/">Fortran</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Fortran</h1><p>16 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/fortran/">Kembali ke pelajaran Fortran</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/fortran/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=k>program</i> halo
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=c>! Baris ini komentar, tidak dijalankan</i>
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Halo, dunia!"</i>
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Ini program Fortran pertamaku."</i>
+<i class=k>end</i> <i class=k>program</i> halo</code></pre></section><section><h2><a href="/pemrograman/fortran/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>program</i> data_diri
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>20</i>) :: nama = <i class=s>"Budi"</i>
+  <i class=k>integer</i> :: umur = <i class=n>15</i>
+  <i class=k>real</i> :: tinggi = <i class=n>162.5</i>
+  <i class=k>logical</i> :: pelajar = <i class=k>.true.</i>
+
+  <i class=k>print</i> <i class=s>'(a, a)'</i>, <i class=s>"Nama: "</i>, <i class=t>trim</i>(nama)
+  <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Umur: "</i>, umur
+  <i class=k>print</i> <i class=s>'(a, f0.1)'</i>, <i class=s>"Tinggi: "</i>, tinggi
+  <i class=k>print</i> <i class=s>'(a, a)'</i>, <i class=s>"Pelajar: "</i>, <i class=t>trim</i>(<i class=f>merge</i>(<i class=s>"true "</i>, <i class=s>"false"</i>, pelajar))
+<i class=k>end</i> <i class=k>program</i> data_diri</code></pre></section><section><h2><a href="/pemrograman/fortran/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>program</i> hitung
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: a = <i class=n>17</i>, b = <i class=n>5</i>
+  <i class=k>print</i> <i class=s>'(i0, a, i0, a, i0)'</i>, a, <i class=s>" + "</i>, b, <i class=s>" = "</i>, a + b
+  <i class=k>print</i> <i class=s>'(i0, a, i0, a, i0)'</i>, a, <i class=s>" - "</i>, b, <i class=s>" = "</i>, a - b
+  <i class=k>print</i> <i class=s>'(i0, a, i0, a, i0)'</i>, a, <i class=s>" x "</i>, b, <i class=s>" = "</i>, a * b
+  <i class=k>print</i> <i class=s>'(i0, a, i0, a, i0, a, i0)'</i>, a, <i class=s>" : "</i>, b, <i class=s>" = "</i>, a / b, <i class=s>" sisa "</i>, <i class=t>mod</i>(a, b)
+  <i class=k>print</i> <i class=s>'(a, f3.1)'</i>, <i class=s>"Pecahan: "</i>, <i class=k>real</i>(a) / b
+<i class=k>end</i> <i class=k>program</i> hitung</code></pre></section><section><h2><a href="/pemrograman/fortran/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>program</i> teks
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>20</i>) :: nama = <i class=s>"Siti Aminah"</i>, besar
+  <i class=k>integer</i> :: i
+
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Halo, "</i> // <i class=t>trim</i>(nama) // <i class=s>"!"</i>
+  <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Panjang: "</i>, <i class=t>len_trim</i>(nama)
+
+  besar = nama
+  <i class=k>do</i> i = <i class=n>1</i>, <i class=t>len_trim</i>(besar)
+    <i class=k>if</i> (<i class=f>besar</i>(i:i) &gt;= <i class=s>"a"</i> <i class=k>.and.</i> <i class=f>besar</i>(i:i) &lt;= <i class=s>"z"</i>) <i class=f>besar</i>(i:i) = <i class=t>achar</i>(<i class=t>iachar</i>(<i class=f>besar</i>(i:i)) - <i class=n>32</i>)
+  <i class=k>end</i> <i class=k>do</i>
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=t>trim</i>(besar)
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=f>nama</i>(<i class=n>1</i>:<i class=n>4</i>)
+<i class=k>end</i> <i class=k>program</i> teks</code></pre></section><section><h2><a href="/pemrograman/fortran/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>program</i> masukan
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>50</i>) :: nama
+  <i class=k>integer</i> :: lahir
+  <i class=k>read</i> <i class=s>'(a)'</i>, nama
+  <i class=k>read</i> *, lahir
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Halo, "</i> // <i class=t>trim</i>(nama) // <i class=s>"!"</i>
+  <i class=k>print</i> <i class=s>'(a, i0, a)'</i>, <i class=s>"Tahun 2027 umurmu "</i>, <i class=n>2027</i> - lahir, <i class=s>"."</i>
+<i class=k>end</i> <i class=k>program</i> masukan</code></pre></section><section><h2><a href="/pemrograman/fortran/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>program</i> cek_nilai
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: nilai = <i class=n>78</i>
+
+  <i class=k>if</i> (nilai &gt;= <i class=n>70</i>) <i class=k>then</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Lulus"</i>
+  <i class=k>else</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Belum lulus"</i>
+  <i class=k>end</i> <i class=k>if</i>
+
+  <i class=k>if</i> (nilai &gt;= <i class=n>85</i>) <i class=k>then</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Predikat A"</i>
+  <i class=k>else</i> <i class=k>if</i> (nilai &gt;= <i class=n>75</i>) <i class=k>then</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Predikat B"</i>
+  <i class=k>else</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Predikat C"</i>
+  <i class=k>end</i> <i class=k>if</i>
+<i class=k>end</i> <i class=k>program</i> cek_nilai</code></pre></section><section><h2><a href="/pemrograman/fortran/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>program</i> nama_hari
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: hari = <i class=n>3</i>
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: nama
+
+  <i class=k>select</i> <i class=k>case</i> (hari)
+  <i class=k>case</i> (<i class=n>1</i>)
+    nama = <i class=s>"Senin"</i>
+  <i class=k>case</i> (<i class=n>2</i>)
+    nama = <i class=s>"Selasa"</i>
+  <i class=k>case</i> (<i class=n>3</i>)
+    nama = <i class=s>"Rabu"</i>
+  <i class=k>case</i> <i class=k>default</i>
+    nama = <i class=s>"hari lain"</i>
+  <i class=k>end</i> <i class=k>select</i>
+  <i class=k>print</i> <i class=s>'(a, i0, a, a)'</i>, <i class=s>"Hari ke-"</i>, hari, <i class=s>": "</i>, <i class=t>trim</i>(nama)
+
+  <i class=k>select</i> <i class=k>case</i> (hari)
+  <i class=k>case</i> (<i class=n>6</i>, <i class=n>7</i>)
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Libur"</i>
+  <i class=k>case</i> <i class=k>default</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Masuk sekolah"</i>
+  <i class=k>end</i> <i class=k>select</i>
+<i class=k>end</i> <i class=k>program</i> nama_hari</code></pre></section><section><h2><a href="/pemrograman/fortran/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>program</i> ulang
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: i
+  <i class=k>print</i> <i class=s>'(*(i0, 1x))'</i>, (i, i = <i class=n>1</i>, <i class=n>5</i>)
+  <i class=k>print</i> <i class=s>'(*(i0, 1x))'</i>, (i, i = <i class=n>10</i>, <i class=n>2</i>, -<i class=n>2</i>)
+  <i class=k>do</i> i = <i class=n>1</i>, <i class=n>3</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=t>repeat</i>(<i class=s>"*"</i>, i)
+  <i class=k>end</i> <i class=k>do</i>
+<i class=k>end</i> <i class=k>program</i> ulang</code></pre></section><section><h2><a href="/pemrograman/fortran/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>program</i> menabung
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: tabungan = <i class=n>10000</i>, minggu = <i class=n>0</i>
+
+  <i class=k>do</i> <i class=k>while</i> (tabungan &lt; <i class=n>25000</i>)
+    tabungan = tabungan + <i class=n>5000</i>
+    minggu = minggu + <i class=n>1</i>
+    <i class=k>print</i> <i class=s>'(a, i0, a, i0)'</i>, <i class=s>"Minggu "</i>, minggu, <i class=s>": "</i>, tabungan
+  <i class=k>end</i> <i class=k>do</i>
+
+  <i class=k>print</i> <i class=s>'(a, i0, a)'</i>, <i class=s>"Cukup setelah "</i>, minggu, <i class=s>" minggu"</i>
+<i class=k>end</i> <i class=k>program</i> menabung</code></pre></section><section><h2><a href="/pemrograman/fortran/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>program</i> fungsi
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>call</i> <i class=f>sapa</i>(<i class=s>"Andi"</i>)
+  <i class=k>call</i> <i class=f>sapa</i>(<i class=s>"Dewi"</i>)
+  <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Luas: "</i>, <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>)
+
+<i class=k>contains</i>
+
+  <i class=k>subroutine</i> <i class=f>sapa</i>(nama)
+    <i class=k>character</i>(<i class=t>len</i>=*), <i class=k>intent</i>(<i class=k>in</i>) :: nama
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Halo, "</i> // nama // <i class=s>"!"</i>
+  <i class=k>end</i> <i class=k>subroutine</i> sapa
+
+  <i class=k>integer</i> <i class=k>function</i> <i class=f>luas</i>(panjang, lebar)
+    <i class=k>integer</i>, <i class=k>intent</i>(<i class=k>in</i>) :: panjang, lebar
+    luas = panjang * lebar
+  <i class=k>end</i> <i class=k>function</i> luas
+
+<i class=k>end</i> <i class=k>program</i> fungsi</code></pre></section><section><h2><a href="/pemrograman/fortran/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>program</i> daftar_buah
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>), <i class=k>allocatable</i> :: <i class=f>buah</i>(:)
+  <i class=k>integer</i> :: i
+
+  buah = [<i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: <i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>]
+  buah = [<i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: buah, <i class=s>"langsat"</i>]
+
+  <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Banyak buah: "</i>, <i class=t>size</i>(buah)
+  <i class=k>print</i> <i class=s>'(a, a)'</i>, <i class=s>"Buah pertama: "</i>, <i class=t>trim</i>(<i class=f>buah</i>(<i class=n>1</i>))
+  <i class=k>do</i> i = <i class=n>1</i>, <i class=t>size</i>(buah)
+    <i class=k>print</i> <i class=s>'(i0, a, a)'</i>, i, <i class=s>". "</i>, <i class=t>trim</i>(<i class=f>buah</i>(i))
+  <i class=k>end</i> <i class=k>do</i>
+<i class=k>end</i> <i class=k>program</i> daftar_buah</code></pre></section><section><h2><a href="/pemrograman/fortran/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>program</i> catat_stok
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: <i class=f>nama</i>(<i class=n>3</i>) = [<i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: <i class=s>"beras"</i>, <i class=s>"gula"</i>, <i class=s>"kopi"</i>]
+  <i class=k>integer</i> :: <i class=f>jumlah</i>(<i class=n>3</i>) = [<i class=n>10</i>, <i class=n>5</i>, <i class=n>30</i>]
+  <i class=k>integer</i> :: i
+
+  <i class=f>jumlah</i>(<i class=f>cari</i>(<i class=s>"beras"</i>)) = <i class=n>12</i>
+  <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Stok gula: "</i>, <i class=f>jumlah</i>(<i class=f>cari</i>(<i class=s>"gula"</i>))
+  <i class=k>print</i> <i class=s>'(a, a)'</i>, <i class=s>"Telur ada? "</i>, <i class=t>trim</i>(<i class=f>merge</i>(<i class=s>"ya   "</i>, <i class=s>"tidak"</i>, <i class=f>cari</i>(<i class=s>"telur"</i>) &gt; <i class=n>0</i>))
+  <i class=k>do</i> i = <i class=n>1</i>, <i class=n>3</i>
+    <i class=k>print</i> <i class=s>'(a, a, i0)'</i>, <i class=t>trim</i>(<i class=f>nama</i>(i)), <i class=s>": "</i>, <i class=f>jumlah</i>(i)
+  <i class=k>end</i> <i class=k>do</i>
+
+<i class=k>contains</i>
+
+  <i class=k>integer</i> <i class=k>function</i> <i class=f>cari</i>(kunci)
+    <i class=k>character</i>(<i class=t>len</i>=*), <i class=k>intent</i>(<i class=k>in</i>) :: kunci
+    <i class=k>integer</i> :: j
+    cari = <i class=n>0</i>
+    <i class=k>do</i> j = <i class=n>1</i>, <i class=t>size</i>(nama)
+      <i class=k>if</i> (<i class=f>nama</i>(j) == kunci) cari = j
+    <i class=k>end</i> <i class=k>do</i>
+  <i class=k>end</i> <i class=k>function</i> cari
+
+<i class=k>end</i> <i class=k>program</i> catat_stok</code></pre></section><section><h2><a href="/pemrograman/fortran/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>module</i> peliharaan
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>type</i> :: kucing
+    <i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: nama
+    <i class=k>integer</i> :: umur
+  <i class=k>contains</i>
+    <i class=k>procedure</i> :: suara, ulang_tahun, keterangan
+  <i class=k>end</i> <i class=k>type</i> kucing
+
+<i class=k>contains</i>
+
+  <i class=k>subroutine</i> <i class=f>suara</i>(self)
+    <i class=k>class</i>(kucing), <i class=k>intent</i>(<i class=k>in</i>) :: self
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=t>trim</i>(self%nama) // <i class=s>": Meong!"</i>
+  <i class=k>end</i> <i class=k>subroutine</i> suara
+
+  <i class=k>subroutine</i> <i class=f>ulang_tahun</i>(self)
+    <i class=k>class</i>(kucing), <i class=k>intent</i>(<i class=k>inout</i>) :: self
+    self%umur = self%umur + <i class=n>1</i>
+  <i class=k>end</i> <i class=k>subroutine</i> ulang_tahun
+
+  <i class=k>subroutine</i> <i class=f>keterangan</i>(self)
+    <i class=k>class</i>(kucing), <i class=k>intent</i>(<i class=k>in</i>) :: self
+    <i class=k>print</i> <i class=s>'(a, a, i0, a)'</i>, <i class=t>trim</i>(self%nama), <i class=s>" umur "</i>, self%umur, <i class=s>" tahun"</i>
+  <i class=k>end</i> <i class=k>subroutine</i> keterangan
+
+<i class=k>end</i> <i class=k>module</i> peliharaan
+
+<i class=k>program</i> utama
+  <i class=k>use</i> peliharaan
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>type</i>(kucing) :: k
+  k = <i class=f>kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+  <i class=k>call</i> k%<i class=f>keterangan</i>()
+  <i class=k>call</i> k%<i class=f>suara</i>()
+  <i class=k>call</i> k%<i class=f>ulang_tahun</i>()
+  <i class=k>call</i> k%<i class=f>keterangan</i>()
+<i class=k>end</i> <i class=k>program</i> utama</code></pre></section><section><h2><a href="/pemrograman/fortran/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>program</i> aman
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>call</i> <i class=f>ubah</i>(<i class=s>"12"</i>)
+  <i class=k>call</i> <i class=f>ubah</i>(<i class=s>"12a"</i>)
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Program tetap berjalan"</i>
+
+<i class=k>contains</i>
+
+  <i class=k>subroutine</i> <i class=f>ubah</i>(teks)
+    <i class=k>character</i>(<i class=t>len</i>=*), <i class=k>intent</i>(<i class=k>in</i>) :: teks
+    <i class=k>integer</i> :: angka, kode
+    <i class=k>read</i> (teks, *, iostat=kode) angka
+    <i class=k>if</i> (kode == <i class=n>0</i>) <i class=k>then</i>
+      <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Hasil: "</i>, angka * <i class=n>10</i>
+    <i class=k>else</i>
+      <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>'"'</i> // teks // <i class=s>'" bukan bilangan'</i>
+    <i class=k>end</i> <i class=k>if</i>
+  <i class=k>end</i> <i class=k>subroutine</i> ubah
+
+<i class=k>end</i> <i class=k>program</i> aman</code></pre></section><section><h2><a href="/pemrograman/fortran/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>program</i> olah_angka
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: <i class=f>angka</i>(<i class=n>5</i>) = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+  <i class=k>print</i> <i class=s>'(a, *(1x, i0))'</i>, <i class=s>"Lebih dari 5:"</i>, <i class=f>pack</i>(angka, angka &gt; <i class=n>5</i>)
+  <i class=k>print</i> <i class=s>'(a, *(1x, i0))'</i>, <i class=s>"Dikali dua:"</i>, angka * <i class=n>2</i>
+  <i class=k>print</i> <i class=s>'(a, i0)'</i>, <i class=s>"Jumlah: "</i>, <i class=t>sum</i>(angka)
+<i class=k>end</i> <i class=k>program</i> olah_angka</code></pre></section><section><h2><a href="/pemrograman/fortran/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>program</i> struk
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>type</i> :: barang
+    <i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: nama
+    <i class=k>integer</i> :: jumlah, harga
+  <i class=k>end</i> <i class=k>type</i> barang
+  <i class=k>type</i>(barang) :: <i class=f>keranjang</i>(<i class=n>3</i>)
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>20</i>) :: <i class=f>judul</i>(<i class=n>3</i>) = [<i class=k>character</i>(<i class=t>len</i>=<i class=n>20</i>) :: <i class=s>"Total"</i>, <i class=s>"Diskon 10%"</i>, <i class=s>"Bayar"</i>]
+  <i class=k>integer</i> :: i, total, diskon, <i class=f>nilai</i>(<i class=n>3</i>)
+
+  keranjang = [<i class=f>barang</i>(<i class=s>"Beras"</i>, <i class=n>2</i>, <i class=n>15000</i>), <i class=f>barang</i>(<i class=s>"Gula"</i>, <i class=n>1</i>, <i class=n>17500</i>), <i class=f>barang</i>(<i class=s>"Telur"</i>, <i class=n>10</i>, <i class=n>2500</i>)]
+
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"WARUNG BU SARI"</i>
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=t>repeat</i>(<i class=s>"-"</i>, <i class=n>30</i>)
+  <i class=k>do</i> i = <i class=n>1</i>, <i class=n>3</i>
+    <i class=f>associate</i> (b =&gt; <i class=f>keranjang</i>(i))
+      <i class=k>print</i> <i class=s>'(a, i2, a, i5, i10)'</i>, b%nama, b%jumlah, <i class=s>" x "</i>, b%harga, b%jumlah * b%harga
+    <i class=k>end</i> associate
+  <i class=k>end</i> <i class=k>do</i>
+  <i class=k>print</i> <i class=s>'(a)'</i>, <i class=t>repeat</i>(<i class=s>"-"</i>, <i class=n>30</i>)
+
+  total = <i class=t>sum</i>(keranjang%jumlah * keranjang%harga)
+  diskon = <i class=f>merge</i>(total / <i class=n>10</i>, <i class=n>0</i>, total &gt;= <i class=n>50000</i>)
+  nilai = [total, diskon, total - diskon]
+  <i class=k>do</i> i = <i class=n>1</i>, <i class=n>3</i>
+    <i class=k>print</i> <i class=s>'(a, i10)'</i>, <i class=f>judul</i>(i), <i class=f>nilai</i>(i)
+  <i class=k>end</i> <i class=k>do</i>
+<i class=k>end</i> <i class=k>program</i> struk</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

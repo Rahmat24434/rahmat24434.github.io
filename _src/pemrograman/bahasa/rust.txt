@@ -1,0 +1,764 @@
+nama: Rust
+singkat: Rs
+tahun: 2015
+oleh: Graydon Hoare, dikembangkan Mozilla
+berkas: main.rs
+situs: https://www.rust-lang.org/
+dok: https://doc.rust-lang.org/book/
+sulit: 5
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Secepat C++ tanpa kesalahan memori, dengan kompilator yang cerewet.
+pakai: Sistem operasi|Browser|Perkakas baris perintah|WebAssembly
+terkenal: Kernel Linux menerima kode Rust sejak versi 6.1.
+@@ tentang
+Rust menjanjikan dua hal yang dulu dianggap bertentangan: cepat seperti C++, dan aman dari kesalahan memori. Caranya dengan aturan kepemilikan. Setiap nilai punya satu pemilik, dan kompilator memeriksa siapa yang boleh memakai apa.
+
+Akibatnya, belajar Rust di awal terasa seperti berdebat dengan kompilator. Sabar saja. Pesan kesalahannya termasuk yang paling jelas di antara semua bahasa, sering lengkap dengan saran perbaikannya. Versi 1.0 terbit tahun 2015, setelah dikembangkan bertahun-tahun.
+@@ pasang
+Buka rustup.rs dan ikuti petunjuk pemasangannya. `rustup` memasang kompilator sekaligus alat pengelola proyek bernama Cargo.
+Ketik `rustc --version` untuk memastikan.
+Buat proyek dengan `cargo new latihan`, masuk ke foldernya, lalu jalankan `cargo run`.
+@@ salah
+Memakai nilai yang sudah pindah: Setelah `let b = a;`, teks `a` tidak bisa dipakai lagi. Pinjam dengan `&a`, atau salin dengan `a.clone()`.
+Lupa mut: Variabel tidak bisa diubah kecuali dibuat dengan `let mut`.
+Titik koma di akhir fungsi: Baris terakhir tanpa titik koma menjadi hasil fungsi. Dengan titik koma, hasilnya kosong.
+Langsung unwrap(): Program berhenti kalau ternyata gagal. Tangani dengan `match` atau `?`.
+@@ halo
+`println!` memakai tanda seru karena bukan fungsi biasa, melainkan makro yang diperiksa saat kompilasi. Program mulai dari `fn main()`.
+== contoh
+fn main() {
+    // Baris ini komentar, tidak dijalankan
+    println!("Halo, dunia!");
+    println!("Ini program Rust pertamaku.");
+}
+== jawab
+fn main() {
+    println!("Selamat datang!");
+    println!("Aku belajar Rust.");
+}
+@@ variabel
+`let` membuat variabel yang tidak bisa diubah. Tambahkan `mut` kalau isinya memang akan berubah. Tipenya ditebak sendiri, atau ditulis setelah titik dua.
+
+`i32` adalah bilangan bulat biasa, `f64` pecahan, `bool` benar atau salah, dan `&str` teks tetap. Isi `{nama}` di dalam teks diganti dengan nilainya.
+== contoh
+fn main() {
+    let nama = "Budi";
+    let umur: i32 = 15;
+    let tinggi = 162.5;
+    let pelajar = true;
+
+    println!("Nama: {nama}");
+    println!("Umur: {umur}");
+    println!("Tinggi: {tinggi}");
+    println!("Pelajar: {pelajar}");
+}
+== jawab
+fn main() {
+    let barang = "Buku tulis";
+    let harga = 4500;
+    println!("{barang} harganya {harga} rupiah");
+}
+@@ hitung
+Membagi dua bilangan bulat membuang pecahannya. Rust tidak pernah mencampur tipe diam-diam. Untuk mendapat pecahan, ubah keduanya dengan `as f64`.
+
+Di dalam `{}` hanya boleh ada nama variabel. Untuk hitungan, tulis `{}` kosong lalu berikan nilainya setelah koma.
+== contoh
+fn main() {
+    let a = 17;
+    let b = 5;
+    println!("{a} + {b} = {}", a + b);
+    println!("{a} - {b} = {}", a - b);
+    println!("{a} x {b} = {}", a * b);
+    println!("{a} : {b} = {} sisa {}", a / b, a % b);
+    println!("Pecahan: {}", a as f64 / b as f64);
+}
+== jawab
+fn main() {
+    let menit = 250;
+    println!("{} jam {} menit", menit / 60, menit % 60);
+}
+@@ teks
+Rust membedakan `&str`, potongan teks yang dipinjam, dan `String`, teks yang dimiliki dan bisa dipanjangkan. Teks di antara kutip bertipe `&str`. Ubah menjadi `String` dengan `to_string()`.
+
+`format!` bekerja seperti `println!`, tetapi hasilnya menjadi `String`, bukan ditampilkan.
+== contoh
+fn main() {
+    let nama = "Siti Aminah";
+    let sapaan = format!("Halo, {nama}!");
+    println!("{sapaan}");
+    println!("Panjang: {}", nama.len());
+    println!("{}", nama.to_uppercase());
+    println!("{}", &nama[..4]);
+}
+== jawab
+fn main() {
+    let kata = "Kalimantan";
+    println!("{}", kata.len());
+    println!("{}", kata[..3].to_uppercase());
+}
+@@ masukan
+`read_line()` menambahkan ketikan ke `String` yang kamu sediakan, termasuk tanda pindah barisnya. Bersihkan dengan `trim()`, lalu ubah menjadi bilangan dengan `parse()`.
+
+`unwrap()` mengambil hasilnya dan menghentikan program kalau gagal. Untuk latihan boleh, untuk program sungguhan sebaiknya ditangani.
+== contoh
+use std::io;
+
+fn baca() -> String {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().to_string()
+}
+
+fn main() {
+    let nama = baca();
+    let lahir: i32 = baca().parse().unwrap();
+    println!("Halo, {nama}!");
+    println!("Tahun 2027 umurmu {}.", 2027 - lahir);
+}
+== jawab
+use std::io;
+
+fn baca() -> String {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().to_string()
+}
+
+fn main() {
+    let nama = baca();
+    let umur: i32 = baca().parse().unwrap();
+    println!("{nama} tahun depan berumur {} tahun", umur + 1);
+}
+@@ jika
+Syarat tidak memakai kurung, dan harus bernilai `bool`. `if` juga menghasilkan nilai, jadi hasilnya bisa langsung disimpan seperti di contoh bagian bawah.
+== contoh
+fn main() {
+    let nilai = 78;
+
+    if nilai >= 70 {
+        println!("Lulus");
+    } else {
+        println!("Belum lulus");
+    }
+
+    let predikat = if nilai >= 85 {
+        "A"
+    } else if nilai >= 75 {
+        "B"
+    } else {
+        "C"
+    };
+    println!("Predikat {predikat}");
+}
+== jawab
+use std::io;
+
+fn main() {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    let n: i32 = baris.trim().parse().unwrap();
+    if n % 2 == 0 {
+        println!("Genap");
+    } else {
+        println!("Ganjil");
+    }
+}
+@@ pilihan
+`match` membandingkan satu nilai dengan beberapa pola dan menghasilkan nilai. Semua kemungkinan harus tertangani. Kalau ada yang terlewat, kompilator menolak, dan `_` dipakai untuk sisanya.
+
+Pola bisa digabung dengan `|` atau berupa rentang seperti `1..=5`.
+== contoh
+fn main() {
+    let hari = 3;
+
+    let nama = match hari {
+        1 => "Senin",
+        2 => "Selasa",
+        3 => "Rabu",
+        _ => "hari lain",
+    };
+    println!("Hari ke-{hari}: {nama}");
+
+    match hari {
+        6 | 7 => println!("Libur"),
+        _ => println!("Masuk sekolah"),
+    }
+}
+== jawab
+use std::io;
+
+fn main() {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    let bulan: u32 = baris.trim().parse().unwrap();
+    let hari = match bulan {
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    println!("{hari}");
+}
+@@ ulang
+`1..6` berarti 1 sampai 5, sedangkan `1..=5` menyertakan angka terakhirnya. Hitung mundur ditulis dengan `rev()`, dan langkahnya dengan `step_by()`.
+
+`print!` tanpa `ln` tidak pindah baris.
+== contoh
+fn main() {
+    for i in 1..=5 {
+        print!("{i} ");
+    }
+    println!();
+
+    for i in (2..=10).rev().step_by(2) {
+        print!("{i} ");
+    }
+    println!();
+
+    for i in 1..=3 {
+        println!("{}", "*".repeat(i));
+    }
+}
+== jawab
+use std::io;
+
+fn main() {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    let n: i32 = baris.trim().parse().unwrap();
+    for i in 1..=5 {
+        println!("{n} x {i} = {}", n * i);
+    }
+}
+@@ selama
+`while` mengulang selama syaratnya benar. Ada juga `loop`, perulangan tanpa syarat yang baru berhenti saat bertemu `break`. Uniknya, `break` pada `loop` boleh membawa hasil.
+== contoh
+fn main() {
+    let mut tabungan = 10000;
+    let mut minggu = 0;
+
+    while tabungan < 25000 {
+        tabungan += 5000;
+        minggu += 1;
+        println!("Minggu {minggu}: {tabungan}");
+    }
+
+    println!("Cukup setelah {minggu} minggu");
+}
+== jawab
+use std::io;
+
+fn main() {
+    let mut jumlah = 0;
+    loop {
+        let mut baris = String::new();
+        io::stdin().read_line(&mut baris).unwrap();
+        let n: i32 = baris.trim().parse().unwrap();
+        if n == 0 {
+            break;
+        }
+        jumlah += n;
+    }
+    println!("{jumlah}");
+}
+@@ fungsi
+Tipe setiap parameter wajib ditulis, tipe hasil ditulis setelah `->`. Baris terakhir tanpa titik koma otomatis menjadi hasil fungsi, jadi `return` jarang diperlukan.
+== contoh
+fn sapa(nama: &str) {
+    println!("Halo, {nama}!");
+}
+
+fn luas(panjang: i32, lebar: i32) -> i32 {
+    panjang * lebar
+}
+
+fn main() {
+    sapa("Andi");
+    sapa("Dewi");
+    println!("Luas: {}", luas(6, 4));
+}
+== jawab
+use std::io;
+
+fn terbesar(a: i32, b: i32) -> i32 {
+    if a > b { a } else { b }
+}
+
+fn baca() -> i32 {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().parse().unwrap()
+}
+
+fn main() {
+    let x = baca();
+    let y = baca();
+    println!("{}", terbesar(x, y));
+}
+@@ daftar
+Daftar yang bisa bertambah bernama `Vec`, dibuat dengan `vec![]`. `push()` menambah di belakang.
+
+Saat diulang, tulis `&buah` supaya isinya hanya dipinjam. Tanpa `&`, daftarnya habis dipakai dan tidak bisa disentuh lagi setelah perulangan.
+== contoh
+fn main() {
+    let mut buah = vec!["apel", "jeruk", "mangga"];
+    buah.push("langsat");
+
+    println!("Banyak buah: {}", buah.len());
+    println!("Buah pertama: {}", buah[0]);
+
+    for (i, b) in buah.iter().enumerate() {
+        println!("{}. {b}", i + 1);
+    }
+}
+== jawab
+use std::io;
+
+fn baca() -> i32 {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().parse().unwrap()
+}
+
+fn main() {
+    let n = baca();
+    let data: Vec<i32> = (0..n).map(|_| baca()).collect();
+    for x in data.iter().rev() {
+        print!("{x} ");
+    }
+    println!();
+}
+@@ pasangan
+`BTreeMap` menyimpan pasangan kunci dan nilai yang selalu terurut. `HashMap` lebih cepat tetapi urutannya acak. Keduanya harus diimpor dulu.
+
+`get()` mengembalikan `Option`: `Some(nilai)` kalau ada, `None` kalau tidak. Rust tidak punya `null`.
+== contoh
+use std::collections::BTreeMap;
+
+fn main() {
+    let mut stok = BTreeMap::from([("beras", 10), ("gula", 5)]);
+    stok.insert("beras", 12);
+    stok.insert("kopi", 30);
+
+    println!("Stok gula: {}", stok["gula"]);
+    println!("Telur ada? {}", if stok.contains_key("telur") { "ya" } else { "tidak" });
+
+    for (nama, jumlah) in &stok {
+        println!("{nama}: {jumlah}");
+    }
+}
+== jawab
+use std::collections::HashMap;
+use std::io;
+
+fn main() {
+    let harga = HashMap::from([("beras", 15000), ("gula", 17500), ("telur", 28000)]);
+    let mut barang = String::new();
+    io::stdin().read_line(&mut barang).unwrap();
+    match harga.get(barang.trim()) {
+        Some(h) => println!("{h}"),
+        None => println!("Tidak ada"),
+    }
+}
+@@ objek
+Data ditulis di `struct`, metodenya di blok `impl` terpisah. `&self` berarti metode hanya membaca, `&mut self` berarti boleh mengubah.
+
+Fungsi `new` hanya kebiasaan, bukan kata khusus. Memanggilnya memakai titik dua ganda: `Kucing::new(...)`.
+== contoh
+struct Kucing {
+    nama: String,
+    umur: u32,
+}
+
+impl Kucing {
+    fn new(nama: &str, umur: u32) -> Self {
+        Kucing { nama: nama.to_string(), umur }
+    }
+
+    fn suara(&self) {
+        println!("{}: Meong!", self.nama);
+    }
+
+    fn ulang_tahun(&mut self) {
+        self.umur += 1;
+    }
+}
+
+fn main() {
+    let mut k = Kucing::new("Belang", 2);
+    println!("{} umur {} tahun", k.nama, k.umur);
+    k.suara();
+    k.ulang_tahun();
+    println!("{} umur {} tahun", k.nama, k.umur);
+}
+== jawab
+use std::io;
+
+struct Barang {
+    nama: String,
+    harga: i32,
+    jumlah: i32,
+}
+
+impl Barang {
+    fn total(&self) -> i32 {
+        self.harga * self.jumlah
+    }
+}
+
+fn baca() -> String {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().to_string()
+}
+
+fn main() {
+    let b = Barang {
+        nama: baca(),
+        harga: baca().parse().unwrap(),
+        jumlah: baca().parse().unwrap(),
+    };
+    println!("{}: {}", b.nama, b.total());
+}
+@@ galat
+Fungsi yang bisa gagal mengembalikan `Result`: `Ok(hasil)` atau `Err(alasan)`. Kamu tidak bisa mengambil hasilnya tanpa membuka bungkusnya, jadi kegagalan tidak mungkin terlewat.
+
+Tanda `?` di belakang pemanggilan berarti "kalau gagal, kembalikan saja kegagalannya ke pemanggilku".
+== contoh
+fn ubah(teks: &str) -> Result<i32, String> {
+    match teks.parse::<i32>() {
+        Ok(angka) => Ok(angka * 10),
+        Err(_) => Err(format!("\"{teks}\" bukan bilangan")),
+    }
+}
+
+fn main() {
+    for teks in ["12", "12a"] {
+        match ubah(teks) {
+            Ok(hasil) => println!("Hasil: {hasil}"),
+            Err(alasan) => println!("{alasan}"),
+        }
+    }
+    println!("Program tetap berjalan");
+}
+== jawab
+use std::io;
+
+fn bagi(a: i32, b: i32) -> Result<i32, String> {
+    if b == 0 {
+        return Err("Tidak bisa dibagi nol".to_string());
+    }
+    Ok(a / b)
+}
+
+fn baca() -> i32 {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().parse().unwrap()
+}
+
+fn main() {
+    let a = baca();
+    let b = baca();
+    match bagi(a, b) {
+        Ok(hasil) => println!("{hasil}"),
+        Err(alasan) => println!("{alasan}"),
+    }
+}
+@@ nilai
+Lambda di Rust disebut closure dan ditulis dengan garis tegak: `|x| x * 2`. Iterator diolah berantai dengan `filter()` dan `map()`, lalu ditutup dengan `collect()` atau `sum()`.
+
+`filter()` menerima pinjaman, karena itu polanya `|&x|`.
+== contoh
+fn gabung(data: &[i32]) -> String {
+    data.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(" ")
+}
+
+fn main() {
+    let angka = [3, 8, 5, 12, 7];
+
+    let besar: Vec<i32> = angka.iter().copied().filter(|&x| x > 5).collect();
+    let dua_kali: Vec<i32> = angka.iter().map(|x| x * 2).collect();
+    let jumlah: i32 = angka.iter().sum();
+
+    println!("Lebih dari 5: {}", gabung(&besar));
+    println!("Dikali dua: {}", gabung(&dua_kali));
+    println!("Jumlah: {jumlah}");
+}
+== jawab
+use std::io;
+
+fn main() {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    let n: i32 = baris.trim().parse().unwrap();
+    let hasil: Vec<String> = (1..=n)
+        .filter(|x| x % 2 == 0)
+        .map(|x| (x * x).to_string())
+        .collect();
+    println!("{}", hasil.join(" "));
+}
+@@ proyek
+Lebar kolom ditulis di dalam kurung kurawal: `{:<10}` rata kiri selebar 10, `{:>5}` rata kanan selebar 5. `{}` biasa menampilkan apa adanya.
+== contoh
+struct Barang {
+    nama: &'static str,
+    jumlah: i32,
+    harga: i32,
+}
+
+impl Barang {
+    fn subtotal(&self) -> i32 {
+        self.jumlah * self.harga
+    }
+}
+
+fn main() {
+    let keranjang = [
+        Barang { nama: "Beras", jumlah: 2, harga: 15000 },
+        Barang { nama: "Gula", jumlah: 1, harga: 17500 },
+        Barang { nama: "Telur", jumlah: 10, harga: 2500 },
+    ];
+    let garis = "-".repeat(30);
+
+    println!("WARUNG BU SARI\n{garis}");
+    for b in &keranjang {
+        println!("{:<10}{:>2} x {:>5}{:>10}", b.nama, b.jumlah, b.harga, b.subtotal());
+    }
+    println!("{garis}");
+
+    let total: i32 = keranjang.iter().map(|b| b.subtotal()).sum();
+    let diskon = if total >= 50000 { total / 10 } else { 0 };
+    println!("{:<20}{:>10}", "Total", total);
+    println!("{:<20}{:>10}", "Diskon 10%", diskon);
+    println!("{:<20}{:>10}", "Bayar", total - diskon);
+}
+== jawab
+use std::io;
+
+fn baca() -> String {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().to_string()
+}
+
+fn angka() -> i32 {
+    baca().parse().unwrap()
+}
+
+fn main() {
+    let n = angka();
+    let mut total = 0;
+    for _ in 0..n {
+        let nama = baca();
+        let subtotal = angka() * angka();
+        total += subtotal;
+        println!("{nama} = {subtotal}");
+    }
+    println!("Total = {total}");
+    if total >= 100000 {
+        let diskon = total / 10;
+        println!("Diskon = {diskon}");
+        println!("Bayar = {}", total - diskon);
+    }
+}
+@@ x-milik | Kepemilikan | Aturan yang membuat Rust aman
+Setiap nilai punya satu pemilik. Saat `String` diberikan ke variabel lain atau ke fungsi, kepemilikannya pindah, dan variabel lama tidak bisa dipakai lagi. Ketika pemiliknya hilang, memorinya langsung dilepas.
+
+Bilangan dan `bool` dikecualikan. Karena kecil, nilainya cukup disalin.
+== contoh
+fn simpan(teks: String) -> usize {
+    println!("Menyimpan: {teks}");
+    teks.len()
+} // teks dilepas di sini
+
+fn main() {
+    let a = String::from("surat");
+    let b = a.clone(); // salinan yang berdiri sendiri
+
+    let panjang = simpan(a); // a pindah, tidak bisa dipakai lagi
+    println!("Panjang {panjang}");
+    println!("Masih punya: {b}");
+
+    let x = 5;
+    let y = x; // bilangan disalin, x tetap ada
+    println!("{x} {y}");
+}
+== keluaran
+Menyimpan: surat
+Panjang 5
+Masih punya: surat
+5 5
+== soal
+Buat fungsi `bungkus(isi: String) -> String` yang mengambil kepemilikan teks dan mengembalikan `[isi]`. Baca satu baris, bungkus dua kali, lalu tampilkan hasilnya.
+== petunjuk
+`format!("[{isi}]")` membuat teks baru yang bisa dikembalikan.
+== jawab
+use std::io;
+
+fn bungkus(isi: String) -> String {
+    format!("[{isi}]")
+}
+
+fn main() {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    let hasil = bungkus(bungkus(baris.trim().to_string()));
+    println!("{hasil}");
+}
+== uji
+>>
+kado
+<<
+[[kado]]
+>>
+surat cinta
+<<
+[[surat cinta]]
+@@ x-pinjam | Meminjam | Memakai tanpa memiliki
+Supaya kepemilikan tidak perlu pindah, berikan pinjaman dengan `&`. Peminjam boleh membaca, dan setelah selesai nilainya tetap milik pemilik lama.
+
+Kalau perlu mengubah, pinjamkan dengan `&mut`. Aturannya: boleh banyak pembaca, atau tepat satu pengubah, tidak boleh keduanya sekaligus. Aturan inilah yang mencegah data berubah diam-diam saat sedang dibaca.
+== contoh
+fn panjang(teks: &String) -> usize {
+    teks.len()
+}
+
+fn tambah_seru(teks: &mut String) {
+    teks.push('!');
+}
+
+fn main() {
+    let mut pesan = String::from("Halo");
+    println!("Panjang {}", panjang(&pesan));
+
+    tambah_seru(&mut pesan);
+    tambah_seru(&mut pesan);
+    println!("{pesan}");
+
+    let mut angka = vec![1, 2, 3];
+    for x in &mut angka {
+        *x *= 10;
+    }
+    println!("{angka:?}");
+}
+== keluaran
+Panjang 4
+Halo!!
+[10, 20, 30]
+== soal
+Buat fungsi `urutkan(a: &mut i32, b: &mut i32)` yang menukar isinya kalau `a` lebih besar daripada `b`. Baca dua bilangan, urutkan, lalu tampilkan dipisah spasi.
+== petunjuk
+`std::mem::swap(a, b)` menukar isi dua pinjaman.
+== jawab
+use std::io;
+
+fn urutkan(a: &mut i32, b: &mut i32) {
+    if *a > *b {
+        std::mem::swap(a, b);
+    }
+}
+
+fn baca() -> i32 {
+    let mut baris = String::new();
+    io::stdin().read_line(&mut baris).unwrap();
+    baris.trim().parse().unwrap()
+}
+
+fn main() {
+    let mut x = baca();
+    let mut y = baca();
+    urutkan(&mut x, &mut y);
+    println!("{x} {y}");
+}
+== uji
+>>
+9
+4
+<<
+4 9
+>>
+1
+2
+<<
+1 2
+@@ x-enum | Enum dan pola | Data dengan beberapa bentuk
+`enum` di Rust bisa membawa data yang berbeda untuk setiap kemungkinannya. `Option` dan `Result` yang kamu pakai selama ini juga sebuah `enum`.
+
+`match` membuka isinya sekaligus memastikan semua kemungkinan ditangani.
+== contoh
+enum Bentuk {
+    Lingkaran(f64),
+    Persegi { sisi: f64 },
+    Segitiga { alas: f64, tinggi: f64 },
+}
+
+fn luas(b: &Bentuk) -> f64 {
+    match b {
+        Bentuk::Lingkaran(r) => std::f64::consts::PI * r * r,
+        Bentuk::Persegi { sisi } => sisi * sisi,
+        Bentuk::Segitiga { alas, tinggi } => alas * tinggi / 2.0,
+    }
+}
+
+fn main() {
+    let daftar = [
+        Bentuk::Lingkaran(7.0),
+        Bentuk::Persegi { sisi: 5.0 },
+        Bentuk::Segitiga { alas: 6.0, tinggi: 4.0 },
+    ];
+    for b in &daftar {
+        println!("{:.2}", luas(b));
+    }
+}
+== keluaran
+153.94
+25.00
+12.00
+== soal
+Buat `enum Perintah` dengan `Maju(i32)`, `Mundur(i32)`, dan `Berhenti`. Baca perintah satu per baris, misalnya `maju 5` atau `mundur 2`, sampai muncul `berhenti`. Mulai dari 0, tampilkan posisi akhirnya.
+== petunjuk
+Pecah barisnya dengan `split_whitespace()`, lalu ubah menjadi `Perintah` sebelum diolah.
+== jawab
+use std::io;
+
+enum Perintah {
+    Maju(i32),
+    Mundur(i32),
+    Berhenti,
+}
+
+fn urai(baris: &str) -> Perintah {
+    let bagian: Vec<&str> = baris.split_whitespace().collect();
+    match bagian.as_slice() {
+        ["maju", n] => Perintah::Maju(n.parse().unwrap_or(0)),
+        ["mundur", n] => Perintah::Mundur(n.parse().unwrap_or(0)),
+        _ => Perintah::Berhenti,
+    }
+}
+
+fn main() {
+    let mut posisi = 0;
+    loop {
+        let mut baris = String::new();
+        io::stdin().read_line(&mut baris).unwrap();
+        match urai(&baris) {
+            Perintah::Maju(n) => posisi += n,
+            Perintah::Mundur(n) => posisi -= n,
+            Perintah::Berhenti => break,
+        }
+    }
+    println!("{posisi}");
+}
+== uji
+>>
+maju 5
+mundur 2
+maju 10
+berhenti
+<<
+13
+>>
+mundur 3
+berhenti
+<<
+-3

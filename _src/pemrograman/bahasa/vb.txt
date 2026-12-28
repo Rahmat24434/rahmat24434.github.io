@@ -1,0 +1,577 @@
+nama: Visual Basic
+singkat: VB
+tahun: 1991
+oleh: Alan Cooper dan tim Microsoft
+berkas: Program.vb
+situs: https://learn.microsoft.com/id-id/dotnet/visual-basic/
+dok: https://learn.microsoft.com/id-id/dotnet/visual-basic/getting-started/
+sulit: 2
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Kata-katanya lengkap, dikenal lewat aplikasi Windows dan makro Excel.
+pakai: Aplikasi Windows|Pelajaran SMK dan kampus|Dasar untuk makro Excel
+terkenal: Makro di Excel memakai VBA, saudara dekat Visual Basic.
+@@ tentang
+Visual Basic membuat pembuatan aplikasi Windows jadi mudah: seret tombol ke jendela, klik dua kali, tulis kodenya. Banyak aplikasi kasir dan tugas akhir di Indonesia lahir dengan cara ini.
+
+Versi yang sekarang, VB.NET, berjalan di atas .NET bersama C#. Microsoft masih memeliharanya, tetapi fitur baru lebih dulu datang ke C#. Yang kamu pelajari di sini juga membantu saat menulis makro Excel, walaupun ada beberapa perbedaan.
+@@ pasang
+Pasang Visual Studio Community dari visualstudio.microsoft.com, pilih bagian pengembangan desktop .NET.
+Buat proyek baru jenis Console App atau Windows Forms App dengan bahasa Visual Basic.
+Tekan F5 untuk menjalankan.
+@@ salah
+Memakai kurung kurawal: VB menutup blok dengan kata, misalnya `End If`, `End Sub`, dan `Next`.
+Lupa Then: Setiap `If` diikuti `Then`.
+Membagi dengan / : Hasilnya pecahan. Hasil bagi bulat memakai garis miring terbalik `\`.
+Panjang array: `Dim a(5)` berisi 6 tempat, dari indeks 0 sampai 5.
+@@ halo
+Program berada di dalam `Module`, dan mulai berjalan dari `Sub Main()`. Komentar diawali kutip satu. VB tidak membedakan huruf besar dan kecil.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        ' Baris ini komentar, tidak dijalankan
+        Console.WriteLine("Halo, dunia!")
+        Console.WriteLine("Ini program Visual Basic pertamaku.")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Console.WriteLine("Selamat datang!")
+        Console.WriteLine("Aku belajar Visual Basic.")
+    End Sub
+End Module
+@@ variabel
+Variabel dibuat dengan `Dim nama As String`. Tanda `$` di depan kutip membuat isi `{ }` diganti dengan nilainya.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        Dim nama As String = "Budi"
+        Dim umur As Integer = 15
+        Dim tinggi As Double = 162.5
+        Dim pelajar As Boolean = True
+
+        Console.WriteLine($"Nama: {nama}")
+        Console.WriteLine($"Umur: {umur}")
+        Console.WriteLine($"Tinggi: {tinggi}")
+        Console.WriteLine($"Pelajar: {pelajar}")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim barang As String = "Buku tulis"
+        Dim harga As Integer = 4500
+        Console.WriteLine($"{barang} harganya {harga} rupiah")
+    End Sub
+End Module
+@@ hitung
+`/` menghasilkan pecahan, `\` menghasilkan hasil bagi bulat, dan sisanya ditulis `Mod`. Pangkat memakai `^`.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        Dim a As Integer = 17
+        Dim b As Integer = 5
+        Console.WriteLine($"{a} + {b} = {a + b}")
+        Console.WriteLine($"{a} - {b} = {a - b}")
+        Console.WriteLine($"{a} x {b} = {a * b}")
+        Console.WriteLine($"{a} : {b} = {a \ b} sisa {a Mod b}")
+        Console.WriteLine($"Pecahan: {a / b}")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim menit As Integer = 250
+        Console.WriteLine($"{menit \ 60} jam {menit Mod 60} menit")
+    End Sub
+End Module
+@@ teks
+Teks disambung dengan `&`. `Length` memberi panjangnya, `ToUpper()` membuat huruf besar, dan `Substring(0, 4)` mengambil empat huruf mulai dari indeks 0.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        Dim nama As String = "Siti Aminah"
+        Console.WriteLine("Halo, " & nama & "!")
+        Console.WriteLine($"Panjang: {nama.Length}")
+        Console.WriteLine(nama.ToUpper())
+        Console.WriteLine(nama.Substring(0, 4))
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim kata As String = "Kalimantan"
+        Console.WriteLine(kata.Length)
+        Console.WriteLine(kata.Substring(0, 3).ToUpper())
+    End Sub
+End Module
+@@ masukan
+`Console.ReadLine()` membaca satu baris teks. `Integer.Parse()` mengubahnya menjadi bilangan. Di aplikasi berjendela, masukan biasanya diambil dari kotak teks: `TextBox1.Text`.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        Dim nama As String = Console.ReadLine()
+        Dim lahir As Integer = Integer.Parse(Console.ReadLine())
+        Console.WriteLine($"Halo, {nama}!")
+        Console.WriteLine($"Tahun 2027 umurmu {2027 - lahir}.")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim nama As String = Console.ReadLine()
+        Dim umur As Integer = Integer.Parse(Console.ReadLine())
+        Console.WriteLine($"{nama} tahun depan berumur {umur + 1} tahun")
+    End Sub
+End Module
+@@ jika
+Bentuknya `If ... Then`, `ElseIf ... Then`, `Else`, dan `End If`. Membandingkan memakai satu tanda sama dengan, dan tidak sama dengan ditulis `<>`.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        Dim nilai As Integer = 78
+
+        If nilai >= 70 Then
+            Console.WriteLine("Lulus")
+        Else
+            Console.WriteLine("Belum lulus")
+        End If
+
+        If nilai >= 85 Then
+            Console.WriteLine("Predikat A")
+        ElseIf nilai >= 75 Then
+            Console.WriteLine("Predikat B")
+        Else
+            Console.WriteLine("Predikat C")
+        End If
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim n As Integer = Integer.Parse(Console.ReadLine())
+        If n Mod 2 = 0 Then
+            Console.WriteLine("Genap")
+        Else
+            Console.WriteLine("Ganjil")
+        End If
+    End Sub
+End Module
+@@ pilihan
+`Select Case` memeriksa satu nilai. Pilihan boleh dipisah koma atau berupa rentang `1 To 5`, dan `Case Else` menangkap sisanya. Tidak ada `break`.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        Dim hari As Integer = 3
+        Dim nama As String
+
+        Select Case hari
+            Case 1 : nama = "Senin"
+            Case 2 : nama = "Selasa"
+            Case 3 : nama = "Rabu"
+            Case Else : nama = "hari lain"
+        End Select
+        Console.WriteLine($"Hari ke-{hari}: {nama}")
+
+        Select Case hari
+            Case 6, 7
+                Console.WriteLine("Libur")
+            Case Else
+                Console.WriteLine("Masuk sekolah")
+        End Select
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim bulan As Integer = Integer.Parse(Console.ReadLine())
+        Select Case bulan
+            Case 2
+                Console.WriteLine(28)
+            Case 4, 6, 9, 11
+                Console.WriteLine(30)
+            Case Else
+                Console.WriteLine(31)
+        End Select
+    End Sub
+End Module
+@@ ulang
+`For i = 1 To 5 ... Next` mengulang dari 1 sampai 5. Langkahnya ditulis dengan `Step`, misalnya `Step -2` untuk hitung mundur.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        For i = 1 To 5
+            Console.Write($"{i} ")
+        Next
+        Console.WriteLine()
+
+        For i = 10 To 1 Step -2
+            Console.Write($"{i} ")
+        Next
+        Console.WriteLine()
+
+        For i = 1 To 3
+            Console.WriteLine(New String("*"c, i))
+        Next
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim n As Integer = Integer.Parse(Console.ReadLine())
+        For i = 1 To 5
+            Console.WriteLine($"{n} x {i} = {n * i}")
+        Next
+    End Sub
+End Module
+@@ selama
+`While ... End While` memeriksa di awal. `Do ... Loop Until` memeriksa di akhir dan berhenti kalau syaratnya benar. Keluar di tengah jalan memakai `Exit While`.
+== contoh
+Imports System
+
+Module Program
+    Sub Main()
+        Dim tabungan As Integer = 10000
+        Dim minggu As Integer = 0
+
+        While tabungan < 25000
+            tabungan += 5000
+            minggu += 1
+            Console.WriteLine($"Minggu {minggu}: {tabungan}")
+        End While
+
+        Console.WriteLine($"Cukup setelah {minggu} minggu")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim jumlah As Integer = 0
+        Dim n As Integer
+        Do
+            n = Integer.Parse(Console.ReadLine())
+            jumlah += n
+        Loop Until n = 0
+        Console.WriteLine(jumlah)
+    End Sub
+End Module
+@@ fungsi
+`Sub` tidak mengembalikan nilai, `Function` mengembalikan nilai dengan `Return`. Tipe hasilnya ditulis di belakang: `As Integer`.
+== contoh
+Imports System
+
+Module Program
+    Sub Sapa(nama As String)
+        Console.WriteLine($"Halo, {nama}!")
+    End Sub
+
+    Function Luas(panjang As Integer, lebar As Integer) As Integer
+        Return panjang * lebar
+    End Function
+
+    Sub Main()
+        Sapa("Andi")
+        Sapa("Dewi")
+        Console.WriteLine($"Luas: {Luas(6, 4)}")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Function Terbesar(a As Integer, b As Integer) As Integer
+        If a > b Then
+            Return a
+        End If
+        Return b
+    End Function
+
+    Sub Main()
+        Dim x As Integer = Integer.Parse(Console.ReadLine())
+        Dim y As Integer = Integer.Parse(Console.ReadLine())
+        Console.WriteLine(Terbesar(x, y))
+    End Sub
+End Module
+@@ daftar
+`List(Of String)` adalah daftar yang bisa bertambah dengan `Add()`. Isinya diambil dengan kurung biasa, `buah(0)`, bukan kurung siku.
+== contoh
+Imports System
+Imports System.Collections.Generic
+
+Module Program
+    Sub Main()
+        Dim buah As New List(Of String) From {"apel", "jeruk", "mangga"}
+        buah.Add("langsat")
+
+        Console.WriteLine($"Banyak buah: {buah.Count}")
+        Console.WriteLine($"Buah pertama: {buah(0)}")
+
+        For i = 0 To buah.Count - 1
+            Console.WriteLine($"{i + 1}. {buah(i)}")
+        Next
+    End Sub
+End Module
+== jawab
+Imports System
+Imports System.Collections.Generic
+
+Module Program
+    Sub Main()
+        Dim n As Integer = Integer.Parse(Console.ReadLine())
+        Dim data As New List(Of Integer)
+        For i = 1 To n
+            data.Add(Integer.Parse(Console.ReadLine()))
+        Next
+        data.Reverse()
+        Console.WriteLine(String.Join(" ", data))
+    End Sub
+End Module
+@@ pasangan
+`Dictionary(Of String, Integer)` menyimpan pasangan. `ContainsKey()` memeriksa kuncinya. `For Each` mengunjungi setiap pasangan, lalu isinya diambil lewat `Key` dan `Value`.
+== contoh
+Imports System
+Imports System.Collections.Generic
+
+Module Program
+    Sub Main()
+        Dim stok As New Dictionary(Of String, Integer) From {{"beras", 10}, {"gula", 5}}
+        stok("beras") = 12
+        stok("kopi") = 30
+
+        Console.WriteLine($"Stok gula: {stok("gula")}")
+        Console.WriteLine($"Telur ada? {If(stok.ContainsKey("telur"), "ya", "tidak")}")
+
+        For Each p In stok
+            Console.WriteLine($"{p.Key}: {p.Value}")
+        Next
+    End Sub
+End Module
+== jawab
+Imports System
+Imports System.Collections.Generic
+
+Module Program
+    Sub Main()
+        Dim harga As New Dictionary(Of String, Integer) From {{"beras", 15000}, {"gula", 17500}, {"telur", 28000}}
+        Dim barang As String = Console.ReadLine()
+        If harga.ContainsKey(barang) Then
+            Console.WriteLine(harga(barang))
+        Else
+            Console.WriteLine("Tidak ada")
+        End If
+    End Sub
+End Module
+@@ objek
+Isi kelas dibuat dengan `Public Property`. `Sub New` adalah konstruktornya, dijalankan saat objek dibuat dengan `New`. Kata `Me` menunjuk ke objek itu sendiri.
+== contoh
+Imports System
+
+Public Class Kucing
+    Public Property Nama As String
+    Public Property Umur As Integer
+
+    Public Sub New(nama As String, umur As Integer)
+        Me.Nama = nama
+        Me.Umur = umur
+    End Sub
+
+    Public Sub Suara()
+        Console.WriteLine($"{Nama}: Meong!")
+    End Sub
+
+    Public Sub UlangTahun()
+        Umur += 1
+    End Sub
+End Class
+
+Module Program
+    Sub Main()
+        Dim k As New Kucing("Belang", 2)
+        Console.WriteLine($"{k.Nama} umur {k.Umur} tahun")
+        k.Suara()
+        k.UlangTahun()
+        Console.WriteLine($"{k.Nama} umur {k.Umur} tahun")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Public Class Barang
+    Public Property Nama As String
+    Public Property Harga As Integer
+    Public Property Jumlah As Integer
+
+    Public Function Total() As Integer
+        Return Harga * Jumlah
+    End Function
+End Class
+
+Module Program
+    Sub Main()
+        Dim b As New Barang
+        b.Nama = Console.ReadLine()
+        b.Harga = Integer.Parse(Console.ReadLine())
+        b.Jumlah = Integer.Parse(Console.ReadLine())
+        Console.WriteLine($"{b.Nama}: {b.Total()}")
+    End Sub
+End Module
+@@ galat
+Bentuknya `Try`, `Catch`, dan `End Try`. `Integer.TryParse()` mencoba mengubah teks tanpa melempar kesalahan, dan cocok untuk memeriksa ketikan pengguna.
+== contoh
+Imports System
+
+Module Program
+    Sub Ubah(teks As String)
+        Try
+            Dim angka As Integer = Integer.Parse(teks)
+            Console.WriteLine($"Hasil: {angka * 10}")
+        Catch ex As FormatException
+            Console.WriteLine($"""{teks}"" bukan bilangan")
+        End Try
+    End Sub
+
+    Sub Main()
+        Ubah("12")
+        Ubah("12a")
+        Console.WriteLine("Program tetap berjalan")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim a As Integer = Integer.Parse(Console.ReadLine())
+        Dim b As Integer = Integer.Parse(Console.ReadLine())
+        Try
+            Console.WriteLine(a \ b)
+        Catch ex As DivideByZeroException
+            Console.WriteLine("Tidak bisa dibagi nol")
+        End Try
+    End Sub
+End Module
+@@ nilai
+Fungsi tanpa nama ditulis `Function(x) x * 2`. Bersama LINQ, `Where()` menyaring, `Select()` mengubah, dan `Sum()` menjumlahkan.
+== contoh
+Imports System
+Imports System.Linq
+
+Module Program
+    Sub Main()
+        Dim angka = {3, 8, 5, 12, 7}
+
+        Dim besar = angka.Where(Function(x) x > 5)
+        Dim duaKali = angka.Select(Function(x) x * 2)
+
+        Console.WriteLine($"Lebih dari 5: {String.Join(" ", besar)}")
+        Console.WriteLine($"Dikali dua: {String.Join(" ", duaKali)}")
+        Console.WriteLine($"Jumlah: {angka.Sum()}")
+    End Sub
+End Module
+== jawab
+Imports System
+Imports System.Linq
+
+Module Program
+    Sub Main()
+        Dim n As Integer = Integer.Parse(Console.ReadLine())
+        Dim hasil = Enumerable.Range(1, n).Where(Function(x) x Mod 2 = 0).Select(Function(x) x * x)
+        Console.WriteLine(String.Join(" ", hasil))
+    End Sub
+End Module
+@@ proyek
+Lebar kolom ditulis setelah koma di dalam kurung kurawal: `{nama,-10}` rata kiri selebar 10, `{harga,5}` rata kanan selebar 5.
+== contoh
+Imports System
+Imports System.Linq
+
+Public Class Barang
+    Public Property Nama As String
+    Public Property Jumlah As Integer
+    Public Property Harga As Integer
+
+    Public ReadOnly Property Subtotal As Integer
+        Get
+            Return Jumlah * Harga
+        End Get
+    End Property
+End Class
+
+Module Program
+    Sub Main()
+        Dim keranjang = {
+            New Barang With {.Nama = "Beras", .Jumlah = 2, .Harga = 15000},
+            New Barang With {.Nama = "Gula", .Jumlah = 1, .Harga = 17500},
+            New Barang With {.Nama = "Telur", .Jumlah = 10, .Harga = 2500}
+        }
+        Dim garis As New String("-"c, 30)
+
+        Console.WriteLine("WARUNG BU SARI")
+        Console.WriteLine(garis)
+        For Each b In keranjang
+            Console.WriteLine($"{b.Nama,-10}{b.Jumlah,2} x {b.Harga,5}{b.Subtotal,10}")
+        Next
+        Console.WriteLine(garis)
+
+        Dim total As Integer = keranjang.Sum(Function(b) b.Subtotal)
+        Dim diskon As Integer = If(total >= 50000, total \ 10, 0)
+        Console.WriteLine($"{"Total",-20}{total,10}")
+        Console.WriteLine($"{"Diskon 10%",-20}{diskon,10}")
+        Console.WriteLine($"{"Bayar",-20}{total - diskon,10}")
+    End Sub
+End Module
+== jawab
+Imports System
+
+Module Program
+    Sub Main()
+        Dim n As Integer = Integer.Parse(Console.ReadLine())
+        Dim total As Integer = 0
+        For i = 1 To n
+            Dim nama As String = Console.ReadLine()
+            Dim harga As Integer = Integer.Parse(Console.ReadLine())
+            Dim jumlah As Integer = Integer.Parse(Console.ReadLine())
+            total += harga * jumlah
+            Console.WriteLine($"{nama} = {harga * jumlah}")
+        Next
+        Console.WriteLine($"Total = {total}")
+        If total >= 100000 Then
+            Console.WriteLine($"Diskon = {total \ 10}")
+            Console.WriteLine($"Bayar = {total - total \ 10}")
+        End If
+    End Sub
+End Module

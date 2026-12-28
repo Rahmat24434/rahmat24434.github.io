@@ -1,0 +1,825 @@
+nama: C
+singkat: C
+tahun: 1972
+oleh: Dennis Ritchie, Bell Labs
+berkas: main.c
+situs: https://www.iso-9899.info/wiki/Main_Page
+dok: https://en.cppreference.com/w/c
+sulit: 4
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Dekat dengan mesin, cepat, dan jadi leluhur banyak bahasa lain.
+pakai: Sistem operasi|Mikrokontroler dan alat elektronik|Basis data|Mata kuliah algoritma
+terkenal: Kernel Linux, Git, dan SQLite ditulis dengan C.
+@@ tentang
+C lahir untuk menulis sistem operasi Unix. Bahasanya kecil, dan hampir semua yang kamu tulis langsung berpadanan dengan kerja prosesor. Karena itu programnya cepat dan hemat memori.
+
+Sebagai gantinya, C tidak menjagamu. Membaca di luar batas array atau memakai memori yang sudah dilepas tidak selalu menimbulkan pesan kesalahan. Belajar C membuatmu paham apa yang sebenarnya terjadi di balik bahasa yang lebih nyaman.
+@@ pasang
+Di Windows, pasang MSYS2 dari msys2.org, lalu jalankan `pacman -S mingw-w64-ucrt-x86_64-gcc` di terminalnya. Di Ubuntu cukup `sudo apt install build-essential`.
+Ketik `gcc --version` untuk memastikan kompilatornya terpasang.
+Kompilasi dengan `gcc -Wall main.c -o main`, lalu jalankan `./main` (di Windows `main.exe`). Opsi `-Wall` menampilkan peringatan yang berguna.
+@@ salah
+Lupa tanda & di scanf: `scanf("%d", &n)` butuh alamat variabel. Tanpa `&`, program biasanya berhenti mendadak.
+Membandingkan teks dengan ==: Pakai `strcmp(a, b) == 0`.
+Pola printf tidak cocok: `%d` untuk `int`, `%ld` untuk `long`, `%.2f` untuk `double`, `%s` untuk teks.
+Keluar batas array: C tidak memeriksa indeks. Array berisi 5 hanya punya indeks 0 sampai 4.
+@@ halo
+`#include <stdio.h>` meminjam fungsi masukan dan keluaran. Program mulai berjalan dari fungsi `main`, dan `return 0` memberi tahu sistem bahwa semuanya beres.
+
+`printf()` tidak pindah baris sendiri. Tambahkan `\n` di akhir teks.
+== contoh
+#include <stdio.h>
+
+int main(void) {
+    // Baris ini komentar, tidak dijalankan
+    printf("Halo, dunia!\n");
+    printf("Ini program C pertamaku.\n");
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    printf("Selamat datang!\n");
+    printf("Aku belajar C.\n");
+    return 0;
+}
+@@ variabel
+Tipe ditulis di depan nama. `int` untuk bilangan bulat, `double` untuk pecahan, `bool` untuk benar atau salah (dari `stdbool.h`), dan teks disimpan sebagai deretan `char`.
+
+`printf()` memakai penanda tempat: `%s` diganti teks, `%d` diganti bilangan bulat, `%.1f` diganti pecahan dengan satu angka di belakang koma. Urutannya harus sama dengan nilai yang diberikan.
+== contoh
+#include <stdbool.h>
+#include <stdio.h>
+
+int main(void) {
+    char nama[] = "Budi";
+    int umur = 15;
+    double tinggi = 162.5;
+    bool pelajar = true;
+
+    printf("Nama: %s\n", nama);
+    printf("Umur: %d\n", umur);
+    printf("Tinggi: %.1f\n", tinggi);
+    printf("Pelajar: %s\n", pelajar ? "true" : "false");
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    char barang[] = "Buku tulis";
+    int harga = 4500;
+    printf("%s harganya %d rupiah\n", barang, harga);
+    return 0;
+}
+@@ hitung
+Membagi dua `int` membuang angka di belakang koma. Ubah salah satunya dengan `(double)` kalau memerlukan pecahannya. Sisa bagi memakai `%`.
+== contoh
+#include <stdio.h>
+
+int main(void) {
+    int a = 17, b = 5;
+    printf("%d + %d = %d\n", a, b, a + b);
+    printf("%d - %d = %d\n", a, b, a - b);
+    printf("%d x %d = %d\n", a, b, a * b);
+    printf("%d : %d = %d sisa %d\n", a, b, a / b, a % b);
+    printf("Pecahan: %.1f\n", (double) a / b);
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    int menit = 250;
+    printf("%d jam %d menit\n", menit / 60, menit % 60);
+    return 0;
+}
+@@ teks
+C tidak punya tipe teks. Yang ada adalah deretan `char` yang diakhiri angka nol (`'\0'`) sebagai tanda selesai. `strlen()` dari `string.h` menghitung sampai tanda itu.
+
+Mengubah huruf besar dilakukan satu per satu dengan `toupper()`. Untuk menampilkan empat huruf pertama saja, pakai `%.4s`.
+== contoh
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char nama[] = "Siti Aminah";
+    printf("Halo, %s!\n", nama);
+    printf("Panjang: %zu\n", strlen(nama));
+
+    char besar[20];
+    strcpy(besar, nama);
+    for (int i = 0; besar[i] != '\0'; i++) {
+        besar[i] = toupper((unsigned char) besar[i]);
+    }
+    printf("%s\n", besar);
+    printf("%.4s\n", nama);
+    return 0;
+}
+== jawab
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char kata[] = "Kalimantan";
+    printf("%zu\n", strlen(kata));
+    for (int i = 0; i < 3; i++) {
+        putchar(toupper((unsigned char) kata[i]));
+    }
+    putchar('\n');
+    return 0;
+}
+@@ masukan
+`scanf("%d", &n)` membaca bilangan ke variabel `n`. Tanda `&` berarti "alamat dari", supaya `scanf` tahu di mana hasilnya harus ditaruh.
+
+Untuk teks yang boleh berisi spasi, pakai `fgets()`. Batas panjangnya ditulis supaya ketikan tidak meluap dari tempatnya. `strcspn()` di contoh menghapus tanda pindah baris yang ikut terbaca.
+== contoh
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char nama[50];
+    int lahir;
+
+    fgets(nama, sizeof nama, stdin);
+    nama[strcspn(nama, "\n")] = '\0';
+    scanf("%d", &lahir);
+
+    printf("Halo, %s!\n", nama);
+    printf("Tahun 2027 umurmu %d.\n", 2027 - lahir);
+    return 0;
+}
+== jawab
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char nama[50];
+    int umur;
+    fgets(nama, sizeof nama, stdin);
+    nama[strcspn(nama, "\n")] = '\0';
+    scanf("%d", &umur);
+    printf("%s tahun depan berumur %d tahun\n", nama, umur + 1);
+    return 0;
+}
+@@ jika
+Syarat ditulis di dalam kurung. Di C, angka 0 dianggap salah dan selain itu dianggap benar.
+
+Kesalahan yang paling sering adalah menulis `if (n = 5)`. Itu mengisi `n` dengan 5, bukan membandingkannya. Opsi `-Wall` akan memperingatkanmu.
+== contoh
+#include <stdio.h>
+
+int main(void) {
+    int nilai = 78;
+
+    if (nilai >= 70) {
+        printf("Lulus\n");
+    } else {
+        printf("Belum lulus\n");
+    }
+
+    if (nilai >= 85) {
+        printf("Predikat A\n");
+    } else if (nilai >= 75) {
+        printf("Predikat B\n");
+    } else {
+        printf("Predikat C\n");
+    }
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    if (n % 2 == 0) {
+        printf("Genap\n");
+    } else {
+        printf("Ganjil\n");
+    }
+    return 0;
+}
+@@ pilihan
+`switch` bekerja untuk bilangan bulat dan huruf tunggal, tidak untuk teks. Setiap `case` perlu `break`, kecuali kamu memang ingin beberapa kemungkinan berbagi isi yang sama.
+== contoh
+#include <stdio.h>
+
+int main(void) {
+    int hari = 3;
+    const char *nama;
+
+    switch (hari) {
+        case 1: nama = "Senin"; break;
+        case 2: nama = "Selasa"; break;
+        case 3: nama = "Rabu"; break;
+        default: nama = "hari lain";
+    }
+    printf("Hari ke-%d: %s\n", hari, nama);
+
+    switch (hari) {
+        case 6:
+        case 7:
+            printf("Libur\n");
+            break;
+        default:
+            printf("Masuk sekolah\n");
+    }
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    int bulan;
+    scanf("%d", &bulan);
+    switch (bulan) {
+        case 2:
+            printf("28\n");
+            break;
+        case 4: case 6: case 9: case 11:
+            printf("30\n");
+            break;
+        default:
+            printf("31\n");
+    }
+    return 0;
+}
+@@ ulang
+Bentuk `for (awal; syarat; perubahan)` yang dipakai JavaScript, Java, dan PHP berasal dari C. Perulangan boleh berada di dalam perulangan lain, misalnya untuk menggambar segitiga bintang baris demi baris.
+== contoh
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 5; i++) {
+        printf("%d ", i);
+    }
+    printf("\n");
+
+    for (int i = 10; i > 0; i -= 2) {
+        printf("%d ", i);
+    }
+    printf("\n");
+
+    for (int baris = 1; baris <= 3; baris++) {
+        for (int i = 0; i < baris; i++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    for (int i = 1; i <= 5; i++) {
+        printf("%d x %d = %d\n", n, i, n * i);
+    }
+    return 0;
+}
+@@ selama
+`while` memeriksa syarat sebelum setiap putaran. Karena `scanf()` mengembalikan banyaknya data yang berhasil dibaca, ia sering dipakai sebagai syarat: `while (scanf("%d", &n) == 1)` mengulang selama masih ada bilangan.
+== contoh
+#include <stdio.h>
+
+int main(void) {
+    int tabungan = 10000;
+    int minggu = 0;
+
+    while (tabungan < 25000) {
+        tabungan += 5000;
+        minggu++;
+        printf("Minggu %d: %d\n", minggu, tabungan);
+    }
+
+    printf("Cukup setelah %d minggu\n", minggu);
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    int n, jumlah = 0;
+    scanf("%d", &n);
+    while (n != 0) {
+        jumlah += n;
+        scanf("%d", &n);
+    }
+    printf("%d\n", jumlah);
+    return 0;
+}
+@@ fungsi
+Fungsi harus ditulis sebelum dipakai, karena kompilator C membaca dari atas ke bawah. Kalau ingin menaruhnya di bawah `main`, tulis dulu baris pembukanya saja di atas, diakhiri titik koma.
+
+`void` di depan berarti tidak mengembalikan nilai. `void` di dalam kurung berarti tidak menerima apa-apa.
+== contoh
+#include <stdio.h>
+
+void sapa(const char *nama) {
+    printf("Halo, %s!\n", nama);
+}
+
+int luas(int panjang, int lebar) {
+    return panjang * lebar;
+}
+
+int main(void) {
+    sapa("Andi");
+    sapa("Dewi");
+    printf("Luas: %d\n", luas(6, 4));
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int terbesar(int a, int b) {
+    if (a > b) {
+        return a;
+    }
+    return b;
+}
+
+int main(void) {
+    int x, y;
+    scanf("%d %d", &x, &y);
+    printf("%d\n", terbesar(x, y));
+    return 0;
+}
+@@ daftar
+Panjang array di C tetap sejak dibuat. Di contoh, tempatnya disiapkan untuk 10 nama dan variabel `n` mencatat berapa yang sudah terisi.
+
+Array tidak tahu panjangnya sendiri. Setiap kali memberikan array ke fungsi, berikan juga banyak isinya.
+== contoh
+#include <stdio.h>
+
+int main(void) {
+    const char *buah[10] = {"apel", "jeruk", "mangga"};
+    int n = 3;
+
+    buah[n] = "langsat";
+    n++;
+
+    printf("Banyak buah: %d\n", n);
+    printf("Buah pertama: %s\n", buah[0]);
+
+    for (int i = 0; i < n; i++) {
+        printf("%d. %s\n", i + 1, buah[i]);
+    }
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    int n, data[100];
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &data[i]);
+    }
+    for (int i = n - 1; i >= 0; i--) {
+        printf("%d ", data[i]);
+    }
+    printf("\n");
+    return 0;
+}
+@@ pasangan
+C tidak menyediakan map. Untuk data sedikit, cara yang lazim adalah array berisi struct, lalu dicari satu per satu. Teks dibandingkan dengan `strcmp()`, yang mengembalikan 0 kalau keduanya sama.
+
+Untuk data ribuan, orang membuat tabel hash sendiri atau memakai pustaka seperti uthash.
+== contoh
+#include <stdio.h>
+#include <string.h>
+
+struct Stok {
+    const char *nama;
+    int jumlah;
+};
+
+int cari(const struct Stok s[], int n, const char *nama) {
+    for (int i = 0; i < n; i++) {
+        if (strcmp(s[i].nama, nama) == 0) return i;
+    }
+    return -1;
+}
+
+int main(void) {
+    struct Stok stok[10] = {{"beras", 10}, {"gula", 5}};
+    int n = 2;
+    stok[cari(stok, n, "beras")].jumlah = 12;
+    stok[n++] = (struct Stok) {"kopi", 30};
+
+    printf("Stok gula: %d\n", stok[cari(stok, n, "gula")].jumlah);
+    printf("Telur ada? %s\n", cari(stok, n, "telur") >= 0 ? "ya" : "tidak");
+    for (int i = 0; i < n; i++) {
+        printf("%s: %d\n", stok[i].nama, stok[i].jumlah);
+    }
+    return 0;
+}
+== jawab
+#include <stdio.h>
+#include <string.h>
+
+struct Harga {
+    const char *nama;
+    int harga;
+};
+
+int main(void) {
+    struct Harga daftar[] = {{"beras", 15000}, {"gula", 17500}, {"telur", 28000}};
+    char barang[30];
+    scanf("%29s", barang);
+    for (int i = 0; i < 3; i++) {
+        if (strcmp(daftar[i].nama, barang) == 0) {
+            printf("%d\n", daftar[i].harga);
+            return 0;
+        }
+    }
+    printf("Tidak ada\n");
+    return 0;
+}
+@@ objek
+C tidak punya kelas, tetapi punya `struct` untuk menyatukan data. Metodenya diganti dengan fungsi biasa yang menerima alamat struct.
+
+Kalau yang dipegang adalah alamatnya, isi struct diambil dengan panah: `k->umur`. Tanpa alamat, fungsi hanya menerima salinan dan perubahannya hilang setelah fungsi selesai.
+== contoh
+#include <stdio.h>
+
+struct Kucing {
+    const char *nama;
+    int umur;
+};
+
+void suara(const struct Kucing *k) {
+    printf("%s: Meong!\n", k->nama);
+}
+
+void ulang_tahun(struct Kucing *k) {
+    k->umur++;
+}
+
+int main(void) {
+    struct Kucing k = {"Belang", 2};
+    printf("%s umur %d tahun\n", k.nama, k.umur);
+    suara(&k);
+    ulang_tahun(&k);
+    printf("%s umur %d tahun\n", k.nama, k.umur);
+    return 0;
+}
+== jawab
+#include <stdio.h>
+#include <string.h>
+
+struct Barang {
+    char nama[50];
+    int harga;
+    int jumlah;
+};
+
+int total(const struct Barang *b) {
+    return b->harga * b->jumlah;
+}
+
+int main(void) {
+    struct Barang b;
+    fgets(b.nama, sizeof b.nama, stdin);
+    b.nama[strcspn(b.nama, "\n")] = '\0';
+    scanf("%d %d", &b.harga, &b.jumlah);
+    printf("%s: %d\n", b.nama, total(&b));
+    return 0;
+}
+@@ galat
+C tidak punya `try` dan `catch`. Fungsi memberi tahu kegagalan lewat nilai yang dikembalikan, dan pemanggilnya wajib memeriksa.
+
+`strtol()` mengubah teks menjadi bilangan sekaligus menunjukkan di mana ia berhenti membaca. Kalau berhentinya bukan di akhir teks, berarti ada huruf yang tidak bisa diubah.
+== contoh
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+bool ubah(const char *teks, long *hasil) {
+    char *akhir;
+    *hasil = strtol(teks, &akhir, 10);
+    return akhir != teks && *akhir == '\0';
+}
+
+int main(void) {
+    const char *contoh[] = {"12", "12a"};
+    for (int i = 0; i < 2; i++) {
+        long angka;
+        if (ubah(contoh[i], &angka)) {
+            printf("Hasil: %ld\n", angka * 10);
+        } else {
+            printf("\"%s\" bukan bilangan\n", contoh[i]);
+        }
+    }
+    printf("Program tetap berjalan\n");
+    return 0;
+}
+== jawab
+#include <stdbool.h>
+#include <stdio.h>
+
+bool bagi(int a, int b, int *hasil) {
+    if (b == 0) return false;
+    *hasil = a / b;
+    return true;
+}
+
+int main(void) {
+    int a, b, hasil;
+    scanf("%d %d", &a, &b);
+    if (bagi(a, b, &hasil)) {
+        printf("%d\n", hasil);
+    } else {
+        printf("Tidak bisa dibagi nol\n");
+    }
+    return 0;
+}
+@@ nilai
+C tidak punya lambda, tetapi alamat sebuah fungsi bisa disimpan dan diberikan ke fungsi lain. Penulisannya agak rumit: `bool (*cocok)(int)` berarti "alamat fungsi yang menerima int dan mengembalikan bool".
+
+Fungsi bawaan `qsort()` memakai cara yang sama untuk mengurutkan data apa pun.
+== contoh
+#include <stdbool.h>
+#include <stdio.h>
+
+bool lebih_dari_lima(int x) { return x > 5; }
+bool semua(int x) { (void) x; return true; }
+int sama(int x) { return x; }
+int dua_kali(int x) { return x * 2; }
+
+void tampilkan(const char *judul, const int d[], int n, bool (*cocok)(int), int (*ubah)(int)) {
+    printf("%s:", judul);
+    for (int i = 0; i < n; i++) {
+        if (cocok(d[i])) printf(" %d", ubah(d[i]));
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int angka[] = {3, 8, 5, 12, 7};
+    int jumlah = 0;
+    tampilkan("Lebih dari 5", angka, 5, lebih_dari_lima, sama);
+    tampilkan("Dikali dua", angka, 5, semua, dua_kali);
+    for (int i = 0; i < 5; i++) jumlah += angka[i];
+    printf("Jumlah: %d\n", jumlah);
+    return 0;
+}
+== jawab
+#include <stdbool.h>
+#include <stdio.h>
+
+bool genap(int x) { return x % 2 == 0; }
+int kuadrat(int x) { return x * x; }
+
+void olah(int n, bool (*cocok)(int), int (*ubah)(int)) {
+    for (int i = 1; i <= n; i++) {
+        if (cocok(i)) printf("%d ", ubah(i));
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    olah(n, genap, kuadrat);
+    return 0;
+}
+@@ proyek
+Pola `printf()` lahir di C lalu ditiru banyak bahasa. `%-10s` rata kiri selebar 10, `%5d` rata kanan selebar 5, dan tanda persen sungguhan ditulis `%%`.
+
+`sizeof keranjang / sizeof keranjang[0]` menghitung banyaknya isi array. Cara ini hanya berlaku di fungsi tempat array itu dibuat.
+== contoh
+#include <stdio.h>
+
+struct Barang {
+    const char *nama;
+    int jumlah;
+    int harga;
+};
+
+int main(void) {
+    struct Barang keranjang[] = {{"Beras", 2, 15000}, {"Gula", 1, 17500}, {"Telur", 10, 2500}};
+    int n = sizeof keranjang / sizeof keranjang[0];
+    const char *garis = "------------------------------";
+    int total = 0;
+
+    printf("WARUNG BU SARI\n%s\n", garis);
+    for (int i = 0; i < n; i++) {
+        struct Barang b = keranjang[i];
+        int subtotal = b.jumlah * b.harga;
+        total += subtotal;
+        printf("%-10s%2d x %5d%10d\n", b.nama, b.jumlah, b.harga, subtotal);
+    }
+    printf("%s\n", garis);
+
+    int diskon = total >= 50000 ? total / 10 : 0;
+    printf("%-20s%10d\n", "Total", total);
+    printf("%-20s%10d\n", "Diskon 10%", diskon);
+    printf("%-20s%10d\n", "Bayar", total - diskon);
+    return 0;
+}
+== jawab
+#include <stdio.h>
+
+int main(void) {
+    int n, total = 0;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        char nama[50];
+        int harga, jumlah;
+        scanf(" %49[^\n]", nama);
+        scanf("%d %d", &harga, &jumlah);
+        printf("%s = %d\n", nama, harga * jumlah);
+        total += harga * jumlah;
+    }
+    printf("Total = %d\n", total);
+    if (total >= 100000) {
+        printf("Diskon = %d\n", total / 10);
+        printf("Bayar = %d\n", total - total / 10);
+    }
+    return 0;
+}
+@@ x-pointer | Pointer | Variabel yang menyimpan alamat
+Setiap variabel punya tempat di memori, dan tempat itu punya alamat. Pointer adalah variabel yang isinya alamat. `&x` berarti "alamat x", sedangkan `*p` berarti "isi di alamat yang disimpan p".
+
+Pointer dipakai supaya sebuah fungsi bisa mengubah variabel milik pemanggilnya. Contoh klasiknya adalah menukar isi dua variabel.
+== contoh
+#include <stdio.h>
+
+void tukar(int *a, int *b) {
+    int sementara = *a;
+    *a = *b;
+    *b = sementara;
+}
+
+int main(void) {
+    int x = 3, y = 7;
+    int *p = &x;
+
+    printf("Isi x lewat pointer: %d\n", *p);
+    *p = 10;
+    printf("x sekarang: %d\n", x);
+
+    tukar(&x, &y);
+    printf("x = %d, y = %d\n", x, y);
+    return 0;
+}
+== keluaran
+Isi x lewat pointer: 3
+x sekarang: 10
+x = 7, y = 10
+== soal
+Buat fungsi `void urutkan(int *a, int *b)` yang menukar isinya kalau `*a` lebih besar daripada `*b`. Baca dua bilangan, urutkan dengan fungsi itu, lalu tampilkan dipisah spasi.
+== petunjuk
+Panggil dengan alamatnya: `urutkan(&x, &y)`.
+== jawab
+#include <stdio.h>
+
+void urutkan(int *a, int *b) {
+    if (*a > *b) {
+        int t = *a;
+        *a = *b;
+        *b = t;
+    }
+}
+
+int main(void) {
+    int x, y;
+    scanf("%d %d", &x, &y);
+    urutkan(&x, &y);
+    printf("%d %d\n", x, y);
+    return 0;
+}
+== uji
+>>
+9
+4
+<<
+4 9
+>>
+1
+2
+<<
+1 2
+@@ x-memori | Memori dinamis | malloc dan free
+Kadang ukuran data baru diketahui saat program berjalan. `malloc()` meminta memori sebanyak yang diperlukan dan mengembalikan alamatnya. Setelah selesai, kembalikan dengan `free()`.
+
+Setiap `malloc()` harus punya pasangan `free()`. Kalau lupa, memori terus terpakai sampai program selesai. Kalau `free()` dipanggil dua kali, program bisa berhenti mendadak.
+== contoh
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n = 5;
+    int *kuadrat = malloc(n * sizeof *kuadrat);
+    if (kuadrat == NULL) {
+        printf("Memori tidak cukup\n");
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        kuadrat[i] = (i + 1) * (i + 1);
+    }
+    for (int i = 0; i < n; i++) {
+        printf("%d ", kuadrat[i]);
+    }
+    printf("\n");
+
+    free(kuadrat);
+    return 0;
+}
+== keluaran
+1 4 9 16 25
+== soal
+Baca `n`, siapkan memori untuk `n` bilangan dengan `malloc()`, isi dari masukan, lalu tampilkan jumlahnya. Jangan lupa `free()`.
+== petunjuk
+Memori hasil `malloc()` dipakai seperti array biasa.
+== jawab
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n, jumlah = 0;
+    scanf("%d", &n);
+    int *data = malloc(n * sizeof *data);
+    if (data == NULL) return 1;
+    for (int i = 0; i < n; i++) scanf("%d", &data[i]);
+    for (int i = 0; i < n; i++) jumlah += data[i];
+    printf("%d\n", jumlah);
+    free(data);
+    return 0;
+}
+== uji
+>>
+3
+10
+20
+30
+<<
+60
+>>
+1
+-7
+<<
+-7
+@@ x-makro | Praprosesor | #define dan #include
+Sebelum kode C dikompilasi, ada tahap yang bekerja sebagai pencari dan pengganti teks. `#define PI 3.14159` mengganti setiap kata PI dengan angka itu. `#include` menempelkan isi berkas lain.
+
+Makro berparameter kelihatan seperti fungsi, padahal hanya ganti teks. Karena itu setiap bagiannya perlu dikurung.
+== contoh
+#include <stdio.h>
+
+#define MAKS 3
+#define KUADRAT(x) ((x) * (x))
+
+#ifdef MAKS
+#define PESAN "MAKS sudah ditentukan"
+#else
+#define PESAN "MAKS belum ditentukan"
+#endif
+
+int main(void) {
+    printf("%s\n", PESAN);
+    for (int i = 1; i <= MAKS; i++) {
+        printf("%d ", KUADRAT(i));
+    }
+    printf("\n%d\n", KUADRAT(2 + 3));
+    return 0;
+}
+== keluaran
+MAKS sudah ditentukan
+1 4 9
+25
+== soal
+Buat makro `KE_MENIT(jam, menit)` yang mengubah jam dan menit menjadi menit. Baca keduanya, lalu tampilkan hasilnya.
+== petunjuk
+Kurung setiap parameternya: `((jam) * 60 + (menit))`.
+== jawab
+#include <stdio.h>
+
+#define KE_MENIT(jam, menit) ((jam) * 60 + (menit))
+
+int main(void) {
+    int j, m;
+    scanf("%d %d", &j, &m);
+    printf("%d\n", KE_MENIT(j, m));
+    return 0;
+}
+== uji
+>>
+4
+10
+<<
+250
+>>
+0
+45
+<<
+45

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas COBOL: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) COBOL: 15 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/cobol/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/cobol/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas COBOL: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) COBOL: 15 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"COBOL","item":"https://urusanku.id/pemrograman/cobol/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/cobol/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/cobol/">COBOL</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas COBOL</h1><p>15 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/cobol/">Kembali ke pelajaran COBOL</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/cobol/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. HALO.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=c>*&gt; Baris ini komentar, tidak dijalankan</i>
+    <i class=k>DISPLAY</i> <i class=s>"Halo, dunia!"</i>
+    <i class=k>DISPLAY</i> <i class=s>"Ini program COBOL pertamaku."</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. DATA-DIRI.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> NAMA      <i class=k>PIC</i> <i class=t>X(20)</i> <i class=k>VALUE</i> <i class=s>"Budi"</i>.
+<i class=n>01</i> UMUR      <i class=k>PIC</i> <i class=n>99</i> <i class=k>VALUE</i> <i class=n>15</i>.
+<i class=n>01</i> TINGGI    <i class=k>PIC</i> <i class=n>999.9</i> <i class=k>VALUE</i> <i class=s>"162.5"</i>.
+<i class=n>01</i> STATUS-P  <i class=k>PIC</i> X <i class=k>VALUE</i> <i class=s>"Y"</i>.
+   <i class=n>88</i> ADALAH-PELAJAR <i class=k>VALUE</i> <i class=s>"Y"</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>DISPLAY</i> <i class=s>"Nama: "</i> <i class=k>FUNCTION</i> TRIM(NAMA)
+    <i class=k>DISPLAY</i> <i class=s>"Umur: "</i> UMUR
+    <i class=k>DISPLAY</i> <i class=s>"Tinggi: "</i> TINGGI
+    <i class=k>IF</i> ADALAH-PELAJAR
+        <i class=k>DISPLAY</i> <i class=s>"Pelajar: true"</i>
+    <i class=k>ELSE</i>
+        <i class=k>DISPLAY</i> <i class=s>"Pelajar: false"</i>
+    <i class=k>END-IF</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. HITUNG.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> A        <i class=k>PIC</i> <i class=n>99</i> <i class=k>VALUE</i> <i class=n>17</i>.
+<i class=n>01</i> B        <i class=k>PIC</i> <i class=n>9</i> <i class=k>VALUE</i> <i class=n>5</i>.
+<i class=n>01</i> HASIL    <i class=k>PIC</i> <i class=n>99</i>.
+<i class=n>01</i> SISA     <i class=k>PIC</i> <i class=n>9</i>.
+<i class=n>01</i> BAGI     <i class=k>PIC</i> <i class=n>9</i>.
+<i class=n>01</i> PECAHAN  <i class=k>PIC</i> <i class=n>9.9</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>COMPUTE</i> HASIL = A + B
+    <i class=k>DISPLAY</i> A <i class=s>" + "</i> B <i class=s>" = "</i> HASIL
+    <i class=k>COMPUTE</i> HASIL = A - B
+    <i class=k>DISPLAY</i> A <i class=s>" - "</i> B <i class=s>" = "</i> HASIL
+    <i class=k>COMPUTE</i> HASIL = A * B
+    <i class=k>DISPLAY</i> A <i class=s>" x "</i> B <i class=s>" = "</i> HASIL
+    <i class=k>DIVIDE</i> A <i class=k>BY</i> B <i class=k>GIVING</i> BAGI <i class=k>REMAINDER</i> SISA
+    <i class=k>DISPLAY</i> A <i class=s>" : "</i> B <i class=s>" = "</i> BAGI <i class=s>" sisa "</i> SISA
+    <i class=k>COMPUTE</i> PECAHAN = A / B
+    <i class=k>DISPLAY</i> <i class=s>"Pecahan: "</i> PECAHAN
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. TEKS.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> NAMA     <i class=k>PIC</i> <i class=t>X(20)</i> <i class=k>VALUE</i> <i class=s>"Siti Aminah"</i>.
+<i class=n>01</i> PANJANG  <i class=k>PIC</i> <i class=n>99</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>DISPLAY</i> <i class=s>"Halo, "</i> <i class=k>FUNCTION</i> TRIM(NAMA) <i class=s>"!"</i>
+    <i class=k>MOVE</i> <i class=k>FUNCTION</i> LENGTH(<i class=k>FUNCTION</i> TRIM(NAMA)) <i class=k>TO</i> PANJANG
+    <i class=k>DISPLAY</i> <i class=s>"Panjang: "</i> PANJANG
+    <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> UPPER-CASE(NAMA)
+    <i class=k>DISPLAY</i> NAMA(<i class=n>1</i>:<i class=n>4</i>)
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. MASUKAN.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> NAMA   <i class=k>PIC</i> <i class=t>X(30).</i>
+<i class=n>01</i> LAHIR  <i class=k>PIC</i> <i class=t>9(4).</i>
+<i class=n>01</i> UMUR   <i class=k>PIC</i> Z9.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>ACCEPT</i> NAMA
+    <i class=k>ACCEPT</i> LAHIR
+    <i class=k>COMPUTE</i> UMUR = <i class=n>2027</i> - LAHIR
+    <i class=k>DISPLAY</i> <i class=s>"Halo, "</i> <i class=k>FUNCTION</i> TRIM(NAMA) <i class=s>"!"</i>
+    <i class=k>DISPLAY</i> <i class=s>"Tahun 2027 umurmu "</i> <i class=k>FUNCTION</i> TRIM(UMUR) <i class=s>"."</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. CEK-NILAI.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> NILAI  <i class=k>PIC</i> <i class=n>999</i> <i class=k>VALUE</i> <i class=n>78</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>IF</i> NILAI &gt;= <i class=n>70</i>
+        <i class=k>DISPLAY</i> <i class=s>"Lulus"</i>
+    <i class=k>ELSE</i>
+        <i class=k>DISPLAY</i> <i class=s>"Belum lulus"</i>
+    <i class=k>END-IF</i>
+
+    <i class=k>IF</i> NILAI &gt;= <i class=n>85</i>
+        <i class=k>DISPLAY</i> <i class=s>"Predikat A"</i>
+    <i class=k>ELSE</i>
+        <i class=k>IF</i> NILAI &gt;= <i class=n>75</i>
+            <i class=k>DISPLAY</i> <i class=s>"Predikat B"</i>
+        <i class=k>ELSE</i>
+            <i class=k>DISPLAY</i> <i class=s>"Predikat C"</i>
+        <i class=k>END-IF</i>
+    <i class=k>END-IF</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. NAMA-HARI.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> HARI  <i class=k>PIC</i> <i class=n>9</i> <i class=k>VALUE</i> <i class=n>3</i>.
+<i class=n>01</i> NAMA  <i class=k>PIC</i> <i class=t>X(10).</i>
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>EVALUATE</i> HARI
+        <i class=k>WHEN</i> <i class=n>1</i> <i class=k>MOVE</i> <i class=s>"Senin"</i> <i class=k>TO</i> NAMA
+        <i class=k>WHEN</i> <i class=n>2</i> <i class=k>MOVE</i> <i class=s>"Selasa"</i> <i class=k>TO</i> NAMA
+        <i class=k>WHEN</i> <i class=n>3</i> <i class=k>MOVE</i> <i class=s>"Rabu"</i> <i class=k>TO</i> NAMA
+        <i class=k>WHEN</i> <i class=k>OTHER</i> <i class=k>MOVE</i> <i class=s>"hari lain"</i> <i class=k>TO</i> NAMA
+    <i class=k>END-EVALUATE</i>
+    <i class=k>DISPLAY</i> <i class=s>"Hari ke-"</i> HARI <i class=s>": "</i> NAMA
+
+    <i class=k>EVALUATE</i> HARI
+        <i class=k>WHEN</i> <i class=n>6</i>
+        <i class=k>WHEN</i> <i class=n>7</i>
+            <i class=k>DISPLAY</i> <i class=s>"Libur"</i>
+        <i class=k>WHEN</i> <i class=k>OTHER</i>
+            <i class=k>DISPLAY</i> <i class=s>"Masuk sekolah"</i>
+    <i class=k>END-EVALUATE</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. ULANG.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> I       <i class=k>PIC</i> S99.
+<i class=n>01</i> TAMPIL  <i class=k>PIC</i> Z9.
+<i class=n>01</i> BINTANG <i class=k>PIC</i> <i class=t>X(3)</i> <i class=k>VALUE</i> <i class=s>"***"</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>PERFORM</i> <i class=k>VARYING</i> I <i class=k>FROM</i> <i class=n>1</i> <i class=k>BY</i> <i class=n>1</i> <i class=k>UNTIL</i> I &gt; <i class=n>5</i>
+        <i class=k>MOVE</i> I <i class=k>TO</i> TAMPIL
+        <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> TRIM(TAMPIL) <i class=s>" "</i> <i class=k>WITH</i> <i class=k>NO</i> <i class=k>ADVANCING</i>
+    <i class=k>END-PERFORM</i>
+    <i class=k>DISPLAY</i> <i class=s>" "</i>
+
+    <i class=k>PERFORM</i> <i class=k>VARYING</i> I <i class=k>FROM</i> <i class=n>10</i> <i class=k>BY</i> -<i class=n>2</i> <i class=k>UNTIL</i> I &lt; <i class=n>2</i>
+        <i class=k>MOVE</i> I <i class=k>TO</i> TAMPIL
+        <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> TRIM(TAMPIL) <i class=s>" "</i> <i class=k>WITH</i> <i class=k>NO</i> <i class=k>ADVANCING</i>
+    <i class=k>END-PERFORM</i>
+    <i class=k>DISPLAY</i> <i class=s>" "</i>
+
+    <i class=k>PERFORM</i> <i class=k>VARYING</i> I <i class=k>FROM</i> <i class=n>1</i> <i class=k>BY</i> <i class=n>1</i> <i class=k>UNTIL</i> I &gt; <i class=n>3</i>
+        <i class=k>DISPLAY</i> BINTANG(<i class=n>1</i>:I)
+    <i class=k>END-PERFORM</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. MENABUNG.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> TABUNGAN  <i class=k>PIC</i> <i class=t>9(5)</i> <i class=k>VALUE</i> <i class=n>10000</i>.
+<i class=n>01</i> MINGGU    <i class=k>PIC</i> <i class=n>9</i> <i class=k>VALUE</i> <i class=n>0</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>PERFORM</i> <i class=k>UNTIL</i> TABUNGAN &gt;= <i class=n>25000</i>
+        <i class=k>ADD</i> <i class=n>5000</i> <i class=k>TO</i> TABUNGAN
+        <i class=k>ADD</i> <i class=n>1</i> <i class=k>TO</i> MINGGU
+        <i class=k>DISPLAY</i> <i class=s>"Minggu "</i> MINGGU <i class=s>": "</i> TABUNGAN
+    <i class=k>END-PERFORM</i>
+    <i class=k>DISPLAY</i> <i class=s>"Cukup setelah "</i> MINGGU <i class=s>" minggu"</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. PARAGRAF.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> NAMA     <i class=k>PIC</i> <i class=t>X(10).</i>
+<i class=n>01</i> PANJANG  <i class=k>PIC</i> <i class=n>99</i>.
+<i class=n>01</i> LEBAR    <i class=k>PIC</i> <i class=n>99</i>.
+<i class=n>01</i> LUAS     <i class=k>PIC</i> <i class=n>99</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+UTAMA.
+    <i class=k>MOVE</i> <i class=s>"Andi"</i> <i class=k>TO</i> NAMA
+    <i class=k>PERFORM</i> SAPA
+    <i class=k>MOVE</i> <i class=s>"Dewi"</i> <i class=k>TO</i> NAMA
+    <i class=k>PERFORM</i> SAPA
+    <i class=k>MOVE</i> <i class=n>6</i> <i class=k>TO</i> PANJANG
+    <i class=k>MOVE</i> <i class=n>4</i> <i class=k>TO</i> LEBAR
+    <i class=k>PERFORM</i> HITUNG-LUAS
+    <i class=k>DISPLAY</i> <i class=s>"Luas: "</i> LUAS
+    <i class=k>STOP</i> <i class=k>RUN</i>.
+
+SAPA.
+    <i class=k>DISPLAY</i> <i class=s>"Halo, "</i> <i class=k>FUNCTION</i> TRIM(NAMA) <i class=s>"!"</i>.
+
+HITUNG-LUAS.
+    <i class=k>COMPUTE</i> LUAS = PANJANG * LEBAR.</code></pre></section><section><h2><a href="/pemrograman/cobol/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. DAFTAR-BUAH.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> KERANJANG.
+   <i class=n>05</i> BUAH  <i class=k>PIC</i> <i class=t>X(10)</i> <i class=k>OCCURS</i> <i class=n>10</i> <i class=k>TIMES</i>.
+<i class=n>01</i> N  <i class=k>PIC</i> <i class=n>9</i> <i class=k>VALUE</i> <i class=n>3</i>.
+<i class=n>01</i> I  <i class=k>PIC</i> <i class=n>9</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>MOVE</i> <i class=s>"apel"</i> <i class=k>TO</i> BUAH(<i class=n>1</i>)
+    <i class=k>MOVE</i> <i class=s>"jeruk"</i> <i class=k>TO</i> BUAH(<i class=n>2</i>)
+    <i class=k>MOVE</i> <i class=s>"mangga"</i> <i class=k>TO</i> BUAH(<i class=n>3</i>)
+    <i class=k>ADD</i> <i class=n>1</i> <i class=k>TO</i> N
+    <i class=k>MOVE</i> <i class=s>"langsat"</i> <i class=k>TO</i> BUAH(N)
+
+    <i class=k>DISPLAY</i> <i class=s>"Banyak buah: "</i> N
+    <i class=k>DISPLAY</i> <i class=s>"Buah pertama: "</i> BUAH(<i class=n>1</i>)
+    <i class=k>PERFORM</i> <i class=k>VARYING</i> I <i class=k>FROM</i> <i class=n>1</i> <i class=k>BY</i> <i class=n>1</i> <i class=k>UNTIL</i> I &gt; N
+        <i class=k>DISPLAY</i> I <i class=s>". "</i> BUAH(I)
+    <i class=k>END-PERFORM</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. CATAT-STOK.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> GUDANG.
+   <i class=n>05</i> STOK <i class=k>OCCURS</i> <i class=n>10</i> <i class=k>TIMES</i> <i class=k>INDEXED</i> <i class=k>BY</i> X.
+      <i class=n>10</i> NAMA    <i class=k>PIC</i> <i class=t>X(10).</i>
+      <i class=n>10</i> JUMLAH  <i class=k>PIC</i> <i class=n>99</i>.
+<i class=n>01</i> TAMPIL  <i class=k>PIC</i> Z9.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>MOVE</i> <i class=s>"beras"</i> <i class=k>TO</i> NAMA(<i class=n>1</i>)
+    <i class=k>MOVE</i> <i class=n>12</i> <i class=k>TO</i> JUMLAH(<i class=n>1</i>)
+    <i class=k>MOVE</i> <i class=s>"gula"</i> <i class=k>TO</i> NAMA(<i class=n>2</i>)
+    <i class=k>MOVE</i> <i class=n>5</i> <i class=k>TO</i> JUMLAH(<i class=n>2</i>)
+    <i class=k>MOVE</i> <i class=s>"kopi"</i> <i class=k>TO</i> NAMA(<i class=n>3</i>)
+    <i class=k>MOVE</i> <i class=n>30</i> <i class=k>TO</i> JUMLAH(<i class=n>3</i>)
+
+    <i class=k>SET</i> X <i class=k>TO</i> <i class=n>1</i>
+    <i class=k>SEARCH</i> STOK
+        <i class=k>WHEN</i> NAMA(X) = <i class=s>"gula"</i>
+            <i class=k>MOVE</i> JUMLAH(X) <i class=k>TO</i> TAMPIL
+            <i class=k>DISPLAY</i> <i class=s>"Stok gula: "</i> <i class=k>FUNCTION</i> TRIM(TAMPIL)
+    END-SEARCH
+
+    <i class=k>SET</i> X <i class=k>TO</i> <i class=n>1</i>
+    <i class=k>SEARCH</i> STOK
+        AT <i class=k>END</i> <i class=k>DISPLAY</i> <i class=s>"Telur ada? tidak"</i>
+        <i class=k>WHEN</i> NAMA(X) = <i class=s>"telur"</i> <i class=k>DISPLAY</i> <i class=s>"Telur ada? ya"</i>
+    END-SEARCH
+
+    <i class=k>PERFORM</i> <i class=k>VARYING</i> X <i class=k>FROM</i> <i class=n>1</i> <i class=k>BY</i> <i class=n>1</i> <i class=k>UNTIL</i> X &gt; <i class=n>3</i>
+        <i class=k>MOVE</i> JUMLAH(X) <i class=k>TO</i> TAMPIL
+        <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> TRIM(NAMA(X)) <i class=s>": "</i> <i class=k>FUNCTION</i> TRIM(TAMPIL)
+    <i class=k>END-PERFORM</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. PELIHARAAN.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> KUCING.
+   <i class=n>05</i> NAMA  <i class=k>PIC</i> <i class=t>X(10)</i> <i class=k>VALUE</i> <i class=s>"Belang"</i>.
+   <i class=n>05</i> UMUR  <i class=k>PIC</i> <i class=n>9</i> <i class=k>VALUE</i> <i class=n>2</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+UTAMA.
+    <i class=k>PERFORM</i> KETERANGAN
+    <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> TRIM(NAMA) <i class=s>": Meong!"</i>
+    <i class=k>ADD</i> <i class=n>1</i> <i class=k>TO</i> UMUR
+    <i class=k>PERFORM</i> KETERANGAN
+    <i class=k>STOP</i> <i class=k>RUN</i>.
+
+KETERANGAN.
+    <i class=k>DISPLAY</i> <i class=k>FUNCTION</i> TRIM(NAMA) <i class=s>" umur "</i> UMUR <i class=s>" tahun"</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. AMAN.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> TEKS    <i class=k>PIC</i> <i class=t>X(5).</i>
+<i class=n>01</i> HASIL   <i class=k>PIC</i> ZZ9.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+UTAMA.
+    <i class=k>MOVE</i> <i class=s>"12"</i> <i class=k>TO</i> TEKS
+    <i class=k>PERFORM</i> UBAH
+    <i class=k>MOVE</i> <i class=s>"12a"</i> <i class=k>TO</i> TEKS
+    <i class=k>PERFORM</i> UBAH
+    <i class=k>DISPLAY</i> <i class=s>"Program tetap berjalan"</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.
+
+UBAH.
+    <i class=k>IF</i> <i class=k>FUNCTION</i> TEST-NUMVAL(TEKS) = <i class=n>0</i>
+        <i class=k>COMPUTE</i> HASIL = <i class=k>FUNCTION</i> NUMVAL(TEKS) * <i class=n>10</i>
+        <i class=k>DISPLAY</i> <i class=s>"Hasil: "</i> <i class=k>FUNCTION</i> TRIM(HASIL)
+    <i class=k>ELSE</i>
+        <i class=k>DISPLAY</i> <i class=s>'"'</i> <i class=k>FUNCTION</i> TRIM(TEKS) <i class=s>'" bukan bilangan'</i>
+    <i class=k>END-IF</i>.</code></pre></section><section><h2><a href="/pemrograman/cobol/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. STRUK.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> ISI-BELANJA.
+   <i class=n>05</i> FILLER  <i class=k>PIC</i> <i class=t>X(17)</i> <i class=k>VALUE</i> <i class=s>"Beras     0215000"</i>.
+   <i class=n>05</i> FILLER  <i class=k>PIC</i> <i class=t>X(17)</i> <i class=k>VALUE</i> <i class=s>"Gula      0117500"</i>.
+   <i class=n>05</i> FILLER  <i class=k>PIC</i> <i class=t>X(17)</i> <i class=k>VALUE</i> <i class=s>"Telur     1002500"</i>.
+<i class=n>01</i> BELANJA <i class=k>REDEFINES</i> ISI-BELANJA.
+   <i class=n>05</i> BARANG <i class=k>OCCURS</i> <i class=n>3</i> <i class=k>TIMES</i>.
+      <i class=n>10</i> NAMA    <i class=k>PIC</i> <i class=t>X(10).</i>
+      <i class=n>10</i> JUMLAH  <i class=k>PIC</i> <i class=n>99</i>.
+      <i class=n>10</i> HARGA   <i class=k>PIC</i> <i class=t>9(5).</i>
+<i class=n>01</i> BARIS-BARANG.
+   <i class=n>05</i> B-NAMA      <i class=k>PIC</i> <i class=t>X(10).</i>
+   <i class=n>05</i> B-JUMLAH    <i class=k>PIC</i> Z9.
+   <i class=n>05</i> FILLER      <i class=k>PIC</i> <i class=t>X(3)</i> <i class=k>VALUE</i> <i class=s>" x "</i>.
+   <i class=n>05</i> B-HARGA     <i class=k>PIC</i> <i class=t>Z(4)9.</i>
+   <i class=n>05</i> B-SUBTOTAL  <i class=k>PIC</i> <i class=t>Z(9)9.</i>
+<i class=n>01</i> BARIS-JUMLAH.
+   <i class=n>05</i> J-JUDUL  <i class=k>PIC</i> <i class=t>X(20).</i>
+   <i class=n>05</i> J-NILAI  <i class=k>PIC</i> <i class=t>Z(9)9.</i>
+<i class=n>01</i> SUBTOTAL  <i class=k>PIC</i> <i class=t>9(8).</i>
+<i class=n>01</i> TOTAL     <i class=k>PIC</i> <i class=t>9(8)</i> <i class=k>VALUE</i> <i class=n>0</i>.
+<i class=n>01</i> DISKON    <i class=k>PIC</i> <i class=t>9(8)</i> <i class=k>VALUE</i> <i class=n>0</i>.
+<i class=n>01</i> I         <i class=k>PIC</i> <i class=n>9</i>.
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>DISPLAY</i> <i class=s>"WARUNG BU SARI"</i>
+    <i class=k>DISPLAY</i> <i class=s>"------------------------------"</i>
+    <i class=k>PERFORM</i> <i class=k>VARYING</i> I <i class=k>FROM</i> <i class=n>1</i> <i class=k>BY</i> <i class=n>1</i> <i class=k>UNTIL</i> I &gt; <i class=n>3</i>
+        <i class=k>COMPUTE</i> SUBTOTAL = JUMLAH(I) * HARGA(I)
+        <i class=k>ADD</i> SUBTOTAL <i class=k>TO</i> TOTAL
+        <i class=k>MOVE</i> NAMA(I) <i class=k>TO</i> B-NAMA
+        <i class=k>MOVE</i> JUMLAH(I) <i class=k>TO</i> B-JUMLAH
+        <i class=k>MOVE</i> HARGA(I) <i class=k>TO</i> B-HARGA
+        <i class=k>MOVE</i> SUBTOTAL <i class=k>TO</i> B-SUBTOTAL
+        <i class=k>DISPLAY</i> BARIS-BARANG
+    <i class=k>END-PERFORM</i>
+    <i class=k>DISPLAY</i> <i class=s>"------------------------------"</i>
+
+    <i class=k>IF</i> TOTAL &gt;= <i class=n>50000</i>
+        <i class=k>COMPUTE</i> DISKON = TOTAL / <i class=n>10</i>
+    <i class=k>END-IF</i>
+    <i class=k>MOVE</i> <i class=s>"Total"</i> <i class=k>TO</i> J-JUDUL
+    <i class=k>MOVE</i> TOTAL <i class=k>TO</i> J-NILAI
+    <i class=k>DISPLAY</i> BARIS-JUMLAH
+    <i class=k>MOVE</i> <i class=s>"Diskon 10%"</i> <i class=k>TO</i> J-JUDUL
+    <i class=k>MOVE</i> DISKON <i class=k>TO</i> J-NILAI
+    <i class=k>DISPLAY</i> BARIS-JUMLAH
+    <i class=k>MOVE</i> <i class=s>"Bayar"</i> <i class=k>TO</i> J-JUDUL
+    <i class=k>COMPUTE</i> J-NILAI = TOTAL - DISKON
+    <i class=k>DISPLAY</i> BARIS-JUMLAH
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

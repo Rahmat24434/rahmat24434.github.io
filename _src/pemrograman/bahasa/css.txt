@@ -1,0 +1,563 @@
+nama: CSS
+singkat: CSS
+tahun: 1996
+oleh: Håkon Wium Lie dan Bert Bos
+berkas: gaya.css
+situs: https://www.w3.org/Style/CSS/
+dok: https://developer.mozilla.org/en-US/docs/Web/CSS
+sulit: 2
+tipe: Bahasa gaya, tanpa tipe data
+ringkas: Mengatur warna, ukuran, dan susunan halaman web.
+pakai: Tampilan halaman web|Tampilan aplikasi|Halaman yang rapi saat dicetak
+terkenal: Satu berkas CSS bisa mengubah tampilan ribuan halaman sekaligus.
+@@ tentang
+HTML menyebut isinya, CSS mengatur tampilannya: warna, ukuran, jarak, dan susunan. Aturannya selalu berbentuk sama, yaitu pemilih, lalu daftar pasangan sifat dan nilai di dalam kurung kurawal.
+
+Satu elemen bisa terkena banyak aturan sekaligus. Kalau bertabrakan, yang lebih khusus menang, dan kalau sama khususnya, yang ditulis belakangan menang. Itulah arti kata "cascading" di namanya.
+@@ pasang
+Tidak ada yang perlu dipasang. Buat berkas `gaya.css` di folder yang sama dengan `index.html`.
+Sambungkan dari HTML dengan `<link rel="stylesheet" href="gaya.css">` di dalam `<head>`.
+Buka `index.html` di browser. Tekan F12 untuk melihat dan mencoba aturannya langsung.
+@@ salah
+Lupa titik di depan nama kelas: `.kartu` untuk kelas, `#kartu` untuk id, `kartu` tanpa tanda berarti nama tag.
+Lupa satuan: `margin: 10` tidak berlaku. Tulis `10px` atau `1rem`.
+Titik koma hilang: Satu titik koma yang hilang membuat baris berikutnya ikut diabaikan.
+Memakai !important terus-menerus: Lebih baik buat pemilihnya lebih khusus, supaya mudah diubah nanti.
+@@ x-pilih | Memilih elemen | Tag, kelas, dan id
+Pemilih menentukan elemen mana yang terkena aturan. Nama tag memilih semua elemen itu, `.nama` memilih berdasarkan kelas, dan `#nama` memilih satu elemen berdasarkan id.
+
+Pemilih bisa digabung. `.menu a` berarti tautan yang berada di dalam elemen berkelas menu. `li:first-child` memilih isi daftar yang pertama.
+== html
+<h1>Warung Bu Sari</h1>
+<p class="info">Buka setiap hari</p>
+<p>Masakan rumahan khas Banjar.</p>
+<ul class="menu">
+  <li>Nasi kuning</li>
+  <li>Soto Banjar</li>
+  <li>Ketupat Kandangan</li>
+</ul>
+== contoh
+h1 {
+  color: darkred;
+}
+
+.info {
+  color: green;
+  font-weight: bold;
+}
+
+.menu li:first-child {
+  background: gold;
+}
+== soal
+Buat semua tulisan di dalam `.menu` berwarna `navy`, dan paragraf berkelas `info` bergaris bawah.
+== petunjuk
+Garis bawah memakai `text-decoration: underline`.
+== jawab
+.menu li {
+  color: navy;
+}
+.info {
+  text-decoration: underline;
+}
+== periksa
+Isi menu berwarna navy :: semua('.menu li').every((x) => getComputedStyle(x).color === 'rgb(0, 0, 128)')
+Paragraf info bergaris bawah :: gaya('.info', 'text-decoration-line') === 'underline'
+Paragraf lain tidak ikut berubah :: getComputedStyle(semua('p')[1]).textDecorationLine === 'none'
+@@ x-warna | Warna dan latar | Nama warna, kode hex, dan gradasi
+Warna bisa ditulis dengan nama (`teal`), kode hex (`#0f766e`), atau `rgb(15 118 110)`. Tambahkan angka keempat untuk tembus pandang, misalnya `rgb(0 0 0 / 50%)`.
+
+`background` mengisi latar. Latar boleh berupa gradasi dengan `linear-gradient`, dari satu warna ke warna lain.
+== html
+<div class="spanduk">
+  <h1>Diskon akhir tahun</h1>
+  <p>Semua buku tulis setengah harga</p>
+</div>
+== contoh
+.spanduk {
+  background: linear-gradient(120deg, #0f766e, #1d4ed8);
+  color: white;
+  padding: 24px;
+}
+
+.spanduk p {
+  color: rgb(255 255 255 / 80%);
+}
+== soal
+Beri `.spanduk` latar `#7c2d12` dan warna tulisan `#fef3c7`.
+== petunjuk
+Dua sifat di dalam satu aturan: `background` dan `color`.
+== jawab
+.spanduk {
+  background: #7c2d12;
+  color: #fef3c7;
+}
+== periksa
+Latarnya #7c2d12 :: gaya('.spanduk', 'background-color') === 'rgb(124, 45, 18)'
+Tulisannya #fef3c7 :: gaya('.spanduk h1', 'color') === 'rgb(254, 243, 199)'
+@@ x-huruf | Huruf dan teks | Jenis, ukuran, dan jarak baris
+`font-family` memilih jenis huruf. Tulis beberapa nama, dan browser memakai yang pertama tersedia. `font-size` mengatur ukuran, dan satuan `rem` mengikuti ukuran huruf dasar pilihan pengunjung.
+
+`line-height` mengatur jarak antarbaris. Nilai 1.5 sampai 1.7 enak untuk paragraf. `max-width: 65ch` membatasi lebar sekitar 65 huruf supaya mata tidak lelah.
+== html
+<article>
+  <h1>Ketupat Kandangan</h1>
+  <p>Ketupat Kandangan disajikan dengan ikan gabus asap dan kuah santan yang kental. Banyak orang memakannya tanpa sendok, karena ketupatnya memang diremukkan dengan tangan ke dalam kuah.</p>
+</article>
+== contoh
+article {
+  font-family: Georgia, serif;
+  max-width: 65ch;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+== soal
+Buat tulisan `p` berukuran `20px` dengan `line-height` 1.5, dan `h1` rata tengah.
+== petunjuk
+Rata tengah memakai `text-align: center`.
+== jawab
+p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+h1 {
+  text-align: center;
+}
+== periksa
+Ukuran paragraf 20px :: gaya('p', 'font-size') === '20px'
+Jarak barisnya 1.5 :: gaya('p', 'line-height') === '30px'
+Judulnya rata tengah :: gaya('h1', 'text-align') === 'center'
+@@ x-kotak | Model kotak | padding, border, dan margin
+Setiap elemen adalah kotak berlapis. Dari dalam ke luar: isi, `padding` (jarak di dalam garis), `border` (garis tepi), dan `margin` (jarak ke elemen lain).
+
+Dengan `box-sizing: border-box`, lebar yang kamu tulis sudah termasuk padding dan garisnya, jadi hitungannya lebih mudah. `border-radius` melengkungkan sudut.
+== html
+<div class="kartu">
+  <h2>Nasi kuning</h2>
+  <p>Rp12.000</p>
+</div>
+<div class="kartu">
+  <h2>Soto Banjar</h2>
+  <p>Rp18.000</p>
+</div>
+== contoh
+.kartu {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 16px 20px;
+  margin: 0 0 12px;
+  border: 2px solid #d97706;
+  border-radius: 12px;
+}
+
+.kartu h2 {
+  margin: 0;
+}
+== soal
+Buat `.kartu` selebar 200px sudah termasuk padding, dengan `padding` 24px di semua sisi, garis tepi 1px berwarna `gray`, dan sudut melengkung 8px.
+== petunjuk
+`box-sizing: border-box` membuat lebar 200px sudah termasuk padding dan garis.
+== jawab
+.kartu {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 24px;
+  border: 1px solid gray;
+  border-radius: 8px;
+}
+== periksa
+Lebar totalnya 200px :: Math.round(kotak('.kartu').width) === 200
+Paddingnya 24px di semua sisi :: gaya('.kartu', 'padding') === '24px'
+Garisnya 1px berwarna gray :: gaya('.kartu', 'border-top-width') === '1px' && gaya('.kartu', 'border-top-color') === 'rgb(128, 128, 128)' && gaya('.kartu', 'border-top-style') === 'solid'
+Sudutnya 8px :: gaya('.kartu', 'border-top-left-radius') === '8px'
+@@ x-flex | Menata sebaris | Flexbox
+`display: flex` menjajarkan isi sebuah elemen. `gap` memberi jarak di antaranya. `justify-content` mengatur sebarannya ke samping, `align-items` mengatur letaknya ke atas dan bawah.
+
+`flex: 1` membuat sebuah isi mengambil sisa ruang. `flex-wrap: wrap` membolehkan isinya turun ke baris berikutnya kalau tidak muat.
+== html
+<header class="atas">
+  <strong>Warung Bu Sari</strong>
+  <nav class="menu">
+    <a href="#">Menu</a>
+    <a href="#">Pesan</a>
+    <a href="#">Kontak</a>
+  </nav>
+</header>
+== contoh
+.atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fef3c7;
+}
+
+.menu {
+  display: flex;
+  gap: 16px;
+}
+== soal
+Jajarkan isi `.menu` dengan jarak `24px`, dan letakkan semuanya di tengah halaman (`justify-content: center`).
+== petunjuk
+Ketiga sifatnya ditulis untuk `.menu`: `display`, `gap`, dan `justify-content`.
+== jawab
+.menu {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+== periksa
+Menu memakai flex :: gaya('.menu', 'display') === 'flex'
+Jaraknya 24px :: Math.round(semua('.menu a')[1].getBoundingClientRect().left - semua('.menu a')[0].getBoundingClientRect().right) === 24
+Isinya di tengah :: gaya('.menu', 'justify-content') === 'center'
+@@ x-grid | Menata berpetak | Grid
+`display: grid` membagi ruang menjadi kolom dan baris. `grid-template-columns: 1fr 1fr 1fr` membuat tiga kolom sama lebar. Satuan `fr` berarti satu bagian dari ruang yang tersedia.
+
+Bentuk `repeat(auto-fill, minmax(140px, 1fr))` membuat kolom sebanyak yang muat. Hasilnya otomatis pas di HP maupun laptop.
+== html
+<div class="rak">
+  <div>Beras</div>
+  <div>Gula</div>
+  <div>Telur</div>
+  <div>Kopi</div>
+  <div>Teh</div>
+  <div>Sabun</div>
+</div>
+== contoh
+.rak {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.rak div {
+  padding: 20px 10px;
+  text-align: center;
+  background: #dbeafe;
+  border-radius: 8px;
+}
+== soal
+Susun `.rak` menjadi tepat dua kolom sama lebar dengan jarak `12px`.
+== petunjuk
+`grid-template-columns: 1fr 1fr`.
+== jawab
+.rak {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+== periksa
+Memakai grid :: gaya('.rak', 'display') === 'grid'
+Tepat dua kolom sama lebar :: gaya('.rak', 'grid-template-columns').split(' ').length === 2 && new Set(gaya('.rak', 'grid-template-columns').split(' ')).size === 1
+Jaraknya 12px :: gaya('.rak', 'column-gap') === '12px' && gaya('.rak', 'row-gap') === '12px'
+@@ x-posisi | Menempatkan elemen | relative, absolute, dan sticky
+`position: absolute` melepas elemen dari susunan dan menempatkannya dengan `top`, `right`, `bottom`, dan `left`. Titik acuannya adalah induk terdekat yang memakai `position: relative`.
+
+`position: sticky` membuat elemen ikut menggulir sampai titik tertentu, lalu menempel di sana. Cocok untuk kepala tabel dan menu.
+== html
+<div class="produk">
+  <span class="tanda">Baru</span>
+  <h2>Kopi Liberika</h2>
+  <p>Rp35.000</p>
+</div>
+== contoh
+.produk {
+  position: relative;
+  width: 220px;
+  padding: 20px;
+  background: #ecfccb;
+}
+
+.tanda {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  background: crimson;
+  color: white;
+  border-radius: 99px;
+}
+== soal
+Letakkan `.tanda` tepat di pojok kanan bawah `.produk` (jarak 0 dari kanan dan 0 dari bawah).
+== petunjuk
+Induknya harus `position: relative`. Tandanya memakai `right: 0` dan `bottom: 0`.
+== jawab
+.produk {
+  position: relative;
+}
+.tanda {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+== periksa
+Tandanya absolute, induknya relative :: gaya('.tanda', 'position') === 'absolute' && gaya('.produk', 'position') === 'relative'
+Menempel di kanan :: Math.abs(kotak('.tanda').right - kotak('.produk').right) < 1
+Menempel di bawah :: Math.abs(kotak('.tanda').bottom - kotak('.produk').bottom) < 1
+@@ x-gerak | Transisi dan animasi | Perubahan yang halus
+`transition` membuat perubahan nilai berjalan halus, misalnya saat tombol disentuh. `@keyframes` membuat gerak yang berjalan sendiri: tulis keadaan di awal, di tengah, dan di akhir, lalu pasang dengan `animation`.
+
+Hormati pengunjung yang tidak nyaman dengan gerakan. `prefers-reduced-motion` memberi tahu kapan animasi sebaiknya dimatikan.
+== html
+<button class="tombol">Pesan sekarang</button>
+<div class="bola"></div>
+== contoh
+.tombol {
+  padding: 12px 20px;
+  background: #1d4ed8;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.tombol:hover {
+  background: #1e3a8a;
+  transform: translateY(-2px);
+}
+
+.bola {
+  width: 40px;
+  height: 40px;
+  margin-top: 24px;
+  border-radius: 50%;
+  background: orange;
+  animation: lompat 1s infinite alternate ease-in;
+}
+
+@keyframes lompat {
+  from { transform: translateY(0); }
+  to { transform: translateY(60px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bola { animation: none; }
+}
+== soal
+Buat animasi bernama `putar` yang memutar `.bola` dari 0 sampai `360deg`, dan pasang ke `.bola` dengan lama 2 detik dan berulang terus. Beri `.bola` ukuran 60 x 60px dan warna latar apa saja.
+== petunjuk
+`@keyframes putar { to { transform: rotate(360deg); } }`, lalu `animation: putar 2s infinite linear`.
+== jawab
+.bola {
+  width: 60px;
+  height: 60px;
+  background: teal;
+  animation: putar 2s infinite linear;
+}
+@keyframes putar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+== periksa
+Ukurannya 60 x 60 :: document.querySelector('.bola').offsetWidth === 60 && document.querySelector('.bola').offsetHeight === 60
+Memakai animasi putar :: gaya('.bola', 'animation-name') === 'putar'
+Lamanya 2 detik dan berulang terus :: gaya('.bola', 'animation-duration') === '2s' && gaya('.bola', 'animation-iteration-count') === 'infinite'
+Bolanya berputar :: document.getAnimations().some((a) => a.effect && a.effect.getKeyframes().some((k) => /rotate/.test(k.transform || k.rotate || '')))
+@@ x-layar | Menyesuaikan layar | Halaman yang pas di HP
+`@media` menjalankan aturan hanya pada keadaan tertentu, misalnya saat lebar layar minimal 600px. Cara yang paling mudah dirawat: tulis tampilan HP lebih dulu, lalu tambahkan aturan untuk layar lebar.
+
+Tekan tombol Selebar HP di atas pratinjau untuk melihat perubahannya.
+== html
+<div class="kartu">
+  <div class="foto">Foto</div>
+  <div class="isi">
+    <h2>Kue cincin</h2>
+    <p>Kue kering khas Banjar, manis dan renyah.</p>
+  </div>
+</div>
+== contoh
+.kartu {
+  background: #fff7ed;
+}
+
+.foto {
+  padding: 30px;
+  background: #fdba74;
+  text-align: center;
+}
+
+.isi {
+  padding: 16px;
+}
+
+@media (min-width: 420px) {
+  .kartu {
+    display: flex;
+  }
+  .foto {
+    width: 160px;
+  }
+}
+== soal
+Buat `.kartu` memakai `display: grid` dengan dua kolom (`1fr 1fr`) hanya kalau lebar layarnya minimal 200px. Di luar itu biarkan apa adanya.
+== petunjuk
+Tulis aturan `.kartu` di dalam `@media (min-width: 200px) { ... }`.
+== jawab
+@media (min-width: 200px) {
+  .kartu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+== periksa
+Dua kolom di layar ini :: gaya('.kartu', 'display') === 'grid' && gaya('.kartu', 'grid-template-columns').split(' ').length === 2
+Aturannya memakai @media min-width 200px :: [...document.styleSheets].some((s) => [...s.cssRules].some((r) => r.media && /min-width:\s*200px|width\s*>=\s*200px/.test(r.media.mediaText)))
+@@ x-variabel | Variabel dan mode gelap | Satu tempat untuk semua warna
+Nama yang diawali dua tanda hubung adalah variabel buatanmu. Simpan warna di `:root`, lalu pakai di mana saja dengan `var(--nama)`. Mengganti warna situs jadi cukup di satu tempat.
+
+Dengan cara ini mode gelap menjadi mudah: di dalam `prefers-color-scheme: dark`, ganti nilai variabelnya saja.
+== html
+<main class="halaman">
+  <h1>Catatan harian</h1>
+  <p>Hari ini hujan sejak pagi.</p>
+  <button>Tulis baru</button>
+</main>
+== contoh
+:root {
+  --latar: #fffbeb;
+  --tulisan: #1f2937;
+  --utama: #b45309;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --latar: #1f2937;
+    --tulisan: #f3f4f6;
+    --utama: #fbbf24;
+  }
+}
+
+.halaman {
+  padding: 24px;
+  background: var(--latar);
+  color: var(--tulisan);
+}
+
+h1 {
+  color: var(--utama);
+}
+== soal
+Buat variabel `--utama` bernilai `#be123c` di `:root`. Pakai untuk warna `h1` dan warna latar `button`.
+== petunjuk
+Dua elemen itu harus memakai `var(--utama)`, bukan kode warnanya langsung.
+== jawab
+:root {
+  --utama: #be123c;
+}
+h1 {
+  color: var(--utama);
+}
+button {
+  background: var(--utama);
+}
+== periksa
+Variabelnya ada di :root :: getComputedStyle(document.documentElement).getPropertyValue('--utama').trim() === '#be123c'
+Judul memakai warnanya :: gaya('h1', 'color') === 'rgb(190, 18, 60)'
+Latar tombol memakai warnanya :: gaya('button', 'background-color') === 'rgb(190, 18, 60)'
+Keduanya ikut berubah kalau variabelnya diganti :: (document.documentElement.style.setProperty('--utama', 'rgb(1, 2, 3)'), gaya('h1', 'color') === 'rgb(1, 2, 3)' && gaya('button', 'background-color') === 'rgb(1, 2, 3)')
+@@ x-proyek | Proyek: kartu produk | Menyatukan semua yang sudah dipelajari
+Kartu seperti ini ada di hampir semua toko daring. Di dalamnya ada semua yang sudah kamu pelajari: kotak, warna, huruf, flex, posisi, dan transisi.
+== html
+<article class="kartu">
+  <div class="foto"><span class="tanda">Terlaris</span></div>
+  <div class="isi">
+    <h2>Madu hutan 250 ml</h2>
+    <p class="harga">Rp65.000</p>
+    <button>Masukkan keranjang</button>
+  </div>
+</article>
+== contoh
+.kartu {
+  width: 260px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  color: #1c1917;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  font-family: system-ui, sans-serif;
+  transition: transform 0.2s;
+}
+
+.kartu:hover {
+  transform: translateY(-4px);
+}
+
+.foto {
+  position: relative;
+  height: 140px;
+  background: radial-gradient(circle at 50% 60%, #fbbf24, #b45309);
+}
+
+.tanda {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #166534;
+  color: white;
+  font-size: 0.8rem;
+}
+
+.isi {
+  padding: 16px;
+}
+
+.isi h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.harga {
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.isi button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #166534;
+  color: white;
+  font-weight: 600;
+}
+== soal
+Buat versimu sendiri. Syaratnya: `.kartu` punya sudut melengkung dan bayangan, `.foto` setinggi minimal 100px dengan latar berwarna, harga lebih besar dari 18px, dan tombolnya selebar isi kartu.
+== petunjuk
+Tombol selebar isinya memakai `width: 100%`. Bayangan memakai `box-shadow`.
+== jawab
+.kartu {
+  width: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+.foto {
+  height: 120px;
+  background: goldenrod;
+}
+.isi {
+  padding: 12px;
+}
+.harga {
+  font-size: 22px;
+}
+button {
+  width: 100%;
+  padding: 10px;
+}
+== periksa
+Kartunya melengkung dan berbayang :: parseFloat(gaya('.kartu', 'border-top-left-radius')) > 0 && gaya('.kartu', 'box-shadow') !== 'none'
+Bagian foto minimal 100px dan berwarna :: kotak('.foto').height >= 100 && (gaya('.foto', 'background-image') !== 'none' || gaya('.foto', 'background-color') !== 'rgba(0, 0, 0, 0)')
+Harganya lebih besar dari 18px :: parseFloat(gaya('.harga', 'font-size')) > 18
+Tombolnya selebar isi kartu :: Math.abs(kotak('button').width - (document.querySelector('.isi').clientWidth - parseFloat(gaya('.isi', 'padding-left')) - parseFloat(gaya('.isi', 'padding-right')))) < 2

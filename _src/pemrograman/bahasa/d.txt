@@ -1,0 +1,471 @@
+nama: D
+singkat: D
+tahun: 2001
+oleh: Walter Bright
+berkas: main.d
+situs: https://dlang.org/
+dok: https://tour.dlang.org/
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Rasa C++ yang dirapikan, cepat dan lebih nyaman.
+pakai: Perkakas sistem|Aplikasi cepat|Pengolahan data
+terkenal: Pembuatnya dulu menulis salah satu kompilator C++ pertama.
+@@ tentang
+D lahir dari pertanyaan sederhana: bagaimana kalau C++ dirancang ulang tanpa beban masa lalu? Hasilnya bahasa yang secepat C++, tetapi memorinya dibersihkan otomatis dan pustakanya terasa modern.
+
+Kalau kamu sudah mengenal C, Java, atau C#, kode D langsung terbaca. Komunitasnya kecil, tetapi bahasanya matang.
+@@ pasang
+Unduh dari dlang.org/download.html, atau di Ubuntu `sudo apt install ldc`.
+Ketik `ldc2 --version` untuk memastikan.
+Jalankan langsung tanpa membuat berkas program dengan `rdmd main.d`, atau kompilasi dengan `ldc2 main.d`.
+@@ salah
+Menyambung dengan +: Teks dan array disambung dengan `~`.
+Lupa import std.stdio: Tanpa itu `writeln` tidak dikenal.
+Membandingkan teks dengan strcmp: Di D cukup pakai `==`.
+Bingung !: `to!int(teks)` memakai tanda seru untuk memberi tipe, bukan untuk "bukan".
+@@ halo
+`writeln` dari `std.stdio` menampilkan lalu pindah baris. Setiap perintah diakhiri titik koma.
+== contoh
+import std.stdio;
+
+void main() {
+    // Baris ini komentar, tidak dijalankan
+    writeln("Halo, dunia!");
+    writeln("Ini program D pertamaku.");
+}
+== jawab
+import std.stdio;
+
+void main() {
+    writeln("Selamat datang!");
+    writeln("Aku belajar D.");
+}
+@@ variabel
+Tipe ditulis di depan, atau pakai `auto` supaya ditebak. `writeln` menerima banyak nilai dan menampilkannya tanpa spasi tambahan.
+== contoh
+import std.stdio;
+
+void main() {
+    string nama = "Budi";
+    int umur = 15;
+    double tinggi = 162.5;
+    auto pelajar = true;
+
+    writeln("Nama: ", nama);
+    writeln("Umur: ", umur);
+    writeln("Tinggi: ", tinggi);
+    writeln("Pelajar: ", pelajar);
+}
+== jawab
+import std.stdio;
+
+void main() {
+    auto barang = "Buku tulis";
+    auto harga = 4500;
+    writeln(barang, " harganya ", harga, " rupiah");
+}
+@@ hitung
+Membagi dua `int` membuang pecahannya. `cast(double) a` mengubah tipenya. `writefln` memakai pola seperti `printf`, dan `%s` cocok untuk nilai apa saja.
+== contoh
+import std.stdio;
+
+void main() {
+    int a = 17, b = 5;
+    writefln("%s + %s = %s", a, b, a + b);
+    writefln("%s - %s = %s", a, b, a - b);
+    writefln("%s x %s = %s", a, b, a * b);
+    writefln("%s : %s = %s sisa %s", a, b, a / b, a % b);
+    writeln("Pecahan: ", cast(double) a / b);
+}
+== jawab
+import std.stdio;
+
+void main() {
+    int menit = 250;
+    writeln(menit / 60, " jam ", menit % 60, " menit");
+}
+@@ teks
+Teks disambung dengan `~`. Fungsinya bisa dipanggil dari belakang, `nama.toUpper`, walaupun sebenarnya fungsi biasa. `nama[0 .. 4]` mengambil indeks 0 sampai sebelum 4.
+== contoh
+import std.stdio, std.string;
+
+void main() {
+    string nama = "Siti Aminah";
+    writeln("Halo, " ~ nama ~ "!");
+    writeln("Panjang: ", nama.length);
+    writeln(nama.toUpper);
+    writeln(nama[0 .. 4]);
+}
+== jawab
+import std.stdio, std.string;
+
+void main() {
+    string kata = "Kalimantan";
+    writeln(kata.length);
+    writeln(kata[0 .. 3].toUpper);
+}
+@@ masukan
+`readln()` membaca satu baris beserta tanda pindah barisnya, dan `strip` membersihkannya. `to!int` mengubah teks menjadi bilangan.
+== contoh
+import std.stdio, std.string, std.conv;
+
+void main() {
+    string nama = readln().strip;
+    int lahir = readln().strip.to!int;
+    writeln("Halo, ", nama, "!");
+    writeln("Tahun 2027 umurmu ", 2027 - lahir, ".");
+}
+== jawab
+import std.stdio, std.string, std.conv;
+
+void main() {
+    string nama = readln().strip;
+    int umur = readln().strip.to!int;
+    writeln(nama, " tahun depan berumur ", umur + 1, " tahun");
+}
+@@ jika
+Bentuknya sama dengan C dan Java.
+== contoh
+import std.stdio;
+
+void main() {
+    int nilai = 78;
+
+    if (nilai >= 70) {
+        writeln("Lulus");
+    } else {
+        writeln("Belum lulus");
+    }
+
+    if (nilai >= 85) {
+        writeln("Predikat A");
+    } else if (nilai >= 75) {
+        writeln("Predikat B");
+    } else {
+        writeln("Predikat C");
+    }
+}
+== jawab
+import std.stdio, std.string, std.conv;
+
+void main() {
+    int n = readln().strip.to!int;
+    writeln(n % 2 == 0 ? "Genap" : "Ganjil");
+}
+@@ pilihan
+`switch` di D juga menerima teks. Setiap `case` harus ditutup `break`, dan kalau lupa, kompilator menolak. Beberapa nilai boleh ditulis dalam satu `case`, dipisah koma.
+== contoh
+import std.stdio;
+
+void main() {
+    int hari = 3;
+    string nama;
+
+    switch (hari) {
+        case 1: nama = "Senin"; break;
+        case 2: nama = "Selasa"; break;
+        case 3: nama = "Rabu"; break;
+        default: nama = "hari lain"; break;
+    }
+    writeln("Hari ke-", hari, ": ", nama);
+
+    switch (hari) {
+        case 6, 7: writeln("Libur"); break;
+        default: writeln("Masuk sekolah"); break;
+    }
+}
+== jawab
+import std.stdio, std.string, std.conv;
+
+void main() {
+    switch (readln().strip.to!int) {
+        case 2: writeln(28); break;
+        case 4, 6, 9, 11: writeln(30); break;
+        default: writeln(31); break;
+    }
+}
+@@ ulang
+`foreach (i; 1 .. 6)` berjalan dari 1 sampai 5, angka terakhirnya tidak ikut. Bentuk tiga bagian seperti di C juga ada. `write` tidak pindah baris.
+== contoh
+import std.stdio, std.array;
+
+void main() {
+    foreach (i; 1 .. 6) write(i, " ");
+    writeln();
+
+    for (int i = 10; i > 0; i -= 2) write(i, " ");
+    writeln();
+
+    foreach (i; 1 .. 4) writeln("*".replicate(i));
+}
+== jawab
+import std.stdio, std.string, std.conv;
+
+void main() {
+    int n = readln().strip.to!int;
+    foreach (i; 1 .. 6) writefln("%s x %s = %s", n, i, n * i);
+}
+@@ selama
+`while` dan `do while` sama dengan di C.
+== contoh
+import std.stdio;
+
+void main() {
+    int tabungan = 10_000;
+    int minggu = 0;
+
+    while (tabungan < 25_000) {
+        tabungan += 5_000;
+        minggu++;
+        writeln("Minggu ", minggu, ": ", tabungan);
+    }
+
+    writeln("Cukup setelah ", minggu, " minggu");
+}
+== jawab
+import std.stdio;
+
+void main() {
+    int n, jumlah;
+    do {
+        readf(" %d", n);
+        jumlah += n;
+    } while (n != 0);
+    writeln(jumlah);
+}
+@@ fungsi
+Fungsi ditulis seperti di C, tetapi urutannya bebas karena D membaca seluruh berkas dulu. Fungsi apa pun boleh dipanggil dari belakang: `6.luas(4)` sama dengan `luas(6, 4)`.
+== contoh
+import std.stdio;
+
+void sapa(string nama) {
+    writeln("Halo, ", nama, "!");
+}
+
+int luas(int panjang, int lebar) {
+    return panjang * lebar;
+}
+
+void main() {
+    sapa("Andi");
+    "Dewi".sapa;
+    writeln("Luas: ", luas(6, 4));
+}
+== jawab
+import std.stdio;
+
+int terbesar(int a, int b) {
+    return a > b ? a : b;
+}
+
+void main() {
+    int x, y;
+    readf(" %d %d", x, y);
+    writeln(terbesar(x, y));
+}
+@@ daftar
+Array yang bisa memanjang ditulis `string[]`. Tanda `~=` menambah isi di belakang. `foreach (i, b; buah)` memberi indeks dan isinya.
+== contoh
+import std.stdio;
+
+void main() {
+    string[] buah = ["apel", "jeruk", "mangga"];
+    buah ~= "langsat";
+
+    writeln("Banyak buah: ", buah.length);
+    writeln("Buah pertama: ", buah[0]);
+
+    foreach (i, b; buah) {
+        writeln(i + 1, ". ", b);
+    }
+}
+== jawab
+import std.stdio, std.range;
+
+void main() {
+    int n;
+    readf(" %d", n);
+    auto data = new int[n];
+    foreach (ref x; data) readf(" %d", x);
+    writefln("%(%s %)", data.retro);
+}
+@@ pasangan
+Map sudah menjadi bagian bahasanya: `int[string]` berarti isi `int` dengan kunci `string`. Kata `in` memeriksa kuncinya. Urutannya acak, jadi kuncinya diurutkan dulu dengan `sort`.
+== contoh
+import std.stdio, std.algorithm;
+
+void main() {
+    int[string] stok = ["beras": 10, "gula": 5];
+    stok["beras"] = 12;
+    stok["kopi"] = 30;
+
+    writeln("Stok gula: ", stok["gula"]);
+    writeln("Telur ada? ", "telur" in stok ? "ya" : "tidak");
+
+    foreach (nama; stok.keys.sort) {
+        writeln(nama, ": ", stok[nama]);
+    }
+}
+== jawab
+import std.stdio, std.string;
+
+void main() {
+    int[string] harga = ["beras": 15_000, "gula": 17_500, "telur": 28_000];
+    if (auto h = readln().strip in harga) {
+        writeln(*h);
+    } else {
+        writeln("Tidak ada");
+    }
+}
+@@ objek
+`struct` disalin saat diberikan, `class` dipakai bersama dan dibuat dengan `new`. Untuk data sederhana, `struct` sudah cukup. Konstruktornya bernama `this`.
+== contoh
+import std.stdio;
+
+struct Kucing {
+    string nama;
+    int umur;
+
+    void suara() {
+        writeln(nama, ": Meong!");
+    }
+
+    void ulangTahun() {
+        umur++;
+    }
+}
+
+void main() {
+    auto k = Kucing("Belang", 2);
+    writeln(k.nama, " umur ", k.umur, " tahun");
+    k.suara();
+    k.ulangTahun();
+    writeln(k.nama, " umur ", k.umur, " tahun");
+}
+== jawab
+import std.stdio, std.string, std.conv;
+
+struct Barang {
+    string nama;
+    int harga;
+    int jumlah;
+
+    int total() const {
+        return harga * jumlah;
+    }
+}
+
+void main() {
+    auto nama = readln().strip;
+    auto harga = readln().strip.to!int;
+    auto jumlah = readln().strip.to!int;
+    auto b = Barang(nama, harga, jumlah);
+    writeln(b.nama, ": ", b.total);
+}
+@@ galat
+`to!int("12a")` melempar `ConvException`. Bentuk penanganannya `try` dan `catch`. Kesalahan buatan sendiri dilempar dengan `throw new Exception("pesan")`.
+== contoh
+import std.stdio, std.conv;
+
+void ubah(string teks) {
+    try {
+        int angka = teks.to!int;
+        writeln("Hasil: ", angka * 10);
+    } catch (ConvException e) {
+        writeln('"', teks, "\" bukan bilangan");
+    }
+}
+
+void main() {
+    ubah("12");
+    ubah("12a");
+    writeln("Program tetap berjalan");
+}
+== jawab
+import std.stdio;
+
+int bagi(int a, int b) {
+    if (b == 0) throw new Exception("Tidak bisa dibagi nol");
+    return a / b;
+}
+
+void main() {
+    int a, b;
+    readf(" %d %d", a, b);
+    try {
+        writeln(bagi(a, b));
+    } catch (Exception e) {
+        writeln(e.msg);
+    }
+}
+@@ nilai
+`filter` dan `map` menerima fungsi di dalam tanda seru: `angka.filter!(x => x > 5)`. Hasilnya belum dihitung sampai benar-benar dibaca, jadi rantai yang panjang pun tetap hemat memori.
+
+Pola `%(%s %)` pada `writefln` menampilkan semua isi, dipisah spasi.
+== contoh
+import std.stdio, std.algorithm;
+
+void main() {
+    int[] angka = [3, 8, 5, 12, 7];
+
+    writefln("Lebih dari 5: %(%s %)", angka.filter!(x => x > 5));
+    writefln("Dikali dua: %(%s %)", angka.map!(x => x * 2));
+    writeln("Jumlah: ", angka.sum);
+}
+== jawab
+import std.stdio, std.algorithm, std.range;
+
+void main() {
+    int n;
+    readf(" %d", n);
+    writefln("%(%s %)", iota(1, n + 1).filter!(x => x % 2 == 0).map!(x => x * x));
+}
+@@ proyek
+`writefln` memakai pola yang sama dengan C: `%-10s` rata kiri selebar 10, `%5d` rata kanan selebar 5, dan `%%` untuk tanda persen.
+== contoh
+import std.stdio, std.algorithm, std.array;
+
+struct Barang {
+    string nama;
+    int jumlah;
+    int harga;
+
+    int subtotal() const { return jumlah * harga; }
+}
+
+void main() {
+    auto keranjang = [Barang("Beras", 2, 15_000), Barang("Gula", 1, 17_500), Barang("Telur", 10, 2_500)];
+    auto garis = "-".replicate(30);
+
+    writeln("WARUNG BU SARI");
+    writeln(garis);
+    foreach (b; keranjang) {
+        writefln("%-10s%2d x %5d%10d", b.nama, b.jumlah, b.harga, b.subtotal);
+    }
+    writeln(garis);
+
+    int total = keranjang.map!(b => b.subtotal).sum;
+    int diskon = total >= 50_000 ? total / 10 : 0;
+    writefln("%-20s%10d", "Total", total);
+    writefln("%-20s%10d", "Diskon 10%", diskon);
+    writefln("%-20s%10d", "Bayar", total - diskon);
+}
+== jawab
+import std.stdio, std.string, std.conv;
+
+void main() {
+    int angka() { return readln().strip.to!int; }
+
+    int total = 0;
+    foreach (_; 0 .. angka()) {
+        auto nama = readln().strip;
+        int subtotal = angka() * angka();
+        total += subtotal;
+        writeln(nama, " = ", subtotal);
+    }
+    writeln("Total = ", total);
+    if (total >= 100_000) {
+        writeln("Diskon = ", total / 10);
+        writeln("Bayar = ", total - total / 10);
+    }
+}

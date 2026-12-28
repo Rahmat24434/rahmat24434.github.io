@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Ada: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Ada: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/ada/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/ada/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Ada: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Ada: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Ada","item":"https://urusanku.id/pemrograman/ada/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/ada/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/ada/">Ada</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Ada</h1><p>16 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/ada/">Kembali ke pelajaran Ada</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/ada/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+<i class=k>begin</i>
+   <i class=c>-- Baris ini komentar, tidak dijalankan</i>
+   <i class=f>Put_Line</i> (<i class=s>"Halo, dunia!"</i>);
+   <i class=f>Put_Line</i> (<i class=s>"Ini program Ada pertamaku."</i>);
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   Nama    : <i class=k>constant</i> <i class=t>String</i> := <i class=s>"Budi"</i>;
+   Umur    : <i class=k>constant</i> <i class=t>Integer</i> := <i class=n>15</i>;
+   <i class=k>type</i> Senti <i class=k>is</i> <i class=k>delta</i> <i class=n>0.1</i> <i class=k>digits</i> <i class=n>5</i>;
+   Tinggi  : <i class=k>constant</i> Senti := <i class=n>162.5</i>;
+   Pelajar : <i class=k>constant</i> <i class=t>Boolean</i> := <i class=t>True</i>;
+<i class=k>begin</i>
+   <i class=f>Put_Line</i> (<i class=s>"Nama: "</i> &amp; Nama);
+   <i class=f>Put_Line</i> (<i class=s>"Umur:"</i> &amp; Umur<i class=d>'Image</i>);
+   <i class=f>Put_Line</i> (<i class=s>"Tinggi:"</i> &amp; Tinggi<i class=d>'Image</i>);
+   <i class=f>Put_Line</i> (<i class=s>"Pelajar: "</i> &amp; Pelajar<i class=d>'Image</i>);
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO;       <i class=k>use</i> Ada.Text_IO;
+<i class=k>with</i> Ada.Float_Text_IO; <i class=k>use</i> Ada.Float_Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   A : <i class=k>constant</i> <i class=t>Integer</i> := <i class=n>17</i>;
+   B : <i class=k>constant</i> <i class=t>Integer</i> := <i class=n>5</i>;
+<i class=k>begin</i>
+   <i class=f>Put_Line</i> (<i class=s>"17 + 5 ="</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (A + B));
+   <i class=f>Put_Line</i> (<i class=s>"17 - 5 ="</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (A - B));
+   <i class=f>Put_Line</i> (<i class=s>"17 x 5 ="</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (A * B));
+   <i class=f>Put_Line</i> (<i class=s>"17 : 5 ="</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (A / B) &amp; <i class=s>" sisa"</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (A <i class=k>mod</i> B));
+   <i class=f>Put</i> (<i class=s>"Pecahan: "</i>);
+   <i class=f>Put</i> (<i class=t>Float</i> (A) / <i class=t>Float</i> (B), Fore =&gt; <i class=n>1</i>, Aft =&gt; <i class=n>1</i>, Exp =&gt; <i class=n>0</i>);
+   New_Line;
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO;             <i class=k>use</i> Ada.Text_IO;
+<i class=k>with</i> Ada.Characters.Handling; <i class=k>use</i> Ada.Characters.Handling;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   Nama : <i class=k>constant</i> <i class=t>String</i> := <i class=s>"Siti Aminah"</i>;
+<i class=k>begin</i>
+   <i class=f>Put_Line</i> (<i class=s>"Halo, "</i> &amp; Nama &amp; <i class=s>"!"</i>);
+   <i class=f>Put_Line</i> (<i class=s>"Panjang:"</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (Nama<i class=d>'Length</i>));
+   <i class=f>Put_Line</i> (<i class=f>To_Upper</i> (Nama));
+   <i class=f>Put_Line</i> (<i class=f>Nama</i> (<i class=n>1</i> .. <i class=n>4</i>));
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO;         <i class=k>use</i> Ada.Text_IO;
+<i class=k>with</i> Ada.Integer_Text_IO; <i class=k>use</i> Ada.Integer_Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   Nama  : <i class=k>constant</i> <i class=t>String</i> := Get_Line;
+   Lahir : <i class=k>constant</i> <i class=t>Integer</i> := <i class=t>Integer</i><i class=d>'Value</i> (Get_Line);
+<i class=k>begin</i>
+   <i class=f>Put_Line</i> (<i class=s>"Halo, "</i> &amp; Nama &amp; <i class=s>"!"</i>);
+   <i class=f>Put</i> (<i class=s>"Tahun 2027 umurmu "</i>);
+   <i class=f>Put</i> (<i class=n>2027</i> - Lahir, Width =&gt; <i class=n>1</i>);
+   <i class=f>Put_Line</i> (<i class=s>"."</i>);
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   Nilai : <i class=k>constant</i> <i class=t>Integer</i> := <i class=n>78</i>;
+<i class=k>begin</i>
+   <i class=k>if</i> Nilai &gt;= <i class=n>70</i> <i class=k>then</i>
+      <i class=f>Put_Line</i> (<i class=s>"Lulus"</i>);
+   <i class=k>else</i>
+      <i class=f>Put_Line</i> (<i class=s>"Belum lulus"</i>);
+   <i class=k>end</i> <i class=k>if</i>;
+
+   <i class=k>if</i> Nilai &gt;= <i class=n>85</i> <i class=k>then</i>
+      <i class=f>Put_Line</i> (<i class=s>"Predikat A"</i>);
+   <i class=k>elsif</i> Nilai &gt;= <i class=n>75</i> <i class=k>then</i>
+      <i class=f>Put_Line</i> (<i class=s>"Predikat B"</i>);
+   <i class=k>else</i>
+      <i class=f>Put_Line</i> (<i class=s>"Predikat C"</i>);
+   <i class=k>end</i> <i class=k>if</i>;
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   Hari : <i class=k>constant</i> <i class=t>Integer</i> := <i class=n>3</i>;
+<i class=k>begin</i>
+   <i class=f>Put</i> (<i class=s>"Hari ke-3: "</i>);
+   <i class=k>case</i> Hari <i class=k>is</i>
+      <i class=k>when</i> <i class=n>1</i>      =&gt; <i class=f>Put_Line</i> (<i class=s>"Senin"</i>);
+      <i class=k>when</i> <i class=n>2</i>      =&gt; <i class=f>Put_Line</i> (<i class=s>"Selasa"</i>);
+      <i class=k>when</i> <i class=n>3</i>      =&gt; <i class=f>Put_Line</i> (<i class=s>"Rabu"</i>);
+      <i class=k>when</i> <i class=k>others</i> =&gt; <i class=f>Put_Line</i> (<i class=s>"hari lain"</i>);
+   <i class=k>end</i> <i class=k>case</i>;
+
+   <i class=k>case</i> Hari <i class=k>is</i>
+      <i class=k>when</i> <i class=n>6</i> | <i class=n>7</i>  =&gt; <i class=f>Put_Line</i> (<i class=s>"Libur"</i>);
+      <i class=k>when</i> <i class=k>others</i> =&gt; <i class=f>Put_Line</i> (<i class=s>"Masuk sekolah"</i>);
+   <i class=k>end</i> <i class=k>case</i>;
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO;         <i class=k>use</i> Ada.Text_IO;
+<i class=k>with</i> Ada.Integer_Text_IO; <i class=k>use</i> Ada.Integer_Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+<i class=k>begin</i>
+   <i class=k>for</i> I <i class=k>in</i> <i class=n>1</i> .. <i class=n>5</i> <i class=k>loop</i>
+      <i class=f>Put</i> (I, Width =&gt; <i class=n>1</i>);
+      <i class=f>Put</i> (<i class=s>" "</i>);
+   <i class=k>end</i> <i class=k>loop</i>;
+   New_Line;
+
+   <i class=k>for</i> I <i class=k>in</i> <i class=k>reverse</i> <i class=n>1</i> .. <i class=n>5</i> <i class=k>loop</i>
+      <i class=f>Put</i> (I * <i class=n>2</i>, Width =&gt; <i class=n>1</i>);
+      <i class=f>Put</i> (<i class=s>" "</i>);
+   <i class=k>end</i> <i class=k>loop</i>;
+   New_Line;
+
+   <i class=k>for</i> I <i class=k>in</i> <i class=n>1</i> .. <i class=n>3</i> <i class=k>loop</i>
+      <i class=k>for</i> J <i class=k>in</i> <i class=n>1</i> .. I <i class=k>loop</i>
+         <i class=f>Put</i> (<i class=s>"*"</i>);
+      <i class=k>end</i> <i class=k>loop</i>;
+      New_Line;
+   <i class=k>end</i> <i class=k>loop</i>;
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   Tabungan : <i class=t>Integer</i> := <i class=n>10_000</i>;
+   Minggu   : <i class=t>Integer</i> := <i class=n>0</i>;
+<i class=k>begin</i>
+   <i class=k>while</i> Tabungan &lt; <i class=n>25_000</i> <i class=k>loop</i>
+      Tabungan := Tabungan + <i class=n>5_000</i>;
+      Minggu := Minggu + <i class=n>1</i>;
+      <i class=f>Put_Line</i> (<i class=s>"Minggu"</i> &amp; Minggu<i class=d>'Image</i> &amp; <i class=s>":"</i> &amp; Tabungan<i class=d>'Image</i>);
+   <i class=k>end</i> <i class=k>loop</i>;
+   <i class=f>Put_Line</i> (<i class=s>"Cukup setelah"</i> &amp; Minggu<i class=d>'Image</i> &amp; <i class=s>" minggu"</i>);
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+
+   <i class=k>procedure</i> <i class=f>Sapa</i> (Nama : <i class=t>String</i>) <i class=k>is</i>
+   <i class=k>begin</i>
+      <i class=f>Put_Line</i> (<i class=s>"Halo, "</i> &amp; Nama &amp; <i class=s>"!"</i>);
+   <i class=k>end</i> Sapa;
+
+   <i class=k>function</i> <i class=f>Luas</i> (Panjang, Lebar : <i class=t>Integer</i>) <i class=k>return</i> <i class=t>Integer</i> <i class=k>is</i>
+   <i class=k>begin</i>
+      <i class=k>return</i> Panjang * Lebar;
+   <i class=k>end</i> Luas;
+
+<i class=k>begin</i>
+   <i class=f>Sapa</i> (<i class=s>"Andi"</i>);
+   <i class=f>Sapa</i> (<i class=s>"Dewi"</i>);
+   <i class=f>Put_Line</i> (<i class=s>"Luas:"</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (<i class=f>Luas</i> (<i class=n>6</i>, <i class=n>4</i>)));
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+<i class=k>with</i> Ada.Containers.Indefinite_Vectors;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   <i class=k>package</i> Daftar <i class=k>is</i> <i class=k>new</i> Ada.Containers.<i class=f>Indefinite_Vectors</i> (<i class=t>Positive</i>, <i class=t>String</i>);
+   Buah : Daftar.Vector;
+<i class=k>begin</i>
+   Buah.<i class=f>Append</i> (<i class=s>"apel"</i>);
+   Buah.<i class=f>Append</i> (<i class=s>"jeruk"</i>);
+   Buah.<i class=f>Append</i> (<i class=s>"mangga"</i>);
+   Buah.<i class=f>Append</i> (<i class=s>"langsat"</i>);
+
+   <i class=f>Put_Line</i> (<i class=s>"Banyak buah:"</i> &amp; Buah.Length<i class=d>'Image</i>);
+   <i class=f>Put_Line</i> (<i class=s>"Buah pertama: "</i> &amp; <i class=f>Buah</i> (<i class=n>1</i>));
+
+   <i class=k>for</i> I <i class=k>in</i> <i class=n>1</i> .. <i class=t>Integer</i> (Buah.Length) <i class=k>loop</i>
+      <i class=k>declare</i>
+         Nomor : <i class=k>constant</i> <i class=t>String</i> := I<i class=d>'Image</i>;
+      <i class=k>begin</i>
+         <i class=f>Put_Line</i> (<i class=f>Nomor</i> (<i class=n>2</i> .. Nomor<i class=d>'Last</i>) &amp; <i class=s>". "</i> &amp; <i class=f>Buah</i> (I));
+      <i class=k>end</i>;
+   <i class=k>end</i> <i class=k>loop</i>;
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+<i class=k>with</i> Ada.Containers.Indefinite_Ordered_Maps;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   <i class=k>package</i> Peta <i class=k>is</i> <i class=k>new</i> Ada.Containers.<i class=f>Indefinite_Ordered_Maps</i> (<i class=t>String</i>, <i class=t>Integer</i>);
+   Stok : Peta.Map;
+<i class=k>begin</i>
+   Stok.<i class=f>Include</i> (<i class=s>"beras"</i>, <i class=n>10</i>);
+   Stok.<i class=f>Include</i> (<i class=s>"gula"</i>, <i class=n>5</i>);
+   Stok.<i class=f>Include</i> (<i class=s>"beras"</i>, <i class=n>12</i>);
+   Stok.<i class=f>Include</i> (<i class=s>"kopi"</i>, <i class=n>30</i>);
+
+   <i class=f>Put_Line</i> (<i class=s>"Stok gula:"</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (<i class=f>Stok</i> (<i class=s>"gula"</i>)));
+   <i class=f>Put_Line</i> (<i class=s>"Telur ada? "</i> &amp; (<i class=k>if</i> Stok.<i class=f>Contains</i> (<i class=s>"telur"</i>) <i class=k>then</i> <i class=s>"ya"</i> <i class=k>else</i> <i class=s>"tidak"</i>));
+
+   <i class=k>for</i> C <i class=k>in</i> Stok.Iterate <i class=k>loop</i>
+      <i class=f>Put_Line</i> (Peta.<i class=f>Key</i> (C) &amp; <i class=s>":"</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (Peta.<i class=f>Element</i> (C)));
+   <i class=k>end</i> <i class=k>loop</i>;
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   <i class=k>type</i> Kucing <i class=k>is</i> <i class=k>record</i>
+      Nama : <i class=t>String</i> (<i class=n>1</i> .. <i class=n>6</i>);
+      Umur : <i class=t>Natural</i>;
+   <i class=k>end</i> <i class=k>record</i>;
+
+   <i class=k>procedure</i> <i class=f>Keterangan</i> (K : <i class=k>in</i> Kucing) <i class=k>is</i>
+   <i class=k>begin</i>
+      <i class=f>Put_Line</i> (K.Nama &amp; <i class=s>" umur"</i> &amp; K.Umur<i class=d>'Image</i> &amp; <i class=s>" tahun"</i>);
+   <i class=k>end</i> Keterangan;
+
+   <i class=k>procedure</i> <i class=f>Suara</i> (K : <i class=k>in</i> Kucing) <i class=k>is</i>
+   <i class=k>begin</i>
+      <i class=f>Put_Line</i> (K.Nama &amp; <i class=s>": Meong!"</i>);
+   <i class=k>end</i> Suara;
+
+   <i class=k>procedure</i> <i class=f>Ulang_Tahun</i> (K : <i class=k>in</i> <i class=k>out</i> Kucing) <i class=k>is</i>
+   <i class=k>begin</i>
+      K.Umur := K.Umur + <i class=n>1</i>;
+   <i class=k>end</i> Ulang_Tahun;
+
+   K : Kucing := (Nama =&gt; <i class=s>"Belang"</i>, Umur =&gt; <i class=n>2</i>);
+<i class=k>begin</i>
+   <i class=f>Keterangan</i> (K);
+   <i class=f>Suara</i> (K);
+   <i class=f>Ulang_Tahun</i> (K);
+   <i class=f>Keterangan</i> (K);
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+
+   <i class=k>procedure</i> <i class=f>Ubah</i> (Teks : <i class=t>String</i>) <i class=k>is</i>
+      Angka : <i class=t>Integer</i>;
+   <i class=k>begin</i>
+      Angka := <i class=t>Integer</i><i class=d>'Value</i> (Teks);
+      <i class=f>Put_Line</i> (<i class=s>"Hasil:"</i> &amp; <i class=t>Integer</i><i class=d>'Image</i> (Angka * <i class=n>10</i>));
+   <i class=k>exception</i>
+      <i class=k>when</i> Constraint_Error =&gt;
+         <i class=f>Put_Line</i> (<i class=s>""""</i> &amp; Teks &amp; <i class=s>""" bukan bilangan"</i>);
+   <i class=k>end</i> Ubah;
+
+<i class=k>begin</i>
+   <i class=f>Ubah</i> (<i class=s>"12"</i>);
+   <i class=f>Ubah</i> (<i class=s>"12a"</i>);
+   <i class=f>Put_Line</i> (<i class=s>"Program tetap berjalan"</i>);
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO;         <i class=k>use</i> Ada.Text_IO;
+<i class=k>with</i> Ada.Integer_Text_IO; <i class=k>use</i> Ada.Integer_Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   <i class=k>type</i> Barang <i class=k>is</i> <i class=k>record</i>
+      Nama   : <i class=t>String</i> (<i class=n>1</i> .. <i class=n>10</i>);
+      Jumlah : <i class=t>Natural</i>;
+      Harga  : <i class=t>Natural</i>;
+   <i class=k>end</i> <i class=k>record</i>;
+
+   Keranjang : <i class=k>constant</i> <i class=k>array</i> (<i class=n>1</i> .. <i class=n>3</i>) <i class=k>of</i> Barang :=
+     ((<i class=s>"Beras     "</i>, <i class=n>2</i>, <i class=n>15_000</i>), (<i class=s>"Gula      "</i>, <i class=n>1</i>, <i class=n>17_500</i>), (<i class=s>"Telur     "</i>, <i class=n>10</i>, <i class=n>2_500</i>));
+   Garis  : <i class=k>constant</i> <i class=t>String</i> (<i class=n>1</i> .. <i class=n>30</i>) := (<i class=k>others</i> =&gt; <i class=s>'-'</i>);
+   Total  : <i class=t>Natural</i> := <i class=n>0</i>;
+   Diskon : <i class=t>Natural</i> := <i class=n>0</i>;
+
+   <i class=k>procedure</i> <i class=f>Kolom</i> (Judul : <i class=t>String</i>; Nilai : <i class=t>Natural</i>) <i class=k>is</i>
+      Kiri : <i class=t>String</i> (<i class=n>1</i> .. <i class=n>20</i>) := (<i class=k>others</i> =&gt; <i class=s>' '</i>);
+   <i class=k>begin</i>
+      <i class=f>Kiri</i> (<i class=n>1</i> .. Judul<i class=d>'Length</i>) := Judul;
+      <i class=f>Put</i> (Kiri);
+      <i class=f>Put</i> (Nilai, Width =&gt; <i class=n>10</i>);
+      New_Line;
+   <i class=k>end</i> Kolom;
+
+<i class=k>begin</i>
+   <i class=f>Put_Line</i> (<i class=s>"WARUNG BU SARI"</i>);
+   <i class=f>Put_Line</i> (Garis);
+   <i class=k>for</i> B <i class=k>of</i> Keranjang <i class=k>loop</i>
+      <i class=f>Put</i> (B.Nama);
+      <i class=f>Put</i> (B.Jumlah, Width =&gt; <i class=n>2</i>);
+      <i class=f>Put</i> (<i class=s>" x "</i>);
+      <i class=f>Put</i> (B.Harga, Width =&gt; <i class=n>5</i>);
+      <i class=f>Put</i> (B.Jumlah * B.Harga, Width =&gt; <i class=n>10</i>);
+      New_Line;
+      Total := Total + B.Jumlah * B.Harga;
+   <i class=k>end</i> <i class=k>loop</i>;
+   <i class=f>Put_Line</i> (Garis);
+
+   <i class=k>if</i> Total &gt;= <i class=n>50_000</i> <i class=k>then</i>
+      Diskon := Total / <i class=n>10</i>;
+   <i class=k>end</i> <i class=k>if</i>;
+   <i class=f>Kolom</i> (<i class=s>"Total"</i>, Total);
+   <i class=f>Kolom</i> (<i class=s>"Diskon 10%"</i>, Diskon);
+   <i class=f>Kolom</i> (<i class=s>"Bayar"</i>, Total - Diskon);
+<i class=k>end</i> Example;</code></pre></section><section><h2><a href="/pemrograman/ada/tipe-dengan-batas/">Tipe dengan batas</a></h2><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   <i class=k>subtype</i> Persen <i class=k>is</i> <i class=t>Integer</i> <i class=k>range</i> <i class=n>0</i> .. <i class=n>100</i>;
+   <i class=k>type</i> Lampu <i class=k>is</i> (Merah, Kuning, Hijau);
+
+   <i class=k>procedure</i> <i class=f>Isi</i> (Nilai : <i class=t>Integer</i>) <i class=k>is</i>
+      P : Persen;
+   <i class=k>begin</i>
+      P := Nilai;
+      <i class=f>Put_Line</i> (<i class=s>"Terisi"</i> &amp; P<i class=d>'Image</i> &amp; <i class=s>" persen"</i>);
+   <i class=k>exception</i>
+      <i class=k>when</i> Constraint_Error =&gt;
+         <i class=f>Put_Line</i> (<i class=s>"Di luar batas:"</i> &amp; Nilai<i class=d>'Image</i>);
+   <i class=k>end</i> Isi;
+<i class=k>begin</i>
+   <i class=f>Isi</i> (<i class=n>80</i>);
+   <i class=f>Isi</i> (<i class=n>120</i>);
+   <i class=k>for</i> L <i class=k>in</i> Lampu <i class=k>loop</i>
+      <i class=f>Put_Line</i> (L<i class=d>'Image</i>);
+   <i class=k>end</i> <i class=k>loop</i>;
+<i class=k>end</i> Example;</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

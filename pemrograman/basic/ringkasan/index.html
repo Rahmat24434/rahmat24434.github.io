@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas BASIC: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) BASIC: 18 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/basic/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/basic/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas BASIC: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) BASIC: 18 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"BASIC","item":"https://urusanku.id/pemrograman/basic/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/basic/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/basic/">BASIC</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas BASIC</h1><p>18 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/basic/">Kembali ke pelajaran BASIC</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/basic/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c>' Baris ini komentar, tidak dijalankan</i>
+<i class=k>PRINT</i> <i class=s>"Halo, dunia!"</i>
+<i class=k>PRINT</i> <i class=s>"Ini program BASIC pertamaku."</i></code></pre></section><section><h2><a href="/pemrograman/basic/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=v>nama$</i> = <i class=s>"Budi"</i>
+umur = <i class=n>15</i>
+tinggi = <i class=n>162.5</i>
+<i class=v>pelajar$</i> = <i class=s>"ya"</i>
+
+<i class=k>PRINT</i> <i class=s>"Nama: "</i>; <i class=v>nama$</i>
+<i class=k>PRINT</i> <i class=s>"Umur:"</i>; umur
+<i class=k>PRINT</i> <i class=s>"Tinggi:"</i>; tinggi
+<i class=k>PRINT</i> <i class=s>"Pelajar: "</i>; <i class=v>pelajar$</i></code></pre></section><section><h2><a href="/pemrograman/basic/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code>a = <i class=n>17</i>
+b = <i class=n>5</i>
+<i class=v>a$</i> = <i class=t>LTRIM$</i>(<i class=t>STR$</i>(a))
+
+<i class=k>PRINT</i> <i class=v>a$</i>; <i class=s>" +"</i>; b; <i class=s>"="</i>; a + b
+<i class=k>PRINT</i> <i class=v>a$</i>; <i class=s>" -"</i>; b; <i class=s>"="</i>; a - b
+<i class=k>PRINT</i> <i class=v>a$</i>; <i class=s>" x"</i>; b; <i class=s>"="</i>; a * b
+<i class=k>PRINT</i> <i class=v>a$</i>; <i class=s>" :"</i>; b; <i class=s>"="</i>; a \ b; <i class=s>"sisa"</i>; a <i class=k>MOD</i> b
+<i class=k>PRINT</i> <i class=s>"Pecahan:"</i>; a / b</code></pre></section><section><h2><a href="/pemrograman/basic/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=v>nama$</i> = <i class=s>"Siti Aminah"</i>
+<i class=k>PRINT</i> <i class=s>"Halo, "</i> + <i class=v>nama$</i> + <i class=s>"!"</i>
+<i class=k>PRINT</i> <i class=s>"Panjang:"</i>; <i class=t>LEN</i>(<i class=v>nama$</i>)
+<i class=k>PRINT</i> <i class=t>UCASE$</i>(<i class=v>nama$</i>)
+<i class=k>PRINT</i> <i class=t>LEFT$</i>(<i class=v>nama$</i>, <i class=n>4</i>)</code></pre></section><section><h2><a href="/pemrograman/basic/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>LINE</i> <i class=k>INPUT</i> <i class=v>nama$</i>
+<i class=k>INPUT</i> <i class=s>""</i>, lahir
+<i class=k>PRINT</i> <i class=s>"Halo, "</i>; <i class=v>nama$</i>; <i class=s>"!"</i>
+<i class=k>PRINT</i> <i class=s>"Tahun 2027 umurmu"</i>; <i class=t>STR$</i>(<i class=n>2027</i> - lahir); <i class=s>"."</i></code></pre></section><section><h2><a href="/pemrograman/basic/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code>nilai = <i class=n>78</i>
+
+<i class=k>IF</i> nilai &gt;= <i class=n>70</i> <i class=k>THEN</i> <i class=k>PRINT</i> <i class=s>"Lulus"</i> <i class=k>ELSE</i> <i class=k>PRINT</i> <i class=s>"Belum lulus"</i>
+
+<i class=k>IF</i> nilai &gt;= <i class=n>85</i> <i class=k>THEN</i>
+    <i class=k>PRINT</i> <i class=s>"Predikat A"</i>
+<i class=k>ELSEIF</i> nilai &gt;= <i class=n>75</i> <i class=k>THEN</i>
+    <i class=k>PRINT</i> <i class=s>"Predikat B"</i>
+<i class=k>ELSE</i>
+    <i class=k>PRINT</i> <i class=s>"Predikat C"</i>
+<i class=k>END</i> <i class=k>IF</i></code></pre></section><section><h2><a href="/pemrograman/basic/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code>hari = <i class=n>3</i>
+
+<i class=k>SELECT</i> <i class=k>CASE</i> hari
+    <i class=k>CASE</i> <i class=n>1</i>: <i class=v>nama$</i> = <i class=s>"Senin"</i>
+    <i class=k>CASE</i> <i class=n>2</i>: <i class=v>nama$</i> = <i class=s>"Selasa"</i>
+    <i class=k>CASE</i> <i class=n>3</i>: <i class=v>nama$</i> = <i class=s>"Rabu"</i>
+    <i class=k>CASE</i> <i class=k>ELSE</i>: <i class=v>nama$</i> = <i class=s>"hari lain"</i>
+<i class=k>END</i> <i class=k>SELECT</i>
+<i class=k>PRINT</i> <i class=s>"Hari ke-"</i>; <i class=t>LTRIM$</i>(<i class=t>STR$</i>(hari)); <i class=s>": "</i>; <i class=v>nama$</i>
+
+<i class=k>SELECT</i> <i class=k>CASE</i> hari
+    <i class=k>CASE</i> <i class=n>6</i>, <i class=n>7</i>
+        <i class=k>PRINT</i> <i class=s>"Libur"</i>
+    <i class=k>CASE</i> <i class=k>ELSE</i>
+        <i class=k>PRINT</i> <i class=s>"Masuk sekolah"</i>
+<i class=k>END</i> <i class=k>SELECT</i></code></pre></section><section><h2><a href="/pemrograman/basic/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>5</i>
+    <i class=k>PRINT</i> <i class=t>LTRIM$</i>(<i class=t>STR$</i>(i)); <i class=s>" "</i>;
+<i class=k>NEXT</i> i
+<i class=k>PRINT</i>
+
+<i class=k>FOR</i> i = <i class=n>10</i> <i class=k>TO</i> <i class=n>1</i> <i class=k>STEP</i> -<i class=n>2</i>
+    <i class=k>PRINT</i> <i class=t>LTRIM$</i>(<i class=t>STR$</i>(i)); <i class=s>" "</i>;
+<i class=k>NEXT</i> i
+<i class=k>PRINT</i>
+
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>3</i>
+    <i class=k>PRINT</i> <i class=t>STRING</i><i class=f>$</i>(i, <i class=s>"*"</i>)
+<i class=k>NEXT</i> i</code></pre></section><section><h2><a href="/pemrograman/basic/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code>tabungan = <i class=n>10000</i>
+minggu = <i class=n>0</i>
+
+<i class=k>WHILE</i> tabungan &lt; <i class=n>25000</i>
+    tabungan = tabungan + <i class=n>5000</i>
+    minggu = minggu + <i class=n>1</i>
+    <i class=k>PRINT</i> <i class=s>"Minggu"</i>; <i class=t>STR$</i>(minggu); <i class=s>":"</i>; tabungan
+<i class=k>WEND</i>
+
+<i class=k>PRINT</i> <i class=s>"Cukup setelah"</i>; minggu; <i class=s>"minggu"</i></code></pre></section><section><h2><a href="/pemrograman/basic/fungsi/">Fungsi</a></h2><pre class="kdd"><code>sapa <i class=s>"Andi"</i>
+sapa <i class=s>"Dewi"</i>
+<i class=k>PRINT</i> <i class=s>"Luas:"</i>; <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>)
+
+<i class=k>SUB</i> <i class=f>sapa</i> (<i class=v>nama$</i>)
+    <i class=k>PRINT</i> <i class=s>"Halo, "</i>; <i class=v>nama$</i>; <i class=s>"!"</i>
+<i class=k>END</i> <i class=k>SUB</i>
+
+<i class=k>FUNCTION</i> <i class=f>luas</i> (panjang, lebar)
+    luas = panjang * lebar
+<i class=k>END</i> <i class=k>FUNCTION</i></code></pre></section><section><h2><a href="/pemrograman/basic/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>DIM</i> <i class=v>buah$</i>(<i class=n>1</i> <i class=k>TO</i> <i class=n>4</i>)
+<i class=v>buah$</i>(<i class=n>1</i>) = <i class=s>"apel"</i>
+<i class=v>buah$</i>(<i class=n>2</i>) = <i class=s>"jeruk"</i>
+<i class=v>buah$</i>(<i class=n>3</i>) = <i class=s>"mangga"</i>
+<i class=v>buah$</i>(<i class=n>4</i>) = <i class=s>"langsat"</i>
+
+<i class=k>PRINT</i> <i class=s>"Banyak buah:"</i>; <i class=t>UBOUND</i>(<i class=v>buah$</i>)
+<i class=k>PRINT</i> <i class=s>"Buah pertama: "</i>; <i class=v>buah$</i>(<i class=n>1</i>)
+
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=t>UBOUND</i>(<i class=v>buah$</i>)
+    <i class=k>PRINT</i> <i class=t>LTRIM$</i>(<i class=t>STR$</i>(i)); <i class=s>". "</i>; <i class=v>buah$</i>(i)
+<i class=k>NEXT</i> i</code></pre></section><section><h2><a href="/pemrograman/basic/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>DIM</i> <i class=v>nama$</i>(<i class=n>1</i> <i class=k>TO</i> <i class=n>3</i>), <i class=f>jumlah</i>(<i class=n>1</i> <i class=k>TO</i> <i class=n>3</i>)
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>3</i>
+    <i class=k>READ</i> <i class=v>nama$</i>(i), <i class=f>jumlah</i>(i)
+<i class=k>NEXT</i> i
+<i class=k>DATA</i> beras, <i class=n>12</i>, gula, <i class=n>5</i>, kopi, <i class=n>30</i>
+
+<i class=k>PRINT</i> <i class=s>"Stok gula:"</i>; <i class=f>jumlah</i>(<i class=f>cari</i>(<i class=s>"gula"</i>, <i class=v>nama$</i>()))
+<i class=k>IF</i> <i class=f>cari</i>(<i class=s>"telur"</i>, <i class=v>nama$</i>()) = <i class=n>0</i> <i class=k>THEN</i> <i class=k>PRINT</i> <i class=s>"Telur ada? tidak"</i> <i class=k>ELSE</i> <i class=k>PRINT</i> <i class=s>"Telur ada? ya"</i>
+
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>3</i>
+    <i class=k>PRINT</i> <i class=v>nama$</i>(i); <i class=s>":"</i>; <i class=f>jumlah</i>(i)
+<i class=k>NEXT</i> i
+
+<i class=k>FUNCTION</i> <i class=f>cari</i> (<i class=v>dicari$</i>, <i class=v>daftar$</i>())
+    <i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=t>UBOUND</i>(<i class=v>daftar$</i>)
+        <i class=k>IF</i> <i class=v>daftar$</i>(i) = <i class=v>dicari$</i> <i class=k>THEN</i> cari = i
+    <i class=k>NEXT</i> i
+<i class=k>END</i> <i class=k>FUNCTION</i></code></pre></section><section><h2><a href="/pemrograman/basic/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>TYPE</i> Kucing
+    nama <i class=k>AS</i> <i class=t>STRING</i>
+    umur <i class=k>AS</i> <i class=t>INTEGER</i>
+<i class=k>END</i> <i class=k>TYPE</i>
+
+<i class=k>DIM</i> k <i class=k>AS</i> Kucing
+k.nama = <i class=s>"Belang"</i>
+k.umur = <i class=n>2</i>
+
+keterangan k
+<i class=k>PRINT</i> k.nama; <i class=s>": Meong!"</i>
+ulangTahun k
+keterangan k
+
+<i class=k>SUB</i> <i class=f>keterangan</i> (k <i class=k>AS</i> Kucing)
+    <i class=k>PRINT</i> k.nama; <i class=s>" umur"</i>; k.umur; <i class=s>"tahun"</i>
+<i class=k>END</i> <i class=k>SUB</i>
+
+<i class=k>SUB</i> <i class=f>ulangTahun</i> (k <i class=k>AS</i> Kucing)
+    k.umur = k.umur + <i class=n>1</i>
+<i class=k>END</i> <i class=k>SUB</i></code></pre></section><section><h2><a href="/pemrograman/basic/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code>ubah <i class=s>"12"</i>
+ubah <i class=s>"12a"</i>
+<i class=k>PRINT</i> <i class=s>"Program tetap berjalan"</i>
+
+<i class=k>SUB</i> <i class=f>ubah</i> (<i class=v>teks$</i>)
+    <i class=k>IF</i> <i class=f>bilangan</i>(<i class=v>teks$</i>) <i class=k>THEN</i>
+        <i class=k>PRINT</i> <i class=s>"Hasil:"</i>; <i class=t>VAL</i>(<i class=v>teks$</i>) * <i class=n>10</i>
+    <i class=k>ELSE</i>
+        <i class=k>PRINT</i> <i class=t>CHR$</i>(<i class=n>34</i>); <i class=v>teks$</i>; <i class=t>CHR$</i>(<i class=n>34</i>); <i class=s>" bukan bilangan"</i>
+    <i class=k>END</i> <i class=k>IF</i>
+<i class=k>END</i> <i class=k>SUB</i>
+
+<i class=k>FUNCTION</i> <i class=f>bilangan</i> (<i class=v>teks$</i>)
+    bilangan = -<i class=n>1</i>
+    <i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=t>LEN</i>(<i class=v>teks$</i>)
+        <i class=k>IF</i> <i class=t>INSTR</i>(<i class=s>"0123456789"</i>, <i class=t>MID$</i>(<i class=v>teks$</i>, i, <i class=n>1</i>)) = <i class=n>0</i> <i class=k>THEN</i> bilangan = <i class=n>0</i>
+    <i class=k>NEXT</i> i
+<i class=k>END</i> <i class=k>FUNCTION</i></code></pre></section><section><h2><a href="/pemrograman/basic/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>PRINT</i> <i class=s>"Lebih dari 5:"</i>;
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>5</i>
+    <i class=k>READ</i> x
+    <i class=k>IF</i> x &gt; <i class=n>5</i> <i class=k>THEN</i> <i class=k>PRINT</i> <i class=t>STR$</i>(x);
+<i class=k>NEXT</i> i
+<i class=k>PRINT</i>
+
+<i class=k>RESTORE</i>
+<i class=k>PRINT</i> <i class=s>"Dikali dua:"</i>;
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>5</i>
+    <i class=k>READ</i> x
+    <i class=k>PRINT</i> <i class=t>STR$</i>(x * <i class=n>2</i>);
+    jumlah = jumlah + x
+<i class=k>NEXT</i> i
+<i class=k>PRINT</i>
+
+<i class=k>PRINT</i> <i class=s>"Jumlah:"</i>; jumlah
+<i class=k>DATA</i> <i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i></code></pre></section><section><h2><a href="/pemrograman/basic/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=v>garis$</i> = <i class=t>STRING</i><i class=f>$</i>(<i class=n>30</i>, <i class=s>"-"</i>)
+<i class=k>PRINT</i> <i class=s>"WARUNG BU SARI"</i>
+<i class=k>PRINT</i> <i class=v>garis$</i>
+
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>3</i>
+    <i class=k>READ</i> <i class=v>nama$</i>, jumlah, harga
+    <i class=k>PRINT</i> <i class=k>USING</i> <i class=s>"\        \## x #####"</i>; <i class=v>nama$</i>; jumlah; harga;
+    <i class=k>PRINT</i> <i class=k>USING</i> <i class=s>"##########"</i>; jumlah * harga
+    total = total + jumlah * harga
+<i class=k>NEXT</i> i
+<i class=k>DATA</i> Beras, <i class=n>2</i>, <i class=n>15000</i>, Gula, <i class=n>1</i>, <i class=n>17500</i>, Telur, <i class=n>10</i>, <i class=n>2500</i>
+
+<i class=k>PRINT</i> <i class=v>garis$</i>
+<i class=k>IF</i> total &gt;= <i class=n>50000</i> <i class=k>THEN</i> diskon = total \ <i class=n>10</i>
+kolom <i class=s>"Total"</i>, total
+kolom <i class=s>"Diskon 10%"</i>, diskon
+kolom <i class=s>"Bayar"</i>, total - diskon
+
+<i class=k>SUB</i> <i class=f>kolom</i> (<i class=v>judul$</i>, nilai)
+    <i class=k>PRINT</i> <i class=k>USING</i> <i class=s>"\                  \##########"</i>; <i class=v>judul$</i>; nilai
+<i class=k>END</i> <i class=k>SUB</i></code></pre></section><section><h2><a href="/pemrograman/basic/menggambar-di-layar/">Menggambar di layar</a></h2><pre class="kdd"><code><i class=k>SCREEN</i> <i class=n>12</i>
+
+<i class=c>' langit dan tanah</i>
+<i class=k>LINE</i> (<i class=n>0</i>, <i class=n>0</i>)-(<i class=n>639</i>, <i class=n>330</i>), <i class=n>9</i>, BF
+<i class=k>LINE</i> (<i class=n>0</i>, <i class=n>330</i>)-(<i class=n>639</i>, <i class=n>479</i>), <i class=n>2</i>, BF
+
+<i class=c>' matahari</i>
+<i class=k>CIRCLE</i> (<i class=n>530</i>, <i class=n>90</i>), <i class=n>45</i>, <i class=n>14</i>
+<i class=k>PAINT</i> (<i class=n>530</i>, <i class=n>90</i>), <i class=n>14</i>, <i class=n>14</i>
+
+<i class=c>' rumah</i>
+<i class=k>LINE</i> (<i class=n>200</i>, <i class=n>220</i>)-(<i class=n>420</i>, <i class=n>380</i>), <i class=n>7</i>, BF
+<i class=k>LINE</i> (<i class=n>170</i>, <i class=n>220</i>)-(<i class=n>310</i>, <i class=n>120</i>), <i class=n>4</i>
+<i class=k>LINE</i> (<i class=n>310</i>, <i class=n>120</i>)-(<i class=n>450</i>, <i class=n>220</i>), <i class=n>4</i>
+<i class=k>LINE</i> (<i class=n>170</i>, <i class=n>220</i>)-(<i class=n>450</i>, <i class=n>220</i>), <i class=n>4</i>
+<i class=k>PAINT</i> (<i class=n>310</i>, <i class=n>180</i>), <i class=n>4</i>, <i class=n>4</i>
+
+<i class=c>' pintu dan jendela</i>
+<i class=k>LINE</i> (<i class=n>285</i>, <i class=n>290</i>)-(<i class=n>335</i>, <i class=n>380</i>), <i class=n>6</i>, BF
+<i class=k>LINE</i> (<i class=n>220</i>, <i class=n>250</i>)-(<i class=n>265</i>, <i class=n>295</i>), <i class=n>11</i>, BF
+<i class=k>LINE</i> (<i class=n>355</i>, <i class=n>250</i>)-(<i class=n>400</i>, <i class=n>295</i>), <i class=n>11</i>, BF</code></pre></section><section><h2><a href="/pemrograman/basic/pola-dengan-sin-dan-cos/">Pola dengan SIN dan COS</a></h2><pre class="kdd"><code><i class=k>SCREEN</i> <i class=n>12</i>
+<i class=k>CONST</i> PI = <i class=n>3.14159</i>
+
+<i class=k>FOR</i> s = <i class=n>0</i> <i class=k>TO</i> <i class=n>2</i> * PI <i class=k>STEP</i> .<i class=n>002</i>
+    r = <i class=n>200</i> * <i class=t>COS</i>(<i class=n>5</i> * s)
+    x = <i class=n>320</i> + r * <i class=t>COS</i>(s)
+    y = <i class=n>240</i> + r * <i class=t>SIN</i>(s)
+    <i class=k>PSET</i> (x, y), <i class=n>13</i>
+<i class=k>NEXT</i> s
+
+<i class=k>FOR</i> i = <i class=n>1</i> <i class=k>TO</i> <i class=n>6</i>
+    <i class=k>CIRCLE</i> (<i class=n>320</i>, <i class=n>240</i>), i * <i class=n>6</i>, <i class=n>14</i>
+<i class=k>NEXT</i> i</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

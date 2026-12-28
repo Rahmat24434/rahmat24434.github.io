@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Python: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Python: 20 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/python/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/python/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Python: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Python: 20 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Python","item":"https://urusanku.id/pemrograman/python/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/python/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/python/">Python</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Python</h1><p>20 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/python/">Kembali ke pelajaran Python</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/python/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c># Baris ini komentar, tidak dijalankan</i>
+<i class=t>print</i>(<i class=s>"Halo, dunia!"</i>)
+<i class=t>print</i>(<i class=s>"Ini program Python pertamaku."</i>)</code></pre></section><section><h2><a href="/pemrograman/python/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code>nama = <i class=s>"Budi"</i>
+umur = <i class=n>15</i>
+tinggi = <i class=n>162.5</i>
+pelajar = <i class=k>True</i>
+
+<i class=t>print</i>(<i class=s>f"Nama: {nama}"</i>)
+<i class=t>print</i>(<i class=s>f"Umur: {umur}"</i>)
+<i class=t>print</i>(<i class=s>f"Tinggi: {tinggi}"</i>)
+<i class=t>print</i>(<i class=s>f"Pelajar: {pelajar}"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code>a = <i class=n>17</i>
+b = <i class=n>5</i>
+<i class=t>print</i>(<i class=s>f"{a} + {b} = {a + b}"</i>)
+<i class=t>print</i>(<i class=s>f"{a} - {b} = {a - b}"</i>)
+<i class=t>print</i>(<i class=s>f"{a} x {b} = {a * b}"</i>)
+<i class=t>print</i>(<i class=s>f"{a} : {b} = {a // b} sisa {a % b}"</i>)
+<i class=t>print</i>(<i class=s>f"Pecahan: {a / b}"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/string/">Mengolah teks</a></h2><pre class="kdd"><code>nama = <i class=s>"Siti Aminah"</i>
+<i class=t>print</i>(<i class=s>"Halo, "</i> + nama + <i class=s>"!"</i>)
+<i class=t>print</i>(<i class=s>"Panjang:"</i>, <i class=t>len</i>(nama))
+<i class=t>print</i>(nama.<i class=f>upper</i>())
+<i class=t>print</i>(nama[:<i class=n>4</i>])</code></pre></section><section><h2><a href="/pemrograman/python/input/">Membaca masukan</a></h2><pre class="kdd"><code>nama = <i class=t>input</i>()
+lahir = <i class=t>int</i>(<i class=t>input</i>())
+<i class=t>print</i>(<i class=s>f"Halo, {nama}!"</i>)
+<i class=t>print</i>(<i class=s>f"Tahun 2027 umurmu {2027 - lahir}."</i>)</code></pre></section><section><h2><a href="/pemrograman/python/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code>nilai = <i class=n>78</i>
+
+<i class=k>if</i> nilai &gt;= <i class=n>70</i>:
+    <i class=t>print</i>(<i class=s>"Lulus"</i>)
+<i class=k>else</i>:
+    <i class=t>print</i>(<i class=s>"Belum lulus"</i>)
+
+<i class=k>if</i> nilai &gt;= <i class=n>85</i>:
+    <i class=t>print</i>(<i class=s>"Predikat A"</i>)
+<i class=k>elif</i> nilai &gt;= <i class=n>75</i>:
+    <i class=t>print</i>(<i class=s>"Predikat B"</i>)
+<i class=k>else</i>:
+    <i class=t>print</i>(<i class=s>"Predikat C"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code>hari = <i class=n>3</i>
+
+<i class=k>match</i> hari:
+    <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>
+    <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>
+    <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>
+    <i class=k>case</i> _: nama = <i class=s>"hari lain"</i>
+<i class=t>print</i>(<i class=s>f"Hari ke-{hari}: {nama}"</i>)
+
+<i class=k>match</i> hari:
+    <i class=k>case</i> <i class=n>6</i> | <i class=n>7</i>:
+        <i class=t>print</i>(<i class=s>"Libur"</i>)
+    <i class=k>case</i> _:
+        <i class=t>print</i>(<i class=s>"Masuk sekolah"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>for</i> i <i class=k>in</i> <i class=t>range</i>(<i class=n>1</i>, <i class=n>6</i>):
+    <i class=t>print</i>(i, end=<i class=s>" "</i>)
+<i class=t>print</i>()
+
+<i class=k>for</i> i <i class=k>in</i> <i class=t>range</i>(<i class=n>10</i>, <i class=n>0</i>, -<i class=n>2</i>):
+    <i class=t>print</i>(i, end=<i class=s>" "</i>)
+<i class=t>print</i>()
+
+<i class=k>for</i> baris <i class=k>in</i> <i class=t>range</i>(<i class=n>1</i>, <i class=n>4</i>):
+    <i class=t>print</i>(<i class=s>"*"</i> * baris)</code></pre></section><section><h2><a href="/pemrograman/python/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code>tabungan = <i class=n>10000</i>
+minggu = <i class=n>0</i>
+
+<i class=k>while</i> tabungan &lt; <i class=n>25000</i>:
+    tabungan += <i class=n>5000</i>
+    minggu += <i class=n>1</i>
+    <i class=t>print</i>(<i class=s>f"Minggu {minggu}: {tabungan}"</i>)
+
+<i class=t>print</i>(<i class=s>f"Cukup setelah {minggu} minggu"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>def</i> <i class=f>sapa</i>(nama):
+    <i class=t>print</i>(<i class=s>f"Halo, {nama}!"</i>)
+
+<i class=k>def</i> <i class=f>luas</i>(panjang, lebar):
+    <i class=k>return</i> panjang * lebar
+
+<i class=f>sapa</i>(<i class=s>"Andi"</i>)
+<i class=f>sapa</i>(<i class=s>"Dewi"</i>)
+<i class=t>print</i>(<i class=s>"Luas:"</i>, <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>))</code></pre></section><section><h2><a href="/pemrograman/python/array/">Daftar nilai</a></h2><pre class="kdd"><code>buah = [<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>]
+buah.<i class=f>append</i>(<i class=s>"langsat"</i>)
+
+<i class=t>print</i>(<i class=s>"Banyak buah:"</i>, <i class=t>len</i>(buah))
+<i class=t>print</i>(<i class=s>"Buah pertama:"</i>, buah[<i class=n>0</i>])
+
+<i class=k>for</i> nomor, b <i class=k>in</i> <i class=t>enumerate</i>(buah, start=<i class=n>1</i>):
+    <i class=t>print</i>(<i class=s>f"{nomor}. {b}"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code>stok = {<i class=s>"beras"</i>: <i class=n>10</i>, <i class=s>"gula"</i>: <i class=n>5</i>}
+stok[<i class=s>"beras"</i>] = <i class=n>12</i>
+stok[<i class=s>"kopi"</i>] = <i class=n>30</i>
+
+<i class=t>print</i>(<i class=s>"Stok gula:"</i>, stok[<i class=s>"gula"</i>])
+<i class=t>print</i>(<i class=s>"Telur ada?"</i>, <i class=s>"ya"</i> <i class=k>if</i> <i class=s>"telur"</i> <i class=k>in</i> stok <i class=k>else</i> <i class=s>"tidak"</i>)
+
+<i class=k>for</i> nama, jumlah <i class=k>in</i> stok.<i class=f>items</i>():
+    <i class=t>print</i>(<i class=s>f"{nama}: {jumlah}"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>class</i> Kucing:
+    <i class=k>def</i> <i class=f>__init__</i>(<i class=t>self</i>, nama, umur):
+        <i class=t>self</i>.nama = nama
+        <i class=t>self</i>.umur = umur
+
+    <i class=k>def</i> <i class=f>suara</i>(<i class=t>self</i>):
+        <i class=t>print</i>(<i class=s>f"{self.nama}: Meong!"</i>)
+
+    <i class=k>def</i> <i class=f>ulang_tahun</i>(<i class=t>self</i>):
+        <i class=t>self</i>.umur += <i class=n>1</i>
+
+k = <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+<i class=t>print</i>(<i class=s>f"{k.nama} umur {k.umur} tahun"</i>)
+k.<i class=f>suara</i>()
+k.<i class=f>ulang_tahun</i>()
+<i class=t>print</i>(<i class=s>f"{k.nama} umur {k.umur} tahun"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>def</i> <i class=f>ubah</i>(teks):
+    <i class=k>try</i>:
+        angka = <i class=t>int</i>(teks)
+        <i class=t>print</i>(<i class=s>"Hasil:"</i>, angka * <i class=n>10</i>)
+    <i class=k>except</i> ValueError:
+        <i class=t>print</i>(<i class=s>f'"{teks}" bukan bilangan'</i>)
+
+<i class=f>ubah</i>(<i class=s>"12"</i>)
+<i class=f>ubah</i>(<i class=s>"12a"</i>)
+<i class=t>print</i>(<i class=s>"Program tetap berjalan"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code>angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+
+besar = <i class=t>filter</i>(<i class=k>lambda</i> x: x &gt; <i class=n>5</i>, angka)
+dua_kali = <i class=t>map</i>(<i class=k>lambda</i> x: x * <i class=n>2</i>, angka)
+
+<i class=t>print</i>(<i class=s>"Lebih dari 5:"</i>, *besar)
+<i class=t>print</i>(<i class=s>"Dikali dua:"</i>, *dua_kali)
+<i class=t>print</i>(<i class=s>"Jumlah:"</i>, <i class=t>sum</i>(angka))</code></pre></section><section><h2><a href="/pemrograman/python/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>from</i> dataclasses <i class=k>import</i> dataclass
+
+<i class=d>@dataclass</i>
+<i class=k>class</i> Barang:
+    nama: <i class=t>str</i>
+    jumlah: <i class=t>int</i>
+    harga: <i class=t>int</i>
+
+    <i class=k>def</i> <i class=f>subtotal</i>(<i class=t>self</i>):
+        <i class=k>return</i> <i class=t>self</i>.jumlah * <i class=t>self</i>.harga
+
+keranjang = [<i class=f>Barang</i>(<i class=s>"Beras"</i>, <i class=n>2</i>, <i class=n>15000</i>), <i class=f>Barang</i>(<i class=s>"Gula"</i>, <i class=n>1</i>, <i class=n>17500</i>), <i class=f>Barang</i>(<i class=s>"Telur"</i>, <i class=n>10</i>, <i class=n>2500</i>)]
+garis = <i class=s>"-"</i> * <i class=n>30</i>
+
+<i class=t>print</i>(<i class=s>"WARUNG BU SARI"</i>)
+<i class=t>print</i>(garis)
+<i class=k>for</i> b <i class=k>in</i> keranjang:
+    <i class=t>print</i>(<i class=s>f"{b.nama:&lt;10}{b.jumlah:&gt;2} x {b.harga:&gt;5}{b.subtotal():&gt;10}"</i>)
+<i class=t>print</i>(garis)
+
+total = <i class=t>sum</i>(b.<i class=f>subtotal</i>() <i class=k>for</i> b <i class=k>in</i> keranjang)
+diskon = total // <i class=n>10</i> <i class=k>if</i> total &gt;= <i class=n>50000</i> <i class=k>else</i> <i class=n>0</i>
+<i class=t>print</i>(<i class=s>f"{'Total':&lt;20}{total:&gt;10}"</i>)
+<i class=t>print</i>(<i class=s>f"{'Diskon 10%':&lt;20}{diskon:&gt;10}"</i>)
+<i class=t>print</i>(<i class=s>f"{'Bayar':&lt;20}{total - diskon:&gt;10}"</i>)</code></pre></section><section><h2><a href="/pemrograman/python/list-comprehension/">List comprehension</a></h2><pre class="kdd"><code>angka = [<i class=n>1</i>, <i class=n>2</i>, <i class=n>3</i>, <i class=n>4</i>, <i class=n>5</i>, <i class=n>6</i>]
+
+kuadrat = [x * x <i class=k>for</i> x <i class=k>in</i> angka]
+genap = [x <i class=k>for</i> x <i class=k>in</i> angka <i class=k>if</i> x % <i class=n>2</i> == <i class=n>0</i>]
+panjang = {kata: <i class=t>len</i>(kata) <i class=k>for</i> kata <i class=k>in</i> [<i class=s>"satu"</i>, <i class=s>"dua"</i>, <i class=s>"tiga"</i>]}
+
+<i class=t>print</i>(kuadrat)
+<i class=t>print</i>(genap)
+<i class=t>print</i>(panjang)</code></pre></section><section><h2><a href="/pemrograman/python/modul-bawaan/">Modul bawaan</a></h2><pre class="kdd"><code><i class=k>import</i> math
+<i class=k>from</i> datetime <i class=k>import</i> date
+
+<i class=t>print</i>(math.<i class=f>sqrt</i>(<i class=n>144</i>))
+<i class=t>print</i>(<i class=t>round</i>(math.pi, <i class=n>4</i>))
+
+merdeka = <i class=f>date</i>(<i class=n>1945</i>, <i class=n>8</i>, <i class=n>17</i>)
+seabad = <i class=f>date</i>(<i class=n>2045</i>, <i class=n>8</i>, <i class=n>17</i>)
+<i class=t>print</i>(<i class=s>"Jarak:"</i>, (seabad - merdeka).days, <i class=s>"hari"</i>)
+<i class=t>print</i>(merdeka.<i class=f>strftime</i>(<i class=s>"%d-%m-%Y"</i>))</code></pre></section><section><h2><a href="/pemrograman/python/tuple-set-dan-bongkar-pasang/">Tuple, set, dan bongkar pasang</a></h2><pre class="kdd"><code>titik = (<i class=n>3</i>, <i class=n>7</i>)
+x, y = titik
+<i class=t>print</i>(x, y)
+
+x, y = y, x
+<i class=t>print</i>(x, y)
+
+hadir = [<i class=s>"Ani"</i>, <i class=s>"Budi"</i>, <i class=s>"Ani"</i>, <i class=s>"Citra"</i>, <i class=s>"Budi"</i>]
+unik = <i class=t>sorted</i>(<i class=t>set</i>(hadir))
+<i class=t>print</i>(<i class=t>len</i>(unik), <i class=s>"orang:"</i>, <i class=s>", "</i>.<i class=f>join</i>(unik))</code></pre></section><section><h2><a href="/pemrograman/python/membaca-dan-menulis-json/">Membaca dan menulis JSON</a></h2><pre class="kdd"><code><i class=k>import</i> json
+
+teks = <i class=s>'{"kota": "Tanjung", "suhu": [31, 29, 30]}'</i>
+data = json.<i class=f>loads</i>(teks)
+
+<i class=t>print</i>(data[<i class=s>"kota"</i>])
+<i class=t>print</i>(<i class=s>"Rata-rata:"</i>, <i class=t>sum</i>(data[<i class=s>"suhu"</i>]) / <i class=t>len</i>(data[<i class=s>"suhu"</i>]))
+
+data[<i class=s>"cerah"</i>] = <i class=k>True</i>
+<i class=t>print</i>(json.<i class=f>dumps</i>(data))</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

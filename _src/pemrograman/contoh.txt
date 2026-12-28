@@ -1,0 +1,78 @@
+@@ halo
+Halo, dunia!
+Ini program {N} pertamaku.
+@@ variabel
+Nama: Budi
+Umur: 15
+Tinggi: 162.5
+Pelajar: true
+@@ hitung
+17 + 5 = 22
+17 - 5 = 12
+17 x 5 = 85
+17 : 5 = 3 sisa 2
+Pecahan: 3.4
+@@ teks
+Halo, Siti Aminah!
+Panjang: 11
+SITI AMINAH
+Siti
+@@ masukan
+Halo, Rina!
+Tahun 2027 umurmu 17.
+@@ jika
+Lulus
+Predikat B
+@@ pilihan
+Hari ke-3: Rabu
+Masuk sekolah
+@@ ulang
+1 2 3 4 5
+10 8 6 4 2
+*
+**
+***
+@@ selama
+Minggu 1: 15000
+Minggu 2: 20000
+Minggu 3: 25000
+Cukup setelah 3 minggu
+@@ fungsi
+Halo, Andi!
+Halo, Dewi!
+Luas: 24
+@@ daftar
+Banyak buah: 4
+Buah pertama: apel
+1. apel
+2. jeruk
+3. mangga
+4. langsat
+@@ pasangan
+Stok gula: 5
+Telur ada? tidak
+beras: 12
+gula: 5
+kopi: 30
+@@ objek
+Belang umur 2 tahun
+Belang: Meong!
+Belang umur 3 tahun
+@@ galat
+Hasil: 120
+"12a" bukan bilangan
+Program tetap berjalan
+@@ nilai
+Lebih dari 5: 8 12 7
+Dikali dua: 6 16 10 24 14
+Jumlah: 35
+@@ proyek
+WARUNG BU SARI
+------------------------------
+Beras      2 x 15000     30000
+Gula       1 x 17500     17500
+Telur     10 x  2500     25000
+------------------------------
+Total                    72500
+Diskon 10%                7250
+Bayar                    65250

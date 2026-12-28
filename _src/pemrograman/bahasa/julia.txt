@@ -1,0 +1,380 @@
+nama: Julia
+singkat: Jl
+tahun: 2012
+oleh: Jeff Bezanson, Stefan Karpinski, Viral Shah, dan Alan Edelman
+berkas: main.jl
+situs: https://julialang.org/
+dok: https://docs.julialang.org/
+sulit: 2
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Semudah Python untuk ditulis, secepat C untuk hitungan ilmiah.
+pakai: Hitungan ilmiah|Simulasi|Pembelajaran mesin
+terkenal: Dipakai untuk pemodelan iklim, farmasi, dan keuangan.
+@@ tentang
+Peneliti sering menulis purwarupa di Python atau MATLAB, lalu menulis ulang bagian yang lambat dalam C. Julia dibuat supaya itu tidak perlu lagi. Kodenya mudah dibaca, tetapi dikompilasi menjadi kode mesin saat dijalankan.
+
+Rumus bisa ditulis mirip buku matematika: `2x + 1` tanpa tanda kali, bahkan huruf Yunani seperti π boleh jadi nama variabel. Kekurangannya, pemakaian pertama terasa lambat karena menunggu kompilasi.
+@@ pasang
+Buka julialang.org/install dan ikuti petunjuknya. Alat bernama `juliaup` memasang dan memperbarui Julia.
+Ketik `julia --version` di terminal untuk memastikan.
+Simpan sebagai `main.jl`, lalu jalankan dengan `julia main.jl`.
+@@ salah
+Indeks mulai dari 1: `x[1]` adalah isi pertama dan `x[end]` isi terakhir.
+Menyambung teks dengan +: Julia memakai `*` untuk menyambung teks.
+Kutip satu untuk teks: `'a'` adalah satu huruf. Teks memakai kutip dua.
+Lupa end: `if`, `for`, `while`, dan `function` ditutup `end`.
+@@ halo
+`println()` menampilkan lalu pindah baris, `print()` tidak. Komentar diawali `#`.
+== contoh
+# Baris ini komentar, tidak dijalankan
+println("Halo, dunia!")
+println("Ini program Julia pertamaku.")
+== jawab
+println("Selamat datang!")
+println("Aku belajar Julia.")
+@@ variabel
+Variabel langsung diisi tanpa menulis tipenya. Di dalam teks, `$nama` diganti dengan isinya, dan `$(umur + 1)` diganti dengan hasil hitungannya.
+== contoh
+nama = "Budi"
+umur = 15
+tinggi = 162.5
+pelajar = true
+
+println("Nama: $nama")
+println("Umur: $umur")
+println("Tinggi: $tinggi")
+println("Pelajar: $pelajar")
+== jawab
+barang = "Buku tulis"
+harga = 4500
+println("$barang harganya $harga rupiah")
+@@ hitung
+`/` selalu menghasilkan pecahan. Hasil bagi bulat ditulis `÷` (ketik `\div` lalu Tab) atau `div(a, b)`, dan sisanya `%`. Pangkat memakai `^`.
+== contoh
+a = 17
+b = 5
+println("$a + $b = $(a + b)")
+println("$a - $b = $(a - b)")
+println("$a x $b = $(a * b)")
+println("$a : $b = $(a ÷ b) sisa $(a % b)")
+println("Pecahan: $(a / b)")
+== jawab
+jam, menit = divrem(250, 60)
+println("$jam jam $menit menit")
+@@ teks
+Teks disambung dengan `*`, dan diulang dengan `^`. `first(nama, 4)` mengambil empat huruf pertama.
+== contoh
+nama = "Siti Aminah"
+println("Halo, " * nama * "!")
+println("Panjang: $(length(nama))")
+println(uppercase(nama))
+println(first(nama, 4))
+== jawab
+kata = "Kalimantan"
+println(length(kata))
+println(uppercase(first(kata, 3)))
+@@ masukan
+`readline()` membaca satu baris sebagai teks. `parse(Int, teks)` mengubahnya menjadi bilangan bulat.
+
+Di contoh ini ditulis `$(nama)!` dengan kurung, karena tanda seru boleh menjadi bagian nama. Tanpa kurung, Julia mencari variabel bernama `nama!`.
+== contoh
+nama = readline()
+lahir = parse(Int, readline())
+println("Halo, $(nama)!")
+println("Tahun 2027 umurmu $(2027 - lahir).")
+== jawab
+nama = readline()
+umur = parse(Int, readline())
+println("$nama tahun depan berumur $(umur + 1) tahun")
+@@ jika
+Bentuknya `if`, `elseif`, `else`, dan `end`. "Dan" ditulis `&&`, "atau" ditulis `||`. Rentang boleh ditulis seperti di matematika: `75 <= nilai < 85`.
+== contoh
+nilai = 78
+
+if nilai >= 70
+    println("Lulus")
+else
+    println("Belum lulus")
+end
+
+if nilai >= 85
+    println("Predikat A")
+elseif nilai >= 75
+    println("Predikat B")
+else
+    println("Predikat C")
+end
+== jawab
+n = parse(Int, readline())
+println(iseven(n) ? "Genap" : "Ganjil")
+@@ pilihan
+Julia tidak punya `switch`. Pakai `if` bertingkat, atau simpan pilihannya dalam `Dict` lalu ambil dengan `get(peta, kunci, cadangan)`. Kata `in` memeriksa apakah nilai ada di sebuah kelompok.
+== contoh
+hari = 3
+nama = get(Dict(1 => "Senin", 2 => "Selasa", 3 => "Rabu"), hari, "hari lain")
+println("Hari ke-$hari: $nama")
+
+if hari in (6, 7)
+    println("Libur")
+else
+    println("Masuk sekolah")
+end
+== jawab
+bulan = parse(Int, readline())
+if bulan == 2
+    println(28)
+elseif bulan in (4, 6, 9, 11)
+    println(30)
+else
+    println(31)
+end
+@@ ulang
+`for i in 1:5` berjalan dari 1 sampai 5, angka terakhirnya ikut. Bentuk tiga bagian `10:-2:1` berarti mulai 10, langkah minus 2, berhenti di 1.
+== contoh
+for i in 1:5
+    print(i, " ")
+end
+println()
+
+for i in 10:-2:1
+    print(i, " ")
+end
+println()
+
+for i in 1:3
+    println("*"^i)
+end
+== jawab
+n = parse(Int, readline())
+for i in 1:5
+    println("$n x $i = $(n * i)")
+end
+@@ selama
+`while` ditutup `end`. Kalau kodenya berada langsung di berkas, bukan di dalam fungsi, variabel luar yang diubah di dalam perulangan harus diberi tanda `global`. Cara yang lebih rapi: taruh semuanya di dalam fungsi, seperti di contoh.
+== contoh
+function menabung()
+    tabungan = 10000
+    minggu = 0
+    while tabungan < 25000
+        tabungan += 5000
+        minggu += 1
+        println("Minggu $minggu: $tabungan")
+    end
+    println("Cukup setelah $minggu minggu")
+end
+
+menabung()
+== jawab
+function jumlahkan()
+    jumlah = 0
+    n = parse(Int, readline())
+    while n != 0
+        jumlah += n
+        n = parse(Int, readline())
+    end
+    return jumlah
+end
+
+println(jumlahkan())
+@@ fungsi
+Fungsi pendek ditulis seperti rumus: `luas(p, l) = p * l`. Yang panjang memakai `function ... end`, dan nilai baris terakhirnya menjadi hasil.
+== contoh
+function sapa(nama)
+    println("Halo, $(nama)!")
+end
+
+luas(panjang, lebar) = panjang * lebar
+
+sapa("Andi")
+sapa("Dewi")
+println("Luas: $(luas(6, 4))")
+== jawab
+terbesar(a, b) = a > b ? a : b
+
+x = parse(Int, readline())
+y = parse(Int, readline())
+println(terbesar(x, y))
+@@ daftar
+Daftar bernama array dan indeksnya mulai dari 1. Fungsi yang mengubah isinya diberi nama berakhiran tanda seru, misalnya `push!()` dan `sort!()`.
+== contoh
+buah = ["apel", "jeruk", "mangga"]
+push!(buah, "langsat")
+
+println("Banyak buah: $(length(buah))")
+println("Buah pertama: $(buah[1])")
+
+for (i, b) in enumerate(buah)
+    println("$i. $b")
+end
+== jawab
+n = parse(Int, readline())
+data = [parse(Int, readline()) for _ in 1:n]
+println(join(reverse(data), " "))
+@@ pasangan
+`Dict` menyimpan pasangan yang ditulis dengan `=>`. `haskey()` memeriksa kuncinya, `get()` memberi cadangan. Urutannya tidak tentu, jadi urutkan kuncinya dengan `sort(collect(keys(d)))`.
+== contoh
+stok = Dict("beras" => 10, "gula" => 5)
+stok["beras"] = 12
+stok["kopi"] = 30
+
+println("Stok gula: $(stok["gula"])")
+println("Telur ada? ", haskey(stok, "telur") ? "ya" : "tidak")
+
+for nama in sort(collect(keys(stok)))
+    println("$nama: $(stok[nama])")
+end
+== jawab
+harga = Dict("beras" => 15000, "gula" => 17500, "telur" => 28000)
+println(get(harga, readline(), "Tidak ada"))
+@@ objek
+Julia tidak punya kelas. Data disimpan dalam `struct`, dan fungsinya ditulis terpisah. Isi `struct` biasa tidak bisa diubah. Tambahkan `mutable` kalau perlu diubah.
+
+Tanda `::Kucing` berarti fungsi itu khusus untuk tipe Kucing.
+== contoh
+mutable struct Kucing
+    nama::String
+    umur::Int
+end
+
+suara(k::Kucing) = println("$(k.nama): Meong!")
+
+function ulang_tahun!(k::Kucing)
+    k.umur += 1
+end
+
+k = Kucing("Belang", 2)
+println("$(k.nama) umur $(k.umur) tahun")
+suara(k)
+ulang_tahun!(k)
+println("$(k.nama) umur $(k.umur) tahun")
+== jawab
+struct Barang
+    nama::String
+    harga::Int
+    jumlah::Int
+end
+
+total(b::Barang) = b.harga * b.jumlah
+
+b = Barang(readline(), parse(Int, readline()), parse(Int, readline()))
+println("$(b.nama): $(total(b))")
+@@ galat
+Kesalahan ditangkap dengan `try` dan `catch`. Untuk mengubah teks menjadi bilangan ada cara yang lebih ringan: `tryparse()` mengembalikan `nothing` kalau gagal.
+== contoh
+function ubah(teks)
+    try
+        angka = parse(Int, teks)
+        println("Hasil: $(angka * 10)")
+    catch e
+        println("\"$teks\" bukan bilangan")
+    end
+end
+
+ubah("12")
+ubah("12a")
+println("Program tetap berjalan")
+== jawab
+a = parse(Int, readline())
+b = parse(Int, readline())
+try
+    println(a ÷ b)
+catch e
+    println("Tidak bisa dibagi nol")
+end
+@@ nilai
+Fungsi tanpa nama ditulis `x -> x * 2`. `filter()` dan `map()` tersedia, tetapi orang Julia lebih sering memakai titik: `angka .* 2` mengalikan setiap isinya, dan `angka[angka .> 5]` menyaringnya.
+== contoh
+angka = [3, 8, 5, 12, 7]
+
+besar = filter(x -> x > 5, angka)
+dua_kali = angka .* 2
+
+println("Lebih dari 5: ", join(besar, " "))
+println("Dikali dua: ", join(dua_kali, " "))
+println("Jumlah: ", sum(angka))
+== jawab
+n = parse(Int, readline())
+println(join([x^2 for x in 1:n if iseven(x)], " "))
+@@ proyek
+`rpad(teks, 10)` menambah spasi di belakang dan `lpad(nilai, 5)` di depan. Keduanya menerima bilangan langsung tanpa diubah menjadi teks.
+== contoh
+struct Barang
+    nama::String
+    jumlah::Int
+    harga::Int
+end
+
+subtotal(b) = b.jumlah * b.harga
+kolom(kiri, kanan) = println(rpad(kiri, 20), lpad(kanan, 10))
+
+keranjang = [Barang("Beras", 2, 15000), Barang("Gula", 1, 17500), Barang("Telur", 10, 2500)]
+garis = "-"^30
+
+println("WARUNG BU SARI")
+println(garis)
+for b in keranjang
+    kolom(rpad(b.nama, 10) * lpad(b.jumlah, 2) * " x " * lpad(b.harga, 5), subtotal(b))
+end
+println(garis)
+
+total = sum(subtotal.(keranjang))
+diskon = total >= 50000 ? total ÷ 10 : 0
+kolom("Total", total)
+kolom("Diskon 10%", diskon)
+kolom("Bayar", total - diskon)
+== jawab
+function belanja()
+    n = parse(Int, readline())
+    total = 0
+    for _ in 1:n
+        nama = readline()
+        subtotal = parse(Int, readline()) * parse(Int, readline())
+        total += subtotal
+        println("$nama = $subtotal")
+    end
+    println("Total = $total")
+    if total >= 100000
+        println("Diskon = $(total ÷ 10)")
+        println("Bayar = $(total - total ÷ 10)")
+    end
+end
+
+belanja()
+@@ x-matriks | Matriks dan titik | Hitungan pada banyak nilai sekaligus
+Matriks ditulis langsung: spasi memisahkan kolom, titik koma memisahkan baris. `*` adalah perkalian matriks, sedangkan `.*` mengalikan isi yang seletak.
+
+Titik setelah nama fungsi, seperti `sqrt.(x)`, mengerjakan fungsi itu pada setiap isi.
+== contoh
+A = [1 2; 3 4]
+B = [5 6; 7 8]
+
+println(A * B)
+println(A .* B)
+println(A')
+println(sqrt.([1.0, 4.0, 9.0]))
+println(A \ [5, 11])
+== keluaran
+[19 22; 43 50]
+[5 12; 21 32]
+[1 3; 2 4]
+[1.0, 2.0, 3.0]
+[1.0, 2.0]
+== soal
+Baca dua baris berisi bilangan yang dipisah spasi, sama banyaknya. Tampilkan hasil kali titiknya, yaitu jumlah dari perkalian isi yang seletak.
+== petunjuk
+`parse.(Int, split(readline()))` mengubah satu baris menjadi array bilangan.
+== jawab
+a = parse.(Int, split(readline()))
+b = parse.(Int, split(readline()))
+println(sum(a .* b))
+== uji
+>>
+1 2 3
+4 5 6
+<<
+32
+>>
+2 0
+5 9
+<<
+10

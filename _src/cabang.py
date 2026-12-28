@@ -152,7 +152,7 @@ class Cabang:
 </body>
 </html>
 '''
-        s.tulis(p + 'index.html', re.sub(r'\n{2,}', '\n', dok))
+        s.tulis(p + 'index.html', re.sub(r'(?s)(<pre\b.*?</pre>|<textarea\b.*?</textarea>)|\n{2,}', lambda m: m.group(1) or '\n', dok))
         if peta:
             s.peta.append((url, s.tanggal))
 

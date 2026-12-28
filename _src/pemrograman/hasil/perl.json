@@ -1,0 +1,87 @@
+{
+"halo": {
+"h": "8d076d958b2ab583a5bbe6ac1b7e1345a698d4f4",
+"ok": true,
+"keluar": "Halo, dunia!\nIni program Perl pertamaku."
+},
+"variabel": {
+"h": "d509b760d487d51c4c95dd4b5eb420aa4ddfcfc8",
+"ok": true,
+"keluar": "Nama: Budi\nUmur: 15\nTinggi: 162.5\nPelajar: true"
+},
+"hitung": {
+"h": "1672f6c1f7adbdf7b2182dc416fac6bc38a4095c",
+"ok": true,
+"keluar": "17 + 5 = 22\n17 - 5 = 12\n17 x 5 = 85\n17 : 5 = 3 sisa 2\nPecahan: 3.4"
+},
+"teks": {
+"h": "34c9c9bbf815c04b1d30c73609ec2b7453767932",
+"ok": true,
+"keluar": "Halo, Siti Aminah!\nPanjang: 11\nSITI AMINAH\nSiti"
+},
+"masukan": {
+"h": "8ca36e678426bb551102fdeace5eecd125e2a493",
+"ok": true,
+"keluar": "Halo, Rina!\nTahun 2027 umurmu 17."
+},
+"jika": {
+"h": "212c352b0542f6f42cb65d6f1777b5cb435b9ecf",
+"ok": true,
+"keluar": "Lulus\nPredikat B"
+},
+"pilihan": {
+"h": "1f6585c05882ba745b74023057064e4698270e03",
+"ok": true,
+"keluar": "Hari ke-3: Rabu\nMasuk sekolah"
+},
+"ulang": {
+"h": "e85edda5eaa4065f8129f13557f5b5a31876cccf",
+"ok": true,
+"keluar": "1 2 3 4 5\n10 8 6 4 2\n*\n**\n***"
+},
+"selama": {
+"h": "42ef5054136742a5208dda697ec29309c3e19c39",
+"ok": true,
+"keluar": "Minggu 1: 15000\nMinggu 2: 20000\nMinggu 3: 25000\nCukup setelah 3 minggu"
+},
+"fungsi": {
+"h": "914dadb80c6b1d8b940ddfea737eb690e6c4ae55",
+"ok": true,
+"keluar": "Halo, Andi!\nHalo, Dewi!\nLuas: 24"
+},
+"daftar": {
+"h": "df678b6800af84e64ca2bc89c290594f154cb4de",
+"ok": true,
+"keluar": "Banyak buah: 4\nBuah pertama: apel\n1. apel\n2. jeruk\n3. mangga\n4. langsat"
+},
+"pasangan": {
+"h": "2fe140077c0b62f38b23aeec9c8f427ad825c9be",
+"ok": true,
+"keluar": "Stok gula: 5\nTelur ada? tidak\nberas: 12\ngula: 5\nkopi: 30"
+},
+"objek": {
+"h": "131e4b7b5cf0478d31736dc0c1dfb1ddba64965d",
+"ok": true,
+"keluar": "Belang umur 2 tahun\nBelang: Meong!\nBelang umur 3 tahun"
+},
+"galat": {
+"h": "5acd8c94747378f472aa705d6b9c9133dd57ac67",
+"ok": true,
+"keluar": "Hasil: 120\n\"12a\" bukan bilangan\nProgram tetap berjalan"
+},
+"nilai": {
+"h": "db4bf63b46fce5a037fdbc94215ed00e40144e81",
+"ok": true,
+"keluar": "Lebih dari 5: 8 12 7\nDikali dua: 6 16 10 24 14\nJumlah: 35"
+},
+"proyek": {
+"h": "27d8061c558628392546c120d8261a8b3478f9db",
+"ok": true,
+"keluar": "WARUNG BU SARI\n------------------------------\nBeras      2 x 15000     30000\nGula       1 x 17500     17500\nTelur     10 x  2500     25000\n------------------------------\nTotal                    72500\nDiskon 10%                7250\nBayar                    65250"
+},
+"x-regex": {
+"h": "5799e760f1a9b178efc0ae87c1b0ab7ef95c7aa7",
+"ok": true,
+"keluar": "Tanggal 15 bulan 01 tahun 2027\nERROR: basis data penuh\nHP saya xxxx-xxxx-xxxx\n3 kelompok angka"
+}
+}

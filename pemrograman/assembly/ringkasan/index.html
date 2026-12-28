@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Assembly: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Assembly: 11 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/assembly/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/assembly/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Assembly: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Assembly: 11 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Assembly","item":"https://urusanku.id/pemrograman/assembly/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/assembly/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/assembly/">Assembly</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Assembly</h1><p>11 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/assembly/">Kembali ke pelajaran Assembly</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/assembly/menampilkan-teks/">Menampilkan teks</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.data</i>
+    pesan   <i class=d>db</i> <i class=s>"Halo, dunia!"</i>, <i class=n>10</i>
+    panjang <i class=d>equ</i> $ - pesan
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>          <i class=c>; permintaan nomor 1: tulis</i>
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>1</i>          <i class=c>; tujuannya layar</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, pesan      <i class=c>; alamat teksnya</i>
+    <i class=k>mov</i> <i class=t>rdx</i>, panjang    <i class=c>; panjang teksnya</i>
+    <i class=k>syscall</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>         <i class=c>; permintaan nomor 60: selesai</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>        <i class=c>; kode keluar 0, artinya baik-baik saja</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/register-dan-hitungan/">Register dan hitungan</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>17</i>
+    <i class=k>mov</i> <i class=t>rbx</i>, <i class=n>5</i>
+    <i class=k>add</i> <i class=t>rax</i>, <i class=t>rbx</i>        <i class=c>; rax = 22</i>
+    <i class=k>sub</i> <i class=t>rax</i>, <i class=n>2</i>          <i class=c>; rax = 20</i>
+    <i class=k>imul</i> <i class=t>rax</i>, <i class=n>2</i>         <i class=c>; rax = 40</i>
+
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=t>rax</i>        <i class=c>; kode keluar = 40</i>
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/membagi/">Membagi</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>250</i>        <i class=c>; 250 menit</i>
+    <i class=k>mov</i> <i class=t>rbx</i>, <i class=n>60</i>
+    <i class=k>xor</i> <i class=t>rdx</i>, <i class=t>rdx</i>        <i class=c>; kosongkan rdx dulu</i>
+    <i class=k>div</i> <i class=t>rbx</i>             <i class=c>; rax = 4 jam, rdx = 10 menit</i>
+
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=t>rdx</i>        <i class=c>; kode keluar = sisa menitnya</i>
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/menyimpan-di-memori/">Menyimpan di memori</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.data</i>
+    stok    <i class=d>dq</i> <i class=n>12</i>
+    terjual <i class=d>dq</i> <i class=n>5</i>
+
+<i class=d>section</i> <i class=d>.bss</i>
+    sisa    <i class=d>resq</i> <i class=n>1</i>
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, [stok]
+    <i class=k>sub</i> <i class=t>rax</i>, [terjual]
+    <i class=k>mov</i> [sisa], <i class=t>rax</i>     <i class=c>; simpan ke memori</i>
+    <i class=k>add</i> <i class=d>qword</i> [sisa], <i class=n>1</i> <i class=c>; ubah langsung di memori</i>
+
+    <i class=k>mov</i> <i class=t>rdi</i>, [sisa]     <i class=c>; 12 - 5 + 1 = 8</i>
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/membandingkan-dan-melompat/">Membandingkan dan melompat</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.data</i>
+    lulus   <i class=d>db</i> <i class=s>"Lulus"</i>, <i class=n>10</i>
+    p1      <i class=d>equ</i> $ - lulus
+    belum   <i class=d>db</i> <i class=s>"Belum lulus"</i>, <i class=n>10</i>
+    p2      <i class=d>equ</i> $ - belum
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rbx</i>, <i class=n>78</i>
+    <i class=k>cmp</i> <i class=t>rbx</i>, <i class=n>70</i>
+    <i class=k>jge</i> ya              <i class=c>; kalau rbx &gt;= 70, lompat ke ya</i>
+
+    <i class=k>mov</i> <i class=t>rsi</i>, belum
+    <i class=k>mov</i> <i class=t>rdx</i>, p2
+    <i class=k>jmp</i> tampil
+<i class=f>
+ya</i>:
+    <i class=k>mov</i> <i class=t>rsi</i>, lulus
+    <i class=k>mov</i> <i class=t>rdx</i>, p1
+<i class=f>
+tampil</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>1</i>
+    <i class=k>syscall</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/mengulang/">Mengulang</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.data</i>
+    bintang <i class=d>db</i> <i class=s>"*"</i>
+    baris   <i class=d>db</i> <i class=n>10</i>
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rbx</i>, <i class=n>5</i>          <i class=c>; hitungan: lima kali</i>
+<i class=f>
+.ulang</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, bintang
+    <i class=k>mov</i> <i class=t>rdx</i>, <i class=n>1</i>
+    <i class=k>syscall</i>
+    <i class=k>dec</i> <i class=t>rbx</i>
+    <i class=k>jnz</i> .ulang          <i class=c>; belum nol, ulangi</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, baris
+    <i class=k>syscall</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/menampilkan-bilangan/">Menampilkan bilangan</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.bss</i>
+    teks    <i class=d>resb</i> <i class=n>20</i>
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>725</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, teks + <i class=n>19</i>  <i class=c>; mulai dari ujung belakang</i>
+    <i class=k>mov</i> <i class=d>byte</i> [<i class=t>rsi</i>], <i class=n>10</i>  <i class=c>; pindah baris di paling akhir</i>
+    <i class=k>mov</i> <i class=t>rbx</i>, <i class=n>10</i>
+<i class=f>
+.angka</i>:
+    <i class=k>xor</i> <i class=t>rdx</i>, <i class=t>rdx</i>
+    <i class=k>div</i> <i class=t>rbx</i>             <i class=c>; rdx = angka paling belakang</i>
+    <i class=k>add</i> <i class=t>dl</i>, <i class=s>'0'</i>         <i class=c>; jadikan huruf</i>
+    <i class=k>dec</i> <i class=t>rsi</i>
+    <i class=k>mov</i> [<i class=t>rsi</i>], <i class=t>dl</i>
+    <i class=k>test</i> <i class=t>rax</i>, <i class=t>rax</i>       <i class=c>; masih ada sisa?</i>
+    <i class=k>jnz</i> .angka
+
+    <i class=k>mov</i> <i class=t>rdx</i>, teks + <i class=n>20</i>  <i class=c>; panjang = akhir - awal</i>
+    <i class=k>sub</i> <i class=t>rdx</i>, <i class=t>rsi</i>
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>1</i>
+    <i class=k>syscall</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/menjelajahi-daftar/">Menjelajahi daftar</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.data</i>
+    nilai   <i class=d>dq</i> <i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>
+    banyak  <i class=d>equ</i> ($ - nilai) / <i class=n>8</i>
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>xor</i> <i class=t>rcx</i>, <i class=t>rcx</i>        <i class=c>; nomor urut</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>        <i class=c>; jumlah</i>
+<i class=f>
+.ulang</i>:
+    <i class=k>add</i> <i class=t>rdi</i>, [nilai + <i class=t>rcx</i> * <i class=n>8</i>]
+    <i class=k>inc</i> <i class=t>rcx</i>
+    <i class=k>cmp</i> <i class=t>rcx</i>, banyak
+    <i class=k>jl</i> .ulang
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>         <i class=c>; 3 + 8 + 5 + 12 + 7 = 35</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/fungsi-dan-tumpukan/">Fungsi dan tumpukan</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>6</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, <i class=n>4</i>
+    <i class=k>call</i> luas           <i class=c>; rax = 24</i>
+    <i class=k>push</i> <i class=t>rax</i>            <i class=c>; simpan hasil pertama</i>
+
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>5</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, <i class=n>3</i>
+    <i class=k>call</i> luas           <i class=c>; rax = 15</i>
+
+    <i class=k>pop</i> <i class=t>rdi</i>             <i class=c>; ambil kembali 24</i>
+    <i class=k>add</i> <i class=t>rdi</i>, <i class=t>rax</i>        <i class=c>; 24 + 15 = 39</i>
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>syscall</i>
+<i class=f>
+luas</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=t>rdi</i>
+    <i class=k>imul</i> <i class=t>rax</i>, <i class=t>rsi</i>
+    <i class=k>ret</i></code></pre></section><section><h2><a href="/pemrograman/assembly/membaca-ketikan/">Membaca ketikan</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.data</i>
+    halo    <i class=d>db</i> <i class=s>"Halo, "</i>
+    p_halo  <i class=d>equ</i> $ - halo
+
+<i class=d>section</i> <i class=d>.bss</i>
+    nama    <i class=d>resb</i> <i class=n>64</i>
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>xor</i> <i class=t>rax</i>, <i class=t>rax</i>        <i class=c>; permintaan nomor 0: baca</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>        <i class=c>; dari papan ketik</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, nama
+    <i class=k>mov</i> <i class=t>rdx</i>, <i class=n>64</i>
+    <i class=k>syscall</i>
+    <i class=k>mov</i> <i class=t>r12</i>, <i class=t>rax</i>        <i class=c>; simpan panjangnya</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, halo
+    <i class=k>mov</i> <i class=t>rdx</i>, p_halo
+    <i class=k>syscall</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, nama
+    <i class=k>mov</i> <i class=t>rdx</i>, <i class=t>r12</i>
+    <i class=k>syscall</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>
+    <i class=k>syscall</i></code></pre></section><section><h2><a href="/pemrograman/assembly/proyek-tabel-perkalian/">Proyek: tabel perkalian</a></h2><pre class="kdd"><code><i class=d>section</i> <i class=d>.data</i>
+    kali    <i class=d>db</i> <i class=s>" x "</i>
+    sama    <i class=d>db</i> <i class=s>" = "</i>
+    baris   <i class=d>db</i> <i class=n>10</i>
+
+<i class=d>section</i> <i class=d>.bss</i>
+    teks    <i class=d>resb</i> <i class=n>20</i>
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>r12</i>, <i class=n>7</i>          <i class=c>; bilangan yang dikalikan</i>
+    <i class=k>mov</i> <i class=t>r13</i>, <i class=n>1</i>          <i class=c>; pengali</i>
+<i class=f>
+.ulang</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=t>r12</i>
+    <i class=k>call</i> tulis_angka
+    <i class=k>mov</i> <i class=t>rsi</i>, kali
+    <i class=k>mov</i> <i class=t>rdx</i>, <i class=n>3</i>
+    <i class=k>call</i> tulis
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=t>r13</i>
+    <i class=k>call</i> tulis_angka
+    <i class=k>mov</i> <i class=t>rsi</i>, sama
+    <i class=k>mov</i> <i class=t>rdx</i>, <i class=n>3</i>
+    <i class=k>call</i> tulis
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=t>r12</i>
+    <i class=k>imul</i> <i class=t>rax</i>, <i class=t>r13</i>
+    <i class=k>call</i> tulis_angka
+    <i class=k>mov</i> <i class=t>rsi</i>, baris
+    <i class=k>mov</i> <i class=t>rdx</i>, <i class=n>1</i>
+    <i class=k>call</i> tulis
+    <i class=k>inc</i> <i class=t>r13</i>
+    <i class=k>cmp</i> <i class=t>r13</i>, <i class=n>5</i>
+    <i class=k>jle</i> .ulang
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>
+    <i class=k>syscall</i>
+<i class=f>
+tulis</i>:                  <i class=c>; rsi = alamat, rdx = panjang</i>
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>1</i>
+    <i class=k>syscall</i>
+    <i class=k>ret</i>
+<i class=f>
+tulis_angka</i>:            <i class=c>; rax = bilangan</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, teks + <i class=n>20</i>
+    <i class=k>mov</i> <i class=t>rbx</i>, <i class=n>10</i>
+<i class=f>.bagi</i>:
+    <i class=k>xor</i> <i class=t>rdx</i>, <i class=t>rdx</i>
+    <i class=k>div</i> <i class=t>rbx</i>
+    <i class=k>add</i> <i class=t>dl</i>, <i class=s>'0'</i>
+    <i class=k>dec</i> <i class=t>rsi</i>
+    <i class=k>mov</i> [<i class=t>rsi</i>], <i class=t>dl</i>
+    <i class=k>test</i> <i class=t>rax</i>, <i class=t>rax</i>
+    <i class=k>jnz</i> .bagi
+    <i class=k>mov</i> <i class=t>rdx</i>, teks + <i class=n>20</i>
+    <i class=k>sub</i> <i class=t>rdx</i>, <i class=t>rsi</i>
+    <i class=k>call</i> tulis
+    <i class=k>ret</i></code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

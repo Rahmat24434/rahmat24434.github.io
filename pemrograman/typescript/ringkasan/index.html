@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas TypeScript: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) TypeScript: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/typescript/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/typescript/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas TypeScript: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) TypeScript: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://urusanku.id/pemrograman/typescript/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/typescript/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/typescript/">TypeScript</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas TypeScript</h1><p>19 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/typescript/">Kembali ke pelajaran TypeScript</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/typescript/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c>// Baris ini komentar, tidak dijalankan</i>
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"Halo, dunia!"</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"Ini program TypeScript pertamaku."</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>const</i> nama: <i class=t>string</i> = <i class=s>"Budi"</i>;
+<i class=k>let</i> umur: <i class=t>number</i> = <i class=n>15</i>;
+<i class=k>const</i> tinggi: <i class=t>number</i> = <i class=n>162.5</i>;
+<i class=k>const</i> pelajar = <i class=k>true</i>; <i class=c>// ditebak sebagai boolean</i>
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Nama: ${nama}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Umur: ${umur}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Tinggi: ${tinggi}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Pelajar: ${pelajar}`</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>const</i> a: <i class=t>number</i> = <i class=n>17</i>;
+<i class=k>const</i> b: <i class=t>number</i> = <i class=n>5</i>;
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${a} + ${b} = ${a + b}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${a} - ${b} = ${a - b}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${a} x ${b} = ${a * b}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${a} : ${b} = ${Math.trunc(a / b)} sisa ${a % b}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Pecahan: ${a / b}`</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>const</i> nama: <i class=t>string</i> = <i class=s>"Siti Aminah"</i>;
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"Halo, "</i> + nama + <i class=s>"!"</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Panjang: ${nama.length}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(nama.<i class=f>toUpperCase</i>());
+<i class=t>console</i>.<i class=f>log</i>(nama.<i class=f>slice</i>(<i class=n>0</i>, <i class=n>4</i>));</code></pre></section><section><h2><a href="/pemrograman/typescript/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>const</i> nama: <i class=t>string</i> = <i class=f>prompt</i>(<i class=s>"Siapa namamu?"</i>) ?? <i class=s>""</i>;
+<i class=k>const</i> lahir: <i class=t>number</i> = <i class=t>Number</i>(<i class=f>prompt</i>(<i class=s>"Tahun lahir?"</i>));
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Halo, ${nama}!`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Tahun 2027 umurmu ${2027 - lahir}.`</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>const</i> nilai: <i class=t>number</i> = <i class=n>78</i>;
+
+<i class=k>if</i> (nilai &gt;= <i class=n>70</i>) {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Lulus"</i>);
+} <i class=k>else</i> {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Belum lulus"</i>);
+}
+
+<i class=k>if</i> (nilai &gt;= <i class=n>85</i>) {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Predikat A"</i>);
+} <i class=k>else</i> <i class=k>if</i> (nilai &gt;= <i class=n>75</i>) {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Predikat B"</i>);
+} <i class=k>else</i> {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Predikat C"</i>);
+}</code></pre></section><section><h2><a href="/pemrograman/typescript/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>const</i> hari: <i class=t>number</i> = <i class=n>3</i>;
+<i class=k>let</i> nama: <i class=t>string</i>;
+
+<i class=k>switch</i> (hari) {
+  <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+  <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+  <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+  <i class=k>default</i>: nama = <i class=s>"hari lain"</i>;
+}
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Hari ke-${hari}: ${nama}`</i>);
+
+<i class=k>switch</i> (hari) {
+  <i class=k>case</i> <i class=n>6</i>:
+  <i class=k>case</i> <i class=n>7</i>:
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Libur"</i>);
+    <i class=k>break</i>;
+  <i class=k>default</i>:
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Masuk sekolah"</i>);
+}</code></pre></section><section><h2><a href="/pemrograman/typescript/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>let</i> baris: <i class=t>string</i> = <i class=s>""</i>;
+<i class=k>for</i> (<i class=k>let</i> i = <i class=n>1</i>; i &lt;= <i class=n>5</i>; i++) {
+  baris += i + <i class=s>" "</i>;
+}
+<i class=t>console</i>.<i class=f>log</i>(baris);
+
+baris = <i class=s>""</i>;
+<i class=k>for</i> (<i class=k>let</i> i = <i class=n>10</i>; i &gt; <i class=n>0</i>; i -= <i class=n>2</i>) {
+  baris += i + <i class=s>" "</i>;
+}
+<i class=t>console</i>.<i class=f>log</i>(baris);
+
+<i class=k>for</i> (<i class=k>let</i> i = <i class=n>1</i>; i &lt;= <i class=n>3</i>; i++) {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>"*"</i>.<i class=f>repeat</i>(i));
+}</code></pre></section><section><h2><a href="/pemrograman/typescript/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>let</i> tabungan: <i class=t>number</i> = <i class=n>10000</i>;
+<i class=k>let</i> minggu: <i class=t>number</i> = <i class=n>0</i>;
+
+<i class=k>while</i> (tabungan &lt; <i class=n>25000</i>) {
+  tabungan += <i class=n>5000</i>;
+  minggu++;
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>`Minggu ${minggu}: ${tabungan}`</i>);
+}
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Cukup setelah ${minggu} minggu`</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>function</i> <i class=f>sapa</i>(nama: <i class=t>string</i>): <i class=k>void</i> {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>`Halo, ${nama}!`</i>);
+}
+
+<i class=k>const</i> luas = (panjang: <i class=t>number</i>, lebar: <i class=t>number</i>): <i class=t>number</i> =&gt; panjang * lebar;
+
+<i class=f>sapa</i>(<i class=s>"Andi"</i>);
+<i class=f>sapa</i>(<i class=s>"Dewi"</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Luas: ${luas(6, 4)}`</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>const</i> buah: <i class=t>string</i>[] = [<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>];
+buah.<i class=f>push</i>(<i class=s>"langsat"</i>);
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Banyak buah: ${buah.length}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Buah pertama: ${buah[0]}`</i>);
+
+buah.<i class=f>forEach</i>((b, i) =&gt; {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>`${i + 1}. ${b}`</i>);
+});</code></pre></section><section><h2><a href="/pemrograman/typescript/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>const</i> stok: <i class=t>Record</i>&lt;<i class=t>string</i>, <i class=t>number</i>&gt; = { beras: <i class=n>10</i>, gula: <i class=n>5</i> };
+stok.beras = <i class=n>12</i>;
+stok.kopi = <i class=n>30</i>;
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Stok gula: ${stok.gula}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Telur ada? ${"telur" in stok ? "ya" : "tidak"}`</i>);
+
+<i class=k>for</i> (<i class=k>const</i> [nama, jumlah] <i class=k>of</i> <i class=t>Object</i>.<i class=f>entries</i>(stok)) {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>`${nama}: ${jumlah}`</i>);
+}</code></pre></section><section><h2><a href="/pemrograman/typescript/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>class</i> Kucing {
+  <i class=k>readonly</i> nama: <i class=t>string</i>;
+  umur: <i class=t>number</i>;
+
+  <i class=f>constructor</i>(nama: <i class=t>string</i>, umur: <i class=t>number</i>) {
+    <i class=k>this</i>.nama = nama;
+    <i class=k>this</i>.umur = umur;
+  }
+
+  <i class=f>suara</i>(): <i class=k>void</i> {
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>`${this.nama}: Meong!`</i>);
+  }
+
+  <i class=f>ulangTahun</i>(): <i class=k>void</i> {
+    <i class=k>this</i>.umur++;
+  }
+}
+
+<i class=k>const</i> k = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${k.nama} umur ${k.umur} tahun`</i>);
+k.<i class=f>suara</i>();
+k.<i class=f>ulangTahun</i>();
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`${k.nama} umur ${k.umur} tahun`</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>function</i> <i class=f>ubah</i>(teks: <i class=t>string</i>): <i class=t>number</i> {
+  <i class=k>const</i> angka = <i class=t>Number</i>(teks);
+  <i class=k>if</i> (<i class=t>Number</i>.<i class=f>isNaN</i>(angka)) {
+    <i class=k>throw</i> <i class=k>new</i> <i class=t>Error</i>(<i class=s>`"${teks}" bukan bilangan`</i>);
+  }
+  <i class=k>return</i> angka;
+}
+
+<i class=k>for</i> (<i class=k>const</i> teks <i class=k>of</i> [<i class=s>"12"</i>, <i class=s>"12a"</i>]) {
+  <i class=k>try</i> {
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>`Hasil: ${ubah(teks) * 10}`</i>);
+  } <i class=k>catch</i> (e) {
+    <i class=k>if</i> (e <i class=k>instanceof</i> <i class=t>Error</i>) <i class=t>console</i>.<i class=f>log</i>(e.message);
+  }
+}
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"Program tetap berjalan"</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>const</i> angka: <i class=t>number</i>[] = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+<i class=k>const</i> lebihDariLima: (x: <i class=t>number</i>) =&gt; <i class=t>boolean</i> = (x) =&gt; x &gt; <i class=n>5</i>;
+
+<i class=k>const</i> besar = angka.<i class=f>filter</i>(lebihDariLima);
+<i class=k>const</i> duaKali = angka.<i class=f>map</i>((x) =&gt; x * <i class=n>2</i>);
+<i class=k>const</i> jumlah = angka.<i class=f>reduce</i>((total, x) =&gt; total + x, <i class=n>0</i>);
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Lebih dari 5: ${besar.join(" ")}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Dikali dua: ${duaKali.join(" ")}`</i>);
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Jumlah: ${jumlah}`</i>);</code></pre></section><section><h2><a href="/pemrograman/typescript/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>interface</i> Barang {
+  nama: <i class=t>string</i>;
+  jumlah: <i class=t>number</i>;
+  harga: <i class=t>number</i>;
+}
+
+<i class=k>const</i> keranjang: Barang[] = [
+  { nama: <i class=s>"Beras"</i>, jumlah: <i class=n>2</i>, harga: <i class=n>15000</i> },
+  { nama: <i class=s>"Gula"</i>, jumlah: <i class=n>1</i>, harga: <i class=n>17500</i> },
+  { nama: <i class=s>"Telur"</i>, jumlah: <i class=n>10</i>, harga: <i class=n>2500</i> },
+];
+<i class=k>const</i> garis = <i class=s>"-"</i>.<i class=f>repeat</i>(<i class=n>30</i>);
+<i class=k>const</i> kanan = (isi: <i class=t>number</i>, lebar: <i class=t>number</i>): <i class=t>string</i> =&gt; <i class=t>String</i>(isi).<i class=f>padStart</i>(lebar);
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"WARUNG BU SARI"</i>);
+<i class=t>console</i>.<i class=f>log</i>(garis);
+<i class=k>for</i> (<i class=k>const</i> b <i class=k>of</i> keranjang) {
+  <i class=t>console</i>.<i class=f>log</i>(b.nama.<i class=f>padEnd</i>(<i class=n>10</i>) + <i class=f>kanan</i>(b.jumlah, <i class=n>2</i>) + <i class=s>" x "</i> + <i class=f>kanan</i>(b.harga, <i class=n>5</i>) + <i class=f>kanan</i>(b.jumlah * b.harga, <i class=n>10</i>));
+}
+<i class=t>console</i>.<i class=f>log</i>(garis);
+
+<i class=k>const</i> total = keranjang.<i class=f>reduce</i>((t, b) =&gt; t + b.jumlah * b.harga, <i class=n>0</i>);
+<i class=k>const</i> diskon = total &gt;= <i class=n>50000</i> ? total * <i class=n>0.1</i> : <i class=n>0</i>;
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"Total"</i>.<i class=f>padEnd</i>(<i class=n>20</i>) + <i class=f>kanan</i>(total, <i class=n>10</i>));
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"Diskon 10%"</i>.<i class=f>padEnd</i>(<i class=n>20</i>) + <i class=f>kanan</i>(diskon, <i class=n>10</i>));
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>"Bayar"</i>.<i class=f>padEnd</i>(<i class=n>20</i>) + <i class=f>kanan</i>(total - diskon, <i class=n>10</i>));</code></pre></section><section><h2><a href="/pemrograman/typescript/tipe-gabungan/">Tipe gabungan</a></h2><pre class="kdd"><code><i class=k>type</i> Bangun =
+  | { jenis: <i class=s>"lingkaran"</i>; jari: <i class=t>number</i> }
+  | { jenis: <i class=s>"persegi"</i>; sisi: <i class=t>number</i> }
+  | { jenis: <i class=s>"segitiga"</i>; alas: <i class=t>number</i>; tinggi: <i class=t>number</i> };
+
+<i class=k>function</i> <i class=f>luas</i>(b: Bangun): <i class=t>number</i> {
+  <i class=k>switch</i> (b.jenis) {
+    <i class=k>case</i> <i class=s>"lingkaran"</i>: <i class=k>return</i> <i class=t>Math</i>.PI * b.jari ** <i class=n>2</i>;
+    <i class=k>case</i> <i class=s>"persegi"</i>: <i class=k>return</i> b.sisi ** <i class=n>2</i>;
+    <i class=k>case</i> <i class=s>"segitiga"</i>: <i class=k>return</i> (b.alas * b.tinggi) / <i class=n>2</i>;
+  }
+}
+
+<i class=k>const</i> daftar: Bangun[] = [
+  { jenis: <i class=s>"lingkaran"</i>, jari: <i class=n>7</i> },
+  { jenis: <i class=s>"persegi"</i>, sisi: <i class=n>5</i> },
+  { jenis: <i class=s>"segitiga"</i>, alas: <i class=n>6</i>, tinggi: <i class=n>4</i> },
+];
+<i class=k>for</i> (<i class=k>const</i> b <i class=k>of</i> daftar) {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>`${b.jenis}: ${luas(b).toFixed(2)}`</i>);
+}</code></pre></section><section><h2><a href="/pemrograman/typescript/generik/">Generik</a></h2><pre class="kdd"><code><i class=k>function</i> terakhir&lt;T&gt;(daftar: T[]): T | <i class=k>undefined</i> {
+  <i class=k>return</i> daftar[daftar.length - <i class=n>1</i>];
+}
+
+<i class=k>class</i> Tumpukan&lt;T&gt; {
+  <i class=k>private</i> isi: T[] = [];
+  <i class=f>taruh</i>(x: T): <i class=k>void</i> { <i class=k>this</i>.isi.<i class=f>push</i>(x); }
+  <i class=f>ambil</i>(): T | <i class=k>undefined</i> { <i class=k>return</i> <i class=k>this</i>.isi.<i class=f>pop</i>(); }
+}
+
+<i class=t>console</i>.<i class=f>log</i>(<i class=f>terakhir</i>([<i class=n>10</i>, <i class=n>20</i>, <i class=n>30</i>]));
+<i class=t>console</i>.<i class=f>log</i>(<i class=f>terakhir</i>([<i class=s>"apel"</i>, <i class=s>"jeruk"</i>]));
+
+<i class=k>const</i> piring = <i class=k>new</i> Tumpukan&lt;<i class=t>string</i>&gt;();
+piring.<i class=f>taruh</i>(<i class=s>"piring besar"</i>);
+piring.<i class=f>taruh</i>(<i class=s>"piring kecil"</i>);
+<i class=t>console</i>.<i class=f>log</i>(piring.<i class=f>ambil</i>());</code></pre></section><section><h2><a href="/pemrograman/typescript/isi-yang-boleh-kosong/">Isi yang boleh kosong</a></h2><pre class="kdd"><code><i class=k>interface</i> Orang {
+  nama: <i class=t>string</i>;
+  hp?: <i class=t>string</i>;
+  alamat?: { kota: <i class=t>string</i> };
+}
+
+<i class=k>const</i> daftar: Orang[] = [
+  { nama: <i class=s>"Ani"</i>, hp: <i class=s>"0812"</i>, alamat: { kota: <i class=s>"Tanjung"</i> } },
+  { nama: <i class=s>"Budi"</i> },
+];
+
+<i class=k>for</i> (<i class=k>const</i> o <i class=k>of</i> daftar) {
+  <i class=t>console</i>.<i class=f>log</i>(<i class=s>`${o.nama}, ${o.hp ?? "tanpa HP"}, ${o.alamat?.kota ?? "kota tidak diketahui"}`</i>);
+}</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+nama: Zig
+singkat: Zig
+tahun: 2016
+oleh: Andrew Kelley
+berkas: main.zig
+situs: https://ziglang.org/
+dok: https://ziglang.org/learn/
+sulit: 5
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Penerus semangat C, tanpa jebakan tersembunyi.
+pakai: Perkakas sistem|Game|Sistem tertanam
+terkenal: Terminal Ghostty dan basis data TigerBeetle ditulis dengan Zig.
+@@ tentang
+Zig ingin menjadi C yang lebih jujur. Tidak ada kode yang berjalan diam-diam: setiap pemakaian memori dan setiap kemungkinan gagal terlihat jelas di kodenya. Zig juga bisa dipakai sebagai kompilator untuk proyek C yang sudah ada.
+
+Bahasanya belum mencapai versi 1.0, dan beberapa bagian pustakanya masih berubah dari versi ke versi. Contoh di sini ditulis untuk Zig 0.17. Kalau versi yang kamu pasang berbeda, mungkin ada yang perlu disesuaikan.
+@@ pasang
+Unduh dari ziglang.org/download, lalu ekstrak. Tidak ada proses pemasangan khusus.
+Tambahkan foldernya ke PATH, lalu ketik `zig version` untuk memastikan.
+Simpan sebagai `main.zig`, lalu jalankan dengan `zig run main.zig`.
+@@ salah
+Lupa flush: Tulisan ditampung dulu di wadah. Tanpa `flush()`, tidak ada yang muncul di layar.
+Variabel yang tidak dipakai: Zig menolaknya. Pakai `_ = nama;` kalau memang sengaja.
+Memakai var padahal tidak berubah: Kompilator memintamu menggantinya dengan `const`.
+Lupa try: Fungsi yang bisa gagal harus dipanggil dengan `try` atau ditangani dengan `catch`.
+@@ halo
+Menampilkan tulisan di Zig perlu beberapa baris persiapan: sediakan wadah, buat penulis ke layar, tulis, lalu `flush()` supaya isinya benar-benar dikirim. Kelihatannya merepotkan, tetapi tidak ada yang disembunyikan.
+
+Isi `.{}` adalah nilai yang disisipkan ke dalam teks. Kosong berarti tidak ada yang disisipkan.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    // Baris ini komentar, tidak dijalankan
+    try out.print("Halo, dunia!\n", .{});
+    try out.print("Ini program Zig pertamaku.\n", .{});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    try out.print("Selamat datang!\n", .{});
+    try out.print("Aku belajar Zig.\n", .{});
+    try out.flush();
+}
+@@ variabel
+`const` untuk nilai tetap, `var` untuk yang berubah. Tipenya boleh ditulis setelah titik dua: `i32` bilangan bulat, `f64` pecahan, dan teks bertipe `[]const u8`.
+
+Di dalam teks, `{s}` diganti teks, `{d}` diganti bilangan, dan `{}` untuk nilai lain seperti `bool`.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const nama = "Budi";
+    const umur: i32 = 15;
+    const tinggi: f64 = 162.5;
+    const pelajar = true;
+
+    try out.print("Nama: {s}\n", .{nama});
+    try out.print("Umur: {d}\n", .{umur});
+    try out.print("Tinggi: {d}\n", .{tinggi});
+    try out.print("Pelajar: {}\n", .{pelajar});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const barang = "Buku tulis";
+    const harga = 4500;
+    try out.print("{s} harganya {d} rupiah\n", .{ barang, harga });
+    try out.flush();
+}
+@@ hitung
+Membagi bilangan bulat yang bisa bernilai negatif harus jelas caranya, jadi Zig menyediakan `@divTrunc` dan `@rem`. Untuk pecahan, ubah dulu dengan `@floatFromInt`.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const a: i32 = 17;
+    const b: i32 = 5;
+    try out.print("{d} + {d} = {d}\n", .{ a, b, a + b });
+    try out.print("{d} - {d} = {d}\n", .{ a, b, a - b });
+    try out.print("{d} x {d} = {d}\n", .{ a, b, a * b });
+    try out.print("{d} : {d} = {d} sisa {d}\n", .{ a, b, @divTrunc(a, b), @rem(a, b) });
+    const pecahan = @as(f64, @floatFromInt(a)) / @as(f64, @floatFromInt(b));
+    try out.print("Pecahan: {d}\n", .{pecahan});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const menit: u32 = 250;
+    try out.print("{d} jam {d} menit\n", .{ menit / 60, menit % 60 });
+    try out.flush();
+}
+@@ teks
+Teks adalah deretan byte. Panjangnya ada di `.len` dan potongannya diambil dengan `nama[0..4]`. Mengubah huruf besar memerlukan tempat untuk hasilnya, yang di sini disediakan sebagai array 32 huruf.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const nama = "Siti Aminah";
+    var tempat: [32]u8 = undefined;
+
+    try out.print("Halo, {s}!\n", .{nama});
+    try out.print("Panjang: {d}\n", .{nama.len});
+    try out.print("{s}\n", .{std.ascii.upperString(&tempat, nama)});
+    try out.print("{s}\n", .{nama[0..4]});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const kata = "Kalimantan";
+    var tempat: [32]u8 = undefined;
+    try out.print("{d}\n", .{kata.len});
+    try out.print("{s}\n", .{std.ascii.upperString(&tempat, kata[0..3])});
+    try out.flush();
+}
+@@ masukan
+Membaca juga memerlukan wadah. `takeDelimiter('\n')` mengambil teks sampai tanda pindah baris, dan hasilnya kosong kalau masukannya habis, sehingga diberi cadangan dengan `orelse`.
+
+`std.fmt.parseInt` mengubah teks menjadi bilangan. Angka 10 di belakangnya adalah basisnya.
+== contoh
+const std = @import("std");
+
+fn baris(r: *std.Io.Reader) ![]const u8 {
+    return (try r.takeDelimiter('\n')) orelse "";
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const nama = try baris(&ketik.interface);
+    const lahir = try std.fmt.parseInt(i32, try baris(&ketik.interface), 10);
+    try out.print("Halo, {s}!\n", .{nama});
+    try out.print("Tahun 2027 umurmu {d}.\n", .{2027 - lahir});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+fn baris(r: *std.Io.Reader) ![]const u8 {
+    return (try r.takeDelimiter('\n')) orelse "";
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const nama = try baris(&ketik.interface);
+    const umur = try std.fmt.parseInt(i32, try baris(&ketik.interface), 10);
+    try out.print("{s} tahun depan berumur {d} tahun\n", .{ nama, umur + 1 });
+    try out.flush();
+}
+@@ jika
+Syarat harus dikurung dan bernilai `bool`. `if` juga menghasilkan nilai. "Dan" serta "atau" ditulis dengan kata: `and` dan `or`.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const nilai: u32 = 78;
+    if (nilai >= 70) {
+        try out.print("Lulus\n", .{});
+    } else {
+        try out.print("Belum lulus\n", .{});
+    }
+
+    const predikat = if (nilai >= 85) "A" else if (nilai >= 75) "B" else "C";
+    try out.print("Predikat {s}\n", .{predikat});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const teks = (try ketik.interface.takeDelimiter('\n')) orelse "0";
+    const n = try std.fmt.parseInt(u32, teks, 10);
+    try out.print("{s}\n", .{if (n % 2 == 0) "Genap" else "Ganjil"});
+    try out.flush();
+}
+@@ pilihan
+`switch` menghasilkan nilai dan harus mencakup semua kemungkinan. Beberapa nilai dipisah koma, rentang ditulis `1...5`, dan `else` menangkap sisanya.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const hari: u8 = 3;
+    const nama = switch (hari) {
+        1 => "Senin",
+        2 => "Selasa",
+        3 => "Rabu",
+        else => "hari lain",
+    };
+    try out.print("Hari ke-{d}: {s}\n", .{ hari, nama });
+
+    switch (hari) {
+        6, 7 => try out.print("Libur\n", .{}),
+        else => try out.print("Masuk sekolah\n", .{}),
+    }
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const bulan = try std.fmt.parseInt(u8, (try ketik.interface.takeDelimiter('\n')) orelse "1", 10);
+    const hari: u8 = switch (bulan) {
+        2 => 28,
+        4, 6, 9, 11 => 30,
+        else => 31,
+    };
+    try out.print("{d}\n", .{hari});
+    try out.flush();
+}
+@@ ulang
+`for (1..6) |i|` berjalan dari 1 sampai 5. Penghitungnya ditaruh di antara garis tegak. `for` hanya bisa menghitung naik, jadi hitung mundur memakai `while`.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    for (1..6) |i| try out.print("{d} ", .{i});
+    try out.print("\n", .{});
+
+    var i: u32 = 10;
+    while (i > 0) : (i -= 2) try out.print("{d} ", .{i});
+    try out.print("\n", .{});
+
+    for (1..4) |baris| {
+        for (0..baris) |_| try out.print("*", .{});
+        try out.print("\n", .{});
+    }
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const n = try std.fmt.parseInt(usize, (try ketik.interface.takeDelimiter('\n')) orelse "0", 10);
+    for (1..6) |i| try out.print("{d} x {d} = {d}\n", .{ n, i, n * i });
+    try out.flush();
+}
+@@ selama
+Setelah syarat `while`, boleh ditulis satu perintah yang dikerjakan di akhir setiap putaran, dipisah titik dua. Di contoh, perintah itu dipakai untuk menambah hitungan minggu.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    var tabungan: u32 = 10_000;
+    var minggu: u32 = 0;
+    while (tabungan < 25_000) {
+        tabungan += 5_000;
+        minggu += 1;
+        try out.print("Minggu {d}: {d}\n", .{ minggu, tabungan });
+    }
+    try out.print("Cukup setelah {d} minggu\n", .{minggu});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    var jumlah: i32 = 0;
+    while (try ketik.interface.takeDelimiter('\n')) |teks| {
+        const n = try std.fmt.parseInt(i32, teks, 10);
+        if (n == 0) break;
+        jumlah += n;
+    }
+    try out.print("{d}\n", .{jumlah});
+    try out.flush();
+}
+@@ fungsi
+Tipe hasil ditulis setelah kurung tutup. Tanda seru di depannya, `!void`, berarti fungsi itu mungkin gagal. Karena menulis ke layar bisa gagal, `sapa` memakainya.
+== contoh
+const std = @import("std");
+
+fn sapa(out: *std.Io.Writer, nama: []const u8) !void {
+    try out.print("Halo, {s}!\n", .{nama});
+}
+
+fn luas(panjang: i32, lebar: i32) i32 {
+    return panjang * lebar;
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    try sapa(out, "Andi");
+    try sapa(out, "Dewi");
+    try out.print("Luas: {d}\n", .{luas(6, 4)});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+fn terbesar(a: i32, b: i32) i32 {
+    return if (a > b) a else b;
+}
+
+fn angka(r: *std.Io.Reader) !i32 {
+    return std.fmt.parseInt(i32, (try r.takeDelimiter('\n')) orelse "0", 10);
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const x = try angka(&ketik.interface);
+    const y = try angka(&ketik.interface);
+    try out.print("{d}\n", .{terbesar(x, y)});
+    try out.flush();
+}
+@@ daftar
+`ArrayList` adalah daftar yang bisa memanjang. Memorinya diminta dari sebuah pengelola, `init.gpa`, yang harus disebut setiap kali menambah isi. `defer` menjadwalkan `deinit` di akhir fungsi supaya memorinya pasti dikembalikan.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    var buah: std.ArrayList([]const u8) = .empty;
+    defer buah.deinit(init.gpa);
+    try buah.appendSlice(init.gpa, &.{ "apel", "jeruk", "mangga" });
+    try buah.append(init.gpa, "langsat");
+
+    try out.print("Banyak buah: {d}\n", .{buah.items.len});
+    try out.print("Buah pertama: {s}\n", .{buah.items[0]});
+    for (buah.items, 1..) |b, nomor| try out.print("{d}. {s}\n", .{ nomor, b });
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+fn angka(r: *std.Io.Reader) !i32 {
+    return std.fmt.parseInt(i32, (try r.takeDelimiter('\n')) orelse "0", 10);
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const n: usize = @intCast(try angka(&ketik.interface));
+    const data = try init.gpa.alloc(i32, n);
+    defer init.gpa.free(data);
+    for (data) |*x| x.* = try angka(&ketik.interface);
+
+    var i = n;
+    while (i > 0) : (i -= 1) try out.print("{d} ", .{data[i - 1]});
+    try out.print("\n", .{});
+    try out.flush();
+}
+@@ pasangan
+`StringArrayHashMapUnmanaged` menyimpan pasangan dengan kunci teks dan mengingat urutan masuknya. `get` menghasilkan nilai atau kosong, `contains` memeriksa kuncinya.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    var stok: std.StringArrayHashMapUnmanaged(u32) = .empty;
+    defer stok.deinit(init.gpa);
+    try stok.put(init.gpa, "beras", 10);
+    try stok.put(init.gpa, "gula", 5);
+    try stok.put(init.gpa, "beras", 12);
+    try stok.put(init.gpa, "kopi", 30);
+
+    try out.print("Stok gula: {d}\n", .{stok.get("gula") orelse 0});
+    try out.print("Telur ada? {s}\n", .{if (stok.contains("telur")) "ya" else "tidak"});
+    var isi = stok.iterator();
+    while (isi.next()) |p| try out.print("{s}: {d}\n", .{ p.key_ptr.*, p.value_ptr.* });
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+const harga = std.StaticStringMap(u32).initComptime(.{
+    .{ "beras", 15000 }, .{ "gula", 17500 }, .{ "telur", 28000 },
+});
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const barang = (try ketik.interface.takeDelimiter('\n')) orelse "";
+    if (harga.get(barang)) |h| {
+        try out.print("{d}\n", .{h});
+    } else {
+        try out.print("Tidak ada\n", .{});
+    }
+    try out.flush();
+}
+@@ objek
+`struct` boleh berisi fungsi. Metode yang mengubah isinya menerima pointer, `self: *Kucing`. Metode yang hanya membaca cukup menerima nilainya, `self: Kucing`.
+== contoh
+const std = @import("std");
+
+const Kucing = struct {
+    nama: []const u8,
+    umur: u32,
+
+    fn suara(self: Kucing, out: *std.Io.Writer) !void {
+        try out.print("{s}: Meong!\n", .{self.nama});
+    }
+
+    fn ulangTahun(self: *Kucing) void {
+        self.umur += 1;
+    }
+};
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    var k: Kucing = .{ .nama = "Belang", .umur = 2 };
+    try out.print("{s} umur {d} tahun\n", .{ k.nama, k.umur });
+    try k.suara(out);
+    k.ulangTahun();
+    try out.print("{s} umur {d} tahun\n", .{ k.nama, k.umur });
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+const Barang = struct {
+    nama: []const u8,
+    harga: u32,
+    jumlah: u32,
+
+    fn total(self: Barang) u32 {
+        return self.harga * self.jumlah;
+    }
+};
+
+fn baris(r: *std.Io.Reader) ![]const u8 {
+    return (try r.takeDelimiter('\n')) orelse "0";
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+    const r = &ketik.interface;
+
+    const b: Barang = .{
+        .nama = try baris(r),
+        .harga = try std.fmt.parseInt(u32, try baris(r), 10),
+        .jumlah = try std.fmt.parseInt(u32, try baris(r), 10),
+    };
+    try out.print("{s}: {d}\n", .{ b.nama, b.total() });
+    try out.flush();
+}
+@@ galat
+Kesalahan adalah nilai khusus seperti `error.PembagiNol`. `try` meneruskan kesalahannya ke pemanggil, sedangkan `catch` menanganinya di tempat. Tidak ada kesalahan yang bisa terlewat, karena kompilator menolak kalau hasilnya diabaikan.
+== contoh
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    for ([_][]const u8{ "12", "12a" }) |teks| {
+        const angka = std.fmt.parseInt(i32, teks, 10) catch {
+            try out.print("\"{s}\" bukan bilangan\n", .{teks});
+            continue;
+        };
+        try out.print("Hasil: {d}\n", .{angka * 10});
+    }
+    try out.print("Program tetap berjalan\n", .{});
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+fn bagi(a: i32, b: i32) error{PembagiNol}!i32 {
+    if (b == 0) return error.PembagiNol;
+    return @divTrunc(a, b);
+}
+
+fn angka(r: *std.Io.Reader) !i32 {
+    return std.fmt.parseInt(i32, (try r.takeDelimiter('\n')) orelse "0", 10);
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [256]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [1024]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+
+    const a = try angka(&ketik.interface);
+    const b = try angka(&ketik.interface);
+    if (bagi(a, b)) |hasil| {
+        try out.print("{d}\n", .{hasil});
+    } else |_| {
+        try out.print("Tidak bisa dibagi nol\n", .{});
+    }
+    try out.flush();
+}
+@@ proyek
+Lebar kolom ditulis setelah titik dua: `{s:<10}` rata kiri selebar 10, `{d:>5}` rata kanan selebar 5.
+== contoh
+const std = @import("std");
+
+const Barang = struct { nama: []const u8, jumlah: u32, harga: u32 };
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [1024]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+
+    const keranjang = [_]Barang{
+        .{ .nama = "Beras", .jumlah = 2, .harga = 15000 },
+        .{ .nama = "Gula", .jumlah = 1, .harga = 17500 },
+        .{ .nama = "Telur", .jumlah = 10, .harga = 2500 },
+    };
+    const garis: [30]u8 = @splat('-');
+    var total: u32 = 0;
+
+    try out.print("WARUNG BU SARI\n{s}\n", .{garis});
+    for (keranjang) |b| {
+        const subtotal = b.jumlah * b.harga;
+        total += subtotal;
+        try out.print("{s:<10}{d:>2} x {d:>5}{d:>10}\n", .{ b.nama, b.jumlah, b.harga, subtotal });
+    }
+    try out.print("{s}\n", .{garis});
+
+    const diskon = if (total >= 50000) total / 10 else 0;
+    try out.print("{s:<20}{d:>10}\n", .{ "Total", total });
+    try out.print("{s:<20}{d:>10}\n", .{ "Diskon 10%", diskon });
+    try out.print("{s:<20}{d:>10}\n", .{ "Bayar", total - diskon });
+    try out.flush();
+}
+== jawab
+const std = @import("std");
+
+fn baris(r: *std.Io.Reader) ![]const u8 {
+    return (try r.takeDelimiter('\n')) orelse "0";
+}
+
+fn angka(r: *std.Io.Reader) !u32 {
+    return std.fmt.parseInt(u32, try baris(r), 10);
+}
+
+pub fn main(init: std.process.Init) !void {
+    var wadah: [1024]u8 = undefined;
+    var layar = std.Io.File.stdout().writer(init.io, &wadah);
+    const out = &layar.interface;
+    var wadah_baca: [4096]u8 = undefined;
+    var ketik = std.Io.File.stdin().reader(init.io, &wadah_baca);
+    const r = &ketik.interface;
+
+    var total: u32 = 0;
+    for (0..try angka(r)) |_| {
+        const nama = try baris(r);
+        const subtotal = (try angka(r)) * (try angka(r));
+        total += subtotal;
+        try out.print("{s} = {d}\n", .{ nama, subtotal });
+    }
+    try out.print("Total = {d}\n", .{total});
+    if (total >= 100000) {
+        try out.print("Diskon = {d}\n", .{total / 10});
+        try out.print("Bayar = {d}\n", .{total - total / 10});
+    }
+    try out.flush();
+}

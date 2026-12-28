@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas PHP: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) PHP: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/php/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/php/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas PHP: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) PHP: 19 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"PHP","item":"https://urusanku.id/pemrograman/php/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/php/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/php/">PHP</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas PHP</h1><p>19 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/php/">Kembali ke pelajaran PHP</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/php/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=c>// Baris ini komentar, tidak dijalankan</i>
+<i class=k>echo</i> <i class=s>"Halo, dunia!\n"</i>;
+<i class=k>echo</i> <i class=s>"Ini program PHP pertamaku.\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$nama</i> = <i class=s>"Budi"</i>;
+<i class=v>$umur</i> = <i class=n>15</i>;
+<i class=v>$tinggi</i> = <i class=n>162.5</i>;
+<i class=v>$pelajar</i> = <i class=k>true</i>;
+
+<i class=k>echo</i> <i class=s>"Nama: $nama\n"</i>;
+<i class=k>echo</i> <i class=s>"Umur: $umur\n"</i>;
+<i class=k>echo</i> <i class=s>"Tinggi: $tinggi\n"</i>;
+<i class=k>echo</i> <i class=s>"Pelajar: "</i> . <i class=f>var_export</i>(<i class=v>$pelajar</i>, <i class=k>true</i>) . <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$a</i> = <i class=n>17</i>;
+<i class=v>$b</i> = <i class=n>5</i>;
+<i class=k>echo</i> <i class=s>"$a + $b = "</i> . (<i class=v>$a</i> + <i class=v>$b</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"$a - $b = "</i> . (<i class=v>$a</i> - <i class=v>$b</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"$a x $b = "</i> . (<i class=v>$a</i> * <i class=v>$b</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"$a : $b = "</i> . <i class=f>intdiv</i>(<i class=v>$a</i>, <i class=v>$b</i>) . <i class=s>" sisa "</i> . (<i class=v>$a</i> % <i class=v>$b</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Pecahan: "</i> . (<i class=v>$a</i> / <i class=v>$b</i>) . <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$nama</i> = <i class=s>"Siti Aminah"</i>;
+<i class=k>echo</i> <i class=s>"Halo, "</i> . <i class=v>$nama</i> . <i class=s>"!\n"</i>;
+<i class=k>echo</i> <i class=s>"Panjang: "</i> . <i class=f>strlen</i>(<i class=v>$nama</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=f>strtoupper</i>(<i class=v>$nama</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=f>substr</i>(<i class=v>$nama</i>, <i class=n>0</i>, <i class=n>4</i>) . <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$nama</i> = <i class=f>trim</i>(<i class=f>fgets</i>(<i class=t>STDIN</i>));
+<i class=v>$lahir</i> = (<i class=t>int</i>) <i class=f>fgets</i>(<i class=t>STDIN</i>);
+<i class=k>echo</i> <i class=s>"Halo, $nama!\n"</i>;
+<i class=k>echo</i> <i class=s>"Tahun 2027 umurmu "</i> . (<i class=n>2027</i> - <i class=v>$lahir</i>) . <i class=s>".\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$nilai</i> = <i class=n>78</i>;
+
+<i class=k>if</i> (<i class=v>$nilai</i> &gt;= <i class=n>70</i>) {
+    <i class=k>echo</i> <i class=s>"Lulus\n"</i>;
+} <i class=k>else</i> {
+    <i class=k>echo</i> <i class=s>"Belum lulus\n"</i>;
+}
+
+<i class=k>if</i> (<i class=v>$nilai</i> &gt;= <i class=n>85</i>) {
+    <i class=k>echo</i> <i class=s>"Predikat A\n"</i>;
+} <i class=k>elseif</i> (<i class=v>$nilai</i> &gt;= <i class=n>75</i>) {
+    <i class=k>echo</i> <i class=s>"Predikat B\n"</i>;
+} <i class=k>else</i> {
+    <i class=k>echo</i> <i class=s>"Predikat C\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/php/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$hari</i> = <i class=n>3</i>;
+
+<i class=v>$nama</i> = <i class=k>match</i> (<i class=v>$hari</i>) {
+    <i class=n>1</i> =&gt; <i class=s>"Senin"</i>,
+    <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>,
+    <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>,
+    <i class=k>default</i> =&gt; <i class=s>"hari lain"</i>,
+};
+<i class=k>echo</i> <i class=s>"Hari ke-$hari: $nama\n"</i>;
+
+<i class=k>echo</i> <i class=k>match</i> (<i class=v>$hari</i>) {
+    <i class=n>6</i>, <i class=n>7</i> =&gt; <i class=s>"Libur"</i>,
+    <i class=k>default</i> =&gt; <i class=s>"Masuk sekolah"</i>,
+};
+<i class=k>echo</i> <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=k>for</i> (<i class=v>$i</i> = <i class=n>1</i>; <i class=v>$i</i> &lt;= <i class=n>5</i>; <i class=v>$i</i>++) {
+    <i class=k>echo</i> <i class=s>"$i "</i>;
+}
+<i class=k>echo</i> <i class=s>"\n"</i>;
+
+<i class=k>for</i> (<i class=v>$i</i> = <i class=n>10</i>; <i class=v>$i</i> &gt; <i class=n>0</i>; <i class=v>$i</i> -= <i class=n>2</i>) {
+    <i class=k>echo</i> <i class=s>"$i "</i>;
+}
+<i class=k>echo</i> <i class=s>"\n"</i>;
+
+<i class=k>for</i> (<i class=v>$i</i> = <i class=n>1</i>; <i class=v>$i</i> &lt;= <i class=n>3</i>; <i class=v>$i</i>++) {
+    <i class=k>echo</i> <i class=f>str_repeat</i>(<i class=s>"*"</i>, <i class=v>$i</i>) . <i class=s>"\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/php/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$tabungan</i> = <i class=n>10000</i>;
+<i class=v>$minggu</i> = <i class=n>0</i>;
+
+<i class=k>while</i> (<i class=v>$tabungan</i> &lt; <i class=n>25000</i>) {
+    <i class=v>$tabungan</i> += <i class=n>5000</i>;
+    <i class=v>$minggu</i>++;
+    <i class=k>echo</i> <i class=s>"Minggu $minggu: $tabungan\n"</i>;
+}
+
+<i class=k>echo</i> <i class=s>"Cukup setelah $minggu minggu\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=k>function</i> <i class=f>sapa</i>(<i class=t>string</i> <i class=v>$nama</i>): <i class=t>void</i> {
+    <i class=k>echo</i> <i class=s>"Halo, $nama!\n"</i>;
+}
+
+<i class=k>function</i> <i class=f>luas</i>(<i class=t>int</i> <i class=v>$panjang</i>, <i class=t>int</i> <i class=v>$lebar</i>): <i class=t>int</i> {
+    <i class=k>return</i> <i class=v>$panjang</i> * <i class=v>$lebar</i>;
+}
+
+<i class=f>sapa</i>(<i class=s>"Andi"</i>);
+<i class=f>sapa</i>(<i class=s>"Dewi"</i>);
+<i class=k>echo</i> <i class=s>"Luas: "</i> . <i class=f>luas</i>(<i class=n>6</i>, <i class=n>4</i>) . <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$buah</i> = [<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>];
+<i class=v>$buah</i>[] = <i class=s>"langsat"</i>;
+
+<i class=k>echo</i> <i class=s>"Banyak buah: "</i> . <i class=f>count</i>(<i class=v>$buah</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Buah pertama: $buah[0]\n"</i>;
+
+<i class=k>foreach</i> (<i class=v>$buah</i> <i class=k>as</i> <i class=v>$i</i> =&gt; <i class=v>$b</i>) {
+    <i class=k>echo</i> (<i class=v>$i</i> + <i class=n>1</i>) . <i class=s>". $b\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/php/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$stok</i> = [<i class=s>"beras"</i> =&gt; <i class=n>10</i>, <i class=s>"gula"</i> =&gt; <i class=n>5</i>];
+<i class=v>$stok</i>[<i class=s>"beras"</i>] = <i class=n>12</i>;
+<i class=v>$stok</i>[<i class=s>"kopi"</i>] = <i class=n>30</i>;
+
+<i class=k>echo</i> <i class=s>"Stok gula: "</i> . <i class=v>$stok</i>[<i class=s>"gula"</i>] . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Telur ada? "</i> . (<i class=k>isset</i>(<i class=v>$stok</i>[<i class=s>"telur"</i>]) ? <i class=s>"ya"</i> : <i class=s>"tidak"</i>) . <i class=s>"\n"</i>;
+
+<i class=k>foreach</i> (<i class=v>$stok</i> <i class=k>as</i> <i class=v>$nama</i> =&gt; <i class=v>$jumlah</i>) {
+    <i class=k>echo</i> <i class=s>"$nama: $jumlah\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/php/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=k>class</i> Kucing {
+    <i class=k>public</i> <i class=k>function</i> <i class=f>__construct</i>(
+        <i class=k>public</i> <i class=t>string</i> <i class=v>$nama</i>,
+        <i class=k>public</i> <i class=t>int</i> <i class=v>$umur</i>,
+    ) {}
+
+    <i class=k>public</i> <i class=k>function</i> <i class=f>suara</i>(): <i class=t>void</i> {
+        <i class=k>echo</i> <i class=s>"{$this-&gt;nama}: Meong!\n"</i>;
+    }
+
+    <i class=k>public</i> <i class=k>function</i> <i class=f>ulangTahun</i>(): <i class=t>void</i> {
+        <i class=v>$this</i>-&gt;umur++;
+    }
+}
+
+<i class=v>$k</i> = <i class=k>new</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>);
+<i class=k>echo</i> <i class=s>"{$k-&gt;nama} umur {$k-&gt;umur} tahun\n"</i>;
+<i class=v>$k</i>-&gt;<i class=f>suara</i>();
+<i class=v>$k</i>-&gt;<i class=f>ulangTahun</i>();
+<i class=k>echo</i> <i class=s>"{$k-&gt;nama} umur {$k-&gt;umur} tahun\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=k>function</i> <i class=f>ubah</i>(<i class=t>string</i> <i class=v>$teks</i>): <i class=t>int</i> {
+    <i class=k>if</i> (!<i class=f>ctype_digit</i>(<i class=v>$teks</i>)) {
+        <i class=k>throw</i> <i class=k>new</i> <i class=f>InvalidArgumentException</i>(<i class=s>"\"$teks\" bukan bilangan"</i>);
+    }
+    <i class=k>return</i> (<i class=t>int</i>) <i class=v>$teks</i>;
+}
+
+<i class=k>foreach</i> ([<i class=s>"12"</i>, <i class=s>"12a"</i>] <i class=k>as</i> <i class=v>$teks</i>) {
+    <i class=k>try</i> {
+        <i class=k>echo</i> <i class=s>"Hasil: "</i> . <i class=f>ubah</i>(<i class=v>$teks</i>) * <i class=n>10</i> . <i class=s>"\n"</i>;
+    } <i class=k>catch</i> (InvalidArgumentException <i class=v>$e</i>) {
+        <i class=k>echo</i> <i class=v>$e</i>-&gt;<i class=f>getMessage</i>() . <i class=s>"\n"</i>;
+    }
+}
+<i class=k>echo</i> <i class=s>"Program tetap berjalan\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$angka</i> = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>];
+
+<i class=v>$besar</i> = <i class=f>array_filter</i>(<i class=v>$angka</i>, <i class=k>fn</i>(<i class=v>$x</i>) =&gt; <i class=v>$x</i> &gt; <i class=n>5</i>);
+<i class=v>$duaKali</i> = <i class=f>array_map</i>(<i class=k>fn</i>(<i class=v>$x</i>) =&gt; <i class=v>$x</i> * <i class=n>2</i>, <i class=v>$angka</i>);
+
+<i class=k>echo</i> <i class=s>"Lebih dari 5: "</i> . <i class=f>implode</i>(<i class=s>" "</i>, <i class=v>$besar</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Dikali dua: "</i> . <i class=f>implode</i>(<i class=s>" "</i>, <i class=v>$duaKali</i>) . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Jumlah: "</i> . <i class=f>array_sum</i>(<i class=v>$angka</i>) . <i class=s>"\n"</i>;</code></pre></section><section><h2><a href="/pemrograman/php/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$keranjang</i> = [
+    [<i class=s>"nama"</i> =&gt; <i class=s>"Beras"</i>, <i class=s>"jumlah"</i> =&gt; <i class=n>2</i>, <i class=s>"harga"</i> =&gt; <i class=n>15000</i>],
+    [<i class=s>"nama"</i> =&gt; <i class=s>"Gula"</i>, <i class=s>"jumlah"</i> =&gt; <i class=n>1</i>, <i class=s>"harga"</i> =&gt; <i class=n>17500</i>],
+    [<i class=s>"nama"</i> =&gt; <i class=s>"Telur"</i>, <i class=s>"jumlah"</i> =&gt; <i class=n>10</i>, <i class=s>"harga"</i> =&gt; <i class=n>2500</i>],
+];
+<i class=v>$garis</i> = <i class=f>str_repeat</i>(<i class=s>"-"</i>, <i class=n>30</i>) . <i class=s>"\n"</i>;
+<i class=v>$total</i> = <i class=n>0</i>;
+
+<i class=k>echo</i> <i class=s>"WARUNG BU SARI\n"</i> . <i class=v>$garis</i>;
+<i class=k>foreach</i> (<i class=v>$keranjang</i> <i class=k>as</i> <i class=v>$b</i>) {
+    <i class=v>$subtotal</i> = <i class=v>$b</i>[<i class=s>"jumlah"</i>] * <i class=v>$b</i>[<i class=s>"harga"</i>];
+    <i class=v>$total</i> += <i class=v>$subtotal</i>;
+    <i class=f>printf</i>(<i class=s>"%-10s%2d x %5d%10d\n"</i>, <i class=v>$b</i>[<i class=s>"nama"</i>], <i class=v>$b</i>[<i class=s>"jumlah"</i>], <i class=v>$b</i>[<i class=s>"harga"</i>], <i class=v>$subtotal</i>);
+}
+<i class=k>echo</i> <i class=v>$garis</i>;
+
+<i class=v>$diskon</i> = <i class=v>$total</i> &gt;= <i class=n>50000</i> ? <i class=f>intdiv</i>(<i class=v>$total</i>, <i class=n>10</i>) : <i class=n>0</i>;
+<i class=f>printf</i>(<i class=s>"%-20s%10d\n"</i>, <i class=s>"Total"</i>, <i class=v>$total</i>);
+<i class=f>printf</i>(<i class=s>"%-20s%10d\n"</i>, <i class=s>"Diskon 10%"</i>, <i class=v>$diskon</i>);
+<i class=f>printf</i>(<i class=s>"%-20s%10d\n"</i>, <i class=s>"Bayar"</i>, <i class=v>$total</i> - <i class=v>$diskon</i>);</code></pre></section><section><h2><a href="/pemrograman/php/menyusun-halaman-html/">Menyusun halaman HTML</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$judul</i> = <i class=s>"Menu Hari Ini"</i>;
+<i class=v>$menu</i> = [<i class=s>"Nasi kuning"</i> =&gt; <i class=n>12000</i>, <i class=s>"Soto Banjar"</i> =&gt; <i class=n>18000</i>, <i class=s>"Es kelapa"</i> =&gt; <i class=n>8000</i>];
+<i class=d>?&gt;</i>
+&lt;h1&gt;<i class=d>&lt;?=</i> <i class=v>$judul</i> <i class=d>?&gt;</i>&lt;/h1&gt;
+&lt;ul&gt;
+<i class=d>&lt;?php</i> <i class=k>foreach</i> (<i class=v>$menu</i> <i class=k>as</i> <i class=v>$nama</i> =&gt; <i class=v>$harga</i>): <i class=d>?&gt;</i>
+  &lt;li&gt;<i class=d>&lt;?=</i> <i class=v>$nama</i> <i class=d>?&gt;</i>: Rp<i class=d>&lt;?=</i> <i class=f>number_format</i>(<i class=v>$harga</i>, <i class=n>0</i>, <i class=s>","</i>, <i class=s>"."</i>) <i class=d>?&gt;</i>&lt;/li&gt;
+<i class=d>&lt;?php</i> endforeach; <i class=d>?&gt;</i>
+&lt;/ul&gt;</code></pre></section><section><h2><a href="/pemrograman/php/menerima-data-formulir/">Menerima data formulir</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=c>// Seolah pengunjung membuka index.php?nama=Rina&amp;umur=17</i>
+<i class=v>$_GET</i> = [<i class=s>"nama"</i> =&gt; <i class=s>" Rina "</i>, <i class=s>"umur"</i> =&gt; <i class=s>"17"</i>];
+
+<i class=v>$nama</i> = <i class=f>trim</i>(<i class=v>$_GET</i>[<i class=s>"nama"</i>] ?? <i class=s>""</i>);
+<i class=v>$umur</i> = <i class=f>filter_var</i>(<i class=v>$_GET</i>[<i class=s>"umur"</i>] ?? <i class=s>""</i>, FILTER_VALIDATE_INT);
+
+<i class=k>if</i> (<i class=v>$nama</i> === <i class=s>""</i>) {
+    <i class=k>echo</i> <i class=s>"Nama wajib diisi\n"</i>;
+} <i class=k>elseif</i> (<i class=v>$umur</i> === <i class=k>false</i> || <i class=v>$umur</i> &lt; <i class=n>1</i>) {
+    <i class=k>echo</i> <i class=s>"Umur harus berupa bilangan\n"</i>;
+} <i class=k>else</i> {
+    <i class=k>echo</i> <i class=s>"Terima kasih, $nama ($umur tahun)\n"</i>;
+}</code></pre></section><section><h2><a href="/pemrograman/php/membuat-api-dengan-json/">Membuat API dengan JSON</a></h2><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$siswa</i> = [
+    [<i class=s>"nama"</i> =&gt; <i class=s>"Ani"</i>, <i class=s>"nilai"</i> =&gt; <i class=n>90</i>],
+    [<i class=s>"nama"</i> =&gt; <i class=s>"Budi"</i>, <i class=s>"nilai"</i> =&gt; <i class=n>75</i>],
+];
+<i class=k>echo</i> <i class=f>json_encode</i>([<i class=s>"sukses"</i> =&gt; <i class=k>true</i>, <i class=s>"data"</i> =&gt; <i class=v>$siswa</i>]) . <i class=s>"\n"</i>;
+
+<i class=v>$balasan</i> = <i class=f>json_decode</i>(<i class=s>'{"kota":"Tanjung","suhu":31}'</i>, <i class=k>true</i>);
+<i class=k>echo</i> <i class=s>"Suhu di {$balasan["</i>kota<i class=s>"]} {$balasan["</i>suhu<i class=s>"]} derajat\n"</i>;</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

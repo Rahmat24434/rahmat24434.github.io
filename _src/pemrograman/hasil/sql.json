@@ -1,0 +1,87 @@
+{
+"x-pilih": {
+"ok": true,
+"keluar": "[[[\"nama\",\"harga\"],[[\"Beras 5 kg\",78000],[\"Minyak goreng 1 L\",19500],[\"Gula 1 kg\",18000],[\"Teh celup\",9500],[\"Kopi bubuk\",14000],[\"Air mineral dus\",22000],[\"Sabun mandi\",4500],[\"Deterjen\",21000],[\"Sikat gigi\",7000],[\"Payung\",45000]]]]",
+"h": ""
+},
+"x-saring": {
+"ok": true,
+"keluar": "[[[\"nama\",\"stok\"],[[\"Minyak goreng 1 L\",25],[\"Gula 1 kg\",8]]]]",
+"h": ""
+},
+"x-pola": {
+"ok": true,
+"keluar": "[[[\"nama\"],[[\"Beras 5 kg\"],[\"Gula 1 kg\"]]],[[\"nama\",\"kota\"],[[\"Dina\",\"Haruai\"],[\"Pak Yusuf\",\"Kelua\"]]]]",
+"h": ""
+},
+"x-urut": {
+"ok": true,
+"keluar": "[[[\"nama\",\"harga\"],[[\"Beras 5 kg\",78000],[\"Payung\",45000],[\"Air mineral dus\",22000]]]]",
+"h": ""
+},
+"x-hitung": {
+"ok": true,
+"keluar": "[[[\"nama\",\"nilai_stok\"],[[\"Air mineral dus\",330000],[\"Teh celup\",304000],[\"Kopi bubuk\",0]]]]",
+"h": ""
+},
+"x-ringkas": {
+"ok": true,
+"keluar": "[[[\"banyak\",\"total_stok\",\"termurah\",\"termahal\"],[[10,206,4500,78000]]]]",
+"h": ""
+},
+"x-kelompok": {
+"ok": true,
+"keluar": "[[[\"kategori\",\"banyak\",\"total_stok\"],[[\"Kebersihan\",3,83],[\"Sembako\",3,73],[\"Minuman\",3,47]]]]",
+"h": ""
+},
+"x-gabung": {
+"ok": true,
+"keluar": "[[[\"id_pesanan\",\"tanggal\",\"nama\"],[[1,\"2026-10-05\",\"Bu Siti\"],[2,\"2026-10-12\",\"Pak Amir\"],[3,\"2026-10-20\",\"Bu Siti\"],[4,\"2026-11-02\",\"Warung Berkah\"],[5,\"2026-11-02\",\"Kantin SMA\"]]]]",
+"h": ""
+},
+"x-kiri": {
+"ok": true,
+"keluar": "[[[\"nama\",\"banyak_pesanan\"],[[\"Dina\",0],[\"Warung Berkah\",2],[\"Kantin SMA\",2],[\"Pak Yusuf\",2],[\"Bu Siti\",3],[\"Pak Amir\",3]]]]",
+"h": ""
+},
+"x-banyak": {
+"ok": true,
+"keluar": "[[[\"pelanggan\",\"produk\",\"jumlah\"],[[\"Bu Siti\",\"Beras 5 kg\",1],[\"Bu Siti\",\"Gula 1 kg\",1],[\"Bu Siti\",\"Sabun mandi\",3],[\"Bu Siti\",\"Teh celup\",1],[\"Warung Berkah\",\"Beras 5 kg\",1],[\"Bu Siti\",\"Teh celup\",2],[\"Warung Berkah\",\"Sabun mandi\",3]]]]",
+"h": ""
+},
+"x-kasus": {
+"ok": true,
+"keluar": "[[[\"nama\",\"stok\",\"keterangan\"],[[\"Kopi bubuk\",0,\"Habis\"],[\"Payung\",3,\"Hampir habis\"],[\"Deterjen\",5,\"Hampir habis\"],[\"Gula 1 kg\",8,\"Hampir habis\"],[\"Air mineral dus\",15,\"Aman\"]]]]",
+"h": ""
+},
+"x-dalam": {
+"ok": true,
+"keluar": "[[[\"nama\",\"harga\"],[[\"Beras 5 kg\",78000],[\"Payung\",45000]]]]",
+"h": ""
+},
+"x-dengan": {
+"ok": true,
+"keluar": "[[[\"nama\",\"banyak\"],[[\"Sabun mandi\",12],[\"Teh celup\",9],[\"Beras 5 kg\",7],[\"Deterjen\",4],[\"Gula 1 kg\",4]]]]",
+"h": ""
+},
+"x-jendela": {
+"ok": true,
+"keluar": "[[[\"kategori\",\"nama\",\"harga\",\"peringkat\"],[[\"Kebersihan\",\"Deterjen\",21000,1],[\"Kebersihan\",\"Sikat gigi\",7000,2],[\"Kebersihan\",\"Sabun mandi\",4500,3],[\"Lainnya\",\"Payung\",45000,1],[\"Minuman\",\"Air mineral dus\",22000,1],[\"Minuman\",\"Kopi bubuk\",14000,2],[\"Minuman\",\"Teh celup\",9500,3],[\"Sembako\",\"Beras 5 kg\",78000,1],[\"Sembako\",\"Minyak goreng 1 L\",19500,2],[\"Sembako\",\"Gula 1 kg\",18000,3]]]]",
+"h": ""
+},
+"x-tabel": {
+"ok": true,
+"keluar": "[[[\"id_karyawan\",\"nama\",\"upah\"],[[1,\"Rudi\",120000],[2,\"Lina\",135000],[3,\"Tono\",100000]]]]",
+"h": ""
+},
+"x-ubah": {
+"ok": true,
+"keluar": "[[[\"nama\",\"kategori\",\"stok\"],[[\"Teh celup\",\"Minuman\",32],[\"Kopi bubuk\",\"Minuman\",24],[\"Air mineral dus\",\"Minuman\",15]]]]",
+"h": ""
+},
+"x-laporan": {
+"ok": true,
+"keluar": "[[[\"bulan\",\"pesanan\",\"barang\",\"penjualan\"],[[\"2026-10\",3,11,201000],[\"2026-11\",5,14,477500],[\"2026-12\",4,13,199000]]]]",
+"h": ""
+}
+}

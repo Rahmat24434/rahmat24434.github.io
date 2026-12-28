@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Switch case dalam 40 Bahasa Pemrograman | Kodingku</title>
+<meta name="description" content="Switch case ditulis dalam 40 bahasa pemrograman: Python, JavaScript, Java, C, C++, PHP, Go, dan lainnya. Program yang sama, supaya mudah dibandingkan.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/banding/switch-case/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/banding/switch-case/">
+<meta property="og:title" content="Switch case dalam 40 Bahasa Pemrograman | Kodingku">
+<meta property="og:description" content="Switch case ditulis dalam 40 bahasa pemrograman: Python, JavaScript, Java, C, C++, PHP, Go, dan lainnya. Program yang sama, supaya mudah dibandingkan.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Bandingkan","item":"https://urusanku.id/pemrograman/banding/"},{"@type":"ListItem","position":3,"name":"Memilih dari banyak kemungkinan","item":"https://urusanku.id/pemrograman/banding/switch-case/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/">Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/" aria-current=page>Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/banding/">Bandingkan</a> / Memilih dari banyak kemungkinan</nav>
+<header class="kpl1"><h1>Memilih dari banyak kemungkinan dalam 40 bahasa</h1><p>Semua program di halaman ini menampilkan hasil yang sama. Yang paling pendek 5 baris (R), yang paling panjang 27 baris (Go).</p></header>
+<div class="cth" style="max-width:420px"><b>Hasilnya</b><pre>Hari ke-3: Rabu
+Masuk sekolah</pre></div>
+<div class="grd"><article id="python"><header><a href="/pemrograman/python/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>Py</b></span></a><h2><a href="/pemrograman/python/switch-case/">Python</a></h2><small>14 baris</small></header><pre class="kdd"><code>hari = <i class=n>3</i>
+
+<i class=k>match</i> hari:
+    <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>
+    <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>
+    <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>
+    <i class=k>case</i> _: nama = <i class=s>"hari lain"</i>
+<i class=t>print</i>(<i class=s>f"Hari ke-{hari}: {nama}"</i>)
+
+<i class=k>match</i> hari:
+    <i class=k>case</i> <i class=n>6</i> | <i class=n>7</i>:
+        <i class=t>print</i>(<i class=s>"Libur"</i>)
+    <i class=k>case</i> _:
+        <i class=t>print</i>(<i class=s>"Masuk sekolah"</i>)</code></pre></article><article id="javascript"><header><a href="/pemrograman/javascript/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>JS</b></span></a><h2><a href="/pemrograman/javascript/switch-case/">JavaScript</a></h2><small>19 baris</small></header><pre class="kdd"><code><i class=k>const</i> hari = <i class=n>3</i>;
+<i class=k>let</i> nama;
+
+<i class=k>switch</i> (hari) {
+  <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+  <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+  <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+  <i class=k>default</i>: nama = <i class=s>"hari lain"</i>;
+}
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Hari ke-${hari}: ${nama}`</i>);
+
+<i class=k>switch</i> (hari) {
+  <i class=k>case</i> <i class=n>6</i>:
+  <i class=k>case</i> <i class=n>7</i>:
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Libur"</i>);
+    <i class=k>break</i>;
+  <i class=k>default</i>:
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Masuk sekolah"</i>);
+}</code></pre></article><article id="java"><header><a href="/pemrograman/java/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Java</b></span></a><h2><a href="/pemrograman/java/switch-case/">Java</a></h2><small>18 baris</small></header><pre class="kdd"><code><i class=k>public</i> <i class=k>class</i> Main {
+    <i class=k>public</i> <i class=k>static</i> <i class=k>void</i> <i class=f>main</i>(<i class=t>String</i>[] args) {
+        <i class=t>int</i> hari = <i class=n>3</i>;
+
+        <i class=t>String</i> nama = <i class=k>switch</i> (hari) {
+            <i class=k>case</i> <i class=n>1</i> -&gt; <i class=s>"Senin"</i>;
+            <i class=k>case</i> <i class=n>2</i> -&gt; <i class=s>"Selasa"</i>;
+            <i class=k>case</i> <i class=n>3</i> -&gt; <i class=s>"Rabu"</i>;
+            <i class=k>default</i> -&gt; <i class=s>"hari lain"</i>;
+        };
+        <i class=t>System</i>.out.<i class=f>println</i>(<i class=s>"Hari ke-"</i> + hari + <i class=s>": "</i> + nama);
+
+        <i class=k>switch</i> (hari) {
+            <i class=k>case</i> <i class=n>6</i>, <i class=n>7</i> -&gt; <i class=t>System</i>.out.<i class=f>println</i>(<i class=s>"Libur"</i>);
+            <i class=k>default</i> -&gt; <i class=t>System</i>.out.<i class=f>println</i>(<i class=s>"Masuk sekolah"</i>);
+        }
+    }
+}</code></pre></article><article id="c"><header><a href="/pemrograman/c/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>C</b></span></a><h2><a href="/pemrograman/c/switch-case/">C</a></h2><small>24 baris</small></header><pre class="kdd"><code><i class=d>#include &lt;stdio.h&gt;</i>
+
+<i class=t>int</i> <i class=f>main</i>(<i class=t>void</i>) {
+    <i class=t>int</i> hari = <i class=n>3</i>;
+    <i class=k>const</i> <i class=t>char</i> *nama;
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+        <i class=k>default</i>: nama = <i class=s>"hari lain"</i>;
+    }
+    <i class=f>printf</i>(<i class=s>"Hari ke-%d: %s\n"</i>, hari, nama);
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>6</i>:
+        <i class=k>case</i> <i class=n>7</i>:
+            <i class=f>printf</i>(<i class=s>"Libur\n"</i>);
+            <i class=k>break</i>;
+        <i class=k>default</i>:
+            <i class=f>printf</i>(<i class=s>"Masuk sekolah\n"</i>);
+    }
+    <i class=k>return</i> <i class=n>0</i>;
+}</code></pre></article><article id="cpp"><header><a href="/pemrograman/cpp/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>C++</b></span></a><h2><a href="/pemrograman/cpp/switch-case/">C++</a></h2><small>25 baris</small></header><pre class="kdd"><code><i class=d>#include &lt;iostream&gt;</i>
+<i class=d>#include &lt;string&gt;</i>
+<i class=k>using</i> <i class=k>namespace</i> <i class=t>std</i>;
+
+<i class=t>int</i> <i class=f>main</i>() {
+    <i class=t>int</i> hari = <i class=n>3</i>;
+    <i class=t>string</i> nama;
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+        <i class=k>default</i>: nama = <i class=s>"hari lain"</i>;
+    }
+    <i class=t>cout</i> &lt;&lt; <i class=s>"Hari ke-"</i> &lt;&lt; hari &lt;&lt; <i class=s>": "</i> &lt;&lt; nama &lt;&lt; <i class=s>"\n"</i>;
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>6</i>:
+        <i class=k>case</i> <i class=n>7</i>:
+            <i class=t>cout</i> &lt;&lt; <i class=s>"Libur\n"</i>;
+            <i class=k>break</i>;
+        <i class=k>default</i>:
+            <i class=t>cout</i> &lt;&lt; <i class=s>"Masuk sekolah\n"</i>;
+    }
+}</code></pre></article><article id="csharp"><header><a href="/pemrograman/csharp/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>C#</b></span></a><h2><a href="/pemrograman/csharp/switch-case/">C#</a></h2><small>23 baris</small></header><pre class="kdd"><code><i class=k>using</i> System;
+
+<i class=t>int</i> hari = <i class=n>3</i>;
+
+<i class=t>string</i> nama = hari <i class=k>switch</i>
+{
+    <i class=n>1</i> =&gt; <i class=s>"Senin"</i>,
+    <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>,
+    <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>,
+    _ =&gt; <i class=s>"hari lain"</i>,
+};
+<i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Hari ke-{hari}: {nama}"</i>);
+
+<i class=k>switch</i> (hari)
+{
+    <i class=k>case</i> <i class=n>6</i>:
+    <i class=k>case</i> <i class=n>7</i>:
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Libur"</i>);
+        <i class=k>break</i>;
+    <i class=k>default</i>:
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Masuk sekolah"</i>);
+        <i class=k>break</i>;
+}</code></pre></article><article id="php"><header><a href="/pemrograman/php/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>PHP</b></span></a><h2><a href="/pemrograman/php/switch-case/">PHP</a></h2><small>16 baris</small></header><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$hari</i> = <i class=n>3</i>;
+
+<i class=v>$nama</i> = <i class=k>match</i> (<i class=v>$hari</i>) {
+    <i class=n>1</i> =&gt; <i class=s>"Senin"</i>,
+    <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>,
+    <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>,
+    <i class=k>default</i> =&gt; <i class=s>"hari lain"</i>,
+};
+<i class=k>echo</i> <i class=s>"Hari ke-$hari: $nama\n"</i>;
+
+<i class=k>echo</i> <i class=k>match</i> (<i class=v>$hari</i>) {
+    <i class=n>6</i>, <i class=n>7</i> =&gt; <i class=s>"Libur"</i>,
+    <i class=k>default</i> =&gt; <i class=s>"Masuk sekolah"</i>,
+};
+<i class=k>echo</i> <i class=s>"\n"</i>;</code></pre></article><article id="kotlin"><header><a href="/pemrograman/kotlin/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Kt</b></span></a><h2><a href="/pemrograman/kotlin/switch-case/">Kotlin</a></h2><small>16 baris</small></header><pre class="kdd"><code><i class=k>fun</i> <i class=f>main</i>() {
+    <i class=k>val</i> hari = <i class=n>3</i>
+
+    <i class=k>val</i> nama = <i class=k>when</i> (hari) {
+        <i class=n>1</i> -&gt; <i class=s>"Senin"</i>
+        <i class=n>2</i> -&gt; <i class=s>"Selasa"</i>
+        <i class=n>3</i> -&gt; <i class=s>"Rabu"</i>
+        <i class=k>else</i> -&gt; <i class=s>"hari lain"</i>
+    }
+    <i class=f>println</i>(<i class=s>"Hari ke-$hari: $nama"</i>)
+
+    <i class=k>when</i> (hari) {
+        <i class=k>in</i> <i class=n>1</i>..<i class=n>5</i> -&gt; <i class=f>println</i>(<i class=s>"Masuk sekolah"</i>)
+        <i class=n>6</i>, <i class=n>7</i> -&gt; <i class=f>println</i>(<i class=s>"Libur"</i>)
+    }
+}</code></pre></article><article id="go"><header><a href="/pemrograman/go/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Go</b></span></a><h2><a href="/pemrograman/go/switch-case/">Go</a></h2><small>27 baris</small></header><pre class="kdd"><code><i class=k>package</i> main
+
+<i class=k>import</i> <i class=s>"fmt"</i>
+
+<i class=k>func</i> <i class=f>main</i>() {
+	hari := <i class=n>3</i>
+	<i class=k>var</i> nama <i class=t>string</i>
+
+	<i class=k>switch</i> hari {
+	<i class=k>case</i> <i class=n>1</i>:
+		nama = <i class=s>"Senin"</i>
+	<i class=k>case</i> <i class=n>2</i>:
+		nama = <i class=s>"Selasa"</i>
+	<i class=k>case</i> <i class=n>3</i>:
+		nama = <i class=s>"Rabu"</i>
+	<i class=k>default</i>:
+		nama = <i class=s>"hari lain"</i>
+	}
+	<i class=t>fmt</i>.<i class=f>Printf</i>(<i class=s>"Hari ke-%d: %s\n"</i>, hari, nama)
+
+	<i class=k>switch</i> hari {
+	<i class=k>case</i> <i class=n>6</i>, <i class=n>7</i>:
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Libur"</i>)
+	<i class=k>default</i>:
+		<i class=t>fmt</i>.<i class=f>Println</i>(<i class=s>"Masuk sekolah"</i>)
+	}
+}</code></pre></article><article id="typescript"><header><a href="/pemrograman/typescript/" class="tt r-web" tabindex=-1 aria-hidden=true><span><b>TS</b></span></a><h2><a href="/pemrograman/typescript/switch-case/">TypeScript</a></h2><small>19 baris</small></header><pre class="kdd"><code><i class=k>const</i> hari: <i class=t>number</i> = <i class=n>3</i>;
+<i class=k>let</i> nama: <i class=t>string</i>;
+
+<i class=k>switch</i> (hari) {
+  <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+  <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+  <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+  <i class=k>default</i>: nama = <i class=s>"hari lain"</i>;
+}
+<i class=t>console</i>.<i class=f>log</i>(<i class=s>`Hari ke-${hari}: ${nama}`</i>);
+
+<i class=k>switch</i> (hari) {
+  <i class=k>case</i> <i class=n>6</i>:
+  <i class=k>case</i> <i class=n>7</i>:
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Libur"</i>);
+    <i class=k>break</i>;
+  <i class=k>default</i>:
+    <i class=t>console</i>.<i class=f>log</i>(<i class=s>"Masuk sekolah"</i>);
+}</code></pre></article><article id="rust"><header><a href="/pemrograman/rust/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Rs</b></span></a><h2><a href="/pemrograman/rust/switch-case/">Rust</a></h2><small>16 baris</small></header><pre class="kdd"><code><i class=k>fn</i> <i class=f>main</i>() {
+    <i class=k>let</i> hari = <i class=n>3</i>;
+
+    <i class=k>let</i> nama = <i class=k>match</i> hari {
+        <i class=n>1</i> =&gt; <i class=s>"Senin"</i>,
+        <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>,
+        <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>,
+        _ =&gt; <i class=s>"hari lain"</i>,
+    };
+    <i class=f>println!</i>(<i class=s>"Hari ke-{hari}: {nama}"</i>);
+
+    <i class=k>match</i> hari {
+        <i class=n>6</i> | <i class=n>7</i> =&gt; <i class=f>println!</i>(<i class=s>"Libur"</i>),
+        _ =&gt; <i class=f>println!</i>(<i class=s>"Masuk sekolah"</i>),
+    }
+}</code></pre></article><article id="swift"><header><a href="/pemrograman/swift/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Swift</b></span></a><h2><a href="/pemrograman/swift/switch-case/">Swift</a></h2><small>17 baris</small></header><pre class="kdd"><code><i class=k>let</i> hari = <i class=n>3</i>
+<i class=k>let</i> nama: <i class=t>String</i>
+
+<i class=k>switch</i> hari {
+<i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>
+<i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>
+<i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>
+<i class=k>default</i>: nama = <i class=s>"hari lain"</i>
+}
+<i class=f>print</i>(<i class=s>"Hari ke-\(hari): \(nama)"</i>)
+
+<i class=k>switch</i> hari {
+<i class=k>case</i> <i class=n>6</i>, <i class=n>7</i>:
+    <i class=f>print</i>(<i class=s>"Libur"</i>)
+<i class=k>default</i>:
+    <i class=f>print</i>(<i class=s>"Masuk sekolah"</i>)
+}</code></pre></article><article id="dart"><header><a href="/pemrograman/dart/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Dart</b></span></a><h2><a href="/pemrograman/dart/switch-case/">Dart</a></h2><small>18 baris</small></header><pre class="kdd"><code><i class=k>void</i> <i class=f>main</i>() {
+  <i class=k>var</i> hari = <i class=n>3</i>;
+
+  <i class=k>var</i> nama = <i class=k>switch</i> (hari) {
+    <i class=n>1</i> =&gt; <i class=s>'Senin'</i>,
+    <i class=n>2</i> =&gt; <i class=s>'Selasa'</i>,
+    <i class=n>3</i> =&gt; <i class=s>'Rabu'</i>,
+    _ =&gt; <i class=s>'hari lain'</i>,
+  };
+  <i class=f>print</i>(<i class=s>'Hari ke-$hari: $nama'</i>);
+
+  <i class=k>switch</i> (hari) {
+    <i class=k>case</i> <i class=n>6</i> || <i class=n>7</i>:
+      <i class=f>print</i>(<i class=s>'Libur'</i>);
+    <i class=k>default</i>:
+      <i class=f>print</i>(<i class=s>'Masuk sekolah'</i>);
+  }
+}</code></pre></article><article id="ruby"><header><a href="/pemrograman/ruby/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Rb</b></span></a><h2><a href="/pemrograman/ruby/switch-case/">Ruby</a></h2><small>16 baris</small></header><pre class="kdd"><code>hari = <i class=n>3</i>
+
+nama = <i class=k>case</i> hari
+       <i class=k>when</i> <i class=n>1</i> <i class=k>then</i> <i class=s>"Senin"</i>
+       <i class=k>when</i> <i class=n>2</i> <i class=k>then</i> <i class=s>"Selasa"</i>
+       <i class=k>when</i> <i class=n>3</i> <i class=k>then</i> <i class=s>"Rabu"</i>
+       <i class=k>else</i> <i class=s>"hari lain"</i>
+       <i class=k>end</i>
+<i class=t>puts</i> <i class=s>"Hari ke-#{hari}: #{nama}"</i>
+
+<i class=k>case</i> hari
+<i class=k>when</i> <i class=n>6</i>, <i class=n>7</i>
+  <i class=t>puts</i> <i class=s>"Libur"</i>
+<i class=k>else</i>
+  <i class=t>puts</i> <i class=s>"Masuk sekolah"</i>
+<i class=k>end</i></code></pre></article><article id="r"><header><a href="/pemrograman/r/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>R</b></span></a><h2><a href="/pemrograman/r/switch-case/">R</a></h2><small>5 baris</small></header><pre class="kdd"><code>hari &lt;- <i class=n>3</i>
+nama &lt;- <i class=f>switch</i>(<i class=f>as.character</i>(hari), <i class=s>"1"</i> = <i class=s>"Senin"</i>, <i class=s>"2"</i> = <i class=s>"Selasa"</i>, <i class=s>"3"</i> = <i class=s>"Rabu"</i>, <i class=s>"hari lain"</i>)
+<i class=t>cat</i>(<i class=s>"Hari ke-"</i>, hari, <i class=s>": "</i>, nama, <i class=s>"\n"</i>, sep = <i class=s>""</i>)
+
+<i class=t>cat</i>(<i class=f>switch</i>(<i class=f>as.character</i>(hari), <i class=s>"6"</i> = , <i class=s>"7"</i> = <i class=s>"Libur"</i>, <i class=s>"Masuk sekolah"</i>), <i class=s>"\n"</i>)</code></pre></article><article id="pascal"><header><a href="/pemrograman/pascal/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Pas</b></span></a><h2><a href="/pemrograman/pascal/switch-case/">Pascal</a></h2><small>22 baris</small></header><pre class="kdd"><code><i class=k>program</i> NamaHari;
+<i class=k>var</i>
+  hari: <i class=t>integer</i>;
+  nama: <i class=t>string</i>;
+<i class=k>begin</i>
+  hari := <i class=n>3</i>;
+
+  <i class=k>case</i> hari <i class=k>of</i>
+    <i class=n>1</i>: nama := <i class=s>'Senin'</i>;
+    <i class=n>2</i>: nama := <i class=s>'Selasa'</i>;
+    <i class=n>3</i>: nama := <i class=s>'Rabu'</i>;
+  <i class=k>else</i>
+    nama := <i class=s>'hari lain'</i>;
+  <i class=k>end</i>;
+  <i class=t>writeln</i>(<i class=s>'Hari ke-'</i>, hari, <i class=s>': '</i>, nama);
+
+  <i class=k>case</i> hari <i class=k>of</i>
+    <i class=n>6</i>, <i class=n>7</i>: <i class=t>writeln</i>(<i class=s>'Libur'</i>);
+  <i class=k>else</i>
+    <i class=t>writeln</i>(<i class=s>'Masuk sekolah'</i>);
+  <i class=k>end</i>;
+<i class=k>end</i>.</code></pre></article><article id="lua"><header><a href="/pemrograman/lua/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Lua</b></span></a><h2><a href="/pemrograman/lua/switch-case/">Lua</a></h2><small>10 baris</small></header><pre class="kdd"><code><i class=k>local</i> hari = <i class=n>3</i>
+<i class=k>local</i> nama = { <i class=s>"Senin"</i>, <i class=s>"Selasa"</i>, <i class=s>"Rabu"</i> }
+<i class=t>print</i>(<i class=s>"Hari ke-"</i> .. hari .. <i class=s>": "</i> .. (nama[hari] <i class=k>or</i> <i class=s>"hari lain"</i>))
+
+<i class=k>local</i> libur = { [<i class=n>6</i>] = <i class=k>true</i>, [<i class=n>7</i>] = <i class=k>true</i> }
+<i class=k>if</i> libur[hari] <i class=k>then</i>
+  <i class=t>print</i>(<i class=s>"Libur"</i>)
+<i class=k>else</i>
+  <i class=t>print</i>(<i class=s>"Masuk sekolah"</i>)
+<i class=k>end</i></code></pre></article><article id="bash"><header><a href="/pemrograman/bash/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Sh</b></span></a><h2><a href="/pemrograman/bash/switch-case/">Bash</a></h2><small>14 baris</small></header><pre class="kdd"><code>hari=<i class=n>3</i>
+
+<i class=k>case</i> <i class=v>$h</i>ari <i class=k>in</i>
+  <i class=n>1</i>) nama=<i class=s>"Senin"</i> ;;
+  <i class=n>2</i>) nama=<i class=s>"Selasa"</i> ;;
+  <i class=n>3</i>) nama=<i class=s>"Rabu"</i> ;;
+  *) nama=<i class=s>"hari lain"</i> ;;
+<i class=k>esac</i>
+<i class=t>echo</i> <i class=s>"Hari ke-$hari: $nama"</i>
+
+<i class=k>case</i> <i class=v>$h</i>ari <i class=k>in</i>
+  <i class=n>6</i> | <i class=n>7</i>) <i class=t>echo</i> <i class=s>"Libur"</i> ;;
+  *) <i class=t>echo</i> <i class=s>"Masuk sekolah"</i> ;;
+<i class=k>esac</i></code></pre></article><article id="vb"><header><a href="/pemrograman/vb/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>VB</b></span></a><h2><a href="/pemrograman/vb/switch-case/">Visual Basic</a></h2><small>23 baris</small></header><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> hari <i class=k>As</i> <i class=t>Integer</i> = <i class=n>3</i>
+        <i class=k>Dim</i> nama <i class=k>As</i> <i class=t>String</i>
+
+        <i class=k>Select</i> <i class=k>Case</i> hari
+            <i class=k>Case</i> <i class=n>1</i> : nama = <i class=s>"Senin"</i>
+            <i class=k>Case</i> <i class=n>2</i> : nama = <i class=s>"Selasa"</i>
+            <i class=k>Case</i> <i class=n>3</i> : nama = <i class=s>"Rabu"</i>
+            <i class=k>Case</i> <i class=k>Else</i> : nama = <i class=s>"hari lain"</i>
+        <i class=k>End</i> <i class=k>Select</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Hari ke-{hari}: {nama}"</i>)
+
+        <i class=k>Select</i> <i class=k>Case</i> hari
+            <i class=k>Case</i> <i class=n>6</i>, <i class=n>7</i>
+                <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Libur"</i>)
+            <i class=k>Case</i> <i class=k>Else</i>
+                <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Masuk sekolah"</i>)
+        <i class=k>End</i> <i class=k>Select</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></article><article id="basic"><header><a href="/pemrograman/basic/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Bas</b></span></a><h2><a href="/pemrograman/basic/switch-case/">BASIC</a></h2><small>16 baris</small></header><pre class="kdd"><code>hari = <i class=n>3</i>
+
+<i class=k>SELECT</i> <i class=k>CASE</i> hari
+    <i class=k>CASE</i> <i class=n>1</i>: <i class=v>nama$</i> = <i class=s>"Senin"</i>
+    <i class=k>CASE</i> <i class=n>2</i>: <i class=v>nama$</i> = <i class=s>"Selasa"</i>
+    <i class=k>CASE</i> <i class=n>3</i>: <i class=v>nama$</i> = <i class=s>"Rabu"</i>
+    <i class=k>CASE</i> <i class=k>ELSE</i>: <i class=v>nama$</i> = <i class=s>"hari lain"</i>
+<i class=k>END</i> <i class=k>SELECT</i>
+<i class=k>PRINT</i> <i class=s>"Hari ke-"</i>; <i class=t>LTRIM$</i>(<i class=t>STR$</i>(hari)); <i class=s>": "</i>; <i class=v>nama$</i>
+
+<i class=k>SELECT</i> <i class=k>CASE</i> hari
+    <i class=k>CASE</i> <i class=n>6</i>, <i class=n>7</i>
+        <i class=k>PRINT</i> <i class=s>"Libur"</i>
+    <i class=k>CASE</i> <i class=k>ELSE</i>
+        <i class=k>PRINT</i> <i class=s>"Masuk sekolah"</i>
+<i class=k>END</i> <i class=k>SELECT</i></code></pre></article><article id="haskell"><header><a href="/pemrograman/haskell/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Hs</b></span></a><h2><a href="/pemrograman/haskell/switch-case/">Haskell</a></h2><small>14 baris</small></header><pre class="kdd"><code><i class=f>namaHari</i> :: <i class=t>Int</i> -&gt; <i class=t>String</i>
+<i class=f>namaHari</i> <i class=n>1</i> = <i class=s>"Senin"</i>
+<i class=f>namaHari</i> <i class=n>2</i> = <i class=s>"Selasa"</i>
+<i class=f>namaHari</i> <i class=n>3</i> = <i class=s>"Rabu"</i>
+<i class=f>namaHari</i> _ = <i class=s>"hari lain"</i>
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> hari = <i class=n>3</i>
+  putStrLn (<i class=s>"Hari ke-"</i> ++ show hari ++ <i class=s>": "</i> ++ namaHari hari)
+  putStrLn (<i class=k>case</i> hari <i class=k>of</i>
+    <i class=n>6</i> -&gt; <i class=s>"Libur"</i>
+    <i class=n>7</i> -&gt; <i class=s>"Libur"</i>
+    _ -&gt; <i class=s>"Masuk sekolah"</i>)</code></pre></article><article id="scala"><header><a href="/pemrograman/scala/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Sc</b></span></a><h2><a href="/pemrograman/scala/switch-case/">Scala</a></h2><small>12 baris</small></header><pre class="kdd"><code><i class=d>@main</i> <i class=k>def</i> <i class=f>utama</i>(): <i class=t>Unit</i> =
+  <i class=k>val</i> hari = <i class=n>3</i>
+  <i class=k>val</i> nama = hari <i class=k>match</i>
+    <i class=k>case</i> <i class=n>1</i> =&gt; <i class=s>"Senin"</i>
+    <i class=k>case</i> <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>
+    <i class=k>case</i> <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>
+    <i class=k>case</i> _ =&gt; <i class=s>"hari lain"</i>
+  <i class=t>println</i>(<i class=s>s"Hari ke-$hari: $nama"</i>)
+
+  hari <i class=k>match</i>
+    <i class=k>case</i> <i class=n>6</i> | <i class=n>7</i> =&gt; <i class=t>println</i>(<i class=s>"Libur"</i>)
+    <i class=k>case</i> _     =&gt; <i class=t>println</i>(<i class=s>"Masuk sekolah"</i>)</code></pre></article><article id="julia"><header><a href="/pemrograman/julia/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>Jl</b></span></a><h2><a href="/pemrograman/julia/switch-case/">Julia</a></h2><small>9 baris</small></header><pre class="kdd"><code>hari = <i class=n>3</i>
+nama = <i class=f>get</i>(<i class=t>Dict</i>(<i class=n>1</i> =&gt; <i class=s>"Senin"</i>, <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>, <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>), hari, <i class=s>"hari lain"</i>)
+<i class=t>println</i>(<i class=s>"Hari ke-$hari: $nama"</i>)
+
+<i class=k>if</i> hari <i class=k>in</i> (<i class=n>6</i>, <i class=n>7</i>)
+    <i class=t>println</i>(<i class=s>"Libur"</i>)
+<i class=k>else</i>
+    <i class=t>println</i>(<i class=s>"Masuk sekolah"</i>)
+<i class=k>end</i></code></pre></article><article id="perl"><header><a href="/pemrograman/perl/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Perl</b></span></a><h2><a href="/pemrograman/perl/switch-case/">Perl</a></h2><small>9 baris</small></header><pre class="kdd"><code><i class=k>use</i> <i class=t>strict</i>;
+<i class=k>use</i> <i class=t>warnings</i>;
+
+<i class=k>my</i> <i class=v>$hari</i> = <i class=n>3</i>;
+<i class=k>my</i> <i class=v>%nama</i> = (<i class=n>1</i> =&gt; <i class=s>"Senin"</i>, <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>, <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>);
+<i class=t>print</i> <i class=s>"Hari ke-$hari: "</i>, <i class=v>$nama</i>{<i class=v>$hari</i>} // <i class=s>"hari lain"</i>, <i class=s>"\n"</i>;
+
+<i class=k>my</i> <i class=v>%libur</i> = <i class=t>map</i> { <i class=v>$_</i> =&gt; <i class=n>1</i> } (<i class=n>6</i>, <i class=n>7</i>);
+<i class=t>print</i> <i class=v>$libur</i>{<i class=v>$hari</i>} ? <i class=s>"Libur\n"</i> : <i class=s>"Masuk sekolah\n"</i>;</code></pre></article><article id="fortran"><header><a href="/pemrograman/fortran/" class="tt r-dat" tabindex=-1 aria-hidden=true><span><b>For</b></span></a><h2><a href="/pemrograman/fortran/switch-case/">Fortran</a></h2><small>24 baris</small></header><pre class="kdd"><code><i class=k>program</i> nama_hari
+  <i class=k>implicit</i> <i class=k>none</i>
+  <i class=k>integer</i> :: hari = <i class=n>3</i>
+  <i class=k>character</i>(<i class=t>len</i>=<i class=n>10</i>) :: nama
+
+  <i class=k>select</i> <i class=k>case</i> (hari)
+  <i class=k>case</i> (<i class=n>1</i>)
+    nama = <i class=s>"Senin"</i>
+  <i class=k>case</i> (<i class=n>2</i>)
+    nama = <i class=s>"Selasa"</i>
+  <i class=k>case</i> (<i class=n>3</i>)
+    nama = <i class=s>"Rabu"</i>
+  <i class=k>case</i> <i class=k>default</i>
+    nama = <i class=s>"hari lain"</i>
+  <i class=k>end</i> <i class=k>select</i>
+  <i class=k>print</i> <i class=s>'(a, i0, a, a)'</i>, <i class=s>"Hari ke-"</i>, hari, <i class=s>": "</i>, <i class=t>trim</i>(nama)
+
+  <i class=k>select</i> <i class=k>case</i> (hari)
+  <i class=k>case</i> (<i class=n>6</i>, <i class=n>7</i>)
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Libur"</i>
+  <i class=k>case</i> <i class=k>default</i>
+    <i class=k>print</i> <i class=s>'(a)'</i>, <i class=s>"Masuk sekolah"</i>
+  <i class=k>end</i> <i class=k>select</i>
+<i class=k>end</i> <i class=k>program</i> nama_hari</code></pre></article><article id="cobol"><header><a href="/pemrograman/cobol/" class="tt r-kla" tabindex=-1 aria-hidden=true><span><b>Cob</b></span></a><h2><a href="/pemrograman/cobol/switch-case/">COBOL</a></h2><small>23 baris</small></header><pre class="kdd"><code><i class=k>IDENTIFICATION</i> <i class=k>DIVISION</i>.
+<i class=k>PROGRAM-ID</i>. NAMA-HARI.
+<i class=k>DATA</i> <i class=k>DIVISION</i>.
+<i class=k>WORKING-STORAGE</i> <i class=k>SECTION</i>.
+<i class=n>01</i> HARI  <i class=k>PIC</i> <i class=n>9</i> <i class=k>VALUE</i> <i class=n>3</i>.
+<i class=n>01</i> NAMA  <i class=k>PIC</i> <i class=t>X(10).</i>
+<i class=k>PROCEDURE</i> <i class=k>DIVISION</i>.
+    <i class=k>EVALUATE</i> HARI
+        <i class=k>WHEN</i> <i class=n>1</i> <i class=k>MOVE</i> <i class=s>"Senin"</i> <i class=k>TO</i> NAMA
+        <i class=k>WHEN</i> <i class=n>2</i> <i class=k>MOVE</i> <i class=s>"Selasa"</i> <i class=k>TO</i> NAMA
+        <i class=k>WHEN</i> <i class=n>3</i> <i class=k>MOVE</i> <i class=s>"Rabu"</i> <i class=k>TO</i> NAMA
+        <i class=k>WHEN</i> <i class=k>OTHER</i> <i class=k>MOVE</i> <i class=s>"hari lain"</i> <i class=k>TO</i> NAMA
+    <i class=k>END-EVALUATE</i>
+    <i class=k>DISPLAY</i> <i class=s>"Hari ke-"</i> HARI <i class=s>": "</i> NAMA
+
+    <i class=k>EVALUATE</i> HARI
+        <i class=k>WHEN</i> <i class=n>6</i>
+        <i class=k>WHEN</i> <i class=n>7</i>
+            <i class=k>DISPLAY</i> <i class=s>"Libur"</i>
+        <i class=k>WHEN</i> <i class=k>OTHER</i>
+            <i class=k>DISPLAY</i> <i class=s>"Masuk sekolah"</i>
+    <i class=k>END-EVALUATE</i>
+    <i class=k>STOP</i> <i class=k>RUN</i>.</code></pre></article><article id="prolog"><header><a href="/pemrograman/prolog/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Pl</b></span></a><h2><a href="/pemrograman/prolog/switch-case/">Prolog</a></h2><small>15 baris</small></header><pre class="kdd"><code><i class=k>:-</i> <i class=t>initialization</i>(main).
+
+<i class=f>nama_hari</i>(<i class=n>1</i>, <i class=s>"Senin"</i>) <i class=k>:-</i> <i class=k>!</i>.
+<i class=f>nama_hari</i>(<i class=n>2</i>, <i class=s>"Selasa"</i>) <i class=k>:-</i> <i class=k>!</i>.
+<i class=f>nama_hari</i>(<i class=n>3</i>, <i class=s>"Rabu"</i>) <i class=k>:-</i> <i class=k>!</i>.
+<i class=f>nama_hari</i>(<i class=v>_</i>, <i class=s>"hari lain"</i>).
+
+main <i class=k>:-</i>
+    <i class=v>Hari</i> = <i class=n>3</i>,
+    <i class=f>nama_hari</i>(<i class=v>Hari</i>, <i class=v>Nama</i>),
+    <i class=t>format</i>(<i class=s>"Hari ke-~w: ~w~n"</i>, [<i class=v>Hari</i>, <i class=v>Nama</i>]),
+    (   <i class=t>member</i>(<i class=v>Hari</i>, [<i class=n>6</i>, <i class=n>7</i>])
+    <i class=k>-&gt;</i>  <i class=t>format</i>(<i class=s>"Libur~n"</i>)
+    ;   <i class=t>format</i>(<i class=s>"Masuk sekolah~n"</i>)
+    ).</code></pre></article><article id="fsharp"><header><a href="/pemrograman/fsharp/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>F#</b></span></a><h2><a href="/pemrograman/fsharp/switch-case/">F#</a></h2><small>13 baris</small></header><pre class="kdd"><code><i class=k>let</i> hari = <i class=n>3</i>
+
+<i class=k>let</i> nama =
+    <i class=k>match</i> hari <i class=k>with</i>
+    | <i class=n>1</i> -&gt; <i class=s>"Senin"</i>
+    | <i class=n>2</i> -&gt; <i class=s>"Selasa"</i>
+    | <i class=n>3</i> -&gt; <i class=s>"Rabu"</i>
+    | _ -&gt; <i class=s>"hari lain"</i>
+<i class=t>printfn</i> <i class=s>$"Hari ke-{hari}: {nama}"</i>
+
+<i class=k>match</i> hari <i class=k>with</i>
+| <i class=n>6</i> | <i class=n>7</i> -&gt; <i class=t>printfn</i> <i class=s>"Libur"</i>
+| _ -&gt; <i class=t>printfn</i> <i class=s>"Masuk sekolah"</i></code></pre></article><article id="lisp"><header><a href="/pemrograman/lisp/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Lisp</b></span></a><h2><a href="/pemrograman/lisp/switch-case/">Common Lisp</a></h2><small>11 baris</small></header><pre class="kdd"><code>(<i class=k>let</i> ((<i class=f>hari</i> <i class=n>3</i>))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"Hari ke-~a: ~a~%"</i> hari
+          (<i class=k>case</i> hari
+            (<i class=n>1</i> <i class=s>"Senin"</i>)
+            (<i class=n>2</i> <i class=s>"Selasa"</i>)
+            (<i class=n>3</i> <i class=s>"Rabu"</i>)
+            (<i class=f>otherwise</i> <i class=s>"hari lain"</i>)))
+  (<i class=f>format</i> <i class=t>t</i> <i class=s>"~a~%"</i>
+          (<i class=k>case</i> hari
+            ((<i class=n>6</i> <i class=n>7</i>) <i class=s>"Libur"</i>)
+            (<i class=f>otherwise</i> <i class=s>"Masuk sekolah"</i>))))</code></pre></article><article id="clojure"><header><a href="/pemrograman/clojure/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Clj</b></span></a><h2><a href="/pemrograman/clojure/switch-case/">Clojure</a></h2><small>13 baris</small></header><pre class="kdd"><code>(<i class=k>ns</i> contoh (<i class=k>:gen-class</i>))
+
+(<i class=k>defn</i> -main [&amp; _]
+  (<i class=k>let</i> [hari <i class=n>3</i>
+        nama (<i class=k>case</i> hari
+               <i class=n>1</i> <i class=s>"Senin"</i>
+               <i class=n>2</i> <i class=s>"Selasa"</i>
+               <i class=n>3</i> <i class=s>"Rabu"</i>
+               <i class=s>"hari lain"</i>)]
+    (<i class=f>println</i> (<i class=f>str</i> <i class=s>"Hari ke-"</i> hari <i class=s>": "</i> nama))
+    (<i class=f>println</i> (<i class=k>case</i> hari
+               (<i class=n>6</i> <i class=n>7</i>) <i class=s>"Libur"</i>
+               <i class=s>"Masuk sekolah"</i>))))</code></pre></article><article id="scheme"><header><a href="/pemrograman/scheme/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>Scm</b></span></a><h2><a href="/pemrograman/scheme/switch-case/">Scheme</a></h2><small>17 baris</small></header><pre class="kdd"><code>(<i class=k>define</i> hari <i class=n>3</i>)
+
+(<i class=k>define</i> nama
+  (<i class=k>case</i> hari
+    ((<i class=n>1</i>) <i class=s>"Senin"</i>)
+    ((<i class=n>2</i>) <i class=s>"Selasa"</i>)
+    ((<i class=n>3</i>) <i class=s>"Rabu"</i>)
+    (<i class=k>else</i> <i class=s>"hari lain"</i>)))
+
+(<i class=f>for-each</i> display (<i class=f>list</i> <i class=s>"Hari ke-"</i> hari <i class=s>": "</i> nama))
+(<i class=f>newline</i>)
+
+(<i class=f>display</i>
+  (<i class=k>case</i> hari
+    ((<i class=n>6</i> <i class=n>7</i>) <i class=s>"Libur"</i>)
+    (<i class=k>else</i> <i class=s>"Masuk sekolah"</i>)))
+(<i class=f>newline</i>)</code></pre></article><article id="ocaml"><header><a href="/pemrograman/ocaml/" class="tt r-fun" tabindex=-1 aria-hidden=true><span><b>ML</b></span></a><h2><a href="/pemrograman/ocaml/switch-case/">OCaml</a></h2><small>11 baris</small></header><pre class="kdd"><code><i class=k>let</i> () =
+  <i class=k>let</i> hari = <i class=n>3</i> <i class=k>in</i>
+  <i class=k>let</i> nama =
+    <i class=k>match</i> hari <i class=k>with</i>
+    | <i class=n>1</i> -&gt; <i class=s>"Senin"</i>
+    | <i class=n>2</i> -&gt; <i class=s>"Selasa"</i>
+    | <i class=n>3</i> -&gt; <i class=s>"Rabu"</i>
+    | _ -&gt; <i class=s>"hari lain"</i>
+  <i class=k>in</i>
+  <i class=t>Printf</i>.printf <i class=s>"Hari ke-%d: %s\n"</i> hari nama;
+  print_endline (<i class=k>match</i> hari <i class=k>with</i> <i class=n>6</i> | <i class=n>7</i> -&gt; <i class=s>"Libur"</i> | _ -&gt; <i class=s>"Masuk sekolah"</i>)</code></pre></article><article id="ada"><header><a href="/pemrograman/ada/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Ada</b></span></a><h2><a href="/pemrograman/ada/switch-case/">Ada</a></h2><small>18 baris</small></header><pre class="kdd"><code><i class=k>with</i> Ada.Text_IO; <i class=k>use</i> Ada.Text_IO;
+
+<i class=k>procedure</i> Example <i class=k>is</i>
+   Hari : <i class=k>constant</i> <i class=t>Integer</i> := <i class=n>3</i>;
+<i class=k>begin</i>
+   <i class=f>Put</i> (<i class=s>"Hari ke-3: "</i>);
+   <i class=k>case</i> Hari <i class=k>is</i>
+      <i class=k>when</i> <i class=n>1</i>      =&gt; <i class=f>Put_Line</i> (<i class=s>"Senin"</i>);
+      <i class=k>when</i> <i class=n>2</i>      =&gt; <i class=f>Put_Line</i> (<i class=s>"Selasa"</i>);
+      <i class=k>when</i> <i class=n>3</i>      =&gt; <i class=f>Put_Line</i> (<i class=s>"Rabu"</i>);
+      <i class=k>when</i> <i class=k>others</i> =&gt; <i class=f>Put_Line</i> (<i class=s>"hari lain"</i>);
+   <i class=k>end</i> <i class=k>case</i>;
+
+   <i class=k>case</i> Hari <i class=k>is</i>
+      <i class=k>when</i> <i class=n>6</i> | <i class=n>7</i>  =&gt; <i class=f>Put_Line</i> (<i class=s>"Libur"</i>);
+      <i class=k>when</i> <i class=k>others</i> =&gt; <i class=f>Put_Line</i> (<i class=s>"Masuk sekolah"</i>);
+   <i class=k>end</i> <i class=k>case</i>;
+<i class=k>end</i> Example;</code></pre></article><article id="d"><header><a href="/pemrograman/d/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>D</b></span></a><h2><a href="/pemrograman/d/switch-case/">D</a></h2><small>19 baris</small></header><pre class="kdd"><code><i class=k>import</i> std.stdio;
+
+<i class=k>void</i> <i class=f>main</i>() {
+    <i class=t>int</i> hari = <i class=n>3</i>;
+    <i class=t>string</i> nama;
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+        <i class=k>default</i>: nama = <i class=s>"hari lain"</i>; <i class=k>break</i>;
+    }
+    <i class=t>writeln</i>(<i class=s>"Hari ke-"</i>, hari, <i class=s>": "</i>, nama);
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>6</i>, <i class=n>7</i>: <i class=t>writeln</i>(<i class=s>"Libur"</i>); <i class=k>break</i>;
+        <i class=k>default</i>: <i class=t>writeln</i>(<i class=s>"Masuk sekolah"</i>); <i class=k>break</i>;
+    }
+}</code></pre></article><article id="nim"><header><a href="/pemrograman/nim/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Nim</b></span></a><h2><a href="/pemrograman/nim/switch-case/">Nim</a></h2><small>11 baris</small></header><pre class="kdd"><code><i class=k>let</i> hari = <i class=n>3</i>
+<i class=k>let</i> nama = <i class=k>case</i> hari
+  <i class=k>of</i> <i class=n>1</i>: <i class=s>"Senin"</i>
+  <i class=k>of</i> <i class=n>2</i>: <i class=s>"Selasa"</i>
+  <i class=k>of</i> <i class=n>3</i>: <i class=s>"Rabu"</i>
+  <i class=k>else</i>: <i class=s>"hari lain"</i>
+<i class=t>echo</i> <i class=s>"Hari ke-"</i>, hari, <i class=s>": "</i>, nama
+
+<i class=k>case</i> hari
+<i class=k>of</i> <i class=n>6</i>, <i class=n>7</i>: <i class=t>echo</i> <i class=s>"Libur"</i>
+<i class=k>else</i>: <i class=t>echo</i> <i class=s>"Masuk sekolah"</i></code></pre></article><article id="crystal"><header><a href="/pemrograman/crystal/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Cr</b></span></a><h2><a href="/pemrograman/crystal/switch-case/">Crystal</a></h2><small>13 baris</small></header><pre class="kdd"><code>hari = <i class=n>3</i>
+nama = <i class=k>case</i> hari
+       <i class=k>when</i> <i class=n>1</i> <i class=k>then</i> <i class=s>"Senin"</i>
+       <i class=k>when</i> <i class=n>2</i> <i class=k>then</i> <i class=s>"Selasa"</i>
+       <i class=k>when</i> <i class=n>3</i> <i class=k>then</i> <i class=s>"Rabu"</i>
+       <i class=k>else</i>        <i class=s>"hari lain"</i>
+       <i class=k>end</i>
+<i class=t>puts</i> <i class=s>"Hari ke-#{hari}: #{nama}"</i>
+
+<i class=k>case</i> hari
+<i class=k>when</i> <i class=n>6</i>, <i class=n>7</i> <i class=k>then</i> <i class=t>puts</i> <i class=s>"Libur"</i>
+<i class=k>else</i>           <i class=t>puts</i> <i class=s>"Masuk sekolah"</i>
+<i class=k>end</i></code></pre></article><article id="zig"><header><a href="/pemrograman/zig/" class="tt r-sis" tabindex=-1 aria-hidden=true><span><b>Zig</b></span></a><h2><a href="/pemrograman/zig/switch-case/">Zig</a></h2><small>22 baris</small></header><pre class="kdd"><code><i class=k>const</i> <i class=t>std</i> = <i class=d>@import</i>(<i class=s>"std"</i>);
+
+<i class=k>pub</i> <i class=k>fn</i> <i class=f>main</i>(init: <i class=t>std</i>.process.Init) !<i class=t>void</i> {
+    <i class=k>var</i> wadah: [<i class=n>256</i>]<i class=t>u8</i> = <i class=k>undefined</i>;
+    <i class=k>var</i> layar = <i class=t>std</i>.Io.File.<i class=f>stdout</i>().<i class=f>writer</i>(init.io, &amp;wadah);
+    <i class=k>const</i> out = &amp;layar.interface;
+
+    <i class=k>const</i> hari: <i class=t>u8</i> = <i class=n>3</i>;
+    <i class=k>const</i> nama = <i class=k>switch</i> (hari) {
+        <i class=n>1</i> =&gt; <i class=s>"Senin"</i>,
+        <i class=n>2</i> =&gt; <i class=s>"Selasa"</i>,
+        <i class=n>3</i> =&gt; <i class=s>"Rabu"</i>,
+        <i class=k>else</i> =&gt; <i class=s>"hari lain"</i>,
+    };
+    <i class=k>try</i> out.<i class=f>print</i>(<i class=s>"Hari ke-{d}: {s}\n"</i>, .{ hari, nama });
+
+    <i class=k>switch</i> (hari) {
+        <i class=n>6</i>, <i class=n>7</i> =&gt; <i class=k>try</i> out.<i class=f>print</i>(<i class=s>"Libur\n"</i>, .{}),
+        <i class=k>else</i> =&gt; <i class=k>try</i> out.<i class=f>print</i>(<i class=s>"Masuk sekolah\n"</i>, .{}),
+    }
+    <i class=k>try</i> out.<i class=f>flush</i>();
+}</code></pre></article><article id="groovy"><header><a href="/pemrograman/groovy/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Gvy</b></span></a><h2><a href="/pemrograman/groovy/switch-case/">Groovy</a></h2><small>11 baris</small></header><pre class="kdd"><code><i class=k>def</i> hari = <i class=n>3</i>
+<i class=k>def</i> nama = [<i class=n>1</i>: <i class=s>"Senin"</i>, <i class=n>2</i>: <i class=s>"Selasa"</i>, <i class=n>3</i>: <i class=s>"Rabu"</i>].<i class=f>get</i>(hari, <i class=s>"hari lain"</i>)
+<i class=t>println</i> <i class=s>"Hari ke-$hari: $nama"</i>
+
+<i class=k>switch</i> (hari) {
+    <i class=k>case</i> [<i class=n>6</i>, <i class=n>7</i>]:
+        <i class=t>println</i> <i class=s>"Libur"</i>
+        <i class=k>break</i>
+    <i class=k>default</i>:
+        <i class=t>println</i> <i class=s>"Masuk sekolah"</i>
+}</code></pre></article><article id="vala"><header><a href="/pemrograman/vala/" class="tt r-app" tabindex=-1 aria-hidden=true><span><b>Vala</b></span></a><h2><a href="/pemrograman/vala/switch-case/">Vala</a></h2><small>21 baris</small></header><pre class="kdd"><code><i class=k>void</i> <i class=f>main</i>() {
+    <i class=t>int</i> hari = <i class=n>3</i>;
+    <i class=t>string</i> nama;
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>1</i>: nama = <i class=s>"Senin"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>2</i>: nama = <i class=s>"Selasa"</i>; <i class=k>break</i>;
+        <i class=k>case</i> <i class=n>3</i>: nama = <i class=s>"Rabu"</i>; <i class=k>break</i>;
+        <i class=k>default</i>: nama = <i class=s>"hari lain"</i>; <i class=k>break</i>;
+    }
+    <i class=t>print</i>(<i class=s>@"Hari ke-$hari: $nama\n"</i>);
+
+    <i class=k>switch</i> (hari) {
+        <i class=k>case</i> <i class=n>6</i>:
+        <i class=k>case</i> <i class=n>7</i>:
+            <i class=t>print</i>(<i class=s>"Libur\n"</i>);
+            <i class=k>break</i>;
+        <i class=k>default</i>:
+            <i class=t>print</i>(<i class=s>"Masuk sekolah\n"</i>);
+            <i class=k>break</i>;
+    }
+}</code></pre></article><article id="raku"><header><a href="/pemrograman/raku/" class="tt r-skr" tabindex=-1 aria-hidden=true><span><b>Raku</b></span></a><h2><a href="/pemrograman/raku/switch-case/">Raku</a></h2><small>14 baris</small></header><pre class="kdd"><code><i class=k>my</i> <i class=v>$hari</i> = <i class=n>3</i>;
+
+<i class=k>my</i> <i class=v>$nama</i> = <i class=k>do</i> <i class=k>given</i> <i class=v>$hari</i> {
+    <i class=k>when</i> <i class=n>1</i> { <i class=s>"Senin"</i> }
+    <i class=k>when</i> <i class=n>2</i> { <i class=s>"Selasa"</i> }
+    <i class=k>when</i> <i class=n>3</i> { <i class=s>"Rabu"</i> }
+    <i class=k>default</i> { <i class=s>"hari lain"</i> }
+}
+<i class=k>say</i> <i class=s>"Hari ke-$hari: $nama"</i>;
+
+<i class=k>given</i> <i class=v>$hari</i> {
+    <i class=k>when</i> <i class=n>6</i>|<i class=n>7</i> { <i class=k>say</i> <i class=s>"Libur"</i> }
+    <i class=k>default</i> { <i class=k>say</i> <i class=s>"Masuk sekolah"</i> }
+}</code></pre></article></div>
+<section class="lain"><h2>Topik lain</h2><ul><li><a href="/pemrograman/banding/halo-dunia/">Halo, dunia!</a></li><li><a href="/pemrograman/banding/variabel/">Variabel dan tipe data</a></li><li><a href="/pemrograman/banding/operasi-hitung/">Operasi hitung</a></li><li><a href="/pemrograman/banding/string/">Mengolah teks</a></li><li><a href="/pemrograman/banding/input/">Membaca masukan</a></li><li><a href="/pemrograman/banding/percabangan-if/">Percabangan if</a></li><li><a href="/pemrograman/banding/switch-case/" aria-current=page>Memilih dari banyak kemungkinan</a></li><li><a href="/pemrograman/banding/perulangan-for/">Perulangan for</a></li><li><a href="/pemrograman/banding/perulangan-while/">Perulangan while</a></li><li><a href="/pemrograman/banding/fungsi/">Fungsi</a></li><li><a href="/pemrograman/banding/array/">Daftar nilai</a></li><li><a href="/pemrograman/banding/map/">Pasangan kunci dan nilai</a></li><li><a href="/pemrograman/banding/objek/">Objek dan struct</a></li><li><a href="/pemrograman/banding/menangani-kesalahan/">Menangani kesalahan</a></li><li><a href="/pemrograman/banding/lambda/">Fungsi sebagai nilai</a></li><li><a href="/pemrograman/banding/proyek-struk/">Proyek: struk warung</a></li></ul></section>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

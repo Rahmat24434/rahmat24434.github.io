@@ -1,0 +1,683 @@
+nama: COBOL
+singkat: Cob
+tahun: 1959
+oleh: Komite CODASYL, berangkat dari karya Grace Hopper
+berkas: main.cob
+situs: https://gnucobol.sourceforge.io/
+dok: https://gnucobol.sourceforge.io/faq/index.html
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Bahasa bisnis sejak 1959, masih mengurus transaksi bank.
+pakai: Sistem inti bank|Asuransi dan pensiun|Penggajian lama
+terkenal: Banyak bank dan lembaga pemerintah di dunia masih menjalankan program COBOL.
+@@ tentang
+COBOL dirancang supaya orang bisnis bisa ikut membaca programnya. Kodenya mirip kalimat bahasa Inggris: `MULTIPLY HARGA BY JUMLAH GIVING TOTAL`. Bilangan disimpan dengan jumlah angka yang pasti, sehingga hitungan uang tidak meleset karena pembulatan.
+
+Programnya sudah tua, tetapi masih jalan setiap hari di komputer besar milik bank. Orang yang menguasainya makin sedikit, dan itu membuat sebagian orang tetap tertarik mempelajarinya. Contoh di sini memakai GnuCOBOL dengan penulisan bebas, tanpa aturan kolom gaya kartu berlubang.
+@@ pasang
+Di Ubuntu, jalankan `sudo apt install gnucobol`. Untuk Windows, unduh dari gnucobol.sourceforge.io.
+Ketik `cobc --version` untuk memastikan.
+Kompilasi dengan `cobc -x -free main.cob`, lalu jalankan `./main`.
+@@ salah
+Lupa titik: Setiap kalimat di bagian data diakhiri titik. Di bagian prosedur, titik menutup semua `IF` yang masih terbuka.
+Tempatnya terlalu sempit: `PIC 9(2)` hanya muat dua angka. Hasil yang lebih besar terpotong diam-diam.
+Bilangan tampil dengan nol di depan: Pindahkan dulu ke tempat berpola `PIC Z(4)9` sebelum ditampilkan.
+Nama memakai garis bawah: Kebiasaannya memakai tanda hubung, misalnya `TOTAL-HARGA`.
+@@ halo
+Program dibagi menjadi beberapa bagian besar bernama DIVISION. Dua yang selalu ada: `IDENTIFICATION DIVISION` berisi nama program, dan `PROCEDURE DIVISION` berisi perintahnya.
+
+`DISPLAY` menampilkan lalu pindah baris. Komentar diawali `*>`.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. HALO.
+PROCEDURE DIVISION.
+    *> Baris ini komentar, tidak dijalankan
+    DISPLAY "Halo, dunia!"
+    DISPLAY "Ini program COBOL pertamaku."
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. SAPA.
+PROCEDURE DIVISION.
+    DISPLAY "Selamat datang!"
+    DISPLAY "Aku belajar COBOL."
+    STOP RUN.
+@@ variabel
+Semua data didaftar di `WORKING-STORAGE SECTION`. `PIC X(20)` berarti tempat untuk 20 huruf, `PIC 9(3)` tiga angka, dan `V` menandai letak koma.
+
+`FUNCTION TRIM` membuang spasi sisa. Tidak ada tipe benar atau salah. Yang biasa dipakai adalah nama syarat bernomor 88, seperti `ADALAH-PELAJAR` di contoh.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. DATA-DIRI.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 NAMA      PIC X(20) VALUE "Budi".
+01 UMUR      PIC 99 VALUE 15.
+01 TINGGI    PIC 999.9 VALUE "162.5".
+01 STATUS-P  PIC X VALUE "Y".
+   88 ADALAH-PELAJAR VALUE "Y".
+PROCEDURE DIVISION.
+    DISPLAY "Nama: " FUNCTION TRIM(NAMA)
+    DISPLAY "Umur: " UMUR
+    DISPLAY "Tinggi: " TINGGI
+    IF ADALAH-PELAJAR
+        DISPLAY "Pelajar: true"
+    ELSE
+        DISPLAY "Pelajar: false"
+    END-IF
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. BELANJA.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 BARANG  PIC X(20) VALUE "Buku tulis".
+01 HARGA   PIC 9(4) VALUE 4500.
+PROCEDURE DIVISION.
+    DISPLAY FUNCTION TRIM(BARANG) " harganya " HARGA " rupiah"
+    STOP RUN.
+@@ hitung
+Hitungan ditulis dengan `COMPUTE`, atau dengan kata-kata: `ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`. `DIVIDE ... REMAINDER` memberi hasil bagi dan sisanya sekaligus.
+
+Pola `Z9` menampilkan bilangan tanpa nol di depan. `Z` berarti "angka, atau kosong kalau nol di depan".
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. HITUNG.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 A        PIC 99 VALUE 17.
+01 B        PIC 9 VALUE 5.
+01 HASIL    PIC 99.
+01 SISA     PIC 9.
+01 BAGI     PIC 9.
+01 PECAHAN  PIC 9.9.
+PROCEDURE DIVISION.
+    COMPUTE HASIL = A + B
+    DISPLAY A " + " B " = " HASIL
+    COMPUTE HASIL = A - B
+    DISPLAY A " - " B " = " HASIL
+    COMPUTE HASIL = A * B
+    DISPLAY A " x " B " = " HASIL
+    DIVIDE A BY B GIVING BAGI REMAINDER SISA
+    DISPLAY A " : " B " = " BAGI " sisa " SISA
+    COMPUTE PECAHAN = A / B
+    DISPLAY "Pecahan: " PECAHAN
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. WAKTU.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 MENIT  PIC 999 VALUE 250.
+01 JAM    PIC 9.
+01 SISA   PIC 99.
+PROCEDURE DIVISION.
+    DIVIDE MENIT BY 60 GIVING JAM REMAINDER SISA
+    DISPLAY JAM " jam " SISA " menit"
+    STOP RUN.
+@@ teks
+Potongan teks diambil dengan `NAMA(1:4)`, artinya mulai huruf pertama sebanyak empat. `FUNCTION LENGTH` menghitung panjang, `FUNCTION UPPER-CASE` membuat huruf besar.
+
+Karena `PIC X(20)` selalu berisi 20 huruf, buang spasi sisanya dulu sebelum menghitung panjang.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. TEKS.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 NAMA     PIC X(20) VALUE "Siti Aminah".
+01 PANJANG  PIC 99.
+PROCEDURE DIVISION.
+    DISPLAY "Halo, " FUNCTION TRIM(NAMA) "!"
+    MOVE FUNCTION LENGTH(FUNCTION TRIM(NAMA)) TO PANJANG
+    DISPLAY "Panjang: " PANJANG
+    DISPLAY FUNCTION UPPER-CASE(NAMA)
+    DISPLAY NAMA(1:4)
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. OLAH-KATA.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 KATA     PIC X(20) VALUE "Kalimantan".
+01 PANJANG  PIC 99.
+PROCEDURE DIVISION.
+    MOVE FUNCTION LENGTH(FUNCTION TRIM(KATA)) TO PANJANG
+    DISPLAY PANJANG
+    DISPLAY FUNCTION UPPER-CASE(KATA(1:3))
+    STOP RUN.
+@@ masukan
+`ACCEPT` membaca satu baris ke dalam variabel. Untuk bilangan, `FUNCTION NUMVAL` mengubah teks menjadi nilai yang bisa dihitung.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. MASUKAN.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 NAMA   PIC X(30).
+01 LAHIR  PIC 9(4).
+01 UMUR   PIC Z9.
+PROCEDURE DIVISION.
+    ACCEPT NAMA
+    ACCEPT LAHIR
+    COMPUTE UMUR = 2027 - LAHIR
+    DISPLAY "Halo, " FUNCTION TRIM(NAMA) "!"
+    DISPLAY "Tahun 2027 umurmu " FUNCTION TRIM(UMUR) "."
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. TAHUN-DEPAN.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 NAMA  PIC X(30).
+01 UMUR  PIC 999.
+01 TAMPIL  PIC ZZ9.
+PROCEDURE DIVISION.
+    ACCEPT NAMA
+    ACCEPT UMUR
+    ADD 1 TO UMUR
+    MOVE UMUR TO TAMPIL
+    DISPLAY FUNCTION TRIM(NAMA) " tahun depan berumur " FUNCTION TRIM(TAMPIL) " tahun"
+    STOP RUN.
+@@ jika
+`IF` ditutup `END-IF`. Pembandingnya boleh tanda (`>=`, `=`) atau kata-kata, misalnya `IF NILAI IS GREATER THAN 70`.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. CEK-NILAI.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 NILAI  PIC 999 VALUE 78.
+PROCEDURE DIVISION.
+    IF NILAI >= 70
+        DISPLAY "Lulus"
+    ELSE
+        DISPLAY "Belum lulus"
+    END-IF
+
+    IF NILAI >= 85
+        DISPLAY "Predikat A"
+    ELSE
+        IF NILAI >= 75
+            DISPLAY "Predikat B"
+        ELSE
+            DISPLAY "Predikat C"
+        END-IF
+    END-IF
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. GENAP-GANJIL.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 N  PIC 9(5).
+PROCEDURE DIVISION.
+    ACCEPT N
+    IF FUNCTION MOD(N, 2) = 0
+        DISPLAY "Genap"
+    ELSE
+        DISPLAY "Ganjil"
+    END-IF
+    STOP RUN.
+@@ pilihan
+`EVALUATE` memeriksa satu nilai dengan beberapa `WHEN`. `WHEN` yang ditulis berurutan berbagi isi yang sama, dan `WHEN OTHER` menangkap sisanya.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. NAMA-HARI.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 HARI  PIC 9 VALUE 3.
+01 NAMA  PIC X(10).
+PROCEDURE DIVISION.
+    EVALUATE HARI
+        WHEN 1 MOVE "Senin" TO NAMA
+        WHEN 2 MOVE "Selasa" TO NAMA
+        WHEN 3 MOVE "Rabu" TO NAMA
+        WHEN OTHER MOVE "hari lain" TO NAMA
+    END-EVALUATE
+    DISPLAY "Hari ke-" HARI ": " NAMA
+
+    EVALUATE HARI
+        WHEN 6
+        WHEN 7
+            DISPLAY "Libur"
+        WHEN OTHER
+            DISPLAY "Masuk sekolah"
+    END-EVALUATE
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. BANYAK-HARI.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 BULAN  PIC 99.
+PROCEDURE DIVISION.
+    ACCEPT BULAN
+    EVALUATE BULAN
+        WHEN 2
+            DISPLAY "28"
+        WHEN 4
+        WHEN 6
+        WHEN 9
+        WHEN 11
+            DISPLAY "30"
+        WHEN OTHER
+            DISPLAY "31"
+    END-EVALUATE
+    STOP RUN.
+@@ ulang
+`PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5` adalah bentuk `for` di COBOL. Perhatikan syaratnya kebalikan bahasa lain: diulang sampai syaratnya benar.
+
+`WITH NO ADVANCING` membuat `DISPLAY` tidak pindah baris.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. ULANG.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 I       PIC S99.
+01 TAMPIL  PIC Z9.
+01 BINTANG PIC X(3) VALUE "***".
+PROCEDURE DIVISION.
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+        MOVE I TO TAMPIL
+        DISPLAY FUNCTION TRIM(TAMPIL) " " WITH NO ADVANCING
+    END-PERFORM
+    DISPLAY " "
+
+    PERFORM VARYING I FROM 10 BY -2 UNTIL I < 2
+        MOVE I TO TAMPIL
+        DISPLAY FUNCTION TRIM(TAMPIL) " " WITH NO ADVANCING
+    END-PERFORM
+    DISPLAY " "
+
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+        DISPLAY BINTANG(1:I)
+    END-PERFORM
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. PERKALIAN.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 N      PIC 99.
+01 I      PIC 9.
+01 TN     PIC Z9.
+01 HASIL  PIC ZZ9.
+PROCEDURE DIVISION.
+    ACCEPT N
+    MOVE N TO TN
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+        COMPUTE HASIL = N * I
+        DISPLAY FUNCTION TRIM(TN) " x " I " = " FUNCTION TRIM(HASIL)
+    END-PERFORM
+    STOP RUN.
+@@ selama
+`PERFORM UNTIL syarat` mengulang sampai syaratnya benar, dan syaratnya diperiksa sebelum setiap putaran. Tambahkan `WITH TEST AFTER` kalau ingin memeriksa di akhir.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. MENABUNG.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 TABUNGAN  PIC 9(5) VALUE 10000.
+01 MINGGU    PIC 9 VALUE 0.
+PROCEDURE DIVISION.
+    PERFORM UNTIL TABUNGAN >= 25000
+        ADD 5000 TO TABUNGAN
+        ADD 1 TO MINGGU
+        DISPLAY "Minggu " MINGGU ": " TABUNGAN
+    END-PERFORM
+    DISPLAY "Cukup setelah " MINGGU " minggu"
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. JUMLAHKAN.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 BARIS   PIC X(10).
+01 N       PIC S9(5) VALUE 1.
+01 JUMLAH  PIC S9(6) VALUE 0.
+01 TAMPIL  PIC -(6)9.
+PROCEDURE DIVISION.
+    PERFORM UNTIL N = 0
+        ACCEPT BARIS
+        COMPUTE N = FUNCTION NUMVAL(BARIS)
+        ADD N TO JUMLAH
+    END-PERFORM
+    MOVE JUMLAH TO TAMPIL
+    DISPLAY FUNCTION TRIM(TAMPIL)
+    STOP RUN.
+@@ fungsi
+Kumpulan perintah yang diberi nama disebut paragraf, dan dipanggil dengan `PERFORM`. Paragraf tidak menerima parameter. Ia membaca dan mengisi variabel yang sama dengan program utamanya.
+
+Karena paragraf ditulis setelah `STOP RUN`, isinya hanya berjalan kalau dipanggil.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. PARAGRAF.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 NAMA     PIC X(10).
+01 PANJANG  PIC 99.
+01 LEBAR    PIC 99.
+01 LUAS     PIC 99.
+PROCEDURE DIVISION.
+UTAMA.
+    MOVE "Andi" TO NAMA
+    PERFORM SAPA
+    MOVE "Dewi" TO NAMA
+    PERFORM SAPA
+    MOVE 6 TO PANJANG
+    MOVE 4 TO LEBAR
+    PERFORM HITUNG-LUAS
+    DISPLAY "Luas: " LUAS
+    STOP RUN.
+
+SAPA.
+    DISPLAY "Halo, " FUNCTION TRIM(NAMA) "!".
+
+HITUNG-LUAS.
+    COMPUTE LUAS = PANJANG * LEBAR.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. CARI-TERBESAR.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 BARIS   PIC X(10).
+01 A       PIC S9(5).
+01 B       PIC S9(5).
+01 BESAR   PIC S9(5).
+01 TAMPIL  PIC -(5)9.
+PROCEDURE DIVISION.
+UTAMA.
+    ACCEPT BARIS
+    COMPUTE A = FUNCTION NUMVAL(BARIS)
+    ACCEPT BARIS
+    COMPUTE B = FUNCTION NUMVAL(BARIS)
+    PERFORM TERBESAR
+    MOVE BESAR TO TAMPIL
+    DISPLAY FUNCTION TRIM(TAMPIL)
+    STOP RUN.
+
+TERBESAR.
+    IF A > B
+        MOVE A TO BESAR
+    ELSE
+        MOVE B TO BESAR
+    END-IF.
+@@ daftar
+Daftar dibuat dengan `OCCURS 10 TIMES`, artinya tempat yang sama diulang sepuluh kali. Isinya diambil dengan kurung biasa, dan nomornya mulai dari 1.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. DAFTAR-BUAH.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 KERANJANG.
+   05 BUAH  PIC X(10) OCCURS 10 TIMES.
+01 N  PIC 9 VALUE 3.
+01 I  PIC 9.
+PROCEDURE DIVISION.
+    MOVE "apel" TO BUAH(1)
+    MOVE "jeruk" TO BUAH(2)
+    MOVE "mangga" TO BUAH(3)
+    ADD 1 TO N
+    MOVE "langsat" TO BUAH(N)
+
+    DISPLAY "Banyak buah: " N
+    DISPLAY "Buah pertama: " BUAH(1)
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > N
+        DISPLAY I ". " BUAH(I)
+    END-PERFORM
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. TERBALIK.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 KUMPULAN.
+   05 ANGKA  PIC X(6) OCCURS 100 TIMES.
+01 N  PIC 999.
+01 I  PIC 999.
+PROCEDURE DIVISION.
+    ACCEPT N
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > N
+        ACCEPT ANGKA(I)
+    END-PERFORM
+    PERFORM VARYING I FROM N BY -1 UNTIL I = 0
+        DISPLAY FUNCTION TRIM(ANGKA(I)) " " WITH NO ADVANCING
+    END-PERFORM
+    DISPLAY " "
+    STOP RUN.
+@@ pasangan
+Pasangan kunci dan nilai disimpan sebagai tabel berisi dua kolom. `SEARCH` menelusurinya dari posisi sekarang, jadi indeksnya harus dikembalikan ke 1 dengan `SET`. `AT END` dijalankan kalau tidak ketemu.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. CATAT-STOK.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 GUDANG.
+   05 STOK OCCURS 10 TIMES INDEXED BY X.
+      10 NAMA    PIC X(10).
+      10 JUMLAH  PIC 99.
+01 TAMPIL  PIC Z9.
+PROCEDURE DIVISION.
+    MOVE "beras" TO NAMA(1)
+    MOVE 12 TO JUMLAH(1)
+    MOVE "gula" TO NAMA(2)
+    MOVE 5 TO JUMLAH(2)
+    MOVE "kopi" TO NAMA(3)
+    MOVE 30 TO JUMLAH(3)
+
+    SET X TO 1
+    SEARCH STOK
+        WHEN NAMA(X) = "gula"
+            MOVE JUMLAH(X) TO TAMPIL
+            DISPLAY "Stok gula: " FUNCTION TRIM(TAMPIL)
+    END-SEARCH
+
+    SET X TO 1
+    SEARCH STOK
+        AT END DISPLAY "Telur ada? tidak"
+        WHEN NAMA(X) = "telur" DISPLAY "Telur ada? ya"
+    END-SEARCH
+
+    PERFORM VARYING X FROM 1 BY 1 UNTIL X > 3
+        MOVE JUMLAH(X) TO TAMPIL
+        DISPLAY FUNCTION TRIM(NAMA(X)) ": " FUNCTION TRIM(TAMPIL)
+    END-PERFORM
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. CARI-HARGA.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 ISI-TABEL.
+   05 FILLER  PIC X(15) VALUE "beras     15000".
+   05 FILLER  PIC X(15) VALUE "gula      17500".
+   05 FILLER  PIC X(15) VALUE "telur     28000".
+01 TABEL REDEFINES ISI-TABEL.
+   05 BARIS OCCURS 3 TIMES INDEXED BY X.
+      10 NAMA   PIC X(10).
+      10 HARGA  PIC 9(5).
+01 BARANG  PIC X(10).
+PROCEDURE DIVISION.
+    ACCEPT BARANG
+    SET X TO 1
+    SEARCH BARIS
+        AT END DISPLAY "Tidak ada"
+        WHEN NAMA(X) = BARANG DISPLAY HARGA(X)
+    END-SEARCH
+    STOP RUN.
+@@ objek
+Data yang berhubungan disatukan dengan tingkatan nomor. `01` adalah kelompoknya, `05` isinya. Seluruh kelompok bisa dipindahkan sekaligus dengan satu `MOVE`.
+
+COBOL modern juga mengenal kelas, tetapi hampir semua program yang ada memakai cara kelompok seperti ini.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. PELIHARAAN.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 KUCING.
+   05 NAMA  PIC X(10) VALUE "Belang".
+   05 UMUR  PIC 9 VALUE 2.
+PROCEDURE DIVISION.
+UTAMA.
+    PERFORM KETERANGAN
+    DISPLAY FUNCTION TRIM(NAMA) ": Meong!"
+    ADD 1 TO UMUR
+    PERFORM KETERANGAN
+    STOP RUN.
+
+KETERANGAN.
+    DISPLAY FUNCTION TRIM(NAMA) " umur " UMUR " tahun".
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. KASIR.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 BARANG.
+   05 NAMA    PIC X(30).
+   05 HARGA   PIC 9(7).
+   05 JUMLAH  PIC 9(4).
+01 TOTAL  PIC Z(9)9.
+PROCEDURE DIVISION.
+UTAMA.
+    ACCEPT NAMA
+    ACCEPT HARGA
+    ACCEPT JUMLAH
+    PERFORM HITUNG-TOTAL
+    DISPLAY FUNCTION TRIM(NAMA) ": " FUNCTION TRIM(TOTAL)
+    STOP RUN.
+
+HITUNG-TOTAL.
+    COMPUTE TOTAL = HARGA * JUMLAH.
+@@ galat
+`ON SIZE ERROR` dijalankan kalau hasil hitungan tidak muat atau pembaginya nol. `FUNCTION TEST-NUMVAL` memeriksa apakah sebuah teks bisa menjadi bilangan, dan hasilnya 0 kalau bisa.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. AMAN.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 TEKS    PIC X(5).
+01 HASIL   PIC ZZ9.
+PROCEDURE DIVISION.
+UTAMA.
+    MOVE "12" TO TEKS
+    PERFORM UBAH
+    MOVE "12a" TO TEKS
+    PERFORM UBAH
+    DISPLAY "Program tetap berjalan"
+    STOP RUN.
+
+UBAH.
+    IF FUNCTION TEST-NUMVAL(TEKS) = 0
+        COMPUTE HASIL = FUNCTION NUMVAL(TEKS) * 10
+        DISPLAY "Hasil: " FUNCTION TRIM(HASIL)
+    ELSE
+        DISPLAY '"' FUNCTION TRIM(TEKS) '" bukan bilangan'
+    END-IF.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. BAGI.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 A       PIC 9(5).
+01 B       PIC 9(5).
+01 HASIL   PIC 9(5).
+01 TAMPIL  PIC Z(4)9.
+PROCEDURE DIVISION.
+    ACCEPT A
+    ACCEPT B
+    DIVIDE A BY B GIVING HASIL
+        ON SIZE ERROR
+            DISPLAY "Tidak bisa dibagi nol"
+        NOT ON SIZE ERROR
+            MOVE HASIL TO TAMPIL
+            DISPLAY FUNCTION TRIM(TAMPIL)
+    END-DIVIDE
+    STOP RUN.
+@@ proyek
+Di sinilah COBOL paling kuat. Satu baris struk dirancang sebagai kelompok data dengan pola tampilan, lalu `DISPLAY` tinggal menampilkan seluruh kelompoknya. Kolomnya pasti lurus, karena setiap bagian punya lebar tetap.
+== contoh
+IDENTIFICATION DIVISION.
+PROGRAM-ID. STRUK.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 ISI-BELANJA.
+   05 FILLER  PIC X(17) VALUE "Beras     0215000".
+   05 FILLER  PIC X(17) VALUE "Gula      0117500".
+   05 FILLER  PIC X(17) VALUE "Telur     1002500".
+01 BELANJA REDEFINES ISI-BELANJA.
+   05 BARANG OCCURS 3 TIMES.
+      10 NAMA    PIC X(10).
+      10 JUMLAH  PIC 99.
+      10 HARGA   PIC 9(5).
+01 BARIS-BARANG.
+   05 B-NAMA      PIC X(10).
+   05 B-JUMLAH    PIC Z9.
+   05 FILLER      PIC X(3) VALUE " x ".
+   05 B-HARGA     PIC Z(4)9.
+   05 B-SUBTOTAL  PIC Z(9)9.
+01 BARIS-JUMLAH.
+   05 J-JUDUL  PIC X(20).
+   05 J-NILAI  PIC Z(9)9.
+01 SUBTOTAL  PIC 9(8).
+01 TOTAL     PIC 9(8) VALUE 0.
+01 DISKON    PIC 9(8) VALUE 0.
+01 I         PIC 9.
+PROCEDURE DIVISION.
+    DISPLAY "WARUNG BU SARI"
+    DISPLAY "------------------------------"
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+        COMPUTE SUBTOTAL = JUMLAH(I) * HARGA(I)
+        ADD SUBTOTAL TO TOTAL
+        MOVE NAMA(I) TO B-NAMA
+        MOVE JUMLAH(I) TO B-JUMLAH
+        MOVE HARGA(I) TO B-HARGA
+        MOVE SUBTOTAL TO B-SUBTOTAL
+        DISPLAY BARIS-BARANG
+    END-PERFORM
+    DISPLAY "------------------------------"
+
+    IF TOTAL >= 50000
+        COMPUTE DISKON = TOTAL / 10
+    END-IF
+    MOVE "Total" TO J-JUDUL
+    MOVE TOTAL TO J-NILAI
+    DISPLAY BARIS-JUMLAH
+    MOVE "Diskon 10%" TO J-JUDUL
+    MOVE DISKON TO J-NILAI
+    DISPLAY BARIS-JUMLAH
+    MOVE "Bayar" TO J-JUDUL
+    COMPUTE J-NILAI = TOTAL - DISKON
+    DISPLAY BARIS-JUMLAH
+    STOP RUN.
+== jawab
+IDENTIFICATION DIVISION.
+PROGRAM-ID. NOTA.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 N         PIC 99.
+01 NAMA      PIC X(30).
+01 HARGA     PIC 9(7).
+01 JUMLAH    PIC 9(4).
+01 SUBTOTAL  PIC 9(9).
+01 TOTAL     PIC 9(9) VALUE 0.
+01 DISKON    PIC 9(9).
+01 TAMPIL    PIC Z(8)9.
+PROCEDURE DIVISION.
+    ACCEPT N
+    PERFORM N TIMES
+        ACCEPT NAMA
+        ACCEPT HARGA
+        ACCEPT JUMLAH
+        COMPUTE SUBTOTAL = HARGA * JUMLAH
+        ADD SUBTOTAL TO TOTAL
+        MOVE SUBTOTAL TO TAMPIL
+        DISPLAY FUNCTION TRIM(NAMA) " = " FUNCTION TRIM(TAMPIL)
+    END-PERFORM
+    MOVE TOTAL TO TAMPIL
+    DISPLAY "Total = " FUNCTION TRIM(TAMPIL)
+    IF TOTAL >= 100000
+        COMPUTE DISKON = TOTAL / 10
+        MOVE DISKON TO TAMPIL
+        DISPLAY "Diskon = " FUNCTION TRIM(TAMPIL)
+        COMPUTE TAMPIL = TOTAL - DISKON
+        DISPLAY "Bayar = " FUNCTION TRIM(TAMPIL)
+    END-IF
+    STOP RUN.

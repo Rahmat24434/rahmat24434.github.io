@@ -1,0 +1,841 @@
+nama: Java
+singkat: Java
+tahun: 1995
+oleh: James Gosling, Sun Microsystems
+berkas: Main.java
+situs: https://dev.java/
+dok: https://dev.java/learn/
+sulit: 3
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Rapi, ketat, dan jadi andalan sistem besar di bank serta perusahaan.
+pakai: Sistem perusahaan dan bank|Aplikasi Android|Server besar|Pelajaran PBO di kampus
+terkenal: Minecraft versi asli untuk PC ditulis dengan Java.
+@@ tentang
+Java dirancang supaya program yang sama bisa berjalan di mana saja. Kodenya diubah menjadi bytecode, lalu dijalankan oleh mesin bernama JVM yang tersedia untuk Windows, macOS, dan Linux.
+
+Kodenya terasa panjang di awal, karena hampir semua hal harus berada di dalam kelas. Sebagai gantinya, program besar yang dikerjakan banyak orang jadi lebih teratur. Karena itulah Java sering dipakai untuk mengajarkan pemrograman berorientasi objek.
+@@ pasang
+Unduh JDK, misalnya Temurin versi LTS dari adoptium.net, lalu pasang.
+Buka terminal, ketik `javac -version` untuk memastikan kompilatornya terpasang.
+Simpan sebagai `Main.java`. Ubah menjadi bytecode dengan `javac Main.java`, lalu jalankan dengan `java Main`.
+@@ salah
+Nama berkas berbeda dengan kelas: `public class Main` harus disimpan di berkas bernama `Main.java`, huruf besar kecilnya sama.
+Membandingkan teks dengan ==: Pakai `a.equals(b)`. Tanda `==` memeriksa apakah keduanya objek yang sama, bukan isinya.
+nextInt() lalu nextLine(): `nextInt()` meninggalkan tanda pindah baris, sehingga `nextLine()` berikutnya kosong. Baca semuanya dengan `nextLine()`.
+Lupa titik koma: Setiap perintah harus diakhiri `;`.
+@@ halo
+Setiap program Java berada di dalam sebuah kelas, dan mulai berjalan dari metode `main`. Untuk sekarang, anggap dua baris pembukanya sebagai bingkai yang selalu sama.
+
+`System.out.println()` menampilkan sesuatu lalu pindah baris. Teks harus diapit kutip dua.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        // Baris ini komentar, tidak dijalankan
+        System.out.println("Halo, dunia!");
+        System.out.println("Ini program Java pertamaku.");
+    }
+}
+== jawab
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Selamat datang!");
+        System.out.println("Aku belajar Java.");
+    }
+}
+@@ variabel
+Tipe ditulis di depan nama variabel dan tidak bisa berubah. `int` untuk bilangan bulat, `double` untuk pecahan, `boolean` untuk benar atau salah, dan `String` (huruf besar di depan) untuk teks.
+
+Teks disambung dengan `+`, dan bilangan otomatis ikut diubah menjadi teks. Sejak Java 10 kamu boleh menulis `var` dan membiarkan Java menebak tipenya.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        String nama = "Budi";
+        int umur = 15;
+        double tinggi = 162.5;
+        boolean pelajar = true;
+
+        System.out.println("Nama: " + nama);
+        System.out.println("Umur: " + umur);
+        System.out.println("Tinggi: " + tinggi);
+        System.out.println("Pelajar: " + pelajar);
+    }
+}
+== jawab
+public class Main {
+    public static void main(String[] args) {
+        String barang = "Buku tulis";
+        int harga = 4500;
+        System.out.println(barang + " harganya " + harga + " rupiah");
+    }
+}
+@@ hitung
+Membagi dua `int` menghasilkan `int`, jadi `17 / 5` sama dengan 3. Untuk mendapat pecahan, ubah salah satunya menjadi `double` dengan menulis `(double) a`.
+
+Hitungan di dalam `println` perlu dikurung. Tanpa kurung, `"" + a + b` menyambung angkanya sebagai teks.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        int a = 17;
+        int b = 5;
+        System.out.println(a + " + " + b + " = " + (a + b));
+        System.out.println(a + " - " + b + " = " + (a - b));
+        System.out.println(a + " x " + b + " = " + (a * b));
+        System.out.println(a + " : " + b + " = " + (a / b) + " sisa " + (a % b));
+        System.out.println("Pecahan: " + (double) a / b);
+    }
+}
+== jawab
+public class Main {
+    public static void main(String[] args) {
+        int menit = 250;
+        System.out.println((menit / 60) + " jam " + (menit % 60) + " menit");
+    }
+}
+@@ teks
+`String` punya banyak metode: `length()` untuk panjang, `toUpperCase()` untuk huruf besar, dan `substring(0, 4)` untuk mengambil dari indeks 0 sampai sebelum indeks 4.
+
+Teks di Java tidak bisa diubah. Setiap metode menghasilkan teks baru, jadi simpan hasilnya kalau masih diperlukan.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        String nama = "Siti Aminah";
+        System.out.println("Halo, " + nama + "!");
+        System.out.println("Panjang: " + nama.length());
+        System.out.println(nama.toUpperCase());
+        System.out.println(nama.substring(0, 4));
+    }
+}
+== jawab
+public class Main {
+    public static void main(String[] args) {
+        String kata = "Kalimantan";
+        System.out.println(kata.length());
+        System.out.println(kata.substring(0, 3).toUpperCase());
+    }
+}
+@@ masukan
+`Scanner` membaca ketikan dari `System.in`. Kelas ini harus diimpor dulu di baris paling atas.
+
+`nextLine()` membaca sebaris penuh. Ubah teksnya menjadi bilangan dengan `Integer.parseInt()`. Cara ini lebih aman daripada mencampur `nextInt()` dan `nextLine()`.
+== contoh
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String nama = sc.nextLine();
+        int lahir = Integer.parseInt(sc.nextLine());
+        System.out.println("Halo, " + nama + "!");
+        System.out.println("Tahun 2027 umurmu " + (2027 - lahir) + ".");
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String nama = sc.nextLine();
+        int umur = Integer.parseInt(sc.nextLine());
+        System.out.println(nama + " tahun depan berumur " + (umur + 1) + " tahun");
+    }
+}
+@@ jika
+Syarat ditulis di dalam kurung dan harus bernilai `boolean`. "Dan" ditulis `&&`, "atau" ditulis `||`, "bukan" ditulis `!`.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        int nilai = 78;
+
+        if (nilai >= 70) {
+            System.out.println("Lulus");
+        } else {
+            System.out.println("Belum lulus");
+        }
+
+        if (nilai >= 85) {
+            System.out.println("Predikat A");
+        } else if (nilai >= 75) {
+            System.out.println("Predikat B");
+        } else {
+            System.out.println("Predikat C");
+        }
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = Integer.parseInt(sc.nextLine());
+        if (n % 2 == 0) {
+            System.out.println("Genap");
+        } else {
+            System.out.println("Ganjil");
+        }
+    }
+}
+@@ pilihan
+Java masa kini memakai `switch` dengan tanda panah. Bentuk ini mengembalikan nilai, beberapa kemungkinan dipisah koma, dan tidak perlu `break`.
+
+Di buku lama kamu akan melihat `case 1:` dengan titik dua dan `break`. Bentuk itu masih berlaku, tetapi lupa satu `break` saja hasilnya sudah salah.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        int hari = 3;
+
+        String nama = switch (hari) {
+            case 1 -> "Senin";
+            case 2 -> "Selasa";
+            case 3 -> "Rabu";
+            default -> "hari lain";
+        };
+        System.out.println("Hari ke-" + hari + ": " + nama);
+
+        switch (hari) {
+            case 6, 7 -> System.out.println("Libur");
+            default -> System.out.println("Masuk sekolah");
+        }
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int bulan = Integer.parseInt(sc.nextLine());
+        int hari = switch (bulan) {
+            case 2 -> 28;
+            case 4, 6, 9, 11 -> 30;
+            default -> 31;
+        };
+        System.out.println(hari);
+    }
+}
+@@ ulang
+Kurung `for` berisi nilai awal, syarat, dan perubahan. `System.out.print()` tanpa `ln` tidak pindah baris, cocok untuk menampilkan beberapa nilai dalam satu baris.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 5; i++) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+
+        for (int i = 10; i > 0; i -= 2) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("*".repeat(i));
+        }
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = Integer.parseInt(sc.nextLine());
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(n + " x " + i + " = " + (n * i));
+        }
+    }
+}
+@@ selama
+`while` memeriksa syarat sebelum setiap putaran. `do { } while (syarat);` memeriksa di akhir, jadi isinya pasti jalan minimal sekali.
+== contoh
+public class Main {
+    public static void main(String[] args) {
+        int tabungan = 10000;
+        int minggu = 0;
+
+        while (tabungan < 25000) {
+            tabungan += 5000;
+            minggu++;
+            System.out.println("Minggu " + minggu + ": " + tabungan);
+        }
+
+        System.out.println("Cukup setelah " + minggu + " minggu");
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int jumlah = 0;
+        int n = Integer.parseInt(sc.nextLine());
+        while (n != 0) {
+            jumlah += n;
+            n = Integer.parseInt(sc.nextLine());
+        }
+        System.out.println(jumlah);
+    }
+}
+@@ fungsi
+Fungsi di Java selalu berada di dalam kelas dan disebut metode. Tipe hasilnya ditulis di depan nama, `void` kalau tidak mengembalikan apa-apa.
+
+`static` berarti metode itu bisa dipanggil tanpa membuat objek dulu. Karena `main` bersifat `static`, metode yang dipanggilnya langsung juga harus `static`.
+== contoh
+public class Main {
+    static void sapa(String nama) {
+        System.out.println("Halo, " + nama + "!");
+    }
+
+    static int luas(int panjang, int lebar) {
+        return panjang * lebar;
+    }
+
+    public static void main(String[] args) {
+        sapa("Andi");
+        sapa("Dewi");
+        System.out.println("Luas: " + luas(6, 4));
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    static int terbesar(int a, int b) {
+        if (a > b) {
+            return a;
+        }
+        return b;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int x = Integer.parseInt(sc.nextLine());
+        int y = Integer.parseInt(sc.nextLine());
+        System.out.println(terbesar(x, y));
+    }
+}
+@@ daftar
+Array biasa, `int[]`, panjangnya tetap. Untuk daftar yang bisa bertambah, pakai `ArrayList`. Tipe isinya ditulis di dalam tanda `< >`, dan bilangan bulat di sana ditulis `Integer`, bukan `int`.
+
+Ambil isinya dengan `get()`, tambah dengan `add()`, hitung banyaknya dengan `size()`.
+== contoh
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> buah = new ArrayList<>(List.of("apel", "jeruk", "mangga"));
+        buah.add("langsat");
+
+        System.out.println("Banyak buah: " + buah.size());
+        System.out.println("Buah pertama: " + buah.get(0));
+
+        for (int i = 0; i < buah.size(); i++) {
+            System.out.println((i + 1) + ". " + buah.get(i));
+        }
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = Integer.parseInt(sc.nextLine());
+        int[] data = new int[n];
+        for (int i = 0; i < n; i++) {
+            data[i] = Integer.parseInt(sc.nextLine());
+        }
+        for (int i = n - 1; i >= 0; i--) {
+            System.out.print(data[i] + " ");
+        }
+        System.out.println();
+    }
+}
+@@ pasangan
+`HashMap` cepat, tetapi urutannya acak. `TreeMap` mengurutkan kuncinya, dan `LinkedHashMap` mengingat urutan saat dimasukkan.
+
+`put()` mengisi atau mengganti, `get()` mengambil, `containsKey()` memeriksa, dan `getOrDefault()` memberi cadangan kalau kuncinya tidak ada.
+== contoh
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> stok = new TreeMap<>();
+        stok.put("beras", 10);
+        stok.put("gula", 5);
+        stok.put("beras", 12);
+        stok.put("kopi", 30);
+
+        System.out.println("Stok gula: " + stok.get("gula"));
+        System.out.println("Telur ada? " + (stok.containsKey("telur") ? "ya" : "tidak"));
+
+        for (Map.Entry<String, Integer> e : stok.entrySet()) {
+            System.out.println(e.getKey() + ": " + e.getValue());
+        }
+    }
+}
+== jawab
+import java.util.Map;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> harga = Map.of("beras", 15000, "gula", 17500, "telur", 28000);
+        String barang = new Scanner(System.in).nextLine();
+        if (harga.containsKey(barang)) {
+            System.out.println(harga.get(barang));
+        } else {
+            System.out.println("Tidak ada");
+        }
+    }
+}
+@@ objek
+Kelas adalah cetakan, objek adalah hasilnya. Metode yang namanya sama dengan nama kelas disebut konstruktor dan dijalankan saat objek dibuat dengan `new`.
+
+Isi kelas biasanya dibuat `private` supaya tidak diubah sembarangan dari luar, lalu disediakan metode untuk mengaksesnya.
+== contoh
+class Kucing {
+    String nama;
+    int umur;
+
+    Kucing(String nama, int umur) {
+        this.nama = nama;
+        this.umur = umur;
+    }
+
+    void suara() {
+        System.out.println(nama + ": Meong!");
+    }
+
+    void ulangTahun() {
+        umur++;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Kucing k = new Kucing("Belang", 2);
+        System.out.println(k.nama + " umur " + k.umur + " tahun");
+        k.suara();
+        k.ulangTahun();
+        System.out.println(k.nama + " umur " + k.umur + " tahun");
+    }
+}
+== jawab
+import java.util.Scanner;
+
+class Barang {
+    private final String nama;
+    private final int harga;
+    private final int jumlah;
+
+    Barang(String nama, int harga, int jumlah) {
+        this.nama = nama;
+        this.harga = harga;
+        this.jumlah = jumlah;
+    }
+
+    String nama() {
+        return nama;
+    }
+
+    int total() {
+        return harga * jumlah;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String nama = sc.nextLine();
+        int harga = Integer.parseInt(sc.nextLine());
+        int jumlah = Integer.parseInt(sc.nextLine());
+        Barang b = new Barang(nama, harga, jumlah);
+        System.out.println(b.nama() + ": " + b.total());
+    }
+}
+@@ galat
+Kesalahan di Java disebut exception. Bagian yang berisiko masuk ke `try`, penanganannya di `catch` dengan menyebut jenisnya. Bagian `finally`, kalau ada, selalu dijalankan di akhir.
+
+`Integer.parseInt("12a")` melempar `NumberFormatException`, dan membagi bilangan bulat dengan nol melempar `ArithmeticException`.
+== contoh
+public class Main {
+    static void ubah(String teks) {
+        try {
+            int angka = Integer.parseInt(teks);
+            System.out.println("Hasil: " + angka * 10);
+        } catch (NumberFormatException e) {
+            System.out.println("\"" + teks + "\" bukan bilangan");
+        }
+    }
+
+    public static void main(String[] args) {
+        ubah("12");
+        ubah("12a");
+        System.out.println("Program tetap berjalan");
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = Integer.parseInt(sc.nextLine());
+        int b = Integer.parseInt(sc.nextLine());
+        try {
+            System.out.println(a / b);
+        } catch (ArithmeticException e) {
+            System.out.println("Tidak bisa dibagi nol");
+        }
+    }
+}
+@@ nilai
+Fungsi tanpa nama ditulis `x -> x * 2`. Daftar diubah dulu menjadi aliran dengan `stream()`, lalu diolah dengan `filter()`, `map()`, dan ditutup dengan `toList()`, `sum()`, atau `collect()`.
+
+Tidak ada yang dikerjakan sebelum penutupnya dipanggil. Karena itu aliran yang belum ditutup tidak menghasilkan apa-apa.
+== contoh
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class Main {
+    static String gabung(List<Integer> data) {
+        return data.stream().map(String::valueOf).collect(Collectors.joining(" "));
+    }
+
+    public static void main(String[] args) {
+        List<Integer> angka = List.of(3, 8, 5, 12, 7);
+
+        List<Integer> besar = angka.stream().filter(x -> x > 5).toList();
+        List<Integer> duaKali = angka.stream().map(x -> x * 2).toList();
+        int jumlah = angka.stream().mapToInt(x -> x).sum();
+
+        System.out.println("Lebih dari 5: " + gabung(besar));
+        System.out.println("Dikali dua: " + gabung(duaKali));
+        System.out.println("Jumlah: " + jumlah);
+    }
+}
+== jawab
+import java.util.Scanner;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = Integer.parseInt(new Scanner(System.in).nextLine());
+        System.out.println(IntStream.rangeClosed(1, n)
+            .filter(x -> x % 2 == 0)
+            .map(x -> x * x)
+            .mapToObj(String::valueOf)
+            .collect(Collectors.joining(" ")));
+    }
+}
+@@ proyek
+`System.out.printf()` menampilkan teks dengan pola: `%-10s` rata kiri selebar 10, `%5d` rata kanan selebar 5, dan `%n` untuk pindah baris.
+
+`record` membuat kelas data yang lengkap dalam satu baris, lengkap dengan konstruktor dan pembaca isinya.
+== contoh
+import java.util.List;
+
+record Barang(String nama, int jumlah, int harga) {
+    int subtotal() {
+        return jumlah * harga;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List<Barang> keranjang = List.of(
+            new Barang("Beras", 2, 15000),
+            new Barang("Gula", 1, 17500),
+            new Barang("Telur", 10, 2500)
+        );
+        String garis = "-".repeat(30);
+        int total = 0;
+
+        System.out.println("WARUNG BU SARI");
+        System.out.println(garis);
+        for (Barang b : keranjang) {
+            System.out.printf("%-10s%2d x %5d%10d%n", b.nama(), b.jumlah(), b.harga(), b.subtotal());
+            total += b.subtotal();
+        }
+        System.out.println(garis);
+
+        int diskon = total >= 50000 ? total / 10 : 0;
+        System.out.printf("%-20s%10d%n", "Total", total);
+        System.out.printf("%-20s%10d%n", "Diskon 10%", diskon);
+        System.out.printf("%-20s%10d%n", "Bayar", total - diskon);
+    }
+}
+== jawab
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = Integer.parseInt(sc.nextLine());
+        int total = 0;
+        for (int i = 0; i < n; i++) {
+            String nama = sc.nextLine();
+            int harga = Integer.parseInt(sc.nextLine());
+            int jumlah = Integer.parseInt(sc.nextLine());
+            int subtotal = harga * jumlah;
+            total += subtotal;
+            System.out.println(nama + " = " + subtotal);
+        }
+        System.out.println("Total = " + total);
+        if (total >= 100000) {
+            int diskon = total / 10;
+            System.out.println("Diskon = " + diskon);
+            System.out.println("Bayar = " + (total - diskon));
+        }
+    }
+}
+@@ x-waris | Pewarisan | Kelas yang meneruskan kelas lain
+Kalau beberapa kelas punya banyak kesamaan, tulis kesamaannya sekali di kelas induk. Kelas anak memakai `extends` dan otomatis mewarisi isinya.
+
+Kelas anak boleh mengganti perilaku induknya. Tandai dengan `@Override` supaya Java memeriksa bahwa metodenya memang ada di induk. `super(...)` memanggil konstruktor induk.
+== contoh
+class Hewan {
+    protected final String nama;
+
+    Hewan(String nama) {
+        this.nama = nama;
+    }
+
+    void bersuara() {
+        System.out.println(nama + " diam saja");
+    }
+}
+
+class Ayam extends Hewan {
+    Ayam(String nama) {
+        super(nama);
+    }
+
+    @Override
+    void bersuara() {
+        System.out.println(nama + ": kukuruyuk");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Hewan[] kandang = { new Ayam("Jago"), new Hewan("Siput") };
+        for (Hewan h : kandang) {
+            h.bersuara();
+        }
+    }
+}
+== keluaran
+Jago: kukuruyuk
+Siput diam saja
+== soal
+Buat kelas `Karyawan` dengan gaji pokok dan metode `gaji()`. Buat kelas `Manajer` yang mewarisinya, gajinya ditambah tunjangan 2000000. Baca jabatan (`staf` atau `manajer`) dan gaji pokoknya, lalu tampilkan gajinya.
+== petunjuk
+Di `Manajer`, panggil `super.gaji()` lalu tambahkan tunjangannya.
+== jawab
+import java.util.Scanner;
+
+class Karyawan {
+    private final int pokok;
+
+    Karyawan(int pokok) {
+        this.pokok = pokok;
+    }
+
+    int gaji() {
+        return pokok;
+    }
+}
+
+class Manajer extends Karyawan {
+    Manajer(int pokok) {
+        super(pokok);
+    }
+
+    @Override
+    int gaji() {
+        return super.gaji() + 2000000;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String jabatan = sc.nextLine();
+        int pokok = Integer.parseInt(sc.nextLine());
+        Karyawan k = jabatan.equals("manajer") ? new Manajer(pokok) : new Karyawan(pokok);
+        System.out.println(k.gaji());
+    }
+}
+== uji
+>>
+staf
+4000000
+<<
+4000000
+>>
+manajer
+7000000
+<<
+9000000
+@@ x-antarmuka | Interface | Kontrak yang harus dipenuhi
+Interface mendaftar metode yang wajib ada, tanpa menuliskan isinya. Kelas yang menulis `implements` berjanji menyediakannya.
+
+Gunanya, kode lain cukup tahu kontraknya. Metode yang menerima `Bentuk` bisa dipakai untuk lingkaran, persegi, dan bentuk apa pun yang dibuat kemudian. Satu kelas hanya boleh mewarisi satu induk, tetapi boleh memenuhi banyak interface.
+== contoh
+interface Bentuk {
+    double luas();
+}
+
+record Persegi(double sisi) implements Bentuk {
+    public double luas() {
+        return sisi * sisi;
+    }
+}
+
+record Lingkaran(double jari) implements Bentuk {
+    public double luas() {
+        return Math.PI * jari * jari;
+    }
+}
+
+public class Main {
+    static void tampilkan(Bentuk b) {
+        System.out.printf("%s luasnya %.2f%n", b.getClass().getSimpleName(), b.luas());
+    }
+
+    public static void main(String[] args) {
+        tampilkan(new Persegi(5));
+        tampilkan(new Lingkaran(7));
+    }
+}
+== keluaran
+Persegi luasnya 25.00
+Lingkaran luasnya 153.94
+== soal
+Buat interface `Ongkir` dengan metode `int hitung(int berat)`. `Reguler` bertarif 9000 per kg, `Kilat` bertarif 15000 per kg ditambah 5000. Baca jenisnya (`reguler` atau `kilat`) dan beratnya, lalu tampilkan ongkosnya.
+== petunjuk
+Karena hanya punya satu metode, interface ini juga bisa diisi dengan lambda.
+== jawab
+import java.util.Scanner;
+
+interface Ongkir {
+    int hitung(int berat);
+}
+
+class Reguler implements Ongkir {
+    public int hitung(int berat) {
+        return berat * 9000;
+    }
+}
+
+class Kilat implements Ongkir {
+    public int hitung(int berat) {
+        return berat * 15000 + 5000;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String jenis = sc.nextLine();
+        int berat = Integer.parseInt(sc.nextLine());
+        Ongkir o = jenis.equals("kilat") ? new Kilat() : new Reguler();
+        System.out.println(o.hitung(berat));
+    }
+}
+== uji
+>>
+reguler
+3
+<<
+27000
+>>
+kilat
+2
+<<
+35000
+@@ x-generik | Generik | Satu kelas untuk banyak tipe
+Tanda `< >` pada `List<String>` adalah generik. Kamu juga bisa membuatnya sendiri. Huruf `T` mewakili tipe yang baru ditentukan saat kelasnya dipakai.
+
+Hasilnya satu kelas yang bekerja untuk tipe apa pun, dan Java tetap memeriksa supaya tipenya tidak tercampur.
+== contoh
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+class Antrean<T> {
+    private final Deque<T> isi = new ArrayDeque<>();
+
+    void masuk(T x) {
+        isi.addLast(x);
+    }
+
+    T keluar() {
+        return isi.pollFirst();
+    }
+
+    boolean kosong() {
+        return isi.isEmpty();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Antrean<String> loket = new Antrean<>();
+        loket.masuk("Ani");
+        loket.masuk("Budi");
+        loket.masuk("Citra");
+        while (!loket.kosong()) {
+            System.out.println("Giliran " + loket.keluar());
+        }
+    }
+}
+== keluaran
+Giliran Ani
+Giliran Budi
+Giliran Citra
+== soal
+Buat kelas `Pasangan<A, B>` yang menyimpan dua nilai berbeda tipe, dengan metode `teks()` yang mengembalikan `(kiri, kanan)`. Baca satu nama dan satu bilangan, lalu tampilkan pasangannya, misalnya `(Ani, 90)`.
+== petunjuk
+Bilangan bulat di dalam generik memakai tipe `Integer`.
+== jawab
+import java.util.Scanner;
+
+class Pasangan<A, B> {
+    private final A kiri;
+    private final B kanan;
+
+    Pasangan(A kiri, B kanan) {
+        this.kiri = kiri;
+        this.kanan = kanan;
+    }
+
+    String teks() {
+        return "(" + kiri + ", " + kanan + ")";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Pasangan<String, Integer> p = new Pasangan<>(sc.nextLine(), Integer.parseInt(sc.nextLine()));
+        System.out.println(p.teks());
+    }
+}
+== uji
+>>
+Ani
+90
+<<
+(Ani, 90)
+>>
+Budi
+-5
+<<
+(Budi, -5)

@@ -1,0 +1,465 @@
+nama: BASIC
+singkat: Bas
+tahun: 1964
+oleh: John Kemeny dan Thomas Kurtz
+berkas: main.bas
+situs: https://qb64phoenix.com/
+dok: https://qb64phoenix.com/qb64wiki/index.php/Main_Page
+sulit: 1
+tipe: Tipe ditandai di akhir nama
+ringkas: Dibuat supaya mahasiswa bukan jurusan komputer bisa memprogram.
+pakai: Belajar pertama kali|Nostalgia komputer lama|Game dan gambar sederhana
+terkenal: Produk pertama Microsoft tahun 1975 adalah BASIC untuk komputer Altair.
+@@ tentang
+Tahun 1964, dua dosen di Dartmouth College ingin semua mahasiswa bisa memakai komputer, bukan hanya anak teknik. Mereka membuat BASIC, dengan perintah yang dibaca seperti bahasa Inggris biasa.
+
+Belasan tahun kemudian, hampir semua komputer rumah menyala langsung ke layar BASIC. Yang kita pakai di sini mengikuti QBasic, versi yang dulu ikut terpasang bersama MS-DOS. Programnya jalan langsung di perangkatmu, lengkap dengan perintah menggambar.
+@@ pasang
+Unduh QB64 Phoenix Edition dari qb64phoenix.com/releases dan ekstrak.
+Buka QB64, tempel kode, lalu tekan F5.
+Simpan berkasnya dengan akhiran `.bas`.
+@@ salah
+Lupa tanda dolar: Variabel teks berakhiran `$`. `nama$` untuk teks, `umur` untuk bilangan.
+Bilangan diberi spasi: `PRINT` menambah spasi di depan dan belakang bilangan. Pakai `LTRIM$(STR$(x))` untuk menghilangkannya.
+Kata penutup tertukar: `FOR` ditutup `NEXT`, `DO` ditutup `LOOP`, `WHILE` ditutup `WEND`, `IF` ditutup `END IF`.
+Menggabung teks dan bilangan: `"Umur " + 15` ditolak. Ubah dulu dengan `STR$`.
+@@ halo
+`PRINT` menampilkan teks lalu pindah baris. Huruf besar atau kecil tidak berpengaruh. Komentar diawali tanda petik satu.
+== contoh
+' Baris ini komentar, tidak dijalankan
+PRINT "Halo, dunia!"
+PRINT "Ini program BASIC pertamaku."
+== jawab
+PRINT "Selamat datang!"
+PRINT "Aku belajar BASIC."
+@@ variabel
+Variabel teks diberi akhiran `$`. Titik koma menyambung beberapa nilai dalam satu baris, dan setiap bilangan otomatis diberi spasi di depan dan belakangnya. BASIC tidak punya benar dan salah khusus: benar adalah `-1` dan salah adalah `0`.
+== contoh
+nama$ = "Budi"
+umur = 15
+tinggi = 162.5
+pelajar$ = "ya"
+
+PRINT "Nama: "; nama$
+PRINT "Umur:"; umur
+PRINT "Tinggi:"; tinggi
+PRINT "Pelajar: "; pelajar$
+== jawab
+barang$ = "Buku tulis"
+harga = 4500
+PRINT barang$; " harganya"; harga; "rupiah"
+@@ hitung
+Garis miring biasa `/` menghasilkan pecahan, garis miring terbalik `\` menghasilkan bilangan bulat, dan `MOD` memberi sisa bagi. `LTRIM$(STR$(a))` mengubah bilangan menjadi teks tanpa spasi.
+== contoh
+a = 17
+b = 5
+a$ = LTRIM$(STR$(a))
+
+PRINT a$; " +"; b; "="; a + b
+PRINT a$; " -"; b; "="; a - b
+PRINT a$; " x"; b; "="; a * b
+PRINT a$; " :"; b; "="; a \ b; "sisa"; a MOD b
+PRINT "Pecahan:"; a / b
+== jawab
+menit = 250
+PRINT LTRIM$(STR$(menit \ 60)); " jam"; menit MOD 60; "menit"
+@@ teks
+Teks disambung dengan `+`. `LEN` menghitung panjang, `UCASE$` membuat huruf besar, dan `LEFT$`, `RIGHT$`, serta `MID$` mengambil potongan.
+== contoh
+nama$ = "Siti Aminah"
+PRINT "Halo, " + nama$ + "!"
+PRINT "Panjang:"; LEN(nama$)
+PRINT UCASE$(nama$)
+PRINT LEFT$(nama$, 4)
+== jawab
+kata$ = "Kalimantan"
+PRINT LTRIM$(STR$(LEN(kata$)))
+PRINT UCASE$(LEFT$(kata$, 3))
+@@ masukan
+`LINE INPUT` membaca satu baris teks utuh. `INPUT` membaca nilai sesuai jenis variabelnya, jadi `INPUT "", lahir` langsung menjadi bilangan. Teks di depannya adalah pertanyaan yang ditampilkan, dan boleh kosong.
+== contoh
+LINE INPUT nama$
+INPUT "", lahir
+PRINT "Halo, "; nama$; "!"
+PRINT "Tahun 2027 umurmu"; STR$(2027 - lahir); "."
+== jawab
+LINE INPUT nama$
+INPUT "", umur
+PRINT nama$; " tahun depan berumur"; umur + 1; "tahun"
+@@ jika
+`IF ... THEN` bisa ditulis satu baris. Kalau isinya beberapa baris, tutup dengan `END IF`. Syarat berikutnya memakai `ELSEIF` tanpa spasi.
+== contoh
+nilai = 78
+
+IF nilai >= 70 THEN PRINT "Lulus" ELSE PRINT "Belum lulus"
+
+IF nilai >= 85 THEN
+    PRINT "Predikat A"
+ELSEIF nilai >= 75 THEN
+    PRINT "Predikat B"
+ELSE
+    PRINT "Predikat C"
+END IF
+== jawab
+INPUT "", n
+IF n MOD 2 = 0 THEN
+    PRINT "Genap"
+ELSE
+    PRINT "Ganjil"
+END IF
+@@ pilihan
+`SELECT CASE` mencocokkan satu nilai. Beberapa nilai dipisah koma, rentang ditulis `1 TO 5`, dan `CASE ELSE` menangkap sisanya.
+== contoh
+hari = 3
+
+SELECT CASE hari
+    CASE 1: nama$ = "Senin"
+    CASE 2: nama$ = "Selasa"
+    CASE 3: nama$ = "Rabu"
+    CASE ELSE: nama$ = "hari lain"
+END SELECT
+PRINT "Hari ke-"; LTRIM$(STR$(hari)); ": "; nama$
+
+SELECT CASE hari
+    CASE 6, 7
+        PRINT "Libur"
+    CASE ELSE
+        PRINT "Masuk sekolah"
+END SELECT
+== jawab
+INPUT "", bulan
+SELECT CASE bulan
+    CASE 2
+        hari = 28
+    CASE 4, 6, 9, 11
+        hari = 30
+    CASE ELSE
+        hari = 31
+END SELECT
+PRINT LTRIM$(STR$(hari))
+@@ ulang
+`FOR i = 1 TO 5` mengulang sampai `NEXT`. Langkahnya bisa diatur dengan `STEP`, termasuk mundur. Titik koma di akhir `PRINT` membuatnya tidak pindah baris, dan `STRING$(3, "*")` mengulang huruf tiga kali.
+== contoh
+FOR i = 1 TO 5
+    PRINT LTRIM$(STR$(i)); " ";
+NEXT i
+PRINT
+
+FOR i = 10 TO 1 STEP -2
+    PRINT LTRIM$(STR$(i)); " ";
+NEXT i
+PRINT
+
+FOR i = 1 TO 3
+    PRINT STRING$(i, "*")
+NEXT i
+== jawab
+INPUT "", n
+FOR i = 1 TO 5
+    PRINT LTRIM$(STR$(n)); " x"; i; "="; n * i
+NEXT i
+@@ selama
+`WHILE ... WEND` mengulang selama syaratnya benar. `DO ... LOOP` lebih luwes: syaratnya boleh `WHILE` atau `UNTIL`, dan boleh ditaruh di atas atau di bawah.
+== contoh
+tabungan = 10000
+minggu = 0
+
+WHILE tabungan < 25000
+    tabungan = tabungan + 5000
+    minggu = minggu + 1
+    PRINT "Minggu"; STR$(minggu); ":"; tabungan
+WEND
+
+PRINT "Cukup setelah"; minggu; "minggu"
+== jawab
+DO
+    INPUT "", n
+    jumlah = jumlah + n
+LOOP UNTIL n = 0
+PRINT LTRIM$(STR$(jumlah))
+@@ fungsi
+`SUB` mengerjakan sesuatu, `FUNCTION` menghasilkan nilai. Hasil fungsi diisikan ke namanya sendiri. Keduanya ditulis di bawah program utama.
+== contoh
+sapa "Andi"
+sapa "Dewi"
+PRINT "Luas:"; luas(6, 4)
+
+SUB sapa (nama$)
+    PRINT "Halo, "; nama$; "!"
+END SUB
+
+FUNCTION luas (panjang, lebar)
+    luas = panjang * lebar
+END FUNCTION
+== jawab
+INPUT "", x
+INPUT "", y
+PRINT LTRIM$(STR$(terbesar(x, y)))
+
+FUNCTION terbesar (a, b)
+    IF a > b THEN terbesar = a ELSE terbesar = b
+END FUNCTION
+@@ daftar
+Larik dibuat dengan `DIM` dan ukurannya ditentukan di awal. `DIM buah$(1 TO 4)` menyiapkan empat tempat bernomor 1 sampai 4.
+== contoh
+DIM buah$(1 TO 4)
+buah$(1) = "apel"
+buah$(2) = "jeruk"
+buah$(3) = "mangga"
+buah$(4) = "langsat"
+
+PRINT "Banyak buah:"; UBOUND(buah$)
+PRINT "Buah pertama: "; buah$(1)
+
+FOR i = 1 TO UBOUND(buah$)
+    PRINT LTRIM$(STR$(i)); ". "; buah$(i)
+NEXT i
+== jawab
+INPUT "", n
+DIM kata$(1 TO n)
+FOR i = 1 TO n
+    LINE INPUT kata$(i)
+NEXT i
+FOR i = n TO 1 STEP -1
+    PRINT kata$(i); " ";
+NEXT i
+PRINT
+@@ pasangan
+BASIC tidak punya tabel pasangan bawaan. Caranya, pakai dua larik yang nomornya sejajar: `nama$(2)` dan `jumlah(2)` milik barang yang sama. Data awalnya bisa ditulis di `DATA` lalu dibaca dengan `READ`.
+== contoh
+DIM nama$(1 TO 3), jumlah(1 TO 3)
+FOR i = 1 TO 3
+    READ nama$(i), jumlah(i)
+NEXT i
+DATA beras, 12, gula, 5, kopi, 30
+
+PRINT "Stok gula:"; jumlah(cari("gula", nama$()))
+IF cari("telur", nama$()) = 0 THEN PRINT "Telur ada? tidak" ELSE PRINT "Telur ada? ya"
+
+FOR i = 1 TO 3
+    PRINT nama$(i); ":"; jumlah(i)
+NEXT i
+
+FUNCTION cari (dicari$, daftar$())
+    FOR i = 1 TO UBOUND(daftar$)
+        IF daftar$(i) = dicari$ THEN cari = i
+    NEXT i
+END FUNCTION
+== jawab
+LINE INPUT dicari$
+ketemu = 0
+FOR i = 1 TO 3
+    READ nama$, harga
+    IF nama$ = dicari$ THEN ketemu = harga
+NEXT i
+DATA beras, 15000, gula, 17500, telur, 28000
+
+IF ketemu > 0 THEN PRINT LTRIM$(STR$(ketemu)) ELSE PRINT "Tidak ada"
+@@ objek
+`TYPE` membuat bentuk data sendiri. Tindakannya ditulis sebagai `SUB` biasa yang menerima data itu, dan perubahan di dalam `SUB` ikut terasa di luar.
+== contoh
+TYPE Kucing
+    nama AS STRING
+    umur AS INTEGER
+END TYPE
+
+DIM k AS Kucing
+k.nama = "Belang"
+k.umur = 2
+
+keterangan k
+PRINT k.nama; ": Meong!"
+ulangTahun k
+keterangan k
+
+SUB keterangan (k AS Kucing)
+    PRINT k.nama; " umur"; k.umur; "tahun"
+END SUB
+
+SUB ulangTahun (k AS Kucing)
+    k.umur = k.umur + 1
+END SUB
+== jawab
+TYPE Barang
+    nama AS STRING
+    harga AS LONG
+    jumlah AS LONG
+END TYPE
+
+DIM b AS Barang
+LINE INPUT b.nama
+INPUT "", b.harga
+INPUT "", b.jumlah
+PRINT b.nama; ":"; b.harga * b.jumlah
+@@ galat
+`VAL("12a")` menghasilkan 12 tanpa peringatan, jadi teksnya perlu diperiksa sendiri. Untuk kesalahan saat berjalan, `ON ERROR GOTO` melompat ke bagian penanganan, dan `RESUME NEXT` kembali ke baris berikutnya.
+== contoh
+ubah "12"
+ubah "12a"
+PRINT "Program tetap berjalan"
+
+SUB ubah (teks$)
+    IF bilangan(teks$) THEN
+        PRINT "Hasil:"; VAL(teks$) * 10
+    ELSE
+        PRINT CHR$(34); teks$; CHR$(34); " bukan bilangan"
+    END IF
+END SUB
+
+FUNCTION bilangan (teks$)
+    bilangan = -1
+    FOR i = 1 TO LEN(teks$)
+        IF INSTR("0123456789", MID$(teks$, i, 1)) = 0 THEN bilangan = 0
+    NEXT i
+END FUNCTION
+== jawab
+ON ERROR GOTO nol
+INPUT "", a
+INPUT "", b
+PRINT LTRIM$(STR$(a \ b))
+END
+
+nol:
+PRINT "Tidak bisa dibagi nol"
+RESUME NEXT
+@@ nilai
+Menyaring, mengubah, dan menjumlahkan dikerjakan dengan perulangan biasa. `DATA` boleh dibaca berulang kali, asal diawali `RESTORE`.
+== contoh
+PRINT "Lebih dari 5:";
+FOR i = 1 TO 5
+    READ x
+    IF x > 5 THEN PRINT STR$(x);
+NEXT i
+PRINT
+
+RESTORE
+PRINT "Dikali dua:";
+FOR i = 1 TO 5
+    READ x
+    PRINT STR$(x * 2);
+    jumlah = jumlah + x
+NEXT i
+PRINT
+
+PRINT "Jumlah:"; jumlah
+DATA 3, 8, 5, 12, 7
+== jawab
+INPUT "", n
+FOR x = 2 TO n STEP 2
+    PRINT LTRIM$(STR$(x * x)); " ";
+NEXT x
+PRINT
+@@ proyek
+`PRINT USING` menampilkan nilai menurut pola. Garis miring terbalik mengapit lebar teks, dan setiap tanda pagar mewakili satu angka.
+== contoh
+garis$ = STRING$(30, "-")
+PRINT "WARUNG BU SARI"
+PRINT garis$
+
+FOR i = 1 TO 3
+    READ nama$, jumlah, harga
+    PRINT USING "\        \## x #####"; nama$; jumlah; harga;
+    PRINT USING "##########"; jumlah * harga
+    total = total + jumlah * harga
+NEXT i
+DATA Beras, 2, 15000, Gula, 1, 17500, Telur, 10, 2500
+
+PRINT garis$
+IF total >= 50000 THEN diskon = total \ 10
+kolom "Total", total
+kolom "Diskon 10%", diskon
+kolom "Bayar", total - diskon
+
+SUB kolom (judul$, nilai)
+    PRINT USING "\                  \##########"; judul$; nilai
+END SUB
+== jawab
+INPUT "", n
+FOR i = 1 TO n
+    LINE INPUT nama$
+    INPUT "", harga
+    INPUT "", jumlah
+    subtotal = harga * jumlah
+    total = total + subtotal
+    PRINT nama$; " ="; subtotal
+NEXT i
+
+PRINT "Total ="; total
+IF total >= 100000 THEN
+    PRINT "Diskon ="; total \ 10
+    PRINT "Bayar ="; total - total \ 10
+END IF
+@@ x-gambar | Menggambar di layar | Garis, kotak, dan lingkaran dengan perintah SCREEN
+`SCREEN 12` membuka layar gambar berukuran 640 x 480 titik dengan 16 warna. Titik (0, 0) ada di pojok kiri atas, x bertambah ke kanan, y bertambah ke bawah.
+
+`LINE (x1, y1)-(x2, y2), warna` menggambar garis. Tambahkan `, B` untuk kotak dan `, BF` untuk kotak yang terisi. `CIRCLE (x, y), jari, warna` menggambar lingkaran, dan `PAINT (x, y), warna, batas` mengisi daerah sampai bertemu warna batasnya.
+== gambar
+== contoh
+SCREEN 12
+
+' langit dan tanah
+LINE (0, 0)-(639, 330), 9, BF
+LINE (0, 330)-(639, 479), 2, BF
+
+' matahari
+CIRCLE (530, 90), 45, 14
+PAINT (530, 90), 14, 14
+
+' rumah
+LINE (200, 220)-(420, 380), 7, BF
+LINE (170, 220)-(310, 120), 4
+LINE (310, 120)-(450, 220), 4
+LINE (170, 220)-(450, 220), 4
+PAINT (310, 180), 4, 4
+
+' pintu dan jendela
+LINE (285, 290)-(335, 380), 6, BF
+LINE (220, 250)-(265, 295), 11, BF
+LINE (355, 250)-(400, 295), 11, BF
+== soal
+Gambar bendera Merah Putih di layar `SCREEN 12`: kotak merah (warna 4) dari (170, 120) sampai (470, 220), dan kotak putih (warna 15) dari (170, 220) sampai (470, 320).
+== petunjuk
+Pakai `LINE (x1, y1)-(x2, y2), warna, BF` dua kali.
+== awal
+SCREEN 12
+LINE (170, 120)-(470, 220), 4, BF
+== jawab
+SCREEN 12
+LINE (170, 120)-(470, 220), 4, BF
+LINE (170, 220)-(470, 320), 15, BF
+@@ x-lingkaran | Pola dengan SIN dan COS | Bunga dan spiral dari perulangan
+`COS` dan `SIN` mengubah sudut menjadi titik di lingkaran. Sudutnya memakai radian: satu putaran penuh adalah 2 x 3,14159.
+
+Perulangan yang menambah sudut sedikit demi sedikit membuat titiknya bergerak melingkar. Kalau jarinya ikut berubah, hasilnya jadi bunga atau spiral.
+== gambar
+== contoh
+SCREEN 12
+CONST PI = 3.14159
+
+FOR s = 0 TO 2 * PI STEP .002
+    r = 200 * COS(5 * s)
+    x = 320 + r * COS(s)
+    y = 240 + r * SIN(s)
+    PSET (x, y), 13
+NEXT s
+
+FOR i = 1 TO 6
+    CIRCLE (320, 240), i * 6, 14
+NEXT i
+== soal
+Gambar 12 lingkaran berjari-jari 60 dengan warna 11. Titik tengahnya berjajar melingkar mengelilingi (320, 240) dengan jarak 100, mulai dari sudut 0, dan setiap lingkaran berselisih `2 * PI / 12`.
+== petunjuk
+Titik tengah lingkaran ke-i adalah `(320 + 100 * COS(s), 240 + 100 * SIN(s))` dengan `s = i * 2 * PI / 12`.
+== awal
+SCREEN 12
+CONST PI = 3.14159
+
+CIRCLE (420, 240), 60, 11
+== jawab
+SCREEN 12
+CONST PI = 3.14159
+
+FOR i = 0 TO 11
+    s = i * 2 * PI / 12
+    CIRCLE (320 + 100 * COS(s), 240 + 100 * SIN(s)), 60, 11
+NEXT i

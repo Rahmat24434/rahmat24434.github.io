@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Assembly dari Nol: 11 Pelajaran + Latihan | Kodingku</title>
+<meta name="description" content="Belajar Assembly dalam bahasa Indonesia: 11 pelajaran, contoh yang bisa langsung dijalankan, dan latihan yang diperiksa otomatis. Gratis.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/assembly/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/assembly/">
+<meta property="og:title" content="Belajar Assembly dari Nol: 11 Pelajaran + Latihan | Kodingku">
+<meta property="og:description" content="Belajar Assembly dalam bahasa Indonesia: 11 pelajaran, contoh yang bisa langsung dijalankan, dan latihan yang diperiksa otomatis. Gratis.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","name":"Belajar Assembly","description":"Bicara langsung dengan prosesor, satu perintah demi satu.","inLanguage":"id","isAccessibleForFree":true,"url":"https://urusanku.id/pemrograman/assembly/","provider":{"@type":"Organization","name":"Urusanku","url":"https://urusanku.id/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT3H"},"offers":{"@type":"Offer","price":0,"priceCurrency":"IDR","category":"Free"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bisakah belajar Assembly lewat HP?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Kode ditulis dan dijalankan langsung di halaman ini, dan ada baris tombol simbol supaya tidak repot mencari kurung di papan ketik HP. Kemajuanmu disimpan di perangkat yang kamu pakai."}},{"@type":"Question","name":"Di mana kodenya dijalankan?","acceptedAnswer":{"@type":"Answer","text":"Di perangkatmu sendiri. Kode yang kamu tulis tidak dikirim ke mana pun."}},{"@type":"Question","name":"Apakah Assembly sulit untuk pemula?","acceptedAnswer":{"@type":"Answer","text":"Ya, Assembly termasuk yang sulit. Sebaiknya pelajari dulu satu bahasa yang lebih mudah, baru ke sini."}},{"@type":"Question","name":"Apakah contohnya sudah diperiksa?","acceptedAnswer":{"@type":"Answer","text":"Sudah. Setiap contoh dan jawaban latihan Assembly di sini benar-benar dijalankan lebih dulu, dan hasil yang ditampilkan adalah keluaran aslinya."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Assembly","item":"https://urusanku.id/pemrograman/assembly/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / Assembly</nav>
+<header class="kpb"><div class="tt r-sis bsr"><span><b>Asm</b></span></div><h1>Belajar Assembly</h1><p>Bicara langsung dengan prosesor, satu perintah demi satu.</p></header>
+<section class="dua"><div class="kiri"><dl class="fakta"><dt>Lahir</dt><dd>1947</dd><dt>Pembuat</dt><dd>Kathleen Booth, untuk komputer ARC di London</dd><dt>Tingkat</dt><dd><span class="skl" aria-hidden="true"><i class=ya></i><i class=ya></i><i class=ya></i><i class=ya></i><i class=ya></i></span>Sulit</dd><dt>Tipe data</dt><dd>Tanpa tipe, hanya ukuran</dd><dt>Dipakai untuk</dt><dd>Bagian inti sistem operasi, perangkat kecil, memahami cara kerja komputer</dd><dt>Tahukah kamu</dt><dd>Sebagian besar kode game RollerCoaster Tycoon ditulis dengan assembly oleh satu orang.</dd></dl>
+<div class="baris"><a class="tb isi" data-lanjutkan href="/pemrograman/assembly/menampilkan-teks/">Mulai pelajaran pertama</a><a class="tb" href="/pemrograman/editor/#b=assembly"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2"/> <path d="M11 13h4"/> <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg>Editor Assembly</a><a class="tb" href="/pemrograman/assembly/ringkasan/"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg>Lembar ringkas</a></div><p class="ks" data-kemajuan></p></div>
+<div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Coba langsung</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17</pre><div class="in"><pre><code><i class=d>section</i> <i class=d>.data</i>
+    pesan   <i class=d>db</i> <i class=s>"Halo, dunia!"</i>, <i class=n>10</i>
+    panjang <i class=d>equ</i> $ - pesan
+
+<i class=d>section</i> <i class=d>.text</i>
+    <i class=d>global</i> _start
+<i class=f>
+_start</i>:
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>1</i>          <i class=c>; permintaan nomor 1: tulis</i>
+    <i class=k>mov</i> <i class=t>rdi</i>, <i class=n>1</i>          <i class=c>; tujuannya layar</i>
+    <i class=k>mov</i> <i class=t>rsi</i>, pesan      <i class=c>; alamat teksnya</i>
+    <i class=k>mov</i> <i class=t>rdx</i>, panjang    <i class=c>; panjang teksnya</i>
+    <i class=k>syscall</i>
+
+    <i class=k>mov</i> <i class=t>rax</i>, <i class=n>60</i>         <i class=c>; permintaan nomor 60: selesai</i>
+    <i class=k>xor</i> <i class=t>rdi</i>, <i class=t>rdi</i>        <i class=c>; kode keluar 0, artinya baik-baik saja</i>
+    <i class=k>syscall</i>
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs"><p>Hasil</p><pre>Halo, dunia!</pre></div></div></div></section>
+<section class="bagian"><header><h2>11 pelajaran Assembly</h2><p>Kerjakan berurutan. Setiap pelajaran berisi penjelasan singkat, satu contoh, dan satu latihan.</p></header><ol class="urut"><li data-pl="assembly/menampilkan-teks"><a href="/pemrograman/assembly/menampilkan-teks/"><b>Menampilkan teks</b><small>Meminta tolong sistem operasi</small></a></li><li data-pl="assembly/register-dan-hitungan"><a href="/pemrograman/assembly/register-dan-hitungan/"><b>Register dan hitungan</b><small>mov, add, sub, dan imul</small></a></li><li data-pl="assembly/membagi"><a href="/pemrograman/assembly/membagi/"><b>Membagi</b><small>div memberi hasil bagi dan sisa sekaligus</small></a></li><li data-pl="assembly/menyimpan-di-memori"><a href="/pemrograman/assembly/menyimpan-di-memori/"><b>Menyimpan di memori</b><small>.data, .bss, dan kurung siku</small></a></li><li data-pl="assembly/membandingkan-dan-melompat"><a href="/pemrograman/assembly/membandingkan-dan-melompat/"><b>Membandingkan dan melompat</b><small>cmp, jge, dan jmp</small></a></li><li data-pl="assembly/mengulang"><a href="/pemrograman/assembly/mengulang/"><b>Mengulang</b><small>Lompat kembali ke atas</small></a></li><li data-pl="assembly/menampilkan-bilangan"><a href="/pemrograman/assembly/menampilkan-bilangan/"><b>Menampilkan bilangan</b><small>Mengubah angka menjadi huruf</small></a></li><li data-pl="assembly/menjelajahi-daftar"><a href="/pemrograman/assembly/menjelajahi-daftar/"><b>Menjelajahi daftar</b><small>Alamat yang dihitung</small></a></li><li data-pl="assembly/fungsi-dan-tumpukan"><a href="/pemrograman/assembly/fungsi-dan-tumpukan/"><b>Fungsi dan tumpukan</b><small>call, ret, push, dan pop</small></a></li><li data-pl="assembly/membaca-ketikan"><a href="/pemrograman/assembly/membaca-ketikan/"><b>Membaca ketikan</b><small>syscall nomor 0</small></a></li><li data-pl="assembly/proyek-tabel-perkalian"><a href="/pemrograman/assembly/proyek-tabel-perkalian/"><b>Proyek: tabel perkalian</b><small>Menyatukan semua yang sudah dipelajari</small></a></li></ol></section>
+<section class="bagian bacaan"><h2>Tentang Assembly</h2><p>Prosesor hanya mengerti angka. Assembly memberi nama untuk angka-angka itu: <code>mov</code> memindahkan nilai, <code>add</code> menjumlahkan, <code>jmp</code> melompat. Satu baris assembly menjadi satu perintah prosesor, tidak lebih.</p><p>Hampir tidak ada orang yang membuat aplikasi penuh dengan assembly sekarang. Tetapi setelah mempelajarinya, kamu akan paham apa yang terjadi di balik semua bahasa lain. Contoh di sini memakai assembly x86-64 gaya NASM untuk Linux, dan dijalankan di komputer tiruan di dalam browser. Tombol "Langkah demi langkah" memperlihatkan isi register setelah setiap perintah.</p></section>
+<section class="bagian bacaan"><h2>Memasang Assembly di komputer</h2><ol class="psg"><li><span>Di Ubuntu, jalankan <code>sudo apt install nasm</code>. Di Windows, pakai WSL supaya mendapat Linux di dalamnya.</span></li><li><span>Rakit dengan <code>nasm -f elf64 main.asm</code>.</span></li><li><span>Sambung dan jalankan dengan <code>ld main.o -o main &amp;&amp; ./main</code>.</span></li></ol><p class="ks">Sumber resmi: <a href="https://www.nasm.us/" rel="noopener">nasm.us</a>. Panduan lanjutan dalam bahasa Inggris: <a href="https://www.nasm.us/doc/" rel="noopener">nasm.us</a>.</p></section>
+<section class="bagian bacaan"><h2>Kesalahan yang sering terjadi di Assembly</h2><dl class="slh"><dt>Tertukar alamat dan isi</dt><dd><code>mov rax, angka</code> mengambil alamatnya, <code>mov rax, [angka]</code> mengambil isinya.</dd><dt>Lupa mengosongkan rdx</dt><dd>Sebelum <code>div</code>, tulis <code>xor rdx, rdx</code>.</dd><dt>Register berubah setelah syscall</dt><dd><code>rax</code>, <code>rcx</code>, dan <code>r11</code> tidak bisa dipercaya isinya setelah <code>syscall</code>.</dd><dt>Lupa mengakhiri program</dt><dd>Tanpa panggilan exit, prosesor terus membaca sampah setelah perintah terakhir.</dd></dl></section>
+<section class="bagian bacaan"><h2>Pertanyaan tentang belajar Assembly</h2><dl class="tanya"><dt>Bisakah belajar Assembly lewat HP?</dt><dd>Bisa. Kode ditulis dan dijalankan langsung di halaman ini, dan ada baris tombol simbol supaya tidak repot mencari kurung di papan ketik HP. Kemajuanmu disimpan di perangkat yang kamu pakai.</dd><dt>Di mana kodenya dijalankan?</dt><dd>Di perangkatmu sendiri. Kode yang kamu tulis tidak dikirim ke mana pun.</dd><dt>Apakah Assembly sulit untuk pemula?</dt><dd>Ya, Assembly termasuk yang sulit. Sebaiknya pelajari dulu satu bahasa yang lebih mudah, baru ke sini.</dd><dt>Apakah contohnya sudah diperiksa?</dt><dd>Sudah. Setiap contoh dan jawaban latihan Assembly di sini benar-benar dijalankan lebih dulu, dan hasil yang ditampilkan adalah keluaran aslinya.</dd></dl></section>
+<section class="lain"><h2>Bahasa lain di rumpun sistem</h2><ul><li><a href="/pemrograman/c/">C</a></li><li><a href="/pemrograman/cpp/">C++</a></li><li><a href="/pemrograman/rust/">Rust</a></li><li><a href="/pemrograman/go/">Go</a></li><li><a href="/pemrograman/zig/">Zig</a></li><li><a href="/pemrograman/d/">D</a></li><li><a href="/pemrograman/nim/">Nim</a></li><li><a href="/pemrograman/crystal/">Crystal</a></li><li><a href="/pemrograman/ada/">Ada</a></li><li><a href="/pemrograman/glsl/">GLSL</a></li></ul></section>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"bahasa","b":"assembly","n":"Assembly","s":"","contoh":{"label":"Kode contoh","ringan":1,"keluar":1},"pel":[["menampilkan-teks","Menampilkan teks"],["register-dan-hitungan","Register dan hitungan"],["membagi","Membagi"],["menyimpan-di-memori","Menyimpan di memori"],["membandingkan-dan-melompat","Membandingkan dan melompat"],["mengulang","Mengulang"],["menampilkan-bilangan","Menampilkan bilangan"],["menjelajahi-daftar","Menjelajahi daftar"],["fungsi-dan-tumpukan","Fungsi dan tumpukan"],["membaca-ketikan","Membaca ketikan"],["proyek-tabel-perkalian","Proyek: tabel perkalian"]]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/asm-halaman.js?v=757e606ee9" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

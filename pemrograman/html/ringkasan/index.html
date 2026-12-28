@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas HTML: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) HTML: 10 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/html/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/html/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas HTML: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) HTML: 10 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"HTML","item":"https://urusanku.id/pemrograman/html/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/html/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/html/">HTML</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas HTML</h1><p>10 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/html/">Kembali ke pelajaran HTML</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/html/kerangka-halaman/">Kerangka halaman</a></h2><pre class="kdd"><code><i class=k>&lt;!DOCTYPE</i> <i class=t>html</i><i class=k>&gt;</i>
+<i class=k>&lt;html</i> <i class=t>lang</i>=<i class=s>"id"</i><i class=k>&gt;</i>
+<i class=k>&lt;head</i><i class=k>&gt;</i>
+  <i class=k>&lt;meta</i> <i class=t>charset</i>=<i class=s>"utf-8"</i><i class=k>&gt;</i>
+  <i class=k>&lt;meta</i> <i class=t>name</i>=<i class=s>"viewport"</i> <i class=t>content</i>=<i class=s>"width=device-width, initial-scale=1"</i><i class=k>&gt;</i>
+  <i class=k>&lt;title</i><i class=k>&gt;</i>Halaman pertamaku<i class=k>&lt;/title</i><i class=k>&gt;</i>
+<i class=k>&lt;/head</i><i class=k>&gt;</i>
+<i class=k>&lt;body</i><i class=k>&gt;</i>
+  <i class=k>&lt;h1</i><i class=k>&gt;</i>Halo, dunia!<i class=k>&lt;/h1</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>Ini halaman web pertamaku.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;/body</i><i class=k>&gt;</i>
+<i class=k>&lt;/html</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/judul-dan-paragraf/">Judul dan paragraf</a></h2><pre class="kdd"><code><i class=k>&lt;h1</i><i class=k>&gt;</i>Soto Banjar<i class=k>&lt;/h1</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i><i class=k>&gt;</i>Soto khas <i class=k>&lt;strong</i><i class=k>&gt;</i>Kalimantan Selatan<i class=k>&lt;/strong</i><i class=k>&gt;</i> dengan kuah berempah.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+
+<i class=k>&lt;h2</i><i class=k>&gt;</i>Cara menyajikan<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i><i class=k>&gt;</i>Sajikan <i class=k>&lt;em</i><i class=k>&gt;</i>selagi panas<i class=k>&lt;/em</i><i class=k>&gt;</i> bersama ketupat.<i class=k>&lt;br</i><i class=k>&gt;</i>Tambahkan jeruk nipis secukupnya.<i class=k>&lt;/p</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/tautan/">Tautan</a></h2><pre class="kdd"><code><i class=k>&lt;p</i><i class=k>&gt;</i>Hubungi kami di <i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"tel:+6281234567890"</i><i class=k>&gt;</i>0812-3456-7890<i class=k>&lt;/a</i><i class=k>&gt;</i>
+atau lihat <i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"#menu"</i><i class=k>&gt;</i>daftar menu<i class=k>&lt;/a</i><i class=k>&gt;</i>.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+
+<i class=k>&lt;p</i><i class=k>&gt;</i><i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"https://id.wikipedia.org/wiki/HTML"</i> <i class=t>target</i>=<i class=s>"_blank"</i><i class=k>&gt;</i>Baca tentang HTML di Wikipedia<i class=k>&lt;/a</i><i class=k>&gt;</i><i class=k>&lt;/p</i><i class=k>&gt;</i>
+
+<i class=k>&lt;h2</i> <i class=t>id</i>=<i class=s>"menu"</i><i class=k>&gt;</i>Daftar menu<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i><i class=k>&gt;</i>Nasi kuning, soto, dan teh manis.<i class=k>&lt;/p</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/gambar/">Gambar</a></h2><pre class="kdd"><code><i class=k>&lt;figure</i><i class=k>&gt;</i>
+  <i class=k>&lt;img</i> <i class=t>src</i>=<i class=s>"/pemrograman/gambar/kucing.svg"</i> <i class=t>alt</i>=<i class=s>"Kucing oranye sedang duduk"</i> <i class=t>width</i>=<i class=s>"180"</i> <i class=t>height</i>=<i class=s>"180"</i><i class=k>&gt;</i>
+  <i class=k>&lt;figcaption</i><i class=k>&gt;</i>Belang, kucing penjaga warung<i class=k>&lt;/figcaption</i><i class=k>&gt;</i>
+<i class=k>&lt;/figure</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/daftar/">Daftar</a></h2><pre class="kdd"><code><i class=k>&lt;h2</i><i class=k>&gt;</i>Bahan<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+<i class=k>&lt;ul</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Beras<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Santan<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Kunyit<i class=k>&lt;/li</i><i class=k>&gt;</i>
+<i class=k>&lt;/ul</i><i class=k>&gt;</i>
+
+<i class=k>&lt;h2</i><i class=k>&gt;</i>Langkah<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+<i class=k>&lt;ol</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Cuci beras<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Masak bersama santan dan kunyit<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Sajikan hangat<i class=k>&lt;/li</i><i class=k>&gt;</i>
+<i class=k>&lt;/ol</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/tabel/">Tabel</a></h2><pre class="kdd"><code><i class=k>&lt;table</i><i class=k>&gt;</i>
+  <i class=k>&lt;thead</i><i class=k>&gt;</i>
+    <i class=k>&lt;tr</i><i class=k>&gt;</i><i class=k>&lt;th</i><i class=k>&gt;</i>Barang<i class=k>&lt;/th</i><i class=k>&gt;</i><i class=k>&lt;th</i><i class=k>&gt;</i>Harga<i class=k>&lt;/th</i><i class=k>&gt;</i><i class=k>&lt;/tr</i><i class=k>&gt;</i>
+  <i class=k>&lt;/thead</i><i class=k>&gt;</i>
+  <i class=k>&lt;tbody</i><i class=k>&gt;</i>
+    <i class=k>&lt;tr</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>Beras 5 kg<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>78.000<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;/tr</i><i class=k>&gt;</i>
+    <i class=k>&lt;tr</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>Gula 1 kg<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>18.000<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;/tr</i><i class=k>&gt;</i>
+  <i class=k>&lt;/tbody</i><i class=k>&gt;</i>
+  <i class=k>&lt;tfoot</i><i class=k>&gt;</i>
+    <i class=k>&lt;tr</i><i class=k>&gt;</i><i class=k>&lt;th</i><i class=k>&gt;</i>Total<i class=k>&lt;/th</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>96.000<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;/tr</i><i class=k>&gt;</i>
+  <i class=k>&lt;/tfoot</i><i class=k>&gt;</i>
+<i class=k>&lt;/table</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/formulir/">Formulir</a></h2><pre class="kdd"><code><i class=k>&lt;form</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>
+    <i class=k>&lt;label</i> <i class=t>for</i>=<i class=s>"nama"</i><i class=k>&gt;</i>Nama<i class=k>&lt;/label</i><i class=k>&gt;</i><i class=k>&lt;br</i><i class=k>&gt;</i>
+    <i class=k>&lt;input</i> <i class=t>id</i>=<i class=s>"nama"</i> <i class=t>name</i>=<i class=s>"nama"</i> <i class=t>required</i><i class=k>&gt;</i>
+  <i class=k>&lt;/p</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>
+    <i class=k>&lt;label</i> <i class=t>for</i>=<i class=s>"umur"</i><i class=k>&gt;</i>Umur<i class=k>&lt;/label</i><i class=k>&gt;</i><i class=k>&lt;br</i><i class=k>&gt;</i>
+    <i class=k>&lt;input</i> <i class=t>id</i>=<i class=s>"umur"</i> <i class=t>name</i>=<i class=s>"umur"</i> <i class=t>type</i>=<i class=s>"number"</i> <i class=t>min</i>=<i class=s>"1"</i> <i class=t>max</i>=<i class=s>"120"</i><i class=k>&gt;</i>
+  <i class=k>&lt;/p</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>
+    <i class=k>&lt;label</i> <i class=t>for</i>=<i class=s>"kota"</i><i class=k>&gt;</i>Kecamatan<i class=k>&lt;/label</i><i class=k>&gt;</i><i class=k>&lt;br</i><i class=k>&gt;</i>
+    <i class=k>&lt;select</i> <i class=t>id</i>=<i class=s>"kota"</i> <i class=t>name</i>=<i class=s>"kota"</i><i class=k>&gt;</i>
+      <i class=k>&lt;option</i><i class=k>&gt;</i>Murung Pudak<i class=k>&lt;/option</i><i class=k>&gt;</i>
+      <i class=k>&lt;option</i><i class=k>&gt;</i>Tanjung<i class=k>&lt;/option</i><i class=k>&gt;</i>
+      <i class=k>&lt;option</i><i class=k>&gt;</i>Haruai<i class=k>&lt;/option</i><i class=k>&gt;</i>
+    <i class=k>&lt;/select</i><i class=k>&gt;</i>
+  <i class=k>&lt;/p</i><i class=k>&gt;</i>
+  <i class=k>&lt;button</i><i class=k>&gt;</i>Daftar<i class=k>&lt;/button</i><i class=k>&gt;</i>
+<i class=k>&lt;/form</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/bagian-halaman/">Bagian halaman</a></h2><pre class="kdd"><code><i class=k>&lt;header</i><i class=k>&gt;</i>
+  <i class=k>&lt;h1</i><i class=k>&gt;</i>Kabar Desa<i class=k>&lt;/h1</i><i class=k>&gt;</i>
+  <i class=k>&lt;nav</i><i class=k>&gt;</i><i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"#berita"</i><i class=k>&gt;</i>Berita<i class=k>&lt;/a</i><i class=k>&gt;</i> <i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"#kontak"</i><i class=k>&gt;</i>Kontak<i class=k>&lt;/a</i><i class=k>&gt;</i><i class=k>&lt;/nav</i><i class=k>&gt;</i>
+<i class=k>&lt;/header</i><i class=k>&gt;</i>
+
+<i class=k>&lt;main</i> <i class=t>id</i>=<i class=s>"berita"</i><i class=k>&gt;</i>
+  <i class=k>&lt;article</i><i class=k>&gt;</i>
+    <i class=k>&lt;h2</i><i class=k>&gt;</i>Panen raya minggu ini<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+    <i class=k>&lt;p</i><i class=k>&gt;</i>Warga mulai memanen padi di sawah utara.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+  <i class=k>&lt;/article</i><i class=k>&gt;</i>
+<i class=k>&lt;/main</i><i class=k>&gt;</i>
+
+<i class=k>&lt;footer</i> <i class=t>id</i>=<i class=s>"kontak"</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>Kantor desa buka Senin sampai Jumat.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;/footer</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/elemen-siap-pakai/">Elemen siap pakai</a></h2><pre class="kdd"><code><i class=k>&lt;details</i><i class=k>&gt;</i>
+  <i class=k>&lt;summary</i><i class=k>&gt;</i>Apakah menerima pesanan?<i class=k>&lt;/summary</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>Ya, pesan paling lambat sehari sebelumnya.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;/details</i><i class=k>&gt;</i>
+
+<i class=k>&lt;p</i><i class=k>&gt;</i>Tugas selesai: <i class=k>&lt;progress</i> <i class=t>value</i>=<i class=s>"3"</i> <i class=t>max</i>=<i class=s>"5"</i><i class=k>&gt;</i><i class=k>&lt;/progress</i><i class=k>&gt;</i> 3 dari 5<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i><i class=k>&gt;</i>Isi tandon: <i class=k>&lt;meter</i> <i class=t>value</i>=<i class=s>"70"</i> <i class=t>min</i>=<i class=s>"0"</i> <i class=t>max</i>=<i class=s>"100"</i><i class=k>&gt;</i><i class=k>&lt;/meter</i><i class=k>&gt;</i> 70%<i class=k>&lt;/p</i><i class=k>&gt;</i></code></pre></section><section><h2><a href="/pemrograman/html/proyek-halaman-warung/">Proyek: halaman warung</a></h2><pre class="kdd"><code><i class=k>&lt;header</i><i class=k>&gt;</i>
+  <i class=k>&lt;h1</i><i class=k>&gt;</i>Warung Bu Sari<i class=k>&lt;/h1</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>Masakan Banjar sejak 1998<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;/header</i><i class=k>&gt;</i>
+
+<i class=k>&lt;main</i><i class=k>&gt;</i>
+  <i class=k>&lt;h2</i><i class=k>&gt;</i>Menu hari ini<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+  <i class=k>&lt;table</i><i class=k>&gt;</i>
+    <i class=k>&lt;tr</i><i class=k>&gt;</i><i class=k>&lt;th</i><i class=k>&gt;</i>Menu<i class=k>&lt;/th</i><i class=k>&gt;</i><i class=k>&lt;th</i><i class=k>&gt;</i>Harga<i class=k>&lt;/th</i><i class=k>&gt;</i><i class=k>&lt;/tr</i><i class=k>&gt;</i>
+    <i class=k>&lt;tr</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>Nasi kuning<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>12.000<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;/tr</i><i class=k>&gt;</i>
+    <i class=k>&lt;tr</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>Soto Banjar<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;td</i><i class=k>&gt;</i>18.000<i class=k>&lt;/td</i><i class=k>&gt;</i><i class=k>&lt;/tr</i><i class=k>&gt;</i>
+  <i class=k>&lt;/table</i><i class=k>&gt;</i>
+
+  <i class=k>&lt;h2</i><i class=k>&gt;</i>Pesan<i class=k>&lt;/h2</i><i class=k>&gt;</i>
+  <i class=k>&lt;form</i><i class=k>&gt;</i>
+    <i class=k>&lt;label</i> <i class=t>for</i>=<i class=s>"pesanan"</i><i class=k>&gt;</i>Pesananmu<i class=k>&lt;/label</i><i class=k>&gt;</i>
+    <i class=k>&lt;input</i> <i class=t>id</i>=<i class=s>"pesanan"</i> <i class=t>name</i>=<i class=s>"pesanan"</i> <i class=t>required</i><i class=k>&gt;</i>
+    <i class=k>&lt;button</i><i class=k>&gt;</i>Kirim<i class=k>&lt;/button</i><i class=k>&gt;</i>
+  <i class=k>&lt;/form</i><i class=k>&gt;</i>
+<i class=k>&lt;/main</i><i class=k>&gt;</i>
+
+<i class=k>&lt;footer</i><i class=k>&gt;</i>
+  <i class=k>&lt;p</i><i class=k>&gt;</i>Telepon: <i class=k>&lt;a</i> <i class=t>href</i>=<i class=s>"tel:+6281234567890"</i><i class=k>&gt;</i>0812-3456-7890<i class=k>&lt;/a</i><i class=k>&gt;</i><i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;/footer</i><i class=k>&gt;</i></code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

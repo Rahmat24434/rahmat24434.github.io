@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pewarisan dan interface dengan C#: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Pewarisan dan interface dengan C#: contoh program yang bisa langsung dijalankan, penjelasan singkat, dan latihan dengan pemeriksaan otomatis. Gratis.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/csharp/pewarisan-dan-interface/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/csharp/pewarisan-dan-interface/">
+<meta property="og:title" content="Pewarisan dan interface dengan C#: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Pewarisan dan interface dengan C#: contoh program yang bisa langsung dijalankan, penjelasan singkat, dan latihan dengan pemeriksaan otomatis. Gratis.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pewarisan dan interface dengan C#","description":"Berbagi perilaku antarkelas","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Pewarisan dan interface","url":"https://urusanku.id/pemrograman/csharp/pewarisan-dan-interface/","isPartOf":{"@type":"Course","name":"Belajar C#","url":"https://urusanku.id/pemrograman/csharp/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"C#","item":"https://urusanku.id/pemrograman/csharp/"},{"@type":"ListItem","position":3,"name":"Pewarisan dan interface","item":"https://urusanku.id/pemrograman/csharp/pewarisan-dan-interface/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/csharp/">C#</a> / Pewarisan dan interface</nav>
+<header class="kpl1"><h1>Pewarisan dan interface dengan C#</h1><p>Berbagi perilaku antarkelas</p></header>
+<section class="dua"><div class="kiri"><p>Metode induk yang boleh diganti diberi tanda <code>virtual</code>, penggantinya diberi tanda <code>override</code>. Kelas <code>abstract</code> tidak bisa dibuat objeknya, hanya untuk diwarisi.</p><p>Interface diawali huruf I menurut kebiasaan. Satu kelas boleh memenuhi banyak interface.</p></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27</pre><div class="in"><pre><code><i class=k>using</i> System;
+
+Hewan[] kandang = { <i class=k>new</i> <i class=f>Ayam</i>(<i class=s>"Jago"</i>), <i class=k>new</i> <i class=f>Sapi</i>(<i class=s>"Moli"</i>) };
+<i class=k>foreach</i> (<i class=k>var</i> h <i class=k>in</i> kandang)
+{
+    <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{h.Nama}: {h.Suara()}"</i>);
+    <i class=k>if</i> (h <i class=k>is</i> IDiperah p) <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{h.Nama} memberi {p.Liter} liter susu"</i>);
+}
+
+<i class=k>interface</i> IDiperah { <i class=t>int</i> Liter { <i class=k>get</i>; } }
+
+<i class=k>abstract</i> <i class=k>class</i> <i class=f>Hewan</i>(<i class=t>string</i> nama)
+{
+    <i class=k>public</i> <i class=t>string</i> Nama =&gt; nama;
+    <i class=k>public</i> <i class=k>abstract</i> <i class=t>string</i> <i class=f>Suara</i>();
+}
+
+<i class=k>class</i> <i class=f>Ayam</i>(<i class=t>string</i> nama) : <i class=f>Hewan</i>(nama)
+{
+    <i class=k>public</i> <i class=k>override</i> <i class=t>string</i> <i class=f>Suara</i>() =&gt; <i class=s>"kukuruyuk"</i>;
+}
+
+<i class=k>class</i> <i class=f>Sapi</i>(<i class=t>string</i> nama) : <i class=f>Hewan</i>(nama), IDiperah
+{
+    <i class=k>public</i> <i class=t>int</i> Liter =&gt; <i class=n>12</i>;
+    <i class=k>public</i> <i class=k>override</i> <i class=t>string</i> <i class=f>Suara</i>() =&gt; <i class=s>"moo"</i>;
+}
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs"><p>Hasil</p><pre>Jago: kukuruyuk
+Moli: moo
+Moli memberi 12 liter susu</pre></div></div><p class="ks">Kode C# dikompilasi di Compiler Explorer atau Wandbox, layanan umum yang gratis. Jangan menulis kata sandi atau data pribadi di dalam kode.</p></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Buat kelas abstrak <code>Bentuk</code> dengan metode <code>double Luas()</code>, lalu <code>Persegi</code> dan <code>Segitiga</code> (alas dan tinggi). Baca jenisnya. Untuk <code>persegi</code> baca satu sisi, untuk <code>segitiga</code> baca alas dan tinggi. Tampilkan luasnya.</p><div class="cth"><div class="dg"><div><b>Kalau masukannya</b><pre>persegi
+5</pre></div><div><b>Hasilnya</b><pre>25</pre></div></div></div><details class="pt"><summary>Petunjuk</summary><div><p>Simpan hasilnya dalam variabel bertipe <code>Bentuk</code>, lalu panggil <code>Luas()</code>.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5</pre><div class="in"><pre><code><i class=k>using</i> System;
+
+<i class=c>// Baca satu baris: Console.ReadLine() ?? ""</i>
+<i class=c>// Baca satu bilangan: int.Parse(Console.ReadLine() ?? "0")</i>
+<i class=t>Console</i>.<i class=f>WriteLine</i>();
+</code></pre></div></div></div><div class="msk"><label for="ms-l">Masukan program</label><textarea id="ms-l" spellcheck="false">persegi
+5</textarea><small>Dipakai tombol Jalankan. Tombol Periksa memakai masukannya sendiri.</small></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/csharp/linq-lebih-jauh/"><span>Sebelumnya</span><b>LINQ lebih jauh</b></a><a href="/pemrograman/csharp/async-dan-await/"><span>Berikutnya</span><b>async dan await</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"csharp","n":"C#","s":"pewarisan-dan-interface","j":"Pewarisan dan interface","t":"x-waris","contoh":{"label":"Kode contoh","keluar":1},"latihan":{"jawab":"using System;\n\ndouble Baca() => double.Parse(Console.ReadLine() ?? \"0\");\nstring jenis = Console.ReadLine() ?? \"\";\nBentuk b = jenis == \"persegi\" ? new Persegi(Baca()) : new Segitiga(Baca(), Baca());\nConsole.WriteLine(b.Luas());\n\nabstract class Bentuk\n{\n    public abstract double Luas();\n}\n\nclass Persegi(double sisi) : Bentuk\n{\n    public override double Luas() => sisi * sisi;\n}\n\nclass Segitiga(double alas, double tinggi) : Bentuk\n{\n    public override double Luas() => alas * tinggi / 2;\n}","label":"Kode jawaban","kunci":"csharp/pewarisan-dan-interface","kasus":[["persegi\n5","25"],["segitiga\n6\n4","12"]],"masuk":"persegi\n5"},"lanjut":["/pemrograman/csharp/async-dan-await/","async dan await"]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

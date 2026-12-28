@@ -1,0 +1,572 @@
+nama: JavaScript
+singkat: JS
+tahun: 1995
+oleh: Brendan Eich
+berkas: main.js
+situs: https://developer.mozilla.org/id/docs/Web/JavaScript
+dok: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+sulit: 2
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Bahasa yang dipahami semua browser, dari tombol sampai aplikasi web.
+pakai: Halaman web|Server dengan Node.js|Aplikasi HP|Game di browser
+terkenal: Semua browser menjalankannya. Hampir setiap situs yang kamu buka memakai JavaScript.
+@@ tentang
+JavaScript lahir untuk membuat halaman web bisa bereaksi: menu yang terbuka, formulir yang diperiksa, peta yang bisa digeser. Sampai sekarang inilah bahasa pemrograman yang dijalankan langsung oleh browser.
+
+Sejak ada Node.js, bahasa yang sama juga dipakai di server. Satu bahasa untuk depan dan belakang membuatnya jadi pilihan pertama banyak pengembang web. Namanya mirip Java, tetapi keduanya bahasa yang berbeda.
+@@ pasang
+Tidak perlu memasang apa pun untuk mulai. Tekan F12 di browser laptop, buka tab Console, lalu ketik kodenya di sana.
+Untuk menjalankan berkas di luar browser, unduh Node.js versi LTS dari nodejs.org.
+Simpan sebagai `main.js`, lalu jalankan dengan `node main.js`.
+@@ salah
+Memakai == : Pakai `===` untuk membandingkan. `==` mengubah tipenya diam-diam, sehingga `"" == 0` dianggap benar.
+Angka yang ternyata teks: Isi kolom formulir dan `prompt()` selalu berupa teks. `"2" + 1` hasilnya `"21"`. Ubah dulu dengan `Number()`.
+Lupa await: Fungsi `async` mengembalikan janji, bukan hasilnya. Tambahkan `await` di depannya.
+Mengubah const: Variabel `const` tidak bisa diisi ulang. Pakai `let` kalau isinya memang berubah.
+@@ halo
+`console.log()` menampilkan sesuatu ke konsol. Teks diapit kutip dua, kutip satu, atau kutip balik.
+
+Komentar satu baris diawali `//`. Titik koma di akhir perintah boleh dihilangkan, tetapi kebanyakan orang tetap menulisnya.
+== contoh
+// Baris ini komentar, tidak dijalankan
+console.log("Halo, dunia!");
+console.log("Ini program JavaScript pertamaku.");
+== jawab
+console.log("Selamat datang!");
+console.log("Aku belajar JavaScript.");
+@@ variabel
+Pakai `const` untuk nilai yang tidak diisi ulang dan `let` untuk yang berubah. Kode lama masih banyak memakai `var`, tetapi sebaiknya dihindari.
+
+Teks yang diapit kutip balik boleh berisi `${ }`. Isinya diganti dengan nilai variabel. JavaScript hanya punya satu tipe bilangan, jadi bulat dan pecahan sama-sama `number`.
+== contoh
+const nama = "Budi";
+let umur = 15;
+const tinggi = 162.5;
+const pelajar = true;
+
+console.log(`Nama: ${nama}`);
+console.log(`Umur: ${umur}`);
+console.log(`Tinggi: ${tinggi}`);
+console.log(`Pelajar: ${pelajar}`);
+== jawab
+const barang = "Buku tulis";
+const harga = 4500;
+console.log(`${barang} harganya ${harga} rupiah`);
+@@ hitung
+Pembagian selalu menghasilkan pecahan. Untuk hasil bagi bulat, buang angka di belakang komanya dengan `Math.trunc()`, atau bulatkan ke bawah dengan `Math.floor()`. Sisa bagi memakai `%` dan pangkat memakai `**`.
+== contoh
+const a = 17;
+const b = 5;
+console.log(`${a} + ${b} = ${a + b}`);
+console.log(`${a} - ${b} = ${a - b}`);
+console.log(`${a} x ${b} = ${a * b}`);
+console.log(`${a} : ${b} = ${Math.trunc(a / b)} sisa ${a % b}`);
+console.log(`Pecahan: ${a / b}`);
+== jawab
+const menit = 250;
+const jam = Math.trunc(menit / 60);
+console.log(`${jam} jam ${menit % 60} menit`);
+@@ teks
+Panjang teks ada di `.length`, tanpa tanda kurung karena bukan fungsi. `.slice(0, 4)` mengambil dari indeks 0 sampai sebelum indeks 4.
+
+Metode teks bisa disambung: `kata.slice(0, 3).toUpperCase()`.
+== contoh
+const nama = "Siti Aminah";
+console.log("Halo, " + nama + "!");
+console.log("Panjang: " + nama.length);
+console.log(nama.toUpperCase());
+console.log(nama.slice(0, 4));
+== jawab
+const kata = "Kalimantan";
+console.log(kata.length);
+console.log(kata.slice(0, 3).toUpperCase());
+@@ masukan
+Di browser, cara paling cepat meminta ketikan adalah `prompt()`. Hasilnya selalu teks, jadi ubah dengan `Number()` sebelum dihitung.
+
+Di halaman web sungguhan, masukan biasanya diambil dari kolom formulir. Kamu akan mencobanya di pelajaran tentang klik.
+== contoh
+const nama = prompt("Siapa namamu?");
+const lahir = Number(prompt("Tahun lahir?"));
+console.log(`Halo, ${nama}!`);
+console.log(`Tahun 2027 umurmu ${2027 - lahir}.`);
+== jawab
+const nama = prompt();
+const umur = Number(prompt());
+console.log(`${nama} tahun depan berumur ${umur + 1} tahun`);
+@@ jika
+Syarat ditulis di dalam kurung, isinya di dalam kurung kurawal. "Dan" ditulis `&&`, "atau" ditulis `||`, "bukan" ditulis `!`.
+
+Bandingkan dengan `===` dan `!==`. Versi yang lebih pendek, `==` dan `!=`, sering memberi hasil yang mengejutkan.
+== contoh
+const nilai = 78;
+
+if (nilai >= 70) {
+  console.log("Lulus");
+} else {
+  console.log("Belum lulus");
+}
+
+if (nilai >= 85) {
+  console.log("Predikat A");
+} else if (nilai >= 75) {
+  console.log("Predikat B");
+} else {
+  console.log("Predikat C");
+}
+== jawab
+const n = Number(prompt());
+if (n % 2 === 0) {
+  console.log("Genap");
+} else {
+  console.log("Ganjil");
+}
+@@ pilihan
+`switch` mencocokkan satu nilai dengan beberapa `case`. Akhiri setiap `case` dengan `break`. Kalau lupa, program terus masuk ke `case` di bawahnya.
+
+Sifat itu kadang sengaja dipakai, seperti `case 6` dan `case 7` di contoh, yang isinya sama.
+== contoh
+const hari = 3;
+let nama;
+
+switch (hari) {
+  case 1: nama = "Senin"; break;
+  case 2: nama = "Selasa"; break;
+  case 3: nama = "Rabu"; break;
+  default: nama = "hari lain";
+}
+console.log(`Hari ke-${hari}: ${nama}`);
+
+switch (hari) {
+  case 6:
+  case 7:
+    console.log("Libur");
+    break;
+  default:
+    console.log("Masuk sekolah");
+}
+== jawab
+const bulan = Number(prompt());
+switch (bulan) {
+  case 2:
+    console.log(28);
+    break;
+  case 4:
+  case 6:
+  case 9:
+  case 11:
+    console.log(30);
+    break;
+  default:
+    console.log(31);
+}
+@@ ulang
+Bagian dalam kurung `for` ada tiga, dipisah titik koma: nilai awal, syarat untuk terus mengulang, dan perubahan di setiap akhir putaran. `i++` berarti `i` ditambah satu.
+
+`console.log()` selalu pindah baris. Kalau ingin sebaris, kumpulkan dulu teksnya dalam variabel.
+== contoh
+let baris = "";
+for (let i = 1; i <= 5; i++) {
+  baris += i + " ";
+}
+console.log(baris);
+
+baris = "";
+for (let i = 10; i > 0; i -= 2) {
+  baris += i + " ";
+}
+console.log(baris);
+
+for (let i = 1; i <= 3; i++) {
+  console.log("*".repeat(i));
+}
+== jawab
+const n = Number(prompt());
+for (let i = 1; i <= 5; i++) {
+  console.log(`${n} x ${i} = ${n * i}`);
+}
+@@ selama
+`while` memeriksa syaratnya sebelum setiap putaran. Ada juga `do { } while ( )` yang memeriksa di akhir, jadi isinya pasti dikerjakan minimal sekali.
+
+`break` keluar dari perulangan, `continue` melompat ke putaran berikutnya.
+== contoh
+let tabungan = 10000;
+let minggu = 0;
+
+while (tabungan < 25000) {
+  tabungan += 5000;
+  minggu++;
+  console.log(`Minggu ${minggu}: ${tabungan}`);
+}
+
+console.log(`Cukup setelah ${minggu} minggu`);
+== jawab
+let jumlah = 0;
+let n = Number(prompt());
+while (n !== 0) {
+  jumlah += n;
+  n = Number(prompt());
+}
+console.log(jumlah);
+@@ fungsi
+Fungsi dibuat dengan kata `function`. Ada bentuk yang lebih pendek bernama fungsi panah: `(p, l) => p * l`. Kalau isinya cuma satu hitungan, `return` dan kurung kurawalnya boleh dihilangkan.
+
+Kedua bentuk itu dipakai di mana-mana, jadi biasakan membaca dua-duanya.
+== contoh
+function sapa(nama) {
+  console.log(`Halo, ${nama}!`);
+}
+
+const luas = (panjang, lebar) => panjang * lebar;
+
+sapa("Andi");
+sapa("Dewi");
+console.log(`Luas: ${luas(6, 4)}`);
+== jawab
+function terbesar(a, b) {
+  if (a > b) return a;
+  return b;
+}
+
+const x = Number(prompt());
+const y = Number(prompt());
+console.log(terbesar(x, y));
+@@ daftar
+Daftar di JavaScript bernama array. `push()` menambah isi di belakang, `length` menunjukkan banyaknya, dan indeksnya mulai dari 0.
+
+`forEach()` mengunjungi setiap isi. Fungsi di dalamnya menerima isi dan nomor indeksnya.
+== contoh
+const buah = ["apel", "jeruk", "mangga"];
+buah.push("langsat");
+
+console.log(`Banyak buah: ${buah.length}`);
+console.log(`Buah pertama: ${buah[0]}`);
+
+buah.forEach((b, i) => {
+  console.log(`${i + 1}. ${b}`);
+});
+== jawab
+const n = Number(prompt());
+const data = [];
+for (let i = 0; i < n; i++) {
+  data.push(Number(prompt()));
+}
+console.log(data.reverse().join(" "));
+@@ pasangan
+Pasangan kunci dan nilai paling sering disimpan dalam objek biasa, ditulis dengan kurung kurawal. Ambil isinya dengan titik, `stok.gula`, atau kurung siku kalau kuncinya ada di variabel, `stok[nama]`.
+
+Untuk data yang sering ditambah dan dihapus, ada `Map` yang memang dibuat khusus untuk itu.
+== contoh
+const stok = { beras: 10, gula: 5 };
+stok.beras = 12;
+stok.kopi = 30;
+
+console.log(`Stok gula: ${stok.gula}`);
+console.log(`Telur ada? ${"telur" in stok ? "ya" : "tidak"}`);
+
+for (const [nama, jumlah] of Object.entries(stok)) {
+  console.log(`${nama}: ${jumlah}`);
+}
+== jawab
+const harga = new Map([["beras", 15000], ["gula", 17500], ["telur", 28000]]);
+const barang = prompt();
+console.log(harga.has(barang) ? harga.get(barang) : "Tidak ada");
+@@ objek
+`class` adalah cetakan objek. `constructor` dijalankan saat objek dibuat dengan `new`, dan `this` menunjuk ke objek yang sedang dipakai.
+== contoh
+class Kucing {
+  constructor(nama, umur) {
+    this.nama = nama;
+    this.umur = umur;
+  }
+
+  suara() {
+    console.log(`${this.nama}: Meong!`);
+  }
+
+  ulangTahun() {
+    this.umur++;
+  }
+}
+
+const k = new Kucing("Belang", 2);
+console.log(`${k.nama} umur ${k.umur} tahun`);
+k.suara();
+k.ulangTahun();
+console.log(`${k.nama} umur ${k.umur} tahun`);
+== jawab
+class Barang {
+  constructor(nama, harga, jumlah) {
+    this.nama = nama;
+    this.harga = harga;
+    this.jumlah = jumlah;
+  }
+
+  total() {
+    return this.harga * this.jumlah;
+  }
+}
+
+const b = new Barang(prompt(), Number(prompt()), Number(prompt()));
+console.log(`${b.nama}: ${b.total()}`);
+@@ galat
+JavaScript jarang mengeluh. `Number("12a")` tidak membuat program berhenti, tetapi menghasilkan `NaN`, singkatan dari "bukan bilangan". Karena itu kamu sering harus memeriksa sendiri lalu melempar kesalahan dengan `throw`.
+
+`try` dan `catch` menangkap kesalahan yang dilempar. Membagi dengan nol juga tidak dianggap kesalahan, hasilnya `Infinity`.
+== contoh
+function ubah(teks) {
+  const angka = Number(teks);
+  if (Number.isNaN(angka)) {
+    throw new Error(`"${teks}" bukan bilangan`);
+  }
+  return angka;
+}
+
+for (const teks of ["12", "12a"]) {
+  try {
+    console.log(`Hasil: ${ubah(teks) * 10}`);
+  } catch (e) {
+    console.log(e.message);
+  }
+}
+console.log("Program tetap berjalan");
+== jawab
+function bagi(a, b) {
+  if (b === 0) throw new Error("Tidak bisa dibagi nol");
+  return Math.trunc(a / b);
+}
+
+const a = Number(prompt());
+const b = Number(prompt());
+try {
+  console.log(bagi(a, b));
+} catch (e) {
+  console.log(e.message);
+}
+@@ nilai
+Array punya metode yang menerima fungsi: `filter()` menyaring, `map()` mengubah setiap isi, dan `reduce()` meringkas semuanya menjadi satu nilai. Hasilnya array baru, yang lama tidak berubah.
+
+Pola ini ada di hampir semua kode React dan aplikasi web masa kini.
+== contoh
+const angka = [3, 8, 5, 12, 7];
+
+const besar = angka.filter((x) => x > 5);
+const duaKali = angka.map((x) => x * 2);
+const jumlah = angka.reduce((total, x) => total + x, 0);
+
+console.log(`Lebih dari 5: ${besar.join(" ")}`);
+console.log(`Dikali dua: ${duaKali.join(" ")}`);
+console.log(`Jumlah: ${jumlah}`);
+== jawab
+const n = Number(prompt());
+const deret = Array.from({ length: n }, (_, i) => i + 1);
+console.log(deret.filter((x) => x % 2 === 0).map((x) => x * x).join(" "));
+@@ proyek
+`padEnd(10)` menambah spasi di belakang sampai panjangnya 10, `padStart(5)` menambah di depan. Dengan keduanya, kolom struk jadi lurus. `padStart()` hanya ada pada teks, jadi angkanya diubah dulu dengan `String()`.
+== contoh
+const keranjang = [
+  { nama: "Beras", jumlah: 2, harga: 15000 },
+  { nama: "Gula", jumlah: 1, harga: 17500 },
+  { nama: "Telur", jumlah: 10, harga: 2500 },
+];
+const garis = "-".repeat(30);
+const kanan = (isi, lebar) => String(isi).padStart(lebar);
+
+console.log("WARUNG BU SARI");
+console.log(garis);
+for (const b of keranjang) {
+  console.log(b.nama.padEnd(10) + kanan(b.jumlah, 2) + " x " + kanan(b.harga, 5) + kanan(b.jumlah * b.harga, 10));
+}
+console.log(garis);
+
+const total = keranjang.reduce((t, b) => t + b.jumlah * b.harga, 0);
+const diskon = total >= 50000 ? total * 0.1 : 0;
+console.log("Total".padEnd(20) + kanan(total, 10));
+console.log("Diskon 10%".padEnd(20) + kanan(diskon, 10));
+console.log("Bayar".padEnd(20) + kanan(total - diskon, 10));
+== jawab
+const n = Number(prompt());
+let total = 0;
+for (let i = 0; i < n; i++) {
+  const nama = prompt();
+  const harga = Number(prompt());
+  const jumlah = Number(prompt());
+  const subtotal = harga * jumlah;
+  total += subtotal;
+  console.log(`${nama} = ${subtotal}`);
+}
+console.log(`Total = ${total}`);
+if (total >= 100000) {
+  const diskon = Math.trunc(total / 10);
+  console.log(`Diskon = ${diskon}`);
+  console.log(`Bayar = ${total - diskon}`);
+}
+@@ x-dom | Mengubah halaman web | Memilih elemen dan mengganti isinya
+Browser menyimpan halaman sebagai pohon elemen bernama DOM. `document.querySelector()` mengambil elemen pertama yang cocok dengan pemilih CSS, misalnya `#judul` untuk elemen ber-id judul.
+
+Setelah elemennya didapat, isinya diganti lewat `textContent`, kelasnya lewat `classList`, dan gayanya lewat `style`.
+== html
+<h1 id="judul">Warung</h1>
+<p class="info">Sedang tutup</p>
+<ul id="menu"></ul>
+== contoh
+document.querySelector("#judul").textContent = "Warung Bu Sari";
+
+const info = document.querySelector(".info");
+info.textContent = "Buka sampai jam 9 malam";
+info.style.color = "green";
+
+for (const nama of ["Nasi kuning", "Soto Banjar"]) {
+  const li = document.createElement("li");
+  li.textContent = nama;
+  document.querySelector("#menu").append(li);
+}
+== soal
+Ganti judul menjadi `Toko Budi`. Lalu isi daftar `#menu` dengan tiga baris: `Pensil`, `Buku`, dan `Penggaris`.
+== petunjuk
+Buat elemen `li` dengan `document.createElement()`, isi `textContent`-nya, lalu masukkan ke daftar dengan `append()`.
+== jawab
+document.querySelector("#judul").textContent = "Toko Budi";
+for (const nama of ["Pensil", "Buku", "Penggaris"]) {
+  const li = document.createElement("li");
+  li.textContent = nama;
+  document.querySelector("#menu").append(li);
+}
+== periksa
+Judulnya "Toko Budi" :: teks('#judul') === 'Toko Budi'
+Ada tiga baris di daftar :: semua('#menu li').length === 3
+Isinya Pensil, Buku, Penggaris :: semua('#menu li').map((x) => x.textContent.trim()).join() === 'Pensil,Buku,Penggaris'
+@@ x-klik | Bereaksi pada klik | Menghubungkan tombol dengan kode
+`addEventListener("click", fungsi)` mendaftarkan fungsi yang dijalankan setiap kali elemennya diklik. Ada banyak kejadian lain, seperti `input` ketika kolom diketik dan `submit` ketika formulir dikirim.
+
+Isi kolom dibaca lewat `.value`. Nilainya selalu teks.
+== html
+<input id="nama" placeholder="Namamu">
+<button id="sapa">Sapa</button>
+<p id="hasil"></p>
+<button id="tambah">Tambah</button>
+<b id="hitung">0</b>
+== contoh
+document.querySelector("#sapa").addEventListener("click", () => {
+  const nama = document.querySelector("#nama").value;
+  document.querySelector("#hasil").textContent = `Halo, ${nama || "teman"}!`;
+});
+
+let hitung = 0;
+document.querySelector("#tambah").addEventListener("click", () => {
+  hitung++;
+  document.querySelector("#hitung").textContent = hitung;
+});
+== soal
+Saat tombol `#tambah` diklik, angka di `#hitung` harus bertambah 5. Saat tombol `#sapa` diklik, `#hasil` menampilkan nama di kolom dalam huruf besar.
+== petunjuk
+Simpan hitungannya di variabel di luar fungsi, supaya nilainya tidak kembali ke 0 setiap klik.
+== jawab
+let hitung = 0;
+document.querySelector("#tambah").addEventListener("click", () => {
+  hitung += 5;
+  document.querySelector("#hitung").textContent = hitung;
+});
+document.querySelector("#sapa").addEventListener("click", () => {
+  document.querySelector("#hasil").textContent = document.querySelector("#nama").value.toUpperCase();
+});
+== periksa
+Satu klik menjadi 5 :: (klik('#tambah'), teks('#hitung') === '5')
+Klik kedua menjadi 10 :: (klik('#tambah'), teks('#hitung') === '10')
+Nama tampil dalam huruf besar :: (isi('#nama', 'sari'), klik('#sapa'), teks('#hasil') === 'SARI')
+@@ x-janji | Promise dan async/await | Menunggu tanpa membuat halaman macet
+Mengambil data dari internet butuh waktu. JavaScript tidak berhenti menunggu, melainkan memberimu sebuah janji (Promise) bahwa hasilnya menyusul.
+
+Di dalam fungsi `async`, kata `await` menunggu janji itu selesai lalu memberi hasilnya. Kodenya jadi terbaca seperti langkah biasa. Data dari internet diambil dengan pola yang sama: `await fetch(alamat)`.
+== contoh
+function ambilHarga(barang) {
+  const daftar = { beras: 15000, gula: 17500 };
+  return new Promise((selesai, gagal) => {
+    setTimeout(() => {
+      if (barang in daftar) selesai(daftar[barang]);
+      else gagal(new Error(`${barang} tidak dijual`));
+    }, 200);
+  });
+}
+
+async function utama() {
+  console.log("Mengambil harga");
+  console.log("Beras:", await ambilHarga("beras"));
+  try {
+    await ambilHarga("emas");
+  } catch (e) {
+    console.log("Gagal:", e.message);
+  }
+}
+
+utama();
+console.log("Baris ini tidak ikut menunggu");
+== keluaran
+Mengambil harga
+Baris ini tidak ikut menunggu
+Beras: 15000
+Gagal: emas tidak dijual
+== soal
+Fungsi `ambil(x)` sudah disediakan dan mengembalikan janji berisi `x * 10`. Baca dua bilangan, ambil keduanya, lalu tampilkan jumlah hasilnya.
+== petunjuk
+Tulis fungsi `async`, pakai `await` untuk kedua pemanggilan, lalu jumlahkan. `Promise.all()` juga bisa.
+== awal
+const ambil = (x) => new Promise((selesai) => setTimeout(() => selesai(x * 10), 100));
+const a = Number(prompt());
+const b = Number(prompt());
+
+== jawab
+const ambil = (x) => new Promise((selesai) => setTimeout(() => selesai(x * 10), 100));
+const a = Number(prompt());
+const b = Number(prompt());
+
+async function utama() {
+  const [p, q] = await Promise.all([ambil(a), ambil(b)]);
+  console.log(p + q);
+}
+utama();
+== uji
+>>
+3
+4
+<<
+70
+>>
+-1
+5
+<<
+40
+@@ x-bongkar | Bongkar pasang data | Destructuring, spread, dan JSON
+Destructuring mengambil beberapa isi objek atau array sekaligus: `const { nama, kota } = orang`. Tiga titik `...` menyalin sisanya, sering dipakai untuk membuat salinan yang sedikit berbeda.
+
+`JSON.parse()` mengubah teks JSON menjadi objek dan `JSON.stringify()` sebaliknya.
+== contoh
+const teks = '{"nama":"Ani","kota":"Tanjung","nilai":[80,95,72]}';
+const siswa = JSON.parse(teks);
+
+const { nama, nilai } = siswa;
+const [pertama, ...sisanya] = nilai;
+console.log(nama, pertama, sisanya);
+
+const pindah = { ...siswa, kota: "Banjarmasin" };
+console.log(JSON.stringify(pindah));
+console.log(siswa.kota);
+== keluaran
+Ani 80 [ 95, 72 ]
+{"nama":"Ani","kota":"Banjarmasin","nilai":[80,95,72]}
+Tanjung
+== soal
+Baca satu baris JSON berisi `nama` dan `nilai` (array bilangan). Tampilkan nama dan nilai tertingginya, misalnya `Ani 95`.
+== petunjuk
+`Math.max(...nilai)` memberikan isi array satu per satu ke `Math.max()`.
+== jawab
+const { nama, nilai } = JSON.parse(prompt());
+console.log(`${nama} ${Math.max(...nilai)}`);
+== uji
+>>
+{"nama":"Ani","nilai":[80,95,72]}
+<<
+Ani 95
+>>
+{"nama":"Budi","nilai":[60]}
+<<
+Budi 60

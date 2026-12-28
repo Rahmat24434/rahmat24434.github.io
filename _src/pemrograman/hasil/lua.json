@@ -1,0 +1,92 @@
+{
+"halo": {
+"h": "9c24feffcb21cd2af543b696a00bb703f2c0b8ce",
+"ok": true,
+"keluar": "Halo, dunia!\nIni program Lua pertamaku."
+},
+"variabel": {
+"h": "8381010652e78ed92c0ea4287c222403f8142d37",
+"ok": true,
+"keluar": "Nama: Budi\nUmur: 15\nTinggi: 162.5\nPelajar: true"
+},
+"hitung": {
+"h": "032874466cfd468cdd010e2c8e7332a56fa9eaf8",
+"ok": true,
+"keluar": "17 + 5 = 22\n17 - 5 = 12\n17 x 5 = 85\n17 : 5 = 3 sisa 2\nPecahan: 3.4"
+},
+"teks": {
+"h": "915b9bd78a806d7dc85c4d387da38068763056c6",
+"ok": true,
+"keluar": "Halo, Siti Aminah!\nPanjang: 11\nSITI AMINAH\nSiti"
+},
+"masukan": {
+"h": "2d792dc01461304bec902f97fc7db4e765bd07a1",
+"ok": true,
+"keluar": "Halo, Rina!\nTahun 2027 umurmu 17."
+},
+"jika": {
+"h": "bd0c21768e01db282781bdb2b5e802bab294a3b1",
+"ok": true,
+"keluar": "Lulus\nPredikat B"
+},
+"pilihan": {
+"h": "22d6cacacf36131ffbe399969e20605a4cd957ec",
+"ok": true,
+"keluar": "Hari ke-3: Rabu\nMasuk sekolah"
+},
+"ulang": {
+"h": "aab77330c5c03f4a8591d63a1915697d2ed69679",
+"ok": true,
+"keluar": "1 2 3 4 5\n10 8 6 4 2\n*\n**\n***"
+},
+"selama": {
+"h": "dfb3863412ed728520e584c462032225db60b96b",
+"ok": true,
+"keluar": "Minggu 1: 15000\nMinggu 2: 20000\nMinggu 3: 25000\nCukup setelah 3 minggu"
+},
+"fungsi": {
+"h": "ab17c8d9cd78dc527a9843b68cc931cfe0466c9c",
+"ok": true,
+"keluar": "Halo, Andi!\nHalo, Dewi!\nLuas: 24"
+},
+"daftar": {
+"h": "4a05ddd054c8145246656d2c2e8d96d71c63138e",
+"ok": true,
+"keluar": "Banyak buah: 4\nBuah pertama: apel\n1. apel\n2. jeruk\n3. mangga\n4. langsat"
+},
+"pasangan": {
+"h": "bcc6b139e43dd2ab995495d76c3687091b1a3716",
+"ok": true,
+"keluar": "Stok gula: 5\nTelur ada? tidak\nberas: 12\ngula: 5\nkopi: 30"
+},
+"objek": {
+"h": "417a19727ded2725ade2853160a0e4387330be98",
+"ok": true,
+"keluar": "Belang umur 2 tahun\nBelang: Meong!\nBelang umur 3 tahun"
+},
+"galat": {
+"h": "66e7cc2d9d2270dbead2b07ee2a0bd582b0f4ce7",
+"ok": true,
+"keluar": "Hasil: 120\n\"12a\" bukan bilangan\nProgram tetap berjalan"
+},
+"nilai": {
+"h": "850e363a63f5ddca3831ebea1ab05a740b2970f9",
+"ok": true,
+"keluar": "Lebih dari 5: 8 12 7\nDikali dua: 6 16 10 24 14\nJumlah: 35"
+},
+"proyek": {
+"h": "64ad7f3d413564f402cb13ade060e4678f487db1",
+"ok": true,
+"keluar": "WARUNG BU SARI\n------------------------------\nBeras      2 x 15000     30000\nGula       1 x 17500     17500\nTelur     10 x  2500     25000\n------------------------------\nTotal                    72500\nDiskon 10%                7250\nBayar                    65250"
+},
+"x-korutin": {
+"h": "243463754f5ff8d7e03fdeb969554f0f7c342a6c",
+"ok": true,
+"keluar": "Pintu terbuka\nPemain bergerak\nMusuh muncul\nPertarungan dimulai"
+},
+"x-game": {
+"h": "14276eacf0decf388b019fd5f7ac9d4f51b54210",
+"ok": true,
+"keluar": "Slime kalah dalam 2 ronde, nyawamu 28\nGoblin kalah dalam 2 ronde, nyawamu 23"
+}
+}

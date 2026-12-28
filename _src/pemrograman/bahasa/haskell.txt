@@ -1,0 +1,426 @@
+nama: Haskell
+singkat: Hs
+tahun: 1990
+oleh: Komite Haskell, antara lain Simon Peyton Jones dan Philip Wadler
+berkas: main.hs
+situs: https://www.haskell.org/
+dok: https://www.haskell.org/documentation/
+sulit: 5
+tipe: Tipe diperiksa sebelum program berjalan
+ringkas: Fungsional murni, melatih cara berpikir yang benar-benar berbeda.
+pakai: Riset bahasa pemrograman|Kompilator|Sistem keuangan
+terkenal: Pandoc, pengubah format dokumen yang terkenal, ditulis dengan Haskell.
+@@ tentang
+Di Haskell, fungsi berlaku seperti fungsi di pelajaran matematika: masukan yang sama selalu memberi hasil yang sama, dan nilai yang sudah dibuat tidak pernah berubah. Tidak ada perulangan `for` maupun `while`. Penggantinya adalah rekursi dan pengolahan daftar.
+
+Awalnya terasa asing, apalagi kalau sudah terbiasa dengan bahasa lain. Tetapi banyak fitur yang sekarang populer di mana-mana, seperti pencocokan pola dan pengolahan daftar berantai, sudah lama ada di sini.
+@@ pasang
+Buka haskell.org/ghcup dan ikuti petunjuknya. GHCup memasang kompilator GHC beserta alat pendukungnya.
+Ketik `ghc --version` untuk memastikan.
+Simpan sebagai `main.hs`, lalu jalankan dengan `runghc main.hs`. Untuk mencoba-coba, ketik `ghci`.
+@@ salah
+Tanda kurung bilangan negatif: `abs -5` ditafsirkan sebagai pengurangan. Tulis `abs (-5)`.
+Mengubah variabel: Nilai tidak bisa diisi ulang. Buat nama baru untuk nilai baru.
+Mencampur Int dan Double: Ubah dulu dengan `fromIntegral`.
+Jorokan tidak sejajar: Isi `do`, `case`, dan `where` harus rata di kolom yang sama.
+@@ halo
+Program dimulai dari `main`. Kata `do` mengumpulkan beberapa perintah yang dikerjakan berurutan. `putStrLn` menampilkan teks lalu pindah baris.
+
+Baris `main :: IO ()` menyatakan tipenya: sebuah kegiatan yang berhubungan dengan dunia luar dan tidak menghasilkan nilai.
+== contoh
+-- Baris ini komentar, tidak dijalankan
+main :: IO ()
+main = do
+  putStrLn "Halo, dunia!"
+  putStrLn "Ini program Haskell pertamaku."
+== jawab
+main :: IO ()
+main = do
+  putStrLn "Selamat datang!"
+  putStrLn "Aku belajar Haskell."
+@@ variabel
+`let` memberi nama pada sebuah nilai, dan nama itu tidak bisa diisi ulang. Tipenya ditebak sendiri.
+
+Teks disambung dengan `++`. Nilai lain diubah menjadi teks dengan `show`.
+== contoh
+main :: IO ()
+main = do
+  let nama = "Budi"
+      umur = 15 :: Int
+      tinggi = 162.5 :: Double
+      pelajar = True
+  putStrLn ("Nama: " ++ nama)
+  putStrLn ("Umur: " ++ show umur)
+  putStrLn ("Tinggi: " ++ show tinggi)
+  putStrLn ("Pelajar: " ++ show pelajar)
+== jawab
+main :: IO ()
+main = do
+  let barang = "Buku tulis"
+      harga = 4500 :: Int
+  putStrLn (barang ++ " harganya " ++ show harga ++ " rupiah")
+@@ hitung
+Bilangan bulat dibagi dengan `div` dan `mod`. Diapit kutip balik, fungsinya bisa ditulis di tengah: ``17 `div` 5``. Tanda `/` hanya untuk pecahan, jadi bilangan bulat harus diubah dulu dengan `fromIntegral`.
+== contoh
+main :: IO ()
+main = do
+  let a = 17 :: Int
+      b = 5 :: Int
+      baris tanda hasil = putStrLn (show a ++ tanda ++ show b ++ " = " ++ hasil)
+  baris " + " (show (a + b))
+  baris " - " (show (a - b))
+  baris " x " (show (a * b))
+  baris " : " (show (a `div` b) ++ " sisa " ++ show (a `mod` b))
+  putStrLn ("Pecahan: " ++ show (fromIntegral a / fromIntegral b :: Double))
+== jawab
+main :: IO ()
+main = do
+  let (jam, menit) = 250 `divMod` (60 :: Int)
+  putStrLn (show jam ++ " jam " ++ show menit ++ " menit")
+@@ teks
+Teks adalah daftar huruf, jadi semua fungsi daftar berlaku: `length`, `take`, `drop`, `reverse`. Mengubah huruf besar berarti memetakan `toUpper` ke setiap huruf.
+== contoh
+import Data.Char (toUpper)
+
+main :: IO ()
+main = do
+  let nama = "Siti Aminah"
+  putStrLn ("Halo, " ++ nama ++ "!")
+  putStrLn ("Panjang: " ++ show (length nama))
+  putStrLn (map toUpper nama)
+  putStrLn (take 4 nama)
+== jawab
+import Data.Char (toUpper)
+
+main :: IO ()
+main = do
+  let kata = "Kalimantan"
+  print (length kata)
+  putStrLn (map toUpper (take 3 kata))
+@@ masukan
+Di dalam `do`, tanda `<-` mengambil hasil sebuah kegiatan. `getLine` membaca satu baris, `readLn` membaca sekaligus mengubahnya menjadi nilai bertipe yang diminta.
+== contoh
+main :: IO ()
+main = do
+  nama <- getLine
+  lahir <- readLn :: IO Int
+  putStrLn ("Halo, " ++ nama ++ "!")
+  putStrLn ("Tahun 2027 umurmu " ++ show (2027 - lahir) ++ ".")
+== jawab
+main :: IO ()
+main = do
+  nama <- getLine
+  umur <- readLn :: IO Int
+  putStrLn (nama ++ " tahun depan berumur " ++ show (umur + 1) ++ " tahun")
+@@ jika
+`if` selalu punya `else`, karena ia harus menghasilkan nilai. Kalau syaratnya banyak, bentuk garis tegak yang disebut guard lebih enak dibaca, seperti pada fungsi `predikat`.
+== contoh
+predikat :: Int -> String
+predikat n
+  | n >= 85 = "A"
+  | n >= 75 = "B"
+  | otherwise = "C"
+
+main :: IO ()
+main = do
+  let nilai = 78
+  putStrLn (if nilai >= 70 then "Lulus" else "Belum lulus")
+  putStrLn ("Predikat " ++ predikat nilai)
+== jawab
+main :: IO ()
+main = do
+  n <- readLn :: IO Int
+  putStrLn (if even n then "Genap" else "Ganjil")
+@@ pilihan
+Fungsi boleh ditulis beberapa kali dengan pola berbeda. Haskell mencocokkannya dari atas ke bawah, dan garis bawah menangkap sisanya. Bentuk lainnya adalah `case ... of`.
+== contoh
+namaHari :: Int -> String
+namaHari 1 = "Senin"
+namaHari 2 = "Selasa"
+namaHari 3 = "Rabu"
+namaHari _ = "hari lain"
+
+main :: IO ()
+main = do
+  let hari = 3
+  putStrLn ("Hari ke-" ++ show hari ++ ": " ++ namaHari hari)
+  putStrLn (case hari of
+    6 -> "Libur"
+    7 -> "Libur"
+    _ -> "Masuk sekolah")
+== jawab
+banyakHari :: Int -> Int
+banyakHari 2 = 28
+banyakHari b
+  | b `elem` [4, 6, 9, 11] = 30
+  | otherwise = 31
+
+main :: IO ()
+main = do
+  bulan <- readLn
+  print (banyakHari bulan)
+@@ ulang
+Tidak ada `for`. Buat dulu daftar yang diperlukan, misalnya `[1..5]` atau `[10,8..2]`, lalu olah semuanya sekaligus. `mapM_` mengerjakan sebuah kegiatan untuk setiap isi daftar.
+== contoh
+main :: IO ()
+main = do
+  putStrLn (unwords (map show [1 .. 5 :: Int]))
+  putStrLn (unwords (map show [10, 8 .. 2 :: Int]))
+  mapM_ (\i -> putStrLn (replicate i '*')) [1 .. 3]
+== jawab
+main :: IO ()
+main = do
+  n <- readLn :: IO Int
+  mapM_ (\i -> putStrLn (show n ++ " x " ++ show i ++ " = " ++ show (n * i))) [1 .. 5]
+@@ selama
+Pengganti `while` adalah fungsi yang memanggil dirinya sendiri dengan nilai baru. Keadaan yang berubah dibawa sebagai parameter, dan pola paling atas menentukan kapan berhenti.
+== contoh
+menabung :: Int -> Int -> IO ()
+menabung minggu tabungan
+  | tabungan >= 25000 = putStrLn ("Cukup setelah " ++ show minggu ++ " minggu")
+  | otherwise = do
+      let baru = tabungan + 5000
+      putStrLn ("Minggu " ++ show (minggu + 1) ++ ": " ++ show baru)
+      menabung (minggu + 1) baru
+
+main :: IO ()
+main = menabung 0 10000
+== jawab
+jumlahkan :: Int -> IO Int
+jumlahkan jumlah = do
+  n <- readLn
+  if n == 0 then return jumlah else jumlahkan (jumlah + n)
+
+main :: IO ()
+main = jumlahkan 0 >>= print
+@@ fungsi
+Tipe `Int -> Int -> Int` dibaca "menerima dua bilangan, menghasilkan satu bilangan". Memanggil fungsi tidak memakai kurung dan koma, cukup spasi: `luas 6 4`.
+== contoh
+sapa :: String -> String
+sapa nama = "Halo, " ++ nama ++ "!"
+
+luas :: Int -> Int -> Int
+luas panjang lebar = panjang * lebar
+
+main :: IO ()
+main = do
+  putStrLn (sapa "Andi")
+  putStrLn (sapa "Dewi")
+  putStrLn ("Luas: " ++ show (luas 6 4))
+== jawab
+terbesar :: Int -> Int -> Int
+terbesar a b = if a > b then a else b
+
+main :: IO ()
+main = do
+  x <- readLn
+  y <- readLn
+  print (terbesar x y)
+@@ daftar
+Daftar tidak bisa diubah, jadi menambah isi berarti membuat daftar baru dengan `++`. `head` mengambil isi pertama, `zip` memasangkan dua daftar, misalnya nomor urut dengan nama buahnya.
+== contoh
+main :: IO ()
+main = do
+  let buah = ["apel", "jeruk", "mangga"] ++ ["langsat"]
+  putStrLn ("Banyak buah: " ++ show (length buah))
+  putStrLn ("Buah pertama: " ++ head buah)
+  mapM_ (\(i, b) -> putStrLn (show i ++ ". " ++ b)) (zip [1 :: Int ..] buah)
+== jawab
+import Control.Monad (replicateM)
+
+main :: IO ()
+main = do
+  n <- readLn
+  xs <- replicateM n (readLn :: IO Int)
+  putStrLn (unwords (map show (reverse xs)))
+@@ pasangan
+Map ada di modul `Data.Map`. `Map.insert` menghasilkan map baru dengan tambahan isinya. `Map.lookup` mengembalikan `Just nilai` atau `Nothing`, sehingga kunci yang hilang tidak bisa terlupakan.
+== contoh
+import qualified Data.Map as Map
+
+main :: IO ()
+main = do
+  let awal = Map.fromList [("beras", 10), ("gula", 5)]
+      stok = Map.insert "kopi" 30 (Map.insert "beras" 12 awal) :: Map.Map String Int
+  putStrLn ("Stok gula: " ++ show (stok Map.! "gula"))
+  putStrLn ("Telur ada? " ++ (if Map.member "telur" stok then "ya" else "tidak"))
+  mapM_ (\(n, j) -> putStrLn (n ++ ": " ++ show j)) (Map.toList stok)
+== jawab
+import qualified Data.Map as Map
+
+main :: IO ()
+main = do
+  let harga = Map.fromList [("beras", 15000), ("gula", 17500), ("telur", 28000)] :: Map.Map String Int
+  barang <- getLine
+  putStrLn (maybe "Tidak ada" show (Map.lookup barang harga))
+@@ objek
+`data` membuat tipe baru, dan bentuk kurung kurawal memberi nama pada isinya. Karena nilainya tidak bisa berubah, `ulangTahun` menghasilkan kucing baru dengan umur yang bertambah.
+== contoh
+data Kucing = Kucing { nama :: String, umur :: Int }
+
+keterangan :: Kucing -> String
+keterangan k = nama k ++ " umur " ++ show (umur k) ++ " tahun"
+
+suara :: Kucing -> String
+suara k = nama k ++ ": Meong!"
+
+ulangTahun :: Kucing -> Kucing
+ulangTahun k = k { umur = umur k + 1 }
+
+main :: IO ()
+main = do
+  let k = Kucing { nama = "Belang", umur = 2 }
+  putStrLn (keterangan k)
+  putStrLn (suara k)
+  putStrLn (keterangan (ulangTahun k))
+== jawab
+data Barang = Barang { nama :: String, harga :: Int, jumlah :: Int }
+
+total :: Barang -> Int
+total b = harga b * jumlah b
+
+main :: IO ()
+main = do
+  b <- Barang <$> getLine <*> readLn <*> readLn
+  putStrLn (nama b ++ ": " ++ show (total b))
+@@ galat
+Kegagalan dinyatakan lewat tipe hasil. `Maybe` berarti ada atau tidak ada, `Either` membawa alasan gagalnya: `Left alasan` atau `Right hasil`.
+
+`readMaybe` mencoba mengubah teks menjadi nilai tanpa pernah menghentikan program.
+== contoh
+import Text.Read (readMaybe)
+
+ubah :: String -> Either String Int
+ubah teks = case readMaybe teks of
+  Just angka -> Right (angka * 10)
+  Nothing -> Left (show teks ++ " bukan bilangan")
+
+tampil :: Either String Int -> String
+tampil (Right hasil) = "Hasil: " ++ show hasil
+tampil (Left alasan) = alasan
+
+main :: IO ()
+main = do
+  mapM_ (putStrLn . tampil . ubah) ["12", "12a"]
+  putStrLn "Program tetap berjalan"
+== jawab
+bagi :: Int -> Int -> Either String Int
+bagi _ 0 = Left "Tidak bisa dibagi nol"
+bagi a b = Right (a `div` b)
+
+main :: IO ()
+main = do
+  a <- readLn
+  b <- readLn
+  putStrLn (either id show (bagi a b))
+@@ nilai
+Di sinilah Haskell paling nyaman. `filter (> 5)` memakai pembanding yang baru diisi separuh, dan `map (* 2)` mengalikan setiap isi. Fungsi disambung dengan titik: `unwords . map show` berarti ubah dulu, lalu gabungkan.
+== contoh
+gabung :: [Int] -> String
+gabung = unwords . map show
+
+main :: IO ()
+main = do
+  let angka = [3, 8, 5, 12, 7]
+  putStrLn ("Lebih dari 5: " ++ gabung (filter (> 5) angka))
+  putStrLn ("Dikali dua: " ++ gabung (map (* 2) angka))
+  putStrLn ("Jumlah: " ++ show (sum angka))
+== jawab
+main :: IO ()
+main = do
+  n <- readLn :: IO Int
+  putStrLn (unwords [show (x * x) | x <- [1 .. n], even x])
+@@ proyek
+`printf` dari `Text.Printf` memakai pola yang sama dengan C. Perhatikan bahwa total dan diskon hanyalah nama untuk hasil hitungan, bukan variabel yang diisi sedikit demi sedikit.
+== contoh
+import Text.Printf (printf)
+
+data Barang = Barang { nama :: String, jumlah :: Int, harga :: Int }
+
+subtotal :: Barang -> Int
+subtotal b = jumlah b * harga b
+
+kolom :: String -> Int -> IO ()
+kolom = printf "%-20s%10d\n"
+
+main :: IO ()
+main = do
+  let keranjang = [Barang "Beras" 2 15000, Barang "Gula" 1 17500, Barang "Telur" 10 2500]
+      garis = replicate 30 '-'
+      total = sum (map subtotal keranjang)
+      diskon = if total >= 50000 then total `div` 10 else 0
+  putStrLn "WARUNG BU SARI"
+  putStrLn garis
+  mapM_ (\b -> printf "%-10s%2d x %5d%10d\n" (nama b) (jumlah b) (harga b) (subtotal b)) keranjang
+  putStrLn garis
+  kolom "Total" total
+  kolom "Diskon 10%" diskon
+  kolom "Bayar" (total - diskon)
+== jawab
+import Control.Monad (replicateM, when)
+
+belanja :: IO Int
+belanja = do
+  nama <- getLine
+  harga <- readLn
+  jumlah <- readLn
+  let subtotal = harga * jumlah
+  putStrLn (nama ++ " = " ++ show subtotal)
+  return subtotal
+
+main :: IO ()
+main = do
+  n <- readLn
+  total <- sum <$> replicateM n belanja
+  putStrLn ("Total = " ++ show total)
+  when (total >= 100000) $ do
+    let diskon = total `div` 10
+    putStrLn ("Diskon = " ++ show diskon)
+    putStrLn ("Bayar = " ++ show (total - diskon))
+@@ x-rekursi | Rekursi pada daftar | Isi pertama dan sisanya
+Setiap daftar adalah daftar kosong `[]`, atau isi pertama yang disambung dengan sisanya, ditulis `(x:xs)`. Dengan dua pola itu, hampir semua pengolahan daftar bisa ditulis sendiri.
+
+Quicksort di contoh ini terkenal karena panjangnya hanya beberapa baris.
+== contoh
+jumlah :: [Int] -> Int
+jumlah [] = 0
+jumlah (x : xs) = x + jumlah xs
+
+urutkan :: [Int] -> [Int]
+urutkan [] = []
+urutkan (p : xs) = urutkan kecil ++ [p] ++ urutkan besar
+  where
+    kecil = [x | x <- xs, x < p]
+    besar = [x | x <- xs, x >= p]
+
+main :: IO ()
+main = do
+  print (jumlah [1, 2, 3, 4])
+  print (urutkan [5, 2, 9, 1, 7])
+  print (takeWhile (< 40) (map (^ 2) [1 ..]))
+== keluaran
+10
+[1,2,5,7,9]
+[1,4,9,16,25,36]
+== soal
+Buat fungsi rekursif `selang :: [String] -> [String]` yang mengambil isi ke-1, ke-3, ke-5, dan seterusnya. Baca satu baris kata, tampilkan hasilnya dipisah spasi.
+== petunjuk
+Tiga pola: `selang (x:_:xs)`, `selang [x]`, dan `selang []`.
+== jawab
+selang :: [String] -> [String]
+selang (x : _ : xs) = x : selang xs
+selang xs = xs
+
+main :: IO ()
+main = do
+  baris <- getLine
+  putStrLn (unwords (selang (words baris)))
+== uji
+>>
+satu dua tiga empat lima
+<<
+satu tiga lima
+>>
+halo
+<<
+halo

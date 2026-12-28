@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memilih elemen di CSS: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Memilih elemen di CSS: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/css/memilih-elemen/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/css/memilih-elemen/">
+<meta property="og:title" content="Memilih elemen di CSS: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Memilih elemen di CSS: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Memilih elemen di CSS","description":"Tag, kelas, dan id","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Memilih elemen","url":"https://urusanku.id/pemrograman/css/memilih-elemen/","isPartOf":{"@type":"Course","name":"Belajar CSS","url":"https://urusanku.id/pemrograman/css/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"CSS","item":"https://urusanku.id/pemrograman/css/"},{"@type":"ListItem","position":3,"name":"Memilih elemen","item":"https://urusanku.id/pemrograman/css/memilih-elemen/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/css/">CSS</a> / Memilih elemen</nav>
+<header class="kpl1"><h1>Memilih elemen di CSS</h1><p>Tag, kelas, dan id</p></header>
+<section class="dua"><div class="kiri"><p>Pemilih menentukan elemen mana yang terkena aturan. Nama tag memilih semua elemen itu, <code>.nama</code> memilih berdasarkan kelas, dan <code>#nama</code> memilih satu elemen berdasarkan id.</p><p>Pemilih bisa digabung. <code>.menu a</code> berarti tautan yang berada di dalam elemen berkelas menu. <code>li:first-child</code> memilih isi daftar yang pertama.</p><details class="pt"><summary>HTML yang dipakai</summary><div><pre><code><i class=k>&lt;h1</i><i class=k>&gt;</i>Warung Bu Sari<i class=k>&lt;/h1</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i> <i class=t>class</i>=<i class=s>"info"</i><i class=k>&gt;</i>Buka setiap hari<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i><i class=k>&gt;</i>Masakan rumahan khas Banjar.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;ul</i> <i class=t>class</i>=<i class=s>"menu"</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Nasi kuning<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Soto Banjar<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Ketupat Kandangan<i class=k>&lt;/li</i><i class=k>&gt;</i>
+<i class=k>&lt;/ul</i><i class=k>&gt;</i></code></pre></div></details></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><div class="in"><pre><code><i class=k>h1</i> {
+  <i class=t>color</i>: darkred;
+}
+
+<i class=k>.info</i> {
+  <i class=t>color</i>: green;
+  <i class=t>font-weight</i>: bold;
+}
+
+<i class=k>.menu li:first-child</i> {
+  <i class=t>background</i>: gold;
+}
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div></div></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Buat semua tulisan di dalam <code>.menu</code> berwarna <code>navy</code>, dan paragraf berkelas <code>info</code> bergaris bawah.</p><ul class="ks" style="padding-left:1.2em"><li>Isi menu berwarna navy</li><li>Paragraf info bergaris bawah</li><li>Paragraf lain tidak ikut berubah</li></ul><details class="pt"><summary>HTML yang dipakai</summary><div><pre><code><i class=k>&lt;h1</i><i class=k>&gt;</i>Warung Bu Sari<i class=k>&lt;/h1</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i> <i class=t>class</i>=<i class=s>"info"</i><i class=k>&gt;</i>Buka setiap hari<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;p</i><i class=k>&gt;</i>Masakan rumahan khas Banjar.<i class=k>&lt;/p</i><i class=k>&gt;</i>
+<i class=k>&lt;ul</i> <i class=t>class</i>=<i class=s>"menu"</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Nasi kuning<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Soto Banjar<i class=k>&lt;/li</i><i class=k>&gt;</i>
+  <i class=k>&lt;li</i><i class=k>&gt;</i>Ketupat Kandangan<i class=k>&lt;/li</i><i class=k>&gt;</i>
+<i class=k>&lt;/ul</i><i class=k>&gt;</i></code></pre></div></details><details class="pt"><summary>Petunjuk</summary><div><p>Garis bawah memakai <code>text-decoration: underline</code>.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2</pre><div class="in"><pre><code><i class=c>/* Tulis CSS-mu di sini */</i>
+
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Lihat hasil</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/css/warna-dan-latar/"><span>Berikutnya</span><b>Warna dan latar</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"css","n":"CSS","s":"memilih-elemen","j":"Memilih elemen","t":"x-pilih","contoh":{"label":"Kode contoh","web":1,"html":"<h1>Warung Bu Sari\u003c/h1>\n<p class=\"info\">Buka setiap hari\u003c/p>\n<p>Masakan rumahan khas Banjar.\u003c/p>\n<ul class=\"menu\">\n  <li>Nasi kuning\u003c/li>\n  <li>Soto Banjar\u003c/li>\n  <li>Ketupat Kandangan\u003c/li>\n\u003c/ul>","mulai":1},"latihan":{"jawab":".menu li {\n  color: navy;\n}\n.info {\n  text-decoration: underline;\n}","label":"Kode jawaban","kunci":"css/memilih-elemen","web":1,"html":"<h1>Warung Bu Sari\u003c/h1>\n<p class=\"info\">Buka setiap hari\u003c/p>\n<p>Masakan rumahan khas Banjar.\u003c/p>\n<ul class=\"menu\">\n  <li>Nasi kuning\u003c/li>\n  <li>Soto Banjar\u003c/li>\n  <li>Ketupat Kandangan\u003c/li>\n\u003c/ul>","periksa":[["Isi menu berwarna navy","semua('.menu li').every((x) => getComputedStyle(x).color === 'rgb(0, 0, 128)')"],["Paragraf info bergaris bawah","gaya('.info', 'text-decoration-line') === 'underline'"],["Paragraf lain tidak ikut berubah","getComputedStyle(semua('p')[1]).textDecorationLine === 'none'"]]},"lanjut":["/pemrograman/css/warna-dan-latar/","Warna dan latar"]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

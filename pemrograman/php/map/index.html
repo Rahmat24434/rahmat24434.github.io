@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Map dan dictionary di PHP: Contoh dan Latihan | Kodingku</title>
+<meta name="description" content="Map dan dictionary di PHP: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/php/map/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/php/map/">
+<meta property="og:title" content="Map dan dictionary di PHP: Contoh dan Latihan | Kodingku">
+<meta property="og:description" content="Map dan dictionary di PHP: penjelasan singkat, contoh program yang bisa langsung dijalankan di browser, dan latihan dengan pemeriksaan otomatis. Gratis, bahasa Indonesia.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pasangan kunci dan nilai di PHP","description":"Map, dictionary, atau hash","inLanguage":"id","learningResourceType":"Tutorial","isAccessibleForFree":true,"teaches":"Pasangan kunci dan nilai","url":"https://urusanku.id/pemrograman/php/map/","isPartOf":{"@type":"Course","name":"Belajar PHP","url":"https://urusanku.id/pemrograman/php/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"PHP","item":"https://urusanku.id/pemrograman/php/"},{"@type":"ListItem","position":3,"name":"Pasangan kunci dan nilai","item":"https://urusanku.id/pemrograman/php/map/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/php/">PHP</a> / Pasangan kunci dan nilai</nav>
+<header class="kpl1"><h1>Pasangan kunci dan nilai di PHP</h1><p>Map, dictionary, atau hash</p></header>
+<section class="dua"><div class="kiri"><h2>Idenya</h2><p>Daftar mencari data lewat nomor urut. Sering kali yang kamu punya justru sebuah nama: harga gula, nomor HP Budi, ibu kota Kalimantan Selatan.</p><p>Untuk itu ada pasangan kunci dan nilai. Kamu menyimpan nilai di bawah sebuah kunci, lalu mengambilnya kembali dengan kunci yang sama. Pencariannya cepat walaupun isinya ribuan.</p><h2>Di PHP</h2><p>Di PHP, daftar dan pasangan kunci-nilai memakai tipe yang sama, yaitu array. Kuncinya ditulis dengan <code>=&gt;</code>. <code>isset()</code> memeriksa apakah sebuah kunci ada, dan <code>??</code> memberi cadangan kalau tidak ada.</p></div><div style="min-width:0"><div class="mj" data-mj="contoh"><div class="kpl"><b>Contoh</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><div class="in"><pre><code><i class=d>&lt;?php</i>
+<i class=v>$stok</i> = [<i class=s>"beras"</i> =&gt; <i class=n>10</i>, <i class=s>"gula"</i> =&gt; <i class=n>5</i>];
+<i class=v>$stok</i>[<i class=s>"beras"</i>] = <i class=n>12</i>;
+<i class=v>$stok</i>[<i class=s>"kopi"</i>] = <i class=n>30</i>;
+
+<i class=k>echo</i> <i class=s>"Stok gula: "</i> . <i class=v>$stok</i>[<i class=s>"gula"</i>] . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Telur ada? "</i> . (<i class=k>isset</i>(<i class=v>$stok</i>[<i class=s>"telur"</i>]) ? <i class=s>"ya"</i> : <i class=s>"tidak"</i>) . <i class=s>"\n"</i>;
+
+<i class=k>foreach</i> (<i class=v>$stok</i> <i class=k>as</i> <i class=v>$nama</i> =&gt; <i class=v>$jumlah</i>) {
+    <i class=k>echo</i> <i class=s>"$nama: $jumlah\n"</i>;
+}
+</code></pre></div></div></div>
+<div class="akt"><button type="button" class="tb lari" data-a="jalan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Kembalikan</button><span class="st" role="status"></span></div>
+<div class="hs"><p>Hasil</p><pre>Stok gula: 5
+Telur ada? tidak
+beras: 12
+gula: 5
+kopi: 30</pre></div></div></div></section>
+<section class="dua lt" id="latihan"><div class="kiri"><h2>Latihan</h2><p>Simpan harga berikut: <code>beras</code> 15000, <code>gula</code> 17500, dan <code>telur</code> 28000. Baca satu nama barang, lalu tampilkan harganya. Kalau barangnya tidak terdaftar, tampilkan <code>Tidak ada</code>.</p><div class="cth"><div class="dg"><div><b>Kalau masukannya</b><pre>gula</pre></div><div><b>Hasilnya</b><pre>17500</pre></div></div></div><details class="pt"><summary>Petunjuk</summary><div><p>Periksa dulu apakah kuncinya ada sebelum mengambil nilainya.</p></div></details><details class="pt" data-lihatjawab><summary>Lihat jawaban</summary><div><pre><code></code></pre><button type="button" class="tb kecil" data-pakaijawab style="margin-top:10px">Taruh di editor</button></div></details></div><div class="mj" data-mj="latihan"><div class="kpl"><b>Jawabanmu</b><button type="button" class="tb kecil" data-a="salin"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Salin</button></div>
+<div class="ed"><div class="gl"><pre class="nm" aria-hidden="true">1
+2
+3
+4</pre><div class="in"><pre><code><i class=d>&lt;?php</i>
+<i class=c>// Baca satu baris: trim(fgets(STDIN))</i>
+<i class=c>// Baca satu bilangan: (int) fgets(STDIN)</i>
+
+</code></pre></div></div></div><div class="msk"><label for="ms-l">Masukan program</label><textarea id="ms-l" spellcheck="false">gula</textarea><small>Dipakai tombol Jalankan. Tombol Periksa memakai masukannya sendiri.</small></div>
+<div class="akt"><button type="button" class="tb lari" data-a="periksa"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Periksa jawaban</button><button type="button" class="tb" data-a="jalan">Jalankan</button><button type="button" class="tb kecil" data-a="ulang" hidden>Mulai lagi</button><span class="st" role="status"></span></div>
+<div class="hs" hidden></div><div class="ck" role="status" hidden></div></div></section>
+<section class="bnd" data-data="/pemrograman/data/" data-slug="map" data-k="pasangan"><h2>Program yang sama di bahasa lain</h2>
+<div class="pilih" role="group" aria-label="Pilih bahasa pembanding"><button type="button" class="tb kecil" data-id="python" aria-pressed="true">Python</button><button type="button" class="tb kecil" data-id="javascript" aria-pressed="false">JavaScript</button><button type="button" class="tb kecil" data-id="java" aria-pressed="false">Java</button><button type="button" class="tb kecil" data-id="c" aria-pressed="false">C</button><button type="button" class="tb kecil" data-id="cpp" aria-pressed="false">C++</button><button type="button" class="tb kecil" data-id="csharp" aria-pressed="false">C#</button><button type="button" class="tb kecil" data-id="kotlin" aria-pressed="false">Kotlin</button><button type="button" class="tb kecil" data-id="go" aria-pressed="false">Go</button><button type="button" class="tb kecil" data-id="typescript" aria-pressed="false">TypeScript</button><button type="button" class="tb kecil" data-id="rust" aria-pressed="false">Rust</button><button type="button" class="tb kecil" data-id="swift" aria-pressed="false">Swift</button><button type="button" class="tb kecil" data-id="dart" aria-pressed="false">Dart</button><button type="button" class="tb kecil" data-id="ruby" aria-pressed="false">Ruby</button><button type="button" class="tb kecil" data-id="r" aria-pressed="false">R</button><button type="button" class="tb kecil" data-id="pascal" aria-pressed="false">Pascal</button><button type="button" class="tb kecil" data-id="lua" aria-pressed="false">Lua</button><button type="button" class="tb kecil" data-id="bash" aria-pressed="false">Bash</button><button type="button" class="tb kecil" data-id="vb" aria-pressed="false">Visual Basic</button><button type="button" class="tb kecil" data-id="basic" aria-pressed="false">BASIC</button><button type="button" class="tb kecil" data-id="haskell" aria-pressed="false">Haskell</button><button type="button" class="tb kecil" data-id="scala" aria-pressed="false">Scala</button><button type="button" class="tb kecil" data-id="julia" aria-pressed="false">Julia</button><button type="button" class="tb kecil" data-id="perl" aria-pressed="false">Perl</button><button type="button" class="tb kecil" data-id="fortran" aria-pressed="false">Fortran</button><button type="button" class="tb kecil" data-id="cobol" aria-pressed="false">COBOL</button><button type="button" class="tb kecil" data-id="prolog" aria-pressed="false">Prolog</button><button type="button" class="tb kecil" data-id="fsharp" aria-pressed="false">F#</button><button type="button" class="tb kecil" data-id="lisp" aria-pressed="false">Common Lisp</button><button type="button" class="tb kecil" data-id="clojure" aria-pressed="false">Clojure</button><button type="button" class="tb kecil" data-id="scheme" aria-pressed="false">Scheme</button><button type="button" class="tb kecil" data-id="ocaml" aria-pressed="false">OCaml</button><button type="button" class="tb kecil" data-id="ada" aria-pressed="false">Ada</button><button type="button" class="tb kecil" data-id="d" aria-pressed="false">D</button><button type="button" class="tb kecil" data-id="nim" aria-pressed="false">Nim</button><button type="button" class="tb kecil" data-id="crystal" aria-pressed="false">Crystal</button><button type="button" class="tb kecil" data-id="zig" aria-pressed="false">Zig</button><button type="button" class="tb kecil" data-id="groovy" aria-pressed="false">Groovy</button><button type="button" class="tb kecil" data-id="vala" aria-pressed="false">Vala</button><button type="button" class="tb kecil" data-id="raku" aria-pressed="false">Raku</button></div>
+<div class="sj"><div><p><b>PHP</b></p><pre class="kdd"><code><i class=d>&lt;?php</i>
+<i class=v>$stok</i> = [<i class=s>"beras"</i> =&gt; <i class=n>10</i>, <i class=s>"gula"</i> =&gt; <i class=n>5</i>];
+<i class=v>$stok</i>[<i class=s>"beras"</i>] = <i class=n>12</i>;
+<i class=v>$stok</i>[<i class=s>"kopi"</i>] = <i class=n>30</i>;
+
+<i class=k>echo</i> <i class=s>"Stok gula: "</i> . <i class=v>$stok</i>[<i class=s>"gula"</i>] . <i class=s>"\n"</i>;
+<i class=k>echo</i> <i class=s>"Telur ada? "</i> . (<i class=k>isset</i>(<i class=v>$stok</i>[<i class=s>"telur"</i>]) ? <i class=s>"ya"</i> : <i class=s>"tidak"</i>) . <i class=s>"\n"</i>;
+
+<i class=k>foreach</i> (<i class=v>$stok</i> <i class=k>as</i> <i class=v>$nama</i> =&gt; <i class=v>$jumlah</i>) {
+    <i class=k>echo</i> <i class=s>"$nama: $jumlah\n"</i>;
+}</code></pre></div><div data-kanan><p data-namakanan><b>Python</b><a href="/pemrograman/python/map/">Buka pelajarannya</a></p><pre class="kdd"><code>stok = {<i class=s>"beras"</i>: <i class=n>10</i>, <i class=s>"gula"</i>: <i class=n>5</i>}
+stok[<i class=s>"beras"</i>] = <i class=n>12</i>
+stok[<i class=s>"kopi"</i>] = <i class=n>30</i>
+
+<i class=t>print</i>(<i class=s>"Stok gula:"</i>, stok[<i class=s>"gula"</i>])
+<i class=t>print</i>(<i class=s>"Telur ada?"</i>, <i class=s>"ya"</i> <i class=k>if</i> <i class=s>"telur"</i> <i class=k>in</i> stok <i class=k>else</i> <i class=s>"tidak"</i>)
+
+<i class=k>for</i> nama, jumlah <i class=k>in</i> stok.<i class=f>items</i>():
+    <i class=t>print</i>(<i class=s>f"{nama}: {jumlah}"</i>)</code></pre></div></div>
+<p class="ks"><a href="/pemrograman/banding/map/">Lihat pasangan kunci dan nilai dalam 40 bahasa sekaligus</a></p></section>
+<nav class="lj" aria-label="Pelajaran lain"><a href="/pemrograman/php/array/"><span>Sebelumnya</span><b>Daftar nilai</b></a><a href="/pemrograman/php/objek/"><span>Berikutnya</span><b>Objek dan struct</b></a></nav>
+</main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script type="application/json" id="kd-data">{"h":"pelajaran","b":"php","n":"PHP","s":"map","j":"Pasangan kunci dan nilai","t":"pasangan","contoh":{"label":"Kode contoh","keluar":1},"latihan":{"jawab":"<?php\n$harga = [\"beras\" => 15000, \"gula\" => 17500, \"telur\" => 28000];\n$barang = trim(fgets(STDIN));\necho ($harga[$barang] ?? \"Tidak ada\") . \"\\n\";","label":"Kode jawaban","kunci":"php/map","kasus":[["gula","17500"],["kopi","Tidak ada"],["telur","28000"]],"masuk":"gula"},"lanjut":["/pemrograman/php/objek/","Objek dan struct"]}</script><script>window.KD_JALAN={versi:{"asm.js":"757e606ee9","basic.js":"53f867da4a","biwascheme.js":"f8b67f2e1d","pekerja.js":"98c6b2c47f","php84.js":"679648da0d","php84.wasm.gz":"39ae06d088","swipl.data":"4ba671109c","swipl.js":"7a7a660b44","swipl.wasm":"2b9f90f338","ts-lib.json":"06c66c0a22","typescript.js":"c41f7686ca","wasmoon.js":"6f55aba1cb","wasmoon.wasm":"92962ddd41","toko.sql":"3ff2e43ff8"}}</script>
+<script src="/pemrograman/aset/cabang.js?v=57631efd2b" defer></script><script src="/pemrograman/aset/warna.js?v=136c5f375e" defer></script><script src="/pemrograman/aset/jalan.js?v=18e6a48112" defer></script><script src="/pemrograman/aset/petunjuk.js?v=e33bd1d14a" defer></script><script src="/pemrograman/aset/halaman.js?v=c4223a27c5" defer></script>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

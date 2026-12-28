@@ -1,0 +1,418 @@
+nama: R
+singkat: R
+tahun: 1993
+oleh: Ross Ihaka dan Robert Gentleman
+berkas: main.R
+situs: https://www.r-project.org/
+dok: https://cran.r-project.org/manuals.html
+sulit: 2
+tipe: Tipe diperiksa saat program berjalan
+ringkas: Dibuat untuk statistik, akrab dengan skripsi dan penelitian.
+pakai: Statistik|Penelitian dan skripsi|Grafik data|Bioinformatika
+terkenal: Banyak dipakai di kampus dan lembaga penelitian untuk mengolah data.
+@@ tentang
+R dibuat oleh dua ahli statistik untuk kebutuhan mereka sendiri. Hitungan seperti rata-rata, simpangan baku, regresi, dan uji t sudah ada sejak pertama dibuka, tanpa memasang apa pun.
+
+Yang membuatnya berbeda, hampir semua hal di R adalah deretan nilai. Mengalikan seribu bilangan cukup satu perintah tanpa perulangan. Kalau pekerjaanmu tabel dan grafik, R terasa alami. Untuk membuat aplikasi biasa, bahasa lain lebih cocok.
+@@ pasang
+Unduh R dari cran.r-project.org, lalu pasang.
+Pasang juga RStudio Desktop dari posit.co/download/rstudio-desktop supaya lebih nyaman.
+Tulis kodenya di RStudio dan tekan Ctrl+Enter untuk menjalankan baris yang sedang dipilih.
+@@ salah
+Indeks mulai dari 1: `x[1]` adalah isi pertama, bukan kedua.
+Memakai = sembarangan: `=` boleh dipakai, tetapi kebiasaannya mengisi variabel dengan `<-`.
+Data kosong merusak hitungan: `mean(x)` menghasilkan `NA` kalau ada data kosong. Tambahkan `na.rm = TRUE`.
+print dan cat berbeda: `print("a")` menampilkan `[1] "a"`. Pakai `cat()` untuk tulisan biasa.
+@@ halo
+`cat()` menampilkan tulisan apa adanya, jadi tambahkan `\n` untuk pindah baris. `print()` menampilkan nilai lengkap dengan nomor urut `[1]` di depannya.
+== contoh
+# Baris ini komentar, tidak dijalankan
+cat("Halo, dunia!\n")
+cat("Ini program R pertamaku.\n")
+== jawab
+cat("Selamat datang!\n")
+cat("Aku belajar R.\n")
+@@ variabel
+Nilai dimasukkan dengan panah `<-`. Nilai benar dan salah ditulis `TRUE` dan `FALSE`, huruf besar semua.
+
+`cat()` memberi spasi di antara nilai yang dipisah koma. Kalau tidak ingin ada spasi, tambahkan `sep = ""`.
+== contoh
+nama <- "Budi"
+umur <- 15
+tinggi <- 162.5
+pelajar <- TRUE
+
+cat("Nama:", nama, "\n")
+cat("Umur:", umur, "\n")
+cat("Tinggi:", tinggi, "\n")
+cat("Pelajar:", pelajar, "\n")
+== jawab
+barang <- "Buku tulis"
+harga <- 4500
+cat(barang, "harganya", harga, "rupiah\n")
+@@ hitung
+`/` selalu menghasilkan pecahan. Hasil bagi bulat ditulis `%/%` dan sisanya `%%`. Pangkat memakai `^`.
+== contoh
+a <- 17
+b <- 5
+cat(a, "+", b, "=", a + b, "\n")
+cat(a, "-", b, "=", a - b, "\n")
+cat(a, "x", b, "=", a * b, "\n")
+cat(a, ":", b, "=", a %/% b, "sisa", a %% b, "\n")
+cat("Pecahan:", a / b, "\n")
+== jawab
+menit <- 250
+cat(menit %/% 60, "jam", menit %% 60, "menit\n")
+@@ teks
+`paste()` menyambung teks dengan spasi, `paste0()` tanpa spasi. Panjang teks dihitung dengan `nchar()`, bukan `length()`. Yang terakhir itu menghitung banyaknya isi vektor.
+
+`substr(nama, 1, 4)` mengambil huruf ke-1 sampai ke-4.
+== contoh
+nama <- "Siti Aminah"
+cat(paste0("Halo, ", nama, "!"), "\n")
+cat("Panjang:", nchar(nama), "\n")
+cat(toupper(nama), "\n")
+cat(substr(nama, 1, 4), "\n")
+== jawab
+kata <- "Kalimantan"
+cat(nchar(kata), "\n")
+cat(toupper(substr(kata, 1, 3)), "\n")
+@@ masukan
+`readLines()` membaca semua baris masukan menjadi vektor teks, satu isi untuk satu baris. Ubah menjadi bilangan dengan `as.numeric()`.
+
+Di RStudio, kamu bisa meminta satu ketikan dengan `readline("Siapa namamu? ")`.
+== contoh
+baris <- readLines("stdin")
+nama <- baris[1]
+lahir <- as.numeric(baris[2])
+cat("Halo, ", nama, "!\n", sep = "")
+cat("Tahun 2027 umurmu ", 2027 - lahir, ".\n", sep = "")
+== jawab
+baris <- readLines("stdin")
+umur <- as.numeric(baris[2]) + 1
+cat(baris[1], "tahun depan berumur", umur, "tahun\n")
+@@ jika
+Bentuk `if` sama dengan bahasa lain. Untuk memeriksa seluruh vektor sekaligus, R punya `ifelse(syarat, ya, tidak)`, yang mengembalikan jawaban untuk setiap isinya.
+== contoh
+nilai <- 78
+
+if (nilai >= 70) {
+  cat("Lulus\n")
+} else {
+  cat("Belum lulus\n")
+}
+
+if (nilai >= 85) {
+  cat("Predikat A\n")
+} else if (nilai >= 75) {
+  cat("Predikat B\n")
+} else {
+  cat("Predikat C\n")
+}
+== jawab
+n <- as.numeric(readLines("stdin"))
+cat(ifelse(n %% 2 == 0, "Genap", "Ganjil"), "\n")
+@@ pilihan
+`switch()` di R adalah fungsi. Kalau nilainya teks, tuliskan pasangan nama dan hasilnya, dan isi terakhir tanpa nama menjadi cadangan. Kemungkinan yang dikosongkan ikut memakai hasil di bawahnya.
+== contoh
+hari <- 3
+nama <- switch(as.character(hari), "1" = "Senin", "2" = "Selasa", "3" = "Rabu", "hari lain")
+cat("Hari ke-", hari, ": ", nama, "\n", sep = "")
+
+cat(switch(as.character(hari), "6" = , "7" = "Libur", "Masuk sekolah"), "\n")
+== jawab
+bulan <- readLines("stdin")
+cat(switch(bulan, "2" = 28, "4" = , "6" = , "9" = , "11" = 30, 31), "\n")
+@@ ulang
+`1:5` membuat deretan 1 sampai 5, dan `seq(10, 2, by = -2)` membuat deretan dengan langkah tertentu. Untuk sekadar menampilkannya, perulangan tidak diperlukan.
+
+`for (i in 1:3)` dipakai kalau setiap putaran mengerjakan sesuatu.
+== contoh
+cat(1:5, "\n")
+cat(seq(10, 2, by = -2), "\n")
+
+for (i in 1:3) {
+  cat(strrep("*", i), "\n", sep = "")
+}
+== jawab
+n <- as.numeric(readLines("stdin"))
+for (i in 1:5) {
+  cat(n, "x", i, "=", n * i, "\n")
+}
+@@ selama
+`while` bekerja seperti di bahasa lain. `repeat { }` berputar terus sampai `break`, dan untuk melompat ke putaran berikutnya R memakai kata `next`.
+== contoh
+tabungan <- 10000
+minggu <- 0
+
+while (tabungan < 25000) {
+  tabungan <- tabungan + 5000
+  minggu <- minggu + 1
+  cat("Minggu ", minggu, ": ", tabungan, "\n", sep = "")
+}
+
+cat("Cukup setelah", minggu, "minggu\n")
+== jawab
+data <- as.numeric(readLines("stdin"))
+jumlah <- 0
+i <- 1
+while (data[i] != 0) {
+  jumlah <- jumlah + data[i]
+  i <- i + 1
+}
+cat(jumlah, "\n")
+@@ fungsi
+Fungsi dibuat dengan `function` lalu disimpan ke variabel. Nilai baris terakhir menjadi hasilnya. Parameter boleh punya nilai bawaan dan boleh disebut namanya saat dipanggil.
+== contoh
+sapa <- function(nama) {
+  cat("Halo, ", nama, "!\n", sep = "")
+}
+
+luas <- function(panjang, lebar) {
+  panjang * lebar
+}
+
+sapa("Andi")
+sapa("Dewi")
+cat("Luas:", luas(panjang = 6, lebar = 4), "\n")
+== jawab
+terbesar <- function(a, b) {
+  if (a > b) a else b
+}
+
+data <- as.numeric(readLines("stdin"))
+cat(terbesar(data[1], data[2]), "\n")
+@@ daftar
+Deretan nilai bernama vektor, dibuat dengan `c()`. Indeksnya mulai dari 1. Menambah isi berarti membuat vektor baru: `buah <- c(buah, "langsat")`.
+
+`seq_along(buah)` memberi nomor urut sebanyak isinya.
+== contoh
+buah <- c("apel", "jeruk", "mangga")
+buah <- c(buah, "langsat")
+
+cat("Banyak buah:", length(buah), "\n")
+cat("Buah pertama:", buah[1], "\n")
+
+for (i in seq_along(buah)) {
+  cat(i, ". ", buah[i], "\n", sep = "")
+}
+== jawab
+data <- as.numeric(readLines("stdin"))
+n <- data[1]
+cat(rev(data[2:(n + 1)]), "\n")
+@@ pasangan
+Vektor boleh diberi nama untuk setiap isinya, sehingga bisa diambil dengan `stok["gula"]`. Kurung siku ganda, `stok[["gula"]]`, mengambil nilainya saja tanpa nama.
+
+Kalau isinya berbeda-beda tipe, pakai `list()`.
+== contoh
+stok <- c(beras = 10, gula = 5)
+stok["beras"] <- 12
+stok["kopi"] <- 30
+
+cat("Stok gula:", stok[["gula"]], "\n")
+cat("Telur ada?", if ("telur" %in% names(stok)) "ya" else "tidak", "\n")
+
+for (nama in names(stok)) {
+  cat(nama, ": ", stok[[nama]], "\n", sep = "")
+}
+== jawab
+harga <- c(beras = 15000, gula = 17500, telur = 28000)
+barang <- readLines("stdin")
+if (barang %in% names(harga)) {
+  cat(harga[[barang]], "\n")
+} else {
+  cat("Tidak ada\n")
+}
+@@ objek
+Cara paling umum menyatukan data di R adalah `list()`. Isinya diambil dengan tanda dolar: `k$nama`.
+
+Fungsi menerima salinan, bukan aslinya. Karena itu `ulang_tahun()` mengembalikan data baru yang harus disimpan kembali.
+== contoh
+kucing <- function(nama, umur) list(nama = nama, umur = umur)
+
+suara <- function(k) cat(k$nama, ": Meong!\n", sep = "")
+
+ulang_tahun <- function(k) {
+  k$umur <- k$umur + 1
+  k
+}
+
+k <- kucing("Belang", 2)
+cat(k$nama, "umur", k$umur, "tahun\n")
+suara(k)
+k <- ulang_tahun(k)
+cat(k$nama, "umur", k$umur, "tahun\n")
+== jawab
+total <- function(b) b$harga * b$jumlah
+
+baris <- readLines("stdin")
+b <- list(nama = baris[1], harga = as.numeric(baris[2]), jumlah = as.numeric(baris[3]))
+cat(b$nama, ": ", total(b), "\n", sep = "")
+@@ galat
+Mengubah teks yang bukan bilangan menghasilkan `NA` disertai peringatan, bukan kesalahan. `suppressWarnings()` meredam peringatannya, lalu `is.na()` memeriksa hasilnya.
+
+Untuk kesalahan sungguhan, pakai `tryCatch()`. `stop()` melempar kesalahan buatan sendiri.
+== contoh
+ubah <- function(teks) {
+  angka <- suppressWarnings(as.integer(teks))
+  if (is.na(angka)) stop(paste0('"', teks, '" bukan bilangan'))
+  angka
+}
+
+for (teks in c("12", "12a")) {
+  tryCatch({
+    angka <- ubah(teks)
+    cat("Hasil:", angka * 10, "\n")
+  }, error = function(e) cat(conditionMessage(e), "\n"))
+}
+cat("Program tetap berjalan\n")
+== jawab
+bagi <- function(a, b) {
+  if (b == 0) stop("Tidak bisa dibagi nol")
+  a %/% b
+}
+
+data <- as.integer(readLines("stdin"))
+tryCatch(
+  cat(bagi(data[1], data[2]), "\n"),
+  error = function(e) cat(conditionMessage(e), "\n")
+)
+@@ nilai
+Karena R bekerja dengan vektor, menyaring dan mengubah sering tidak perlu fungsi sama sekali. `angka > 5` menghasilkan deretan benar dan salah, dan deretan itu bisa langsung dipakai sebagai penyaring di dalam kurung siku.
+
+Untuk mengerjakan sebuah fungsi pada setiap isi, ada `sapply()`. Fungsi pendek ditulis `\(x) x * 2`.
+== contoh
+angka <- c(3, 8, 5, 12, 7)
+
+besar <- angka[angka > 5]
+dua_kali <- sapply(angka, \(x) x * 2)
+
+cat("Lebih dari 5:", besar, "\n")
+cat("Dikali dua:", dua_kali, "\n")
+cat("Jumlah:", sum(angka), "\n")
+== jawab
+n <- as.numeric(readLines("stdin"))
+x <- 1:n
+cat(x[x %% 2 == 0]^2, "\n")
+@@ proyek
+`sprintf()` menyusun teks dengan pola seperti di C. Karena bekerja pada vektor, satu `sprintf()` langsung menghasilkan semua baris struk sekaligus.
+
+Data yang berbentuk tabel disimpan dalam `data.frame()`, dan setiap kolomnya adalah vektor.
+== contoh
+keranjang <- data.frame(
+  nama = c("Beras", "Gula", "Telur"),
+  jumlah = c(2, 1, 10),
+  harga = c(15000, 17500, 2500)
+)
+keranjang$subtotal <- keranjang$jumlah * keranjang$harga
+garis <- strrep("-", 30)
+
+cat("WARUNG BU SARI\n")
+cat(garis, "\n", sep = "")
+with(keranjang, cat(sprintf("%-10s%2.0f x %5.0f%10.0f\n", nama, jumlah, harga, subtotal), sep = ""))
+cat(garis, "\n", sep = "")
+
+total <- sum(keranjang$subtotal)
+diskon <- if (total >= 50000) total %/% 10 else 0
+cat(sprintf("%-20s%10.0f\n", c("Total", "Diskon 10%", "Bayar"), c(total, diskon, total - diskon)), sep = "")
+== jawab
+baris <- readLines("stdin")
+n <- as.numeric(baris[1])
+total <- 0
+for (i in seq_len(n)) {
+  j <- (i - 1) * 3 + 2
+  subtotal <- as.numeric(baris[j + 1]) * as.numeric(baris[j + 2])
+  total <- total + subtotal
+  cat(sprintf("%s = %.0f\n", baris[j], subtotal))
+}
+cat(sprintf("Total = %.0f\n", total))
+if (total >= 100000) {
+  diskon <- total %/% 10
+  cat(sprintf("Diskon = %.0f\nBayar = %.0f\n", diskon, total - diskon))
+}
+@@ x-tabel | Data frame | Mengolah tabel
+Data frame adalah tabel: setiap kolom punya nama, setiap baris satu data. Baris disaring dengan `tabel[syarat, ]`, dan koma di belakangnya berarti "semua kolom".
+
+`aggregate()` mengelompokkan lalu menghitung, misalnya rata-rata nilai per kelas. Untuk membaca berkas CSV, pakai `read.csv("data.csv")`.
+== contoh
+siswa <- data.frame(
+  nama = c("Ani", "Budi", "Citra", "Dodi"),
+  kelas = c("7A", "7B", "7A", "7B"),
+  nilai = c(90, 75, 84, 61)
+)
+
+print(siswa[siswa$nilai >= 80, ])
+print(aggregate(nilai ~ kelas, data = siswa, FUN = mean))
+cat("Tertinggi:", siswa$nama[which.max(siswa$nilai)], "\n")
+== keluaran
+   nama kelas nilai
+1   Ani    7A    90
+3 Citra    7A    84
+  kelas nilai
+1    7A    87
+2    7B    68
+Tertinggi: Ani
+== soal
+Setiap baris masukan berisi nama dan nilai dipisah spasi. Tampilkan nama yang nilainya di atas rata-rata, dipisah spasi.
+== petunjuk
+`read.table("stdin")` membaca tabel, kolomnya bernama `V1` dan `V2`.
+== jawab
+d <- read.table(file("stdin"))
+cat(as.character(d$V1[d$V2 > mean(d$V2)]), "\n")
+== uji
+>>
+Ani 90
+Budi 60
+Citra 85
+<<
+Ani Citra
+>>
+Eka 50
+Fajar 70
+<<
+Fajar
+@@ x-statistik | Statistik dasar | Alasan utama orang memakai R
+Fungsi statistik sudah tersedia tanpa memasang apa-apa: `mean()`, `median()`, `sd()` untuk simpangan baku, `summary()` untuk ringkasan, dan `cor()` untuk korelasi.
+
+`lm()` membuat garis regresi. Tulisan `berat ~ tinggi` dibaca "berat dijelaskan oleh tinggi".
+== contoh
+tinggi <- c(150, 155, 160, 165, 170)
+berat <- c(45, 50, 54, 61, 65)
+
+cat("Rata-rata:", mean(berat), "\n")
+cat("Median:", median(berat), "\n")
+cat("Simpangan baku:", round(sd(berat), 2), "\n")
+cat("Korelasi:", round(cor(tinggi, berat), 3), "\n")
+
+garis <- lm(berat ~ tinggi)
+cat("Kemiringan:", round(coef(garis)[["tinggi"]], 2), "\n")
+cat("Perkiraan untuk 175 cm:", round(predict(garis, data.frame(tinggi = 175)), 1), "\n")
+== keluaran
+Rata-rata: 55
+Median: 54
+Simpangan baku: 8.09
+Korelasi: 0.996
+Kemiringan: 1.02
+Perkiraan untuk 175 cm: 70.3
+== soal
+Baca bilangan, satu per baris. Tampilkan rata-rata dan simpangan bakunya dalam satu baris, masing-masing dibulatkan dua angka di belakang koma.
+== petunjuk
+`sprintf("%.2f", x)` selalu menampilkan dua angka di belakang koma.
+== jawab
+x <- as.numeric(readLines("stdin"))
+cat(sprintf("%.2f %.2f\n", mean(x), sd(x)))
+== uji
+>>
+4
+8
+6
+<<
+6.00 2.00
+>>
+10
+12
+23
+23
+16
+<<
+16.80 6.06

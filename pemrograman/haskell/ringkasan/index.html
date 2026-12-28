@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Haskell: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Haskell: 17 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/haskell/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/haskell/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Haskell: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Haskell: 17 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Haskell","item":"https://urusanku.id/pemrograman/haskell/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/haskell/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/haskell/">Haskell</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Haskell</h1><p>17 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/haskell/">Kembali ke pelajaran Haskell</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/haskell/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=c>-- Baris ini komentar, tidak dijalankan</i>
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  putStrLn <i class=s>"Halo, dunia!"</i>
+  putStrLn <i class=s>"Ini program Haskell pertamaku."</i></code></pre></section><section><h2><a href="/pemrograman/haskell/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> nama = <i class=s>"Budi"</i>
+      umur = <i class=n>15</i> :: <i class=t>Int</i>
+      tinggi = <i class=n>162.5</i> :: <i class=t>Double</i>
+      pelajar = <i class=t>True</i>
+  putStrLn (<i class=s>"Nama: "</i> ++ nama)
+  putStrLn (<i class=s>"Umur: "</i> ++ show umur)
+  putStrLn (<i class=s>"Tinggi: "</i> ++ show tinggi)
+  putStrLn (<i class=s>"Pelajar: "</i> ++ show pelajar)</code></pre></section><section><h2><a href="/pemrograman/haskell/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> a = <i class=n>17</i> :: <i class=t>Int</i>
+      b = <i class=n>5</i> :: <i class=t>Int</i>
+      baris tanda hasil = putStrLn (show a ++ tanda ++ show b ++ <i class=s>" = "</i> ++ hasil)
+  baris <i class=s>" + "</i> (show (a + b))
+  baris <i class=s>" - "</i> (show (a - b))
+  baris <i class=s>" x "</i> (show (a * b))
+  baris <i class=s>" : "</i> (show (a `div` b) ++ <i class=s>" sisa "</i> ++ show (a `mod` b))
+  putStrLn (<i class=s>"Pecahan: "</i> ++ show (fromIntegral a / fromIntegral b :: <i class=t>Double</i>))</code></pre></section><section><h2><a href="/pemrograman/haskell/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>import</i> <i class=t>Data.Char</i> (toUpper)
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> nama = <i class=s>"Siti Aminah"</i>
+  putStrLn (<i class=s>"Halo, "</i> ++ nama ++ <i class=s>"!"</i>)
+  putStrLn (<i class=s>"Panjang: "</i> ++ show (length nama))
+  putStrLn (map toUpper nama)
+  putStrLn (take <i class=n>4</i> nama)</code></pre></section><section><h2><a href="/pemrograman/haskell/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  nama &lt;- getLine
+  lahir &lt;- readLn :: <i class=t>IO</i> <i class=t>Int</i>
+  putStrLn (<i class=s>"Halo, "</i> ++ nama ++ <i class=s>"!"</i>)
+  putStrLn (<i class=s>"Tahun 2027 umurmu "</i> ++ show (<i class=n>2027</i> - lahir) ++ <i class=s>"."</i>)</code></pre></section><section><h2><a href="/pemrograman/haskell/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=f>predikat</i> :: <i class=t>Int</i> -&gt; <i class=t>String</i>
+predikat n
+  | n &gt;= <i class=n>85</i> = <i class=s>"A"</i>
+  | n &gt;= <i class=n>75</i> = <i class=s>"B"</i>
+  | otherwise = <i class=s>"C"</i>
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> nilai = <i class=n>78</i>
+  putStrLn (<i class=k>if</i> nilai &gt;= <i class=n>70</i> <i class=k>then</i> <i class=s>"Lulus"</i> <i class=k>else</i> <i class=s>"Belum lulus"</i>)
+  putStrLn (<i class=s>"Predikat "</i> ++ predikat nilai)</code></pre></section><section><h2><a href="/pemrograman/haskell/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=f>namaHari</i> :: <i class=t>Int</i> -&gt; <i class=t>String</i>
+<i class=f>namaHari</i> <i class=n>1</i> = <i class=s>"Senin"</i>
+<i class=f>namaHari</i> <i class=n>2</i> = <i class=s>"Selasa"</i>
+<i class=f>namaHari</i> <i class=n>3</i> = <i class=s>"Rabu"</i>
+<i class=f>namaHari</i> _ = <i class=s>"hari lain"</i>
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> hari = <i class=n>3</i>
+  putStrLn (<i class=s>"Hari ke-"</i> ++ show hari ++ <i class=s>": "</i> ++ namaHari hari)
+  putStrLn (<i class=k>case</i> hari <i class=k>of</i>
+    <i class=n>6</i> -&gt; <i class=s>"Libur"</i>
+    <i class=n>7</i> -&gt; <i class=s>"Libur"</i>
+    _ -&gt; <i class=s>"Masuk sekolah"</i>)</code></pre></section><section><h2><a href="/pemrograman/haskell/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  putStrLn (unwords (map show [<i class=n>1</i> .. <i class=n>5</i> :: <i class=t>Int</i>]))
+  putStrLn (unwords (map show [<i class=n>10</i>, <i class=n>8</i> .. <i class=n>2</i> :: <i class=t>Int</i>]))
+  mapM_ (\i -&gt; putStrLn (replicate i <i class=s>'*'</i>)) [<i class=n>1</i> .. <i class=n>3</i>]</code></pre></section><section><h2><a href="/pemrograman/haskell/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=f>menabung</i> :: <i class=t>Int</i> -&gt; <i class=t>Int</i> -&gt; <i class=t>IO</i> ()
+menabung minggu tabungan
+  | tabungan &gt;= <i class=n>25000</i> = putStrLn (<i class=s>"Cukup setelah "</i> ++ show minggu ++ <i class=s>" minggu"</i>)
+  | otherwise = <i class=k>do</i>
+      <i class=k>let</i> baru = tabungan + <i class=n>5000</i>
+      putStrLn (<i class=s>"Minggu "</i> ++ show (minggu + <i class=n>1</i>) ++ <i class=s>": "</i> ++ show baru)
+      menabung (minggu + <i class=n>1</i>) baru
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = menabung <i class=n>0</i> <i class=n>10000</i></code></pre></section><section><h2><a href="/pemrograman/haskell/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=f>sapa</i> :: <i class=t>String</i> -&gt; <i class=t>String</i>
+<i class=f>sapa</i> nama = <i class=s>"Halo, "</i> ++ nama ++ <i class=s>"!"</i>
+
+<i class=f>luas</i> :: <i class=t>Int</i> -&gt; <i class=t>Int</i> -&gt; <i class=t>Int</i>
+<i class=f>luas</i> panjang lebar = panjang * lebar
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  putStrLn (sapa <i class=s>"Andi"</i>)
+  putStrLn (sapa <i class=s>"Dewi"</i>)
+  putStrLn (<i class=s>"Luas: "</i> ++ show (luas <i class=n>6</i> <i class=n>4</i>))</code></pre></section><section><h2><a href="/pemrograman/haskell/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> buah = [<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>] ++ [<i class=s>"langsat"</i>]
+  putStrLn (<i class=s>"Banyak buah: "</i> ++ show (length buah))
+  putStrLn (<i class=s>"Buah pertama: "</i> ++ head buah)
+  mapM_ (\(i, b) -&gt; putStrLn (show i ++ <i class=s>". "</i> ++ b)) (zip [<i class=n>1</i> :: <i class=t>Int</i> ..] buah)</code></pre></section><section><h2><a href="/pemrograman/haskell/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>import</i> <i class=k>qualified</i> <i class=t>Data.Map</i> <i class=k>as</i> <i class=t>Map</i>
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> awal = <i class=t>Map</i>.fromList [(<i class=s>"beras"</i>, <i class=n>10</i>), (<i class=s>"gula"</i>, <i class=n>5</i>)]
+      stok = <i class=t>Map</i>.insert <i class=s>"kopi"</i> <i class=n>30</i> (<i class=t>Map</i>.insert <i class=s>"beras"</i> <i class=n>12</i> awal) :: <i class=t>Map.Map</i> <i class=t>String</i> <i class=t>Int</i>
+  putStrLn (<i class=s>"Stok gula: "</i> ++ show (stok <i class=t>Map</i>.! <i class=s>"gula"</i>))
+  putStrLn (<i class=s>"Telur ada? "</i> ++ (<i class=k>if</i> <i class=t>Map</i>.member <i class=s>"telur"</i> stok <i class=k>then</i> <i class=s>"ya"</i> <i class=k>else</i> <i class=s>"tidak"</i>))
+  mapM_ (\(n, j) -&gt; putStrLn (n ++ <i class=s>": "</i> ++ show j)) (<i class=t>Map</i>.toList stok)</code></pre></section><section><h2><a href="/pemrograman/haskell/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>data</i> <i class=t>Kucing</i> = <i class=t>Kucing</i> { nama :: <i class=t>String</i>, umur :: <i class=t>Int</i> }
+
+<i class=f>keterangan</i> :: <i class=t>Kucing</i> -&gt; <i class=t>String</i>
+<i class=f>keterangan</i> k = nama k ++ <i class=s>" umur "</i> ++ show (umur k) ++ <i class=s>" tahun"</i>
+
+<i class=f>suara</i> :: <i class=t>Kucing</i> -&gt; <i class=t>String</i>
+<i class=f>suara</i> k = nama k ++ <i class=s>": Meong!"</i>
+
+<i class=f>ulangTahun</i> :: <i class=t>Kucing</i> -&gt; <i class=t>Kucing</i>
+<i class=f>ulangTahun</i> k = k { umur = umur k + <i class=n>1</i> }
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> k = <i class=t>Kucing</i> { nama = <i class=s>"Belang"</i>, umur = <i class=n>2</i> }
+  putStrLn (keterangan k)
+  putStrLn (suara k)
+  putStrLn (keterangan (ulangTahun k))</code></pre></section><section><h2><a href="/pemrograman/haskell/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>import</i> <i class=t>Text.Read</i> (readMaybe)
+
+<i class=f>ubah</i> :: <i class=t>String</i> -&gt; <i class=t>Either</i> <i class=t>String</i> <i class=t>Int</i>
+<i class=f>ubah</i> teks = <i class=k>case</i> readMaybe teks <i class=k>of</i>
+  <i class=t>Just</i> angka -&gt; <i class=t>Right</i> (angka * <i class=n>10</i>)
+  <i class=t>Nothing</i> -&gt; <i class=t>Left</i> (show teks ++ <i class=s>" bukan bilangan"</i>)
+
+<i class=f>tampil</i> :: <i class=t>Either</i> <i class=t>String</i> <i class=t>Int</i> -&gt; <i class=t>String</i>
+<i class=f>tampil</i> (<i class=t>Right</i> hasil) = <i class=s>"Hasil: "</i> ++ show hasil
+<i class=f>tampil</i> (<i class=t>Left</i> alasan) = alasan
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  mapM_ (putStrLn . tampil . ubah) [<i class=s>"12"</i>, <i class=s>"12a"</i>]
+  putStrLn <i class=s>"Program tetap berjalan"</i></code></pre></section><section><h2><a href="/pemrograman/haskell/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=f>gabung</i> :: [<i class=t>Int</i>] -&gt; <i class=t>String</i>
+<i class=f>gabung</i> = unwords . map show
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> angka = [<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>]
+  putStrLn (<i class=s>"Lebih dari 5: "</i> ++ gabung (filter (&gt; <i class=n>5</i>) angka))
+  putStrLn (<i class=s>"Dikali dua: "</i> ++ gabung (map (* <i class=n>2</i>) angka))
+  putStrLn (<i class=s>"Jumlah: "</i> ++ show (sum angka))</code></pre></section><section><h2><a href="/pemrograman/haskell/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>import</i> <i class=t>Text.Printf</i> (printf)
+
+<i class=k>data</i> <i class=t>Barang</i> = <i class=t>Barang</i> { nama :: <i class=t>String</i>, jumlah :: <i class=t>Int</i>, harga :: <i class=t>Int</i> }
+
+<i class=f>subtotal</i> :: <i class=t>Barang</i> -&gt; <i class=t>Int</i>
+<i class=f>subtotal</i> b = jumlah b * harga b
+
+<i class=f>kolom</i> :: <i class=t>String</i> -&gt; <i class=t>Int</i> -&gt; <i class=t>IO</i> ()
+<i class=f>kolom</i> = printf <i class=s>"%-20s%10d\n"</i>
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  <i class=k>let</i> keranjang = [<i class=t>Barang</i> <i class=s>"Beras"</i> <i class=n>2</i> <i class=n>15000</i>, <i class=t>Barang</i> <i class=s>"Gula"</i> <i class=n>1</i> <i class=n>17500</i>, <i class=t>Barang</i> <i class=s>"Telur"</i> <i class=n>10</i> <i class=n>2500</i>]
+      garis = replicate <i class=n>30</i> <i class=s>'-'</i>
+      total = sum (map subtotal keranjang)
+      diskon = <i class=k>if</i> total &gt;= <i class=n>50000</i> <i class=k>then</i> total `div` <i class=n>10</i> <i class=k>else</i> <i class=n>0</i>
+  putStrLn <i class=s>"WARUNG BU SARI"</i>
+  putStrLn garis
+  mapM_ (\b -&gt; printf <i class=s>"%-10s%2d x %5d%10d\n"</i> (nama b) (jumlah b) (harga b) (subtotal b)) keranjang
+  putStrLn garis
+  kolom <i class=s>"Total"</i> total
+  kolom <i class=s>"Diskon 10%"</i> diskon
+  kolom <i class=s>"Bayar"</i> (total - diskon)</code></pre></section><section><h2><a href="/pemrograman/haskell/rekursi-pada-daftar/">Rekursi pada daftar</a></h2><pre class="kdd"><code><i class=f>jumlah</i> :: [<i class=t>Int</i>] -&gt; <i class=t>Int</i>
+<i class=f>jumlah</i> [] = <i class=n>0</i>
+<i class=f>jumlah</i> (x : xs) = x + jumlah xs
+
+<i class=f>urutkan</i> :: [<i class=t>Int</i>] -&gt; [<i class=t>Int</i>]
+<i class=f>urutkan</i> [] = []
+<i class=f>urutkan</i> (p : xs) = urutkan kecil ++ [p] ++ urutkan besar
+  <i class=k>where</i>
+    kecil = [x | x &lt;- xs, x &lt; p]
+    besar = [x | x &lt;- xs, x &gt;= p]
+
+<i class=k>main</i> :: <i class=t>IO</i> ()
+<i class=k>main</i> = <i class=k>do</i>
+  print (jumlah [<i class=n>1</i>, <i class=n>2</i>, <i class=n>3</i>, <i class=n>4</i>])
+  print (urutkan [<i class=n>5</i>, <i class=n>2</i>, <i class=n>9</i>, <i class=n>1</i>, <i class=n>7</i>])
+  print (takeWhile (&lt; <i class=n>40</i>) (map (^ <i class=n>2</i>) [<i class=n>1</i> ..]))</code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>

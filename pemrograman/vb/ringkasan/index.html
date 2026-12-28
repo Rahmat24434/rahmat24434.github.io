@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lembar Ringkas Visual Basic: Semua Contoh Kode Satu Halaman | Kodingku</title>
+<meta name="description" content="Lembar ringkas (cheat sheet) Visual Basic: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<link rel="canonical" href="https://urusanku.id/pemrograman/vb/ringkasan/">
+<meta name="author" content="Rahmat Ridhatullah">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/pemrograman/favicon.svg?v=dc29b7b01b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/pemrograman/ikon-180.png?v=dc29b7b01b">
+<link rel="manifest" href="/pemrograman/manifest.webmanifest">
+<link rel="preload" href="/pemrograman/aset/kd-teks.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pemrograman/aset/kd-judul.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pemrograman/aset/pemrograman.css?v=730dc7869a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Urusanku">
+<meta property="og:url" content="https://urusanku.id/pemrograman/vb/ringkasan/">
+<meta property="og:title" content="Lembar Ringkas Visual Basic: Semua Contoh Kode Satu Halaman | Kodingku">
+<meta property="og:description" content="Lembar ringkas (cheat sheet) Visual Basic: 16 contoh kode dari halo dunia sampai proyek kecil dalam satu halaman. Bisa dicetak atau disimpan sebagai PDF.">
+<meta property="og:image" content="https://urusanku.id/pemrograman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodingku","item":"https://urusanku.id/pemrograman/"},{"@type":"ListItem","position":2,"name":"Visual Basic","item":"https://urusanku.id/pemrograman/vb/"},{"@type":"ListItem","position":3,"name":"Lembar ringkas","item":"https://urusanku.id/pemrograman/vb/ringkasan/"}]}]}</script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas"><div class="lebar">
+  <a class="merek" href="/pemrograman/"><img src="/pemrograman/favicon.svg?v=dc29b7b01b" alt="" width="32" height="32">Kodingku</a>
+  <nav aria-label="Menu Kodingku"><ul><li><a href="/pemrograman/" aria-current=page>Bahasa</a></li><li><a href="/pemrograman/pilih/">Pilih bahasa</a></li><li><a href="/pemrograman/banding/">Bandingkan</a></li><li><a href="/pemrograman/editor/">Editor</a></li><li><a href="/pemrograman/semua/">Kamus bahasa</a></li><li><a href="/">Urusanku</a></li></ul></nav>
+</div></header>
+<main id="isi" class="lebar">
+<nav class="remah" aria-label="Jejak halaman"><a href="/pemrograman/">Kodingku</a> / <a href="/pemrograman/vb/">Visual Basic</a> / Lembar ringkas</nav>
+<header class="kpl1"><h1>Lembar ringkas Visual Basic</h1><p>16 contoh dalam satu halaman, untuk dicontek saat menulis kode.</p></header>
+<p class="baris jangan-cetak" style="margin-top:16px"><button type="button" class="tb" onclick="print()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>Cetak atau simpan PDF</button><a class="tb" href="/pemrograman/vb/">Kembali ke pelajaran Visual Basic</a></p>
+<div class="lmp"><section><h2><a href="/pemrograman/vb/halo-dunia/">Halo, dunia!</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=c>' Baris ini komentar, tidak dijalankan</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Halo, dunia!"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Ini program Visual Basic pertamaku."</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/variabel/">Variabel dan tipe data</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> nama <i class=k>As</i> <i class=t>String</i> = <i class=s>"Budi"</i>
+        <i class=k>Dim</i> umur <i class=k>As</i> <i class=t>Integer</i> = <i class=n>15</i>
+        <i class=k>Dim</i> tinggi <i class=k>As</i> <i class=t>Double</i> = <i class=n>162.5</i>
+        <i class=k>Dim</i> pelajar <i class=k>As</i> <i class=t>Boolean</i> = <i class=k>True</i>
+
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Nama: {nama}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Umur: {umur}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Tinggi: {tinggi}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Pelajar: {pelajar}"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/operasi-hitung/">Operasi hitung</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> a <i class=k>As</i> <i class=t>Integer</i> = <i class=n>17</i>
+        <i class=k>Dim</i> b <i class=k>As</i> <i class=t>Integer</i> = <i class=n>5</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{a} + {b} = {a + b}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{a} - {b} = {a - b}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{a} x {b} = {a * b}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{a} : {b} = {a \ b} sisa {a Mod b}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Pecahan: {a / b}"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/string/">Mengolah teks</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> nama <i class=k>As</i> <i class=t>String</i> = <i class=s>"Siti Aminah"</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Halo, "</i> &amp; nama &amp; <i class=s>"!"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Panjang: {nama.Length}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(nama.<i class=f>ToUpper</i>())
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(nama.<i class=f>Substring</i>(<i class=n>0</i>, <i class=n>4</i>))
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/input/">Membaca masukan</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> nama <i class=k>As</i> <i class=t>String</i> = <i class=t>Console</i>.<i class=f>ReadLine</i>()
+        <i class=k>Dim</i> lahir <i class=k>As</i> <i class=t>Integer</i> = <i class=t>Integer</i>.<i class=f>Parse</i>(<i class=t>Console</i>.<i class=f>ReadLine</i>())
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Halo, {nama}!"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Tahun 2027 umurmu {2027 - lahir}."</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/percabangan-if/">Percabangan if</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> nilai <i class=k>As</i> <i class=t>Integer</i> = <i class=n>78</i>
+
+        <i class=k>If</i> nilai &gt;= <i class=n>70</i> <i class=k>Then</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Lulus"</i>)
+        <i class=k>Else</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Belum lulus"</i>)
+        <i class=k>End</i> <i class=k>If</i>
+
+        <i class=k>If</i> nilai &gt;= <i class=n>85</i> <i class=k>Then</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Predikat A"</i>)
+        <i class=k>ElseIf</i> nilai &gt;= <i class=n>75</i> <i class=k>Then</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Predikat B"</i>)
+        <i class=k>Else</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Predikat C"</i>)
+        <i class=k>End</i> <i class=k>If</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/switch-case/">Memilih dari banyak kemungkinan</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> hari <i class=k>As</i> <i class=t>Integer</i> = <i class=n>3</i>
+        <i class=k>Dim</i> nama <i class=k>As</i> <i class=t>String</i>
+
+        <i class=k>Select</i> <i class=k>Case</i> hari
+            <i class=k>Case</i> <i class=n>1</i> : nama = <i class=s>"Senin"</i>
+            <i class=k>Case</i> <i class=n>2</i> : nama = <i class=s>"Selasa"</i>
+            <i class=k>Case</i> <i class=n>3</i> : nama = <i class=s>"Rabu"</i>
+            <i class=k>Case</i> <i class=k>Else</i> : nama = <i class=s>"hari lain"</i>
+        <i class=k>End</i> <i class=k>Select</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Hari ke-{hari}: {nama}"</i>)
+
+        <i class=k>Select</i> <i class=k>Case</i> hari
+            <i class=k>Case</i> <i class=n>6</i>, <i class=n>7</i>
+                <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Libur"</i>)
+            <i class=k>Case</i> <i class=k>Else</i>
+                <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Masuk sekolah"</i>)
+        <i class=k>End</i> <i class=k>Select</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/perulangan-for/">Perulangan for</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>For</i> i = <i class=n>1</i> <i class=k>To</i> <i class=n>5</i>
+            <i class=t>Console</i>.<i class=f>Write</i>(<i class=s>$"{i} "</i>)
+        <i class=k>Next</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>()
+
+        <i class=k>For</i> i = <i class=n>10</i> <i class=k>To</i> <i class=n>1</i> <i class=k>Step</i> -<i class=n>2</i>
+            <i class=t>Console</i>.<i class=f>Write</i>(<i class=s>$"{i} "</i>)
+        <i class=k>Next</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>()
+
+        <i class=k>For</i> i = <i class=n>1</i> <i class=k>To</i> <i class=n>3</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=k>New</i> <i class=t>String</i>(<i class=s>"*"</i>c, i))
+        <i class=k>Next</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/perulangan-while/">Perulangan while</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> tabungan <i class=k>As</i> <i class=t>Integer</i> = <i class=n>10000</i>
+        <i class=k>Dim</i> minggu <i class=k>As</i> <i class=t>Integer</i> = <i class=n>0</i>
+
+        <i class=k>While</i> tabungan &lt; <i class=n>25000</i>
+            tabungan += <i class=n>5000</i>
+            minggu += <i class=n>1</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Minggu {minggu}: {tabungan}"</i>)
+        <i class=k>End</i> <i class=k>While</i>
+
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Cukup setelah {minggu} minggu"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/fungsi/">Fungsi</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Sapa</i>(nama <i class=k>As</i> <i class=t>String</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Halo, {nama}!"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+
+    <i class=k>Function</i> <i class=f>Luas</i>(panjang <i class=k>As</i> <i class=t>Integer</i>, lebar <i class=k>As</i> <i class=t>Integer</i>) <i class=k>As</i> <i class=t>Integer</i>
+        <i class=k>Return</i> panjang * lebar
+    <i class=k>End</i> <i class=k>Function</i>
+
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=f>Sapa</i>(<i class=s>"Andi"</i>)
+        <i class=f>Sapa</i>(<i class=s>"Dewi"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Luas: {Luas(6, 4)}"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/array/">Daftar nilai</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+<i class=k>Imports</i> System.Collections.Generic
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> buah <i class=k>As</i> <i class=k>New</i> <i class=t>List</i>(<i class=k>Of</i> <i class=t>String</i>) <i class=k>From</i> {<i class=s>"apel"</i>, <i class=s>"jeruk"</i>, <i class=s>"mangga"</i>}
+        buah.<i class=f>Add</i>(<i class=s>"langsat"</i>)
+
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Banyak buah: {buah.Count}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Buah pertama: {buah(0)}"</i>)
+
+        <i class=k>For</i> i = <i class=n>0</i> <i class=k>To</i> buah.Count - <i class=n>1</i>
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{i + 1}. {buah(i)}"</i>)
+        <i class=k>Next</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/map/">Pasangan kunci dan nilai</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+<i class=k>Imports</i> System.Collections.Generic
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> stok <i class=k>As</i> <i class=k>New</i> <i class=t>Dictionary</i>(<i class=k>Of</i> <i class=t>String</i>, <i class=t>Integer</i>) <i class=k>From</i> {{<i class=s>"beras"</i>, <i class=n>10</i>}, {<i class=s>"gula"</i>, <i class=n>5</i>}}
+        <i class=f>stok</i>(<i class=s>"beras"</i>) = <i class=n>12</i>
+        <i class=f>stok</i>(<i class=s>"kopi"</i>) = <i class=n>30</i>
+
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Stok gula: {stok("</i>gula<i class=s>")}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Telur ada? {If(stok.ContainsKey("</i>telur<i class=s>"), "</i>ya<i class=s>", "</i>tidak<i class=s>")}"</i>)
+
+        <i class=k>For</i> <i class=k>Each</i> p <i class=k>In</i> stok
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{p.Key}: {p.Value}"</i>)
+        <i class=k>Next</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/objek/">Objek dan struct</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Public</i> <i class=k>Class</i> Kucing
+    <i class=k>Public</i> <i class=k>Property</i> Nama <i class=k>As</i> <i class=t>String</i>
+    <i class=k>Public</i> <i class=k>Property</i> Umur <i class=k>As</i> <i class=t>Integer</i>
+
+    <i class=k>Public</i> <i class=k>Sub</i> <i class=k>New</i>(nama <i class=k>As</i> <i class=t>String</i>, umur <i class=k>As</i> <i class=t>Integer</i>)
+        <i class=k>Me</i>.Nama = nama
+        <i class=k>Me</i>.Umur = umur
+    <i class=k>End</i> <i class=k>Sub</i>
+
+    <i class=k>Public</i> <i class=k>Sub</i> <i class=f>Suara</i>()
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{Nama}: Meong!"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+
+    <i class=k>Public</i> <i class=k>Sub</i> <i class=f>UlangTahun</i>()
+        Umur += <i class=n>1</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Class</i>
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> k <i class=k>As</i> <i class=k>New</i> <i class=f>Kucing</i>(<i class=s>"Belang"</i>, <i class=n>2</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{k.Nama} umur {k.Umur} tahun"</i>)
+        k.<i class=f>Suara</i>()
+        k.<i class=f>UlangTahun</i>()
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{k.Nama} umur {k.Umur} tahun"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/menangani-kesalahan/">Menangani kesalahan</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Ubah</i>(teks <i class=k>As</i> <i class=t>String</i>)
+        <i class=k>Try</i>
+            <i class=k>Dim</i> angka <i class=k>As</i> <i class=t>Integer</i> = <i class=t>Integer</i>.<i class=f>Parse</i>(teks)
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Hasil: {angka * 10}"</i>)
+        <i class=k>Catch</i> ex <i class=k>As</i> FormatException
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"""{teks}"" bukan bilangan"</i>)
+        <i class=k>End</i> <i class=k>Try</i>
+    <i class=k>End</i> <i class=k>Sub</i>
+
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=f>Ubah</i>(<i class=s>"12"</i>)
+        <i class=f>Ubah</i>(<i class=s>"12a"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"Program tetap berjalan"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/lambda/">Fungsi sebagai nilai</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+<i class=k>Imports</i> System.Linq
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> angka = {<i class=n>3</i>, <i class=n>8</i>, <i class=n>5</i>, <i class=n>12</i>, <i class=n>7</i>}
+
+        <i class=k>Dim</i> besar = angka.<i class=k>Where</i>(<i class=k>Function</i>(x) x &gt; <i class=n>5</i>)
+        <i class=k>Dim</i> duaKali = angka.<i class=k>Select</i>(<i class=k>Function</i>(x) x * <i class=n>2</i>)
+
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Lebih dari 5: {String.Join("</i> <i class=s>", besar)}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Dikali dua: {String.Join("</i> <i class=s>", duaKali)}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"Jumlah: {angka.Sum()}"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section><section><h2><a href="/pemrograman/vb/proyek-struk/">Proyek: struk warung</a></h2><pre class="kdd"><code><i class=k>Imports</i> System
+<i class=k>Imports</i> System.Linq
+
+<i class=k>Public</i> <i class=k>Class</i> Barang
+    <i class=k>Public</i> <i class=k>Property</i> Nama <i class=k>As</i> <i class=t>String</i>
+    <i class=k>Public</i> <i class=k>Property</i> Jumlah <i class=k>As</i> <i class=t>Integer</i>
+    <i class=k>Public</i> <i class=k>Property</i> Harga <i class=k>As</i> <i class=t>Integer</i>
+
+    <i class=k>Public</i> <i class=k>ReadOnly</i> <i class=k>Property</i> Subtotal <i class=k>As</i> <i class=t>Integer</i>
+        <i class=k>Get</i>
+            <i class=k>Return</i> Jumlah * Harga
+        <i class=k>End</i> <i class=k>Get</i>
+    <i class=k>End</i> <i class=k>Property</i>
+<i class=k>End</i> <i class=k>Class</i>
+
+<i class=k>Module</i> Program
+    <i class=k>Sub</i> <i class=f>Main</i>()
+        <i class=k>Dim</i> keranjang = {
+            <i class=k>New</i> Barang <i class=k>With</i> {.Nama = <i class=s>"Beras"</i>, .Jumlah = <i class=n>2</i>, .Harga = <i class=n>15000</i>},
+            <i class=k>New</i> Barang <i class=k>With</i> {.Nama = <i class=s>"Gula"</i>, .Jumlah = <i class=n>1</i>, .Harga = <i class=n>17500</i>},
+            <i class=k>New</i> Barang <i class=k>With</i> {.Nama = <i class=s>"Telur"</i>, .Jumlah = <i class=n>10</i>, .Harga = <i class=n>2500</i>}
+        }
+        <i class=k>Dim</i> garis <i class=k>As</i> <i class=k>New</i> <i class=t>String</i>(<i class=s>"-"</i>c, <i class=n>30</i>)
+
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>"WARUNG BU SARI"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(garis)
+        <i class=k>For</i> <i class=k>Each</i> b <i class=k>In</i> keranjang
+            <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{b.Nama,-10}{b.Jumlah,2} x {b.Harga,5}{b.Subtotal,10}"</i>)
+        <i class=k>Next</i>
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(garis)
+
+        <i class=k>Dim</i> total <i class=k>As</i> <i class=t>Integer</i> = keranjang.<i class=f>Sum</i>(<i class=k>Function</i>(b) b.Subtotal)
+        <i class=k>Dim</i> diskon <i class=k>As</i> <i class=t>Integer</i> = <i class=k>If</i>(total &gt;= <i class=n>50000</i>, total \ <i class=n>10</i>, <i class=n>0</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{"</i>Total<i class=s>",-20}{total,10}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{"</i>Diskon <i class=n>10</i>%<i class=s>",-20}{diskon,10}"</i>)
+        <i class=t>Console</i>.<i class=f>WriteLine</i>(<i class=s>$"{"</i>Bayar<i class=s>",-20}{total - diskon,10}"</i>)
+    <i class=k>End</i> <i class=k>Sub</i>
+<i class=k>End</i> <i class=k>Module</i></code></pre></section></div></main>
+<footer class="kaki"><div class="lebar">
+  <p class="pembuat">Created by Rahmat Ridhatullah</p>
+  <p>Kodingku adalah bagian dari <a href="/">Urusanku</a>, kumpulan alat online gratis. Kalau halaman ini terpakai, kamu bisa <a href="https://saweria.co/raditsalju" rel="noopener" data-stat="saweria">mentraktir kopi lewat Saweria</a>.</p>
+  <p>Bahasa yang jalan di perangkat memakai Pyodide, wasmoon, php-wasm, SWI-Prolog, BiwaScheme, SQLite, dan TypeScript. Sisanya memakai kompilator umum <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> dan <a href="https://wandbox.org" rel="noopener">Wandbox</a>. <a href="/pemrograman/aset/lisensi.txt">Lisensi mesin dan huruf</a>.</p>
+</div></footer>
+<script>(function () { try { if (location.hostname === 'urusanku.id' && !window.__rStatMuat) { window.__rStatMuat = 1; var s = document.createElement('script'); s.src = '/alatku/assets/stat.js?v=1'; s.async = true; document.head.appendChild(s); } } catch (e) { /* abaikan */ } })();</script>
+</body>
+</html>
