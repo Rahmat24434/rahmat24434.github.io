@@ -101,6 +101,32 @@
 .bs-meteran input::-moz-range-thumb { width: 34px; height: 56px; border: 0; border-radius: 0; background: linear-gradient(90deg, #1c2429 0 2px, #f4f6f7 2px 9px, #a9b5bb 9px 30px, #8b999f 30px); }
 .bs-meteran input:focus-visible { outline: 3px solid #1c2429; outline-offset: -3px; border-radius: 0; }
 
+/* Lagu Gratis: rak punggung kaset. Hurufnya potongan kecil dari /lagu/aset/ */
+@font-face { font-family: PShrikhand; src: url(/lagu/aset/p-pop.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PLimelight; src: url(/lagu/aset/p-jazz.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PYellowtail; src: url(/lagu/aset/p-akustik.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PAnton; src: url(/lagu/aset/p-rock.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PTitan; src: url(/lagu/aset/p-lofi.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PPlayfair; src: url(/lagu/aset/p-piano.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PBungee; src: url(/lagu/aset/p-hip-hop.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PChango; src: url(/lagu/aset/p-reggae.woff2) format('woff2'); font-display: swap; }
+.bs-lagu { background: #d6195a; color: #fff; grid-column: 1 / -1; }
+.bs-lagu h3 .umur { color: #241300; }
+.bs-lagu .cip a { background: rgba(0, 0, 0, 0.2); }
+.bs-lagu .cip a:hover { background: #fff; color: #a50f49; }
+.bs-lagu :focus-visible { outline-color: #ffc400; }
+.bs-cari { display: flex; gap: 6px; margin-top: 18px; max-width: 470px; background: #fff; border-radius: 14px; padding: 5px; }
+.bs-cari:focus-within { outline: 3px solid #ffc400; outline-offset: 2px; }
+.bs-cari input { flex: 1; min-width: 0; border: 0; background: none; color: #1c1722; font: 500 1.06rem/1.3 var(--huruf); padding: 10px 12px; min-height: 46px; outline: none; }
+.bs-cari input::placeholder { color: #655c70; }
+.bs-cari button { border: 0; border-radius: 10px; background: #241d2d; color: #fff; font: 700 1rem/1 var(--huruf); padding: 0 18px; min-height: 46px; cursor: pointer; }
+.bs-cari button:hover { background: #ffc400; color: #1b1400; }
+.bs-kaset { list-style: none; margin: 26px 0 0; padding: 10px; background: #241d2d; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 9px; align-content: center; }
+.bs-kaset a { display: flex; align-items: center; height: 56px; border-radius: 5px; padding: 0 12px 0 27px; background: var(--k); color: var(--t); font: 400 var(--u)/1 var(--h), var(--huruf); text-decoration: none; position: relative; white-space: nowrap; overflow: hidden; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), inset 0 -3px 0 rgba(0, 0, 0, 0.24); transition: transform 0.16s ease-out; }
+.bs-kaset a::before { content: ""; position: absolute; left: 12px; top: 10px; bottom: 10px; width: 5px; border-radius: 3px; background: currentColor; opacity: 0.55; }
+@media (hover: hover) { .bs-kaset a:hover { transform: translateX(9px); } }
+@media (min-width: 900px) { .bs-lagu { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); align-content: stretch; } .bs-lagu .bs-teks { padding-bottom: var(--pd); } .bs-kaset { margin: 0; padding: 18px 0 18px 18px; border-radius: 26px 0 0 26px; } .bs-kaset li:nth-child(even) a { border-radius: 5px 0 0 5px; } .bs-kaset a { height: 60px; } }
+
 .besar .ev, .besar .dk { height: 100%; }
 @media (min-width: 900px) { .besar .ev h3 { font-size: clamp(1.8rem, 2.6vw, 2.3rem); } }
 @media (min-width: 900px) { .besar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

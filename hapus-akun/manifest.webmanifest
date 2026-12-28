@@ -1,0 +1,24 @@
+{
+ "name": "Hapus Akun Urusanku",
+ "short_name": "Hapus Akun",
+ "description": "Cari cara menghapus akun di ribuan aplikasi dan situs, lengkap dengan tingkat kesulitannya.",
+ "lang": "id",
+ "id": "/hapus-akun/",
+ "start_url": "/hapus-akun/",
+ "scope": "/hapus-akun/",
+ "display": "standalone",
+ "background_color": "#46236b",
+ "theme_color": "#46236b",
+ "icons": [
+  {
+   "src": "/hapus-akun/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/hapus-akun/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

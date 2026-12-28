@@ -845,6 +845,30 @@ main > .laci { margin-top: 8px; }
   .uk-hujan .tetes { animation: none; }
 }
 
+@font-face { font-family: PShrikhand; src: url(/lagu/aset/p-pop.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PLimelight; src: url(/lagu/aset/p-jazz.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PYellowtail; src: url(/lagu/aset/p-akustik.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PAnton; src: url(/lagu/aset/p-rock.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PTitan; src: url(/lagu/aset/p-lofi.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PPlayfair; src: url(/lagu/aset/p-piano.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PBungee; src: url(/lagu/aset/p-hip-hop.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: PChango; src: url(/lagu/aset/p-reggae.woff2) format('woff2'); font-display: swap; }
+.k-lagu { --lat: #d6195a; --hrf: #fff; --cip: rgba(0, 0, 0, 0.2); }
+.g-lagu { display: grid; gap: 5px; background: #241d2d; padding: 12px 0 12px 12px !important; border-radius: 16px 0 0 16px; margin-right: -30px !important; }
+.g-lagu i { display: flex; align-items: center; height: 46px; border-radius: 5px 0 0 5px; padding: 0 0 0 26px; background: var(--k); color: var(--t); font: 400 1.4rem/1 var(--h), var(--huruf); position: relative; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), inset 0 -3px 0 rgba(0, 0, 0, 0.24); }
+.g-lagu i::before { content: ""; position: absolute; left: 12px; top: 9px; bottom: 9px; width: 5px; border-radius: 3px; background: currentColor; opacity: 0.55; }
+.kotak:hover .g-lagu i:nth-child(3) { transform: translateX(-10px); }
+.k-hapus-akun { --lat: #46236b; --hrf: #fff; --cip: rgba(255, 255, 255, 0.16); }
+.g-hapus { position: relative; height: 132px; margin-top: auto; margin-bottom: 18px; }
+.kotak:not(.lebar) .g-makalah { margin-bottom: 14px; }
+.kotak:not(.lebar) .g-undangan { margin-bottom: 44px; }
+.g-hapus i { position: absolute; left: 50%; top: 8px; width: 196px; margin-left: -98px; aspect-ratio: 1.586; border-radius: 13px; background: #ff9a3d linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0 32%, transparent 32.2%); color: #2a1400; font-style: normal; transition: transform 0.3s; }
+.g-hapus .a { clip-path: polygon(0 0, 57% 0, 52% 12%, 58% 26%, 50% 41%, 57% 56%, 49% 71%, 55% 86%, 50% 100%, 0 100%); transform: translate(-12px, 4px) rotate(-7deg); padding: 40px 0 0 16px; }
+.g-hapus .b { clip-path: polygon(57% 0, 100% 0, 100% 100%, 50% 100%, 55% 86%, 49% 71%, 57% 56%, 50% 41%, 58% 26%, 52% 12%); transform: translate(14px, -3px) rotate(8deg); }
+.g-hapus b { display: block; font-size: 1.05rem; letter-spacing: -0.02em; }
+.g-hapus u { text-decoration: none; font-size: 0.85rem; letter-spacing: 0.07em; font-variant-numeric: tabular-nums; }
+.kotak:hover .g-hapus .a { transform: translate(-22px, 7px) rotate(-11deg); }
+.kotak:hover .g-hapus .b { transform: translate(24px, -5px) rotate(12deg); }
 .k-dokumen { --lat: #cdc4f4; --hrf: #1c1550; --cip: rgba(28, 21, 80, 0.1); }
 .g-dokumen { position: relative; margin-top: auto; padding: 12px 18px 16px; border-radius: 4px; background: #fff; color: #1b1d2e; }
 .g-dokumen p:last-of-type { border-bottom: 0; }

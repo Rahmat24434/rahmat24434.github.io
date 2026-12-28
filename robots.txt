@@ -16,8 +16,10 @@ Sitemap: https://urusanku.id/perbaikan/sitemap.xml
 Sitemap: https://urusanku.id/baca/sitemap.xml
 Sitemap: https://urusanku.id/buku/sitemap.xml
 Sitemap: https://urusanku.id/makalah/sitemap.xml
+Sitemap: https://urusanku.id/lagu/sitemap.xml
 Sitemap: https://urusanku.id/loker/sitemap.xml
 Sitemap: https://urusanku.id/kodepos/sitemap.xml
 Sitemap: https://urusanku.id/undangan/sitemap.xml
 Sitemap: https://urusanku.id/sim/sitemap.xml
 Sitemap: https://urusanku.id/dokumen/sitemap.xml
+Sitemap: https://urusanku.id/hapus-akun/sitemap.xml

@@ -1,0 +1,24 @@
+{
+ "name": "Lagu Gratis Urusanku",
+ "short_name": "Lagu Gratis",
+ "description": "Cari, dengarkan, dan unduh lagu yang memang dibagikan gratis oleh musisinya.",
+ "lang": "id",
+ "id": "/lagu/",
+ "start_url": "/lagu/",
+ "scope": "/lagu/",
+ "display": "standalone",
+ "background_color": "#b0124f",
+ "theme_color": "#b0124f",
+ "icons": [
+  {
+   "src": "/lagu/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/lagu/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

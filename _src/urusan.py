@@ -19,6 +19,28 @@ _dd, _dp = _baca('data'), _baca('peristiwa')
 _DOKUMEN, _PERISTIWA = _dd.DOK, _dp.PER
 # aplikasi -> jalur -> (nama, keterangan singkat, ikon lucide)
 HALAMAN = {
+    'lagu': {
+        '': ('Lagu gratis', 'Cari, dengarkan, dan unduh MP3 yang boleh diunduh.', 'cassette-tape'),
+        'backsound/': ('Backsound untuk video', 'Dipilah menurut suasana, boleh dimonetisasi.', 'audio-lines'),
+        'indonesia/': ('Album musisi Indonesia', 'Frau, Silampukau, Bottlesmoker, dan 37 rilis lain.', 'disc-3'),
+        'indonesia-raya/': ('Indonesia Raya MP3', 'Satu dan tiga stanza, dengan atau tanpa vokal.', 'flag'),
+        'daerah/': ('Lagu daerah MP3', 'Dari Aceh sampai Papua, ada iringan tanpa vokal.', 'map'),
+        'gamelan/': ('Gamelan dan karawitan', 'Ladrang, ketawang, dan rekaman keraton.', 'bell'),
+        'klasik/': ('Musik klasik MP3', 'Für Elise, Canon in D, sampai Wedding March.', 'piano'),
+        'lofi/': ('Musik lofi', 'Teman belajar dan lembur.', 'headphones'),
+        'akustik/': ('Lagu akustik', 'Gitar kayu dan suara apa adanya.', 'guitar'),
+        'pop/': ('Lagu pop gratis', 'Dari musisi mandiri berbagai negara.', 'music-2'),
+        'relaksasi/': ('Musik relaksasi dan tidur', 'Ada pengatur waktu berhenti sendiri.', 'moon'),
+        'natal/': ('Lagu Natal', 'Malam Kudus, Jingle Bells, dan lainnya.', 'gift'),
+    },
+    'hapus-akun': {
+        '': ('Hapus akun', 'Cara menghapus akun di ribuan aplikasi dan situs.', 'user-x'),
+        'instagram/': ('Hapus akun Instagram', 'Tautan resmi dan masa tunggunya.', 'user-x'),
+        'facebook/': ('Hapus akun Facebook', 'Yang perlu diselamatkan dulu.', 'user-x'),
+        'tiktok/': ('Hapus akun TikTok', 'Lewat pengaturan, tunggu 30 hari.', 'user-x'),
+        'dana/': ('Hapus akun DANA', 'Ajukan lewat bantuan resminya.', 'user-x'),
+        'surat/': ('Surat permintaan hapus akun', 'Untuk layanan tanpa tombol hapus.', 'mail'),
+    },
     'buku': {
         '': ('Toko buku gratis', 'Ratusan novel, cerita anak, dan buku klasik, dibaca sampai tamat.', 'book-open'),
         'kategori/detektif/': ('Buku detektif', 'Sherlock Holmes, Arsène Lupin, dan Pastor Brown.', 'search'),
@@ -470,6 +492,24 @@ HALAMAN = {
 }
 
 
+def _muat(folder, nama):
+    sp = _iu.spec_from_file_location(f'{folder}_{nama}', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), folder, nama + '.py'))
+    m = _iu.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+_LG, _HA = _muat('lagu', 'data'), _muat('hapus-akun', 'layanan')
+for _g in _LG.GENRE:
+    HALAMAN['lagu'].setdefault(_g[0] + '/', (_g[2], 'Cocok untuk ' + _g[8] + '.', 'music-2'))
+for _s in _LG.SUASANA:
+    HALAMAN['lagu'][f'backsound/{_s[0]}/'] = ('Backsound ' + _s[1].lower(), 'Untuk ' + _s[4] + '.', _s[2])
+AKUN_RAMAI = 'instagram facebook tiktok whatsapp telegram x-twitter threads snapchat linkedin discord google gmail shopee tokopedia lazada gojek grab dana ovo garena roblox steam netflix spotify chatgpt canva capcut'.split()
+for _x in _HA.semua():
+    if _x['s'] in AKUN_RAMAI:
+        HALAMAN['hapus-akun'].setdefault(_x['s'] + '/', ('Hapus akun ' + _x['n'].split(' (')[0].replace('Akun ', ''), (f'Masa tunggu {_x["tg"]}.' if _x['tg'] else _HA.TINGKAT[_x['t']][1]), 'user-x'))
+
+
 def _a(teks):
     return ['alatku/' + x + '.html' for x in teks.split()]
 
@@ -588,17 +628,19 @@ URUSAN = [
      ],
      'depan': _a('hapus-background kompres-gambar perjelas-foto hapus-objek') + _h('pasfotoku', '-') + _a('qr-code'),
      'sorot': ['uk-hapus', 'uk-efek']},
-    {'slug': 'video-audio', 'nama': 'Video dan audio', 'ikon': 'clapperboard', 'warna': ('#a8237a', '#ff9ad5'),
-     'ket': 'Editor video lengkap, template siap isi, dan alat untuk lagu serta rekaman.',
-     'judul': 'Edit Video dan Audio Online Gratis, Tanpa Watermark',
+    {'slug': 'video-audio', 'nama': 'Video dan lagu', 'ikon': 'clapperboard', 'warna': ('#a8237a', '#ff9ad5'),
+     'ket': 'Editor video, lagu gratis yang bisa diunduh, dan alat untuk rekaman.',
+     'judul': 'Edit Video dan Unduh Lagu Gratis, Tanpa Watermark',
      'kelompok': [
+         ('Lagu gratis', _h('lagu', '- indonesia/ indonesia-raya/ daerah/ gamelan/ klasik/ ' + ' '.join(x[0] + '/' for x in _LG.GENRE))),
+         ('Backsound video', _h('lagu', 'backsound/ ' + ' '.join(f'backsound/{x[0]}/' for x in _LG.SUASANA))),
          ('Edit video', _a('edit-video perjelas-video gabung-video potong-video foto-jadi-video tambah-musik-video teks-di-video subtitle-video efek-video kecepatan-video slow-motion-video velocity-edit crop-video ubah-ukuran-video video-landscape-ke-portrait putar-video balik-video watermark-video blur-wajah-video sensor-video hapus-background-video green-screen-video stabilizer-video keyframe-video kolase-video pecah-video hapus-jeda-video hapus-suara-video')),
          ('Template video', _a('template-video jedag-jedug video-ramadan video-tahun-baru video-ulang-tahun undangan-video video-promosi video-ucapan intro-video')),
          ('Ubah dan kecilkan video', _a('kompres-video konversi-video-mp4 video-ke-mp3 video-ke-gif gif-ke-mp4 video-ke-jpg mp3-ke-mp4 rekam-video rekam-layar')),
          ('Audio', ['cat:av'] + _a('suara-hujan efek-suara musik-latar pengubah-suara hapus-noise-suara')),
          ('Musik', _a('radio-online buku-audio pembuat-lagu belajar-not-balok kunci-gitar transpose-chord stem-gitar piano-online drum-online angklung-online gamelan-online kalimba-online metronom cek-bpm-lagu')),
      ],
-     'depan': _a('edit-video template-video perjelas-video kompres-video video-ke-mp3 transkrip-audio'),
+     'depan': _a('edit-video') + _h('lagu', '- backsound/') + _a('perjelas-video kompres-video video-ke-mp3'),
      'sorot': ['ev']},
     {'slug': 'desain-konten', 'nama': 'Desain dan konten', 'ikon': 'palette', 'warna': ('#d3501c', '#ffab7d'),
      'ket': 'Presentasi, poster, undangan, dan bahan medsos dari template yang tinggal diganti isinya.',
@@ -643,7 +685,7 @@ URUSAN = [
          ('Administrasi sekolah', _a('kartu-spp label-ordner formulir-pendaftaran-siswa aplikasi-perpustakaan agenda-surat inventaris-ruangan buku-tamu nomor-antrian kartu-pelajar')),
          ('Latihan ujian', _a('latihan-snbt latihan-tka latihan-toefl buat-flashcard kalkulator-snbp')),
          ('Kumpulan rumus', _a('penulis-rumus rumus-matematika rumus-fisika rumus-kimia jaring-jaring-bangun-ruang luas-bangun-datar volume-bangun-ruang tabel-periodik')),
-         ('Upacara dan Pramuka', _a('teks-upacara pembukaan-uud-1945 teks-pancasila ikrar-pelajar-indonesia teks-proklamasi teks-sumpah-pemuda doa-upacara teks-mc dasadarma-pramuka sandi-pramuka sandi-morse huruf-braille perlengkapan-kemah-pramuka')),
+         ('Upacara dan Pramuka', _a('teks-upacara pembukaan-uud-1945 teks-pancasila ikrar-pelajar-indonesia teks-proklamasi teks-sumpah-pemuda doa-upacara teks-mc dasadarma-pramuka sandi-pramuka sandi-morse huruf-braille perlengkapan-kemah-pramuka') + _h('lagu', 'indonesia-raya/ daerah/')),
          ('PKL dan magang', _a('jurnal-pkl logbook-magang') + _h('suratku', 'surat-permohonan-magang/')),
          ('Skripsi dan statistik', _a('kartu-bimbingan-skripsi buat-kuesioner olah-data-skripsi uji-normalitas uji-t uji-anova uji-korelasi uji-chi-square regresi-berganda uji-n-gain distribusi-frekuensi uji-validitas rumus-slovin tabel-statistik')),
          ('Grafik dan diagram', _a('buat-grafik diagram-batang diagram-lingkaran diagram-garis diagram-venn grafik-fungsi')),
@@ -789,10 +831,12 @@ URUSAN = [
      'depan': _a('emoji kata-kata-hari-ini huruf-aesthetic kamus-bahasa-daerah cek-ejaan ucapan-tahun-baru'),
      'sorot': ['uk-ejaan', 'uk-krama']},
     {'slug': 'info-perangkat', 'nama': 'Info dan perangkat', 'ikon': 'smartphone', 'warna': ('#07607f', '#7fd3ef'),
-     'ket': 'Cek APK, link, dan pesan penipuan, cuaca, gempa, kode pos, dan pemeriksaan HP.',
+     'ket': 'Cek APK dan link, hapus akun, email sementara, cuaca, gempa, dan pemeriksaan HP.',
      'judul': 'Cek Cuaca, Gempa, Internet, Kamera, dan Keyboard Online',
      'kelompok': [
-         ('Keamanan', _a('cek-apk cek-link cek-pesan-penipuan cek-file cek-sandi-bocor buat-sandi cek-imei') + _h('loker', 'cek-loker-palsu/')),
+         ('Keamanan', _a('cek-apk cek-link lacak-link cek-pesan-penipuan cek-file cek-sandi-bocor buat-sandi cek-imei') + _h('loker', 'cek-loker-palsu/')),
+         ('Privasi', _h('hapus-akun', '-') + _a('email-sementara pesan-rahasia') + _a('enkripsi-teks')),
+         ('Menghapus akun', _h('hapus-akun', 'surat/ ' + ' '.join(x + '/' for x in AKUN_RAMAI))),
          ('Langit dan cuaca', _a('peta-bintang cuaca-hari-ini matahari-terbit fase-bulan gempa-terkini')),
          ('Info', _h('kodepos', '-') + ['cat:ref']),
          ('Situs dan domain', _a('cek-website-down cek-domain cek-link meta-tag')),
@@ -801,7 +845,7 @@ URUSAN = [
          ('Keamanan dan kode', ['cat:dev']),
          ('Memperbaiki HP dan komputer', _h('perbaikan', 'hp/ laptop/ printer/ mouse/ kabel-lan/')),
      ],
-     'depan': _a('cek-apk cek-link cuaca-hari-ini') + _h('kodepos', '-') + _a('kirim-file tes-kecepatan-internet'),
+     'depan': _a('cek-apk lacak-link') + _h('hapus-akun', '-') + _a('email-sementara cuaca-hari-ini kirim-file'),
      'sorot': ['uk-alam']},
 ]
 
@@ -810,7 +854,7 @@ CADANGAN = {'pdf': 'pdf', 'doc': 'pdf', 'usaha': 'usaha', 'img': 'foto', 'kon': 
             'sek': 'sekolah', 'acak': 'game', 'main': 'game', 'waktu': 'waktu-ibadah', 'iba': 'waktu-ibadah', 'uji': 'info-perangkat', 'ref': 'info-perangkat', 'dev': 'info-perangkat'}
 
 # alat baru yang didahulukan di bagian "Baru" bila dipasang bersamaan
-DAHULU = (_a('menggambar-online emoji belajar-koding kuis-video ikon-gratis polling-langsung cari-waktu-kumpul python-online gambar-kode koding-unplugged sql-online simulasi-ipa peta-bintang buku-audio kuis-langsung kurva-s gambar-gratis pembuat-lagu cek-apk radio-online kirim-file layar-kelas kartu-jawaban cek-link cek-website-down cek-file cek-domain') + _h('perbaikan', '-') + _h('buku', '-') + _h('makalah', '-') + _h('perbaikan', 'motor/ mesin-cuci/ hp/') + _h('buku', 'indonesia/ sekolah/ mustika-rasa/ kategori/detektif/ kategori/anak/') + _a('buku-nilai jurnal-pkl twibbon-tahun-baru laporan-kegiatan-harian undangan-tahlil narasi-rapor-paud label-ordner buat-lkpd denah-lokasi kartu-stempel buat-formulir pemenggalan-suku-kata kalender-foto kartu-spp papan-bintang ceklis-kebersihan-toilet logbook-magang kata-acak kartu-bimbingan-skripsi jadwal-petugas-upacara kartu-garansi kartu-iuran ceklis-kebersihan ceklis-kendaraan ceklis-apar jadwal-pelayanan-gereja kuis-pengetahuan-umum undangan-syukuran buat-kuesioner formulir-pendaftaran-siswa undangan-aqiqah undangan-pengajian formulir-pendaftaran-lomba undangan-khitanan undangan-cetak formulir-pendaftaran-anggota parkir-mobil soal-cerdas-cermat sambung-warna potong-besi-kayu potong-triplek kebutuhan-plafon halma nonogram kebutuhan-paving lima-sejajar soal-cerdas-cermat-islam ukuran-tv dam-daman berat-volumetrik kop-surat papan-tanda tulisan-tegak-bersambung label-pengiriman label-nama-anak cetak-amplop nomor-dada papan-nama-meja stiker-fragile harap-tenang-ujian tulisan-toilet tulisan-dilarang-merokok twibbon-acara kalender-toko twibbon-isra-miraj wallpaper-kalender kalender-meja twibbon-imlek kalender-saku') + _a('catatan-pesanan aplikasi-servis upah-tukang kas-masjid aplikasi-rental simpan-pinjam jadwal-booking catatan-ternak-ayam analisa-usaha-tani') + _h('suratku', 'surat-pengantar-rt/ surat-keputusan/ surat-permohonan-magang/ berita-acara/ surat-rekomendasi/ surat-keterangan-usaha/ surat-peringatan/ surat-balasan/ surat-keterangan-penghasilan/ surat-izin-penelitian/ surat-pindah-sekolah/ surat-edaran/ surat-somasi/ surat-panggilan-orang-tua/ surat-dispensasi/ tanda-terima/ surat-izin-keramaian/ surat-pengantar/ surat-perintah-lembur/') + _a('cari-perbedaan main-dam perang-kapal cari-benda reversi rapikan-kode titik-kotak gradien-css meta-tag bayangan-css jadwal-cron kelola-kos stok-barang pengingat-dokumen denah-tempat-duduk aplikasi-laundry tabungan-siswa catatan-meteran agenda-surat aplikasi-perpustakaan inventaris-ruangan rumus-matematika gaple bandingkan-harga editor-html jaring-jaring-bangun-ruang rumus-fisika hitung-uang-tunai bel-cerdas-cermat catatan-servis-kendaraan rumus-kimia alfabet-fonetik ucapan-isra-miraj siapa-mata-mata ucapan-imlek ucapan-ramadan buat-flashcard kosakata-bahasa-arab tebak-di-dahi kisi-kisi-soal niat-puasa-ramadhan werewolf kosakata-bahasa-korea kata-baku kosakata-bahasa-jepang niat-puasa-sunah kosakata-bahasa-mandarin niat-sholat-tarawih niat-zakat-fitrah takbiran-idul-fitri daftar-belanja rencana-perjalanan peribahasa huruf-hijaiyah kata-kerja-operasional shortcut-keyboard aku-belum-pernah majas pilih-mana siapa-paling ungkapan') + _a('kamus-bahasa-daerah proposal-kegiatan tulisan-arab pph-final-umkm negara-di-dunia deskripsi-rapor label-harga angklung-online proposal-usaha tata-surya kamus-minang kamus-batak kaomoji analisis-butir-soal cek-bpm-lagu gamelan-online kamus-bali cek-kolesterol ascii-art kamus-aceh kalimba-online cek-asam-urat kamus-bugis kamus-madura kamus-dayak-ngaju teks-zalgo') + _a('olah-data-skripsi buat-grafik teks-upacara laba-rugi') + _h('loker', 'perkenalan-diri/') + _a('jarak-antar-kota ukuran-celana kode-ban pembukaan-uud-1945 mcb-dan-kabel ikrar-pelajar-indonesia dana-pendidikan huruf-braille diagram-lingkaran uji-normalitas kalkulator-tangga dasadarma-pramuka ukuran-baju regresi-berganda langkah-ke-km dana-pensiun') + _a('cek-pesan-penipuan kata-kata-hari-ini program-semester latihan-toefl catatan-utang teks-berjalan') + _h('cvku', 'cek-cv-ats/') + _a('hitung-bersusun arti-bahasa-gaul jadwal-shift belajar-membaca-jam cek-sandi-bocor fase-bulan kosakata-bahasa-inggris jurnal-mengajar kaca-pembesar latihan-tenses matahari-terbit kamus-banjar belajar-hangul cermin-online') + _h('dokumen', '- dompet-hilang/ paspor/ ktp-hilang/ skck/ anak-lahir/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua') + _h('dokumen', 'akta-kelahiran/ balik-nama-kendaraan/ kk-baru/ nikah-kua/ nib/ balik-nama-sertifikat/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua kartu-ujian hari-penting barang-bawaan-mudik biaya-bangun-rumah jadwal-minum-obat daftar-tugas kas-kelas timer-kontraksi habit-tracker nilai-ujian tas-siaga-bencana kebutuhan-pupuk catatan-bayi gaji-prorata panen-sawit') + _h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
+DAHULU = (_h('lagu', '-') + _h('hapus-akun', '-') + _a('email-sementara pesan-rahasia lacak-link') + _h('lagu', 'backsound/ indonesia-raya/ indonesia/ daerah/') + _a('menggambar-online emoji belajar-koding kuis-video ikon-gratis polling-langsung cari-waktu-kumpul python-online gambar-kode koding-unplugged sql-online simulasi-ipa peta-bintang buku-audio kuis-langsung kurva-s gambar-gratis pembuat-lagu cek-apk radio-online kirim-file layar-kelas kartu-jawaban cek-link cek-website-down cek-file cek-domain') + _h('perbaikan', '-') + _h('buku', '-') + _h('makalah', '-') + _h('perbaikan', 'motor/ mesin-cuci/ hp/') + _h('buku', 'indonesia/ sekolah/ mustika-rasa/ kategori/detektif/ kategori/anak/') + _a('buku-nilai jurnal-pkl twibbon-tahun-baru laporan-kegiatan-harian undangan-tahlil narasi-rapor-paud label-ordner buat-lkpd denah-lokasi kartu-stempel buat-formulir pemenggalan-suku-kata kalender-foto kartu-spp papan-bintang ceklis-kebersihan-toilet logbook-magang kata-acak kartu-bimbingan-skripsi jadwal-petugas-upacara kartu-garansi kartu-iuran ceklis-kebersihan ceklis-kendaraan ceklis-apar jadwal-pelayanan-gereja kuis-pengetahuan-umum undangan-syukuran buat-kuesioner formulir-pendaftaran-siswa undangan-aqiqah undangan-pengajian formulir-pendaftaran-lomba undangan-khitanan undangan-cetak formulir-pendaftaran-anggota parkir-mobil soal-cerdas-cermat sambung-warna potong-besi-kayu potong-triplek kebutuhan-plafon halma nonogram kebutuhan-paving lima-sejajar soal-cerdas-cermat-islam ukuran-tv dam-daman berat-volumetrik kop-surat papan-tanda tulisan-tegak-bersambung label-pengiriman label-nama-anak cetak-amplop nomor-dada papan-nama-meja stiker-fragile harap-tenang-ujian tulisan-toilet tulisan-dilarang-merokok twibbon-acara kalender-toko twibbon-isra-miraj wallpaper-kalender kalender-meja twibbon-imlek kalender-saku') + _a('catatan-pesanan aplikasi-servis upah-tukang kas-masjid aplikasi-rental simpan-pinjam jadwal-booking catatan-ternak-ayam analisa-usaha-tani') + _h('suratku', 'surat-pengantar-rt/ surat-keputusan/ surat-permohonan-magang/ berita-acara/ surat-rekomendasi/ surat-keterangan-usaha/ surat-peringatan/ surat-balasan/ surat-keterangan-penghasilan/ surat-izin-penelitian/ surat-pindah-sekolah/ surat-edaran/ surat-somasi/ surat-panggilan-orang-tua/ surat-dispensasi/ tanda-terima/ surat-izin-keramaian/ surat-pengantar/ surat-perintah-lembur/') + _a('cari-perbedaan main-dam perang-kapal cari-benda reversi rapikan-kode titik-kotak gradien-css meta-tag bayangan-css jadwal-cron kelola-kos stok-barang pengingat-dokumen denah-tempat-duduk aplikasi-laundry tabungan-siswa catatan-meteran agenda-surat aplikasi-perpustakaan inventaris-ruangan rumus-matematika gaple bandingkan-harga editor-html jaring-jaring-bangun-ruang rumus-fisika hitung-uang-tunai bel-cerdas-cermat catatan-servis-kendaraan rumus-kimia alfabet-fonetik ucapan-isra-miraj siapa-mata-mata ucapan-imlek ucapan-ramadan buat-flashcard kosakata-bahasa-arab tebak-di-dahi kisi-kisi-soal niat-puasa-ramadhan werewolf kosakata-bahasa-korea kata-baku kosakata-bahasa-jepang niat-puasa-sunah kosakata-bahasa-mandarin niat-sholat-tarawih niat-zakat-fitrah takbiran-idul-fitri daftar-belanja rencana-perjalanan peribahasa huruf-hijaiyah kata-kerja-operasional shortcut-keyboard aku-belum-pernah majas pilih-mana siapa-paling ungkapan') + _a('kamus-bahasa-daerah proposal-kegiatan tulisan-arab pph-final-umkm negara-di-dunia deskripsi-rapor label-harga angklung-online proposal-usaha tata-surya kamus-minang kamus-batak kaomoji analisis-butir-soal cek-bpm-lagu gamelan-online kamus-bali cek-kolesterol ascii-art kamus-aceh kalimba-online cek-asam-urat kamus-bugis kamus-madura kamus-dayak-ngaju teks-zalgo') + _a('olah-data-skripsi buat-grafik teks-upacara laba-rugi') + _h('loker', 'perkenalan-diri/') + _a('jarak-antar-kota ukuran-celana kode-ban pembukaan-uud-1945 mcb-dan-kabel ikrar-pelajar-indonesia dana-pendidikan huruf-braille diagram-lingkaran uji-normalitas kalkulator-tangga dasadarma-pramuka ukuran-baju regresi-berganda langkah-ke-km dana-pensiun') + _a('cek-pesan-penipuan kata-kata-hari-ini program-semester latihan-toefl catatan-utang teks-berjalan') + _h('cvku', 'cek-cv-ats/') + _a('hitung-bersusun arti-bahasa-gaul jadwal-shift belajar-membaca-jam cek-sandi-bocor fase-bulan kosakata-bahasa-inggris jurnal-mengajar kaca-pembesar latihan-tenses matahari-terbit kamus-banjar belajar-hangul cermin-online') + _h('dokumen', '- dompet-hilang/ paspor/ ktp-hilang/ skck/ anak-lahir/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua') + _h('dokumen', 'akta-kelahiran/ balik-nama-kendaraan/ kk-baru/ nikah-kua/ nib/ balik-nama-sertifikat/') + _a('tas-persalinan suara-hujan catatan-tensi iuran-warga pemilihan-ketua kartu-ujian hari-penting barang-bawaan-mudik biaya-bangun-rumah jadwal-minum-obat daftar-tugas kas-kelas timer-kontraksi habit-tracker nilai-ujian tas-siaga-bencana kebutuhan-pupuk catatan-bayi gaji-prorata panen-sawit') + _h('sim', '- ujian-sim-c/ rambu/') + _a('buku-ramadan menu-buka-puasa') + _h('sim', 'denda-tilang/ persepsi-bahaya/') + _a('jadwal-imam-tarawih menu-masakan panitia-zakat-fitrah jadwal-ronda jadwal-takjil') + _h('sim', 'ujian-sim-a/ biaya-syarat/ tes-rambu/ marka-jalan/ ujian-praktik/ cetak-rambu/') + _h('undangan', '- pernikahan/ ulang-tahun/ ceklis-nikah/ aqiqah/ biaya-nikah/') + _h('kodepos', '-') + _h('loker', '- cek-loker-palsu/ latihan-interview/') + _h('suratku', 'surat-perjanjian-sewa-rumah/ surat-perjanjian-utang-piutang/') + _h('loker', 'rekrutmen-resmi/ catatan-lamaran/') + _h('suratku', 'surat-jual-beli-tanah/ surat-jual-beli-motor/ slip-gaji/ penawaran-harga/ surat-jalan/ purchase-order/')
           + _h('loker', 'posisi/lulusan-sma-smk/ posisi/kerja-dari-rumah/') + _h('baca', 'komik/ pembaca/ buat-komik/ cerita-rakyat/ dongeng-sebelum-tidur/ tes-kecepatan/ komik/oyen-kucing-oren/ flipbook/ khatam/ jurnal/ komik/bimo-dan-naya/ gratis/ cerita-bahasa-inggris/ fabel/ baca-cepat/')
           + _h('siapcpns', 'skb/') + _h('psikotesku', 'tes-kecermatan/') + _a('perjelas-video') + _h('siapcpns', 'soal/ alat/hitung-nilai-skd/') + _a('game-mobil-balap') + _h('siapcpns', 'alat/jadwal-belajar-cpns/')
           + _h('psikotesku', 'psikotes-polri/') + _a('video-ramadan') + _h('siapcpns', 'hafalan/') + _a('soal-matematika-kelas-4 undian-bebek billiard game-2-pemain') + _h('siapcpns', 'alat/latihan-wawancara-cpns/') + _h('psikotesku', 'tes-cfit/ tes-akhlak-bumn/') + _a('game-matematika tembak-gelembung susun-warna-air'))
