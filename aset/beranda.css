@@ -101,6 +101,41 @@
 .bs-meteran input::-moz-range-thumb { width: 34px; height: 56px; border: 0; border-radius: 0; background: linear-gradient(90deg, #1c2429 0 2px, #f4f6f7 2px 9px, #a9b5bb 9px 30px, #8b999f 30px); }
 .bs-meteran input:focus-visible { outline: 3px solid #1c2429; outline-offset: -3px; border-radius: 0; }
 
+/* Dimensiku: warung kecil yang bisa diputar */
+.bs-tiga { background: #b9e8ef; color: #07282f; align-content: center; }
+.bs-tiga .cip a { background: #fff; }
+.bs-tiga .cip a:hover { background: #07282f; color: #fff; }
+.bs-tiga h3 .umur { color: #fff; background: #0b6d7d; }
+.bs-tiga :focus-visible { outline-color: #0b6d7d; }
+.bs-putar { position: relative; display: grid; justify-items: center; padding: 6px var(--pd) 20px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bs-putar:active { cursor: grabbing; }
+.bs-putar:focus-visible { outline: 3px solid #0b6d7d; outline-offset: -8px; border-radius: 26px; }
+.bs-putar img, .bs-putar canvas { display: block; width: min(100%, 482px); height: auto; pointer-events: none; }
+.bs-putar.siap img { display: none; }
+.bs-putar span { margin-top: 8px; padding: 5px 13px 6px; border-radius: 99px; background: rgba(7, 40, 47, 0.1); font-weight: 650; font-size: 0.92rem; }
+@media (min-width: 900px) { .bs-tiga { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; } .bs-tiga .bs-teks { padding-bottom: var(--pd); } .bs-putar { padding: 22px var(--pd) 18px 0; } .bs-tiga h3 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); } }
+
+/* Radio: papan gelombang menyala, jarumnya bisa digeser */
+.bs-radio { background: #2a1712; color: #fff1d3; }
+.bs-radio .bs-teks { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; padding-bottom: 26px; }
+.bs-radio .bs-teks > div { flex: 1 1 300px; }
+.bs-radio .bs-teks img { width: clamp(72px, 7.5vw, 96px); height: auto; }
+.bs-radio p { color: #ecd3b1; }
+.bs-radio :focus-visible { outline-color: #ffcf6b; }
+.rd-nyala { padding: 14px 24px; border-radius: 15px; background: #ffb52e; color: #2a1712; font-weight: 750; font-size: 1.06rem; text-decoration: none; }
+.rd-nyala:hover { background: #fff1d3; }
+.rd-dial { position: relative; background: linear-gradient(#ffcf6b, #f5a01f); color: #3a1705; box-shadow: inset 0 9px 16px -8px rgba(58, 23, 5, 0.65); }
+.rd-dial ul { list-style: none; margin: 0; padding: 20px 0 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.rd-dial a { position: relative; z-index: 2; display: block; width: max-content; margin: auto; padding: 7px 10px; border-radius: 9px; color: inherit; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+.rd-dial a.on { background: #3a1705; color: #ffd98a; }
+.rd-dial a:hover { text-decoration: underline; }
+.rd-dial a:focus-visible, .rd-dial input:focus-visible { outline: 3px solid #3a1705; outline-offset: -3px; }
+.rd-dial input { -webkit-appearance: none; appearance: none; display: block; width: calc(87.5% + 34px); height: 70px; margin: 0 auto; border: 0; cursor: ew-resize; touch-action: pan-y; background: repeating-linear-gradient(90deg, rgba(58, 23, 5, 0.75) 0 2px, transparent 2px calc((100% - 36px) / 35)) 17px 100% / calc(100% - 34px) 22px no-repeat; }
+.rd-dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 70px; border: 0; background: radial-gradient(circle at 50% 12px, #d8391f 0 10px, transparent 10.5px), linear-gradient(#d8391f, #d8391f) 50% 0 / 5px 100% no-repeat; }
+.rd-dial input::-moz-range-thumb { width: 34px; height: 70px; border: 0; border-radius: 0; background: radial-gradient(circle at 50% 12px, #d8391f 0 10px, transparent 10.5px), linear-gradient(#d8391f, #d8391f) 50% 0 / 5px 100% no-repeat; }
+@media (min-width: 900px) { .bs-radio { grid-column: 1 / -1; } }
+@media (max-width: 759px) { .rd-dial ul { grid-template-rows: 40px 40px; padding-top: 14px; } .rd-dial li:nth-child(odd) { grid-row: 1; } .rd-dial li:nth-child(even) { grid-row: 2; } .rd-dial li { display: flex; justify-content: center; } .rd-dial li:nth-child(1) { grid-column: 1; } .rd-dial li:nth-child(2) { grid-column: 2; } .rd-dial li:nth-child(3) { grid-column: 3; } .rd-dial li:nth-child(4) { grid-column: 4; } .rd-dial li:nth-child(5) { grid-column: 5; } .rd-dial li:nth-child(6) { grid-column: 6; } .rd-dial li:nth-child(7) { grid-column: 7; } .rd-dial li:nth-child(8) { grid-column: 8; } .bs-radio .bs-teks { gap: 16px; } .bs-radio .bs-teks > div { flex-basis: 200px; } .rd-dial input { background-image: repeating-linear-gradient(90deg, rgba(58, 23, 5, 0.75) 0 2px, transparent 2px calc((100% - 22px) / 21)); } .rd-dial a { flex: none; margin: 0; padding: 6px 8px; font-size: 0.92rem; } .rd-dial li:first-child { justify-content: flex-start; } .rd-dial li:last-child { justify-content: flex-end; } .rd-nyala { flex: 1 1 100%; text-align: center; } }
+
 /* Fotoku: poster yang tersusun dari lima gambar, mata di daftar lapisan benar-benar menyembunyikannya */
 .bs-foto { background: #2b2b2b; color: #fff; }
 .bs-foto p { color: #d2d2d2; }

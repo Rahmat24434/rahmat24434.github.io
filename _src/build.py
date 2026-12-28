@@ -161,7 +161,7 @@ UTAMA = {k: {p for p, _ in APLIKASI[k][4] if p} for k in APLIKASI}
 for _p, _ in SERING:
     _k, _j = _p.split('/', 1)
     UTAMA[_k].add(_j)
-UTAMA['alatku'] |= UTAMA['desainku'] | {'desainku.html', 'fotoku.html'}
+UTAMA['alatku'] |= UTAMA['desainku'] | {'desainku.html', 'fotoku.html', 'dimensiku.html'}
 
 LEWATI = re.compile(r'(^|/)(tentang|privasi|kebijakan-privasi)(\.html|/)$')
 DAERAH = re.compile(r'(jadwal-(imsakiyah-2027|sholat|salat)-(kabupaten|kota)-|pajak-kendaraan-[a-z]|umk-2027-[a-z]|perjalanan-dinas/[a-z])')
@@ -654,7 +654,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:100]
 TANDAI = set(TERBARU[:80])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
+LAHIR_APLIKASI = {'dimensiku': '2026-12-28T23:50+08:00', 'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
 
 
 def warna(u):
@@ -845,7 +845,7 @@ UMUR = """<script>window.__umur = function (s) {
 
 
 
-KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
+KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
 KAKI = f"""<footer class="kaki"><div class="kaki-isi">
   <div><p class="janji">Semua gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p><p>Kalau terbantu, kamu bisa <a href="{SAWERIA}" rel="noopener">mendukung lewat Saweria</a>.</p></div>
   <nav aria-label="Halaman lain"><ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in KAKI_TAUT)}</ul></nav>
@@ -1021,6 +1021,19 @@ def besar_foto():
     <ul class="fl-lapis" aria-label="Lapisan contoh">{baris_lapis}<li><div>{im('pantai')}<span>Pantai</span>{svg('lock')}</div></li></ul></div></li>"""
 
 
+def besar_tiga():
+    kl = [('/alatku/tulisan-3d.html', 'Tulisan 3D', 'tulisan'), ('/alatku/logo-3d.html', 'Logo jadi 3D', 'logo'), ('/alatku/ikon-3d.html', 'Ikon 3D gratis', 'ikon'), ('/alatku/buka-file-3d.html', 'Buka file GLB dan STL', 'buka')]
+    return f"""<li class="bs bs-tiga" data-lahir="{LAHIR_APLIKASI['dimensiku']}"><div class="bs-teks"><h3><a href="/alatku/dimensiku.html" data-stat="sorot-tiga">Dimensiku</a></h3><p>Desain 3D langsung di browser. Susun model yang sudah jadi, ganti bahannya, beri gerak, lalu unduh sebagai gambar, video, atau file untuk dicetak 3D.</p>{tautan(kl, 'sorot-tiga')}</div>
+    <div class="bs-putar" data-putar="/aset/sorot/warung3d.avif?v={sidik('aset/sorot/warung3d.avif')}" tabindex="0" role="slider" aria-label="Putar warung 3D" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="0 derajat"><img src="/aset/sorot/warung3d.webp?v={sidik('aset/sorot/warung3d.webp')}" alt="Warung kecil 3D dengan mobil merah, pohon, dan seorang pembeli" width="482" height="372" loading="lazy" decoding="async" draggable="false"><span aria-hidden="true">Geser untuk memutar</span></div></li>"""
+
+
+def besar_radio():
+    g = [('berita', 'Berita'), ('pop', 'Pop'), ('dangdut', 'Dangdut'), ('kenangan', 'Kenangan'), ('daerah', 'Musik daerah'), ('islami', 'Islami'), ('rohani', 'Rohani'), ('santai', 'Santai')]
+    lb = ''.join(f'<li><a href="/alatku/radio-online.html#{k}" data-stat="sorot-radio-{k}"{" class=on" if k == "dangdut" else ""}>{n}</a></li>' for k, n in g)
+    return f"""<li class="bs bs-radio"><div class="bs-teks"><img src="/alatku/assets/ikon-radio.svg" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3><a href="/alatku/radio-online.html" data-stat="sorot-radio">Radio Online</a></h3><p>Ratusan radio Indonesia dan dunia. Bisa disetel berhenti sendiri saat kamu tertidur.</p></div><a class="rd-nyala" href="/alatku/radio-online.html#dangdut" data-stat="sorot-radio-nyala">Dengarkan <span>Dangdut</span></a></div>
+    <div class="rd-dial" data-dial><ul aria-label="Jenis siaran">{lb}</ul><input type="range" min="0" max="7" step="0.01" value="2" aria-label="Geser jarum radio" aria-valuetext="Dangdut"></div></li>"""
+
+
 def besar_lagu():
     kl = [('/lagu/backsound/', 'Backsound video', 'backsound'), ('/lagu/indonesia/', 'Musisi Indonesia', 'indonesia'), ('/lagu/daerah/', 'Lagu daerah', 'daerah'), ('/lagu/indonesia-raya/', 'Indonesia Raya', 'raya'), ('/lagu/klasik/', 'Musik klasik', 'klasik')]
     rk = [('pop', 'Pop', '#ef2b6d', '#fff', 'Shrikhand', 1.5), ('jazz', 'Jazz', '#16316e', '#ffd56b', 'Limelight', 1.6), ('akustik', 'Akustik', '#f47a1f', '#241300', 'Yellowtail', 1.9), ('rock', 'Rock', '#d4202c', '#fff', 'Anton', 1.5),
@@ -1077,12 +1090,14 @@ def halaman_induk(v):
 {hari_ini()}
 <section class="bagian" data-sorotan aria-labelledby="sorot-judul">
   <div class="judul"><h2 id="sorot-judul">Sorotan</h2><a href="/aplikasi/">Semua aplikasi</a></div>
-  <ul class="besar">{besar_buku()}
+  <ul class="besar">{besar_tiga()}
+  {besar_buku()}
   {besar_perbaikan()}
   <li data-lahir="{LAHIR_APLIKASI['video']}">{panel_video()}</li>
   <li data-lahir="{LAHIR_APLIKASI['desainku']}">{panel_desainku()}</li>
   {besar_foto()}
-  {besar_lagu()}</ul>
+  {besar_lagu()}
+  {besar_radio()}</ul>
   <ul class="kecil">{kecil()}</ul>
 </section>
 <script>__umur(document.querySelector('[data-sorotan]'));</script>
@@ -1153,7 +1168,7 @@ def halaman_aplikasi(v):
 def halaman_404(v):
     alih = """<script>(function () {
   var APL = ['perbaikan','buku','makalah','alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim','dokumen','lagu','hapus-akun'];
-  var ALIAS = {'photoshop':'fotoku','photopea':'fotoku','edit-foto':'fotoku','editor-foto':'fotoku','musik':'lagu','lagu-gratis':'lagu','download-lagu':'lagu','mp3':'lagu','backsound':'lagu/backsound','indonesia-raya':'lagu/indonesia-raya','lagu-daerah':'lagu/daerah','hapusakun':'hapus-akun','delete':'hapus-akun','bengkel':'perbaikan','bengkel-sendiri':'perbaikan','perbaiki':'perbaikan','memperbaiki':'perbaikan','servis':'perbaikan','service':'perbaikan','reparasi':'perbaikan','suku-cadang':'perbaikan/suku-cadang','sparepart':'perbaikan/suku-cadang','perkakas':'perbaikan/alat','kipas-angin':'perbaikan/kipas-angin','mesin-cuci':'perbaikan/mesin-cuci','rice-cooker':'perbaikan/rice-cooker','kulkas':'perbaikan/kulkas','keran':'perbaikan/keran','kloset':'perbaikan/kloset','laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
+  var ALIAS = {'dimensiku':'3d','dimensi':'3d','tiga-dimensi':'3d','studio-3d':'3d','desain-3d':'3d','spline':'3d','blender':'3d','photoshop':'fotoku','photopea':'fotoku','edit-foto':'fotoku','editor-foto':'fotoku','musik':'lagu','lagu-gratis':'lagu','download-lagu':'lagu','mp3':'lagu','backsound':'lagu/backsound','indonesia-raya':'lagu/indonesia-raya','lagu-daerah':'lagu/daerah','hapusakun':'hapus-akun','delete':'hapus-akun','bengkel':'perbaikan','bengkel-sendiri':'perbaikan','perbaiki':'perbaikan','memperbaiki':'perbaikan','servis':'perbaikan','service':'perbaikan','reparasi':'perbaikan','suku-cadang':'perbaikan/suku-cadang','sparepart':'perbaikan/suku-cadang','perkakas':'perbaikan/alat','kipas-angin':'perbaikan/kipas-angin','mesin-cuci':'perbaikan/mesin-cuci','rice-cooker':'perbaikan/rice-cooker','kulkas':'perbaikan/kulkas','keran':'perbaikan/keran','kloset':'perbaikan/kloset','laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }
@@ -1173,6 +1188,7 @@ def halaman_404(v):
 
 # Alamat pendek yang mudah disebut: urusanku.id/fotoku, urusanku.id/desain, dan urusanku.id/video. Pratinjau tautannya diambil dari halaman ini juga.
 PENDEK = {
+    '3d': ('/alatku/dimensiku.html', 'Dimensiku: Desain 3D Online Gratis', 'Buat tulisan, logo, ikon, dan animasi 3D di browser, lalu unduh sebagai gambar, video, atau file 3D.', 'og-3d.jpg', 'ikon-dimensiku.svg'),
     'fotoku': ('/alatku/fotoku.html', 'Fotoku: Edit Foto Berlapis Online seperti Photoshop', 'Lapisan, topeng, kurva, penghilang noda, filter, efek teks, dan berkas PSD, langsung di browser.', 'og-foto.jpg', 'ikon-fotoku.svg'),
     'desain': ('/alatku/desainku.html', 'Desainku: Desain Grafis Online Gratis, Tanpa Watermark', 'Presentasi, poster, undangan, feed, dokumen, dan papan tulis. Tinggal ganti tulisan dan foto, lalu simpan.', 'og-desain.jpg', 'ikon-desainku.svg'),
     'kirim': ('/alatku/kirim-file.html', 'Kirim File HP ke Laptop Tanpa Kabel', 'Pindai QR atau masukkan kode, lalu kirim foto, video, dan dokumen langsung antarperangkat.', 'og.png', 'favicon.svg'),
@@ -1182,7 +1198,7 @@ PENDEK = {
     'lab': ('/alatku/simulasi-ipa.html', 'Lab IPA Virtual', 'Praktikum fisika dan kimia langsung di browser HP atau laptop.', 'og.png', 'favicon.svg'),
     'langit': ('/alatku/peta-bintang.html', 'Peta Bintang Malam Ini', 'Arahkan HP ke langit untuk mengenali rasi, planet, dan Bulan.', 'og.png', 'favicon.svg'),
     'dengar': ('/alatku/buku-audio.html', 'Buku Audio Gratis', 'Dengarkan ribuan buku klasik dan dongeng.', 'og.png', 'favicon.svg'),
-    'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser.', 'og.png', 'favicon.svg'),
+    'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser.', 'og-radio.jpg', 'ikon-radio.svg'),
     'video': ('/alatku/edit-video.html', 'Editor Video Online Gratis, Tanpa Watermark', 'Potong, gabung, beri teks, musik, dan efek langsung di browser HP atau laptop.', 'og-video.jpg', 'ikon-video.svg'),
 }
 
