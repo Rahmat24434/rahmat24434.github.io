@@ -1129,12 +1129,16 @@ def halaman_404(v):
 # Alamat pendek yang mudah disebut: urusanku.id/desain dan urusanku.id/video. Pratinjau tautannya diambil dari halaman ini juga.
 PENDEK = {
     'desain': ('/alatku/desainku.html', 'Desainku: Desain Grafis Online Gratis, Tanpa Watermark', 'Presentasi, poster, undangan, feed, dokumen, dan papan tulis. Tinggal ganti tulisan dan foto, lalu simpan.', 'og-desain.jpg', 'ikon-desainku.svg'),
+    'kirim': ('/alatku/kirim-file.html', 'Kirim File HP ke Laptop Tanpa Kabel', 'Pindai QR atau masukkan kode, lalu kirim foto, video, dan dokumen langsung antarperangkat.', 'og.png', 'favicon.svg'),
+    'ikut': ('/alatku/kuis-langsung.html#ikut', 'Ikut Kuis: Masukkan Kode di Layar', 'Masukkan kode yang tampil di layar depan, tulis namamu, lalu jawab dari HP.', 'og.png', 'favicon.svg'),
+    'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser, termasuk Radio Suara Tabalong.', 'og.png', 'favicon.svg'),
     'video': ('/alatku/edit-video.html', 'Editor Video Online Gratis, Tanpa Watermark', 'Potong, gabung, beri teks, musik, dan efek langsung di browser HP atau laptop.', 'og-video.jpg', 'ikon-video.svg'),
 }
 
 
 def halaman_pendek(k):
     ke, judul, desk, og, ikon = PENDEK[k]
+    resmi = ke.split('#')[0]
     return f"""<!doctype html>
 <html lang="id">
 <head>
@@ -1142,14 +1146,14 @@ def halaman_pendek(k):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(judul)}</title>
 <meta name="description" content="{e(desk)}">
-<link rel="canonical" href="{DASAR}{ke}">
+<link rel="canonical" href="{DASAR}{resmi}">
 <meta http-equiv="refresh" content="0; url={ke}">
 <script>location.replace('{ke}' + location.search + location.hash);</script>
 <link rel="icon" href="/alatku/assets/{ikon}" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Urusanku">
-<meta property="og:url" content="{DASAR}{ke}">
+<meta property="og:url" content="{DASAR}{resmi}">
 <meta property="og:title" content="{e(judul)}">
 <meta property="og:description" content="{e(desk)}">
 <meta property="og:image" content="{DASAR}/alatku/assets/{og}">
