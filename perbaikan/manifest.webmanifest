@@ -1,0 +1,24 @@
+{
+ "name": "Bengkel Sendiri Urusanku",
+ "short_name": "Bengkel Sendiri",
+ "description": "Panduan memperbaiki barang rusak langkah demi langkah dengan gambar dan 3D: alat rumah, motor, HP, laptop, dan lainnya.",
+ "lang": "id",
+ "id": "/perbaikan/",
+ "start_url": "/perbaikan/",
+ "scope": "/perbaikan/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "/perbaikan/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/perbaikan/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

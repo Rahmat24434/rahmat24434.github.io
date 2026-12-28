@@ -1,0 +1,11 @@
+import * as listrik from './m-listrik.js';
+import * as kecil from './m-kecil.js';
+import * as besar from './m-besar.js';
+import * as air from './m-air.js';
+import * as rumah from './m-rumah.js';
+import * as motor from './m-motor.js';
+import * as gawai from './m-gawai.js';
+import * as dasar from './m-dasar.js';
+import { mulai } from './bentuk.js';
+export { ALAT } from './alat.js';
+export const MODEL = { _alat: () => mulai(() => {}), ...listrik, ...kecil, ...besar, ...air, ...rumah, ...motor, ...gawai, ...dasar, kapasitor: listrik.kapasitorKotak };

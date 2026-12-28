@@ -1009,6 +1009,12 @@ main { max-width: 1320px; margin: 0 auto; }
 .sm-hasil button { border: 0; background: none; padding: 6px 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 @media (max-width: 900px) { .sm { grid-template-columns: minmax(0, 1fr); } .sm-tebak { grid-template-columns: minmax(96px, 0.5fr) minmax(0, 1fr); gap: 16px; } }
 
+/* kotak Bengkel Sendiri: kipas yang dibongkar, latarnya sama dengan panggung gambarnya */
+.k-perbaikan { --lat: #dde4e7; --hrf: #1c2429; --cip: rgba(28, 36, 41, 0.1); }
+.g-perbaikan { margin: 4px -14px -14px; }
+.g-perbaikan img { display: block; width: 100%; height: auto; }
+@media (min-width: 640px) { .papan .k-perbaikan.lebar .g-perbaikan { margin: 0 -26px -20px -70px; } }
+
 /* kotak ujian SIM di halaman Aplikasi dan kategori */
 .k-sim { --lat: #cfe2ea; --hrf: #12211b; --cip: rgba(18, 33, 27, 0.1); }
 .g-sim { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin-top: auto; padding-bottom: 6px; }

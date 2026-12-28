@@ -11,6 +11,8 @@ Isi repo ini:
 
 - `index.html`: dasbor dengan kolom pencarian "Saya mau ..." yang mencari di semua aplikasi, kalender harian, dan daftar kategori.
 - `pdf/`, `foto/`, `sekolah/`, dan dua belas folder lain: satu halaman per kategori. Isinya diatur di `_src/urusan.py`.
+- `baca/`, `buku/`, `makalah/`, `perbaikan/`, `loker/`, `kodepos/`, `undangan/`, `sim/`, `dokumen/`, dan `tanya/`: bagian yang tinggal di repo ini. Sumbernya di `_src/<nama>/`.
+- `perbaikan/` (Bengkel Sendiri): teks panduan di `_src/perbaikan/panduan/`, model 3D di `_src/perbaikan/3d/`. Semua teks, gambar, dan modelnya dibuat sendiri. Mesin 3D memakai three.js (MIT).
 - `baru/` dan bagian "Baru minggu ini": diisi otomatis dari `_src/lahir.json`, yang mencatat kapan tiap alat pertama kali dipasang. Lewat 7 hari, alatnya hilang sendiri dari sana tanpa perlu membangun ulang.
 - `manifest.webmanifest`: supaya seluruh situs bisa dipasang sebagai satu aplikasi.
 - `404.html`: halaman untuk alamat yang salah; mengarahkan `/Alatku/` ke `/alatku/` dan menyarankan alat yang mirip.
@@ -19,7 +21,7 @@ Isi repo ini:
 - `cari.json`: indeks pencarian, dibuat dari `sitemap.xml` tiap aplikasi.
 - `_src/build.py`: membuat ulang semua berkas di atas. Jalankan `python3 _src/build.py <folder-induk>`, dengan folder induk berisi `alatku-repo/` dan `situs/<aplikasi>/`.
 
-Huruf Plus Jakarta Sans dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`). Ikon dari Lucide (lisensi ISC).
+Huruf Plus Jakarta Sans, Bricolage Grotesque, dan Atkinson Hyperlegible dipakai dengan lisensi SIL Open Font License 1.1 (lihat folder `LISENSI`). Ikon dari Lucide (lisensi ISC).
 
 Created by Rahmat Ridhatullah.
 

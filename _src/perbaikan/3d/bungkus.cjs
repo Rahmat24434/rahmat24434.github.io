@@ -1,0 +1,3 @@
+// Bungkus pemutar 3D menjadi satu berkas: node bungkus.cjs   (butuh three dan esbuild di TIGA_MODUL)
+const M = process.env.TIGA_MODUL || '/home/claude/bengkel3d/node_modules', es = require(M + '/esbuild'), fs = require('fs'), path = require('path');
+es.build({ entryPoints: [path.join(__dirname, 'putar.js')], bundle: true, minify: true, write: false, format: 'iife', target: 'es2020', nodePaths: [M], legalComments: 'none' }).then(r => { const f = path.join(__dirname, '../aset/tiga.js'); fs.writeFileSync(f, '/* three.js (MIT, threejs.org) dan model buatan Urusanku */\n' + r.outputFiles[0].text); console.log(fs.statSync(f).size); });

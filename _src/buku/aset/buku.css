@@ -9,6 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--dasar:#0c1512;--muka:#14201c;--muka2:#1c2b26;--tinta:#e8f1ec;--redup:#a3b5ad;--garis:#2a3b35;--utama:#6fdcb4;--atas-utama:#04241a;--tautan:#86e3c0;--bahaya:#ff9d94;--fokus:#ff9ad0;
  --toko:#0b3e30;--toko2:#082f24;--rel:#22332d;--rel2:#33493f;--bayang:rgb(0 0 0/.6)}}
 /* --- */
+body{overflow-x:clip}
 .atas{background:var(--toko);border-bottom:0;color:var(--atas-toko);position:relative;z-index:20}
 .atas .merek,.atas li a{color:var(--atas-toko)}
 .atas li a:hover{background:rgb(255 255 255/.13)}

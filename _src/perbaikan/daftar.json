@@ -1,0 +1,861 @@
+{
+"panduan": 73,
+"langkah": 405,
+"cadang": 40,
+"perangkat": [
+[
+"kipas-angin",
+"Kipas angin",
+2,
+[
+"Mendengung, tapi baling tidak berputar",
+"Mati total, tidak ada suara",
+"Berputar pelan walau di angka 3",
+"Berisik atau bergetar"
+],
+[
+[
+"ganti-kapasitor",
+"Ganti kapasitor kipas angin"
+],
+[
+"bersihkan-dan-lumasi",
+"Bersihkan dan lumasi as kipas angin"
+]
+]
+],
+[
+"setrika",
+"Setrika",
+3,
+[
+"Tidak panas sama sekali",
+"Hidup mati saat kabel digoyang",
+"Terlalu panas dan membuat baju gosong",
+"Tapak lengket atau meninggalkan noda"
+],
+[
+[
+"ganti-kabel",
+"Ganti kabel setrika"
+],
+[
+"ganti-sekring-suhu",
+"Ganti sekring suhu setrika"
+],
+[
+"bersihkan-tapak",
+"Bersihkan tapak setrika yang lengket"
+]
+]
+],
+[
+"rice-cooker",
+"Rice cooker",
+2,
+[
+"Mati total, lampu tidak menyala",
+"Nasi mentah, tuas cepat naik ke warm",
+"Nasi cepat basi atau kering saat warm"
+],
+[
+[
+"ganti-sekring-suhu",
+"Ganti sekring suhu rice cooker"
+],
+[
+"bersihkan-pelat-dan-sensor",
+"Bersihkan pelat pemanas dan sensor rice cooker"
+]
+]
+],
+[
+"dispenser",
+"Dispenser air",
+2,
+[
+"Air tidak panas, lampu menyala",
+"Air tidak keluar",
+"Air berbau atau berasa",
+"Air meluap dari atas"
+],
+[
+[
+"reset-pengaman-suhu",
+"Tekan ulang pengaman suhu dispenser"
+],
+[
+"kuras-kerak",
+"Kuras dan bersihkan kerak dispenser"
+]
+]
+],
+[
+"blender",
+"Blender",
+3,
+[
+"Bocor di bawah gelas",
+"Mesin berbunyi, pisau tidak berputar",
+"Mati mendadak saat dipakai"
+],
+[
+[
+"ganti-karet-seal",
+"Ganti karet seal blender"
+],
+[
+"ganti-kopling",
+"Ganti kopling karet blender"
+],
+[
+"ganti-sikat-arang",
+"Ganti sikat arang blender"
+]
+]
+],
+[
+"stopkontak-saklar",
+"Stopkontak dan saklar",
+4,
+[
+"Stopkontak longgar, steker mudah lepas",
+"Stopkontak panas, bau, atau menghitam",
+"Lampu tidak menyala atau saklar macet",
+"MCB sering turun"
+],
+[
+[
+"ganti-stopkontak",
+"Ganti stopkontak di tembok"
+],
+[
+"ganti-saklar",
+"Ganti saklar lampu"
+],
+[
+"ganti-steker",
+"Ganti steker yang rusak"
+],
+[
+"mcb-sering-turun",
+"Cari penyebab MCB sering turun"
+]
+]
+],
+[
+"lampu",
+"Lampu",
+2,
+[
+"Mati total",
+"Berkedip",
+"Redup menyala walau saklar mati"
+],
+[
+[
+"ganti-fitting",
+"Ganti fitting lampu gantung"
+],
+[
+"perbaiki-lampu-led",
+"Perbaiki lampu LED bohlam yang mati"
+]
+]
+],
+[
+"remote",
+"Remote TV dan AC",
+1,
+[
+"Tidak merespons sama sekali",
+"Beberapa tombol harus ditekan keras"
+],
+[
+[
+"bersihkan-tombol",
+"Bersihkan tombol remote"
+]
+]
+],
+[
+"jam-dinding",
+"Jam dinding",
+1,
+[
+"Berhenti walau baterainya baru"
+],
+[
+[
+"ganti-mesin",
+"Ganti mesin jam dinding"
+]
+]
+],
+[
+"mesin-cuci",
+"Mesin cuci",
+4,
+[
+"Air tidak mau keluar",
+"Mendengung, tetapi tidak mengaduk",
+"Pengering tidak berputar",
+"Air masuk sangat pelan",
+"Bergetar atau berjalan sendiri"
+],
+[
+[
+"air-tidak-terbuang",
+"Perbaiki mesin cuci yang tidak mau membuang air"
+],
+[
+"ganti-sabuk",
+"Ganti sabuk mesin cuci"
+],
+[
+"ganti-kapasitor",
+"Ganti kapasitor mesin cuci"
+],
+[
+"bersihkan-saringan-air",
+"Bersihkan saringan air masuk"
+]
+]
+],
+[
+"kulkas",
+"Kulkas",
+3,
+[
+"Kurang dingin",
+"Air menggenang di dalam",
+"Kompresor bunyi klik berulang"
+],
+[
+[
+"bersihkan-kondensor",
+"Bersihkan kondensor kulkas"
+],
+[
+"saluran-air-tersumbat",
+"Buka saluran air kulkas yang tersumbat"
+],
+[
+"periksa-karet-pintu",
+"Periksa dan pulihkan karet pintu kulkas"
+]
+]
+],
+[
+"ac",
+"AC split",
+3,
+[
+"Kurang dingin",
+"Menetes dari unit dalam",
+"Bau apek",
+"Remote tidak merespons"
+],
+[
+[
+"cuci-filter",
+"Cuci filter AC"
+],
+[
+"cuci-evaporator",
+"Cuci evaporator AC dengan kantong cuci"
+],
+[
+"ac-menetes",
+"Perbaiki AC yang menetes"
+]
+]
+],
+[
+"pompa-air",
+"Pompa air",
+2,
+[
+"Menyala tapi air tidak keluar",
+"Mendengung, tidak berputar",
+"Hidup mati sendiri terus-menerus"
+],
+[
+[
+"pancing-air",
+"Pancing pompa air yang tidak mengisap"
+],
+[
+"ganti-kapasitor",
+"Ganti kapasitor pompa air"
+]
+]
+],
+[
+"keran",
+"Keran air",
+2,
+[
+"Menetes dari ujungnya walau sudah ditutup",
+"Merembes di pangkal, dekat tembok",
+"Gagang berputar terus atau patah"
+],
+[
+[
+"ganti-isi-keran",
+"Ganti isi keran yang menetes"
+],
+[
+"pasang-keran-baru",
+"Pasang keran baru di tembok"
+]
+]
+],
+[
+"kloset",
+"Kloset duduk",
+2,
+[
+"Air di mangkuk mengalir terus",
+"Tangki lama terisi",
+"Mampet atau air naik saat dibilas"
+],
+[
+[
+"air-mengalir-terus",
+"Hentikan air kloset yang mengalir terus"
+],
+[
+"kloset-mampet",
+"Atasi kloset mampet"
+]
+]
+],
+[
+"wastafel",
+"Wastafel",
+1,
+[
+"Air turun lambat",
+"Bau dari lubang",
+"Bocor di bawah"
+],
+[
+[
+"wastafel-mampet",
+"Bersihkan sifon wastafel yang mampet"
+]
+]
+],
+[
+"pipa-air",
+"Pipa air PVC",
+1,
+[
+"Merembes atau menyembur di tengah pipa",
+"Merembes di sambungan"
+],
+[
+[
+"sambung-pipa-bocor",
+"Sambung pipa PVC yang bocor"
+]
+]
+],
+[
+"kompor-gas",
+"Kompor gas",
+2,
+[
+"Tercium bau gas",
+"Api merah atau panci hitam",
+"Api kecil atau mati sendiri",
+"Pemantik tidak memercik"
+],
+[
+[
+"bersihkan-burner",
+"Bersihkan burner supaya api biru lagi"
+],
+[
+"ganti-selang-regulator",
+"Ganti selang dan regulator, lalu uji kebocoran"
+]
+]
+],
+[
+"pintu-lemari",
+"Pintu lemari",
+1,
+[
+"Pintu miring atau saling bergesekan",
+"Pintu tidak menutup rapat",
+"Engsel lepas dari kayunya"
+],
+[
+[
+"setel-engsel",
+"Setel engsel sendok pintu lemari"
+]
+]
+],
+[
+"kunci-pintu",
+"Kunci pintu",
+1,
+[
+"Anak kunci seret atau macet",
+"Kunci hilang atau pindah rumah",
+"Lidah kunci tidak masuk ke kusen"
+],
+[
+[
+"ganti-silinder",
+"Ganti silinder kunci pintu"
+]
+]
+],
+[
+"tembok",
+"Tembok berlubang",
+1,
+[
+"Lubang bekas paku atau fischer",
+"Lubang besar atau plester lepas",
+"Cat menggelembung"
+],
+[
+[
+"tambal-lubang",
+"Tambal lubang di tembok"
+]
+]
+],
+[
+"kursi-kantor",
+"Kursi kantor",
+1,
+[
+"Turun sendiri saat diduduki",
+"Roda macet",
+"Sandaran atau dudukan goyang"
+],
+[
+[
+"ganti-gas-lift",
+"Ganti gas lift kursi kantor"
+]
+]
+],
+[
+"resleting",
+"Resleting",
+1,
+[
+"Terbuka lagi setelah ditutup",
+"Macet"
+],
+[
+[
+"resleting-tidak-mengunci",
+"Perbaiki resleting yang terbuka lagi"
+]
+]
+],
+[
+"kacamata",
+"Kacamata",
+1,
+[
+"Gagang lepas atau longgar",
+"Kacamata melorot"
+],
+[
+[
+"ganti-sekrup",
+"Pasang sekrup gagang kacamata"
+]
+]
+],
+[
+"sepatu",
+"Sepatu",
+1,
+[
+"Sol mangap atau lepas"
+],
+[
+[
+"lem-sol",
+"Lem sol sepatu yang lepas"
+]
+]
+],
+[
+"motor",
+"Motor",
+6,
+[
+"Mesin tidak mau hidup, starter berputar",
+"Starter lemah atau hanya bunyi klik",
+"Rem kurang pakem atau berdecit",
+"Rantai berisik atau sering lepas",
+"Ban kempis"
+],
+[
+[
+"tambal-ban-tubeless",
+"Tambal ban tubeless dengan cacing"
+],
+[
+"ganti-busi",
+"Periksa dan ganti busi motor"
+],
+[
+"ganti-kampas-rem",
+"Ganti kampas rem depan motor"
+],
+[
+"ganti-aki",
+"Ganti aki motor"
+],
+[
+"ganti-oli",
+"Ganti oli mesin motor"
+],
+[
+"setel-rantai",
+"Bersihkan, lumasi, dan setel rantai motor"
+]
+]
+],
+[
+"mobil",
+"Mobil",
+3,
+[
+"Ban kempis di jalan",
+"Mesin tidak mau distarter",
+"Kaca buram walau wiper hidup",
+"Jarum suhu naik"
+],
+[
+[
+"ganti-ban-serep",
+"Ganti ban mobil dengan ban serep"
+],
+[
+"jumper-aki",
+"Jumper aki mobil yang tekor"
+],
+[
+"ganti-wiper",
+"Ganti karet wiper mobil"
+]
+]
+],
+[
+"sepeda",
+"Sepeda",
+2,
+[
+"Ban kempis",
+"Rantai putus atau lepas"
+],
+[
+[
+"tambal-ban-dalam",
+"Tambal ban dalam sepeda"
+],
+[
+"sambung-rantai",
+"Sambung rantai sepeda yang putus"
+]
+]
+],
+[
+"hp",
+"HP",
+3,
+[
+"Tidak mau mengisi atau harus digoyang",
+"Baterai cepat habis atau mati di 20%",
+"Kecemplung air",
+"Layar belakang terangkat"
+],
+[
+[
+"bersihkan-lubang-cas",
+"Bersihkan lubang cas HP"
+],
+[
+"ganti-baterai",
+"Ganti baterai HP"
+],
+[
+"hp-kena-air",
+"Pertolongan pertama HP kena air"
+]
+]
+],
+[
+"laptop",
+"Laptop",
+4,
+[
+"Panas dan kipasnya bising",
+"Lemot saat membuka banyak aplikasi",
+"Ketumpahan air",
+"Mati total"
+],
+[
+[
+"bersihkan-kipas",
+"Bersihkan kipas dan ganti pasta laptop"
+],
+[
+"tambah-ram",
+"Tambah atau ganti RAM laptop"
+],
+[
+"ganti-ssd",
+"Ganti hard disk laptop dengan SSD"
+],
+[
+"laptop-ketumpahan-air",
+"Pertolongan pertama laptop ketumpahan air"
+]
+]
+],
+[
+"printer",
+"Printer",
+2,
+[
+"Kertas macet",
+"Hasil bergaris atau warna hilang",
+"Kertas tidak ditarik"
+],
+[
+[
+"kertas-macet",
+"Keluarkan kertas yang macet"
+],
+[
+"hasil-bergaris",
+"Bersihkan head printer yang tersumbat"
+]
+]
+],
+[
+"mouse",
+"Mouse",
+2,
+[
+"Satu klik jadi dua klik",
+"Scroll loncat atau mundur sendiri",
+"Kursor tersendat"
+],
+[
+[
+"bersihkan-roda",
+"Bersihkan roda mouse yang loncat"
+],
+[
+"ganti-saklar-mouse",
+"Ganti saklar klik mouse"
+]
+]
+],
+[
+"kabel-lan",
+"Kabel LAN",
+1,
+[
+"Putus-putus atau tidak tersambung",
+"Kecepatan mentok 100 Mbps"
+],
+[
+[
+"pasang-rj45",
+"Pasang konektor RJ45 dengan urutan T568B"
+]
+]
+],
+[
+"dasar",
+"Keterampilan dasar",
+3,
+[
+"Belum pernah memakai multimeter",
+"Sambungan kabel sering lepas",
+"Hasil solder menggumpal"
+],
+[
+[
+"memakai-multimeter",
+"Memakai multimeter untuk pemula"
+],
+[
+"menyolder",
+"Menyolder dengan rapi"
+],
+[
+"menyambung-kabel",
+"Menyambung kabel listrik yang benar"
+]
+]
+]
+],
+"kunci": {
+"kipas-angin/": "fan dinamo Kipas angin: mendengung, tapi baling tidak berputar fan dinamo As kering atau penuh debu Kapasitor lemah Kumparan dinamo terbakar Kipas angin: mati total, tidak ada suara fan dinamo Stopkontak tidak berlistrik Steker atau kabel putus Sekring suhu di dalam dinamo putus Kipas angin: berputar pelan walau di angka 3 fan dinamo Kapasitor sudah turun nilainya As kering Baling tertutup debu tebal Kipas angin: berisik atau bergetar fan dinamo Kunci baling atau jaring longgar Baling retak atau tidak seimbang Bos as sudah longgar",
+"setrika/": "strika gosokan Setrika: tidak panas sama sekali strika gosokan Kabel putus di dekat pangkal Sekring suhu putus Pemanas putus Setrika: hidup mati saat kabel digoyang strika gosokan Serabut kabel putus sebagian Setrika: terlalu panas dan membuat baju gosong strika gosokan Termostat lengket Setrika: tapak lengket atau meninggalkan noda strika gosokan Kerak kain sintetis atau pewangi",
+"rice-cooker/": "magic com magicom penanak nasi Rice cooker: mati total, lampu tidak menyala magic com magicom penanak nasi Kabel atau stopkontak Sekring suhu putus Rice cooker: nasi mentah, tuas cepat naik ke warm magic com magicom penanak nasi Kerak atau butir nasi di pelat pemanas Sensor macet Dasar panci penyok Rice cooker: nasi cepat basi atau kering saat warm magic com magicom penanak nasi Tutup tidak rapat Pemanas warm lemah",
+"dispenser/": "galon Dispenser air: air tidak panas, lampu menyala galon Pengaman suhu memutus Kerak tebal di tangki Pemanas putus Dispenser air: air tidak keluar galon Galon belum menusuk katup Keran tersumbat kerak Dispenser air: air berbau atau berasa galon Tangki lama tidak dikuras Dispenser air: air meluap dari atas galon Galon retak halus",
+"blender/": "Blender: bocor di bawah gelas  Dudukan kurang kencang Karet seal keras atau robek As pisau aus Blender: mesin berbunyi, pisau tidak berputar  Kopling karet gundul Pisau macet Blender: mati mendadak saat dipakai  Pengaman beban memutus Sikat arang habis",
+"stopkontak-saklar/": "colokan sakelar listrik jeglek mcb steker Stopkontak dan saklar: stopkontak longgar, steker mudah lepas colokan sakelar listrik jeglek mcb steker Penjepit logam di dalam melemah Sekrup cakar kendur Stopkontak dan saklar: stopkontak panas, bau, atau menghitam colokan sakelar listrik jeglek mcb steker Sambungan kabel kendur Beban terlalu besar Stopkontak dan saklar: lampu tidak menyala atau saklar macet colokan sakelar listrik jeglek mcb steker Lampunya yang mati Saklar aus Stopkontak dan saklar: mCB sering turun colokan sakelar listrik jeglek mcb steker Beban lebih atau korsleting",
+"lampu/": "bohlam led neon Lampu: mati total bohlam led neon Bohlam putus Dudukan (fitting) rusak Saklar rusak Lampu: berkedip bohlam led neon Bohlam kurang rapat Lidah logam di dudukan gepeng Satu chip LED hampir putus Lampu: redup menyala walau saklar mati bohlam led neon Saklar memutus kabel netral",
+"remote/": "Remote TV dan AC: tidak merespons sama sekali  Baterai habis atau terbalik Lampu pemancar mati Remote TV dan AC: beberapa tombol harus ditekan keras  Titik kontak kotor",
+"jam-dinding/": "jam Jam dinding: berhenti walau baterainya baru jam Jarum saling bersentuhan Kontak baterai berkarat Mesin aus",
+"mesin-cuci/": "pengering laundry Mesin cuci: air tidak mau keluar pengering laundry Selang buang lebih tinggi atau tertekuk Klep tersumbat kancing atau serat kain Tali klep putus Mesin cuci: mendengung, tetapi tidak mengaduk pengering laundry Sabuk putus atau kendur Kapasitor lemah Mesin cuci: pengering tidak berputar pengering laundry Tutup belum rapat Pakaian menumpuk di satu sisi Kapasitor lemah Mesin cuci: air masuk sangat pelan pengering laundry Saringan di pangkal selang tersumbat pasir Mesin cuci: bergetar atau berjalan sendiri pengering laundry Kaki tidak rata",
+"kulkas/": "lemari es freezer Kulkas: kurang dingin lemari es freezer Pengatur suhu bergeser Kondensor tertutup debu Karet pintu tidak rapat Bunga es menutup lubang angin Kulkas: air menggenang di dalam lemari es freezer Lubang buang tersumbat Kulkas: kompresor bunyi klik berulang lemari es freezer Tegangan rendah atau relay rusak",
+"ac/": "pendingin ruangan air conditioner AC split: kurang dingin pendingin ruangan air conditioner Filter kotor Evaporator kotor Freon kurang AC split: menetes dari unit dalam pendingin ruangan air conditioner Saluran buang tersumbat Filter tersumbat lalu membeku AC split: bau apek pendingin ruangan air conditioner Jamur di evaporator dan baki air AC split: remote tidak merespons pendingin ruangan air conditioner Baterai atau tombol remote",
+"pompa-air/": "sanyo jet pump sumur Pompa air: menyala tapi air tidak keluar sanyo jet pump sumur Rumah pompa kosong Klep di ujung pipa isap bocor Air sumur terlalu dalam Pompa air: mendengung, tidak berputar sanyo jet pump sumur Baling macet karena kerak Kapasitor lemah Pompa air: hidup mati sendiri terus-menerus sanyo jet pump sumur Ada kebocoran di pipa atau keran Kloset merembes",
+"keran/": "kran Keran air: menetes dari ujungnya walau sudah ditutup kran Isi keran aus atau ada pasir Keran air: merembes di pangkal, dekat tembok kran Seal tape rusak Keran air: gagang berputar terus atau patah kran Gigi isi keran gundul Badan keran keropos",
+"kloset/": "wc toilet closet jamban Kloset duduk: air di mangkuk mengalir terus wc toilet closet jamban Karet katup buang tidak rapat Pelampung terlalu tinggi Kloset duduk: tangki lama terisi wc toilet closet jamban Saringan katup pengisi kotor Kloset duduk: mampet atau air naik saat dibilas wc toilet closet jamban Leher angsa tersumbat",
+"wastafel/": "bak cuci piring sink Wastafel: air turun lambat bak cuci piring sink Rambut dan sabun di saringan Sifon penuh endapan Wastafel: bau dari lubang bak cuci piring sink Sifon kering atau kotor Wastafel: bocor di bawah bak cuci piring sink Ring karet miring atau getas",
+"pipa-air/": "paralon ledeng Pipa air PVC: merembes atau menyembur di tengah pipa paralon ledeng Pipa retak Pipa air PVC: merembes di sambungan paralon ledeng Lem kurang merata",
+"kompor-gas/": "elpiji lpg tungku Kompor gas: tercium bau gas elpiji lpg tungku Kebocoran di regulator, selang, atau kompor Kompor gas: api merah atau panci hitam elpiji lpg tungku Lubang burner tersumbat Pengatur udara tertutup Kompor gas: api kecil atau mati sendiri elpiji lpg tungku Gas hampir habis atau regulator lemah Spuyer kotor Kompor gas: pemantik tidak memercik elpiji lpg tungku Ujung pemantik basah atau berminyak Baterai habis (kompor tanam)",
+"pintu-lemari/": "engsel kitchen set Pintu lemari: pintu miring atau saling bergesekan engsel kitchen set Sekrup penyetel bergeser Pintu lemari: pintu tidak menutup rapat engsel kitchen set Sekrup belakang kendur Pintu lemari: engsel lepas dari kayunya engsel kitchen set Lubang sekrup sudah longgar",
+"kunci-pintu/": "gembok anak kunci Kunci pintu: anak kunci seret atau macet gembok anak kunci Kering dan berdebu Anak kunci bengkok Kunci pintu: kunci hilang atau pindah rumah gembok anak kunci Silinder perlu diganti Kunci pintu: lidah kunci tidak masuk ke kusen gembok anak kunci Pintu turun",
+"tembok/": "dinding cat retak bocor Tembok berlubang: lubang bekas paku atau fischer dinding cat retak bocor Lubang kecil Tembok berlubang: lubang besar atau plester lepas dinding cat retak bocor Plester keropos Tembok berlubang: cat menggelembung dinding cat retak bocor Air merembes dari balik tembok",
+"kursi-kantor/": "hidrolik gaming Kursi kantor: turun sendiri saat diduduki hidrolik gaming Gas lift bocor Kursi kantor: roda macet hidrolik gaming Rambut melilit as roda Kursi kantor: sandaran atau dudukan goyang hidrolik gaming Baut mekanisme kendur",
+"resleting/": "ritsleting zipper celana jaket tas Resleting: terbuka lagi setelah ditutup ritsleting zipper celana jaket tas Kepala melonggar Resleting: macet ritsleting zipper celana jaket tas Benang atau kain terjepit Gigi kering",
+"kacamata/": "Kacamata: gagang lepas atau longgar  Sekrup engsel hilang atau kendur Kacamata: kacamata melorot  Bantalan hidung terlalu lebar",
+"sepatu/": "sol sandal Sepatu: sol mangap atau lepas sol sandal Lem kering Sol hancur jadi remah",
+"motor/": "sepeda motor matic bebek Motor: mesin tidak mau hidup, starter berputar sepeda motor matic bebek Bensin habis atau pompa mati Busi kotor atau mati Standar samping turun Motor: starter lemah atau hanya bunyi klik sepeda motor matic bebek Aki lemah Terminal aki longgar Motor: rem kurang pakem atau berdecit sepeda motor matic bebek Kampas rem tipis Minyak rem kurang Motor: rantai berisik atau sering lepas sepeda motor matic bebek Rantai kendur atau kering Motor: ban kempis sepeda motor matic bebek Tertusuk paku Pentil bocor",
+"mobil/": "ban serep aki Mobil: ban kempis di jalan ban serep aki Tertusuk atau pecah Mobil: mesin tidak mau distarter ban serep aki Aki tekor Mobil: kaca buram walau wiper hidup ban serep aki Karet wiper aus Mobil: jarum suhu naik ban serep aki Air radiator kurang atau kipas mati",
+"sepeda/": "ban rantai gowes Sepeda: ban kempis ban rantai gowes Ban dalam bocor Pentil bocor Sepeda: rantai putus atau lepas ban rantai gowes Pin rantai lepas",
+"hp/": "handphone ponsel telepon android iphone HP: tidak mau mengisi atau harus digoyang handphone ponsel telepon android iphone Lubang cas penuh serat kain Kabel atau kepala charger rusak Lubang cas rusak HP: baterai cepat habis atau mati di 20% handphone ponsel telepon android iphone Baterai sudah tua Aplikasi boros HP: kecemplung air handphone ponsel telepon android iphone Air masuk ke dalam HP: layar belakang terangkat handphone ponsel telepon android iphone Baterai menggembung",
+"laptop/": "notebook komputer Laptop: panas dan kipasnya bising notebook komputer Debu menutup sirip kipas Pasta pendingin mengering Laptop: lemot saat membuka banyak aplikasi notebook komputer RAM penuh Masih memakai hard disk Laptop: ketumpahan air notebook komputer Air masuk lewat keyboard Laptop: mati total notebook komputer Listrik statis tertahan Charger rusak",
+"printer/": "Printer: kertas macet  Kertas lembap, kusut, atau terlalu banyak Ada benda kecil di baki Printer: hasil bergaris atau warna hilang  Lubang head tersumbat Printer: kertas tidak ditarik  Rol karet licin",
+"mouse/": "Mouse: satu klik jadi dua klik  Saklar aus Mouse: scroll loncat atau mundur sendiri  Rambut dan debu di roda Mouse: kursor tersendat  Lensa kotor Baterai lemah",
+"kabel-lan/": "ethernet internet wifi router Kabel LAN: putus-putus atau tidak tersambung ethernet internet wifi router Konektor longgar atau kait patah Urutan warna salah Kabel LAN: kecepatan mentok 100 Mbps ethernet internet wifi router Salah satu pasang urat tidak tersambung",
+"dasar/": "multitester avometer solder timah Keterampilan dasar: belum pernah memakai multimeter multitester avometer solder timah Mulai dari sini Keterampilan dasar: sambungan kabel sering lepas multitester avometer solder timah Cara menyambungnya kurang tepat Keterampilan dasar: hasil solder menggumpal multitester avometer solder timah Kurang panas atau kotor",
+"kipas-angin/ganti-kapasitor/": "fan dinamo Mendengung, tapi baling tidak berputar Berputar pelan walau di angka 3",
+"kipas-angin/bersihkan-dan-lumasi/": "fan dinamo Mendengung, tapi baling tidak berputar Berputar pelan walau di angka 3 Berputar pelan walau di angka 3 Berisik atau bergetar",
+"setrika/ganti-kabel/": "strika gosokan Tidak panas sama sekali Hidup mati saat kabel digoyang",
+"setrika/ganti-sekring-suhu/": "strika gosokan Tidak panas sama sekali",
+"setrika/bersihkan-tapak/": "strika gosokan Tapak lengket atau meninggalkan noda",
+"rice-cooker/ganti-sekring-suhu/": "magic com magicom penanak nasi Mati total, lampu tidak menyala",
+"rice-cooker/bersihkan-pelat-dan-sensor/": "magic com magicom penanak nasi Nasi mentah, tuas cepat naik ke warm Nasi mentah, tuas cepat naik ke warm Nasi cepat basi atau kering saat warm",
+"dispenser/reset-pengaman-suhu/": "galon Air tidak panas, lampu menyala",
+"dispenser/kuras-kerak/": "galon Air tidak panas, lampu menyala Air tidak keluar Air berbau atau berasa",
+"blender/ganti-karet-seal/": " Bocor di bawah gelas",
+"blender/ganti-kopling/": " Mesin berbunyi, pisau tidak berputar",
+"blender/ganti-sikat-arang/": " Mati mendadak saat dipakai",
+"stopkontak-saklar/ganti-stopkontak/": "colokan sakelar listrik jeglek mcb steker Stopkontak longgar, steker mudah lepas Stopkontak longgar, steker mudah lepas Stopkontak panas, bau, atau menghitam",
+"stopkontak-saklar/ganti-saklar/": "colokan sakelar listrik jeglek mcb steker Lampu tidak menyala atau saklar macet Mati total",
+"stopkontak-saklar/ganti-steker/": "colokan sakelar listrik jeglek mcb steker Mati total, tidak ada suara",
+"stopkontak-saklar/mcb-sering-turun/": "colokan sakelar listrik jeglek mcb steker MCB sering turun",
+"lampu/ganti-fitting/": "bohlam led neon Lampu tidak menyala atau saklar macet Mati total Berkedip",
+"lampu/perbaiki-lampu-led/": "bohlam led neon Mati total Berkedip",
+"remote/bersihkan-tombol/": " Tidak merespons sama sekali Tidak merespons sama sekali Beberapa tombol harus ditekan keras Remote tidak merespons",
+"jam-dinding/ganti-mesin/": "jam Berhenti walau baterainya baru Berhenti walau baterainya baru Berhenti walau baterainya baru",
+"mesin-cuci/air-tidak-terbuang/": "pengering laundry Air tidak mau keluar Air tidak mau keluar",
+"mesin-cuci/ganti-sabuk/": "pengering laundry Mendengung, tetapi tidak mengaduk",
+"mesin-cuci/ganti-kapasitor/": "pengering laundry Mendengung, tetapi tidak mengaduk Pengering tidak berputar",
+"mesin-cuci/bersihkan-saringan-air/": "pengering laundry Air masuk sangat pelan",
+"kulkas/bersihkan-kondensor/": "lemari es freezer Kurang dingin",
+"kulkas/saluran-air-tersumbat/": "lemari es freezer Air menggenang di dalam",
+"kulkas/periksa-karet-pintu/": "lemari es freezer Kurang dingin",
+"ac/cuci-filter/": "pendingin ruangan air conditioner Kurang dingin Menetes dari unit dalam",
+"ac/cuci-evaporator/": "pendingin ruangan air conditioner Kurang dingin Bau apek",
+"ac/ac-menetes/": "pendingin ruangan air conditioner Menetes dari unit dalam",
+"pompa-air/pancing-air/": "sanyo jet pump sumur Menyala tapi air tidak keluar Menyala tapi air tidak keluar",
+"pompa-air/ganti-kapasitor/": "sanyo jet pump sumur Mendengung, tidak berputar Mendengung, tidak berputar",
+"keran/ganti-isi-keran/": "kran Hidup mati sendiri terus-menerus Menetes dari ujungnya walau sudah ditutup Gagang berputar terus atau patah",
+"keran/pasang-keran-baru/": "kran Merembes di pangkal, dekat tembok Gagang berputar terus atau patah",
+"kloset/air-mengalir-terus/": "wc toilet closet jamban Hidup mati sendiri terus-menerus Air di mangkuk mengalir terus Air di mangkuk mengalir terus Tangki lama terisi",
+"kloset/kloset-mampet/": "wc toilet closet jamban Mampet atau air naik saat dibilas",
+"wastafel/wastafel-mampet/": "bak cuci piring sink Air turun lambat Air turun lambat Bau dari lubang Bocor di bawah",
+"pipa-air/sambung-pipa-bocor/": "paralon ledeng Merembes atau menyembur di tengah pipa Merembes di sambungan",
+"kompor-gas/bersihkan-burner/": "elpiji lpg tungku Api merah atau panci hitam Api merah atau panci hitam Api kecil atau mati sendiri Pemantik tidak memercik",
+"kompor-gas/ganti-selang-regulator/": "elpiji lpg tungku Tercium bau gas Api kecil atau mati sendiri",
+"pintu-lemari/setel-engsel/": "engsel kitchen set Pintu miring atau saling bergesekan Pintu tidak menutup rapat Engsel lepas dari kayunya",
+"kunci-pintu/ganti-silinder/": "gembok anak kunci Anak kunci seret atau macet Anak kunci seret atau macet Kunci hilang atau pindah rumah",
+"tembok/tambal-lubang/": "dinding cat retak bocor Lubang bekas paku atau fischer Lubang besar atau plester lepas",
+"kursi-kantor/ganti-gas-lift/": "hidrolik gaming Turun sendiri saat diduduki",
+"resleting/resleting-tidak-mengunci/": "ritsleting zipper celana jaket tas Terbuka lagi setelah ditutup Macet",
+"kacamata/ganti-sekrup/": " Gagang lepas atau longgar Kacamata melorot",
+"sepatu/lem-sol/": "sol sandal Sol mangap atau lepas",
+"motor/tambal-ban-tubeless/": "sepeda motor matic bebek Ban kempis",
+"motor/ganti-busi/": "sepeda motor matic bebek Mesin tidak mau hidup, starter berputar",
+"motor/ganti-kampas-rem/": "sepeda motor matic bebek Rem kurang pakem atau berdecit",
+"motor/ganti-aki/": "sepeda motor matic bebek Starter lemah atau hanya bunyi klik Starter lemah atau hanya bunyi klik",
+"motor/ganti-oli/": "sepeda motor matic bebek",
+"motor/setel-rantai/": "sepeda motor matic bebek Rantai berisik atau sering lepas",
+"mobil/ganti-ban-serep/": "ban serep aki Ban kempis di jalan",
+"mobil/jumper-aki/": "ban serep aki Mesin tidak mau distarter",
+"mobil/ganti-wiper/": "ban serep aki Kaca buram walau wiper hidup",
+"sepeda/tambal-ban-dalam/": "ban rantai gowes Ban kempis",
+"sepeda/sambung-rantai/": "ban rantai gowes Rantai putus atau lepas",
+"hp/bersihkan-lubang-cas/": "handphone ponsel telepon android iphone Tidak mau mengisi atau harus digoyang",
+"hp/ganti-baterai/": "handphone ponsel telepon android iphone Baterai cepat habis atau mati di 20%",
+"hp/hp-kena-air/": "handphone ponsel telepon android iphone Kecemplung air",
+"laptop/bersihkan-kipas/": "notebook komputer Panas dan kipasnya bising Panas dan kipasnya bising",
+"laptop/tambah-ram/": "notebook komputer Lemot saat membuka banyak aplikasi",
+"laptop/ganti-ssd/": "notebook komputer Lemot saat membuka banyak aplikasi",
+"laptop/laptop-ketumpahan-air/": "notebook komputer Ketumpahan air",
+"printer/kertas-macet/": " Kertas macet Kertas macet Kertas tidak ditarik",
+"printer/hasil-bergaris/": " Hasil bergaris atau warna hilang",
+"mouse/bersihkan-roda/": " Scroll loncat atau mundur sendiri",
+"mouse/ganti-saklar-mouse/": " Satu klik jadi dua klik",
+"kabel-lan/pasang-rj45/": "ethernet internet wifi router Putus-putus atau tidak tersambung Putus-putus atau tidak tersambung Kecepatan mentok 100 Mbps",
+"dasar/memakai-multimeter/": "multitester avometer solder timah Belum pernah memakai multimeter",
+"dasar/menyolder/": "multitester avometer solder timah Hasil solder menggumpal",
+"dasar/menyambung-kabel/": "multitester avometer solder timah Sambungan kabel sering lepas",
+"suku-cadang/kapasitor-kipas/": "kapasitor kipas angin 1,5 uF 450V CBB61 kapasitor kipas 2 uF",
+"suku-cadang/kapasitor-motor/": "kapasitor pompa air 8 uF 450V kapasitor mesin cuci 2 tabung 10 uF 5 uF",
+"suku-cadang/sekring-suhu/": "thermofuse 185 derajat 10A rice cooker thermofuse setrika 240 derajat",
+"suku-cadang/kabel-listrik/": "kabel setrika 3x0,75 tahan panas skun sambung kabel kabel NYM 3x2,5 SNI",
+"suku-cadang/karet-seal-blender/": "karet seal gelas blender gasket blender silikon",
+"suku-cadang/kopling-blender/": "kopling blender karet gear dudukan blender",
+"suku-cadang/sikat-arang/": "carbon brush blender 5x8 sikat arang bor gerinda",
+"suku-cadang/klep-mesin-cuci/": "karet klep buang mesin cuci 2 tabung",
+"suku-cadang/sabuk-mesin-cuci/": "v belt mesin cuci M 21 vanbelt mesin cuci 2 tabung",
+"suku-cadang/karet-pintu-kulkas/": "karet pintu kulkas 1 pintu gasket kulkas magnet",
+"suku-cadang/stopkontak/": "stopkontak inbow SNI 16A stopkontak outbow",
+"suku-cadang/saklar/": "saklar tunggal inbow SNI saklar tukar hotel",
+"suku-cadang/steker/": "steker arde 16A SNI",
+"suku-cadang/fitting/": "fitting lampu E27 gantung fitting plafon keramik",
+"suku-cadang/mesin-jam/": "mesin jam dinding sweep as 16mm",
+"suku-cadang/kartrid-keran/": "isi kran keramik 1/2 inch cartridge kran air",
+"suku-cadang/karet-katup-kloset/": "karet flapper kloset duduk seal katup buang closet",
+"suku-cadang/soket-pvc/": "sok pipa PVC AW 1/2 sliding coupling PVC",
+"suku-cadang/selang-gas/": "selang gas SNI anti tikus klem selang gas",
+"suku-cadang/regulator-gas/": "regulator gas tekanan rendah SNI",
+"suku-cadang/karet-tabung-gas/": "karet seal tabung gas SNI",
+"suku-cadang/silinder-kunci/": "silinder kunci pintu 60mm cylinder kunci double 30x30",
+"suku-cadang/gas-lift/": "hidrolik kursi kantor class 4 gas lift kursi 10 cm",
+"suku-cadang/kepala-resleting/": "kepala resleting no 5 nilon",
+"suku-cadang/sekrup-kacamata/": "set sekrup kacamata 1,4mm obeng",
+"suku-cadang/cacing-ban/": "alat tambal ban tubeless cacing gagang T",
+"suku-cadang/busi/": "busi motor sesuai kode manual",
+"suku-cadang/kampas-rem/": "kampas rem depan motor matic original",
+"suku-cadang/aki-motor/": "aki motor kering YTZ5S aki motor MF 12V",
+"suku-cadang/oli-motor/": "oli motor matic 10W-30 JASO MB oli motor bebek 10W-40 JASO MA2",
+"suku-cadang/wiper/": "wiper mobil frameless 20 inch kait U",
+"suku-cadang/tambalan-ban/": "set tambal ban sepeda lem patch",
+"suku-cadang/sambungan-rantai/": "missing link rantai sepeda 8 speed",
+"suku-cadang/baterai-hp/": "baterai HP original kode sesuai model",
+"suku-cadang/pasta-pendingin/": "thermal paste laptop 2 gram",
+"suku-cadang/ram-laptop/": "RAM laptop SODIMM DDR4 8GB 3200",
+"suku-cadang/ssd/": "SSD 2,5 SATA 480GB SSD M.2 NVMe 2280 512GB",
+"suku-cadang/saklar-mouse/": "micro switch mouse 3 pin 20 juta klik",
+"suku-cadang/konektor-rj45/": "konektor RJ45 cat6 pass through",
+"suku-cadang/terminal-kabel/": "terminal kabel jepit 2 lubang konektor kabel cepat 3 lubang",
+"layak-diperbaiki/": "layak servis ganti biaya untung rugi",
+"jangan-dibuka/": "microwave tv tabung freon bahaya"
+}
+}

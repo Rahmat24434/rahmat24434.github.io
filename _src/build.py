@@ -23,11 +23,12 @@ import urusan as U
 DASAR = 'https://urusanku.id'
 AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
-CABANG = ['baca', 'buku', 'makalah', 'loker', 'kodepos', 'undangan', 'sim', 'dokumen']  # bagian yang tinggal di repo ini
+CABANG = ['perbaikan', 'baca', 'buku', 'makalah', 'loker', 'kodepos', 'undangan', 'sim', 'dokumen']  # bagian yang tinggal di repo ini
 FOLDER = {'alatku': 'alatku-repo', **{c: os.path.join(AKAR_HUB, c) for c in CABANG}}
 SAWERIA = 'https://saweria.co/raditsalju'
 _alatku = os.path.join(AKAR_REPO, 'alatku-repo')
 _bk = json.load(open(os.path.join(AKAR_HUB, 'buku', 'aset', 'katalog.json'), encoding='utf-8'))['b']
+_pb = json.load(open(os.path.join(AKAR_HUB, '_src', 'perbaikan', 'daftar.json'), encoding='utf-8'))  # {panduan, langkah, cadang, perangkat, kunci}
 _bc = json.load(open(os.path.join(AKAR_HUB, 'baca', 'aset', 'jumlah.json'), encoding='utf-8'))  # {cerita, komik}
 JUMLAH_ALAT = int(re.search(r'(\d+) alat online gratis', open(os.path.join(_alatku, 'README.md'), encoding='utf-8').read()).group(1))
 
@@ -116,6 +117,10 @@ APLIKASI = {
                 'Cari jurnal Indonesia dan makalah dunia yang boleh dibaca lengkap, lengkap dengan abstrak, PDF, dan kutipan APA.',
                 'jurnal makalah artikel ilmiah skripsi tesis referensi penelitian pdf sinta garuda google scholar doaj daftar pustaka kutipan',
                 [('', 'Cari jurnal dan makalah'), ('pendidikan/', 'Jurnal pendidikan'), ('kesehatan/', 'Jurnal kesehatan'), ('manajemen/', 'Jurnal manajemen'), ('hukum/', 'Jurnal hukum')]),
+    'perbaikan': ('Bengkel Sendiri', '/perbaikan/favicon.svg',
+                  f'{_pb["panduan"]} panduan bergambar untuk memperbaiki barang rusak: kipas angin, mesin cuci, keran, motor, HP, dan laptop. Barangnya bisa dibongkar dalam 3D.',
+                  'perbaikan perbaiki memperbaiki betulkan servis service reparasi bengkel rusak mati total bocor mampet panduan tutorial bongkar pasang suku cadang sparepart teknisi tukang listrik elektronik',
+                  [('', 'Perbaiki barang rusak'), ('kipas-angin/', 'Kipas angin'), ('mesin-cuci/', 'Mesin cuci'), ('keran/', 'Keran menetes'), ('motor/', 'Motor'), ('hp/', 'HP'), ('laptop/', 'Laptop'), ('suku-cadang/', 'Suku cadang')]),
     'pangkatku': ('Pangkatku', '/pangkatku/assets/img/favicon.svg',
                   'Angka kredit jabatan fungsional, kenaikan pangkat, gaji berkala, tabel gaji, dan pensiun PNS.',
                   'angka kredit pak jabatan fungsional pangkat golongan kgb gaji berkala tabel gaji pensiun nip skp e kinerja ukom ujian dinas',
@@ -125,12 +130,12 @@ APLIKASI = {
 KELOMPOK = [
     ('Dokumen dan berkas', ['alatku', 'desainku', 'suratku', 'cvku', 'pasfotoku']),
     ('Bacaan', ['buku', 'baca', 'makalah']),
-    ('Urusan harian', ['dokumen', 'undangan', 'kodepos', 'sim']),
+    ('Urusan harian', ['perbaikan', 'dokumen', 'undangan', 'kodepos', 'sim']),
     ('Gaji, pajak, dan hitungan', ['hitungku', 'bendaharaku', 'tanahku']),
     ('Kerja, ASN, dan seleksi', ['loker', 'siapcpns', 'psikotesku', 'pangkatku']),
 ]
 SERING = [('alatku/hitung-mundur-tahun-baru.html', 'tahun baru berapa hari lagi'), ('psikotesku/tes-kraepelin/', 'tes Kraepelin'), ('alatku/kompres-pdf.html', 'kompres PDF'),
-          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('dokumen/ktp-hilang/', 'KTP hilang'), ('sim/', 'latihan ujian SIM'), ('loker/', 'lowongan kerja'), ('undangan/', 'undangan digital'), ('buku/', 'baca buku gratis'), ('kodepos/', 'cek kode pos'), ('baca/komik/', 'baca komik'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
+          ('siapcpns/simulasi/', 'simulasi CAT CPNS'), ('dokumen/ktp-hilang/', 'KTP hilang'), ('sim/', 'latihan ujian SIM'), ('loker/', 'lowongan kerja'), ('undangan/', 'undangan digital'), ('buku/', 'baca buku gratis'), ('perbaikan/', 'perbaiki barang rusak'), ('kodepos/', 'cek kode pos'), ('baca/komik/', 'baca komik'), ('hitungku/kalkulator-thr.html', 'THR 2027'),
           ('suratku/kalender-2027/', 'kalender 2027'), ('pasfotoku/latar-merah/', 'pas foto latar merah'), ('alatku/cuaca-hari-ini.html', 'cuaca hari ini'), ('alatku/gempa-terkini.html', 'gempa hari ini'),
           ('baca/dongeng-sebelum-tidur/', 'dongeng sebelum tidur'), ('alatku/latihan-snbt.html', 'latihan UTBK'), ('alatku/cek-desil.html', 'cek desil'), ('alatku/denah-rumah.html', 'denah rumah'), ('alatku/template-excel.html', 'template Excel'), ('alatku/buat-stiker.html', 'stiker WA'), ('alatku/roda-undian.html', 'spin undian')]
 URUT = [k for _, ks in KELOMPOK for k in ks]
@@ -250,6 +255,8 @@ KUNCI = {
     },
 }
 
+KUNCI['perbaikan'] = _pb['kunci']  # keluhan yang ditangani tiap panduan
+
 
 def buat_indeks():
     situs = [[RUMAH[k][0] if k in RUMAH else k, APLIKASI[k][0], APLIKASI[k][1]] for k in URUT]
@@ -295,7 +302,7 @@ def buat_indeks():
                 semua |= (kata(bersih(judul.group(1)) if judul else '') - UMUM - BUANG) | kata(KUNCI.get(k, {}).get(jalur, ''))
             sisa = [w for w in sorted(semua - kata(label)) if w not in ('html', 'info', 'panduan') and (len(w) > 1 or w.isdigit())]
             r = [i_desain if k == 'alatku' and jalur[:-5] in HAL_DESAINKU else i, jalur, label, ' '.join(sisa)]
-            if DAERAH.search(jalur) or k == 'kodepos' or k == 'buku' and jalur not in UTAMA['buku'] and not jalur.startswith(('kategori/', 'sekolah/')) or k == 'makalah' and jalur not in UTAMA['makalah'] or k == 'loker' and re.fullmatch(r'[a-z-]+/', jalur) and jalur not in UTAMA['loker'] and jalur != 'perkenalan-diri/':
+            if DAERAH.search(jalur) or k == 'kodepos' or k == 'buku' and jalur not in UTAMA['buku'] and not jalur.startswith(('kategori/', 'sekolah/')) or k == 'makalah' and jalur not in UTAMA['makalah'] or k == 'perbaikan' and jalur.startswith('suku-cadang/') and jalur != 'suku-cadang/' or k == 'loker' and re.fullmatch(r'[a-z-]+/', jalur) and jalur not in UTAMA['loker'] and jalur != 'perkenalan-diri/':
                 r.append(1)
             elif jalur in UTAMA.get(k, ()):
                 r.append(2)
@@ -372,10 +379,11 @@ GAMBAR['sim'] = '<div class="gbr g-sim">' + ''.join(f'<span>{_rambu_svg(i)}</spa
 GAMBAR['dokumen'] = '<div class="gbr g-dokumen"><p>Surat keterangan hilang</p><p>Fotokopi KK</p><p>Pas foto</p><b>Lengkap</b></div>'
 GAMBAR['buku'] = '<div class="gbr g-buku">' + ''.join(f'<img src="/buku/sampul/{k}.webp" alt="" width="360" height="540" loading="lazy" decoding="async">' for k in ('petualangan-sherlock-holmes', 'habis-gelap-terbitlah-terang', 'romeo-dan-juliet')) + '</div>'
 GAMBAR['makalah'] = '<div class="gbr g-makalah"><div><b>Dukungan sosial dan kesehatan mental remaja</b><i></i><i></i><i></i></div><span>Kesehatan</span></div>'
+GAMBAR['perbaikan'] = '<div class="gbr g-perbaikan"><img src="/perbaikan/g/kipas-angin/isi.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div>'
 GAMBAR['baca'] = f'<div class="gbr g-baca">{punggung(True)}</div>'
 # urutan dan ukuran kotak: 2 + 3 + 2 + 2 + 3 + 2 + 3
 PAPAN = [('alatku', ' lebar'), ('hitungku', ' sedang'), ('siapcpns', ''), ('pasfotoku', ''), ('suratku', ''),
-         ('psikotesku', ' sedang'), ('buku', ' lebar'), ('baca', ' lebar'), ('makalah', ''), ('undangan', ' lebar'), ('loker', ' sedang'), ('dokumen', ''), ('sim', ''), ('kodepos', ''), ('cvku', ' sedang'), ('desainku', ' lebar'), ('tanahku', ''), ('bendaharaku', ''), ('pangkatku', '')]
+         ('psikotesku', ' sedang'), ('buku', ' lebar'), ('baca', ' lebar'), ('makalah', ''), ('perbaikan', ' lebar'), ('undangan', ' lebar'), ('loker', ' sedang'), ('dokumen', ''), ('sim', ''), ('kodepos', ''), ('cvku', ' sedang'), ('desainku', ' lebar'), ('tanahku', ''), ('bendaharaku', ''), ('pangkatku', '')]
 # yang unggulan didahulukan: 18 ikon di laptop (dua baris), 16 pertama di HP (empat baris)
 PELUNCUR = ([('desainku', None), ('video', ('Editor Video', '/alatku/edit-video.html', '/alatku/assets/ikon-video.svg')), ('loker', None), ('baca', None),
              ('alatku', None), ('siapcpns', None), ('psikotesku', None), ('game', ('Game', '/alatku/game-online.html', '/aset/ikon-game.svg')), ('undangan', None), ('dokumen', None), ('sim', None)]
@@ -629,7 +637,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:100]
 TANDAI = set(TERBARU[:80])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
+LAHIR_APLIKASI = {'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
 
 
 def warna(u):
@@ -1179,8 +1187,8 @@ def halaman_aplikasi(v):
 
 def halaman_404(v):
     alih = """<script>(function () {
-  var APL = ['buku','makalah','alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim','dokumen'];
-  var ALIAS = {'laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
+  var APL = ['perbaikan','buku','makalah','alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim','dokumen'];
+  var ALIAS = {'bengkel':'perbaikan','bengkel-sendiri':'perbaikan','perbaiki':'perbaikan','memperbaiki':'perbaikan','servis':'perbaikan','service':'perbaikan','reparasi':'perbaikan','suku-cadang':'perbaikan/suku-cadang','sparepart':'perbaikan/suku-cadang','perkakas':'perbaikan/alat','kipas-angin':'perbaikan/kipas-angin','mesin-cuci':'perbaikan/mesin-cuci','rice-cooker':'perbaikan/rice-cooker','kulkas':'perbaikan/kulkas','keran':'perbaikan/keran','kloset':'perbaikan/kloset','laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }
