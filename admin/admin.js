@@ -466,23 +466,24 @@
         .catch(function (e) { wadah.replaceChildren(h('p', { class: 'kosong', teks: 'Belum bisa dihitung. ' + (e.message || '') }), h('button', { class: 'tepi', type: 'button', teks: 'Coba lagi', onclick: function () { wadah.replaceChildren(h('p', { class: 'kosong', teks: 'Mencoba lagi' })); tampil(true); } })); });
     }
     function susun(K, B, U) {
-      var urut = K.situs.slice().sort(function (a, b) { return b.isi - a.isi; }), al = K.situs[0], puncak = urut[0];
+      var urut = K.situs.slice().sort(function (a, b) { return b.terbit - a.terbit; }), al = K.situs[0], puncak = urut[0];
       function nm(r) { return r === DEPAN ? 'Halaman depan' : namaApp(r); }
       // kuota kunjungan: kunjungan 30 hari x unduhan halaman rata-rata bila semua pengunjung baru pertama kali datang
       var kali = 30 / S.hari, per = {}, kuota = 0, puncakKuota = ['', 0]; o.hal.forEach(function (x) { per[x.app] = (per[x.app] || 0) + x.kunjung * kali; });
       Object.keys(per).forEach(function (a) { var kb = per[a] * (B.rata[a] || B.rata.alatku)[0]; kuota += kb; if (kb > puncakKuota[1]) puncakKuota = [a, kb]; });
       var pasang = K.pasang.length ? K.pasang.slice(0, 5).reduce(function (s, p) { return Math.max(s, p[1]); }, 0) : 0;
-      var p = Math.max(puncak.isi / GB, puncakKuota[1] / (100 * GB), pasang / 600) * 100, perAlat = K.alat ? al.isi / K.alat : 400, muat = Math.max(0, Math.floor((GB * STOP / 100 - al.isi) / perAlat));
+      var rw = K.situs.slice().sort(function (a, b) { return b.riwayat - a.riwayat; })[0], p = Math.max(puncak.terbit / GB, puncakKuota[1] / (100 * GB), pasang / 600) * 100, perAlat = K.alat ? al.terbit / K.alat : 400, muat = Math.max(0, Math.floor((GB * STOP / 100 - al.terbit) / perAlat));
       var putusan = p >= STOP ? ['--buruk-t', 'Hentikan dulu penambahan alat', 'Bagian yang paling penuh sudah lewat ' + STOP + '%. Rapikan dulu berkas besar sebelum menambah lagi.'] : p >= TAHAN ? ['--awas-t', 'Mulai penuh, tambah seperlunya', 'Tambahkan hanya alat yang benar-benar dicari, dan hindari berkas besar seperti video dan model AI.'] : ['--baik-t', 'Masih longgar, aman menambah alat', 'Dengan ukuran rata-rata sekarang, masih muat sekitar ' + angka(Math.floor(muat / 50) * 50) + ' alat lagi sebelum terisi ' + STOP + '%.'];
       var ulang = h('button', { class: 'tepi', type: 'button', teks: 'Hitung ulang', onclick: function () { ulang.disabled = true; ulang.textContent = 'Menghitung'; tampil(true); } });
       return [h('div', { class: 'sehat' }, h('p', { class: 'besar' }, h('i', { gaya: 'background:var(' + putusan[0] + ')' }), putusan[1]), h('p', { class: 'ket', teks: putusan[2] + ' Dihitung ' + kapan(tglJam(K.w)) + '.' }), ulang),
         h('dl', { class: 'angka' },
-          tilik('Penyimpanan', persen(puncak.isi, GB), mb(puncak.isi) + ' dari 1 GB, di ' + nm(puncak.r) + ' yang paling penuh'),
+          tilik('Yang tampil di situs', persen(puncak.terbit, GB), mb(puncak.terbit) + ' dari 1 GB, di ' + nm(puncak.r) + ' yang paling penuh'),
+          tilik('Riwayat berkas', mb(rw.riwayat), rw.riwayat > GB ? 'di ' + nm(rw.r) + ', di atas anjuran 1 GB. Situs tetap jalan, tetapi sebaiknya dirapikan.' : 'terbanyak di ' + nm(rw.r) + ', anjurannya di bawah 1 GB'),
           tilik('Kuota kunjungan', o.k.ada ? (puncakKuota[1] / GB < 0.1 ? 'di bawah 0,1%' : persen(puncakKuota[1], 100 * GB)) : '-', o.k.ada ? 'paling banyak ' + mb(puncakKuota[1]) + ' dari 100 GB per bulan' : 'data pengunjung belum ada'),
           tilik('Lama pemasangan', pasang ? angka(pasang) + ' detik' : '-', 'batasnya 10 menit'),
           tilik('Jumlah alat di Alatku', angka(K.alat), 'rata-rata ' + mb(Math.round(perAlat)) + ' per alat')),
-        h('section', { class: 'bagian' }, h('h2', { teks: 'Penyimpanan tiap situs' }), h('p', { class: 'ket', teks: 'Setiap aplikasi punya jatah 1 GB sendiri di GitHub. Riwayat berkas ikut dihitung, jadi berkas yang sudah dihapus pun masih memakan tempat.' }),
-          h('ul', { class: 'meter' }, urut.map(function (s) { return meter(nm(s.r), mb(s.terbit) + ' tampil di situs (' + angka(s.n) + ' berkas), ' + mb(s.riwayat) + ' tersimpan dengan riwayatnya', s.isi / GB * 100, mb(s.isi)); })),
+        h('section', { class: 'bagian' }, h('h2', { teks: 'Penyimpanan tiap situs' }), h('p', { class: 'ket', teks: 'Batasnya 1 GB untuk yang tampil di situs, dan tiap aplikasi punya jatah sendiri. Riwayat berkas hanya dianjurkan di bawah 1 GB, bukan batas mati.' }),
+          h('ul', { class: 'meter' }, urut.map(function (s) { return meter(nm(s.r), mb(s.terbit) + ' tampil di situs (' + angka(s.n) + ' berkas), ' + mb(s.riwayat) + ' tersimpan dengan riwayatnya', s.terbit / GB * 100, mb(s.terbit)); })),
           h('details', { class: 'tabel' }, h('summary', { teks: 'Berkas terbesar di Alatku' }), h('table', null, h('tbody', null, al.besar.map(function (b) { return h('tr', null, h('td', { teks: b[0] }), h('td', { class: 'a', teks: mb(b[1]) })); }))))),
         h('section', { class: 'bagian' }, h('h2', { teks: 'CPU dan RAM' }), h('p', { class: 'ket', teks: 'Situsmu tidak memakai server sendiri. GitHub hanya mengirim berkasnya, lalu semua alat bekerja di HP atau laptop pengunjung. Jadi berapa pun jumlah alatnya, CPU dan RAM server tidak ikut naik. Yang perlu dijaga adalah berat tiap halaman di HP pengunjung.' }),
           h('dl', { class: 'angka tiga' },

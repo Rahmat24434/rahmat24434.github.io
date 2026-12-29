@@ -750,6 +750,7 @@ def hari_ini():
     <li><a href="/alatku/cuaca-hari-ini.html" data-stat="hariini-cuaca"><span data-kota>Cuaca</span><b data-cuaca>Pilih kotamu</b></a></li>
     <li><a href="/alatku/gempa-terkini.html" data-stat="hariini-gempa"><span>Gempa terakhir</span><b data-gempa>Lihat peta</b></a></li>
     <li><a href="/alatku/kurs-dollar.html" data-stat="hariini-kurs"><span>1 dolar</span><b data-kurs>Lihat kurs</b></a></li>
+    <li><a href="/kondisi/" data-stat="hariini-kondisi"><span>Kapasitas situs</span><b class="kp {kapasitas()['kls']}">{kapasitas()['kata']}, {kapasitas()['p']:.0f}% terisi</b></a></li>
   </ul>
 </section>
 <script>(function () {{
@@ -857,7 +858,7 @@ UMUR = """<script>window.__umur = function (s) {
 
 
 
-KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/tabalong/', 'Game Keliling Tabalong'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
+KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/tabalong/', 'Game Keliling Tabalong'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun'), ('/kondisi/', 'Kapasitas situs')]
 KAKI = f"""<footer class="kaki"><div class="kaki-isi">
   <div><p class="janji">Semua gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p><p>Kalau terbantu, kamu bisa <a href="{SAWERIA}" rel="noopener">mendukung lewat Saweria</a>.</p></div>
   <nav aria-label="Halaman lain"><ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in KAKI_TAUT)}</ul></nav>
@@ -996,10 +997,73 @@ def lemari(v):
   <div class="lm-atas"><div><h1 id="lemari-judul">Mau urus apa hari ini?</h1><p>Ketik nama alatnya, atau ceritakan masalahmu. Laci yang mencarikan dari {ribu(JUMLAH_SEMUA)} alat gratis.</p></div>{MATA}</div>
   {isian(v['indeks'])}
   <div class="laci-log" role="log" aria-label="Percakapan dengan Laci" tabindex="0" hidden></div><button type="button" class="laci-ulang" hidden>Tutup jawaban</button>
-  <ul class="laci-cip" aria-label="Contoh pertanyaan untuk Laci">{cip}</ul>
-  <div class="terakhir" data-terakhir hidden><p>Terakhir dibuka</p><ul></ul><button type="button">Hapus</button></div>
+  <ul class="lima" aria-label="Unggulan">{lima()}</ul>
   <ul class="lm-laci" id="kategori" aria-label="Kategori">{li}</ul>
+  <div class="terakhir" data-terakhir hidden><p>Terakhir dibuka</p><ul></ul><button type="button">Hapus</button></div>
+  <ul class="laci-cip" aria-label="Contoh pertanyaan untuk Laci">{cip}</ul>
 </section>"""
+
+
+def lima():
+    """Lima unggulan yang selalu di paling atas: urutannya permintaan pemilik situs."""
+    def v(p):
+        return f'{p}?v={sidik(p[1:])}'
+    D = [('game', '/tabalong/', 'Keliling Tabalong', 'Game di peta asli', v('/tabalong/gbr/tugu-k.webp')), ('video', '/alatku/edit-video.html', 'Editor video', 'Tanpa watermark', '/alatku/contoh/ef/konser-glitch.webp'),
+         ('foto', '/alatku/fotoku.html', 'Fotoku', 'Edit foto dan PSD', v('/aset/sorot/foto-pantai.webp')), ('tiga', '/alatku/dimensiku.html', 'Dimensiku', 'Desain 3D', v('/aset/sorot/warung3d.webp')), ('radio', '/alatku/radio-online.html', 'Radio Online', 'Ratusan stasiun', '/alatku/assets/ikon-radio.svg')]
+    return ''.join(f'<li class="l-{k}"><a href="{u}" data-stat="lima-{k}"><img src="{g}" alt="" decoding="async"><span><b>{e(n)}</b><small>{e(t)}</small></span></a></li>' for k, u, n, t, g in D)
+
+
+# ---------- kapasitas dan kondisi seluruh situs ----------
+SITUS_SEMUA = [('Halaman depan', '/', AKAR_HUB), ('Alatku', '/alatku/', '/home/claude/alatku-repo')] + [(n, f'/{k}/', f'/home/claude/situs/{k}') for k, n in (('hitungku', 'Hitungku'), ('siapcpns', 'SiapCPNS'), ('pasfotoku', 'PasFotoku'), ('suratku', 'Suratku'), ('cvku', 'CVku'), ('psikotesku', 'Psikotesku'), ('pangkatku', 'Pangkatku'), ('bendaharaku', 'Bendaharaku'), ('tanahku', 'Tanahku'))]
+
+
+def kapasitas():
+    """Ukuran yang tampil di tiap situs (MB) terhadap batas resmi GitHub Pages, 1 GB per situs."""
+    if kapasitas.simpan is None:
+        o = []
+        for n, u, d in SITUS_SEMUA:
+            t = b = 0
+            for r, ds, fs in os.walk(d):
+                ds[:] = [x for x in ds if x not in ('.git', 'node_modules')]
+                for f in fs:
+                    t += os.path.getsize(os.path.join(r, f)); b += 1
+            o.append((n, u, t / 1048576, b))
+        kapasitas.simpan = o
+    o = kapasitas.simpan
+    puncak = max(o, key=lambda x: x[2])
+    p = puncak[2] / 1024 * 100
+    return {'situs': o, 'puncak': puncak, 'p': p, 'kata': 'Aman' if p < 60 else 'Mulai penuh' if p < 80 else 'Perlu dirapikan', 'kls': 'aman' if p < 60 else 'awas' if p < 80 else 'penuh'}
+
+
+kapasitas.simpan = None
+
+
+def halaman_kondisi(v):
+    K = kapasitas()
+    total = sum(s[2] for s in K['situs'])
+    hari = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+    BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
+    B = json.load(open('admin/berat.json', encoding='utf-8'))
+
+    def mb(x):
+        return (f'{x:.0f}' if x >= 10 else f'{x:.1f}'.replace('.', ',')) + ' MB'
+    li = ''.join(f'<li data-cek="{u}"><b>{e(n)}</b><span class="nl">{mb(t)}</span><i class="jalur"><i style="width:{max(.6, t / 10.24):.1f}%"></i></i><small>{ribu(b)} berkas</small><small class="hs"></small></li>' for n, u, t, b in sorted(K['situs'], key=lambda x: -x[2]))
+    isi = f"""<div class="kondisi">
+<h1>Kapasitas dan kondisi situs</h1>
+<p class="putus {K['kls']}"><b>{K['kata']}</b><span>{'Masih longgar untuk ditambah.' if K['kls'] == 'aman' else 'Tambah berkas seperlunya saja.' if K['kls'] == 'awas' else 'Berkas besar perlu dipindahkan dulu.'} Bagian yang paling penuh, {e(K['puncak'][0].lower())}, baru memakai {K['p']:.0f}% dari jatahnya.</span></p>
+<dl class="tiga"><div><dt>Penyimpanan</dt><dd>{K['p']:.0f}%</dd><p>{mb(K['puncak'][2])} dari 1 GB di bagian yang paling penuh. Semua bagian dijumlah: {mb(total)}.</p></div>
+<div><dt>Kuota kunjungan</dt><dd>di bawah 1%</dd><p>Jatahnya 100 GB per bulan untuk tiap bagian.</p></div>
+<div><dt>Berat halaman</dt><dd>{ribu(B['semua'][0])} KB</dd><p>Rata-rata saat pertama dibuka, dari {ribu(B['n'])} halaman yang diukur.</p></div></dl>
+<h2>Tiap bagian</h2>
+<p class="kt">Setiap bagian punya jatah 1 GB sendiri. <span data-hasil>Memeriksa apakah semuanya menjawab.</span></p>
+<ul class="meter">{li}</ul>
+<h2>Prosesor dan memori</h2>
+<p class="kt">Tidak ada server yang bisa kepenuhan. GitHub hanya mengirim berkasnya, lalu semua alat bekerja di HP atau laptopmu. Berapa pun jumlah alatnya, prosesor dan memori server tidak ikut naik.</p>
+<p class="kt">Ukuran dihitung {hari.day} {BLN[hari.month - 1]} {hari.year}. Batas resminya ada di <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="noopener">dokumentasi GitHub Pages</a>.</p>
+</div>
+<style>.kondisi{{max-width:860px;margin:clamp(20px,4vw,48px) auto 0}}.kondisi h1{{font-size:clamp(1.9rem,1.3rem + 2.4vw,3rem);letter-spacing:-.045em;line-height:1.05}}.kondisi h2{{margin-top:44px;font-size:1.5rem;letter-spacing:-.03em}}.putus{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:22px;padding:20px 24px;border-radius:22px;background:#0b6b3d;color:#fff;font-size:1.05rem}}.putus b{{font-size:2.2rem;letter-spacing:-.04em;line-height:1.1}}.putus span{{flex:1 1 300px}}.putus.awas{{background:#8a5200}}.putus.penuh{{background:#a3271f}}.tiga{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 30px;margin-top:28px}}.tiga dt{{color:var(--redup)}}.tiga dd{{margin:0;font-size:1.8rem;font-weight:800;letter-spacing:-.04em}}.tiga p,.kt{{margin-top:6px;color:var(--redup);line-height:1.5;max-width:62ch}}.meter{{list-style:none;padding:0;margin-top:18px;display:grid;gap:18px}}.meter li{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}}.meter .nl{{font-weight:700}}.jalur{{grid-column:1/-1;display:block;height:9px;border-radius:5px;background:var(--garis);overflow:hidden}}.jalur i{{display:block;height:100%;border-radius:5px;background:#17a35d}}.meter small{{color:var(--redup)}}.meter .hs{{text-align:right}}</style>
+<script>(function () {{ var L = [].slice.call(document.querySelectorAll('[data-cek]')), ok = 0, n = 0, h = document.querySelector('[data-hasil]'); L.forEach(function (x) {{ var t = performance.now(), s = x.querySelector('.hs'); fetch(x.getAttribute('data-cek') + '?cek=' + Date.now(), {{ cache: 'no-store' }}).then(function (r) {{ if (!r.ok) throw 0; ok++; s.textContent = 'Menjawab dalam ' + (Math.round((performance.now() - t) / 10) / 100).toLocaleString('id-ID') + ' detik'; }}).catch(function () {{ s.textContent = 'Tidak menjawab'; }}).then(function () {{ if (++n === L.length) h.textContent = ok === n ? 'Barusan diperiksa dari perangkatmu: semuanya menjawab.' : ok + ' dari ' + n + ' menjawab. Periksa internetmu, lalu muat ulang.'; }}); }}); }})();</script>"""
+    return kepala('Kapasitas dan Kondisi Situs | Urusanku', 'Ukuran, kuota, dan kondisi seluruh bagian Urusanku saat ini.', f'<link rel="canonical" href="{DASAR}/kondisi/">\n<meta name="robots" content="noindex, follow">\n', v['css'], og('Kapasitas dan kondisi Urusanku', 'Ukuran, kuota, dan kondisi seluruh bagian situs.', '/kondisi/', v)) + badan('kondisi', isi, v)
 
 
 def tautan(l, awal):
@@ -1119,15 +1183,15 @@ def halaman_induk(v):
 <section class="bagian" data-sorotan aria-labelledby="sorot-judul">
   <div class="judul"><h2 id="sorot-judul">Sorotan</h2><a href="/aplikasi/">Semua aplikasi</a></div>
   <ul class="besar">{besar_tabalong()}
-  {besar_koding()}
+  <li data-lahir="{LAHIR_APLIKASI['video']}">{panel_video()}</li>
+  {besar_foto()}
   {besar_tiga()}
+  {besar_radio()}
   {besar_buku()}
   {besar_perbaikan()}
-  <li data-lahir="{LAHIR_APLIKASI['video']}">{panel_video()}</li>
+  {besar_koding()}
   <li data-lahir="{LAHIR_APLIKASI['desainku']}">{panel_desainku()}</li>
-  {besar_foto()}
-  {besar_lagu()}
-  {besar_radio()}</ul>
+  {besar_lagu()}</ul>
   <ul class="kecil">{kecil()}</ul>
 </section>
 <script>__umur(document.querySelector('[data-sorotan]'));</script>
@@ -1350,7 +1414,7 @@ def main():
          'og': sidik('og.png') if os.path.exists('og.png') else '1'}
     open('index.html', 'w', encoding='utf-8').write(halaman_induk(v))
     open('404.html', 'w', encoding='utf-8').write(halaman_404(v))
-    for k, isi in [(u['slug'], halaman_kategori(u, v)) for u in U.URUSAN] + [('baru', halaman_baru(v)), ('aplikasi', halaman_aplikasi(v)), ('tanya', halaman_tanya(v))]:
+    for k, isi in [(u['slug'], halaman_kategori(u, v)) for u in U.URUSAN] + [('baru', halaman_baru(v)), ('aplikasi', halaman_aplikasi(v)), ('tanya', halaman_tanya(v)), ('kondisi', halaman_kondisi(v))]:
         os.makedirs(k, exist_ok=True)
         open(os.path.join(k, 'index.html'), 'w', encoding='utf-8').write(isi)
     with open('manifest.webmanifest', 'w', encoding='utf-8') as f:
