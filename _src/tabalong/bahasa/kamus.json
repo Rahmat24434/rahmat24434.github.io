@@ -16846,5 +16846,93 @@
 "WASD atau panah untuk bergerak, Shift lari, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V pandangan 3D atau dari atas, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP.": [
 "WASD or arrows to move, Shift to run, E action, Q second action, F get on or off a vehicle, H horn, + and - change the view distance, right-click turns the view, Z and X turn it 45 degrees, C faces north, V 3D or top view, U back to the road, O drone, G autopilot, M map, B bag, P phone.",
 "WASD atawa panah gasan bagarak, Shift bukah, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H klakson, + wan - maatur jauh pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V pandangan 3D atawa matan atas, U bulik ka jalan, O drone, G jalan saurang, M peta, B tas, P HP."
+],
+"Gerak 3D terakhir: {} gambar per detik, mutu {}, ketajaman {} persen.": [
+"Last 3D ride: {} frames per second, {} quality, {} percent sharpness.",
+"Garak 3D pahabisan: {} gambar saban datik, mutu {}, katajaman {} parsin."
+],
+"Perangkat ini kewalahan menggambar 3D, jadi pandangan dikembalikan ke atas. Bisa dicoba lagi lewat Pengaturan.": [
+"This device struggles to draw 3D, so the view went back to the top. You can try again in Settings.",
+"Parangkat ini kawalahan manggambar 3D, jadi pandangan dibulikakan ka atas. Kawa dicubai pulang liwat Pangaturan."
+],
+"Pandangan dari atas. Mode 3D tetap menyala saat kamu naik kendaraan.": [
+"Top view. 3D still turns on when you ride.",
+"Pandangan matan atas. Mode 3D tatap manyala wayah ikam naik kandaraan."
+],
+"Pandangan 3D. Kamera mengikuti dari belakang, geser untuk melihat sekeliling.": [
+"3D view. The camera follows behind you, drag to look around.",
+"Pandangan 3D. Kamera maumpati matan balakang, gisir gasan malihat sakuliling."
+],
+"Pasang di HP": [
+"Install on phone",
+"Pasang di HP"
+],
+"Ikonnya muncul di layar utama dan permainan terbuka satu layar penuh.": [
+"An icon appears on your home screen and the game opens full screen.",
+"Ikonnya muncul di layar utama wan parmainan tabuka satu layar panuh."
+],
+"Simpanan di Chrome ikut terbawa karena aplikasinya memakai Chrome yang sama. Pakai kode simpanan di Pengaturan untuk pindah dari perangkat lain.": [
+"Your Chrome save comes along because the app uses the same Chrome. Use the save code in Settings to move from another device.",
+"Simpanan di Chrome umpat tabawa karana aplikasinya mamakai Chrome nang sama. Pakai kode simpanan di Pangaturan gasan pindah matan parangkat lain."
+],
+"iPhone dan iPad": [
+"iPhone and iPad",
+"iPhone wan iPad"
+],
+"Buka halaman ini di Safari, ketuk tombol Bagikan, lalu pilih Tambahkan ke Layar Utama.": [
+"Open this page in Safari, tap Share, then choose Add to Home Screen.",
+"Buka halaman ngini di Safari, katuk tumbul Bagikan, imbah tu pilih Tambahkan ke Layar Utama."
+],
+"Android: berkas APK": [
+"Android: APK file",
+"Android: barakas APK"
+],
+"Unduh untuk Android": [
+"Download for Android",
+"Unduh gasan Android"
+],
+"Buka berkas yang terunduh.": [
+"Open the downloaded file.",
+"Buka barakas nang taunduh."
+],
+"Kalau diminta, izinkan pemasangan dari sumber ini.": [
+"If asked, allow installs from this source.",
+"Amun diminta, ijinkan pamasangan matan sumbar ngini."
+],
+"Ketuk Instal.": [
+"Tap Install.",
+"Katuk Instal."
+],
+"Tanpa berkas": [
+"Without a file",
+"Kada pakai barakas"
+],
+"Peramban ini bisa memasangnya langsung.": [
+"This browser can install it directly.",
+"Peramban ngini kawa mamasangnya langsung."
+],
+"Pasang langsung": [
+"Install now",
+"Pasang langsung"
+],
+"Buka menu titik tiga di Chrome, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.": [
+"Open the three-dot menu in Chrome, then choose Install app or Add to home screen.",
+"Buka menu titik talu di Chrome, imbah tu pilih Instal aplikasi atawa Tambahkan ke layar utama."
+],
+"Kode QR ke halaman unduh": [
+"QR code to the download page",
+"Kode QR ka halaman unduh"
+],
+"Arahkan kamera HP ke kode ini, atau buka": [
+"Point your phone camera at this code, or open",
+"Arahkan kamera HP ka kode ngini, atawa buka"
+],
+"di HP.": [
+"on your phone.",
+"di HP."
+],
+"Versi {}, {} MB, untuk Android 7 ke atas. Izin yang dipakai hanya internet.": [
+"Version {}, {} MB, for Android 7 and up. The only permission used is internet.",
+"Versi {}, {} MB, gasan Android 7 ka atas. Ijin nang dipakai internet haja."
 ]
 }

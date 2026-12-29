@@ -213,3 +213,7 @@ h3.sub{font-size:1.15em;color:#ffe3ad;margin:1em 0 .5em}h3.sub:first-child{margi
 #dunia3{opacity:0;transition:opacity .45s;pointer-events:none}#dunia3.ada{pointer-events:auto}
 .tiga .stang{display:none}.tiga .spido{bottom:.7em;left:50%}.tiga .prom,.tiga .prom.naik{bottom:7.2em}.tiga .zumt{opacity:.82}
 @media (max-aspect-ratio:21/20){.tiga .spido{bottom:auto;left:auto}.tiga .prom,.tiga .prom.naik{bottom:15.5em}}
+
+.atr p.lj{margin:-.35em 0 .5em;font-size:.88em;opacity:.82}
+
+.psg{display:grid;gap:1em}.psg section{background:rgba(255,236,200,.07);border-radius:.9em;padding:.9em 1.1em}.psg h3{margin:0 0 .3em;font:400 1.15em Lilita,sans-serif;letter-spacing:.01em}.psg p{margin:0 0 .7em}.psg ol{margin:.8em 0 0;padding-left:1.3em;display:grid;gap:.25em}.psg .utm{background:rgba(255,199,87,.14)}.psg .qr{display:flex;gap:1em;align-items:center}.psg .qr img{background:#fff;border-radius:.6em;padding:.4em;flex:none}.psg .qr p{margin:0}.psg a.tb{text-decoration:none;display:inline-block}.psg a.tb.utama{color:#3a1d06}

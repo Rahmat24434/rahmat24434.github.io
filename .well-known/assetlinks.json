@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.urusanku.tabalong",
+      "sha256_cert_fingerprints": ["A4:7D:1F:76:0A:41:06:C6:9E:6F:34:74:34:84:8C:FE:21:EC:01:17:3D:51:FE:A9:B9:22:C0:83:1A:F7:03:EB"]
+    }
+  }
+]

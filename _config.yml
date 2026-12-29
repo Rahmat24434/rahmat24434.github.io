@@ -1,0 +1,2 @@
+# folder yang diawali titik dilewati GitHub Pages, padahal .well-known dibutuhkan aplikasi Android
+include: [".well-known"]
