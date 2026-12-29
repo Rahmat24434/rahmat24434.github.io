@@ -17,7 +17,7 @@ export function baca(buf, nama) {
     a += zz(); const c = a + zz(), k = b[p++], nm = vi(); let q = vi(), P = new Float64Array((q + 2) * 2); let u = Math.round(X[a] * 4), v = Math.round(Y[a] * 4);
     P[0] = X[a]; P[1] = Y[a]; for (let j = 1; j <= q; j++) { u += zz(); v += zz(); P[j * 2] = u / 4; P[j * 2 + 1] = v / 4; } P[(q + 1) * 2] = X[c]; P[(q + 1) * 2 + 1] = Y[c]; P = rapatkan(P); q = P.length / 2 - 2;
     const S = new Float64Array(q + 2); for (let j = 1; j < q + 2; j++) S[j] = S[j - 1] + Math.hypot(P[j * 2] - P[j * 2 - 2], P[j * 2 + 1] - P[j * 2 - 1]);
-    E[i] = { a, b: c, k: k & 7, jb: !!(k & 8), tn: !!(k & 16), n: nama[nm] || '', P, S, L: S[q + 1] };
+    E[i] = { a, b: c, k: k & 7, jb: !!(k & 8), ly: !!(k & 32), tn: !!(k & 16), n: nama[nm] || '', P, S, L: S[q + 1] };
   }
   const T = Array.from({ length: n }, () => []); E.forEach((e, i) => { T[e.a].push(i); if (e.b !== e.a) T[e.b].push(i); });
   const S = new Map();
@@ -35,14 +35,9 @@ export function diKotak(J, x0, y0, x1, y1, fn) {
 
 /** lantai jembatan satu ruas: ketinggian menurut jarak dari ujung, sedikit melengkung di tengah */
 export function dek(E, medan) {
-  if (E.dk) return E.dk; const P = E.P, n = P.length, z0 = medan(P[0], P[1]), z1 = medan(P[n - 2], P[n - 1]), H = Math.max(.35, Math.min(1.7, .25 + E.L * .024));
+  if (E.dk) return E.dk; const P = E.P, n = P.length, ly = E.ly ? 5.6 : 0, z0 = medan(P[0], P[1]) + ly, z1 = medan(P[n - 2], P[n - 1]) + ly, H = ly ? .35 : Math.max(.4, Math.min(2.5, .3 + E.L * .025));
   const f = s => { const t = Math.max(0, Math.min(1, s / (E.L || 1))), q = 2 * t - 1; return z0 + (z1 - z0) * t + H * (1 - q * q * q * q); }; f.H = H; return E.dk = f;
 }
-/** sel 64 m -> jembatan yang menyentuhnya */
-export function selJembatan(J) { const M = new Map(); J.E.forEach((E, i) => { if (!E.jb) return; const P = E.P, h = LEBAR[E.k] / 2 + 3; for (let j = 0; j + 3 < P.length; j += 2) for (let u = Math.floor((Math.min(P[j], P[j + 2]) - h) / 64); u <= Math.floor((Math.max(P[j], P[j + 2]) + h) / 64); u++) for (let v = Math.floor((Math.min(P[j + 1], P[j + 3]) - h) / 64); v <= Math.floor((Math.max(P[j + 1], P[j + 3]) + h) / 64); v++) { const k = u * 4096 + v; let c = M.get(k); if (!c) M.set(k, c = []); if (!c.includes(i)) c.push(i); } }); return M; }
-/** jembatan di bawah titik: [ruas, jarak dari ujung, jarak dari sumbu] */
-export function diJembatan(J, M, x, y, lebih = .5) { const c = M.get(Math.floor(x / 64) * 4096 + Math.floor(y / 64)); if (!c) return null; let r = null, d = 1e9; for (const i of c) { const E = J.E[i], P = E.P, hw = LEBAR[E.k] / 2 + lebih; for (let j = 0; j + 3 < P.length; j += 2) { const ax = P[j], ay = P[j + 1], dx = P[j + 2] - ax, dy = P[j + 3] - ay, l = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)), q = Math.hypot(ax + dx * t - x, ay + dy * t - y); if (q <= hw && q < d) { d = q; r = [E, E.S[j >> 1] + t * Math.sqrt(l), q]; } } } return r; }
-
 /** titik jalan terdekat; maksk = kelas paling kecil yang boleh */
 export function terdekat(J, x, y, maks = 400, maksk = 7, utama = false) {
   let d = maks, r = null;

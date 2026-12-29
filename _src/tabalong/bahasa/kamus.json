@@ -15986,5 +15986,805 @@
 "Ini area tenang. Klakson disimpan dulu.": [
 "This is a quiet area. Save the horn for later.",
 "Ini wadah hinak. Klakson disimpan dahulu."
+],
+"polisi lalu lintas": [
+"traffic officer",
+"pulisi lalu lintas"
+],
+"petugas pemadam kebakaran": [
+"firefighter",
+"patugas pamadam kabakaran"
+],
+"relawan pemadam": [
+"volunteer firefighter",
+"relawan pamadam"
+],
+"anggota Satpol PP": [
+"city ranger",
+"anggota Satpol PP"
+],
+"petugas Dishub": [
+"transport officer",
+"patugas Dishub"
+],
+"petugas kebersihan": [
+"street cleaner",
+"patugas kabarasihan"
+],
+"juru parkir": [
+"parking attendant",
+"juru parkir"
+],
+"petugas listrik": [
+"line worker",
+"patugas listrik"
+],
+"petugas BPBD": [
+"disaster response officer",
+"patugas BPBD"
+],
+"operator SPBU": [
+"fuel station attendant",
+"operator SPBU"
+],
+"pelajar SMP": [
+"junior high student",
+"pelajar SMP"
+],
+"pelajar SMA": [
+"senior high student",
+"pelajar SMA"
+],
+"anggota pramuka": [
+"scout",
+"anggota pramuka"
+],
+"warga sini": [
+"local resident",
+"urang sini"
+],
+"Helmnya bunyi klik dulu, baru jalan.": [
+"Click the helmet strap first, then ride.",
+"Helemnya babunyi klik dahulu, hanyar bajalan."
+],
+"Pelan, lah. Banyak anak menyeberang.": [
+"Slow down. Lots of kids are crossing.",
+"Bagamatan, lah. Banyak kakanakan manyubarang."
+],
+"Lampu merah tetap berhenti, walau sepi.": [
+"Stop at the red light, even when it's quiet.",
+"Lampu habang tatap ampih, biar langang."
+],
+"Kiri, kiri. Beri jalan yang dari kanan.": [
+"Keep left. Give way to the right.",
+"Kiwa, kiwa. Bari jalan nang matan kanan."
+],
+"Kalau mengantuk, menepi. Rumah tidak lari.": [
+"If you're sleepy, pull over. Home isn't going anywhere.",
+"Amun mangantuk, manapi. Rumah kada bukah."
+],
+"Aman, Ding. Kalau ada apa-apa, telepon 110.": [
+"All clear, friend. If anything happens, call 110.",
+"Aman, Ding. Amun ada apa-apa, talipun 110."
+],
+"Motor dikunci ganda, lah. Jangan cuma kunci setang.": [
+"Use two locks on your motorbike, not just the steering lock.",
+"Mutur dikunci dua, lah. Jangan kunci stang haja."
+],
+"Kalau ada yang minta kode OTP mengaku polisi, itu penipu.": [
+"Anyone asking for an OTP code and claiming to be police is a scammer.",
+"Amun ada nang maminta kode OTP maaku pulisi, itu panipu."
+],
+"Selamat datang, ada yang bisa kami bantu?": [
+"Welcome, how can we help?",
+"Salamat datang, ada nang kawa kami bantu?"
+],
+"SIM diperpanjang sebelum habis, lah.": [
+"Renew your licence before it expires.",
+"SIM dipanjangi sabalum habis, lah."
+],
+"Anak-anak jangan dibonceng di depan tanpa helm.": [
+"Don't let kids ride up front without a helmet.",
+"Kakanakan jangan dibunceng di hadapan kada bahelem."
+],
+"Selangnya kami cek tiap pagi.": [
+"We check the hoses every morning.",
+"Salangnya kami cek saban baisukan."
+],
+"Nomor kami disimpan di HP, lah. Jangan dicari waktu apinya sudah besar.": [
+"Save our number now. Don't go looking for it once the fire is big.",
+"Numur kami disimpan di HP, lah. Jangan dicari wayah apinya sudah ganal."
+],
+"Kabel bertumpuk di satu colokan, itu awal api.": [
+"Too many plugs in one socket is how fires start.",
+"Kabil batumpuk di sabuting culukan, itu awal api."
+],
+"Kami relawan kampung. Dipanggil, langsung berangkat.": [
+"We're village volunteers. One call and we're off.",
+"Kami relawan kampung. Dikiyau, langsung tulak."
+],
+"Mesin pompanya sumbangan warga.": [
+"The pump was donated by residents.",
+"Masin pumpanya sumbangan warga."
+],
+"Jalan kecil begini, mobil kecil lebih cepat sampai.": [
+"On narrow roads like this, a small truck gets there faster.",
+"Jalan halus kaya ini, mubil halus labih lakas sampai."
+],
+"Air sungai kami pantau tiap jam.": [
+"We check the river level every hour.",
+"Banyu sungai kami itihi saban jam."
+],
+"Kalau hujan lebat dua jam, barang di lantai diangkat dulu.": [
+"After two hours of heavy rain, lift your things off the floor.",
+"Amun hujan labat dua jam, barang di lantai diangkat dahulu."
+],
+"Musim kemarau, jangan membakar lahan.": [
+"In the dry season, don't burn land.",
+"Musim katiga, jangan manyalukut lahan."
+],
+"Tas siaga di rumah sudah ada kah?": [
+"Do you have an emergency bag at home?",
+"Tas siaga di rumah sudah ada kah?"
+],
+"Jualannya jangan sampai ke badan jalan, lah.": [
+"Please keep your stall off the roadway.",
+"Jualannya jangan sampai ka awak jalan, lah."
+],
+"Taman ini milik bersama. Sampahnya dibawa ke tong.": [
+"This park belongs to everyone. Rubbish goes in the bin.",
+"Taman ini ampun basamaan. Ratiknya dibawa ka tong."
+],
+"Kami cuma mengingatkan, bukan memarahi.": [
+"We're reminding you, not scolding you.",
+"Kami maingatakan haja, lain manyariki."
+],
+"Truk berat lewat jalan luar kota, bukan lewat pasar.": [
+"Heavy trucks use the bypass, not the market road.",
+"Truk barat liwat jalan luar kuta, lain liwat pasar."
+],
+"Parkirnya jangan dua lapis.": [
+"No double parking.",
+"Parkirnya jangan dua lapis."
+],
+"Bus ke Muara Uya sebentar lagi berangkat.": [
+"The bus to Muara Uya leaves soon.",
+"Bus ka Muara Uya satumat lagi tulak."
+],
+"Angkutan pelajar gratis, naik saja.": [
+"The student bus is free, hop on.",
+"Angkutan pelajar parai, naik haja."
+],
+"Ayo, sekalian ikut angkat pasir.": [
+"Come on, help us carry the sand.",
+"Ayu, sakalian umpat maangkat karasik."
+],
+"Kerja begini cepat selesai kalau ramai-ramai.": [
+"Work like this goes fast with many hands.",
+"Gawian kaya ini lakas tuntung amun baramian."
+],
+"Parit bersih, kampung tidak banjir.": [
+"Clean ditches, no floods.",
+"Parit barasih, kampung kada kabanjiran."
+],
+"Tensinya bagus. Garamnya tetap dikurangi.": [
+"Your blood pressure is good. Still, go easy on the salt.",
+"Tensinya baik. Uyahnya tatap dikurangi."
+],
+"Imunisasinya lengkap, pintar tidak menangis.": [
+"All vaccinated, and no tears. Clever kid.",
+"Imunisasinya langkap, harat kada manangis."
+],
+"Ambulans jangan dihalangi, lah.": [
+"Please don't block the ambulance.",
+"Ambulans jangan dihalangi, lah."
+],
+"Sebelum matahari naik, jalan ini harus sudah bersih.": [
+"This road has to be clean before the sun is up.",
+"Sabalum matahari naik, jalan ini musti sudah barasih."
+],
+"Yang bikin berat itu plastik.": [
+"It's the plastic that makes it hard.",
+"Nang maulah barat itu palastik."
+],
+"Tolong sampahnya jangan dilempar dari motor.": [
+"Please don't throw rubbish from your motorbike.",
+"Tulung ratiknya jangan ditawak matan mutur."
+],
+"Daun gugur ini tidak ada habisnya.": [
+"These fallen leaves never end.",
+"Daun gugur ini kada bahabis."
+],
+"Mau ke mana, Pak? Lewat sini.": [
+"Where to, sir? This way.",
+"Handak ka mana, Pak? Liwat sini."
+],
+"Helmnya dititip di sini saja.": [
+"You can leave your helmet here.",
+"Helemnya dititip di sini haja."
+],
+"Lapor tamu dulu, lah.": [
+"Please sign in first.",
+"Lapur tamu dahulu, lah."
+],
+"Dua ribu saja.": [
+"Just two thousand.",
+"Dua ribu haja."
+],
+"Mundur, mundur... hop!": [
+"Back, back... stop!",
+"Mundur, mundur... hup!"
+],
+"Kunci setang, helm dibawa.": [
+"Lock the steering and take your helmet.",
+"Kunci stang, helem dibawa."
+],
+"Sebentar saja padamnya, kami ganti isolatornya.": [
+"The power will be back soon. We're replacing the insulator.",
+"Satumat haja pajahnya, kami ganti isolatornya."
+],
+"Dahan yang kena kabel jangan ditebang sendiri, lah.": [
+"Don't cut branches touching the cable yourself.",
+"Dahan nang kana kabil jangan ditabang saurang, lah."
+],
+"Layangan di kabel jangan diambil. Bahaya.": [
+"Leave kites on the cables alone. It's dangerous.",
+"Kalayangan di kabil jangan diambil. Bahaya."
+],
+"Dimulai dari nol, lah.": [
+"Starting from zero.",
+"Dimulai matan nol, lah."
+],
+"Mesinnya dimatikan dulu, Pak.": [
+"Engine off first, sir.",
+"Masinnya dipajahi dahulu, Pak."
+],
+"HP-nya disimpan dulu.": [
+"Please put your phone away.",
+"HP-nya disimpan dahulu."
+],
+"Masih hangat ini!": [
+"Still warm!",
+"Magun hangat ini!"
+],
+"Pedasnya boleh pilih.": [
+"Pick how spicy you want it.",
+"Padasnya kawa dipilih."
+],
+"Beli dua kutambah satu.": [
+"Buy two and I'll add one.",
+"Tukar dua kutambahi sabuting."
+],
+"Baru dipetik subuh tadi.": [
+"Picked at dawn today.",
+"Hanyar diputik subuh tadi."
+],
+"Dari kebun sendiri, tidak pakai semprot.": [
+"From my own garden, no spray.",
+"Matan kabun saurang, kada pakai simprut."
+],
+"Iwaknya masih bergerak!": [
+"The fish are still moving!",
+"Iwaknya magun bagarak!"
+],
+"Baris yang rapi, lah.": [
+"Line up neatly.",
+"Babaris nang rapi, lah."
+],
+"PR-nya jangan lupa dikumpul.": [
+"Don't forget to hand in your homework.",
+"PR-nya jangan kada ingat dikumpul."
+],
+"Hati-hati menyeberang.": [
+"Careful when you cross.",
+"Bahati-hati manyubarang."
+],
+"Hari ini ulangan. Belum belajar!": [
+"There's a test today and I haven't studied!",
+"Hari ini ulangan. Balum balajar!"
+],
+"Kakak dulu sekolah di mana?": [
+"Where did you go to school?",
+"Kaka dahulu sakulah di mana?"
+],
+"Kantinnya enak, pentolnya besar.": [
+"The canteen is good. The meatballs are huge.",
+"Kantinnya nyaman, pentolnya ganal."
+],
+"Buku paketku berat sekali.": [
+"My textbooks are so heavy.",
+"Buku pakitku barat banar."
+],
+"Nanti kerja kelompok di rumahku.": [
+"We're doing group work at my place later.",
+"Kaina bagawi kalumpuk di rumahku."
+],
+"PR matematika nomor lima susah.": [
+"Number five in the maths homework is hard.",
+"PR matematika numur lima ngalih."
+],
+"Lulus nanti aku mau kerja di tambang.": [
+"After I graduate I want to work at the mine.",
+"Lulus kaina aku handak bagawi di tambang."
+],
+"Sore ini latihan futsal.": [
+"Futsal practice this afternoon.",
+"Kamarian ini latihan futsal."
+],
+"Tugas sejarahnya tentang Benteng Tundakan.": [
+"Our history assignment is about Benteng Tundakan.",
+"Tugas sajarahnya tentang Benteng Tundakan."
+],
+"Aku ikut lomba baca puisi minggu depan.": [
+"I'm in a poetry reading contest next week.",
+"Aku umpat lumba mambaca puisi minggu kaina."
+],
+"Habis lulus aku mau kuliah di Banjarbaru.": [
+"After graduation I want to study in Banjarbaru.",
+"Habis lulus aku handak kuliah di Banjarbaru."
+],
+"Pinjam pulpen, boleh kah?": [
+"Can I borrow a pen?",
+"Mainjam pulpen, kawa kah?"
+],
+"Salam pramuka!": [
+"Scout's greeting!",
+"Salam pramuka!"
+],
+"Aku sudah bisa simpul pangkal.": [
+"I can tie a clove hitch now.",
+"Aku sudah bisa simpul pangkal."
+],
+"Sabtu depan kami berkemah.": [
+"We're camping next Saturday.",
+"Saptu kaina kami bakamah."
+],
+"Tepuk pramuka!": [
+"Scout's clap!",
+"Tapuk pramuka!"
+],
+"Reguku Melati.": [
+"My patrol is Jasmine.",
+"Raguku Malati."
+],
+"Sandi morse itu seru.": [
+"Morse code is fun.",
+"Sandi morse itu rami."
+],
+"Assalamualaikum. Mari ke masjid.": [
+"Assalamualaikum. Come along to the mosque.",
+"Assalamualaikum. Ayu ka masigit."
+],
+"Saf depan masih ada.": [
+"There's still room in the front row.",
+"Saf hadapan magun ada."
+],
+"Habis salat kita minum teh dulu.": [
+"Tea after the prayer.",
+"Habis sambahyang kita minum teh dahulu."
+],
+"Motornya parkir di samping saja.": [
+"Park your motorbike at the side.",
+"Muturnya parkir di higa haja."
+],
+"Sandalnya ditata, supaya tidak tertukar.": [
+"Line up your sandals so they don't get mixed up.",
+"Sandalnya ditata, supaya kada taganti."
+],
+"Aku sudah hafal sampai An-Naba.": [
+"I've memorised up to An-Naba.",
+"Aku sudah hapal sampai An-Naba."
+],
+"Ustaznya baik, tapi hafalannya banyak.": [
+"The teacher is kind, but there's a lot to memorise.",
+"Ustazahnya baik, tagal hapalannya banyak."
+],
+"Kopiahku ketinggalan kah?": [
+"Did I leave my cap behind?",
+"Kupiahku katinggalan kah?"
+],
+"Ayo, Bu, bareng.": [
+"Come on, let's walk together.",
+"Ayu, Cil, basamaan."
+],
+"Anak-anak sudah duluan.": [
+"The kids went ahead.",
+"Kakanakan sudah badahulu."
+],
+"Tempat putri di sebelah kanan.": [
+"The women's side is on the right.",
+"Wadah bibinian di higa kanan."
+],
+"Tungguin aku!": [
+"Wait for me!",
+"Hadangi aku!"
+],
+"Mama sudah di dalam.": [
+"Mum is already inside.",
+"Mama sudah di dalam."
+],
+"Aku mau di saf depan.": [
+"I want to be in the front row.",
+"Aku handak di saf hadapan."
+],
+"Beli bakso": [
+"Buy meatball soup",
+"Tukar bakso"
+],
+"Bakso": [
+"Meatball soup",
+"Bakso"
+],
+"Beli es campur": [
+"Buy mixed ice",
+"Tukar es campur"
+],
+"Beli gorengan": [
+"Buy fritters",
+"Tukar guringan"
+],
+"Gorengan": [
+"Fritters",
+"Guringan"
+],
+"Beli martabak": [
+"Buy martabak",
+"Tukar martabak"
+],
+"Martabak": [
+"Martabak",
+"Martabak"
+],
+"Beli wadai": [
+"Buy traditional cakes",
+"Tukar wadai"
+],
+"Sebungkus wadai": [
+"A pack of traditional cakes",
+"Sabungkus wadai"
+],
+"Beli buah": [
+"Buy fruit",
+"Tukar buah"
+],
+"Langsat sekantong": [
+"A bag of langsat",
+"Langsat sakantung"
+],
+"Tanya harga iwak": [
+"Ask fish prices",
+"Batakun harga iwak"
+],
+"Tanya harga sayur": [
+"Ask vegetable prices",
+"Batakun harga sayur"
+],
+"Priiit! Kiri dulu!": [
+"Tweet! Left side first!",
+"Priiit! Kiwa dahulu!"
+],
+"Terus, terus. Jalan!": [
+"Keep going. Move!",
+"Tarus, tarus. Bajalan!"
+],
+"Stop dulu, beri jalan.": [
+"Stop and give way.",
+"Ampih dahulu, bari jalan."
+],
+"Penyeberang didahulukan!": [
+"Pedestrians first!",
+"Nang manyubarang dahulu!"
+],
+"Pelan-pelan! Anak-anak menyeberang.": [
+"Slowly! Kids are crossing.",
+"Bagamatan! Kakanakan manyubarang."
+],
+"Ayo, belnya sebentar lagi bunyi!": [
+"Hurry, the bell is about to ring!",
+"Ayu, lunjingnya satumat lagi babunyi!"
+],
+"Gandeng adiknya, lah.": [
+"Hold your little one's hand.",
+"Jajuhut adingnya, lah."
+],
+"Pentolnya sepuluh, Paman!": [
+"Ten meatballs, please!",
+"Pentolnya sapuluh, Paman!"
+],
+"Pakai saus banyak.": [
+"Extra sauce.",
+"Pakai saus banyak."
+],
+"Aku traktir, uang jajanku masih.": [
+"My treat. I still have pocket money.",
+"Aku nang manraktir, duit jajanku magun ada."
+],
+"Alif, ba, ta... ulangi sama-sama.": [
+"Alif, ba, ta... repeat together.",
+"Alif, ba, ta... ulangi basamaan."
+],
+"Pelan saja, yang penting benar.": [
+"Take it slow. Getting it right matters.",
+"Bagamatan haja, nang panting bujur."
+],
+"Panjangnya dua harakat.": [
+"Hold it for two beats.",
+"Panjangnya dua harakat."
+],
+"Kurang sedikit boleh kah?": [
+"A little discount?",
+"Kurang saikit kawa kah?"
+],
+"Yang segar itu sekilo, lah.": [
+"A kilo of the fresh ones, please.",
+"Nang hanyar itu sakilu, lah."
+],
+"Haruannya hidup kah ini?": [
+"Is this snakehead live?",
+"Haruannya hidup kah ini?"
+],
+"Satu porsi, pedas.": [
+"One serving, spicy.",
+"Saporsi, padas."
+],
+"Bungkus dua.": [
+"Two to go.",
+"Bungkus dua."
+],
+"Tidak pakai seledri.": [
+"No celery.",
+"Kada pakai saladri."
+],
+"Untuk sarapan di kantor.": [
+"For breakfast at the office.",
+"Gasan sarapan di kantur."
+],
+"Bingka sama lapis, lah.": [
+"Bingka and layer cake, please.",
+"Bingka wan lapis, lah."
+],
+"Masih hangat, syukurlah.": [
+"Still warm, lovely.",
+"Magun hangat, syukurlah."
+],
+"Tanjung, Kelua! Masih ada kursi!": [
+"Tanjung, Kelua! Seats available!",
+"Tanjung, Kalua! Magun ada kursi!"
+],
+"Busnya mundur, awas di belakang!": [
+"The bus is reversing, watch out!",
+"Busnya mundur, jaga di balakang!"
+],
+"Ambulans didahulukan, lah.": [
+"Ambulances first, please.",
+"Ambulans didahuluakan, lah."
+],
+"Parkirnya sebelah kiri, Pak.": [
+"Parking is on the left, sir.",
+"Parkirnya higa kiwa, Pak."
+],
+"Naik setengah kilo, hebat!": [
+"Up half a kilo, great!",
+"Naik satangah kilu, harat!"
+],
+"Bulan depan datang lagi, lah.": [
+"Come again next month.",
+"Bulan kaina datang pulang, lah."
+],
+"Vitamin A-nya diminum di sini.": [
+"Take the vitamin A here.",
+"Vitamin A-nya diminum di sini."
+],
+"Anakku tidak menangis tadi.": [
+"My little one didn't cry.",
+"Anakku kada manangis tadi."
+],
+"Antre di sini kah?": [
+"Is this the queue?",
+"Antri di sini kah?"
+],
+"Bukunya jangan ketinggalan.": [
+"Don't forget the health book.",
+"Bukunya jangan katinggalan."
+],
+"Satu, dua, angkat!": [
+"One, two, lift!",
+"Satu, dua, angkat!"
+],
+"Paritnya mampat di sini.": [
+"The ditch is blocked here.",
+"Paritnya mampat di sini."
+],
+"Habis ini makan-makan!": [
+"Food after this!",
+"Habis ini makanan!"
+],
+"Jumat bersih, badan juga sehat.": [
+"Clean-up Friday keeps us fit too.",
+"Jumahat barasih, awak gin sihat."
+],
+"Karungnya di sini.": [
+"The sacks are here.",
+"Karungnya di sini."
+],
+"Yaasiin...": [
+"Yaasiin...",
+"Yaasiin..."
+],
+"Amin ya rabbal alamin.": [
+"Amin ya rabbal alamin.",
+"Amin ya rabbal alamin."
+],
+"Boleh pinjam dua buku.": [
+"You can borrow two books.",
+"Kawa mainjam dua buku."
+],
+"Yang bergambar di rak bawah.": [
+"Picture books are on the bottom shelf.",
+"Nang bagambar di rak bawah."
+],
+"Ada cerita Datu Banua?": [
+"Do you have the Datu Banua story?",
+"Ada kisah Datu Banua kah?"
+],
+"Aku mau yang dinosaurus!": [
+"I want the dinosaur one!",
+"Aku handak nang dinosaurus!"
+],
+"Bukunya wangi.": [
+"This book smells nice.",
+"Bukunya harum."
+],
+"Ojek, Ding?": [
+"Need a ride?",
+"Ojek, Ding?"
+],
+"Ke pasar lima ribu saja.": [
+"Five thousand to the market.",
+"Ka pasar lima ribu haja."
+],
+"Busnya belum datang juga.": [
+"The bus still isn't here.",
+"Busnya balum datang jua."
+],
+"Sebentar lagi, sabar.": [
+"Soon, be patient.",
+"Satumat lagi, sabar."
+],
+"Hujan kah nanti?": [
+"Will it rain later?",
+"Hujan kah kaina?"
+],
+"Getahnya deras kalau subuh.": [
+"The latex flows well at dawn.",
+"Gatahnya daras amun subuh."
+],
+"Jangan terlalu dalam, nanti pohonnya luka.": [
+"Not too deep, or you'll hurt the tree.",
+"Jangan talalu dalam, kaina pohonnya luka."
+],
+"Tanahnya bagus habis hujan.": [
+"The soil is good after rain.",
+"Tanahnya baik habis hujan."
+],
+"Tinggal dua lajur lagi.": [
+"Two more rows to go.",
+"Tinggal dua lajur lagi."
+],
+"Mundur sedikit, asapnya pekat.": [
+"Step back, the smoke is thick.",
+"Mundur saikit, kukusnya pakat."
+],
+"Kalau mau bantu, tarik selangnya!": [
+"If you want to help, pull the hose!",
+"Amun handak mambantui, jujut salangnya!"
+],
+"Api lahan begini cepat menjalar.": [
+"Land fires like this spread fast.",
+"Api lahan kaya ini lakas marambat."
+],
+"Padam! Alhamdulillah.": [
+"It's out! Alhamdulillah.",
+"Pajah! Alhamdulillah."
+],
+"Apinya padam berkat kamu juga. Pemadam menraktir minum {}, dan nama baikmu naik.": [
+"The fire is out, thanks to you too. The crew gave you {} for a drink, and your good name grew.",
+"Apinya pajah barakat ikam jua. Pamadam manraktir minum {}, wan ngaran baik ikam naik."
+],
+"Apinya padam. Pemadam membereskan selang.": [
+"The fire is out. The crew is packing up the hoses.",
+"Apinya pajah. Pamadam mambarasi salang."
+],
+"Bantu tarik selang": [
+"Help pull the hose",
+"Bantui manjujut salang"
+],
+"Kamu ikut memegang selang. Tahan sebentar!": [
+"You're holding the hose. Hold on!",
+"Ikam umpat mamingkut salang. Tahan satumat!"
+],
+"Haruan sekilo empat puluh lima ribu. Untuk warung kah?": [
+"Snakehead is forty-five thousand a kilo. For your shop?",
+"Haruan sakilu ampat puluh lima ribu. Gasan warung kah?"
+],
+"Patin hari ini murah, sungainya lagi tenang.": [
+"Catfish is cheap today. The river is calm.",
+"Patin hari ini murah, sungainya lagi tanang."
+],
+"Papuyu besar-besar, tapi bersihkan sisiknya hati-hati.": [
+"The climbing perch are big, but clean the scales carefully.",
+"Papuyu ganal-ganal, tagal barasihi sisiknya bagamatan."
+],
+"Kangkung seikat dua ribu, baru dipetik subuh.": [
+"Water spinach, two thousand a bunch, picked at dawn.",
+"Kangkung saikat dua ribu, hanyar diputik subuh."
+],
+"Lombok naik lagi. Tanam sendiri lebih aman, Ding.": [
+"Chilli prices are up again. Better grow your own.",
+"Lumbuk naik pulang. Batanam saurang labih aman, Ding."
+],
+"Waluh ini manis, cocok untuk gangan.": [
+"This pumpkin is sweet, great for soup.",
+"Waluh ini manis, cucuk gasan gangan."
+],
+"Nikmat sekali.": [
+"Delicious.",
+"Nyaman banar."
+],
+"Masih hangat.": [
+"Still warm.",
+"Magun hangat."
+],
+"Pas untuk perut kosong.": [
+"Just right for an empty stomach.",
+"Pas gasan parut puang."
+],
+"Rasanya seperti dulu.": [
+"Tastes like it used to.",
+"Rasanya kaya dahulu."
+],
+"Azan dari {}.": [
+"Azan from {}.",
+"Azan matan {}."
+],
+"Waktu salat": [
+"Prayer times",
+"Waktu sambahyang"
+],
+"Hari sekolah": [
+"School days",
+"Hari sakulah"
+],
+"Azan dan beduk": [
+"Azan and drum",
+"Azan wan baduk"
+],
+"Beduk": [
+"Drum",
+"Baduk"
+],
+"Senin sampai Sabtu": [
+"Monday to Saturday",
+"Sanayan sampai Saptu"
+],
+"Ikut kalender libur": [
+"Follow holidays",
+"Umpat kalender pari"
+],
+"Ikut salat berjamaah": [
+"Join the prayer",
+"Umpat sambahyang bajamaah"
+],
+"Salat Jumat": [
+"Friday prayer",
+"Sambahyang Jumahat"
+],
+"Salat": [
+"Prayer",
+"Sambahyang"
+],
+"Salat {} berjamaah selesai. Badan terasa lebih ringan.": [
+"The {} prayer is over. You feel lighter.",
+"Sambahyang {} bajamaah tuntung. Awak tarasa labih ringan."
 ]
 }

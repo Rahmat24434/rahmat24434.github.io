@@ -5,7 +5,7 @@ export const aman = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 export const buat = (h, a) => { const d = document.createElement('template'); d.innerHTML = h.trim(); const e = d.content.firstElementChild; if (a) a.append(e); return e; };
 export let AK = './', IK = {}; export const aturAset = (a, ik) => { AK = a; IK = ik; };
 /** tambahkan sidik supaya berkas data baru tidak tercampur dengan simpanan lama peramban */
-const VR = window.WBV || {}; export const vs = u => { const m = /(gambar|petak|warung|potret|kend|ikon|jalan|tempat|pita)[^/]*(\/[^/]*)?$/.exec(u); return m && VR[m[1]] ? u + '?v=' + VR[m[1]] : u; };
+const VR = window.WBV || {}; export const vs = u => { const m = /(gambar|petak|warung|potret|kend|ikon|jalan|tempat|pita|suara|rambu)[^/]*(\/[^/]*)?$/.exec(u); return m && VR[m[1]] ? u + '?v=' + VR[m[1]] : u; };
 /** ikon barang dari satu lembar gambar */
 export const ik = (id, k = '') => { const i = IK.d?.[id] ?? IK.d?.[{ 'es-teh': 'es-teh', gabah: 'gabah', susu: 'susu' }[id]] ?? 0, n = IK.n || 10; return `<i class="ik ${k}" style="background-position:${(i % n) / (n - 1) * 100}% ${Math.floor(i / n) / ((IK.m || n) - 1) * 100}%"></i>`; };
 export const T = { // gambar garis kecil untuk tombol
@@ -30,7 +30,7 @@ export const tanya = (judul, teks, opsi = ['Ya', 'Batal'], kelas = 'kecil') => p
 // ---------- percakapan ----------
 export const potret = (id, r = 'p') => { const n = id === 'pemain' ? 'pemain_' + S.jk : id; return `${AK}potret/${n}-${r}.webp`; };
 /** muka warga: tiap warga punya potret sendiri, sama dengan warna bajunya di dunia */
-export const muka = o => !o.mis && o.w >= 10 && o.w < 18 && /^(julak2?|utuh|pemuda2|pakrt|petani|pns|ojek|tambang|acil[23]?|mahasiswi|anak2?)$/.test(o.n) ? `${o.n}_${Math.round(o.w - 10)}` : o.n;
+export const muka = o => o.mv !== undefined ? (o.mv < 4 ? `${o.n}_${o.mv}` : o.n) : !o.mis && o.w >= 10 && o.w < 18 && /^(julak2?|utuh|pemuda2|pakrt|petani|pns|ojek|tambang|acil[23]?|mahasiswi|anak2?)$/.test(o.n) ? `${o.n}_${Math.round(o.w - 10)}` : o.n;
 const RAUT = { ':)': 'pb', ':(': 'pd', ':o': 'pk' };
 /** dialog('nini', ['kalimat', ['pemain','jawab']], ['pilihan']) -> indeks pilihan */
 export function dialog(siapa, kalimat, opsi, lain = {}) {

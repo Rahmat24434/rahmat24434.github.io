@@ -4,7 +4,7 @@ const L_ = ['julak', 'julak2', 'utuh', 'pemuda2', 'pakrt', 'petani', 'pns', 'oje
 export const DEWASA = [...L_, ...P_, 'utuh', 'acil', 'mahasiswi', 'pemuda2'], SEMUA = [...DEWASA, ...ANAK, ...ANAK];
 const lonceng = (j, p, l) => Math.exp(-(((j - p) / l) ** 2)), rentang = (j, a, b, t = .5) => batas((j - a) / t, 0, 1) * batas((b - j) / t, 0, 1);
 /** libur sekolah: akhir semester dan tengah tahun */
-export const liburSekolah = h => { const d = tgl(h); return d.h === 0 || (d.b === 11 && d.t > 20) || (d.b === 0 && d.t < 4) || (d.b === 5 && d.t > 19) || (d.b === 6 && d.t < 13); };
+export const liburSekolah = h => { const d = tgl(h); if (window.WB?.atur?.sekolah !== 'kalender') return d.h === 0; return d.h === 0 || (d.b === 11 && d.t > 20) || (d.b === 0 && d.t < 4) || (d.b === 5 && d.t > 19) || (d.b === 6 && d.t < 13); };
 const SOLAT = () => waktuSalat(S.hari).map(m => m / 60 + .12);
 /** berapa orang tambahan di sekitar satu titik */
 export function ramai(t) {
@@ -12,7 +12,7 @@ export function ramai(t) {
   switch (t.j) {
     case 'pasar': return 3 + 17 * lonceng(j, 7.8, 2.6) + 8 * rentang(j, 9, 17) + 7 * lonceng(j, 19.5, 1.6) + (akhir ? 4 : 0) * rentang(j, 6, 12);
     case 'sekolah': if (liburSekolah(S.hari)) return 2 * rentang(j, 8, 17); return 14 * lonceng(j, 6.95, .45) + 5 * rentang(j, 7.2, 13) + 12 * lonceng(j, 9.8, .35) + 13 * lonceng(j, 12.7, .5) + 4 * lonceng(j, 16.3, 1);
-    case 'masjid': case 'langgar': { const s = t.j === 'masjid' ? 1 : .55; let n = 1.2; for (const w of SOLAT()) n = Math.max(n, 11 * lonceng(j, w, .38)); if (d.h === 5 && kerja) n = Math.max(n, 24 * rentang(j, 11.5, 13, .3)); return n * s; }
+    case 'masjid': case 'langgar': { const s = t.j === 'masjid' ? 1 : .55; let n = 1.2; for (const w of SOLAT()) n = Math.max(n, 4 * lonceng(j, w, .38)); if (d.h === 5 && kerja) n = Math.max(n, 8 * rentang(j, 11.5, 13, .3)); return n * s; }
     case 'taman': case 'rth': return (2 + 9 * lonceng(j, 6.6, 1.1) + 4 * rentang(j, 8, 16) + 15 * lonceng(j, 17.2, 1.3) + 12 * lonceng(j, 20, 1.7) + (j > 22.5 || j < 2 ? 2 : 0)) * (akhir ? 1.5 : 1);
     case 'wisata': return (1 + 7 * rentang(j, 7, 18, 1) + 5 * lonceng(j, 16.5, 1.5) + 3 * rentang(j, 18, 21.5)) * (akhir || liburSekolah(S.hari) ? 1.7 : 1);
     case 'kantor': case 'desa': return (t.j === 'desa' ? 3 : 1) + (kerja ? 6 * rentang(j, 7.5, 16) : 1.5 * rentang(j, 8, 17)) + 3 * lonceng(j, 19.6, 1.4);
@@ -26,11 +26,11 @@ export function ramai(t) {
   }
 }
 /** siapa yang cocok di tempat itu; r = acak 0..1 */
-export function siapa(j, r, malam) {
+export function siapa(j, r, malam, t) {
   const a = (A, q = r) => A[(q * A.length) | 0]; switch (j) {
-    case 'sekolah': return r < .82 ? a(ANAK, r / .82) : a(['pns', 'mahasiswi', 'acil'], (r - .82) / .18); case 'masjid': case 'langgar': return a(['julak', 'julak2', 'pakrt', 'utuh', 'pemuda2', 'pns', 'petani', 'acil', 'acil2', 'anak']);
+    case 'sekolah': return r < .82 ? (t?.pel ? t.pel(r / .82) : a(ANAK, r / .82)) : a(['pns', 'pnsw', 'acil'], (r - .82) / .18); case 'masjid': case 'langgar': return a(['jamaah', 'julak2', 'jamaah2', 'utuh', 'santri', 'pns', 'jamaah', 'mukena', 'acil2', 'santri']);
     case 'pasar': return a(['acil', 'acil2', 'acil3', 'petani', 'julak', 'mahasiswi', 'acil', 'pakrt', 'utuh', 'ojek', 'acil2', 'anak2']); case 'taman': case 'rth': return a(malam ? ['utuh', 'pemuda2', 'mahasiswi', 'pakrt', 'acil2', 'ojek', 'mahasiswi', 'utuh'] : ['anak', 'anak2', 'utuh', 'mahasiswi', 'pemuda2', 'acil2', 'julak', 'pns', 'anak', 'acil']);
-    case 'industri': return a(['tambang', 'tambang', 'tambang', 'tambang', 'pns', 'tambang', 'ojek']); case 'kantor': case 'kua': return a(['pns', 'pns', 'pakrt', 'acil', 'julak', 'mahasiswi']); case 'spbu': return a(['ojek', 'utuh', 'petani', 'pns', 'tambang']); case 'sehat': case 'klinik': case 'apotek': return a(['acil', 'julak', 'acil3', 'anak2', 'pakrt', 'acil2']); case 'dinas': case 'bank': case 'polisi': case 'damkar': case 'pos': return a(['pns', 'pns', 'pns', 'pakrt', 'acil', 'mahasiswi']); case 'kampus': case 'perpus': return a(['mahasiswi', 'utuh', 'pemuda2', 'mahasiswi', 'pns']); case 'olahraga': return a(malam ? ['utuh', 'pemuda2', 'ojek', 'utuh'] : ['utuh', 'pemuda2', 'anak', 'mahasiswi', 'anak2', 'pemuda2', 'pns']); case 'terminal': return a(['ojek', 'ojek', 'acil3', 'mahasiswi', 'petani', 'julak', 'utuh', 'acil', 'pakrt']); case 'gereja': return a(['pakrt', 'acil2', 'julak2', 'mahasiswi', 'anak', 'acil', 'pns']);
+    case 'industri': return a(['tambang', 'tambang', 'tambang', 'tambang', 'pns', 'tambang', 'ojek']); case 'kantor': case 'kua': return a(['pns', 'pns', 'pakrt', 'acil', 'julak', 'mahasiswi']); case 'spbu': return a(['ojek', 'utuh', 'petani', 'pns', 'tambang']); case 'sehat': case 'klinik': case 'apotek': return a(['acil', 'julak', 'acil3', 'anak2', 'pakrt', 'acil2']); case 'polisi': return a(['polisi', 'pns', 'polwan', 'pakrt', 'acil', 'utuh']); case 'damkar': return a(['damkar', 'relawan', 'damkar', 'pakrt']); case 'dinas': case 'bank': case 'pos': return a(['pns', 'pns', 'pns', 'pakrt', 'acil', 'mahasiswi']); case 'kampus': case 'perpus': return a(['mahasiswi', 'utuh', 'pemuda2', 'mahasiswi', 'pns']); case 'olahraga': return a(malam ? ['utuh', 'pemuda2', 'ojek', 'utuh'] : ['utuh', 'pemuda2', 'anak', 'mahasiswi', 'anak2', 'pemuda2', 'pns']); case 'terminal': return a(['ojek', 'ojek', 'acil3', 'mahasiswi', 'petani', 'julak', 'utuh', 'acil', 'pakrt']); case 'gereja': return a(['pakrt', 'acil2', 'julak2', 'mahasiswi', 'anak', 'acil', 'pns']);
     default: return malam ? a(DEWASA) : a(SEMUA);
   }
 }

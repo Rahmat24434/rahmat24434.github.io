@@ -1,6 +1,6 @@
 // Detail kecil khas Tabalong: tambalan dan lubang aspal, polisi tidur, tiang dan kabel, spanduk menurut tanggal,
 // kios bensin, jemuran karet dan kerupuk, barisan warga di loket, serta kendaraan bermuatan menurut jalur dan jam.
-import * as Jl from './jalan.js'; import { h32 } from './dunia.js';  import { KENDARAAN } from './data.js'; import { tepiAir } from './pancing.js'; import { S, tgl, pilih, rp } from './simpan.js';
+import * as Jl from './jalan.js'; import { h32 } from './dunia.js';  import { KENDARAAN } from './data.js'; import { tepiAir } from './pancing.js'; import { S, tgl, pilih, rp } from './simpan.js'; import { liburSekolah } from './warga.js'; import { UCAP_K } from './kegiatan.js';
 const lonceng = (j, a, l) => Math.exp(-(((j - a) / l) ** 2)), PI = Math.PI;
 export const titikS = (E, s) => { const P = E.P, Q = E.S; let j = 1; while (j < Q.length - 1 && Q[j] < s) j++; const f = (s - Q[j - 1]) / (Q[j] - Q[j - 1] || 1), dx = P[j * 2] - P[j * 2 - 2], dy = P[j * 2 + 1] - P[j * 2 - 1]; return [P[j * 2 - 2] + dx * f, P[j * 2 - 1] + dy * f, Math.atan2(dy, dx)]; };
 
@@ -23,7 +23,7 @@ export function bentukCacat(L, z, o, x0, y0) { for (const c of L) { const a = Ma
 export function spanduk(r) { const t = tgl(S.hari), d = t.t, b = t.b, L = ['sppengajian', 'spvoli', 'spkerja', 'spanak']; if ((b === 11 && d > 14 && t.y === 2026) || (b === 0 && d < 13 && t.y === 2027)) L.push('sptahunbaru', 'sptahunbaru', 'sptahunbaru'); if (b === 7) L.push('sphutri', 'sphutri', 'sphutri'); if ((b === 10 && d > 20) || (b === 11 && d < 9)) L.push('spharijadi', 'spharijadi'); if (t.y === 2027 && (b === 1 || (b === 2 && d < 9))) L.push('spramadan', 'spramadan'); return L[(r * L.length) | 0]; }
 // jam tampil: gerobak dan jemuran tidak keluar malam hari
 const JAM = { gerobakpentol: [8, 21], jagungbakar: [16, 23.5], jemurkerupuk: [7.5, 16.5], jemurpadi: [8, 16.5], jemuranbaju: [7, 17.5], tikarkeluarga: [6, 24], parkirmotor: [6.5, 22.5], jemurkaret: [0, 24] }, TERIK = new Set(['jemurkerupuk', 'jemurpadi', 'jemuranbaju']);
-export function segarJam(ubin, jm, hujan) { for (const u of ubin) for (const s of u.mk || []) { const q = JAM[s.n]; s.sembunyi = !!q && (jm < q[0] || jm >= q[1] || (TERIK.has(s.n) && hujan > .08)); } }
+export function segarJam(ubin, jm, hujan) { for (const u of ubin) for (const s of u.mk || []) { const q = JAM[s.n]; s.sembunyi = !!s.kg_ || !!q && (jm < q[0] || jm >= q[1] || (TERIK.has(s.n) && hujan > .08)); } }
 
 /** hiasan tepi jalan satu ubin; c = alat bantu dari dunia.isi */
 export function tepiJalan(D, u, c) {
@@ -56,19 +56,24 @@ export function pilihKend(D, j, jm, kec) {
   if (j.k <= 4) { t('mobil_a', 4); t('mobil_b', 4); t('mobil_c', 4); t('pikap', 3.4 * siang + .5); t('pikaplangsat', selatan || utara ? 1.8 * siang : 1 * siang); }
   if (j.k <= 2) { t('colt', jm > 4 && jm < 20 ? 3 : .6); t('truk', 3); t('bus', jm > 5 && jm < 21 ? 1.4 : .5); t('truktangki', jm < 6 || jm > 9 ? 2 : .6); t('taksi', 1); }
   if (j.k <= 4 && utara) { t('truksawit', 5 * lonceng(jm, 14, 4.5)); t('trukkayu', 3.4 * lonceng(jm, 11, 4)); } else if (j.k <= 2) { t('truksawit', 1.3); t('trukkayu', 1.1); }
+  // kendaraan petugas, pelajar, dan angkutan umum
+  const hr = tgl(S.hari).h, sk = hr > 0 && !liburSekolah(S.hari), ps = sk ? lonceng(jm, 6.85, .45) + .8 * lonceng(jm, 12.9, .6) : 0, sf = lonceng(jm, 5.7, .55) + lonceng(jm, 17.8, .6), kota = u === '' || /Tanjung|Murung Pudak|Kelua/.test(u);
+  t('motor_sekolah', 7 * ps); t('motor_sma', 6 * (sk ? lonceng(jm, 6.8, .4) + .8 * lonceng(jm, 14.6, .8) : 0)); t('motor_pentol', 1.2 * siang); t('motor_polisi', (kota ? .9 : .35) * (jm > 5 ? 1 : .5)); if (j.k >= 2) { t('sepeda_a', 5 * ps); t('sepeda_b', 5 * ps); t('sepeda_c', (kota ? .6 : 2) * siang); }
+  if (j.k <= 4) { t('angkot', 1.6 * siang); t('mobil_polisi', kota ? .8 : .35); t('mobil_satpol', .35 * siang); t('mobil_dishub', .35 * siang); t('truk_sampah', kota ? 2.4 * (lonceng(jm, 6.6, 1.2) + .5 * lonceng(jm, 16.5, 1)) : 0); t('ambulans', .18); t('mobil_bpbd', .18); t('mobil_pusling', hr > 0 && hr < 6 ? .22 * siang : 0); } if (j.k <= 3) { t('bus_sekolah', 1.8 * ps); t('bus_karyawan', 3.6 * sf + .15); }
   let w = 0; for (const b of B) w += b[1]; let r = Math.random() * w; for (const b of B) if ((r -= b[1]) < 0) return b[0]; return 'motor_a';
 }
-export const PJ = n => n.startsWith('motor') ? 1.1 : n === 'bus' ? 4.6 : n.startsWith('truk') ? 3.8 : n === 'tossa' ? 2 : 2.3;
-export const BERAT = n => n.startsWith('truk') || n === 'bus';
+export const PJ = n => n.startsWith('motor') || n.startsWith('sepeda') ? 1.1 : n.startsWith('bus') ? 4.6 : n.startsWith('truk') ? 3.8 : n === 'tossa' ? 2 : 2.3;
+export const BERAT = n => n.startsWith('truk') || n.startsWith('bus');
 
 /** barisan dan kelompok khas suatu tempat: [dx, dy, hadap, tokoh, percakapan] atau null */
 export function formasi(t, q, jm, hari) { const kerja = hari > 0 && hari < 6, U = PI / 2, B = -PI / 2;
   if (t.j === 'kantor' && hari === 1 && jm > 7.4 && jm < 8.2) return q < 12 ? [(q % 6 - 2.5) * 1.25, -4 - (q / 6 | 0) * 1.3, U, 'pns'] : null;
   if (['kantor', 'sehat', 'dinas', 'bank', 'pos'].includes(t.j) && jm > 7.8 && jm < 15.5 && (kerja || t.j === 'sehat') && q < 5) return [t.sb * .28 + .15 * (q % 2), .8 - q * 1.05, U];
   if (t.j === 'wisata' && jm > 7 && jm < 18) { if (q < 4) return [-5.4 + q * .95, -1.2 - (q % 2) * .12, B, ['mahasiswi', 'utuh', 'acil', 'pemuda2'][q]]; if (q === 4) return [-4, -4.6, U, 'pns', 'foto']; if (q === 5) return [9.5, -4.5, B, 'pakrt', 'parkir']; }
-  if (t.j === 'sekolah' && ((jm > 9.4 && jm < 10.1) || (jm > 12.4 && jm < 13.3)) && q < 6) return [6 + (q % 3 - 1) * .95, -9.4 - (q / 3 | 0) * .9, U, q % 2 ? 'anak' : 'anak2'];
+  if (t.j === 'sekolah' && !t.pel && ((jm > 9.4 && jm < 10.1) || (jm > 12.4 && jm < 13.3)) && q < 6) return [6 + (q % 3 - 1) * .95, -9.4 - (q / 3 | 0) * .9, U, q % 2 ? 'anak' : 'anak2'];
   return null; }
 export const UCAP = { foto: ['Satu, dua, tiga... kejuuu!', 'Mundur sedikit! Nah, pas.', 'Sekali lagi, ada yang merem.'], parkir: ['Kiri, kiri... hop!', 'Priiit! Maju sedikit, Pak.', 'Dua ribu saja, Bu.'], loket: ['Nomor antreannya sudah diambil kah?', 'Fotokopi KK dibawa kah?', 'Sebentar lagi giliran kita.'], rs: ['Rantangnya untuk Julak di ruang Melati.', 'Sudah boleh pulang besok, kata perawat.', 'Gantian jaga, lah. Istirahat dulu.', 'Perawatnya baru ganti sif.'] };
+export const ucapan = k => UCAP[k] || UCAP_K[k];
 
 /** jualan pinggir jalan */
 export async function jajan(g, n, U, bunyi, simpan) {

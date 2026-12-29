@@ -2,7 +2,7 @@
 // Pakai: node bangun.cjs <folder keluaran> [id,en,bjn] [min]
 const fs = require('fs'), path = require('path'), TG = process.env.TIGA || '/home/claude/tiga/node_modules', NT = process.env.NPM_TOOLS || '/opt/npm-tools/node_modules';
 const esbuild = require(TG + '/esbuild'), acorn = require(NT + '/acorn'), D = path.join(__dirname, '..', 'js'), KM = JSON.parse(fs.readFileSync(path.join(__dirname, 'kamus.json'), 'utf8')), TB = JSON.parse(fs.readFileSync(path.join(__dirname, 'tambahan.json'), 'utf8'));
-const TANPA = new Set(['gambar.js', 'dunia.js', 'jalan.js', 'uji.js', 'soalcatur.js', 'bahasa.js']);
+const TANPA = new Set(['gambar.js', 'dunia.js', 'jalan.js', 'uji.js', 'soalcatur.js', 'bahasa.js', 'jembatan.js']);
 const teks = s => { const b = s.replace(/\{\d*\}/g, '').trim(); if (/<[a-z\/]/.test(s)) return true; if (!/[a-zA-Z]{2}/.test(b)) return false; if (/^[a-z0-9_\-#.:\/\[\]=>,()%*+'" ]+$/.test(b) && !/ [a-z]{2,} [a-z]{2,}/.test(b)) return / /.test(b) && /^[a-z]+( [a-z]+)+$/.test(b); return / /.test(b) || /^[A-Z]/.test(b); };
 const sisa = new Map();
 function terj(s, n, f) {

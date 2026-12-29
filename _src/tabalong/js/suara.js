@@ -1,8 +1,11 @@
-// Semua bunyi dibuat di tempat (Web Audio): tidak ada berkas suara.
+// Bunyi dan musik dibuat di tempat (Web Audio); hanya azan yang memakai rekaman (azan.js).
 let ac = null, utama, efek, musik, alam, der = null, mesin = null; const B = new Map(); export const vol = { efek: .8, musik: .5, alam: .6 };
 export function mulai() { if (ac) { if (ac.state === 'suspended') ac.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); utama = ac.createDynamicsCompressor(); utama.connect(ac.destination); [efek, musik, alam] = ['efek', 'musik', 'alam'].map(n => { const g = ac.createGain(); g.gain.value = vol[n]; g.connect(utama); return g; });
   der = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate); const d = der.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b0 = .99765 * b0 + w * .099046; b1 = .963 * b1 + w * .2965164; b2 = .57 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * .1848) * .22; } }
-export function aturVol(n, v) { vol[n] = v; if (ac) ({ efek, musik, alam })[n].gain.setTargetAtTime(v, ac.currentTime, .05); }
+export let duk = 1; /** musik dan radio mengecil selama azan */
+export function redam(v) { if (v === duk) return; duk = v; if (ac) musik.gain.setTargetAtTime(vol.musik * v, ac.currentTime, .7); }
+export const konteks = (semua) => ac && (semua || ac.state === 'running') ? ac : null, bus = () => alam;
+export function aturVol(n, v) { vol[n] = v; if (ac) ({ efek, musik, alam })[n].gain.setTargetAtTime(n === 'musik' ? v * duk : v, ac.currentTime, .05); }
 export const tidur = () => ac?.suspend(), bangun = () => ac?.resume();
 const nada = (f, t, d, tipe = 'sine', g = .2, ke = efek, f2) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = tipe; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + .008); a.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(a).connect(ke); o.start(t); o.stop(t + d + .03); };
 const desis = (t, d, f, q, g, tipe = 'bandpass', ke = efek) => { const s = ac.createBufferSource(), l = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = der; l.type = tipe; l.frequency.value = f; l.Q.value = q; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + d * .12); a.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(l).connect(a).connect(ke); s.start(t, Math.random() * 2, d + .05); };
