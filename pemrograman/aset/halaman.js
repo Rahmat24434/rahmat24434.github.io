@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/pemrograman/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Kodingku: editor, meja kerja (jalankan dan periksa), kemajuan belajar, perbandingan bahasa, dan papan ketik di halaman depan. */
 (function (w, d) {
   'use strict';
@@ -113,3 +114,4 @@
   // ---------- banding bahasa di halaman pelajaran ----------
   var bd = q('.bnd'); if (bd) { var kanan = q('[data-kanan]', bd), nk = q('[data-namakanan]', bd); function pasang(id) { KD.ambil(bd.dataset.data + id + '.json').then(function (D) { var c = D.c[bd.dataset.k]; if (!c) return; q('code', kanan).innerHTML = W.warna(c[0], id); nk.replaceChildren(h('b', { text: D.n }), h('a', { href: '/pemrograman/' + id + '/' + bd.dataset.slug + '/', text: 'Buka pelajarannya' })); T.bd = id; KD.simpan(); }, function () { U.roti('Contohnya belum bisa diunduh. Periksa sambungan internetmu.'); }); qa('.pilih button', bd).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.id === id); }); } bd.addEventListener('click', function (e) { var x = e.target.closest('.pilih button'); if (x) pasang(x.dataset.id); }); if (T.bd && T.bd !== DT.b && q('.pilih [data-id="' + T.bd + '"]', bd)) { var ob = 'IntersectionObserver' in w ? new IntersectionObserver(function (e) { if (e[0].isIntersecting) { ob.disconnect(); pasang(T.bd); } }) : null; if (ob) ob.observe(bd); } }
 })(window, document);
+})(0);

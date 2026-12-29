@@ -63,6 +63,11 @@ def kartu(daftar):
     return '<ul class="tj">' + ''.join(f'<li><a href="{u}">{ik(i)}<b>{n}</b><span>{k}</span></a></li>' for u, i, n, k in daftar) + '</ul>'
 
 
+def jaga(isi, alamat):
+    """cabang.js bisa gagal terunduh saat sinyal putus: muat ulang sampai tiga kali, baru jalankan skrip halaman."""
+    return (f"(function jalan(n) {{ if (!window.Cabang) {{ if (n > 2) return; var s = document.createElement('script'); s.src = '{alamat}&u=' + (n + 1); s.onload = function () {{ jalan(n + 1); }}; s.onerror = function () {{ setTimeout(function () {{ jalan(n + 1); }}, 1500 * (n + 1)); }}; document.head.appendChild(s); return; }}\n").encode() + isi.rstrip() + b"\n})(0);\n"
+
+
 class Cabang:
     def __init__(s, kunci, nama, menu, warna_terang, warna_gelap, tentang, huruf=(), tanggal='2026-12-27', desk=''):
         s.kunci, s.nama, s.menu, s.warna, s.tentang, s.huruf, s.tanggal, s.desk = kunci, nama, menu, (warna_terang, warna_gelap), tentang, huruf, tanggal, desk
@@ -77,12 +82,16 @@ class Cabang:
         for f in sorted(os.listdir(a)):
             if f != kunci + '.css':
                 s.berkas[f] = open(os.path.join(a, f), 'rb').read()
+                if f.endswith('.js') and re.search(rb'\bw(indow)?\.Cabang\b', s.berkas[f]):
+                    s.berkas[f] = jaga(s.berkas[f], f"/{kunci}/aset/cabang.js?v={sidik(s.berkas['cabang.js'])}")
         s.v = {f: sidik(b) for f, b in s.berkas.items()}
         s.ikon = open(os.path.join(s.src, 'favicon.svg'), 'rb').read()
         s.vi = sidik(s.ikon)
 
     def tambah(s, f, isi):
         s.berkas[f] = isi if isinstance(isi, bytes) else isi.encode()
+        if f.endswith('.js') and re.search(rb'\bw(indow)?\.Cabang\b', s.berkas[f]) and f != 'cabang.js' and not s.berkas[f].startswith(b'(function jalan(n)'):
+            s.berkas[f] = jaga(s.berkas[f], f"/{s.kunci}/aset/cabang.js?v={s.v['cabang.js']}")
         s.v[f] = sidik(s.berkas[f])
 
     def aset(s, f):

@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/pemrograman/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Kodingku: halaman depan. Tombol papan ketik mengganti program di layar. */
 (function (w, d) {
   'use strict';
@@ -17,3 +18,4 @@
   qa('input[name=tp]', L).forEach(function (r) { r.addEventListener('change', function () { tp = r.value; tampil(); }); });
   q('[data-papan]').addEventListener('pointerenter', muat, { once: true }); (w.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { muat().catch(function () { /* nanti dicoba lagi */ }); });
 })(window, document);
+})(0);

@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/pemrograman/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Kodingku: memberi tiga saran bahasa dari empat jawaban. */
 (function (w, d) {
   'use strict';
@@ -9,3 +10,4 @@
   }
   var l = U.muat(KY, null); if (l) Object.keys(l).forEach(function (k) { var x = F.elements[k]; if (x) x.value = l[k]; }); F.addEventListener('change', hitung); F.addEventListener('submit', function (e) { e.preventDefault(); }); hitung();
 })(window, document);
+})(0);

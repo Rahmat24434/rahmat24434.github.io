@@ -33,7 +33,8 @@
   w.__rKirim = kirim;
 
   /* ---------- error teknis ---------- */
-  var DIAM = /ResizeObserver loop|Script error\.?$|Failed to fetch|NetworkError|Load failed|network error|AbortError|NotAllowedError|The play\(\) request|Non-Error promise|Loading chunk|importScripts|disk I\/O|QuotaExceeded|extension|metaMask/i;
+  // termasuk skrip titipan dari browser di dalam aplikasi (WebViewJavascriptBridge dan sejenisnya), bukan milik situs ini
+  var DIAM = /ResizeObserver loop|Script error\.?$|Failed to fetch|NetworkError|Load failed|network error|AbortError|NotAllowedError|The play\(\) request|Non-Error promise|Loading chunk|importScripts|disk I\/O|QuotaExceeded|extension|metaMask|WebViewJavascriptBridge|WeixinJSBridge|webkit\.messageHandlers|_AutofillCallbackHandler|__gCrWeb|zaloJSV2|ucbrowser/i;
   var sudah = {}, jumlah = 0;
   function rapikan(t) {
     return String(t || '').replace(/https?:\/\/[^\s)]+/g, function (u) { return u.split(/[?#]/)[0].replace(location.origin, ''); })

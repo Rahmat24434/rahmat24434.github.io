@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/hapus-akun/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Hapus Akun (urusanku.id/hapus-akun/): pencarian direktori, daftar akun yang mau dihapus, dan surat permintaan penghapusan. */
 (() => {
   'use strict';
@@ -62,3 +63,4 @@
     qa('#fs input').forEach(x => x.addEventListener('input', segar)); q('#s-salin').onclick = () => U.salin(q('#s-hasil').textContent, 'Suratnya tersalin'); segar();
   }
 })();
+})(0);

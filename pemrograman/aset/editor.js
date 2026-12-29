@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/pemrograman/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Kodingku: editor online untuk semua bahasa, dengan tautan berbagi. */
 (function (w, d) {
   'use strict';
@@ -19,3 +20,4 @@
   function dariHash() { var m = /(?:^#|&)b=([a-z]+)/.exec(location.hash), k = /&k=([zp][\w-]+)/.exec(location.hash); if (m && D.f[m[1]]) { if (k) { urai(k[1]).then(function (s) { buka(m[1], s.slice(0, 100000), ''); M.status('Kode dari tautan. Baca dulu isinya sebelum dijalankan.'); }, function () { buka(m[1]); U.roti('Tautannya rusak atau terpotong.'); }); } else buka(m[1]); return true; } return false; }
   w.addEventListener('hashchange', dariHash); if (!dariHash()) buka(T.eb && D.f[T.eb] ? T.eb : 'python');
 })(window, document);
+})(0);

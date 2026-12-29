@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/pemrograman/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Kodingku: membandingkan dua bahasa berdampingan. */
 (function (w, d) {
   'use strict';
@@ -11,3 +12,4 @@
   }
   var m = /^#([a-z]+)-([a-z]+)$/.exec(location.hash), awal = false; if (m && D.f[m[1]] && D.f[m[2]]) { A.value = m[1]; Z.value = m[2]; awal = true; } A.addEventListener('change', function () { isi(1); }); Z.addEventListener('change', function () { isi(1); }); isi(awal || A.value !== 'python' || Z.value !== 'javascript');
 })(window, document);
+})(0);

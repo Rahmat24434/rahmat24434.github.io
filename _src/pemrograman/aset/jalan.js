@@ -88,15 +88,24 @@
   function lewatKotlin(kode, o, sinyal) { var isi = JSON.stringify((o.masukan || []).join('\n') + '\n').replace(/\$/g, '\\$'); var src = kode.replace(/fun\s+main\s*\(([^)]*)\)\s*\{/, function (m) { return m + ' System.setIn(java.io.ByteArrayInputStream(' + isi + '.toByteArray()));'; }); return fetch('https://api.kotlinlang.org/api/2.5.0/compiler/run', { method: 'POST', signal: sinyal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ args: '', files: [{ name: 'File.kt', text: src, publicId: '' }], confType: 'java' }) }).then(function (r) { if (!r.ok) throw new Error('layanan'); return r.json(); }).then(function (r) { var g = []; Object.keys(r.errors || {}).forEach(function (f) { r.errors[f].forEach(function (x) { if (x.severity === 'ERROR') g.push([x.interval.start.line + 1, x.message]); }); }); var h = { ok: true, layanan: 'Kotlin Playground', galat: null, keluar: String(r.text || '').replace(/<errStream>[\s\S]*?<\/errStream>/g, '').replace(/<\/?outStream>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&') }; if (g.length) { h.ok = false; h.keluar = ''; h.galat = { p: g.slice(0, 5).map(function (x) { return 'Baris ' + x[0] + ': ' + x[1]; }).join('\n'), b: g[0][0], kompilasi: 1 }; } else if (r.exception) { h.ok = false; h.galat = { p: (r.exception.fullName || '') + ': ' + (r.exception.message || ''), b: 0 }; } return h; }); }
   J.urut = {};                                // layanan yang gagal dipindah ke belakang selama halaman terbuka
   function luar(id, kode, o) {
-    var b = B[id], u = J.urut[id] || Object.keys(b); if (id === 'kotlin' && u.indexOf('kt') < 0) u = u.concat('kt'); var i = 0, ac, t0 = performance.now(), batal = false; var jam = null, hidup = true;
-    sekarang = { batal: function () { batal = true; if (ac) ac.abort(); } };
+    var b = B[id], u = J.urut[id] || Object.keys(b); if (id === 'kotlin' && u.indexOf('kt') < 0) u = u.concat('kt');
+    var t0 = performance.now(), hidup = true, jam = null, tundaan = [], ac = [], mulai = 0, gagal = 0, ramai = false;
     if (o.kabar) { o.kabar('Mengirim ke kompilator'); jam = setInterval(function () { var s = Math.round((performance.now() - t0) / 1000); if (hidup) o.kabar(s < 4 ? 'Mengirim ke kompilator' : s < 45 ? 'Kompilatornya sedang disiapkan, ' + s + ' detik. Yang pertama memang lama' : 'Masih menunggu, ' + s + ' detik'); }, 1000); }
-    function selesai(h) { hidup = false; clearInterval(jam); sekarang = null; h.lamaTotal = performance.now() - t0; return h; }
-    function coba() {
-      var l = u[i], f = l === 'ce' ? lewatCE : l === 'wb' ? lewatWB : function (d, k, o2, s) { return lewatKotlin(k, o2, s); }; ac = new AbortController(); var tm = setTimeout(function () { ac.abort(); }, i < u.length - 1 ? 25000 : 60000); // masih ada cadangan: jangan menunggu terlalu lama
-      return f(id, kode, o, ac.signal).then(function (h) { clearTimeout(tm); return selesai(h); }, function (e) { clearTimeout(tm); if (batal) return selesai({ ok: false, keluar: '', galat: { p: 'Dihentikan.', b: 0, henti: 1 } }); void e; i++; if (i < u.length) { J.urut[id] = u.slice(i).concat(u.slice(0, i)); if (o.kabar) o.kabar('Layanan pertama tidak menjawab. Mencoba yang lain'); return coba(); } return selesai({ ok: false, keluar: '', galat: { p: navigator.onLine === false ? 'Perangkatmu sedang tidak tersambung ke internet. Bahasa ini butuh internet untuk dijalankan.' : (/429/.test(String(e && e.message)) ? 'Terlalu banyak program dikirim dalam waktu singkat. Tunggu sekitar satu menit, lalu jalankan lagi.' : 'Kompilatornya sedang tidak bisa dihubungi. Tunggu sebentar, lalu coba lagi.'), b: 0, layanan: 1 } }); });
-    }
-    return coba();
+    return new Promise(function (ya) {
+      function akhir(h) { if (!hidup) return; hidup = false; clearInterval(jam); tundaan.forEach(clearTimeout); sekarang = null; ac.forEach(function (a) { a.abort(); }); h.lamaTotal = performance.now() - t0; ya(h); }
+      sekarang = { batal: function () { akhir({ ok: false, keluar: '', galat: { p: 'Dihentikan.', b: 0, henti: 1 } }); } };
+      // layanan kedua ikut dipanggil bila yang pertama gagal atau belum menjawab dalam 12 detik; yang lebih dulu menjawab dipakai
+      function coba(i) {
+        if (!hidup || i >= u.length || i < mulai) return; mulai = i + 1;
+        var a = new AbortController(), l = u[i], f = l === 'ce' ? lewatCE : l === 'wb' ? lewatWB : function (d, k, o2, s) { return lewatKotlin(k, o2, s); }; ac.push(a);
+        tundaan.push(setTimeout(function () { a.abort(); }, 60000), setTimeout(function () { coba(i + 1); }, 12000));
+        f(id, kode, o, a.signal).then(function (h) { if (hidup && i > 0) J.urut[id] = u.slice(i).concat(u.slice(0, i)); akhir(h); }, function (e) {
+          if (!hidup) return; gagal++; ramai = ramai || /429/.test(String(e && e.message)); if (mulai < u.length) { if (o.kabar) o.kabar('Layanan pertama tidak menjawab. Mencoba yang lain'); coba(mulai); return; } if (gagal < mulai) return;
+          akhir({ ok: false, keluar: '', galat: { p: navigator.onLine === false ? 'Perangkatmu sedang tidak tersambung ke internet. Bahasa ini butuh internet untuk dijalankan.' : ramai ? 'Terlalu banyak program dikirim dalam waktu singkat. Tunggu sekitar satu menit, lalu jalankan lagi.' : 'Kompilatornya sedang tidak bisa dihubungi. Tunggu sebentar, lalu coba lagi.', b: 0, layanan: 1 } });
+        });
+      }
+      coba(0);
+    });
   }
   var AKHIR = 0;
   J.jalan = function (id, kode, o) {
