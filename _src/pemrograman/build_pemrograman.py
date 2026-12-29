@@ -500,6 +500,7 @@ def berkas_data():
     C.tulis('data/depan.json', json.dumps(dep, ensure_ascii=False, separators=(',', ':')))
 
 
+assert "    if not _st['cek']: print(v)\n" in open('/home/claude/alatku-repo/assets/py-worker.js', encoding='utf-8').read(), 'py-worker.js berubah: periksa penggantinya di jalan.js'
 json.dump({b: [N[b], B[b]['hd']['ringkas'].rstrip('.') + '.', (B[b]['hd']['singkat'] + ' ' + {'cpp': 'cplusplus c plus plus dev cpp codeblocks', 'csharp': 'c sharp unity dotnet', 'fsharp': 'f sharp', 'go': 'golang', 'vb': 'visual basic net vb6 vba', 'javascript': 'js node', 'typescript': 'ts', 'python': 'py jupyter', 'pascal': 'delphi turbo free pascal lazarus', 'dart': 'flutter', 'kotlin': 'android', 'swift': 'ios iphone', 'php': 'laravel codeigniter xampp', 'html': 'website', 'css': 'style tampilan website', 'sql': 'mysql sqlite postgresql database basis data', 'r': 'statistik rstudio', 'bash': 'shell linux terminal', 'lua': 'roblox luau', 'glsl': 'shader webgl', 'java': 'netbeans eclipse', 'assembly': 'asm nasm rakitan', 'basic': 'qbasic gwbasic'}.get(b, '')).lower().strip()] for b in D.URUT}, open(os.path.join(SINI, 'daftar.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 berkas_data()
 halaman_depan()
