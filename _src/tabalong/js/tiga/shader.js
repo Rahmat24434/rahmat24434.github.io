@@ -39,31 +39,55 @@ vec3 q0(vec3 q,inout vec3 n,int w){return q;}
 #endif
 vec3 pt(vec3 v){return vec3(v.x*i1.x-v.y*i1.y,v.x*i1.y+v.y*i1.x,v.z);}
 `;
-export const BD_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=1) in vec4 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aM;layout(location=4) in vec2 aU;
-out vec3 vP,vN,vO;out vec4 vC;flat out vec4 vM,vI,vT,vR;out vec2 vU;
-` + RAKIT + `void main(){vec3 n=aN.xyz,q=q0(uA+aP.xyz*uD,n,int(aM.w)>>4);vO=q*i0.w;vP=pt(q)*i0.w+i0.xyz;vN=pt(n);vC=aC;vM=aM;vU=aU;vI=i1;vT=i2;vR=i3;gl_Position=uVP*vec4(vP,1.);}`;
-export const BD_F = F + CAHAYA + BAHAN + `in vec3 vP,vN,vO;in vec4 vC;flat in vec4 vM,vI,vT,vR;in vec2 vU;uniform sampler2DArray uLb;uniform vec4 uKh;uniform float uDt;
-void main(){vec3 gx=dFdx(vO),gy=dFdy(vO);vec2 ux=dFdx(vU),uy=dFdy(vU);int L=int(vM.x+.5),f=int(vM.w+.5)&15;float ks=vM.y/255.,lg=vM.z<=100.5?vM.z/100.:0.,em=vM.z>=127.5?(vM.z-128.)/25.4:0.,ao=vC.a;vec3 c=vC.rgb,n=normalize(vN),na;if(uDt>.5){n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,vP)>0.)n=-n;na=n;}else{na=n;if(!gl_FrontFacing)n=-n;}
-vec3 al;if(L>15){vec4 t=textureGrad(uLb,vec3(vU,float(L-16)),ux,uy);if(t.a<.4)discard;al=lin(t.rgb);ks=.55;}
-else{if((f&1)!=0)c*=vT.rgb;if((f&2)!=0)c=vR.rgb*(c.r*.32+.76);if((f&8)!=0&&vT.w>.5)c=mix(c,vT.rgb*max(c.r,max(c.g,c.b))*1.15,step(.12,abs(c.r-c.g)+abs(c.g-c.b)));al=lin(c);
-#ifndef POLOS
+/** bangunan dan benda diam: warna cat dan atap dihitung per titik, tanpa bagian tembus pandang, supaya kartu gambar dapat melewati bagian yang tertutup. JAUH: arah permukaan dihitung di layar (titiknya digabung) dan tanpa pola halus */
+const WARNA = `vec3 warna(vec4 a,int f){vec3 c=a.rgb;if((f&1)!=0)c*=i2.rgb;if((f&2)!=0)c=i3.rgb*(c.r*.32+.76);if((f&8)!=0&&i2.w>.5)c=mix(c,i2.rgb*max(c.r,max(c.g,c.b))*1.15,step(.12,abs(c.r-c.g)+abs(c.g-c.b)));return c*(c*(c*.305306011+.682171111)+.012522878);}\n`;
+export const BD_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=1) in vec4 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aM;
+out vec3 vP,vO;out vec4 vC;flat out vec4 vM,vI;
+#ifndef JAUH
+out vec3 vN;
+#endif
+` + RAKIT + WARNA + `void main(){vec3 q=uA+aP.xyz*uD;vO=q*i0.w;vP=pt(q)*i0.w+i0.xyz;
+#ifndef JAUH
+vN=pt(aN.xyz);
+#endif
+int f=int(aM.w)&15;vC=vec4(warna(aC,f),aC.a);vM=vec4(aM.x+float(f)*16.,aM.y/255.,aM.z<=100.5?aM.z/100.:0.,aM.z>=127.5?(aM.z-128.)/25.4:0.);vI=i1;gl_Position=uVP*vec4(vP,1.);}`;
+export const BD_F = F + CAHAYA + BAHAN + `in vec3 vP,vO;in vec4 vC;flat in vec4 vM,vI;
+#ifndef JAUH
+in vec3 vN;
+#endif
+void main(){int m=int(vM.x+.5),L=m&15,f=m>>4;float ks=vM.y,lg=vM.z,em=vM.w,ao=vC.a;vec3 al=vC.rgb,ce=al,n,na;
+#ifdef JAUH
+n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,vP)>0.)n=-n;na=n;
+#else
+vec3 gx=dFdx(vO),gy=dFdy(vO);n=normalize(vN);na=n;if(!gl_FrontFacing)n=-n;
 if(L>0){vec3 g=normalize(cross(gx,gy));float C=vI.x,Q=vI.y;mat3 M=mat3(vec3(C,Q,0.),vec3(-Q,C,0.),vec3(0.,0.,1.));vec3 gw=M*g;if(dot(gw,n)<0.)g=-g;al*=pola(L,vO,g,n,M,uMt.z,gx,gy);}
 #endif
+float h=vO.z;if((f&4)!=0){ks=.06;float t=vI.z*uAa.w;if(t>.01){vec2 k=floor(vec2(dot(vO.xy,vec2(1.31,.93)),vO.z)*1.05);float a=fract(sin(dot(k+vI.w,vec2(12.99,78.23)))*4375.5);al=mix(al,vec3(.35,.24,.12),.8);em+=t*(.28+.95*a);ce=vec3(1.,.4766,.1072);}else{vec2 k=floor(vec2(dot(vO.xy,vec2(.83,.61))*.62,vO.z*.33));float r=fract(sin(dot(k+vI.w,vec2(12.99,78.23)))*4375.5),w=dot(vO.xy,vec2(1.,1.));al*=.34;if(r>.45){float g=.72+.28*sin(w*31.);al=mix(al,mix(vec3(.62,.56,.44),vec3(.50,.58,.60),step(.78,r))*g,smoothstep(.30,.36,abs(fract(w*.55+r)-.5))*.85);}}}
+else{if(em>0.)em*=.10+uAa.w*vI.z*1.1;if(uHj.y>.0&&n.z>.6)ks=mix(ks,.25,uSc.w);}
+if(uSc.w>.02&&n.z>.25){al*=1.-uSc.w*.28;ks=mix(ks,ks*.5,uSc.w*n.z);}
+vec3 k=terangi(al,n,na,vP,max(ks,.05),lg,ao,h);if((f&8)!=0){float fr=pow(1.-max(dot(n,normalize(-vP)),0.),5.);k+=langit(reflect(normalize(vP),n))*(.045+.75*fr)*mix(ao,1.,.4);}k+=ce*em;o=enk(kabut(k,vP));}`;
+/** tulisan dan gambar pada papan nama */
+export const LB_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=1) in vec4 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aM;layout(location=4) in vec2 aU;
+out vec3 vP,vN;out vec4 vC;out vec3 vU;flat out vec4 vM;
+` + RAKIT + WARNA + `void main(){vec3 q=uA+aP.xyz*uD;vP=pt(q)*i0.w+i0.xyz;vN=pt(aN.xyz);vC=vec4(warna(aC,0),aC.a);vU=vec3(aU,q.z*i0.w);vM=vec4(aM.x-16.,0.,aM.z<=100.5?aM.z/100.:0.,aM.z>=127.5?(aM.z-128.)/25.4*(.10+uAa.w*i1.z*1.1):0.);gl_Position=uVP*vec4(vP,1.);}`;
+export const LB_F = F + CAHAYA + `in vec3 vP,vN;in vec4 vC;in vec3 vU;flat in vec4 vM;uniform sampler2DArray uLb;
+void main(){vec4 t=texture(uLb,vec3(vU.xy,vM.x));if(t.a<.4)discard;vec3 al=lin(t.rgb),n=normalize(vN),na=n;if(!gl_FrontFacing)n=-n;if(uSc.w>.02&&n.z>.25)al*=1.-uSc.w*.28;vec3 k=terangi(al,n,na,vP,.55,vM.z,vC.a,vU.z);k+=vC.rgb*vM.w;o=enk(kabut(k,vP));}`;
+/** kendaraan: roda, setang, dan badan bergerak; termasuk tulisan */
+export const KD_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=1) in vec4 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aM;layout(location=4) in vec2 aU;
+out vec3 vP,vN,vO;out vec4 vC;flat out vec4 vM,vI,vT;out vec2 vU;
+` + RAKIT + `void main(){vec3 n=aN.xyz,q=q0(uA+aP.xyz*uD,n,int(aM.w)>>4);vO=q*i0.w;vP=pt(q)*i0.w+i0.xyz;vN=pt(n);vC=aC;vM=aM;vU=aU;vI=i1;vT=i2;gl_Position=uVP*vec4(vP,1.);}`;
+export const KD_F = F + CAHAYA + BAHAN + `in vec3 vP,vN,vO;in vec4 vC;flat in vec4 vM,vI,vT;in vec2 vU;uniform sampler2DArray uLb;uniform float uDt;
+void main(){vec3 gx=dFdx(vO),gy=dFdy(vO);vec2 ux=dFdx(vU),uy=dFdy(vU);int L=int(vM.x+.5),f=int(vM.w+.5)&15;float ks=vM.y/255.,lg=vM.z<=100.5?vM.z/100.:0.,em=vM.z>=127.5?(vM.z-128.)/25.4:0.,ao=vC.a;vec3 c=vC.rgb,n=normalize(vN),na;if(uDt>.5){n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,vP)>0.)n=-n;na=n;}else{na=n;if(!gl_FrontFacing)n=-n;}
+vec3 al;if(L>15){vec4 t=textureGrad(uLb,vec3(vU,float(L-16)),ux,uy);if(t.a<.4)discard;al=lin(t.rgb);ks=.55;}
+else{if((f&1)!=0)c*=vT.rgb;if((f&8)!=0&&vT.w>.5)c=mix(c,vT.rgb*max(c.r,max(c.g,c.b))*1.15,step(.12,abs(c.r-c.g)+abs(c.g-c.b)));al=lin(c);
+if(L>0){vec3 g=normalize(cross(gx,gy));float C=vI.x,Q=vI.y;mat3 M=mat3(vec3(C,Q,0.),vec3(-Q,C,0.),vec3(0.,0.,1.));vec3 gw=M*g;if(dot(gw,n)<0.)g=-g;al*=pola(L,vO,g,n,M,uMt.z,gx,gy);}
 }
 float h=vO.z;if((f&4)!=0){vec3 r=reflect(normalize(vP),n);ks=.06;float t=vI.z*uAa.w;
-#ifndef KEND
-if(t>.01){vec2 k=floor(vec2(dot(vO.xy,vec2(1.31,.93)),vO.z)*1.05);float a=fract(sin(dot(k+vI.w,vec2(12.99,78.23)))*4375.5);al=mix(al,vec3(.35,.24,.12),.8);em+=t*(.28+.95*a);c=vec3(1.,.72,.36);}else{float a=atan(vO.y,vO.x);vec2 k=floor(vec2(dot(vO.xy,vec2(.83,.61))*.62,vO.z*.33));float r=fract(sin(dot(k+vI.w,vec2(12.99,78.23)))*4375.5),w=dot(vO.xy,vec2(1.,1.));al*=.34;if(r>.45){float g=.72+.28*sin(w*31.);al=mix(al,mix(vec3(.62,.56,.44),vec3(.50,.58,.60),step(.78,r))*g,smoothstep(.30,.36,abs(fract(w*.55+r)-.5))*.85);}}
-#else
 al*=.5;
-#endif
 }
-#ifndef KEND
-else{if(em>0.)em*=.10+uAa.w*vI.z*1.1;if(uHj.y>.0&&n.z>.6)ks=mix(ks,.25,uSc.w);}
-#else
 if(em>0.)em*=.25+uAa.w*5.;
-#endif
 if(uSc.w>.02&&n.z>.25){al*=1.-uSc.w*.28;ks=mix(ks,ks*.5,uSc.w*n.z);}
-vec3 k=terangi(al,n,na,vP,max(ks,.05),lg,ao,h);if((f&8)!=0){float fr=pow(1.-max(dot(n,normalize(-vP)),0.),5.);k+=langit(reflect(normalize(vP),n))*(.045+.75*fr)*mix(ao,1.,.4);}k+=lin(c)*em;o=enk(kabut(k+uKh.rgb*uKh.w,vP));}`;
+vec3 k=terangi(al,n,na,vP,max(ks,.05),lg,ao,h);if((f&8)!=0){float fr=pow(1.-max(dot(n,normalize(-vP)),0.),5.);k+=langit(reflect(normalize(vP),n))*(.045+.75*fr)*mix(ao,1.,.4);}k+=lin(c)*em;o=enk(kabut(k,vP));}`;
 export const BY_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=3) in vec4 aM;uniform mat4 uK;
 ` + RAKIT + `void main(){vec3 n=vec3(0.,0.,1.),q=q0(uA+aP.xyz*uD,n,int(aM.w)>>4);gl_Position=uK*vec4(pt(q)*i0.w+i0.xyz,1.);gl_Position.z=max(gl_Position.z,-gl_Position.w);}`;
 export const BY_F = '#version 300 es\nprecision mediump float;void main(){}';
