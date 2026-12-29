@@ -14,8 +14,10 @@ asal = DATA if os.path.exists(DATA + '/tempat.json') else os.path.join(HUB, 'tab
 for f in BERKAS + [os.path.relpath(p, asal) for d in FOLDER for p in sorted(glob.glob(f'{asal}/{d}/**/*', recursive=True)) if os.path.isfile(p)]:
     b = open(os.path.join(asal, f), 'rb').read(); C.tulis(f, b); H.setdefault(re.split(r'[-./]', f)[0], hashlib.sha1()).update(b)
 VR = {k: H[k].hexdigest()[:8] for k in ('gambar', 'petak', 'warung', 'potret', 'kend', 'ikon', 'jalan', 'tempat', 'pita')}
-G = '/tmp/tb-game.js'; subprocess.run(['node', '-e', f"require('{ESB}').buildSync({{entryPoints:['{SINI}/js/utama.js'],bundle:true,minify:true,outfile:'{G}',format:'iife',target:'es2020',logLevel:'warning'}})"], check=True)
-C.tambah('game.js', open(G, 'rb').read()); C.tambah('game.css', open(SINI + '/aset/game.css', encoding='utf-8').read().replace('../ikon.webp', f"../ikon.webp?v={VR['ikon']}"))
+subprocess.run(['node', SINI + '/bahasa/periksa.cjs'], check=True)  # nama yang lupa diimpor pernah membuat layar hitam
+G = '/tmp/tb-game'; os.makedirs(G, exist_ok=True); subprocess.run(['node', SINI + '/bahasa/bangun.cjs', G, 'id,en,bjn', 'min'], check=True)
+for _b in ('game.js', 'game-en.js', 'game-bjn.js'): C.tambah(_b, open(f'{G}/{_b}', 'rb').read())
+C.tambah('game.css', open(SINI + '/aset/game.css', encoding='utf-8').read().replace('../ikon.webp', f"../ikon.webp?v={VR['ikon']}"))
 for f in sorted(glob.glob(SINI + '/gbr/*.webp')): C.tulis('gbr/' + os.path.basename(f), open(f, 'rb').read())
 gb = lambda n: f"/tabalong/gbr/{n}.webp?v={sidik(open(f'{SINI}/gbr/{n}.webp', 'rb').read())}"
 T = json.load(open(asal + '/tempat.json')); P = json.load(open(SINI + '/peta.json')); FT = json.load(open(asal + '/foto/foto.json')); KEC = T['kec']; NW, NT = len(T['wisata']), len(T['titik'])
@@ -25,15 +27,18 @@ gm = lambda w: f"https://www.google.com/maps/search/?api=1&query={w[10] / Y0 - 2
 MAIN = A + 'main/'
 
 # ---------- permainan ----------
+MUAT = open(SINI + '/aset/muat.html', encoding='utf-8').read().replace('/*BHS*/{}', json.dumps({k: [C.aset(f), len(C.berkas[f])] for k, f in (('id', 'game.js'), ('en', 'game-en.js'), ('bjn', 'game-bjn.js'))}, separators=(',', ':')))
 C.tulis('main/index.html', f'''<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Main Keliling Tabalong</title><meta name="description" content="Game simulasi warung dan jelajah di peta Kabupaten Tabalong yang sebenarnya. Gratis, langsung di browser.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c1009"><link rel="icon" href="/tabalong/favicon.svg?v={C.vi}" type="image/svg+xml"><link rel="apple-touch-icon" href="/tabalong/ikon-180.png"><link rel="manifest" href="/tabalong/main/manifest.webmanifest">
 <meta property="og:title" content="Keliling Tabalong"><meta property="og:image" content="{DASAR}/tabalong/og.png">
-<link rel="stylesheet" href="{C.aset('game.css')}"><style>html,body{{margin:0;height:100%;overflow:hidden;background:#1c1009;overscroll-behavior:none}}</style></head><body>
-<div id="main"><canvas id="dunia" class="penuh" hidden></canvas><canvas id="warung" class="penuh" hidden></canvas><div id="cincin"></div><div id="hudk" class="hudq" hidden></div><div id="hudw" class="hudq" hidden></div><div id="hudatas" hidden><div class="kepala" id="kepala"></div><div class="duit" id="duit"></div></div><div id="toast"></div><div id="lapis"></div><div id="judul"></div><div id="tirai"></div><div id="muat" hidden><p>Membuka peta Tabalong</p><span class="bar kuning"><i style="width:0"></i></span></div></div>
+<style>html,body{{margin:0;height:100%;overflow:hidden;background:#1c1009;overscroll-behavior:none}}</style></head><body>
+{MUAT}
+<link rel="stylesheet" href="{C.aset('game.css')}">
+<div id="main"><canvas id="dunia" class="penuh" hidden></canvas><canvas id="warung" class="penuh" hidden></canvas><div id="cincin"></div><div id="hudk" class="hudq" hidden></div><div id="hudw" class="hudq" hidden></div><div id="hudatas" hidden><div class="kepala" id="kepala"></div><div class="duit" id="duit"></div></div><div id="toast"></div><div id="lapis"></div><div id="judul"></div><div id="tirai"></div></div>
 <noscript><p style="color:#fff;padding:2em">Permainan ini membutuhkan JavaScript.</p></noscript>
-<script>window.TB_AKAR='/tabalong/';window.WBV={json.dumps(VR, separators=(',', ':'))}</script><script src="{C.aset('game.js')}"></script>
+<script>window.TB_AKAR='/tabalong/';window.WBV={json.dumps(VR, separators=(',', ':'))}</script>
 {STAT}
 </body></html>
 ''')
@@ -94,7 +99,7 @@ C.halaman('cara-main/', 'Cara Main Keliling Tabalong: Tombol, Uang, Ikan, Catur'
 <h2>Rumah dan keluarga</h2><p>Bangun rumah kayu dulu, lalu isi perabotnya. Kenalan yang sering diajak bicara dan diberi hadiah kesukaannya akan makin dekat. Untuk melamar, kamu butuh rumah kayu dan cincin.</p>
 <h2>Memancing</h2><p>Berdiri di tepi sungai, rawa, atau danau, lalu pilih Memancing. Riak di permukaan menandakan ada ikan. Tunggu pelampung tenggelam sebelum menarik, lalu jaga ikan di dalam kotak hijau.</p><div class="gulir"><table><tr><th>Nama Banjar</th><th>Nama lain</th><th>Tempat</th><th>Waktu ramai</th><th>Umpan</th></tr>{''.join('<tr>' + ''.join(f'<td>{v}</td>' for v in r) + '</tr>' for r in IKN)}</table></div><p class="ket">Tempat, waktu, dan umpan pada tabel ini berlaku di permainan.</p>
 <h2>Catur</h2><p>Cari meja catur di taman, kedai kopi, terminal, dan pasar. Aturannya lengkap: rokade, en passant, promosi, dan seri. Ada juga tiga soal skakmat tiap hari.</p>
-<h2>Radio dan kegiatan santai</h2><p>Saat di kendaraan, tekan Radio (tombol R). Ada empat siaran buatan permainan dengan kabar cuaca, acara, dan waktu salat Tabalong, ditambah siaran radio Indonesia yang asli.</p><p>Di warung kopi kamu bisa duduk mendengar cerita orang dan main domino. Di SPBU ada cek angin ban dan lap kaca. Di tepi air kamu bisa melempar batu, menggelar tikar, dan memberi makan ikan.</p><h2>Hewan</h2><p>Kucing bisa dielus. Kalau sering, ada yang mau ikut pulang dan tinggal di warung. Pelankan kendaraan kalau ada sapi, kambing, atau itik di jalan. Sebelas hewan yang kamu temui tercatat di Buku satwa di HP.</p><h2>Kalau terasa berat</h2><p>Buka Pengaturan dan pilih Grafik Rendah, lalu muat ulang halaman. Ketajaman gambar juga turun sendiri saat perangkat kewalahan.</p><p style="margin:26px 0 50px"><a class="tb isi" href="{MAIN}">Main sekarang</a></p></div></main>''', aktif=A + 'cara-main/', jejak=J)
+<h2>Memperbesar dan memperjauh pandangan</h2><p>Putar roda tetikus, cubit layar dengan dua jari, atau pakai tombol + dan − di sisi kanan. Tombol 0 mengembalikan jaraknya. Kalau diperjauh sampai habis, peta satelit terbuka.</p><h2>Bahasa</h2><p>Pilih Indonesia, Banjar, atau English di layar pembuka, atau di Pengaturan. Permainanmu tetap tersimpan saat bahasanya diganti. Terjemahan Banjar mengikuti logat Hulu.</p><h2>Radio dan kegiatan santai</h2><p>Saat di kendaraan, tekan Radio (tombol R). Ada empat siaran buatan permainan dengan kabar cuaca, acara, dan waktu salat Tabalong, ditambah siaran radio Indonesia yang asli.</p><p>Di warung kopi kamu bisa duduk mendengar cerita orang dan main domino. Di SPBU ada cek angin ban dan lap kaca. Di tepi air kamu bisa melempar batu, menggelar tikar, dan memberi makan ikan.</p><h2>Hewan</h2><p>Kucing bisa dielus. Kalau sering, ada yang mau ikut pulang dan tinggal di warung. Pelankan kendaraan kalau ada sapi, kambing, atau itik di jalan. Sebelas hewan yang kamu temui tercatat di Buku satwa di HP.</p><h2>Kalau terasa berat</h2><p>Buka Pengaturan dan pilih Grafik Rendah, lalu muat ulang halaman. Ketajaman gambar juga turun sendiri saat perangkat kewalahan.</p><p style="margin:26px 0 50px"><a class="tb isi" href="{MAIN}">Main sekarang</a></p></div></main>''', aktif=A + 'cara-main/', jejak=J)
 
 J = [('Urusanku', '/'), ('Keliling Tabalong', A), ('Sumber data', A + 'tentang/')]
 fr = ''.join(f'<li><a href="{e(v[3])}" rel="noopener">{e(v[0])}</a>, {e(v[1])}, {v[2]}</li>' for v in FT.values())

@@ -1,5 +1,5 @@
 // Dunia Tabalong: petak 4 km (medan, foto satelit, tabir, bangunan) dan isi tiap ubin 250 m (papan gambar)
-import * as Jl from './jalan.js'; import { vs } from './ui.js';
+import { ambil } from './muat.js'; import * as Jl from './jalan.js'; import { vs } from './ui.js';
 export const CH = 4000, X0 = -32000, Y0 = -24000, NX = 19, NY = 30, UB = 250;
 export const KX = 111320 * Math.cos(-2.168 * Math.PI / 180), KY = 110574, ll = (x, y) => [y / KY - 2.168, x / KX + 115.385];
 const h32 = (a, b, c = 0) => { let h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -17,7 +17,7 @@ export class Dunia {
     const k = i * 64 + j; let p = this.pt.get(k); if (p) { p.pakai = performance.now(); return p.janji; } if (this.ada && !this.ada.has(k)) return null;
     p = { i, j, siap: false, pakai: performance.now() }; this.pt.set(k, p);
     return p.janji = (async () => { try {
-      const [b, s] = await Promise.all([fetch(vs(this.akar + `petak/k${i}_${j}.bin`)).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }), fetch(vs(this.akar + `petak/s${i}_${j}.webp`)).then(r => r.blob())]);
+      const [b, s] = await Promise.all([ambil(this.akar + `petak/k${i}_${j}.bin`, 'bin'), ambil(this.akar + `petak/s${i}_${j}.webp`, 'bin').then(b => new Blob([b], { type: 'image/webp' }))]);
       const [nt, nh, nb] = new Uint32Array(b, 0, 4); const [tb, st] = await Promise.all([createImageBitmap(new Blob([new Uint8Array(b, 16, nt)], { type: 'image/webp' })), createImageBitmap(s)]);
       const c = document.createElement('canvas'); c.width = 604; c.height = 404; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(tb, 0, 0); const px = x.getImageData(0, 0, 604, 404).data, g = new Uint8Array(604 * 404); for (let q = 0; q < g.length; q++) g[q] = px[q * 4]; c.width = 0;
       const u = new Uint8Array(b, 16 + nt, nh), z = new Float32Array(81 * 81); let q = 0; const zz = () => { let r = 0, s = 0, c; do { c = u[q++]; r |= (c & 127) << s; s += 7; } while (c > 127); return (r >>> 1) ^ -(r & 1); };
