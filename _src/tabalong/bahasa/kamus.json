@@ -15979,10 +15979,6 @@
 "This map is adapted for a game. Roads, rivers, and village locations use open data, while buildings, sizes, prices, people, and activities are simplified. Do not use it for navigation, emergencies, or official matters.",
 "Peta ini disasuaiakan gasan parmainan. Jalan, sungai, wan andakan desa mamakai data tabuka, amun wangunan, ukuran, harga, urang, wan gawiannya disadarhanakan. Jangan dipakai gasan navigasi, kaadaan darurat, atawa urusan rasmi."
 ],
-"WASD atau panah untuk bergerak, Shift lari, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V mode kemudi, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP.": [
-"WASD or arrows to move, Shift to run, E action, Q second action, F get on or off a vehicle, H horn, + and - change the view distance, right-click turns the view, Z and X turn it 45 degrees, C faces north, V driving mode, U back to the road, O drone, G autopilot, M map, B bag, P phone.",
-"WASD atawa panah gasan bagarak, Shift bukah, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H klakson, + wan - maatur jauh pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V mode kamudi, U bulik ka jalan, O drone, G jalan saurang, M peta, B tas, P HP."
-],
 "Ini area tenang. Klakson disimpan dulu.": [
 "This is a quiet area. Save the horn for later.",
 "Ini wadah hinak. Klakson disimpan dahulu."
@@ -16786,5 +16782,69 @@
 "Salat {} berjamaah selesai. Badan terasa lebih ringan.": [
 "The {} prayer is over. You feel lighter.",
 "Sambahyang {} bajamaah tuntung. Awak tarasa labih ringan."
+],
+"Pandangan": [
+"View",
+"Pandangan"
+],
+"Mutu 3D": [
+"3D quality",
+"Mutu 3D"
+],
+"Hemat baterai": [
+"Battery saver",
+"Hemat baterai"
+],
+"3D saat berkendara": [
+"3D when riding",
+"3D wayah bakandaraan"
+],
+"3D terus": [
+"Always 3D",
+"3D tarus"
+],
+"Dari atas": [
+"From above",
+"Matan atas"
+],
+"Maksimal": [
+"Maximum",
+"Maksimal"
+],
+"Hemat baterai: 30 gambar per detik dan mutu 3D diturunkan.": [
+"Battery saver: 30 frames per second and lower 3D quality.",
+"Hemat baterai: 30 gambar saban datik wan mutu 3D diturunakan."
+],
+"Pandangan dari atas.": [
+"Top view.",
+"Pandangan matan atas."
+],
+"Pandangan 3D menyala saat kamu naik kendaraan.": [
+"The 3D view turns on when you get on a vehicle.",
+"Pandangan 3D manyala wayah ikam naik kandaraan."
+],
+"Pandangan 3D sedang disiapkan.": [
+"Preparing the 3D view.",
+"Pandangan 3D lagi disiapakan."
+],
+"Pandangan 3D. Dorong tongkat ke atas untuk gas, ke samping untuk belok.": [
+"3D view. Push the stick up to accelerate, sideways to turn.",
+"Pandangan 3D. Tulak tungkat ka atas gasan gas, ka samping gasan bilok."
+],
+"Pandangan 3D. W gas, S rem, A dan D belok, V ganti pandangan.": [
+"3D view. W accelerate, S brake, A and D turn, V change view.",
+"Pandangan 3D. W gas, S rim, A wan D bilok, V ganti pandangan."
+],
+"Pandangan 3D. Dorong tongkat ke atas untuk gas, ke samping untuk belok. Ketuk 3D untuk kembali ke pandangan atas.": [
+"3D view. Push the stick up to accelerate, sideways to turn. Tap 3D to return to the top view.",
+"Pandangan 3D. Tulak tungkat ka atas gasan gas, ka samping gasan bilok. Katuk 3D gasan babulik ka pandangan atas."
+],
+"Pandangan 3D. W gas, S rem, A dan D belok. Tekan V untuk kembali ke pandangan atas.": [
+"3D view. W accelerate, S brake, A and D turn. Press V to return to the top view.",
+"Pandangan 3D. W gas, S rim, A wan D bilok. Tikin V gasan babulik ka pandangan atas."
+],
+"WASD atau panah untuk bergerak, Shift lari, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V pandangan 3D atau dari atas, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP.": [
+"WASD or arrows to move, Shift to run, E action, Q second action, F get on or off a vehicle, H horn, + and - change the view distance, right-click turns the view, Z and X turn it 45 degrees, C faces north, V 3D or top view, U back to the road, O drone, G autopilot, M map, B bag, P phone.",
+"WASD atawa panah gasan bagarak, Shift bukah, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H klakson, + wan - maatur jauh pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V pandangan 3D atawa matan atas, U bulik ka jalan, O drone, G jalan saurang, M peta, B tas, P HP."
 ]
 }

@@ -210,3 +210,6 @@ h3.sub{font-size:1.15em;color:#ffe3ad;margin:1em 0 .5em}h3.sub:first-child{margi
 .kmj .dbr>div{flex:1}.kmj .bar{display:block;margin-top:.35em}.kmj .tb{white-space:nowrap}
 .kbwh .stir{padding:.35em;background:none}.droneq .kenalq{display:none}.nmr textarea{display:block;width:100%;margin-top:.4em;box-sizing:border-box}
 @media (max-aspect-ratio:21/20){.kenalq{top:auto;bottom:21em;width:min(26em,72%);left:1em;transform:none}.drn-a{right:1em;max-width:none}.drn-s{top:5.6em;left:.6em;right:.6em;justify-content:center;flex-wrap:wrap}}
+#dunia3{opacity:0;transition:opacity .45s;pointer-events:none}#dunia3.ada{pointer-events:auto}
+.tiga .stang{display:none}.tiga .spido{bottom:.7em;left:50%}.tiga .prom,.tiga .prom.naik{bottom:7.2em}.tiga .zumt{opacity:.82}
+@media (max-aspect-ratio:21/20){.tiga .spido{bottom:auto;left:auto}.tiga .prom,.tiga .prom.naik{bottom:15.5em}}

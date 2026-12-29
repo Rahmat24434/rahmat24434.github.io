@@ -9,14 +9,16 @@ A = '/tabalong/'; DATA = os.environ.get('TB_DATA', '/home/claude/tabalong/keluar
 C = Cabang('tabalong', 'Keliling Tabalong', [(A, 'Beranda'), (A + 'main/', 'Main'), (A + 'wisata/', 'Tempat wisata'), (A + 'cara-main/', 'Cara main'), (A + 'tentang/', 'Sumber data')], '#e8f0dc', '#11190d',
            'Peta dari kontributor <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Semua sumber data, foto, dan lisensi ada di <a href="/tabalong/tentang/">halaman sumber data</a>. Tidak berafiliasi dengan pemerintah daerah atau perusahaan mana pun.',
            huruf=['/tabalong/aset/lilita-one-latin-400-normal.woff2', '/tabalong/aset/nunito-latin-wght-normal.woff2'], tanggal='2026-12-29', desk='Game simulasi warung dan jelajah di peta Kabupaten Tabalong yang sebenarnya.')
-FOLDER = ['gambar', 'petak', 'foto', 'dalam', 'potret', 'kend', 'catur', 'warung', 'suara']; BERKAS = ['jalan.bin', 'jalan-nama.json', 'tempat.json', 'rambu.json', 'petak.json', 'pita.bin', 'peta.webp', 'ikon.json', 'ikon.webp']
+FOLDER = ['gambar', 'petak', 'foto', 'dalam', 'potret', 'kend', 'catur', 'warung', 'suara', 'tiga']; BERKAS = ['jalan.bin', 'jalan-nama.json', 'tempat.json', 'rambu.json', 'petak.json', 'pita.bin', 'peta.webp', 'ikon.json', 'ikon.webp']
 asal = DATA if os.path.exists(DATA + '/tempat.json') else os.path.join(HUB, 'tabalong'); H = {}
 for f in BERKAS + [os.path.relpath(p, asal) for d in FOLDER for p in sorted(glob.glob(f'{asal}/{d}/**/*', recursive=True)) if os.path.isfile(p)]:
     b = open(os.path.join(asal, f), 'rb').read(); C.tulis(f, b); H.setdefault(re.split(r'[-./]', f)[0], hashlib.sha1()).update(b)
-VR = {k: H[k].hexdigest()[:8] for k in ('gambar', 'petak', 'warung', 'potret', 'kend', 'ikon', 'jalan', 'tempat', 'pita', 'suara', 'rambu')}
+VR = {k: H[k].hexdigest()[:8] for k in ('gambar', 'petak', 'warung', 'potret', 'kend', 'ikon', 'jalan', 'tempat', 'pita', 'suara', 'rambu', 'tiga')}
 subprocess.run(['node', SINI + '/bahasa/periksa.cjs'], check=True)  # nama yang lupa diimpor pernah membuat layar hitam
 G = '/tmp/tb-game'; os.makedirs(G, exist_ok=True); subprocess.run(['node', SINI + '/bahasa/bangun.cjs', G, 'id,en,bjn', 'min'], check=True)
 for _b in ('game.js', 'game-en.js', 'game-bjn.js'): C.tambah(_b, open(f'{G}/{_b}', 'rb').read())
+# mesin 3D: modul terpisah, diambil hanya bila pandangan 3D dipakai
+subprocess.run(['node', '-e', f"require('{ESB}').buildSync({{entryPoints:['{SINI}/js/tiga/gambar3d.js'],bundle:true,minify:true,format:'esm',target:'es2020',outfile:'{G}/tiga.js',logLevel:'warning'}})"], check=True); _t = open(f'{G}/tiga.js', 'rb').read(); C.tulis('main/tiga.js', _t); VR['tiga3'] = hashlib.sha1(_t).hexdigest()[:8]
 C.tambah('game.css', open(SINI + '/aset/game.css', encoding='utf-8').read().replace('../ikon.webp', f"../ikon.webp?v={VR['ikon']}"))
 for f in sorted(glob.glob(SINI + '/gbr/*.webp')): C.tulis('gbr/' + os.path.basename(f), open(f, 'rb').read())
 gb = lambda n: f"/tabalong/gbr/{n}.webp?v={sidik(open(f'{SINI}/gbr/{n}.webp', 'rb').read())}"
