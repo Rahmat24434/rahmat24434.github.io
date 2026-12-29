@@ -1,7 +1,7 @@
 // Misi: cerita Album Nini, papan kerja harian (antar barang, ojek, cari ternak), dan tokoh misi di dunia.
 import { BAB, PEMBUKA, AKHIR, ANTARAN, PENUMPANG, HILANG, TANTANGAN } from './cerita.js'; import { TOKOH, CALON, nm, TANAMAN } from './data.js'; import { S, simpan, rp, batas, acak, pilih, tas, tgl, kini, MNT, JAM } from './simpan.js';
 import * as U from './ui.js'; import { bunyi } from './suara.js'; import { cekLevel, catat } from './warung.js'; import { h32 } from './dunia.js'; const { ik, ti } = U;
-const RUMAH_CALON = { rahmah: ['titik', 'Pasar Kelua'], nadia: ['titik', 'Pasar Tanjung'], lina: ['titik', 'Puskesmas Haruai'], sefa: ['wisata', 'Kampung Budaya Dayak Deah Pangelak'], ratih: ['titik', 'Puskesmas Jaro'], anang: ['desa', 'Pugaan'], rudi: ['khusus', 'Bengkel Rudi'], salim: ['desa', 'Muara Uya'], markus: ['wisata', 'Riam Kinarum'], bimo: ['wisata', 'Goa Liang Tapah'] };
+const RUMAH_CALON = { rahmah: ['titik', 'Pasar Kelua'], nadia: ['titik', 'Pasar Tanjung'], lina: ['titik', 'Puskesmas Haruai'], sefa: ['wisata', 'Kampung Budaya Dayak Deah Pangelak'], ratih: ['titik', 'Puskesmas Jaro'], maya: ['rth', 'RTH Tanjung Bersinar'], intan: ['wisata', 'Penangkaran Rusa'], tari: ['titik', 'SPBU Maburai'], wulan: ['desa', 'Tanta'], galuh: ['wisata', 'Danau Undan'], yuni: ['titik', 'Dinas Perpustakaan dan Kearsipan'], risma: ['desa', 'Bintang Ara'], monika: ['wisata', 'Balai Adat Dayak Maanyan'], anang: ['desa', 'Pugaan'], rudi: ['khusus', 'Bengkel Rudi'], salim: ['desa', 'Muara Uya'], markus: ['wisata', 'Riam Kinarum'], bimo: ['wisata', 'Goa Liang Tapah'] };
 export class Misi {
   constructor(g) { this.g = g; }
   get bab() { return BAB[S.bab]; } get lk() { return S.babMulai ? this.bab?.L[S.langkah] : null; }
