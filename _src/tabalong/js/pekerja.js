@@ -31,6 +31,6 @@ const suruh = (d, ms = 25000) => new Promise((r, j) => { const q = pekerja(); if
 const penuh = u => new URL(vs(u), document.baseURI).href;
 export const halaman = (a, b, uk, p) => suruh({ j: 'hal', a: penuh(a), b: penuh(b), uk, p });
 export const larik = (u, o = {}) => suruh({ j: 'larik', u: penuh(u), ...o }, 60000);
-/** jatah unggah ke kartu gambar: sekitar 4,5 MB tiap 17 milidetik, lebih banyak selama layar memuat masih terbuka */
+/** jatah unggah ke kartu gambar: sekitar 4,5 MB tiap 17 milidetik; tanpa batas selama layar memuat masih terbuka */
 let fr = 0, sisa = 0, jatah = 4.5e6;
-export async function giliran(b) { for (; ;) { const t = await new Promise(r => document.hidden ? setTimeout(() => r(performance.now()), 16) : requestAnimationFrame(r)); if (t !== fr) { jatah = sedangMuat() ? 4e7 : 4.5e6 * Math.min(6, Math.max(1, (t - fr) / 17)); fr = t; sisa = 0; } if (!sisa || sisa + b <= jatah) { sisa += b; return; } } }
+export async function giliran(b) { if (sedangMuat()) return new Promise(r => setTimeout(r)); for (; ;) { const t = await new Promise(r => document.hidden ? setTimeout(() => r(performance.now()), 16) : requestAnimationFrame(r)); if (t !== fr) { jatah = 4.5e6 * Math.min(6, Math.max(1, (t - fr) / 17)); fr = t; sisa = 0; } if (!sisa || sisa + b <= jatah) { sisa += b; return; } } }

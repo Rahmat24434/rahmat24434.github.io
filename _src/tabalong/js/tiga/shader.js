@@ -42,8 +42,8 @@ vec3 pt(vec3 v){return vec3(v.x*i1.x-v.y*i1.y,v.x*i1.y+v.y*i1.x,v.z);}
 export const BD_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=1) in vec4 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aM;layout(location=4) in vec2 aU;
 out vec3 vP,vN,vO;out vec4 vC;flat out vec4 vM,vI,vT,vR;out vec2 vU;
 ` + RAKIT + `void main(){vec3 n=aN.xyz,q=q0(uA+aP.xyz*uD,n,int(aM.w)>>4);vO=q*i0.w;vP=pt(q)*i0.w+i0.xyz;vN=pt(n);vC=aC;vM=aM;vU=aU;vI=i1;vT=i2;vR=i3;gl_Position=uVP*vec4(vP,1.);}`;
-export const BD_F = F + CAHAYA + BAHAN + `in vec3 vP,vN,vO;in vec4 vC;flat in vec4 vM,vI,vT,vR;in vec2 vU;uniform sampler2DArray uLb;uniform vec4 uKh;
-void main(){vec3 gx=dFdx(vO),gy=dFdy(vO);vec2 ux=dFdx(vU),uy=dFdy(vU);int L=int(vM.x+.5),f=int(vM.w+.5)&15;float ks=vM.y/255.,lg=vM.z<=100.5?vM.z/100.:0.,em=vM.z>=127.5?(vM.z-128.)/25.4:0.,ao=vC.a;vec3 c=vC.rgb,n=normalize(vN);if(!gl_FrontFacing)n=-n;
+export const BD_F = F + CAHAYA + BAHAN + `in vec3 vP,vN,vO;in vec4 vC;flat in vec4 vM,vI,vT,vR;in vec2 vU;uniform sampler2DArray uLb;uniform vec4 uKh;uniform float uDt;
+void main(){vec3 gx=dFdx(vO),gy=dFdy(vO);vec2 ux=dFdx(vU),uy=dFdy(vU);int L=int(vM.x+.5),f=int(vM.w+.5)&15;float ks=vM.y/255.,lg=vM.z<=100.5?vM.z/100.:0.,em=vM.z>=127.5?(vM.z-128.)/25.4:0.,ao=vC.a;vec3 c=vC.rgb,n=normalize(vN),na;if(uDt>.5){n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,vP)>0.)n=-n;na=n;}else{na=n;if(!gl_FrontFacing)n=-n;}
 vec3 al;if(L>15){vec4 t=textureGrad(uLb,vec3(vU,float(L-16)),ux,uy);if(t.a<.4)discard;al=lin(t.rgb);ks=.55;}
 else{if((f&1)!=0)c*=vT.rgb;if((f&2)!=0)c=vR.rgb*(c.r*.32+.76);if((f&8)!=0&&vT.w>.5)c=mix(c,vT.rgb*max(c.r,max(c.g,c.b))*1.15,step(.12,abs(c.r-c.g)+abs(c.g-c.b)));al=lin(c);
 #ifndef POLOS
@@ -63,7 +63,7 @@ else{if(em>0.)em*=.10+uAa.w*vI.z*1.1;if(uHj.y>.0&&n.z>.6)ks=mix(ks,.25,uSc.w);}
 if(em>0.)em*=.25+uAa.w*5.;
 #endif
 if(uSc.w>.02&&n.z>.25){al*=1.-uSc.w*.28;ks=mix(ks,ks*.5,uSc.w*n.z);}
-vec3 k=terangi(al,n,normalize(vN),vP,max(ks,.05),lg,ao,h);if((f&8)!=0){float fr=pow(1.-max(dot(n,normalize(-vP)),0.),5.);k+=langit(reflect(normalize(vP),n))*(.045+.75*fr)*mix(ao,1.,.4);}k+=lin(c)*em;o=enk(kabut(k+uKh.rgb*uKh.w,vP));}`;
+vec3 k=terangi(al,n,na,vP,max(ks,.05),lg,ao,h);if((f&8)!=0){float fr=pow(1.-max(dot(n,normalize(-vP)),0.),5.);k+=langit(reflect(normalize(vP),n))*(.045+.75*fr)*mix(ao,1.,.4);}k+=lin(c)*em;o=enk(kabut(k+uKh.rgb*uKh.w,vP));}`;
 export const BY_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=3) in vec4 aM;uniform mat4 uK;
 ` + RAKIT + `void main(){vec3 n=vec3(0.,0.,1.),q=q0(uA+aP.xyz*uD,n,int(aM.w)>>4);gl_Position=uK*vec4(pt(q)*i0.w+i0.xyz,1.);gl_Position.z=max(gl_Position.z,-gl_Position.w);}`;
 export const BY_F = '#version 300 es\nprecision mediump float;void main(){}';
@@ -168,17 +168,17 @@ export const PS_F = F + DEK + `in vec2 vK,vQ;uniform vec2 uMx;uniform sampler2D 
 vec3 ambil(vec2 k){if(uFx<.5)return texture(uG,k).rgb;vec3 m=texture(uG,k).rgb;vec3 l=vec3(.299,.587,.114);float M=dot(m,l),a=dot(texture(uG,k+vec2(-uX.x,-uX.y)).rgb,l),b=dot(texture(uG,k+vec2(uX.x,-uX.y)).rgb,l),c=dot(texture(uG,k+vec2(-uX.x,uX.y)).rgb,l),d=dot(texture(uG,k+vec2(uX.x,uX.y)).rgb,l),lo=min(M,min(min(a,b),min(c,d))),hi=max(M,max(max(a,b),max(c,d)));if(hi-lo<.06)return m;vec2 e=vec2(-((a+b)-(c+d)),(a+c)-(b+d));float r=1./(min(abs(e.x),abs(e.y))+max((a+b+c+d)*.03,.0078));e=clamp(e*r,-8.,8.)*uX;vec3 A=.5*(texture(uG,k+e*(1./3.-.5)).rgb+texture(uG,k+e*(2./3.-.5)).rgb),B=A*.5+.25*(texture(uG,k-e*.5).rgb+texture(uG,k+e*.5).rgb);float L=dot(B,l);return L<lo||L>hi?A:B;}
 void main(){vec2 k=min(vK,uMx);vec3 c=dek(ambil(k));c+=texture(uB,k).rgb*uE.y;c*=uE.x;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uE.z);c+=uW1*(1.-l)*(1.-l)+uW2*l*l;vec2 q=vQ-.5;c*=1.-dot(q,q)*uE.w;c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;o=vec4(c,1.);}`;
 // ---------- orang: gerak dari tekstur ----------
-export const OR_V = V + UB + `layout(location=1) in vec4 aC;layout(location=5) in vec4 i0;layout(location=6) in vec4 i1;layout(location=7) in vec4 i2;uniform sampler2D uGr;uniform vec3 uA,uD;uniform int uNv;uniform ivec2 uTg3;
+export const OR_V = V + UB + `layout(location=1) in vec4 aC;layout(location=5) in vec4 i0;layout(location=6) in vec4 i1;layout(location=7) in vec4 i2;layout(location=2) in float aK;uniform highp usampler2D uGr;uniform vec3 uA,uD;uniform int uNv;uniform ivec2 uTg3;
 #ifdef BYG
 uniform mat4 uK;
 #endif
-out vec3 vP,vN;out vec4 vC;flat out vec4 vT;out float vH;vec4 am(int f){int n=f*uNv+gl_VertexID;return texelFetch(uGr,ivec2(n%uTg3.x,n/uTg3.x),0);}
-vec3 ar(float e){float a=floor(e*255.+.5);float x=floor(a/16.)/15.*2.-1.,y=mod(a,16.)/15.*2.-1.;vec3 n=vec3(x,y,1.-abs(x)-abs(y));if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);return normalize(n);}
-void main(){vec4 a=am(int(i1.z)),b=am(int(i1.w));vec3 q=uA+mix(a.xyz,b.xyz,i2.z)*uD;vec3 n=normalize(mix(ar(a.w),ar(b.w),i2.z));vec3 p=vec3(q.x*i1.x-q.y*i1.y,q.x*i1.y+q.y*i1.x,q.z)*i0.w+i0.xyz;vP=p;vN=vec3(n.x*i1.x-n.y*i1.y,n.x*i1.y+n.y*i1.x,n.z);vC=aC;vT=i2;vH=q.z;
+out vec3 vP,vN;out vec4 vC;flat out vec4 vT;out float vH,vK;uvec4 am(int f){int n=f*uNv+gl_VertexID;return texelFetch(uGr,ivec2(n%uTg3.x,n/uTg3.x),0);}
+vec3 ar(uint e){vec2 q=vec2(float(e&255u),float(e>>8))/31.5-1.;vec3 n=vec3(q,1.-abs(q.x)-abs(q.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);return normalize(n);}
+void main(){uvec4 a=am(int(i1.z)),b=am(int(i1.w));vec3 q=uA+mix(vec3(a.xyz),vec3(b.xyz),i2.z)*uD;vec3 n=normalize(mix(ar(a.w),ar(b.w),i2.z));vec3 p=vec3(q.x*i1.x-q.y*i1.y,q.x*i1.y+q.y*i1.x,q.z)*i0.w+i0.xyz;vP=p;vN=vec3(n.x*i1.x-n.y*i1.y,n.x*i1.y+n.y*i1.x,n.z);vC=aC;vT=i2;vH=q.z;vK=aK;
 #ifdef BYG
-gl_Position=uK*vec4(p,1.);
+gl_Position=uK*vec4(p,1.);gl_Position.z+=.0003;
 #else
 gl_Position=uVP*vec4(p,1.);
 #endif
 }`;
-export const OR_F = F + CAHAYA + `in vec3 vP,vN;in vec4 vC;flat in vec4 vT;in float vH;void main(){vec3 n=normalize(vN),c=vC.rgb;if(!gl_FrontFacing)n=-n;if(vT.x>.5){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),sa=(mx-mn)/max(mx,.02),hr=(c.g-c.b)/max(c.r-c.b,.02),kl=step(c.g,c.r)*step(c.b,c.g)*smoothstep(.16,.30,hr)*smoothstep(.84,.70,hr),m=smoothstep(.14,.30,sa)*(1.-kl),a=vT.x*.785;vec3 k=vec3(.57735),q=c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a));c=mix(c,max(q,0.),m);}vec3 k=terangi(lin(c),n,normalize(vN),vP,.85,0.,vC.a*mix(.72,1.,smoothstep(0.,.5,vH)),vH);o=enk(kabut(k,vP));}`;
+export const OR_F = F + CAHAYA + `in vec3 vP,vN;in vec4 vC;flat in vec4 vT;in float vH,vK;void main(){vec3 n=normalize(vN),c=vC.rgb;if(!gl_FrontFacing)n=-n;if(vT.x>.5&&vK>.02){float a=vT.x*.785;vec3 k=vec3(.57735),q=c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a));c=mix(c,max(q,0.),vK);}vec3 k=terangi(lin(c),n,normalize(vN),vP,.85,0.,vC.a*mix(.72,1.,smoothstep(0.,.5,vH)),vH);o=enk(kabut(k,vP));}`;
