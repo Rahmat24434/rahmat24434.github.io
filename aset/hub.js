@@ -557,6 +557,6 @@
     var v = e.viewTransition, u = e.activation && e.activation.entry && e.activation.entry.url;
     if (!v) return;
     [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () { /* memang dilewati */ }); });
-    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|buku|makalah|perbaikan|pemrograman|kodingku|lagu|hapus-akun|loker|kodepos|undangan|u|sim|dokumen|desain|3d|video|fotoku|admin)\//.test(new URL(u).pathname)) v.skipTransition();
+    if (!u || /^\/(alatku|hitungku|siapcpns|cvku|pasfotoku|suratku|psikotesku|tanahku|pangkatku|bendaharaku|baca|buku|makalah|perbaikan|tabalong|pemrograman|kodingku|lagu|hapus-akun|loker|kodepos|undangan|u|sim|dokumen|desain|3d|video|fotoku|admin)\//.test(new URL(u).pathname)) v.skipTransition();
   });
 })();

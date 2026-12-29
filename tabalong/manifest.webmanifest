@@ -1,0 +1,24 @@
+{
+ "name": "Keliling Tabalong Urusanku",
+ "short_name": "Keliling Tabalong",
+ "description": "Game simulasi warung dan jelajah di peta Kabupaten Tabalong yang sebenarnya.",
+ "lang": "id",
+ "id": "/tabalong/",
+ "start_url": "/tabalong/",
+ "scope": "/tabalong/",
+ "display": "standalone",
+ "background_color": "#e8f0dc",
+ "theme_color": "#e8f0dc",
+ "icons": [
+  {
+   "src": "/tabalong/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/tabalong/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -862,6 +862,8 @@ main > .laci { margin-top: 8px; }
 .g-lagu i { display: flex; align-items: center; height: 46px; border-radius: 5px 0 0 5px; padding: 0 0 0 26px; background: var(--k); color: var(--t); font: 400 1.4rem/1 var(--h), var(--huruf); position: relative; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), inset 0 -3px 0 rgba(0, 0, 0, 0.24); }
 .g-lagu i::before { content: ""; position: absolute; left: 12px; top: 9px; bottom: 9px; width: 5px; border-radius: 3px; background: currentColor; opacity: 0.55; }
 .kotak:hover .g-lagu i:nth-child(3) { transform: translateX(-10px); }
+.k-tabalong { --lat: #2a1a12; --hrf: #fff; --cip: rgba(255, 255, 255, 0.16); }
+.g-tabalong img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .k-pemrograman { --lat: #22303c; --hrf: #fff; --cip: rgba(255, 255, 255, 0.14); }
 .g-koding { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px 7px; margin-top: auto; padding: 10px 0 14px !important; }
 .g-koding i { position: relative; height: 54px; border-radius: 9px; background: var(--b); box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.45); }

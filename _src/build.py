@@ -23,7 +23,7 @@ import urusan as U
 DASAR = 'https://urusanku.id'
 AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
-CABANG = ['pemrograman', 'perbaikan', 'baca', 'buku', 'makalah', 'lagu', 'loker', 'kodepos', 'undangan', 'sim', 'dokumen', 'hapus-akun']  # bagian yang tinggal di repo ini
+CABANG = ['tabalong', 'pemrograman', 'perbaikan', 'baca', 'buku', 'makalah', 'lagu', 'loker', 'kodepos', 'undangan', 'sim', 'dokumen', 'hapus-akun']  # bagian yang tinggal di repo ini
 FOLDER = {'alatku': 'alatku-repo', **{c: os.path.join(AKAR_HUB, c) for c in CABANG}}
 SAWERIA = 'https://saweria.co/raditsalju'
 _alatku = os.path.join(AKAR_REPO, 'alatku-repo')
@@ -117,6 +117,10 @@ APLIKASI = {
                 'Cari jurnal Indonesia dan makalah dunia yang boleh dibaca lengkap, lengkap dengan abstrak, PDF, dan kutipan APA.',
                 'jurnal makalah artikel ilmiah skripsi tesis referensi penelitian pdf sinta garuda google scholar doaj daftar pustaka kutipan',
                 [('', 'Cari jurnal dan makalah'), ('pendidikan/', 'Jurnal pendidikan'), ('kesehatan/', 'Jurnal kesehatan'), ('manajemen/', 'Jurnal manajemen'), ('hukum/', 'Jurnal hukum')]),
+    'tabalong': ('Keliling Tabalong', '/tabalong/favicon.svg',
+                 'Game gratis di peta Kabupaten Tabalong yang sebenarnya. Jaga warung, jelajahi 131 desa, memancing, main catur, dan bangun rumah.',
+                 'game tabalong permainan simulator simulasi warung kasir jelajah keliling peta tanjung kalimantan selatan banjar wisata memancing catur harvest moon open world motor truk',
+                 [('', 'Game Keliling Tabalong'), ('wisata/', 'Tempat wisata Tabalong'), ('cara-main/', 'Cara main')]),
     'pemrograman': ('Kodingku', '/pemrograman/favicon.svg',
                     'Belajar 45 bahasa pemrograman dari nol: Python, JavaScript, Java, C++, PHP, dan lainnya. Contohnya langsung dijalankan, latihannya diperiksa otomatis.',
                     'belajar bahasa pemrograman koding coding ngoding programming program tutorial kursus w3schools petani kode python javascript java c c++ cpp php html css sql kotlin go golang rust swift dart flutter ruby r pascal lua bash visual basic vb assembly compiler online kompilator editor ide algoritma',
@@ -141,7 +145,7 @@ APLIKASI = {
 }
 KELOMPOK = [
     ('Dokumen dan berkas', ['alatku', 'desainku', 'suratku', 'cvku', 'pasfotoku']),
-    ('Belajar, bacaan, dan musik', ['pemrograman', 'buku', 'baca', 'makalah', 'lagu']),
+    ('Belajar, bacaan, musik, dan game', ['tabalong', 'pemrograman', 'buku', 'baca', 'makalah', 'lagu']),
     ('Urusan harian', ['perbaikan', 'dokumen', 'undangan', 'kodepos', 'sim', 'hapus-akun']),
     ('Gaji, pajak, dan hitungan', ['hitungku', 'bendaharaku', 'tanahku']),
     ('Kerja, ASN, dan seleksi', ['loker', 'siapcpns', 'psikotesku', 'pangkatku']),
@@ -278,7 +282,7 @@ KUNCI['perbaikan'] = _pb['kunci']  # keluhan yang ditangani tiap panduan
 
 
 # kata tambahan untuk baris pencarian halaman utama satu bagian
-KATA_BERANDA = {'pemrograman': 'belajar bahasa pemrograman koding coding ngoding programming', 'lagu': 'download unduh mp3 musik gratis situs', 'hapus-akun': 'hapus tutup nonaktifkan delete akun medsos'}
+KATA_BERANDA = {'tabalong': 'game permainan simulator warung peta kalimantan selatan', 'pemrograman': 'belajar bahasa pemrograman koding coding ngoding programming', 'lagu': 'download unduh mp3 musik gratis situs', 'hapus-akun': 'hapus tutup nonaktifkan delete akun medsos'}
 
 
 def buat_indeks():
@@ -403,13 +407,14 @@ GAMBAR['dokumen'] = '<div class="gbr g-dokumen"><p>Surat keterangan hilang</p><p
 GAMBAR['buku'] = '<div class="gbr g-buku">' + ''.join(f'<img src="/buku/sampul/{k}.webp" alt="" width="360" height="540" loading="lazy" decoding="async">' for k in ('petualangan-sherlock-holmes', 'habis-gelap-terbitlah-terang', 'romeo-dan-juliet')) + '</div>'
 GAMBAR['makalah'] = '<div class="gbr g-makalah"><div><b>Dukungan sosial dan kesehatan mental remaja</b><i></i><i></i><i></i></div><span>Kesehatan</span></div>'
 GAMBAR['lagu'] = '<div class="gbr g-lagu">' + ''.join(f'<i style="--k:{w};--t:{t};--h:P{h}">{e(n)}</i>' for n, w, t, h in (('Pop', '#ef2b6d', '#fff', 'Shrikhand'), ('Akustik', '#f47a1f', '#241300', 'Yellowtail'), ('Lo-fi', '#6552e0', '#fff', 'Titan'), ('Jazz', '#16316e', '#ffd56b', 'Limelight'), ('Rock', '#d4202c', '#fff', 'Anton'))) + '</div>'
+GAMBAR['tabalong'] = '<div class="gbr g-tabalong"><img src="/tabalong/gbr/tugu-k.webp" alt="" width="900" height="1080" loading="lazy" decoding="async"></div>'
 GAMBAR['pemrograman'] = '<div class="gbr g-koding">' + ''.join(f'<i style="--a:{a};--b:{b}"><b>{t}</b></i>' for t, a, b in (('Py', '#88dbaa', '#4fa877'), ('JS', '#ff9c7d', '#cf6a4b'), ('Java', '#8dbfff', '#588fd6'), ('C++', '#c6d0d9', '#94a2af'), ('PHP', '#ff9c7d', '#cf6a4b'), ('Lua', '#ffd05a', '#d29d24'), ('Hs', '#cbb2ff', '#9878d8'), ('SQL', '#88dbaa', '#4fa877'))) + '</div>'
 GAMBAR['hapus-akun'] = '<div class="gbr g-hapus"><i class="a"><b>Akun lama</b><u>4471 2093</u></i><i class="b"></i></div>'
 GAMBAR['perbaikan'] = '<div class="gbr g-perbaikan"><img src="/perbaikan/g/kipas-angin/isi.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div>'
 GAMBAR['baca'] = f'<div class="gbr g-baca">{punggung(True)}</div>'
 # urutan dan ukuran kotak: 2 + 3 + 2 + 3 + 2 + 3 + 2 + 3 + 2
 PAPAN = [('alatku', ' lebar'), ('hitungku', ' sedang'), ('siapcpns', ''), ('pasfotoku', ''), ('suratku', ''), ('psikotesku', ' sedang'), ('buku', ' lebar'), ('baca', ''), ('makalah', ''), ('dokumen', ''),
-         ('lagu', ' lebar'), ('loker', ' sedang'), ('sim', ''), ('kodepos', ''), ('hapus-akun', ''), ('undangan', ''), ('pemrograman', ''), ('perbaikan', ''), ('tanahku', ''), ('bendaharaku', ''), ('pangkatku', ''), ('desainku', ' lebar'), ('cvku', ' sedang')]
+         ('lagu', ' lebar'), ('loker', ' sedang'), ('tabalong', ''), ('sim', ''), ('kodepos', ''), ('hapus-akun', ''), ('undangan', ''), ('pemrograman', ''), ('perbaikan', ''), ('tanahku', ''), ('bendaharaku', ''), ('pangkatku', ''), ('desainku', ' lebar'), ('cvku', ' sedang')]
 
 
 # ---------- bahan gambar: cuplikan editor video, jenis desain, dan kotak contoh ----------
@@ -661,7 +666,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:100]
 TANDAI = set(TERBARU[:80])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'pemrograman': '2026-12-29T08:30+08:00', 'dimensiku': '2026-12-28T23:50+08:00', 'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
+LAHIR_APLIKASI = {'tabalong': '2026-12-29T15:30+08:00', 'pemrograman': '2026-12-29T08:30+08:00', 'dimensiku': '2026-12-28T23:50+08:00', 'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
 
 
 def warna(u):
@@ -852,7 +857,7 @@ UMUR = """<script>window.__umur = function (s) {
 
 
 
-KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
+KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/tabalong/', 'Game Keliling Tabalong'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
 KAKI = f"""<footer class="kaki"><div class="kaki-isi">
   <div><p class="janji">Semua gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p><p>Kalau terbantu, kamu bisa <a href="{SAWERIA}" rel="noopener">mendukung lewat Saweria</a>.</p></div>
   <nav aria-label="Halaman lain"><ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in KAKI_TAUT)}</ul></nav>
@@ -1001,6 +1006,11 @@ def tautan(l, awal):
     return '<ul class="cip">' + ''.join(f'<li><a href="{u}" data-stat="{awal}-{k}">{e(t)}</a></li>' for u, t, k in l) + '</ul>'
 
 
+def besar_tabalong():
+    kl = [('/tabalong/main/', 'Main sekarang', 'main'), ('/tabalong/wisata/', 'Tempat wisata Tabalong', 'wisata'), ('/tabalong/cara-main/', 'Cara main', 'cara')]
+    return f"""<li class="bs bs-tabalong" data-lahir="{LAHIR_APLIKASI['tabalong']}"><img class="bs-latar" src="/tabalong/gbr/tugu.webp?v={sidik('tabalong/gbr/tugu.webp')}" alt="Tugu Obor Tabalong saat senja di dalam permainan" width="1920" height="1080" loading="lazy" decoding="async"><div class="bs-teks"><h3><a href="/tabalong/" data-stat="sorot-tabalong">Keliling Tabalong</a></h3><p>Game di peta Tabalong yang sebenarnya. Jaga warung Nini, jelajahi 131 desa, memancing, main catur, dan bangun rumah.</p>{tautan(kl, 'sorot-tabalong')}</div></li>"""
+
+
 def besar_koding():
     kl = [('/pemrograman/html/', 'HTML', 'html'), ('/pemrograman/sql/', 'SQL', 'sql'), ('/pemrograman/pilih/', 'Bantu memilih bahasa', 'pilih'), ('/pemrograman/banding/', 'Bandingkan dua bahasa', 'banding'), ('/pemrograman/editor/', 'Editor kode online', 'editor')]
     W = {'web': ('#ff9c7d', '#cf6a4b'), 'app': ('#8dbfff', '#588fd6'), 'sis': ('#c6d0d9', '#94a2af'), 'dat': ('#88dbaa', '#4fa877'), 'skr': ('#ffd05a', '#d29d24'), 'kla': ('#eee1c2', '#bfae84')}
@@ -1108,7 +1118,8 @@ def halaman_induk(v):
 {hari_ini()}
 <section class="bagian" data-sorotan aria-labelledby="sorot-judul">
   <div class="judul"><h2 id="sorot-judul">Sorotan</h2><a href="/aplikasi/">Semua aplikasi</a></div>
-  <ul class="besar">{besar_koding()}
+  <ul class="besar">{besar_tabalong()}
+  {besar_koding()}
   {besar_tiga()}
   {besar_buku()}
   {besar_perbaikan()}
@@ -1186,8 +1197,8 @@ def halaman_aplikasi(v):
 
 def halaman_404(v):
     alih = """<script>(function () {
-  var APL = ['pemrograman','perbaikan','buku','makalah','alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim','dokumen','lagu','hapus-akun'];
-  var ALIAS = {'kodingku':'pemrograman','ngoding':'pemrograman','coding':'pemrograman','programming':'pemrograman','bahasa-pemrograman':'pemrograman','belajar-pemrograman':'pemrograman','program':'pemrograman','compiler':'pemrograman/editor','kompilator':'pemrograman/editor','editor-kode':'pemrograman/editor','ide':'pemrograman/editor','python':'pemrograman/python','javascript':'pemrograman/javascript','js':'pemrograman/javascript','java':'pemrograman/java','html':'pemrograman/html','css':'pemrograman/css','php':'pemrograman/php','sql':'pemrograman/sql','cpp':'pemrograman/cpp','c':'pemrograman/c','kotlin':'pemrograman/kotlin','golang':'pemrograman/go','rust':'pemrograman/rust','swift':'pemrograman/swift','dart':'pemrograman/dart','flutter':'pemrograman/dart','pascal':'pemrograman/pascal','lua':'pemrograman/lua','bash':'pemrograman/bash','assembly':'pemrograman/assembly','lab-keamanan':'labweb','keamanan':'labweb','pentest':'labweb','ctf':'labweb','caido':'labweb','hacking':'labweb','dimensiku':'3d','dimensi':'3d','tiga-dimensi':'3d','studio-3d':'3d','desain-3d':'3d','spline':'3d','blender':'3d','photoshop':'fotoku','photopea':'fotoku','edit-foto':'fotoku','editor-foto':'fotoku','musik':'lagu','lagu-gratis':'lagu','download-lagu':'lagu','mp3':'lagu','backsound':'lagu/backsound','indonesia-raya':'lagu/indonesia-raya','lagu-daerah':'lagu/daerah','hapusakun':'hapus-akun','delete':'hapus-akun','bengkel':'perbaikan','bengkel-sendiri':'perbaikan','perbaiki':'perbaikan','memperbaiki':'perbaikan','servis':'perbaikan','service':'perbaikan','reparasi':'perbaikan','suku-cadang':'perbaikan/suku-cadang','sparepart':'perbaikan/suku-cadang','perkakas':'perbaikan/alat','kipas-angin':'perbaikan/kipas-angin','mesin-cuci':'perbaikan/mesin-cuci','rice-cooker':'perbaikan/rice-cooker','kulkas':'perbaikan/kulkas','keran':'perbaikan/keran','kloset':'perbaikan/kloset','laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
+  var APL = ['tabalong','pemrograman','perbaikan','buku','makalah','alatku','hitungku','siapcpns','cvku','pasfotoku','suratku','psikotesku','tanahku','pangkatku','bendaharaku','baca','loker','kodepos','undangan','sim','dokumen','lagu','hapus-akun'];
+  var ALIAS = {'game-tabalong':'tabalong','keliling-tabalong':'tabalong','warung-banua':'tabalong','kodingku':'pemrograman','ngoding':'pemrograman','coding':'pemrograman','programming':'pemrograman','bahasa-pemrograman':'pemrograman','belajar-pemrograman':'pemrograman','program':'pemrograman','compiler':'pemrograman/editor','kompilator':'pemrograman/editor','editor-kode':'pemrograman/editor','ide':'pemrograman/editor','python':'pemrograman/python','javascript':'pemrograman/javascript','js':'pemrograman/javascript','java':'pemrograman/java','html':'pemrograman/html','css':'pemrograman/css','php':'pemrograman/php','sql':'pemrograman/sql','cpp':'pemrograman/cpp','c':'pemrograman/c','kotlin':'pemrograman/kotlin','golang':'pemrograman/go','rust':'pemrograman/rust','swift':'pemrograman/swift','dart':'pemrograman/dart','flutter':'pemrograman/dart','pascal':'pemrograman/pascal','lua':'pemrograman/lua','bash':'pemrograman/bash','assembly':'pemrograman/assembly','lab-keamanan':'labweb','keamanan':'labweb','pentest':'labweb','ctf':'labweb','caido':'labweb','hacking':'labweb','dimensiku':'3d','dimensi':'3d','tiga-dimensi':'3d','studio-3d':'3d','desain-3d':'3d','spline':'3d','blender':'3d','photoshop':'fotoku','photopea':'fotoku','edit-foto':'fotoku','editor-foto':'fotoku','musik':'lagu','lagu-gratis':'lagu','download-lagu':'lagu','mp3':'lagu','backsound':'lagu/backsound','indonesia-raya':'lagu/indonesia-raya','lagu-daerah':'lagu/daerah','hapusakun':'hapus-akun','delete':'hapus-akun','bengkel':'perbaikan','bengkel-sendiri':'perbaikan','perbaiki':'perbaikan','memperbaiki':'perbaikan','servis':'perbaikan','service':'perbaikan','reparasi':'perbaikan','suku-cadang':'perbaikan/suku-cadang','sparepart':'perbaikan/suku-cadang','perkakas':'perbaikan/alat','kipas-angin':'perbaikan/kipas-angin','mesin-cuci':'perbaikan/mesin-cuci','rice-cooker':'perbaikan/rice-cooker','kulkas':'perbaikan/kulkas','keran':'perbaikan/keran','kloset':'perbaikan/kloset','laci':'tanya','asisten':'tanya','ai':'tanya','chat':'tanya','chatbot':'tanya','bantuan':'tanya','urus-dokumen':'dokumen','ktp':'dokumen/ktp-hilang','ktp-hilang':'dokumen/ktp-hilang','kk':'dokumen/kk-baru','akta':'dokumen/akta-kelahiran','akta-kelahiran':'dokumen/akta-kelahiran','paspor':'dokumen/paspor','skck':'dokumen/skck','stnk':'dokumen/stnk-hilang','bpkb':'dokumen/bpkb-hilang','npwp':'dokumen/npwp','nib':'dokumen/nib','dompet-hilang':'dokumen/dompet-hilang','balik-nama':'dokumen/balik-nama-kendaraan','sertifikat':'dokumen/balik-nama-sertifikat','ujian-sim':'sim','sim-c':'sim/ujian-sim-c','sim-a':'sim/ujian-sim-a','rambu':'sim/rambu','rambu-lalu-lintas':'sim/rambu','marka':'sim/marka-jalan','tilang':'sim/denda-tilang','denda-tilang':'sim/denda-tilang','puasa':'ramadan','ramadhan':'ramadan','undangan-digital':'undangan','undangan-online':'undangan','undangan-nikah':'undangan/pernikahan','nikah':'undangan/pernikahan','kode-pos':'kodepos','cek-kode-pos':'kodepos','lowongan':'loker','lowongan-kerja':'loker','info-loker':'loker','karir':'loker','kerja':'loker','interview':'loker/latihan-interview','siap-cpns':'siapcpns','cpns':'siapcpns','pas-foto':'pasfotoku','pasfoto':'pasfotoku','cv':'cvku','psikotes':'psikotesku','surat':'suratku','hitung':'hitungku','tanah':'tanahku','pangkat':'pangkatku','bendahara':'bendaharaku','alat':'alatku','desainku':'desain','design':'desain','edit-video':'video','editor-video':'video','komik':'baca/komik','buat-komik':'baca/buat-komik','cerita':'baca/cerita','dongeng':'baca/cerita','buku':'baca','ruang-baca':'baca','ruangbaca':'baca','bacaan':'baca','pembaca':'baca/pembaca','khatam':'baca/khatam','flipbook':'baca/flipbook'};
   try {
     var p = location.pathname, s = p.split('/'), a = (s[1] || '').toLowerCase();
     if (APL.indexOf(a) >= 0 && s[1] !== a) { window.__rAlih = 1; s[1] = a; location.replace(s.join('/') + location.search + location.hash); }
@@ -1207,6 +1218,7 @@ def halaman_404(v):
 
 # Alamat pendek yang mudah disebut: urusanku.id/fotoku, urusanku.id/desain, dan urusanku.id/video. Pratinjau tautannya diambil dari halaman ini juga.
 PENDEK = {
+    'tabalong-game': ('/tabalong/', 'Keliling Tabalong: Game di Peta Tabalong', 'Jaga warung, jelajahi 131 desa, memancing, main catur, dan bangun rumah di peta Tabalong yang sebenarnya.', '/tabalong/og.png', '/tabalong/favicon.svg'),
     'kodingku': ('/pemrograman/', 'Kodingku: Belajar 45 Bahasa Pemrograman', 'Python, JavaScript, Java, C++, PHP, dan lainnya. Contohnya langsung dijalankan, latihannya diperiksa otomatis.', '/pemrograman/og.png', '/pemrograman/favicon.svg'),
     '3d': ('/alatku/dimensiku.html', 'Dimensiku: Desain 3D Online Gratis', 'Buat tulisan, logo, ikon, dan animasi 3D di browser, lalu unduh sebagai gambar, video, atau file 3D.', 'og-3d.jpg', 'ikon-dimensiku.svg'),
     'fotoku': ('/alatku/fotoku.html', 'Fotoku: Edit Foto Berlapis Online seperti Photoshop', 'Lapisan, topeng, kurva, penghilang noda, filter, efek teks, dan berkas PSD, langsung di browser.', 'og-foto.jpg', 'ikon-fotoku.svg'),
