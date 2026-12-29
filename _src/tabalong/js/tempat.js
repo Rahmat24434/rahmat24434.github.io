@@ -106,6 +106,7 @@ const terdekat = (g, t) => { const p = posisi(g), q = g.keliling.titik.filter(a 
 
 /** panel untuk satu tempat */
 export function bukaTempat(g, t) {
+  if (!JNS[t.j]) return;
   const J = JNS[t.j], [bk, ket] = buka(t.j, t.sub), T = g.keliling.T, D = t.j === 'dinas' ? DINAS[t.sub][0] : ''; const A = aksi(g, t, bk).filter(Boolean); if (t.f >= 0) bunyi('klik'); const kc = T.kec[t.kec] || '';
   return U.panel({ judul: t.n, sub: `${J[0]}${kc ? ', Kecamatan ' + kc : ''}. ${ket}.`, kelas: 'kecil tmpq', isi: (e, x) => { e.innerHTML = `${t.f >= 0 ? `<button class="ftw" data-f><img src="${g.akar}foto/${t.f}.webp" alt="Foto ${U.aman(t.n)}"></button>` : ''}${D ? `<p class="teks">${D}</p>` : ''}<div class="daftar">${A.map(([i, n, k, , m], q) => `<button class="dbr" data-i="${q}" ${m ? 'disabled' : ''}>${ik(i)}<div><b>${n}</b><small>${k}</small></div>${m ? ti('cek') : ti('kanan')}</button>`).join('')}</div><div class="baris kiri" style="margin-top:.8em"><button class="tb kc" data-m>Lihat di Google Maps</button></div>`; e.onclick = v => { if (v.target.closest('[data-m]')) return Pt.jendelaMaps(t.n, t.x, t.y); if (v.target.closest('[data-f]')) return Hp.lihatFoto(g, t.f); const b = v.target.closest('[data-i]'); if (!b || b.disabled) return; bunyi('klik'); x(); A[+b.dataset.i][3](); }; } }).janji;
 }

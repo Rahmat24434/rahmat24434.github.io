@@ -15506,5 +15506,485 @@
 "Sebagian berkas belum bisa diunduh. Periksa jaringan, lalu coba lagi. Permainanmu aman.": [
 "Some files could not be downloaded. Check your network, then try again. Your game is safe.",
 "Sabagian barkas balum kawa diunduh. Pariksa jaringan, lalu cubai lagi. Parmainan ikam aman."
+],
+"Naik kendaraan dulu, lalu tekan V.": [
+"Get on a vehicle first, then press V.",
+"Naik kandaraan dahulu, imbah itu picik V."
+],
+"Mode kemudi. Dorong tongkat ke atas untuk gas, ke samping untuk belok.": [
+"Driving mode. Push the stick up for gas, sideways to steer.",
+"Mode kamudi. Tulak tungkat ka atas gasan gas, ka samping gasan mambilok."
+],
+"Mode kemudi. W gas, S rem, A dan D belok, V keluar.": [
+"Driving mode. W gas, S brake, A and D steer, V to leave.",
+"Mode kamudi. W gas, S rim, A wan D mambilok, V kaluar."
+],
+"Tersangkut? Kembali ke jalan": [
+"Stuck? Back to the road",
+"Tasangkut kah? Bulik ka jalan"
+],
+"Hadapkan pandangan ke utara": [
+"Face the view north",
+"Hadapakan pandangan ka utara"
+],
+"Putar pandangan ke kiri": [
+"Turn the view left",
+"Putar pandangan ka kiwa"
+],
+"Putar pandangan ke kanan": [
+"Turn the view right",
+"Putar pandangan ka kanan"
+],
+"Kemudi": [
+"Drive",
+"Kamudi"
+],
+"Perjalanan": [
+"Journey",
+"Bajalanan"
+],
+"Masukan": [
+"Feedback",
+"Masukan"
+],
+"Bahasa": [
+"Language",
+"Bahasa"
+],
+"Paket": [
+"Preset",
+"Pakit"
+],
+"Batas FPS": [
+"FPS limit",
+"Watas FPS"
+],
+"Getaran layar": [
+"Screen shake",
+"Gataran layar"
+],
+"Latar menu hidup": [
+"Live menu background",
+"Latar menu hidup"
+],
+"Bantuan": [
+"Help",
+"Bantuan"
+],
+"Kembali ke jalan": [
+"Back to the road",
+"Bulik ka jalan"
+],
+"Beri masukan": [
+"Give feedback",
+"Bari masukan"
+],
+"Catatan galat": [
+"Error log",
+"Catatan galat"
+],
+"Ulangi pengenalan": [
+"Replay the intro",
+"Ulangi pangajaran"
+],
+"Hemat": [
+"Light",
+"Himat"
+],
+"Seimbang": [
+"Balanced",
+"Saimbang"
+],
+"Indah": [
+"Beautiful",
+"Bungas"
+],
+"Bebas": [
+"Unlimited",
+"Bibas"
+],
+"Mati": [
+"Off",
+"Mati"
+],
+"Tipis": [
+"Subtle",
+"Nipis"
+],
+"Nyala": [
+"On",
+"Manyala"
+],
+"Paket dipasang. Grafik berubah setelah halaman dimuat ulang.": [
+"Preset applied. Graphics change after you reload the page.",
+"Pakit dipasang. Grafik barubah imbah halaman dibuka pulang."
+],
+"Pengenalan muncul saat kamu keluar warung.": [
+"The intro appears when you leave the shop.",
+"Pangajaran muncul wayah ikam kaluar warung."
+],
+"Mesinnya mati mendadak, Ding.": [
+"The engine just died on me.",
+"Masinnya mati takajut, Ding."
+],
+"Lampu hazard sudah kunyalakan, segitiganya juga.": [
+"I've got the hazards on, and the triangle out.",
+"Lampu hazard sudah kuhidupakan, sagitiganya jua."
+],
+"Bisa bantu dorong sebentar kah?": [
+"Could you help push for a bit?",
+"Kawa kah manulungi manyurung satumat?"
+],
+"Pelan-pelan, sedang tambal jalan.": [
+"Slow down, we're patching the road.",
+"Lalaunan, lagi manambal jalan."
+],
+"Sebentar lagi mulus, sabar lah.": [
+"It'll be smooth soon, bear with us.",
+"Satumat lagi mulus, sabar lah."
+],
+"Lewat sebelah sana, masih muat.": [
+"Pass on that side, there's room.",
+"Lalu subalah sana, masih muat."
+],
+"Kerucutnya jangan ditabrak, ya.": [
+"Mind the cones, please.",
+"Karucutnya jangan ditabrak, lah."
+],
+"Panas begini, minum dulu.": [
+"It's hot, have a drink first.",
+"Panas kaya ini, minum dahulu."
+],
+"Bantu dorong mobil": [
+"Help push the car",
+"Tulungi manyurung mutur"
+],
+":) Hidup! Mesinnya hidup. Ini buat beli minum, lah.": [
+":) It started! The engine's running. Here, get yourself a drink.",
+":) Hidup! Masinnya hidup. Ini gasan manukar minum, lah."
+],
+"Lain kali kucek aki sebelum berangkat.": [
+"Next time I'll check the battery before leaving.",
+"Kaina kuparisa aki sabalum tulak."
+],
+"Mobilnya jalan lagi. {} untukmu.": [
+"The car is running again. {} for you.",
+"Muturnya bajalan pulang. {} gasan ikam."
+],
+"Periksa paket yang jatuh": [
+"Check the fallen parcel",
+"Parisa pakit nang gugur"
+],
+"Paket jatuh di jalan": [
+"A parcel on the road",
+"Pakit gugur di jalan"
+],
+"Alamatnya masih terbaca, juga nomor telepon penerimanya.": [
+"The address is still readable, and so is the receiver's number.",
+"Alamatnya masih tabaca, numur telepon panarimanya jua."
+],
+"Hubungi penerima": [
+"Call the receiver",
+"Talipun panarimanya"
+],
+"Biarkan saja": [
+"Leave it",
+"Biarakan haja"
+],
+"Penerimanya datang dan berterima kasih. {} dan nama baikmu naik.": [
+"The receiver came and thanked you. {} and a better reputation.",
+"Panarimanya datang wan batarima kasih. {} wan ngaran baik ikam naik."
+],
+"Tombol ini dipakai saat keliling.": [
+"This button works while you are out exploring.",
+"Tombul ini dipakai wayah bakuliling."
+],
+"Kamu kembali ke jalan terdekat. Barang bawaanmu tetap aman.": [
+"You are back on the nearest road. Everything you carry is safe.",
+"Ikam bulik ka jalan nang paraknya. Barang ikam tatap aman."
+],
+"Sekarang": [
+"Now",
+"Wayah ini"
+],
+"Pagi": [
+"Morning",
+"Baisukan"
+],
+"Siang": [
+"Midday",
+"Tangah hari"
+],
+"Senja": [
+"Dusk",
+"Sanja"
+],
+"Malam": [
+"Night",
+"Malam"
+],
+"Buka drone saat sedang keliling.": [
+"Open the drone while you are out exploring.",
+"Buka drone wayah lagi bakuliling."
+],
+"Ambil foto": [
+"Take photo",
+"Ambil foto"
+],
+"Mengitari": [
+"Orbit",
+"Mangulilingi"
+],
+"Tanda lokasi": [
+"Location tag",
+"Tanda lokasi"
+],
+"Geser satu jari untuk terbang, dua jari untuk zum dan putar.": [
+"Drag one finger to fly, two fingers to zoom and turn.",
+"Gisir satu jari gasan tarabang, dua jari gasan zum wan putar."
+],
+"WASD atau seret untuk terbang, roda untuk tinggi, klik kanan untuk putar, spasi untuk foto.": [
+"WASD or drag to fly, wheel for height, right-click to turn, space for a photo.",
+"WASD atawa saret gasan tarabang, ruda gasan tinggi, klik kanan gasan putar, spasi gasan foto."
+],
+"{}Kecamatan {}, Tabalong": [
+"{}{} District, Tabalong",
+"{}Kacamatan {}, Tabalong"
+],
+"Foto tersimpan di perangkatmu.": [
+"Photo saved to your device.",
+"Foto tasimpan di pakakas ikam."
+],
+"Perjalananmu": [
+"Your journey",
+"Bajalanan ikam"
+],
+"{} dari {} tempat sudah didatangi. Lewat saja di dekatnya, tercatat sendiri.": [
+"{} of {} places visited. Just pass nearby and it is recorded.",
+"{} matan {} wadah sudah didatangi. Lalu haja di paraknya, tacatat saurang."
+],
+"Desa {}/{}{}": [
+"Villages {}/{}{}",
+"Desa {}/{}{}"
+],
+"Mulai di sini": [
+"Start here",
+"Mulai di sini"
+],
+"Selesaikan dulu pekerjaan atau antaranmu.": [
+"Finish your job or delivery first.",
+"Tuntungakan dahulu gawian atawa antaran ikam."
+],
+"Mulai dari": [
+"Start from",
+"Mulai matan"
+],
+"Kamu berpindah ke kecamatan ini. Kendaraanmu ikut dan tidak ada biaya.": [
+"You move to this district. Your vehicle comes along, free of charge.",
+"Ikam bapindah ka kacamatan ini. Kandaraan ikam umpat, kadada ongkosnya."
+],
+"Pindah": [
+"Move",
+"Bapindah"
+],
+"Geser tongkat di kiri bawah untuk berjalan.": [
+"Drag the stick at the bottom left to walk.",
+"Gisir tungkat di kiwa bawah gasan bajalan."
+],
+"Tekan W A S D atau panah untuk berjalan.": [
+"Press W A S D or the arrows to walk.",
+"Picik W A S D atawa panah gasan bajalan."
+],
+"Putar dua jari di layar untuk melihat sekeliling.": [
+"Twist two fingers on the screen to look around.",
+"Putar dua jari di layar gasan malihat sakuliling."
+],
+"Tahan klik kanan lalu geser untuk melihat sekeliling, 360 derajat.": [
+"Hold right-click and drag to look around, 360 degrees.",
+"Tahani klik kanan lalu gisir gasan malihat sakuliling, 360 darajat."
+],
+"Cubit layar untuk mendekat atau menjauh.": [
+"Pinch the screen to zoom in or out.",
+"Cubit layar gasan maparak atawa manjauh."
+],
+"Putar roda tetikus untuk mendekat atau menjauh.": [
+"Scroll the mouse wheel to zoom in or out.",
+"Putar ruda tikus gasan maparak atawa manjauh."
+],
+"Tombol kuning di bawah untuk bicara, masuk, dan membeli.": [
+"The yellow button below lets you talk, enter, and buy.",
+"Tombul kuning di bawah gasan bapandir, masuk, wan manukar."
+],
+"Tekan E untuk bicara, masuk, dan membeli.": [
+"Press E to talk, enter, and buy.",
+"Picik E gasan bapandir, masuk, wan manukar."
+],
+"Dekati motormu, ketuk Naik. Setelah itu coba tombol Kemudi.": [
+"Walk to your motorbike and tap Get on. Then try the Drive button.",
+"Paraki kandaraan ikam, tutuk Naik. Imbah itu cuba tombul Kamudi."
+],
+"Dekati motormu lalu tekan F. Setelah itu tekan V untuk mode kemudi.": [
+"Walk to your motorbike and press F. Then press V for driving mode.",
+"Paraki kandaraan ikam lalu picik F. Imbah itu picik V gasan mode kamudi."
+],
+"jalan tanpa nama": [
+"unnamed road",
+"jalan kadada ngaran"
+],
+"jauh dari jalan": [
+"far from any road",
+"jauh matan jalan"
+],
+"Salin teks ini": [
+"Copy this text",
+"Salin teks ini"
+],
+"Tersimpan di perangkat ini saja, paling banyak 25.": [
+"Stored on this device only, 25 at most.",
+"Tasimpan di pakakas ini haja, paling banyak 25."
+],
+"Kosongkan": [
+"Clear",
+"Kosongakan"
+],
+"Salin semua": [
+"Copy all",
+"Salin sabarataan"
+],
+"{}. {}{}. {} FPS, menit ke-{}.": [
+"{}. {}{}. {} FPS, minute {}.",
+"{}. {}{}. {} FPS, minit ka-{}."
+],
+"Belum ada galat. Semoga tetap begitu.": [
+"No errors yet. Let's keep it that way.",
+"Balum ada galat. Muga tatap kaya itu."
+],
+"Catatan galat tersalin.": [
+"Error log copied.",
+"Catatan galat tasalin."
+],
+"Kelancaran": [
+"Smoothness",
+"Kalancaran"
+],
+"Lancar": [
+"Smooth",
+"Lancar"
+],
+"Kadang patah": [
+"Sometimes choppy",
+"Kadang tasandat"
+],
+"Berat": [
+"Heavy",
+"Barat"
+],
+"Berkendara": [
+"Driving",
+"Bakandaraan"
+],
+"Enak": [
+"Good",
+"Nyaman"
+],
+"Perlu diperbaiki": [
+"Needs work",
+"Parlu dibaiki"
+],
+"Arah dan misi": [
+"Directions and missions",
+"Arah wan misi"
+],
+"Jelas": [
+"Clear",
+"Jalas"
+],
+"Kadang bingung": [
+"Sometimes confusing",
+"Kadang bingung"
+],
+"Tidak jelas": [
+"Unclear",
+"Kada jalas"
+],
+"Kemiripan dengan Tabalong": [
+"Likeness to Tabalong",
+"Kasarupaan wan Tabalong"
+],
+"Mirip": [
+"Close",
+"Sarupa"
+],
+"Lumayan": [
+"Fair",
+"Lumayan"
+],
+"Kurang": [
+"Not much",
+"Kurang"
+],
+"Masukan bermain": [
+"Playtest feedback",
+"Masukan bamainan"
+],
+"Kira-kira satu menit. Lokasi dan perangkatmu ditulis otomatis.": [
+"About one minute. Your location and device are filled in for you.",
+"Kira-kira saminit. Lokasi wan pakakas ikam ditulis saurang."
+],
+"Yang paling seru": [
+"The best part",
+"Nang paling rami"
+],
+"Yang mengganggu, dan di mana": [
+"What bothered you, and where",
+"Nang mangganggu, wan di mana"
+],
+"Salin": [
+"Copy",
+"Salin"
+],
+"Kirim lewat aplikasi lain": [
+"Send with another app",
+"Kirim lawan aplikasi lain"
+],
+"Masukan Keliling Tabalong": [
+"Around Tabalong feedback",
+"Masukan Bakuliling Tabalong"
+],
+"Seru:": [
+"Fun:",
+"Rami:"
+],
+"Mengganggu:": [
+"Bothersome:",
+"Mangganggu:"
+],
+"Lokasi: {}": [
+"Location: {}",
+"Lokasi: {}"
+],
+"Lama main: {} menit, {} FPS, grafik {}, layar {}x{}": [
+"Played: {} minutes, {} FPS, graphics {}, screen {}x{}",
+"Lawas main: {} minit, {} FPS, grafik {}, layar {}x{}"
+],
+"Galat tercatat: {}": [
+"Errors logged: {}",
+"Galat tacatat: {}"
+],
+"Masukan tersalin. Tempel di pesanmu.": [
+"Feedback copied. Paste it into your message.",
+"Masukan tasalin. Tapalakan di pasan ikam."
+],
+"Peta ini adaptasi untuk permainan. Jalan, sungai, dan letak desa memakai data terbuka, sedangkan bangunan, ukuran, harga, tokoh, dan kegiatannya disederhanakan. Jangan dipakai untuk navigasi, keadaan darurat, atau urusan resmi.": [
+"This map is adapted for a game. Roads, rivers, and village locations use open data, while buildings, sizes, prices, people, and activities are simplified. Do not use it for navigation, emergencies, or official matters.",
+"Peta ini disasuaiakan gasan parmainan. Jalan, sungai, wan andakan desa mamakai data tabuka, amun wangunan, ukuran, harga, urang, wan gawiannya disadarhanakan. Jangan dipakai gasan navigasi, kaadaan darurat, atawa urusan rasmi."
+],
+"WASD atau panah untuk bergerak, Shift lari, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V mode kemudi, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP.": [
+"WASD or arrows to move, Shift to run, E action, Q second action, F get on or off a vehicle, H horn, + and - change the view distance, right-click turns the view, Z and X turn it 45 degrees, C faces north, V driving mode, U back to the road, O drone, G autopilot, M map, B bag, P phone.",
+"WASD atawa panah gasan bagarak, Shift bukah, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H klakson, + wan - maatur jauh pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V mode kamudi, U bulik ka jalan, O drone, G jalan saurang, M peta, B tas, P HP."
+],
+"Ini area tenang. Klakson disimpan dulu.": [
+"This is a quiet area. Save the horn for later.",
+"Ini wadah hinak. Klakson disimpan dahulu."
 ]
 }

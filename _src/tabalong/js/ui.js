@@ -29,6 +29,8 @@ export const tanya = (judul, teks, opsi = ['Ya', 'Batal'], kelas = 'kecil') => p
 
 // ---------- percakapan ----------
 export const potret = (id, r = 'p') => { const n = id === 'pemain' ? 'pemain_' + S.jk : id; return `${AK}potret/${n}-${r}.webp`; };
+/** muka warga: tiap warga punya potret sendiri, sama dengan warna bajunya di dunia */
+export const muka = o => !o.mis && o.w >= 10 && o.w < 18 && /^(julak2?|utuh|pemuda2|pakrt|petani|pns|ojek|tambang|acil[23]?|mahasiswi|anak2?)$/.test(o.n) ? `${o.n}_${Math.round(o.w - 10)}` : o.n;
 const RAUT = { ':)': 'pb', ':(': 'pd', ':o': 'pk' };
 /** dialog('nini', ['kalimat', ['pemain','jawab']], ['pilihan']) -> indeks pilihan */
 export function dialog(siapa, kalimat, opsi, lain = {}) {

@@ -23,14 +23,21 @@ const awal = () => ({
 });
 export let S = awal();
 const buka = t => { try { return JSON.parse(t); } catch (e) { return null; } };
-export function muat() { let t = null; try { t = localStorage.getItem(KUNCI); } catch (e) { } const d = t && buka(t); if (!d || d.v !== 1) return false; const a = awal(); S = Object.assign(a, d); S.stat = Object.assign(awal().stat, d.stat); S.alat = Object.assign(awal().alat, d.alat); selaraskan(); return !!S.nama; }
-export const ada = () => { try { const d = buka(localStorage.getItem(KUNCI)); return d && d.nama ? d : null; } catch (e) { return null; } };
+// ---------- simpanan tetap aman saat peta atau aturan berubah ----------
+const PETA = 3, CAD = KUNCI + '-cad', angka = (v, d, a = 0, b = 1e12) => typeof v === 'number' && isFinite(v) ? Math.min(b, Math.max(a, v)) : d;
+/** isian yang hilang dilengkapi, yang rusak diganti nilai awal, yang tidak dikenal dibuang; uang dan kemajuan tidak pernah dikurangi */
+export function rapikan(d) { const a = awal(); for (const k in a) { const u = a[k], v = d[k]; if (v === undefined || (u !== null && typeof u === 'object' && (v === null || typeof v !== 'object' || Array.isArray(u) !== Array.isArray(v)))) d[k] = u; } for (const k of ['uang', 'kenyang', 'tenaga', 'sehat', 'rep']) d[k] = angka(d[k], a[k], 0, k === 'uang' ? 1e12 : k === 'rep' ? 5 : 100); for (const id in d.stok) if (!BARANG[id]) delete d.stok[id]; for (const id in d.tas) if (!(d.tas[id] > 0)) delete d.tas[id]; for (const k in d.punya) if (!KENDARAAN[k]) delete d.punya[k]; if (!KENDARAAN[d.kend]) d.kend = 'motor'; if (!d.punya.motor && !Object.keys(d.punya).length) d.punya.motor = 1; if (d.pos && !(Array.isArray(d.pos) && d.pos.slice(0, 2).every(isFinite))) d.pos = null; if (d.turun && !(Array.isArray(d.turun) && d.turun.every(isFinite))) d.turun = null; if (d.kenal) { const K = Object.keys(d.kenal); if (K.length > 400) for (const k of K.slice(0, K.length - 400)) delete d.kenal[k]; } if (d.pesan.length > 60) d.pesan = d.pesan.slice(-60); if (d.sudah) for (const k in d.sudah) if (typeof d.sudah[k] === 'number' && d.sudah[k] < kini() - 6048e5) delete d.sudah[k]; if (d.peta !== PETA) { d.petaLama = d.peta || 1; d.peta = PETA; d.tujuan = null; } return d; }
+const baca = k => { try { const d = buka(localStorage.getItem(k)); return d && d.v === 1 && d.nama ? d : null; } catch (e) { return null; } };
+/** cadangan harian, dan satu lagi tepat sebelum simpanan disesuaikan dengan peta baru */
+function cadangkan(d) { try { const c = buka(localStorage.getItem(CAD)), h = Math.floor(Date.now() / 864e5); if (!c || c.h !== h || d.peta !== PETA) localStorage.setItem(CAD, JSON.stringify({ h, d })); } catch (e) { } }
+export function muat() { let d = baca(KUNCI); if (d) cadangkan(d); else { let c = null; try { c = buka(localStorage.getItem(CAD))?.d; } catch (e) { } if (!c || c.v !== 1 || !c.nama) return false; d = c; } d = rapikan(d); const a = awal(); S = Object.assign(a, d); S.stat = Object.assign(awal().stat, d.stat); S.alat = Object.assign(awal().alat, d.alat); selaraskan(); return !!S.nama; }
+export const ada = () => { const d = baca(KUNCI); if (d) return d; try { const c = buka(localStorage.getItem(CAD))?.d; return c && c.nama ? c : null; } catch (e) { return null; } };
 let tunda = 0;
 export function simpan(paksa) { const k = () => { tunda = 0; try { localStorage.setItem(KUNCI, JSON.stringify(S)); } catch (e) { } }; if (paksa) { clearTimeout(tunda); k(); } else if (!tunda) tunda = setTimeout(k, 1500); }
 export function baru(nama, jk, mudah) { S = awal(); S.nama = nama; S.jk = jk; S.mudah = mudah; selaraskan(); S.mulai = S.hari; S.dulu = kini(); simpan(true); }
-export function hapus() { try { localStorage.removeItem(KUNCI); } catch (e) { } S = awal(); }
+export function hapus() { try { localStorage.removeItem(KUNCI); localStorage.removeItem(CAD); } catch (e) { } S = awal(); }
 export const kode = () => { const b = new TextEncoder().encode(JSON.stringify(S)); let s = ''; for (const c of b) s += String.fromCharCode(c); return 'WB1.' + btoa(s); };
-export function dariKode(t) { t = t.trim(); if (!t.startsWith('WB1.')) return false; try { const s = atob(t.slice(4)), b = Uint8Array.from(s, c => c.charCodeAt(0)), d = JSON.parse(new TextDecoder().decode(b)); if (d.v !== 1 || !d.nama) return false; S = Object.assign(awal(), d); selaraskan(); simpan(true); return true; } catch (e) { return false; } }
+export function dariKode(t) { t = t.trim(); if (!t.startsWith('WB1.')) return false; try { const s = atob(t.slice(4)), b = Uint8Array.from(s, c => c.charCodeAt(0)), d = JSON.parse(new TextDecoder().decode(b)); if (d.v !== 1 || !d.nama) return false; S = Object.assign(awal(), rapikan(d)); selaraskan(); simpan(true); return true; } catch (e) { return false; } }
 export const batas = (v, a, b) => v < a ? a : v > b ? b : v, acak = (a, b) => a + Math.random() * (b - a), pilih = a => a[(Math.random() * a.length) | 0];
 /** tambah atau kurangi barang bawaan */
 export function tas(id, n) { if (n === undefined) return S.tas[id] || 0; const v = (S.tas[id] || 0) + n; if (v <= 0) delete S.tas[id]; else S.tas[id] = v; simpan(); return v; }
