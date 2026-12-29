@@ -33,6 +33,16 @@ export function diKotak(J, x0, y0, x1, y1, fn) {
   const c = new Set(); for (let u = Math.floor(x0 / G); u <= Math.floor(x1 / G); u++) for (let v = Math.floor(y0 / G); v <= Math.floor(y1 / G); v++) { const s = J.S.get(u * 4096 + v); if (!s) continue; for (let i = 0; i < s.length; i += 2) { const k = s[i] * 4096 + s[i + 1]; if (!c.has(k)) { c.add(k); fn(s[i], s[i + 1]); } } }
 }
 
+/** lantai jembatan satu ruas: ketinggian menurut jarak dari ujung, sedikit melengkung di tengah */
+export function dek(E, medan) {
+  if (E.dk) return E.dk; const P = E.P, n = P.length, z0 = medan(P[0], P[1]), z1 = medan(P[n - 2], P[n - 1]), H = Math.max(.35, Math.min(1.7, .25 + E.L * .024));
+  const f = s => { const t = Math.max(0, Math.min(1, s / (E.L || 1))), q = 2 * t - 1; return z0 + (z1 - z0) * t + H * (1 - q * q * q * q); }; f.H = H; return E.dk = f;
+}
+/** sel 64 m -> jembatan yang menyentuhnya */
+export function selJembatan(J) { const M = new Map(); J.E.forEach((E, i) => { if (!E.jb) return; const P = E.P, h = LEBAR[E.k] / 2 + 3; for (let j = 0; j + 3 < P.length; j += 2) for (let u = Math.floor((Math.min(P[j], P[j + 2]) - h) / 64); u <= Math.floor((Math.max(P[j], P[j + 2]) + h) / 64); u++) for (let v = Math.floor((Math.min(P[j + 1], P[j + 3]) - h) / 64); v <= Math.floor((Math.max(P[j + 1], P[j + 3]) + h) / 64); v++) { const k = u * 4096 + v; let c = M.get(k); if (!c) M.set(k, c = []); if (!c.includes(i)) c.push(i); } }); return M; }
+/** jembatan di bawah titik: [ruas, jarak dari ujung, jarak dari sumbu] */
+export function diJembatan(J, M, x, y, lebih = .5) { const c = M.get(Math.floor(x / 64) * 4096 + Math.floor(y / 64)); if (!c) return null; let r = null, d = 1e9; for (const i of c) { const E = J.E[i], P = E.P, hw = LEBAR[E.k] / 2 + lebih; for (let j = 0; j + 3 < P.length; j += 2) { const ax = P[j], ay = P[j + 1], dx = P[j + 2] - ax, dy = P[j + 3] - ay, l = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)), q = Math.hypot(ax + dx * t - x, ay + dy * t - y); if (q <= hw && q < d) { d = q; r = [E, E.S[j >> 1] + t * Math.sqrt(l), q]; } } } return r; }
+
 /** titik jalan terdekat; maksk = kelas paling kecil yang boleh */
 export function terdekat(J, x, y, maks = 400, maksk = 7, utama = false) {
   let d = maks, r = null;
@@ -71,7 +81,7 @@ export function pita(P, hw, tinggi, o, kelas, bahu = 1.1, x0 = 0, y0 = 0, langka
   const H = hw + bahu, dasar = o.v.length / 8; let s = 0; const L = Q.reduce((a, q, i) => i ? a + Math.hypot(q[0] - Q[i - 1][0], q[1] - Q[i - 1][1]) : 0, 0);
   for (let i = 0; i < Q.length; i++) { const p = Q[Math.max(0, i - 1)], q = Q[i], r = Q[Math.min(Q.length - 1, i + 1)]; let ax = q[0] - p[0], ay = q[1] - p[1], bx = r[0] - q[0], by = r[1] - q[1]; if (!i) { ax = bx; ay = by; } if (i === Q.length - 1) { bx = ax; by = ay; } const la = Math.hypot(ax, ay) || 1, lb = Math.hypot(bx, by) || 1; ax /= la; ay /= la; bx /= lb; by /= lb; let tx = ax + bx, ty = ay + by; const lt = Math.hypot(tx, ty) || 1; tx /= lt; ty /= lt; const c = Math.max(.55, tx * bx + ty * by), nx = -ty / c, ny = tx / c;
     if (i) s += la; const tp = Math.min(s, L - s);
-    for (const t of [-1, 1]) { const x = q[0] + nx * H * t, y = q[1] + ny * H * t; o.v.push(x - x0, y - y0, ujung ? ujung[0] + (ujung[1] - ujung[0]) * s / (L || 1) : tinggi(x, y), t * H, hw, s, tp, kelas); }
+    for (const t of [-1, 1]) { const x = q[0] + nx * H * t, y = q[1] + ny * H * t; o.v.push(x - x0, y - y0, ujung ? ujung(s) : tinggi(x, y), t * H, hw, s, tp, kelas); }
     if (i) { const k = dasar + i * 2; o.i.push(k - 2, k - 1, k, k - 1, k + 1, k); } }
 }
 export function cakram(x, y, hw, tinggi, o, kelas, bahu = 1.1, x0 = 0, y0 = 0) {
