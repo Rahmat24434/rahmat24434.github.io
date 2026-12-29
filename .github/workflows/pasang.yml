@@ -1,0 +1,11 @@
+name: Pasang kiriman
+on: {push: {paths: ['.github/workflows/pasang.yml']}}
+permissions: {contents: write}
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch -q --depth 1 origin dt-osm; for i in $(git ls-tree --name-only FETCH_HEAD kirim6/); do git show "FETCH_HEAD:$i" > "${i#kirim6/}"; done
+          echo 'de806ba1f2b4aaa62f6362727c422f9ac73a04388e69917b519432d48538f0ff  pasang.sh' | sha256sum -c && bash pasang.sh
