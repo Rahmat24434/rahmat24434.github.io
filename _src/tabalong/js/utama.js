@@ -61,9 +61,14 @@ g.bicara = async o => {
 // ---------- putaran utama ----------
 let tl = 0, pelan = 0, detik = 0;
 /** ketajaman mengikuti kekuatan perangkat: turun sedikit demi sedikit saat tersendat, naik lagi saat longgar */
-let tP = 0, tN = 0, atap = 1, tAtap = 0, layarMs = 16.7; const ukurLayar = [];
+let tP = 0, tN = 0, atap = 1, tAtap = 0, tUbah = 0, layarMs = 16.7; const ukurLayar = [];
 function aturTajam(dt, G) {
-  if (!G || g.atur.grafik !== 'auto') return; if (ukurLayar.length < 90) { ukurLayar.push(g.ms); if (ukurLayar.length === 90) layarMs = batas(Math.min(...ukurLayar.slice(30)), 6.9, 16.8); } const s = G.lyrSkala || 1, sasaran = Math.max(17.2, layarMs * 1.12); tAtap -= dt;
+  if (!G || g.atur.grafik !== 'auto') return; if (ukurLayar.length < 90) { ukurLayar.push(g.ms); if (ukurLayar.length === 90) layarMs = batas(Math.min(...ukurLayar.slice(30)), 6.9, 16.8); } const s = G.lyrSkala || 1, pelan = g.atur.fps === 30, sasaran = pelan ? 35.5 : Math.max(17.2, layarMs * 1.12), gp = G.msG || 0; tAtap -= dt; tUbah -= dt;
+  if (gp) { // kerja kartu gambar terukur: langsung ke ketajaman yang sanggup, tanpa menunggu tersendat
+    const tj = pelan ? 23 : sasaran * .70, setel = v => { G.lyrSkala = batas(v, .5, 1); G.msG = 0; tUbah = .9; tN = 0; }; if (tUbah > 0) return;
+    if (gp > tj * 1.08) { if (s > .51) return setel(s * Math.max(.72, Math.sqrt(tj / gp))); if (g.ms > sasaran * 1.18 && G.mutu > 0 && (tP += dt) > 2) { tP = 0; G.mutu--; setel(.8); } }
+    else { tP = 0; if (s < .99 && gp < tj * .8) { tN += dt; if (tN > 1.4) setel(s * Math.min(1.14, Math.sqrt(tj * .93 / gp))); } else tN = 0; } return;
+  }
   if (g.ms > sasaran * 1.18) { tP += dt; tN = 0; if (tP > (g.ms > 34 ? .5 : 1.1)) { tP = 0; if (s > .5) { atap = s * .96; tAtap = 45; G.lyrSkala = Math.max(.5, s * (g.ms > 34 ? .82 : .91)); g.ms = (g.ms + sasaran) / 2; } else if (G.mutu > 0) { G.mutu--; G.lyrSkala = .8; atap = 1; g.ms = sasaran; } } } else { tP = Math.max(0, tP - dt * 2); if (g.ms < sasaran) { tN += dt; const b = tAtap > 0 ? atap : 1; if (tN > 6 && s < b - .01) { tN = 0; G.lyrSkala = Math.min(b, s * 1.07); } } else tN = 0; }
 }
 let dtH = .0167, hut = 0, galatAkhir = '';
