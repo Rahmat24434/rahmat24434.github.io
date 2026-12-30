@@ -30,6 +30,7 @@ export function aturLaju(g, dt, K) {
   if (!ms || T.diam > 0) return;
   // bila kerja kartu gambar dan prosesor untuk permainan ini sama-sama ringan, bingkai yang terlambat berasal dari luar (aplikasi lain, peramban): menurunkan mutu tidak akan menolong
   const js = K.msJ || 99, ringan = gp > 0 && gp < sasaran * .42 && js < sasaran * .42, berat = pelan ? sasaran * 1.14 : ringan ? sasaran * 1.5 : Math.max(18.2, layar * 1.1), longgar = pelan ? sasaran : ringan ? sasaran * 1.25 : Math.max(17.4, layar * 1.05);
+  if (gp > 0 && ms > 3.5 * (gp + js + 8)) return; // jauh lebih lama dari yang kita kerjakan: peramban atau perangkat sedang menahan
   if (ms > berat) {
     T.n = 0; T.p += dt; if (T.p < (ms > sasaran * 1.8 ? .4 : .9) || T.uji) return; T.p = 0; const kartu = gp > 0 ? gp > ms * .55 : T.sia < 2;
     if (kartu && s > bawah + .01) { if (!gp) T.uji = [ms, s, 1.3]; T.atap = s * (gp ? .97 : .93); T.tA = 45; tajam(s * (ms > sasaran * 1.8 ? .78 : .89)); }
