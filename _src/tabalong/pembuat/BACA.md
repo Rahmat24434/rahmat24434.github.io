@@ -61,3 +61,4 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
 - `pintu.js`: pintu semua tempat lapang dan bisa dicapai dari jalan (`LH=2` untuk 3D).
 - `kepadatan.js` dan `lintasubin.js`: rumah yang bertumpuk atau menjorok ke jalan, di dalam satu ubin dan di antara ubin yang bersebelahan.
 - `hadaprumah.js`: berapa persen rumah yang pintunya menghadap jalan. `halamanpohon.js`: pohon di atas halaman semen. `tugujalan.js`: tugu dan gapura yang menjorok ke jalan. `waktuubin.js`: lama menyusun satu ubin.
+- `kameradekat.js`: kamera di belakang pengendara saat ada dinding, papan, atau pohon di dekatnya.
