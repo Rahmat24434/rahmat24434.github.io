@@ -1,5 +1,5 @@
 // Tapak padat bangunan: kotak-kotak setinggi badan yang dihitung dari model 3D aslinya (pembuat/dunia/tapak.mjs), jadi yang terlihat sebagai dinding memang tidak bisa ditembus.
-import TAPAK from './tapak.json'; const D2R = Math.PI / 180;
+import TAPAK from './tapak.json'; import HADAP from './hadap.json'; const D2R = Math.PI / 180;
 /** nama papan 2D -> [model 3D, sudut radian] */
 export function asalBenda(SP, n, s) { const l = SP.l?.[n]; return l ? [l[0], ((SP.s[n]?.ar || 0) + (s?.ax || 0) + (s?.f ? 180 : 0)) * D2R] : [n.replace(/-\d+$/, ''), (s?.ax || 0) * D2R]; }
 /** menambahkan kotak padat satu benda ke O (berderet enam: x, y, setengah panjang, setengah lebar, cos, sin); saring = kotak dunia [x0, y0, x1, y1] */
@@ -9,9 +9,19 @@ export function depanModel(m) { const L = TAPAK[m]; if (!L) return null; let y =
 /** nama papan 2D untuk satu entri tempat khusus */
 export const papanKhusus = (SP, k) => k[1] >= 0 ? k[0] + '-' + k[1] : SP.s[k[0]] ? k[0] : k[0] + '-0';
 export const punyaTapak = m => !!TAPAK[m];
+/** letak bangunan umum di pandangan 3D: k.r3 = [sudut putar, geser x, geser y] terhadap letaknya di pandangan atas */
+export function pasangHadap(L) { if (HADAP.n !== L.length) return []; const O = []; for (const [i, v] of Object.entries(HADAP.h)) { const k = L[i]; if (!k || k.r3) continue; k.r3 = [v[0] * D2R, v[1] || 0, v[2] || 0]; O.push(k); } return O; }
+/** seluruh alas bangunan umum termasuk halaman semennya, sebagai satu kotak */
+export function alasBenda(m, a, x, y, sk, O) { const L = HADAP.l?.[m]; if (!L) return; const c = Math.cos(a), s = Math.sin(a), u = (L[0] + L[2]) / 2, v = (L[1] + L[3]) / 2; O.push(x + (u * c - v * s) * sk, y + (u * s + v * c) * sk, (L[2] - L[0]) / 2 * sk, (L[3] - L[1]) / 2 * sk, c, s); }
+/** memindahkan titik x,y dari letak pandangan atas ke letak 3D bangunan k (atau sebaliknya bila b tidak benar) */
+export function pindah3(k, x, y, b = true) { const [t, gx, gy] = k.r3, c = Math.cos(t), s = b ? Math.sin(t) : -Math.sin(t), dx = x - k[2] - (b ? 0 : gx), dy = y - k[3] - (b ? 0 : gy); return [k[2] + dx * c - dy * s + (b ? gx : 0), k[3] + dx * s + dy * c + (b ? gy : 0)]; }
+/** bangunan umum yang punya pintu depan: di pandangan 3D diputar lurus menghadap jalannya. Sudut dan gesernya dihitung lebih dulu oleh pembuat/dunia/hadap.js ke js/hadap.json */
+export const PINTU = new Set(['sekolah', 'kdesa', 'kdesa2', 'kcamat', 'dinas1', 'dinas2', 'kantor', 'polisi', 'damkar', 'kantorpos', 'puskesmas', 'klinik', 'rsud', 'apotek', 'bank', 'masjid1', 'masjid2', 'masjidagung', 'langgar', 'gereja', 'rumahmakan', 'kafe', 'warungtenda', 'angkringan', 'cepatsaji', 'tokokue', 'minimarket', 'tokohp', 'tokobaju', 'tokobunga', 'tokomebel', 'tokobangunan', 'dealer', 'showroom', 'cucikendaraan', 'bengkel', 'pangkas', 'bioskop', 'karaoke', 'serbaguna', 'panti', 'hotelbesar', 'hotelsedang', 'penginapan', 'gym', 'gor', 'futsal', 'kampus', 'perpus', 'spbu', 'warungku', 'terminal', 'rumahbanjar', 'balaiadat', 'nuruliman', 'masjidpusaka', 'kubahnafis']);
 /** rumah dan ruko di pandangan 3D selalu menghadap jalan terdekat: balik [sudut, jarak ke jalan] */
 export const RUMAH = /^(rm_|tk_|barak$|walet$|gudang$|pondok$)/;
 export function hadapJalan(R, x, y, a) { let bd = 1e9, bx = 0, by = -1; for (let i = 0; i < R.length; i += 6) { if (R[i + 5] > 7) continue; const ax = R[i], ay = R[i + 1], dx = R[i + 2] - ax, dy = R[i + 3] - ay, l = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)), px = ax + dx * t - x, py = ay + dy * t - y, q = px * px + py * py; if (q < bd) { bd = q; bx = px; by = py; } } return [Math.sin(a) * bx - Math.cos(a) * by < 0 ? a + Math.PI : a, Math.sqrt(bd)]; }
+/** sudut rumah di 3D: [dibalik saja, diputar seperempat lingkaran]; yang kedua hanya ada bila jalannya lebih ke samping daripada ke depan atau belakang */
+export function hadapEmpat(R, x, y, a) { let bd = 1e9, bx = 0, by = -1; for (let i = 0; i < R.length; i += 6) { if (R[i + 5] > 7) continue; const ax = R[i], ay = R[i + 1], dx = R[i + 2] - ax, dy = R[i + 3] - ay, l = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)), px = ax + dx * t - x, py = ay + dy * t - y, q = px * px + py * py; if (q < bd) { bd = q; bx = px; by = py; } } const d = Math.sin(a) * bx - Math.cos(a) * by, s = Math.cos(a) * bx + Math.sin(a) * by, b = d < 0 ? a + Math.PI : a; return Math.abs(s) > Math.abs(d) * 1.05 ? [b, s > 0 ? a + Math.PI / 2 : a - Math.PI / 2] : [b]; }
 /** dua kotak miring p dan q (mulai di i dan j) bertindih dengan jarak bebas m */
 export function tindih(p, i, q, j, m = 0) { const dx = q[j] - p[i], dy = q[j + 1] - p[i + 1], R = p[i + 2] + p[i + 3] + q[j + 2] + q[j + 3] + m; if (dx > R || dx < -R || dy > R || dy < -R) return false; for (let k = 0; k < 4; k++) { const o = k < 2 ? p : q, n = k < 2 ? i : j, c = k % 2 ? -o[n + 5] : o[n + 4], s = k % 2 ? o[n + 4] : o[n + 5], a = p[i + 2] * Math.abs(p[i + 4] * c + p[i + 5] * s) + p[i + 3] * Math.abs(p[i + 4] * s - p[i + 5] * c), b = q[j + 2] * Math.abs(q[j + 4] * c + q[j + 5] * s) + q[j + 3] * Math.abs(q[j + 4] * s - q[j + 5] * c); if (Math.abs(dx * c + dy * s) > a + b + m) return false; } return true; }
 /** halaman depan yang harus tetap lapang: kotak 5,6 m di depan pintu selebar bagian depan bangunan */

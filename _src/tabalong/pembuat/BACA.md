@@ -24,7 +24,11 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
 6. **Permainan**. `python3 _src/tabalong/build_tabalong.py`, lalu `python3 _src/build.py`.
 7. **Kalimat warga** (`isi/`). `ritme1.py` berisi kalimat tiap kecamatan menurut jam dan cuaca, `kawan1.py` dan `kawan2.py` berisi warga tetap beserta sapaannya
    dalam bahasa Indonesia, Inggris, dan Banjar. `pasang280.py` menulisnya ke `js/kawan.js` dan `bahasa/kamus.json`.
-8. **Aplikasi Android** (`android/`). Alurnya di `alur/android.yml`. Kunci tanda tangannya disimpan pemilik situs, tidak ada di sini.
+8. **Hadap bangunan umum di 3D** (`dunia/hadap.js`). Model 3D diputar lurus menghadap jalannya, termasuk kantor, sekolah, masjid, warung, dan rumah adat.
+   Sudut dan gesernya dihitung di dalam permainan yang sedang terbuka (`bash uji/jalan.sh uji/main.cjs dunia/hadap.js`) dan ditulis ke `js/hadap.json`.
+   Jalankan lagi setiap kali `tempat.json` berubah: berkas itu berurutan sama dengan daftar `khusus`, dan diabaikan bila banyaknya berbeda.
+   Rumah biasa tidak memakai berkas itu; hadapnya dihitung saat ubin disusun (`letak()` di `js/dunia.js`).
+9. **Aplikasi Android** (`android/`). Alurnya di `alur/android.yml`. Kunci tanda tangannya disimpan pemilik situs, tidak ada di sini.
 
 ## Uji
 
@@ -52,3 +56,8 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
 - `tepijalan.js` dan `ramaijalan.js`: pejalan kaki tidak menembus dinding, dan tidak ada orang atau kendaraan yang muncul mendadak saat melaju.
 - `pamerbenda.js`: semua benda kecil dari dekat.
 - `sudut.js`: sudut persimpangan yang membulat, dari atas dan 3D.
+- `hadapjalan.js` dan `bendahadap.js`: semua kegiatan, orang, tanaman, tiang, dan dinding di sekitar bangunan umum yang diputar; tidak boleh ada yang di jalan atau di dalam dinding. `LH=0` untuk pandangan atas.
+- `gantilihat.js`: berganti pandangan berulang di depan bangunan yang diputar.
+- `pintu.js`: pintu semua tempat lapang dan bisa dicapai dari jalan (`LH=2` untuk 3D).
+- `kepadatan.js` dan `lintasubin.js`: rumah yang bertumpuk atau menjorok ke jalan, di dalam satu ubin dan di antara ubin yang bersebelahan.
+- `hadaprumah.js`: berapa persen rumah yang pintunya menghadap jalan. `halamanpohon.js`: pohon di atas halaman semen. `tugujalan.js`: tugu dan gapura yang menjorok ke jalan. `waktuubin.js`: lama menyusun satu ubin.

@@ -35,7 +35,7 @@ export class Satwa {
     const maks = [9, 16, 26][K.mutu] ?? 16, baru = K.w - (K.wm || 0) < 3; if (this.L.length >= maks) return; for (let q = 0; q < (baru ? 4 : 1); q++) { if (!baru && Math.random() > .3) return; const a = acak(0, TAU), d = baru ? acak(12, 60) : acak(50, 74), x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d * .85, u = K.ubinDi(x, y); if (!u) continue; const j = this.pilihDi(x, y, u); if (!j || this.L.filter(o => jenis(o.j) === j).length > 3) continue; this.rombongan(j, x, y); }
   }
   /** kucing peliharaan menunggu di warung, dan ikut kalau kamu dekat */
-  peliharaan() { const q = S.kucing, K = this.g.keliling; if (!q) return; let o = this.L.find(a => a.pel); const w = K.T.warung, p = K.p; if (!o && Math.hypot(w[0] - p.x, w[1] - p.y) < 80) { const [x, y] = K.bebas(w[0] + 3.5, w[1] - 7.5); this.baru(q.j, x, y, { pel: 1, sb: 5 }); } }
+  peliharaan() { const q = S.kucing, K = this.g.keliling; if (!q) return; let o = this.L.find(a => a.pel); const w = K.depanPintu(K.pw, 2.4, -4.4), p = K.p; if (!o && Math.hypot(w[0] - p.x, w[1] - p.y) < 80) { const [x, y] = K.bebas(w[0], w[1]); this.baru(q.j, x, y, { pel: 1, sb: 5 }); } }
   halus(o, h, v, dt, bebas) { const K = this.g.keliling, n = jenis(o.j); o.h += sdt(o.h, h) * Math.min(1, dt * (BESAR.has(n) ? 2.6 : 7)); const x = o.x + Math.cos(o.h) * v * dt, y = o.y + Math.sin(o.h) * v * dt, a = K.D.air(x, y), b = n === 'itik' || n === 'kerbau' ? 6 : -.8; if (a > b || (!bebas && K.tabrak(x, y, BESAR.has(n) ? .9 : .25))) { o.v = 0; return false; } o.x = x; o.y = y; o.v = v; o.f += v * dt / LANGKAH[n]; return true; }
   gerak(dt, L = this.L, milik) {
     const K = this.g.keliling, p = K.p, bh = this.ada; for (const o of L) {
