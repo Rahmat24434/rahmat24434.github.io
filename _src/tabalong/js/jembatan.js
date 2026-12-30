@@ -1,7 +1,7 @@
 // Jembatan tiga dimensi di atas jaring jalan: rangka baja, beton, kayu ulin, gantung, titian rawa, jalan layang, dan gorong-gorong.
 // Tiap jembatan satu jala yang dibagi per potong supaya bisa diurutkan bersama orang, kendaraan, dan perahu di sekitarnya.
 import * as Jl from './jalan.js'; import { h32 } from './dunia.js';
-const C_ = 64, NAIK = 5.6, JR = 6, kunci = (x, y) => Math.floor(x / C_) * 4096 + Math.floor(y / C_), jepit = (v, a, b) => v < a ? a : v > b ? b : v;
+const C_ = 64, NAIK = 5.6, JR = 6, RUANG = 1.9, LANGKAH = 1.3, kunci = (x, y) => Math.floor(x / C_) * 4096 + Math.floor(y / C_), jepit = (v, a, b) => v < a ? a : v > b ? b : v;
 const BETON = [.66, .65, .62], GELAP = [.47, .46, .44], PUTIH = [.88, .88, .85], BATU = [.50, .48, .45], ULIN = [.44, .33, .235], ULIN2 = [.36, .265, .19], BAJA = [.62, .65, .67];
 const CATB = [[.27, .50, .36], [.80, .64, .22], [.36, .50, .62], [.62, .27, .20], [.66, .69, .71]], CATP = [[.80, .22, .17], [.16, .38, .66], [.15, .52, .32], [.90, .70, .14]];
 
@@ -52,15 +52,18 @@ export class Jembatan {
   profil(E) { return E.rp ? s => { const p = letak(E, s); let o = 0; for (const r of E.rp) { const q = r.a ? s : E.L - s; if (q < r.R) o = Math.max(o, NAIK * this.ofs(q / r.R)); } return this.D.medan(p[0], p[1]) + o; } : null; }
   /** lantai yang dipijak di titik ini; z = ketinggian sekarang (memilih lantai atas atau jalan di bawahnya) */
   tinggi(x, y, z) {
-    const D = this.D, c = this.M.get(kunci(x, y)), g = D.medan(x, y); if (!c) return g; let r = g, d = z === undefined ? 1e9 : Math.abs(z - g);
-    const coba = (h, ly) => { if (z === undefined) { if (!ly && h > r) r = h; return; } const q = Math.abs(z - h); if (q < d) { d = q; r = h; } };
-    for (const i of c) { const E = this.J.E[i], hw = Jl.LEBAR[E.k] / 2; if (E.jb) { const [s, m] = proyeksi(E, x, y); if (Math.abs(m) <= hw + .7) coba(D.lantai(E)(s), E.ly); } else if (E.rp) { const [s, m] = proyeksi(E, x, y), q = Math.abs(m) - hw - 1.2; let o = 0; for (const p of E.rp) { const t = p.a ? s : E.L - s; if (t < p.R) o = Math.max(o, NAIK * this.ofs(t / p.R)); } if (o > .05 && q < o * 1.5) coba(g + o * (q <= 0 ? 1 : 1 - q / (o * 1.5)), false); } }
+    const D = this.D, c = this.M.get(kunci(x, y)), g = D.medan(x, y); if (!c) return g; let r = g;
+    // lantai jembatan dan tanjakan dipijak bila ruang di bawahnya tidak cukup untuk orang berdiri, atau bila kita memang sudah setinggi lantainya
+    const coba = (h, ly) => { if (h > r && (z === undefined ? !ly : h - g < RUANG || z > h - LANGKAH)) r = h; };
+    for (const i of c) { const E = this.J.E[i], hw = Jl.LEBAR[E.k] / 2; if (E.jb) { const [s, m] = proyeksi(E, x, y); if (Math.abs(m) <= hw + .7) coba(D.lantai(E)(s), E.ly); } else if (E.rp) { const [s, m] = proyeksi(E, x, y, 12), q = Math.abs(m) - hw - 1.2; let o = 0; for (const p of E.rp) { const t = p.a ? s : E.L - s; if (t < 0 && !(t > -2 && z > g + NAIK - LANGKAH)) continue; /* di depan tembok ujung: ini jalan di bawahnya */ if (t < p.R) o = Math.max(o, NAIK * this.ofs(t / p.R)); } if (o > .05 && q < o * 1.5) coba(g + o * (q <= 0 ? 1 : 1 - q / (o * 1.5)), false); } }
     return r;
   }
   /** benda di atas lantai jembatan: [nomor ruas, s] */
   diAtas(x, y, z) { const c = this.M.get(kunci(x, y)); if (!c) return null; let r = null, d = 1.3; for (const i of c) { const E = this.J.E[i]; if (!E.jb) continue; const [s, m] = proyeksi(E, x, y, JR); if (Math.abs(m) > Jl.LEBAR[E.k] / 2 + 1) continue; const q = Math.abs(z - this.D.lantai(E)(s)); if (q < d) { d = q; r = [i, s]; } } return r; }
   /** pagar jembatan: tidak bisa ditembus dari samping */
   pagar(x0, y0, x1, y1, z) { const c = this.M.get(kunci(x1, y1)); if (!c) return false; for (const i of c) { const E = this.J.E[i]; if (!E.jb) continue; const w = Jl.LEBAR[E.k] / 2 + .25, a = proyeksi(E, x0, y0, 3), b = proyeksi(E, x1, y1, 3); if (a[0] < .8 || b[0] < .8 || a[0] > E.L - .8 || b[0] > E.L - .8) continue; if ((Math.abs(a[1]) < w) === (Math.abs(b[1]) < w)) continue; if (z !== undefined && Math.abs(z - this.D.lantai(E)(b[0])) > 2.2) continue; if (c.some(j => j !== i && (this.dalam(j, x0, y0, z) || this.dalam(j, x1, y1, z)))) continue; /* sambungan dua lantai: pagarnya terbuka */ return true; } return false; }
+  /** arah lantai jembatan di dekat titik ini dan arah ke tengahnya, untuk meluncur sepanjang pagarnya: [arah, nx, ny] */
+  arahDi(x, y) { let r = null, d = 1e9; for (const i of this.M.get(kunci(x, y)) || []) { const E = this.J.E[i]; if (!E.jb) continue; const [s, m] = proyeksi(E, x, y, 3); if (Math.abs(m) < d) { d = Math.abs(m); const h = tk(E, jepit(s, 0, E.L))[2], g = Math.abs(m) < Jl.LEBAR[E.k] / 2 + .25 ? -Math.sign(m || 1) : Math.sign(m); r = [h, -Math.sin(h) * g, Math.cos(h) * g]; } } return r; }
   dalam(i, x, y, z) { const E = this.J.E[i]; if (!E.jb) return false; const [s, m] = proyeksi(E, x, y, 3); return s > .05 && s < E.L - .05 && Math.abs(m) < Jl.LEBAR[E.k] / 2 && (z === undefined || Math.abs(z - this.D.lantai(E)(s)) < 1.6); }
 
   // ---------- jala ----------
