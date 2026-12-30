@@ -3,7 +3,7 @@ set -euo pipefail
 rm pasang.sh
 cat kirim.zip.?? > kirim.zip
 rm kirim.zip.??
-echo '6812a800cc5bc73ade6be275a92aff44239a51000a5583ed9720a34a8bb059c9  kirim.zip' | sha256sum -c
+echo '0ea16012eed4b5dbe157ebf7b7009923ad30e1771c25172a3d3a134b77ba7f60  kirim.zip' | sha256sum -c
 unzip -oq kirim.zip
 rm kirim.zip
 git config user.name 'github-actions[bot]'
