@@ -51,3 +51,4 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
 - `pulang.js` dan `teduh.js`: kegiatan mulai, selesai, atau kehujanan di depan mata; orangnya harus datang, pulang, atau berteduh dengan berjalan.
 - `tepijalan.js` dan `ramaijalan.js`: pejalan kaki tidak menembus dinding, dan tidak ada orang atau kendaraan yang muncul mendadak saat melaju.
 - `pamerbenda.js`: semua benda kecil dari dekat.
+- `sudut.js`: sudut persimpangan yang membulat, dari atas dan 3D.

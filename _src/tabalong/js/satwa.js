@@ -11,6 +11,8 @@ export const BUKU = {
 const KIND = { kucing2: 'kucing', kucing3: 'kucing', kambing2: 'kambing', ayam2: 'ayam' }, jenis = j => KIND[j] || j, BESAR = new Set(['sapi', 'kerbau', 'rusa']), TERBANG = new Set(['enggang', 'pipit', 'bangau']);
 const LAJU = { kucing: .8, ayam: .55, itik: .6, kambing: .7, sapi: .55, kerbau: .5, rusa: .9, bekantan: .8, enggang: 9, pipit: 6.5, bangau: 6 }, LANGKAH = { kucing: .13, ayam: .06, itik: .05, kambing: .19, sapi: .36, kerbau: .36, rusa: .28, bekantan: .18 };
 const NAMA_KUCING = ['Oyen', 'Manis', 'Belang', 'Kopi', 'Ketupat', 'Molly', 'Si Hitam', 'Langsat'];
+/** ternak besar tidak berkeliaran di taman kota, kantor, pasar, dan tempat ibadah */
+const UMUM = new Set(['taman', 'rth', 'tugu', 'masjid', 'langgar', 'gereja', 'pura', 'sekolah', 'kampus', 'sehat', 'klinik', 'dinas', 'kantor', 'kec', 'polisi', 'damkar', 'pasar', 'terminal', 'spbu', 'bank', 'hotel', 'toko', 'makan', 'gedung', 'perpus', 'pos']);
 export class Satwa {
   constructor(g) { this.g = g; this.L = []; this.t = 0; }
   bersih() { this.L = []; this.t = 0; }
@@ -19,8 +21,8 @@ export class Satwa {
   baru(j, x, y, o = {}) { const a = { j, x, y, ax: x, ay: y, h: acak(0, TAU), v: 0, f: Math.random() * 4, t: acak(0, 4), st: 'diam', z: 0, sb: 9, ...o }; this.L.push(a); return a; }
   /** pilih hewan yang cocok dengan tempat dan jam */
   pilihDi(x, y, u) {
-    const D = this.g.keliling.D, jm = S.menit / 60, siang = jm > 5.6 && jm < 18.2, r = u.rapat, a = D.air(x, y), ht = D.lahan(x, y, 0), sw = D.lahan(x, y, 1), hj = this.g.keliling.sk?.hujan > .3, W = [], ad = (n, w) => w > 0 && W.push([n, w]); if (hj) { ad('kucing', r > 30 ? 1 : 0); ad('itik', siang && a > -60 ? 1.4 : 0); } else {
-      ad('kucing', r > 90 ? 3 : r > 24 ? 1.6 : 0); if (siang) { ad('kambing', r > 8 && r < 160 ? 1.5 : 0); ad('sapi', r < 70 ? 1.3 : .1); ad('itik', a > -70 && r < 260 ? 2.4 : 0); ad('kerbau', y < 4000 && r < 40 && a > -160 && ht < .5 ? 1.8 : 0); ad('bekantan', ht > .55 && r < 6 && a > -120 ? 1.5 : 0); ad('pipit', r < 200 ? .9 : .3); ad('enggang', ht > .6 && r < 10 ? 1 : 0); ad('bangau', (jm > 16.3 || jm < 7.5) && a > -260 ? 1.4 : .15); } }
+    const D = this.g.keliling.D, jm = S.menit / 60, siang = jm > 5.6 && jm < 18.2, r = u.rapat, a = D.air(x, y), ht = D.lahan(x, y, 0), sw = D.lahan(x, y, 1), hj = this.g.keliling.sk?.hujan > .3, W = [], ad = (n, w) => w > 0 && W.push([n, w]), umum = this.g.keliling.titik.some(t => UMUM.has(t.j) && Math.abs(t.x - x) < 75 && Math.abs(t.y - y) < 75); if (hj) { ad('kucing', r > 30 ? 1 : 0); ad('itik', siang && a > -60 ? 1.4 : 0); } else {
+      ad('kucing', r > 90 ? 3 : r > 24 ? 1.6 : 0); if (siang) { ad('kambing', !umum && r > 8 && r < 160 ? 1.5 : 0); ad('sapi', umum ? 0 : r < 70 ? 1.3 : .1); ad('itik', a > -70 && r < 260 ? 2.4 : 0); ad('kerbau', y < 4000 && r < 40 && a > -160 && ht < .5 ? 1.8 : 0); ad('bekantan', ht > .55 && r < 6 && a > -120 ? 1.5 : 0); ad('pipit', r < 200 ? .9 : .3); ad('enggang', ht > .6 && r < 10 ? 1 : 0); ad('bangau', (jm > 16.3 || jm < 7.5) && a > -260 ? 1.4 : .15); } }
     let s = W.reduce((t, w) => t + w[1], 0) * Math.random(); for (const [n, w] of W) if ((s -= w) <= 0) return n; return null;
   }
   rombongan(j, x, y) {
