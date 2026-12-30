@@ -17,10 +17,17 @@ export function bongkarModel(buf, o, d) {
   const D = new ArrayBuffer(v * (U ? 24 : 20)), T = new Uint16Array(D, 0, v * 4), B = new Uint8Array(D), W = U && new Uint16Array(D, v * 20); for (let i = 0; i < v; i++) { const s = ur[i], a = i * 4, e = s * 4, f = s * 3, g = v * 8 + a, h = v * 12 + a, k = v * 16 + a; T[a] = P[e]; T[a + 1] = P[e + 1]; T[a + 2] = P[e + 2]; B[g] = b[nm + f]; B[g + 1] = b[nm + f + 1]; B[g + 2] = b[nm + f + 2]; B[h] = b[wn + f]; B[h + 1] = b[wn + f + 1]; B[h + 2] = b[wn + f + 2]; B[h + 3] = Math.min(255, b[ao + s] * 4); B[k] = b[bh + e]; B[k + 1] = b[bh + e + 1]; B[k + 2] = b[bh + e + 2]; B[k + 3] = b[bh + e + 3]; if (W) { W[i * 2] = U[s * 2]; W[i * 2 + 1] = U[s * 2 + 1]; } }
   return { D, I };
 }
-/** satu tokoh: { C: warna, K: bagian yang boleh berganti warna, F: letak tiap sikap (langkah) dan arah permukaan, siap jadi tekstur RGBA16UI selebar sel titik, I: segitiga } */
-export function bongkarOrang(buf, d, sel) {
-  const v = d.v, f = d.f.length, b = new Uint8Array(buf), n = v * f, m = n * 3, F = new Uint16Array(sel * 4), p = v * 5, na = p + m * 2, nb = na + n;
+/** letak dan arah permukaan f sikap mulai bita p: sikap pertama utuh, sisanya selisih dari yang pertama */
+function sikap(b, p, v, f, F) {
+  const n = v * f, m = n * 3, na = p + m * 2, nb = na + n;
   for (let k = 0; k < f; k++) for (let c = 0; c < 3; c++) { let x = 0; const a = p + (k * 3 + c) * v, o = k * v * 4 + c; for (let i = 0; i < v; i++) { const z = b[a + i] | b[a + m + i] << 8; x = x + ((z >> 1) ^ -(z & 1)) & 65535; F[o + i * 4] = k ? x + F[i * 4 + c] : x; } }
   for (let k = 0; k < f; k++) for (let i = 0, o = k * v * 4 + 3, j = k * v; i < v; i++, j++, o += 4) F[o] = k ? (b[na + j] + b[na + i] & 255) | (b[nb + j] + b[nb + i] & 255) << 8 : b[na + j] | b[nb + j] << 8;
+}
+/** sikap tambahan satu tokoh (seni3/mampat.py: gerak) */
+export function bongkarGerak(buf, v, f, sel) { const F = new Uint16Array(sel * 4); sikap(new Uint8Array(buf), 0, v, f, F); return F; }
+/** satu tokoh: { C: warna, K: bagian yang boleh berganti warna, F: letak tiap sikap (langkah) dan arah permukaan, siap jadi tekstur RGBA16UI selebar sel titik, I: segitiga } */
+export function bongkarOrang(buf, d, sel) {
+  const v = d.v, f = d.f.length, b = new Uint8Array(buf), n = v * f, F = new Uint16Array(sel * 4), p = v * 5, nb = p + n * 7;
+  sikap(b, p, v, f, F);
   const q = d.q; return { C: new Uint8Array(buf, 0, v * 4), K: new Uint8Array(buf, v * 4, v), F, I: segitiga(b, nb + n, Math.max(q[0], q[1] + q[2], q[3] + q[4]) * 3, 0) };
 }

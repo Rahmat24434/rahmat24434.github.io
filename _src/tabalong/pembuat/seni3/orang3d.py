@@ -18,6 +18,9 @@ F = {x[0]: x for x in NS['F']}
 for g in NS['PUNYA'].get(NM, []):
     hr, alt, L = NS['GERAK'][g]; [BK.append((f'{hr}{i if len(L) > 1 else ""}', (alt, i), fn)) for i, fn in enumerate(L)]
 if NM.startswith('pemain'): BK += [(k, (F[q][2], 0) if F[q][2] else None, F[q][3]) for k, q in (('c0', 'c00'), ('c1', 'c01'), ('s', 's0'), ('p', 'p0'), ('j', 'j0'))]
+NB = len(BK)                                                                       # sikap dasar; sisanya sikap tambahan (seni/sikap2.py) yang dikemas terpisah
+import sikap2; S2 = sikap2.buat(K, r, ay)
+for k in sikap2.PAKAI.get(NM, 'dn' if NM not in ('pengantin_l', 'pengantin_p') else ''): BK += [(f'{k}{i}', (alt, i) if alt else None, fn) for i, (alt, fn) in enumerate(S2[k])]
 # ---------- jala ringan per bagian, warna dipanggang ----------
 sikap(BK[0][2]); dg = bpy.context.evaluated_depsgraph_get(); T = []
 for o in isi():
@@ -177,7 +180,8 @@ for i, V in enumerate(G):
     W = np.zeros((n0, 3), 'f4'); W[:np_] = V; W[np_:] = V[np.argmax(V[:, 2])] * [1, 1, 0] + [0, 0, .9]
     if TL[i]: (a, n), v = TL[i]; W[a:a + n] = v
     E.append(W)
-E = np.stack(E)                                                                    # hadap: rotasi 0 = -y; di permainan arah 0 = +x
+E = np.stack(E); E[NB:, :, 2] = np.maximum(E[NB:, :, 2], .004)                      # sarung dan rok yang terjuntai saat duduk rebah di lantai, tidak tenggelam
+E = E                                                                    # hadap: rotasi 0 = -y; di permainan arah 0 = +x
 E = np.stack([-E[..., 1], E[..., 0], E[..., 2]], -1); F3 = I.reshape(-1, 3); nf = len(E); a = E.reshape(-1, 3).min(0); d = E.reshape(-1, 3).max(0) - a
 def okt(n):
     n = n / (np.abs(n).sum(-1, keepdims=True) + 1e-9); x, y, z = n[..., 0], n[..., 1], n[..., 2]; m = z < 0; x2, y2 = (1 - np.abs(y)) * np.where(x >= 0, 1, -1), (1 - np.abs(x)) * np.where(y >= 0, 1, -1); x, y = np.where(m, x2, x), np.where(m, y2, y); return (np.round((x * .5 + .5) * 15) * 16 + np.round((y * .5 + .5) * 15)).astype('u2')
@@ -191,4 +195,4 @@ for i in range(nf):
             N = Vector(n[j]); u = N.orthogonal().normalized(); w = N.cross(u); o_ = Vector(p[j]) + N * .008; z = 0
             for k in range(24): c_ = math.sqrt(1 - (k + .5) / 24); q_ = math.sqrt(1 - c_ * c_); h_ = 6.283 * k / g; y_ = t.ray_cast(o_, u * (q_ * math.cos(h_)) + w * (q_ * math.sin(h_)) + N * c_, .35); z += 0 if y_[0] is None else 1 - (y_[3] / .35) ** .8
             AO[j] = 1 - z / 24
-C = np.clip(np.where(C <= .0031308, C * 12.92, 1.055 * np.maximum(C, 1e-6) ** (1 / 2.4) - .055), 0, 1); W4 = np.concatenate([C, (.35 + .65 * AO)[:, None]], 1); W4 = (W4 * 255).round().astype('u1'); open(f'{KE}/{NM}.bin', 'wb').write(W4.tobytes() + D.tobytes() + I.astype('u2').tobytes()); json.dump(dict(v=int(n0), t=int(len(F3)), f=[x[0] for x in BK], a=[round(float(x), 4) for x in a], d=[round(float(x), 4) for x in d]), open(f'{KE}/{NM}.json', 'w')); print(f'{NM:12s} titik {n0:5d} segitiga {len(F3):5d} sikap {nf:3d} {os.path.getsize(KE + "/" + NM + ".bin") >> 10:4d} KB {time.time() - t0:.0f} dtk', flush=True)
+C = np.clip(np.where(C <= .0031308, C * 12.92, 1.055 * np.maximum(C, 1e-6) ** (1 / 2.4) - .055), 0, 1); W4 = np.concatenate([C, (.35 + .65 * AO)[:, None]], 1); W4 = (W4 * 255).round().astype('u1'); open(f'{KE}/{NM}.bin', 'wb').write(W4.tobytes() + D.tobytes() + I.astype('u2').tobytes()); json.dump(dict(v=int(n0), t=int(len(F3)), nb=NB, f=[x[0] for x in BK], a=[round(float(x), 4) for x in a], d=[round(float(x), 4) for x in d]), open(f'{KE}/{NM}.json', 'w')); print(f'{NM:12s} titik {n0:5d} segitiga {len(F3):5d} sikap {nf:3d} {os.path.getsize(KE + "/" + NM + ".bin") >> 10:4d} KB {time.time() - t0:.0f} dtk', flush=True)

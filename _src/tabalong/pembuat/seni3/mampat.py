@@ -24,3 +24,7 @@ def orang(c, P, N2, tn, H):
     """c warna (v,4), P sikap (f,v,3) meter dari sudut kotaknya, N2 arah (f,v,2) 0..63, tn tanda ganti warna, H daftar segitiga gabungan. Hasil: bita, jumlah titik, langkah"""
     ur, ba = urut(H.reshape(-1)); I = tanda(ba[H.reshape(-1)]); s = langkah(P.reshape(-1, 3).max(0)); Q = np.stack([bulat(P[i][ur], (0, 0, 0), s) for i in range(len(P))]); Q[1:] -= Q[:1]; w = N2[:, ur].copy(); w[1:] -= w[:1]
     return c[ur].tobytes() + tn[ur].tobytes() + bidang(zz(beda(Q.transpose(0, 2, 1)).reshape(-1, len(ur)))) + w[..., 0].tobytes() + w[..., 1].tobytes() + bidang(I.astype('u2')), len(ur), s
+def gerak(P, N2, H):
+    """sikap tambahan satu tokoh, urutan titiknya sama dengan orang(): sikap pertama utuh, sisanya selisih dari yang pertama"""
+    ur, _ = urut(H.reshape(-1)); s = langkah(P.reshape(-1, 3).max(0)); Q = np.stack([bulat(P[i][ur], (0, 0, 0), s) for i in range(len(P))]); Q[1:] -= Q[:1]; w = N2[:, ur].copy(); w[1:] -= w[:1]
+    return bidang(zz(beda(Q.transpose(0, 2, 1)).reshape(-1, len(ur)))) + w[..., 0].tobytes() + w[..., 1].tobytes(), s

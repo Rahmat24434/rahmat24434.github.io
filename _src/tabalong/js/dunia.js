@@ -8,6 +8,8 @@ export { h32 }; import { tepiJalan, cacat } from './mikro.js';
 const D2R = Math.PI / 180, A8 = i => (-78.75 + 22.5 * i) * D2R;
 
 const KECIL = new Set(['baksampah', 'tiangcctv', 'gawang', 'benderagolf', 'papandesa', 'jukung', 'rusa', 'dermaga']), ALAM = new Set(['riam', 'airterjun', 'goa', 'sutt', 'gapura', 'gapurabesar']);
+/** jari-jari batang setinggi badan, diukur dari bentuk 3D-nya (tiga/pohon.js dan pembuat/dunia/tiang.mjs). Semak dan pisang yang lunak bisa diterobos */
+const BATANG = { rindang1: .25, rindang2: .29, langsatb: .17, hutan1: .32, hutan2: .34, karet1: .14, karet2: .14, kelapa1: .16, kelapa2: .16, pinang: .09, sawit: .42, bambu: .48, tiang: .15, lampujalan: .16, tiangtrafo: .15, lampumerah: .09, tiangcctv: .22 };
 export class Dunia {
   constructor(akar, J, T, SP) { this.akar = akar; this.J = J; this.T = T; this.SP = SP; this.pt = new Map(); this.ub = new Map(); this.kh = new Map(); this.gl = null; this.lebatFaktor = 1; this.antre = new Map(); this.bersih = []; this.tambah = [];
     T.khusus.forEach((k, i) => { const c = Math.floor((k[2] - X0) / UB) * 4096 + Math.floor((k[3] - Y0) / UB); let s = this.kh.get(c); if (!s) this.kh.set(c, s = []); s.push(k); });
@@ -34,6 +36,8 @@ export class Dunia {
   tinggi = (x, y, z) => this.datar ? this.medan(x, y) : this.jb.tinggi(x, y, z);
   /** lantai jembatan; sementara memakai perkiraan selama petak ujungnya belum dimuat */
   lantai(E) { if (E.dk) return E.dk; const P = E.P, n = P.length, f = Jl.dek(E, this.medan); if (!this.adaPetak(P[0], P[1]) || !this.adaPetak(P[n - 2], P[n - 1])) E.dk = null; return f; }
+  /** seberapa jauh dasar sungai turun dari permukaan tanah di titik ini (sama dengan rumus di shader medan 3D); muka airnya sendiri MUKA_AIR di bawah tepi */
+  turunAir(x, y) { const a = this.air(x, y), l = (p, q) => { const t = Math.max(0, Math.min(1, (a - p) / (q - p))); return t * t * (3 - 2 * t); }; return a < -1.4 ? 0 : l(-1.4, 3.2) * 2.1 + l(3, 14) * 1.6; }
   adaPetak(x, y) { return !!this.petak(Math.floor((x - X0) / CH), Math.floor((y - Y0) / CH))?.siap; }
   medan = (x, y) => { const i = Math.floor((x - X0) / CH), j = Math.floor((y - Y0) / CH), p = this.petak(i, j); if (!p || !p.siap) return this.zAkhir ?? 20; const u = (x - p.x0) / 50, v = (y - p.y0) / 50, a = Math.min(79, u | 0), b = Math.min(79, v | 0), f = u - a, g = v - b, z = p.z, k = b * 81 + a; return f + g < 1 ? z[k] + (z[k + 1] - z[k]) * f + (z[k + 81] - z[k]) * g : z[k + 82] + (z[k + 81] - z[k + 82]) * (1 - f) + (z[k + 1] - z[k + 82]) * (1 - g); };
   /** jarak ke tepi air dalam meter: positif = di dalam air */
@@ -92,6 +96,11 @@ export class Dunia {
       if (n) taruh(n, x, y, sk, 0, f); } }
     yield;
     const ux = { tx, ty, x0, y0, S, O, rapat, KH, R, WG, HW, ub: UB }; tepiJalan(this, ux, { x0, y0, UB, djalan, dbang, kosong, taruh, rapat, O, S, SP }); yield; ux.cc = cacat(this, ux); for (const [n, x, y, h, k] of this.rambu?.get(tx * 4096 + ty) || []) if (n === 'z') ux.cc.push({ j: 15, x, y, h, hw: Jl.LEBAR[k] / 2 * .93, hl: 1.75, st: 0, k }); yield; { const LP = this.dekatTitik?.(x0, y0, UB, 40).filter(t => t.sub === 'bola') || [], TB = /^(kelapa|karet|rindang|hutan|pisang|semak|bunga2?$|ilalang|sawit|bambu|pinang|rumput)/, BD = [...ux.mk, ...ux.tg, ...RB]; if (LP.length || BD.length) for (let i = S.length - 1; i >= 0; i--) { const s = S[i]; if (!TB.test(s.n)) continue; if (LP.some(t => Math.hypot(t.x - s.x, (t.y - s.y) * 1.25) < 42) || BD.some(m => Math.abs(m.x - s.x) < 2.6 && s.y - m.y > -8 && s.y - m.y < 1.6)) S.splice(i, 1); } } S.sort((a, b) => b.y - a.y); this.padat(ux); return ux;
+  }
+  /** batang pohon dan tiang satu ubin, dibagi per kotak 10 m supaya pencariannya murah: [x, y, jari-jari, bendanya] */
+  batang(u) {
+    if (u.bt && u.bt.S === u.S && u.bt.n === u.S.length) return u.bt; const G = u.bt = new Map(); G.S = u.S; G.n = u.S.length; const taruh = (x, y, r, s) => { const k = Math.floor((x - u.x0) / 10) * 64 + Math.floor((y - u.y0) / 10); let L = G.get(k); if (!L) G.set(k, L = []); L.push([x, y, r, s]); };
+    for (const s of u.S) { const n = s.n, r = BATANG[n] ?? BATANG[n.replace(/-\d+$/, '')]; if (!r) continue; if (n.startsWith('tiangtrafo')) { const a = (s.ax || 0) * Math.PI / 180; for (const g of [.8, -.8]) taruh(s.x + Math.cos(a) * g, s.y + Math.sin(a) * g, r, s); } else taruh(s.x, s.y, r * (s.sk || 1), s); } return G;
   }
   /** kotak padat satu ubin: bangunan di ubin ini, ditambah bangunan besar dari ubin sebelah yang menjorok ke sini */
   padat(u) { const T = u.T = Object.assign([], { rumah: 1 }), B = u.T3 = Object.assign([], { rumah: 1 }), SP = this.SP, q = [u.x0 - 2, u.y0 - 2, u.x0 + UB + 2, u.y0 + UB + 2]; for (const s of u.S) { const [m, a] = asalBenda(SP, s.n, s); if (kotakBenda(m, a, s.x, s.y, s.sk, T)) kotakBenda(m, RUMAH.test(m) ? hadapJalan(u.R, s.x, s.y, a)[0] : a, s.x, s.y, s.sk, B); } for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (a || b) for (const k of this.kh.get((u.tx + a) * 4096 + u.ty + b) || []) { const n = papanKhusus(SP, k); if (!SP.s[n]) continue; const [m, w] = asalBenda(SP, n); kotakBenda(m, w, k[2], k[3], k[6], T, q); kotakBenda(m, w, k[2], k[3], k[6], B, q); } }

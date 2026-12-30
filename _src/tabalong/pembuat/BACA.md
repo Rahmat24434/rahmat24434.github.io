@@ -17,7 +17,8 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
    `label*.cjs` menggambar papan dan kemasan. Pekerjaan berat dijalankan di GitHub Actions, lihat `alur/render*.yml`.
    Hasilnya dirapikan dengan `dunia/kemas.py`, `dunia/kemas2.py`, `dunia/kemascatur.py`, `dunia/plang.py`, dan `dunia/ekspor.py`.
 4. **Model 3D** (`seni3/`). `ekspor3d.py`, `orang3d.py`, dan `satwa3d.py` membuat jala ringan, `tingkat.py` membuat tingkat rincian,
-   `orang_kemas.py` dan `kemas3d.py` mengemasnya. `mampat.py` adalah pasangan dari `js/tiga/bongkar.js`.
+   `orang_kemas.py`, `kemasorang.py`, dan `kemas3d.py` mengemasnya. `seni/sikap2.py` berisi sikap duduk, menyapu, salat, dan lainnya.
+   `prop3.py` membuat perabot kecil untuk kegiatan warga. `dunia/tapak.mjs`, `dunia/ukurkend.mjs`, dan `dunia/tiang.mjs` mengukur bagian padatnya. `mampat.py` adalah pasangan dari `js/tiga/bongkar.js`.
    `tampak/` berisi program C kecil untuk menghitung segitiga yang terlihat.
 5. **Suara** (`suara/`). `ucap.txt` berisi kalimat, `cari.txt` berisi suara CC0 dari Freesound. Alurnya di `alur/suara*.yml`.
 6. **Permainan**. `python3 _src/tabalong/build_tabalong.py`, lalu `python3 _src/build.py`.
@@ -36,3 +37,8 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
 - `rendam2.js`: menyusuri ratusan kilometer untuk mencari galat.
 - `sentak.js`: mencari bagian yang membuat bingkai lama.
 - `ujilaju.mjs`: tiruan pengatur mutu gambar pada berbagai perangkat.
+- `salipan.js` dan `salipnpc.js`: lewat di samping kendaraan lain, dan kendaraan lain menyalip pemain yang berhenti.
+- `moncong.js` dan `batang.js`: menabrak dinding, pohon, dan tiang dari berbagai arah.
+- `antar.js`: jalan otomatis ke banyak tujuan dengan lalu lintas menyala.
+- `giattes.js` dan `giatdinding.js`: memotret kegiatan warga dan mencari orang yang berdiri di dalam dinding.
+- `sisir.js`: memotret setiap jenis bangunan khusus di letak aslinya.
