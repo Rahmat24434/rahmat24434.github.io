@@ -17074,5 +17074,377 @@
 "Tutup dulu percakapannya": [
 "Close the conversation first",
 "Tutup dahulu papandirannya"
+],
+"Harus apa sekarang?": [
+"What should I do now?",
+"Handak maulah apa wayahini?"
+],
+"ketuk tombol kuning di layar": [
+"tap the yellow button on the screen",
+"katuk tumbul kuning di layar"
+],
+"tekan E": [
+"press E",
+"picik E"
+],
+"Makan dulu": [
+"Eat first",
+"Makan dahulu"
+],
+"Perutmu hampir kosong, jalanmu jadi pelan. Di Tas masih ada {}. Ketuk Makan.": [
+"You're nearly starving, so you walk slowly. You still have {} in your bag. Tap Eat.",
+"Parut ikam parak kusung, bajalan jadi lambat. Di Tas magun ada {}. Katuk Makan."
+],
+"Buka Tas": [
+"Open Bag",
+"Buka Tas"
+],
+"Cari makan": [
+"Find food",
+"Cari makanan"
+],
+"Perutmu hampir kosong, jalanmu jadi pelan. Yang terdekat {}, {}. Berdiri di depannya, lalu {}.": [
+"You're nearly starving, so you walk slowly. The nearest place is {}, {}. Stand in front of it, then {}.",
+"Parut ikam parak kusung, bajalan jadi lambat. Nang paling parak {}, {}. Badiri di hadapannya, imbah itu {}."
+],
+"Antar ke sana": [
+"Take me there",
+"Bawai ka sana"
+],
+"Tenagamu hampir habis. Duduk sebentar memulihkannya, atau makan dan minum.": [
+"You're almost out of energy. Sitting for a while restores it, or eat and drink.",
+"Tanaga ikam parak habis. Duduk satumat mamulihakannya, atawa makan wan nginum."
+],
+"Badanmu kurang sehat": [
+"You're not feeling well",
+"Awak ikam kurang sihat"
+],
+"Berobat di {}, {}.": [
+"Get treated at {}, {}.",
+"Batatamba di {}, {}."
+],
+"Bensin tinggal sedikit": [
+"Low on petrol",
+"Bensin tinggal sadikit"
+],
+"Bensin habis": [
+"Out of petrol",
+"Bensin habis"
+],
+"Isi di {}, {}. Kios bensin di tepi jalan juga bisa.": [
+"Fill up at {}, {}. Roadside petrol stalls work too.",
+"Isii di {}, {}. Kios bensin di higa jalan kawa jua."
+],
+"Motor masih bisa didorong pelan ke kios bensin. Bisa juga telepon Rudi lewat HP, bagian Kontak.": [
+"You can still push the bike slowly to a petrol stall. Or call Rudi from your phone, under Contacts.",
+"Mutur magun kawa disurung lambat ka kios bensin. Kawa jua manilpun Rudi liwat HP, bagian Kontak."
+],
+"Antar ke SPBU": [
+"Take me to the petrol station",
+"Bawai ka SPBU"
+],
+"Buka Kontak": [
+"Open Contacts",
+"Buka Kontak"
+],
+"Kendaraanmu tertinggal": [
+"You left your vehicle behind",
+"Kandaraan ikam tatinggal"
+],
+"Terparkir {} dari sini.": [
+"Parked {} from here.",
+"Taparkir {} matan sini."
+],
+"Kembali ke kendaraan": [
+"Back to the vehicle",
+"Babulik ka kandaraan"
+],
+"kendaraanmu": [
+"your vehicle",
+"kandaraan ikam"
+],
+"pemiliknya": [
+"the owner",
+"ampunnya"
+],
+"Sudah tertangkap. Antar ke pemiliknya.": [
+"You've caught it. Take it to its owner.",
+"Sudah tatangkap. Atari ka ampunnya."
+],
+"Hewannya kurang dari 60 meter dari pemiliknya. Cari lingkaran kuning di tanah dan dengarkan suaranya.": [
+"The animal is less than 60 metres from its owner. Look for the yellow circle on the ground and listen for it.",
+"Binatangnya kurang pada 60 meter matan ampunnya. Cari lingkaran kuning di tanah wan dangarakan suaranya."
+],
+"Antar ke pemiliknya": [
+"Take it to the owner",
+"Atari ka ampunnya"
+],
+"Kembali ke sekitar situ": [
+"Go back to that area",
+"Babulik ka sakitar situ"
+],
+"tempat hewannya terakhir terlihat": [
+"where the animal was last seen",
+"wadah binatangnya pauncitan kalihatan"
+],
+"Ikuti garis hijau di jalan sampai ke orang yang bertanda seru, lalu {}. Ongkosnya {}.": [
+"Follow the green line on the road to the person with the exclamation mark, then {}. It pays {}.",
+"Umpati garis hijau di jalan sampai ka urang nang batanda saru, imbah itu {}. Ungkusnya {}."
+],
+"Tunjukkan jalan": [
+"Show the way",
+"Tunjuki jalannya"
+],
+"{} hasil kebun lagi": [
+"{} more crops",
+"{} hasil kabun lagi"
+],
+"{} {} lagi": [
+"{} more {}",
+"{} {} lagi"
+],
+"Kurang {}. Tanam dan panen di kebunmu di tepi sungai, dekat warung.": [
+"You still need {}. Plant and harvest in your garden by the river, near the shop.",
+"Kurang {}. Tanam wan panen di kabun ikam di higa sungai, parak warung."
+],
+"Antar ke kebun": [
+"Take me to the garden",
+"Bawai ka kabun"
+],
+"Kurang {}. Beli di pasar, bagian makanan dan hadiah. Yang terdekat {}, {}.": [
+"You still need {}. Buy it at a market, under food and gifts. The nearest is {}, {}.",
+"Kurang {}. Tukari di pasar, bagian makanan wan hadiah. Nang paling parak {}, {}."
+],
+"Antar ke pasar": [
+"Take me to the market",
+"Bawai ka pasar"
+],
+"Orangnya bertanda seru di atas kepala. Dekati, lalu {}.": [
+"The person has an exclamation mark overhead. Walk up, then {}.",
+"Urangnya batanda saru di atas kapala. Paraki, imbah itu {}."
+],
+"Datang ke tempatnya, lalu {} untuk memotret.": [
+"Go to the place, then {} to take the photo.",
+"Datangi wadahnya, imbah itu {} gasan mamutu."
+],
+"Kamu butuh kamera. Rudi di Mabuun menjualnya.": [
+"You need a camera. Rudi in Mabuun sells one.",
+"Ikam paralu kamera. Rudi di Mabuun manjualnya."
+],
+"Datang ke lingkaran kuning di tanah, lalu {}.": [
+"Go to the yellow circle on the ground, then {}.",
+"Datangi lingkaran kuning di tanah, imbah itu {}."
+],
+"Ini lanjutan cerita Album Nini. {} Jaraknya {}.": [
+"This continues the story of Nini's Album. {} It's {} away.",
+"Ini sambungan kisah Album Nini. {} Jaraknya {}."
+],
+"Mulai halaman album berikutnya": [
+"Start the next album page",
+"Mulai halaman album salanjutnya"
+],
+"Temui Nini di warung": [
+"Meet Nini at the shop",
+"Tamui Nini di warung"
+],
+"Ketuk Keluar warung. Nini akan menceritakan halaman berikutnya.": [
+"Tap Leave the shop. Nini will tell you about the next page.",
+"Katuk Kaluar warung. Nini cagar mangisahakan halaman salanjutnya."
+],
+"Nini menunggu dengan cerita untuk halaman {} Album Nini.": [
+"Nini is waiting with the story for page {} of Nini's Album.",
+"Nini mahadangi lawan kisah gasan halaman {} Album Nini."
+],
+"Isi rak warung": [
+"Stock the shelves",
+"Isii rak warung"
+],
+"Rakmu hampir kosong, jadi pembeli pulang. Beli barang lewat Stok, lalu taruh di rak.": [
+"Your shelves are nearly empty, so customers leave. Buy goods under Stock, then put them on the shelves.",
+"Rak ikam parak kusung, jadi panukar bulik. Tukar barang liwat Stok, imbah itu andak di rak."
+],
+"Buka Stok": [
+"Open Stock",
+"Buka Stok"
+],
+"Layani pembeli": [
+"Serve customers",
+"Layani panukar"
+],
+"Ketuk pembeli yang berdiri di depan meja, ambilkan barangnya dari rak, lalu hitung uangnya. Yang sabar memberi reputasi lebih tinggi.": [
+"Tap the customer standing at the counter, fetch their items from the shelf, then count the money. Patience earns a better reputation.",
+"Katuk panukar nang badiri di hadapan mija, ambilakan barangnya matan rak, imbah itu hitung duitnya. Nang sabar mambari riputasi labih tinggi."
+],
+"Lihat tugas level": [
+"See level tasks",
+"Lihat tugas level"
+],
+"Panen kebunmu": [
+"Harvest your garden",
+"Panen kabun ikam"
+],
+"{} petak sudah siap dipanen. Bawa ke kotak jual, atau pakai untuk memasak.": [
+"{} plots are ready to harvest. Take the crops to the selling box, or cook with them.",
+"{} patak sudah siap dipanen. Bawa ka kutak jual, atawa pakai gasan bamasak."
+],
+"Siram kebunmu": [
+"Water your garden",
+"Siram kabun ikam"
+],
+"{} petak kering. Tanaman yang kering berhenti tumbuh.": [
+"{} plots are dry. Dry plants stop growing.",
+"{} patak karing. Tanaman nang karing ampih tumbuh."
+],
+"Cari uang": [
+"Earn money",
+"Cari duit"
+],
+"Buka papan kerja, pilih antar barang atau ojek yang dekat. Ongkosnya dibayar begitu sampai.": [
+"Open the job board and pick a nearby delivery or ride. You're paid on arrival.",
+"Buka papan gawian, pilih atar barang atawa ujek nang parak. Ungkusnya dibayar bila sampai."
+],
+"Buka papan kerja": [
+"Open the job board",
+"Buka papan gawian"
+],
+"Ambil pekerjaan": [
+"Take a job",
+"Ambil gawian"
+],
+"Antar barang dan ojek dibayar begitu sampai. Daftarnya berganti tiap jam.": [
+"Deliveries and rides pay on arrival. The list changes every hour.",
+"Atar barang wan ujek dibayar bila sampai. Daftarnya baganti tiap jam."
+],
+"Sedang berlangsung. {}": [
+"On now. {}",
+"Lagi balangsung. {}"
+],
+"Lihat acara": [
+"See events",
+"Lihat acara"
+],
+"Datangi tempat wisata": [
+"Visit a sight",
+"Datangi wadah wisata"
+],
+"Yang terdekat dan belum kamu selesaikan: {}, {}. Tiap tempat memberi cap dan hadiah uang.": [
+"The nearest one you haven't finished: {}, {}. Each place gives a stamp and a cash reward.",
+"Nang paling parak wan balum ikam tuntungakan: {}, {}. Tiap wadah mambari cap wan hadiah duit."
+],
+"Kumpulkan kartu desa": [
+"Collect village cards",
+"Kumpulakan kartu desa"
+],
+"Singgah di dekat kantor desanya. Yang terdekat {}, {}.": [
+"Stop by the village office. The nearest is {}, {}.",
+"Singgah di parak kantur desanya. Nang paling parak {}, {}."
+],
+"Santai dulu": [
+"Relax for a while",
+"Basantai dahulu"
+],
+"Main catur di taman, memancing di tepi sungai, atau minum kopi. Tidak ada yang terburu-buru di sini.": [
+"Play chess in the park, fish by the river, or have a coffee. Nobody is in a hurry here.",
+"Main catur di taman, maunjun di higa sungai, atawa nginum kupi. Kadada nang tagagancang di sini."
+],
+"Cari meja catur": [
+"Find a chess table",
+"Cari mija catur"
+],
+"Dorong tongkat ke atas untuk gas, ke samping untuk belok, ke bawah untuk rem dan mundur. Ketuk Turun untuk turun.": [
+"Push the stick up for gas, sideways to turn, down to brake and reverse. Tap Get off to get off.",
+"Tulak tungkat ka atas gasan gas, ka samping gasan bilok, ka bawah gasan rim wan mundur. Katuk Turun gasan turun."
+],
+"Geser tongkat untuk berjalan. Ketuk Lari untuk berlari, Naik untuk naik kendaraan. Geser layar dengan satu jari untuk melihat sekeliling di pandangan 3D.": [
+"Drag the stick to walk. Tap Run to run, Get on to ride. Drag the screen with one finger to look around in 3D view.",
+"Gisir tungkat gasan bajalan. Katuk Bukah gasan bukah, Naik gasan naik kandaraan. Gisir layar lawan saikung jari gasan malihat sakuliling di pandangan 3D."
+],
+"W gas, S rem dan mundur, A dan D belok, H klakson, F turun, G jalan otomatis mengikuti rute.": [
+"W gas, S brake and reverse, A and D steer, H horn, F get off, G auto-drive along the route.",
+"W gas, S rim wan mundur, A wan D bilok, H kalaksun, F turun, G jalan utumatis maumpati rute."
+],
+"WASD berjalan, tahan Shift untuk berlari, E untuk tombol kuning, F naik kendaraan, M peta, V pandangan 3D atau dari atas.": [
+"WASD to walk, hold Shift to run, E for the yellow button, F to ride, M map, V 3D or top view.",
+"WASD bajalan, tahani Shift gasan bukah, E gasan tumbul kuning, F naik kandaraan, M peta, V pandangan 3D atawa matan atas."
+],
+"Pilihan lain": [
+"Other choices",
+"Pilihan lain"
+],
+"Cara bergerak": [
+"How to move",
+"Cara bagarak"
+],
+"Bingung mau apa? Ketuk tanda tanya di pojok atas.": [
+"Not sure what to do? Tap the question mark at the top.",
+"Bingung handak apa? Katuk tanda takun di pujuk atas."
+],
+"Bingung mau apa? Tekan T, atau ketuk tanda tanya di pojok atas.": [
+"Not sure what to do? Press T, or tap the question mark at the top.",
+"Bingung handak apa? Picik T, atawa katuk tanda takun di pujuk atas."
+],
+"Tenagamu habis. Istirahat atau makan dulu.": [
+"You're out of energy. Rest or eat first.",
+"Tanaga ikam habis. Istirahat atawa makan dahulu."
+],
+"Dari sini jalannya sempit. Turun, lalu jalan kaki.": [
+"It gets narrow from here. Get off and walk.",
+"Matan sini jalannya sampit. Turun, imbah itu bajalan batis."
+],
+"Jalannya buntu. Cari jalan lain.": [
+"Dead end. Find another way.",
+"Jalannya buntu. Cari jalan lain."
+],
+"Napasmu habis. Istirahat atau makan dulu, lalu lari lagi.": [
+"You're out of breath. Rest or eat first, then run again.",
+"Hinak ikam habis. Istirahat atawa makan dahulu, hanyar bukah pulang."
+],
+"Lari": [
+"Run",
+"Bukah"
+],
+"Geser layar sampai bidikannya pas, lalu jepret.": [
+"Drag the screen until the aim is right, then shoot.",
+"Gisir layar sampai bidikannya pas, lalu jiprit."
+],
+"Pas! Tekan Jepret.": [
+"Perfect! Press Shoot.",
+"Pas! Picik Jiprit."
+],
+"Bidik lebih ke kiri.": [
+"Aim further left.",
+"Bidik labih ka kiwa."
+],
+"Bidik lebih ke kanan.": [
+"Aim further right.",
+"Bidik labih ka kanan."
+],
+"Bidik lebih ke atas.": [
+"Aim higher.",
+"Bidik labih ka atas."
+],
+"Bidik lebih ke bawah.": [
+"Aim lower.",
+"Bidik labih ka bawah."
+],
+"Petunjuk": [
+"Hints",
+"Pitunjuk"
+],
+"Belokan kendaraan": [
+"Vehicle steering",
+"Bilokan kandaraan"
+],
+"Tenang": [
+"Calm",
+"Tanang"
+],
+"Lincah": [
+"Lively",
+"Lincah"
+],
+"WASD atau panah untuk bergerak, Shift lari (L supaya lari terus), T petunjuk, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V pandangan 3D atau dari atas, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP.": [
+"WASD or arrows to move, Shift to run (L to keep running), T hints, E action, Q second action, F get on or off, H horn, + and - zoom, right-click to rotate the view, Z and X turn 45 degrees, C face north, V 3D or top view, U back to the road, O drone, G auto-drive, M map, B bag, P phone.",
+"WASD atawa panah gasan bagarak, Shift bukah (L supaya bukah tarus), T pitunjuk, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H kalaksun, + wan - maatur jarak pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V pandangan 3D atawa matan atas, U babulik ka jalan, O drone, G jalan utumatis, M peta, B tas, P HP."
 ]
 }

@@ -198,7 +198,7 @@ uniform mat4 uK;
 #endif
 out vec3 vP,vN;out vec4 vC;flat out vec4 vT;out float vH,vK;uvec4 am(int f){int n=f*uNv+gl_VertexID;return texelFetch(uGr,ivec2(n%uTg3.x,n/uTg3.x),0);}
 vec3 ar(uint e){vec2 q=vec2(float(e&255u),float(e>>8))/31.5-1.;vec3 n=vec3(q,1.-abs(q.x)-abs(q.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);return normalize(n);}
-void main(){uvec4 a=am(int(i1.z)),b=am(int(i1.w));vec3 q=uA+mix(vec3(a.xyz),vec3(b.xyz),i2.z)*uD;vec3 n=normalize(mix(ar(a.w),ar(b.w),i2.z));vec3 p=vec3(q.x*i1.x-q.y*i1.y,q.x*i1.y+q.y*i1.x,q.z)*i0.w+i0.xyz;vP=p;vN=vec3(n.x*i1.x-n.y*i1.y,n.x*i1.y+n.y*i1.x,n.z);vC=aC;vT=i2;vH=q.z;vK=aK;
+void main(){uvec4 a=am(int(i1.z)),b=am(int(i1.w));vec3 q=uA+mix(vec3(a.xyz),vec3(b.xyz),i2.z)*uD;vec3 n=normalize(mix(ar(a.w),ar(b.w),i2.z));if(i2.w>.004){q+=(q-uA-vec3(am(0).xyz)*uD)*i2.w*1.7;float s=sin(i2.w),c=cos(i2.w);q=vec3(q.x*c+q.z*s,q.y,q.z*c-q.x*s*.3);}vec3 p=vec3(q.x*i1.x-q.y*i1.y,q.x*i1.y+q.y*i1.x,q.z)*i0.w+i0.xyz;vP=p;vN=vec3(n.x*i1.x-n.y*i1.y,n.x*i1.y+n.y*i1.x,n.z);vC=aC;vT=i2;vH=q.z;vK=aK;
 #ifdef BYG
 gl_Position=uK*vec4(p,1.);gl_Position.z+=.0003;
 #else

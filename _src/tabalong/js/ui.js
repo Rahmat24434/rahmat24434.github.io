@@ -16,7 +16,9 @@ export const T = { // gambar garis kecil untuk tombol
 export const ti = n => `<span class="ti">${T[n]}</span>`;
 
 const lapis = () => $('#lapis'); let kunci = 0, akhir = -1e4; export const sibuk = () => kunci > 0, /** baru saja menutup panel atau percakapan */ baruTutup = (ms = 380) => performance.now() - akhir < ms;
-export function toast(t, id, k = '') { const e = buat(`<div class="toast ${k}">${id ? ik(id) : ''}<span>${t}</span></div>`, $('#toast')); setTimeout(() => e.classList.add('pergi'), 2600 + t.length * 22); setTimeout(() => e.remove(), 3100 + t.length * 22); while ($('#toast').children.length > 4) $('#toast').firstChild.remove(); }
+/** kabar dari latar (hewan baru, tiba di desa) menunggu sampai jendela yang sedang dibaca ditutup; tanggapan atas ketukan pemain langsung tampil */
+let sentuh = -1e4, Qt = [], tQt = 0; for (const n of ['pointerdown', 'keydown']) addEventListener(n, () => { sentuh = performance.now(); }, true);
+export function toast(t, id, k = '') { if (sibuk() && performance.now() - sentuh > 900) { if (!Qt.some(q => q[0] === t)) Qt.push([t, id, k]); Qt = Qt.slice(-3); if (!tQt) tQt = setInterval(() => { if (sibuk()) return; const q = Qt.shift(); if (q) toast(...q); if (!Qt.length) { clearInterval(tQt); tQt = 0; } }, 700); return; } const e = buat(`<div class="toast ${k}">${id ? ik(id) : ''}<span>${t}</span></div>`, $('#toast')); setTimeout(() => e.classList.add('pergi'), 2600 + t.length * 22); setTimeout(() => e.remove(), 3100 + t.length * 22); while ($('#toast').children.length > 4) $('#toast').firstChild.remove(); }
 
 // ---------- panel ----------
 /** panel({judul, isi: html|fn(el,tutup), kelas, tetap}) -> {el, tutup, janji} */
@@ -47,7 +49,7 @@ export function dialog(siapa, kalimat, opsi, lain = {}) {
 /** tulisan besar sekejap, bergiliran: naik level, tiba di tempat baru. kecil = tempat */
 const Qp = []; let pitaJalan = false;
 export function pita(besar, kecil, ms = 2600, tempat = false) { if (Qp.some(q => q[0] === besar)) return; if (tempat && Qp.length > 2) return; Qp.push([besar, kecil, ms, tempat]); if (!pitaJalan) giliran(); }
-function giliran() { const q = Qp[0]; if (!q) { pitaJalan = false; return; } pitaJalan = true; const [besar, kecil, ms, t] = q, e = buat(`<div class="pitaq ${t ? 'tmp' : ''}"><b>${besar}</b>${kecil ? `<span>${kecil}</span>` : ''}</div>`, $('#main')); setTimeout(() => e.classList.add('pergi'), ms); setTimeout(() => { e.remove(); Qp.shift(); giliran(); }, ms + 420); }
+function giliran() { const q = Qp[0]; if (!q) { pitaJalan = false; return; } pitaJalan = true; if (sibuk()) return void setTimeout(giliran, 500); const [besar, kecil, ms, t] = q, e = buat(`<div class="pitaq ${t ? 'tmp' : ''}"><b>${besar}</b>${kecil ? `<span>${kecil}</span>` : ''}</div>`, $('#main')); setTimeout(() => e.classList.add('pergi'), ms); setTimeout(() => { e.remove(); Qp.shift(); giliran(); }, ms + 420); }
 export const bintang = r => `<span class="bintang" aria-label="${r.toFixed(1)} dari 5">${[1, 2, 3, 4, 5].map(i => `<i style="--p:${batas(r - i + 1, 0, 1) * 100}%"></i>`).join('')}</span>`;
 export const hati = n => `<span class="hatis" aria-label="${n} dari 10 hati">${Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 export const bar = (v, k = '') => `<span class="bar ${k}"><i style="width:${batas(v, 0, 100)}%"></i></span>`;
