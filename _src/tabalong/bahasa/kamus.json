@@ -16938,5 +16938,141 @@
 "Menyiapkan pandangan 3D": [
 "Preparing the 3D view",
 "Manyiapakan pandangan 3D"
+],
+"Uji kelancaran": [
+"Smoothness test",
+"Uji kalancaran"
+],
+"Menguji kelancaran": [
+"Testing smoothness",
+"Mauji kalancaran"
+],
+"Selesaikan dulu pekerjaanmu, lalu uji lagi.": [
+"Finish your job first, then test again.",
+"Tuntungakan dahulu gawian pian, imbah tu uji lagi."
+],
+"Menyiapkan gambar": [
+"Preparing graphics",
+"Manyiapakan gambar"
+],
+"{} detik lagi": [
+"{} seconds left",
+"{} datik lagi"
+],
+"Uji dibatalkan. Tempatmu tidak berubah.": [
+"Test cancelled. You are still in the same place.",
+"Uji kada jadi. Wadah pian kada barubah."
+],
+"Layarnya sempat tertutup, jadi ujinya belum lengkap. Coba sekali lagi.": [
+"The screen was covered, so the test is incomplete. Please try again.",
+"Layarnya sampat tatutup, jadi ujinya balum langkap. Cuba sakali lagi."
+],
+"Cukup lancar": [
+"Fairly smooth",
+"Cukup lancar"
+],
+"Uji kelancaran Keliling Tabalong: {}": [
+"Keliling Tabalong smoothness test: {}",
+"Uji kalancaran Kuliling Tabalong: {}"
+],
+"{} gambar per detik, 95 persen di bawah {} ms, terlama {} ms": [
+"{} frames per second, 95 percent below {} ms, longest {} ms",
+"{} gambar par datik, 95 parsin di bawah {} ms, palahanya {} ms"
+],
+"Tersendat lebih dari 50 ms: {} kali dari {} gambar": [
+"Hitches over 50 ms: {} out of {} frames",
+"Tasandat labih pada 50 ms: {} kali matan {} gambar"
+],
+"Kerja per gambar: kartu gambar {}, prosesor {} ms": [
+"Work per frame: graphics card {}, processor {} ms",
+"Gawian par gambar: kartu gambar {}, prosesor {} ms"
+],
+"tidak terbaca": [
+"not readable",
+"kada tabaca"
+],
+"Pandangan {}, mutu {}, ketajaman {} persen{}": [
+"View {}, quality {}, sharpness {} percent{}",
+"Pandangan {}, mutu {}, katajaman {} parsin{}"
+],
+"atas": [
+"top",
+"atas"
+],
+", jarak {} persen": [
+", distance {} percent",
+", jarak {} parsin"
+],
+"Perangkat: {}, {} inti, memori {} GB, layar {}x{} rapat {}": [
+"Device: {}, {} cores, {} GB memory, screen {}x{} density {}",
+"Parangkat: {}, {} inti, mamuri {} GB, layar {}x{} rapat {}"
+],
+", sempat tertutup {} kali": [
+", covered {} times",
+", sampat tatutup {} kali"
+],
+"{}{}, versi {}": [
+"{}{}, version {}",
+"{}{}, versi {}"
+],
+"Hasil uji kelancaran": [
+"Smoothness test result",
+"Hasil uji kalancaran"
+],
+"gambar per detik": [
+"frames per second",
+"gambar par datik"
+],
+"Perangkat ini kuat. Tidak ada yang perlu diubah.": [
+"This device is strong. Nothing needs changing.",
+"Parangkat ini kuat. Kadada nang parlu diubah."
+],
+"Sudah enak dimainkan. Kalau ingin lebih halus, pakai paket Hemat.": [
+"Already pleasant to play. For smoother motion, use the Light preset.",
+"Sudah nyaman dimainakan. Amun handak labih halus, pakai pakit Himat."
+],
+"Pakai paket Hemat supaya geraknya lebih rata.": [
+"Use the Light preset for steadier motion.",
+"Pakai pakit Himat supaya garaknya labih rata."
+],
+"Pakai paket Hemat, lalu uji lagi. Kalau masih berat, pilih pandangan dari atas.": [
+"Use the Light preset, then test again. If it is still heavy, choose the top view.",
+"Pakai pakit Himat, imbah tu uji lagi. Amun masih barat, pilih pandangan matan atas."
+],
+"Pakai paket Hemat": [
+"Use the Light preset",
+"Pakai pakit Himat"
+],
+"Kirim": [
+"Send",
+"Kirim"
+],
+"Salin hasil": [
+"Copy result",
+"Salin hasil"
+],
+"Hasil uji tersalin.": [
+"Test result copied.",
+"Hasil uji tasalin."
+],
+"Teksnya sudah dipilih, tinggal disalin.": [
+"The text is selected, just copy it.",
+"Tulisannya sudah dipilih, tinggal disalin."
+],
+"Paket Hemat dipasang.": [
+"Light preset applied.",
+"Pakit Himat dipasang."
+],
+"Uji gagal dijalankan. Coba lagi.": [
+"The test could not run. Please try again.",
+"Uji kada kawa dijalanakan. Cuba lagi."
+],
+"Tutup dulu percakapan atau jendela yang terbuka, lalu uji lagi.": [
+"Close the open conversation or window first, then test again.",
+"Tutup dahulu papandiran atawa jandila nang tabuka, lalu uji pulang."
+],
+"Tutup dulu percakapannya": [
+"Close the conversation first",
+"Tutup dahulu papandirannya"
 ]
 }

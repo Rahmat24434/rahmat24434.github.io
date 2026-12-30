@@ -1,0 +1,37 @@
+name: Tulis ucapan empat
+on: {push: {paths: ['.github/workflows/suara8.yml']}}
+permissions: {contents: write}
+jobs:
+  tulis:
+    runs-on: ubuntu-latest
+    env: {TOKEN: '${{ github.token }}', UA: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          set +e; mkdir h && cd h
+          git clone -q --depth 1 -b dt-suara https://github.com/$GITHUB_REPOSITORY ../a; git clone -q --depth 1 -b dt-suara2 https://github.com/$GITHUB_REPOSITORY ../b; git clone -q --depth 1 -b dt-osm https://github.com/$GITHUB_REPOSITORY ../c
+          pip install -q faster-whisper soundfile numpy scipy 2>&1 | tail -2
+          for u in jrosin/sounds/861625 sonically_sound/sounds/639494 Jahffar/sounds/168775; do n=${u##*/}; curl -sL -A "$UA" "https://freesound.org/people/$u/" > p.html; grep -oE 'https?://[^" ]*previews[^" ]*' p.html | sort -u > $n.txt; p=$(grep -E 'hq\.(ogg|mp3)' $n.txt | sort -r | head -1); [ -n "$p" ] && curl -sL -A "$UA" -o $n.${p##*.} "$p"; grep -oE 'creativecommons.org/[^" ]*' p.html | sort -u >> $n.txt; python3 - >> $n.txt <<'P'
+          import re,html
+          t=open('p.html',errors='ignore').read()
+          for m in re.finditer(r'<meta[^>]*(?:description)"?[^>]*content="([^"]*)"',t): print('KET',html.unescape(m.group(1))[:900])
+          P
+          rm -f p.html; done
+          git init -q -b dt-suara6 && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm ucap && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-suara6; rm -rf .git
+          cat > t.py <<'P'
+          import sys, numpy as np, soundfile as sf
+          from scipy.signal import resample_poly
+          from math import gcd
+          from faster_whisper import WhisperModel
+          m = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=4)
+          for f in ('861625.mp3', '639494.mp3', '168775.mp3'):
+              try:
+                  x, sr = sf.read(f, dtype='float32'); x = x.mean(1) if x.ndim > 1 else x; g = gcd(sr, 16000); x = resample_poly(x, 16000 // g, sr // g).astype('float32'); x /= max(1e-6, abs(x).max())
+                  s, i = m.transcribe(x, language='ar', word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+                  print('##', f, i.duration, flush=True)
+                  for q in s: print(f'{q.start:.1f}-{q.end:.1f} {q.avg_logprob:.2f} {q.text}', flush=True)
+              except Exception as e: print('GAGAL', f, repr(e), flush=True)
+          P
+          python3 t.py > ucap.txt 2>&1; rm t.py; cat ucap.txt | head -200
+          git init -q -b dt-suara6 && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm ucap && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-suara6

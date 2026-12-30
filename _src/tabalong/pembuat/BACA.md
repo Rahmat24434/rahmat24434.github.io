@@ -1,0 +1,38 @@
+# Bahan pembuat game Keliling Tabalong
+
+Folder ini berisi naskah untuk membuat ulang data peta, gambar, model 3D, dan suara game.
+Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_src/tabalong/js`.
+
+## Urutan membuat ulang
+
+1. **Data wilayah** (`ambil/`). Jalankan `ambil.yml`, `ambil2.yml`, `ambil3.yml`, dan `ambil4.yml` di GitHub Actions.
+   Naskah ini mengunduh peta jalan dan bangunan (OpenStreetMap, ODbL), bangunan tambahan (Google Open Buildings v3, CC BY 4.0),
+   tutupan lahan (ESA WorldCover 2021, CC BY 4.0), ketinggian (Copernicus GLO-30), citra Sentinel-2 bebas awan,
+   tempat usaha (Overture Places, CDLA-Permissive-2.0), dan foto berlisensi CC dari Wikimedia Commons.
+   Setelah itu `osm1.py`, `osm2.py`, dan `peta1.py` mengubahnya ke bentuk yang mudah dibaca.
+2. **Dunia** (`dunia/`). Urutannya: `dasar.py`, `sungai.py`, `danau.py`, `jalan.py`, `kolong.py`, `bangunan.py`, `ov.py`,
+   `tempat.py`, `khusus.py`, `petak.py`, `petabesar.py`, `petakec.py`, `rambu.mjs`.
+   `petak.py` membuat petak 4 km berisi foto satelit, ketinggian, jarak air, pohon, dan bangunan.
+3. **Gambar** (`seni/`, Blender 5.3 lewat modul `bpy`). Orang memakai badan MakeHuman (CC0) melalui MPFB.
+   `label*.cjs` menggambar papan dan kemasan. Pekerjaan berat dijalankan di GitHub Actions, lihat `alur/render*.yml`.
+   Hasilnya dirapikan dengan `dunia/kemas.py`, `dunia/kemas2.py`, `dunia/kemascatur.py`, `dunia/plang.py`, dan `dunia/ekspor.py`.
+4. **Model 3D** (`seni3/`). `ekspor3d.py`, `orang3d.py`, dan `satwa3d.py` membuat jala ringan, `tingkat.py` membuat tingkat rincian,
+   `orang_kemas.py` dan `kemas3d.py` mengemasnya. `mampat.py` adalah pasangan dari `js/tiga/bongkar.js`.
+   `tampak/` berisi program C kecil untuk menghitung segitiga yang terlihat.
+5. **Suara** (`suara/`). `ucap.txt` berisi kalimat, `cari.txt` berisi suara CC0 dari Freesound. Alurnya di `alur/suara*.yml`.
+6. **Permainan**. `python3 _src/tabalong/build_tabalong.py`, lalu `python3 _src/build.py`.
+7. **Aplikasi Android** (`android/`). Alurnya di `alur/android.yml`. Kunci tanda tangannya disimpan pemilik situs, tidak ada di sini.
+
+## Uji
+
+`uji/main.cjs` membuka permainan di Chromium lewat Playwright dan menjalankan satu naskah uji, misalnya:
+
+    bash uji/jalan.sh uji/main.cjs uji/semuajb.js
+
+- `semuajb.js`: melewati semua jembatan dari dua arah.
+- `bawahlayang.js`: jalan di bawah jalan layang tetap di bawah.
+- `kolong2.js`: jalan otomatis jarak jauh, mencari titik macet.
+- `gesek.js`: menyerempet pagar dan dinding.
+- `rendam2.js`: menyusuri ratusan kilometer untuk mencari galat.
+- `sentak.js`: mencari bagian yang membuat bingkai lama.
+- `ujilaju.mjs`: tiruan pengatur mutu gambar pada berbagai perangkat.

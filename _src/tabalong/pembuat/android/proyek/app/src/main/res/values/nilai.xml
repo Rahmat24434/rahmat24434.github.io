@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama" translatable="false">Keliling Tabalong</string>
+    <string name="penyedia" translatable="false">id.urusanku.tabalong.berkas</string>
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://urusanku.id\"}}]</string>
+    <color name="latar">#1C1009</color>
+    <style name="Tema" parent="android:Theme.Translucent.NoTitleBar" />
+</resources>

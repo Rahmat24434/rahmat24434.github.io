@@ -1,0 +1,6 @@
+import fs from 'fs'; import zlib from 'zlib'; import { bongkarModel, bongkarOrang } from '/home/claude/hub/_src/tabalong/js/tiga/bongkar.js';
+const K = '/home/claude/tabalong/keluar/jaring/', J = JSON.parse(fs.readFileSync(K + 'daftar.json')), ds = zlib.gunzipSync(fs.readFileSync(K + 'dasar.bin')), out = '/tmp/bk/'; fs.mkdirSync(out, { recursive: true }); let t = 0, to = 0;
+const ab = b => b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
+const D0 = ab(ds); for (const n in J.m) { const d = J.m[n]; const b = d.o !== undefined ? D0 : ab(zlib.gunzipSync(fs.readFileSync(K + 'm/' + n + '.bin'))); const t0 = performance.now(); const r = bongkarModel(b, d.o || 0, d); t += performance.now() - t0; fs.writeFileSync(out + n + '.d', Buffer.from(r.D)); fs.writeFileSync(out + n + '.i', Buffer.from(r.I.buffer)); }
+for (const n in J.o) { const d = J.o[n], b = ab(zlib.gunzipSync(fs.readFileSync(K + 'o/' + n + '.bin'))); const nn = d.v * d.f.length, t0 = performance.now(), r = bongkarOrang(b, d, nn); to += performance.now() - t0; fs.writeFileSync(out + n + '.oc', r.C); fs.writeFileSync(out + n + '.of', Buffer.from(r.F.buffer)); fs.writeFileSync(out + n + '.oi', Buffer.from(r.I.buffer)); }
+console.log('buka', Object.keys(J.m).length, 'model', t.toFixed(0), 'ms;', Object.keys(J.o).length, 'tokoh', to.toFixed(0), 'ms');

@@ -1,0 +1,59 @@
+name: Render dunia
+on: {push: {paths: ['.github/workflows/render2.yml']}}
+permissions: {contents: write}
+env: {S: /home/claude/tabalong/seni}
+jobs:
+  dunia:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: pohon, apa: pohon}
+          - {id: motor1, apa: 'motor_a,motor_b'}
+          - {id: motor2, apa: 'motor_c,taksi'}
+          - {id: mobil1, apa: 'mobil_a,mobil_b,mobil_c'}
+          - {id: mobil2, apa: 'pikap,truk,bus'}
+          - {id: pemainl, apa: motor_l}
+          - {id: pemainp, apa: motor_p}
+          - {id: khusus1, apa: 'kdesa,kdesa2,kcamat,kantor'}
+          - {id: khusus2, apa: 'sekolah,masjid1,masjid2,langgar'}
+          - {id: khusus3, apa: 'gereja,puskesmas,rsud,pasar,spbu,lapak1,lapak2,lapak3'}
+          - {id: rumah1, apa: 'rm_limas,rm_pelana,rm_panggung'}
+          - {id: rumah2, apa: 'rm_panggung2,rm_minimalis,rm_tingkat'}
+          - {id: rumah3, apa: 'rm_kecil,pondok,tk_warung,tk_ruko1'}
+          - {id: rumah4, apa: 'tk_ruko2,gudang,walet,barak'}
+          - {id: landmark1, apa: 'warungku,obor,masjidagung,tugu1des,masjidpusaka,nuruliman,balaiadat,rumahbanjar'}
+          - {id: landmark2, apa: 'gapura,gapurabesar,tugu,tuguburung,kubahnafis,cungkup,goa,airterjun'}
+          - {id: landmark3, apa: 'riam,pompa,gazebo,panggung,pesawat,menara,bendungan'}
+          - {id: kecil, apa: kecil}
+          - {id: tanah, apa: tanah}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni2.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY"; cd /tmp
+          git clone -q --depth 1 -b dt-tokoh $U tk & git clone -q --depth 1 -b dt-dasar $U ds & git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /home/claude/tabalong/luar/mpfb2 & wait
+          mkdir -p aset aset/dasar && cat tk/tokoh.tar.xz.* | xz -T0 -d | tar -x -C aset & (mkdir -p aset/dasar; cat ds/dasar.tar.xz.* | xz -T0 -d | tar -x -C aset/dasar) & wait
+          D=/home/claude/tabalong/mpfbdata/data; mkdir -p $D; for p in aset/*/; do (cd $p && for q in */; do cp -r --update=none $q $D/; done); done; ls $D
+      - run: |
+          cd $S && export SAMPEL=56 && if [ "${{ matrix.apa }}" = tanah ]; then python tanah.py $GITHUB_WORKSPACE/hasil; else python duniaseni.py "${{ matrix.apa }}" $GITHUB_WORKSPACE/hasil; fi 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved" | tail -40; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: hasil}
+  kumpul:
+    needs: [dunia]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: hasil}
+      - env: {TOKEN: '${{ github.token }}'}
+        run: |
+          cd hasil && find . -name '*.png' | wc -l && du -sh . && git init -q -b dt-dunia && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'gambar'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-dunia

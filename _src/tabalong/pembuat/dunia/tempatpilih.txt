@@ -1,0 +1,359 @@
+# jenis|sub|nama|x|y  (pilihan tangan dari Overture Maps Places dan OpenStreetMap; nama hanya penanda tempat)
+# ---------- kuliner ----------
+makan|kopi|Kopi Meratus|3839|-1020
+makan|angkringan|Angkringan Wong Pati|3313|-396
+makan|kopi|Cafe Dice|4149|-901
+makan|jawa|Waroeng BW|4665|-813
+makan|kopi|Premium Cafe Tanjung|4276|-978
+makan|kopi|Kopi Janji Jiwa|4330|-907
+makan|kopi|Vestacoffee|4534|-857
+makan|kopi|Kopi.A|4467|-939
+makan|kopi|Lewu Tea and Coffee|3974|-1
+makan|kopi|Soekadish|4751|-771
+makan|kopi|Kedai Kopi Ku|3496|-210
+makan|crispy|KFC Tanjung|4206|-1013
+makan|ayam|Ayam Bakar Wong Solo|3771|-1028
+makan|banjar|Depot Kita|4790|-844
+makan|soto|Soto Sokaraja|3466|-726
+makan|soto|Soto Daging Tugu Obor|3496|-741
+makan|paliat|Rumah Makan Paliat Hj. Mariam|3507|-621
+makan|banjar|Rumah Makan Mama Ayu|3482|-607
+makan|ayam|Ayam dan Bebek Kartosuro|3543|-793
+makan|ayam|Bebek Bakar Pak Bedjo|3667|-786
+makan|banjar|Rumah Makan Tanjung Baru|4652|174
+makan|mie|Warmindo Oh Good|4221|-967
+makan|jawa|Rumah Makan Santai|3978|-10
+makan|ayam|Ayam Goreng Mega|3930|-82
+makan|mie|MeguMie Ramen|4478|-834
+makan|laut|RM Samudra Sari Laut|2704|-475
+makan|crispy|Rocket Chicken Mabu'un|3411|-633
+makan|laut|Warung Lamongan Nafisah|4124|15
+makan|jawa|Warung STMJ dan Ronde Mabu'un|3831|-1034
+makan|kuning|Nasi Kuning Mama Romi|3267|-509
+makan|banjar|Kedai Cita Rasa|2878|-497
+makan|jawa|Warung Trenggalek|4421|137
+makan|mie|Nasi Goreng Plo|3406|-667
+makan|es|D'Rujaks|4591|-70
+makan|angkringan|Angkringan Banua|2320|-417
+makan|kopi|Rumah Kopi|2222|-507
+makan|kue|Arsila Bakery|2196|-403
+makan|kopi|Dimmu.Kopi|1535|-42
+makan|kue|Martabak Suka Rasa|1790|-362
+makan|kopi|Hypeco|773|-115
+makan|kopi|Houi Tanjung|1537|-14
+makan|angkringan|Angkringan Tenda Biru|1634|-374
+makan|kopi|Coffee Corner|2243|-346
+makan|kopi|Kopi Lotong|2368|-364
+makan|crispy|Captain Burger|673|-85
+makan|kue|Toko Kue Sumber Rahmat|1045|-431
+makan|bakso|Bakso Solo Nito|2220|-509
+makan|jawa|RM Pondok Jawi|1811|-404
+makan|angkringan|Angkringan Kunanti|805|-548
+makan|mie|Waroeng NuAinX|1599|42
+makan|ayam|RM Kremestoo|2113|-394
+makan|ayam|Ayam Bakar Gledek|2043|-341
+makan|laut|Warung Lamongan Assalam|744|-572
+makan|kopi|BirrKafa|2158|-865
+makan|es|King Salad|1978|-372
+makan|ayam|Rumah Makan Kalijo|2163|-348
+makan|mie|Mie Ayam Timboel|2093|-392
+makan|padang|RM Putra Minang|1531|-359
+makan|bakso|Bakso Arema Malang|642|-602
+makan|banjar|Depot Mama Dayat|1972|-371
+makan|jawa|Rumah Makan Tunggal Rasa|530|-603
+makan|ayam|Warung Kremes|1123|-433
+makan|jawa|RM Krisna|1817|-371
+makan|banjar|Warung Julak Anang|866|-499
+makan|ketupat|Ketupat Kandangan Hj. Masni|812|-195
+makan|sate|Warung Sate Idola|2259|-382
+makan|padang|Rumah Makan Minang Asli|2364|-425
+makan|jawa|3B Kitchen Bangun Sari|1651|1346
+makan|bakso|Bakso Ceker Pak Mus|1534|1357
+makan|kue|Naomy Bakery|1541|-392
+makan|jawa|Warung Pecel Ponorogo|1762|1309
+makan|kopi|Capcin Yasmine|-1587|519
+makan|kopi|Gemini Cafe n Resto|380|1890
+makan|angkringan|Angkringan Belly Hikun|760|3479
+makan|banjar|RM Sipalui|-448|137
+makan|banjar|Depot Ayu|-136|-301
+makan|kue|Bananoy Crispy|244|274
+makan|jawa|Depot Arum|320|1416
+makan|soto|Coto Makassar Fadhella|-334|418
+makan|soto|Soto Ayam Pak Doel Suroboyo|9|560
+makan|kuning|Nasi Kuning Haji Ratna|268|951
+makan|kopi|Kopi Titik Koma|271|1331
+makan|banjar|RM Hj. Wari|87|640
+makan|banjar|Rumah Makan Sinar Pagi|-469|256
+makan|kuning|Nasi Kuning Hj. Ati|-196|-283
+makan|crispy|Rocket Chicken Tanjung|236|905
+makan|jawa|Warung Makan Banyuwangi Hikun|534|3047
+makan|bakso|Bakso H. Sawer|1050|3282
+makan|jawa|Gado-gado Pak Umis|1429|3052
+makan|kue|Aufiacake's|1425|3051
+makan|kopi|SAM Coffee Shop|5808|-1798
+makan|bakso|Depot Bakso Bang Kumis|6774|-3031
+makan|jawa|Pawon'e Bu Sri|5228|-1022
+makan|jawa|Warteg Maburai|5300|-1055
+makan|banjar|Rumah Makan Madan Mama Rizky|5571|-1399
+makan|jawa|RM Lesehan Pondok Banua|7412|-7449
+makan|kue|Bakpia Jitu Tabalong|1486|-2324
+makan|es|Es Teh Indonesia Kelua|-9947|-11447
+makan|banjar|Depot Raysa|-10487|-11100
+makan|jawa|Warung 99|-9934|-12752
+makan|kopi|Kappeuin Coffee and Roastery|-9863|-12425
+makan|kopi|Kedai Kang Kuppii|-9972|-12937
+makan|crispy|Rocket Chicken Kelua|-9590|-11706
+makan|banjar|Depot Shabby|-9932|-12795
+makan|bakso|Bakso Putri Solo|-9567|-11735
+makan|paliat|Warung Paliat Hj. Mariam Jainudin Kelua|-9775|-12420
+makan|sate|Rumah Makan Sate Rambung|-10260|-14997
+makan|kue|Bingka Kacung|-9928|-12666
+makan|banjar|Warung Makan Haur Gading|22667|18197
+makan|kopi|Cafe Sabrina|21974|18163
+makan|jawa|Dapur Mbak Neng|17887|5999
+makan|kopi|Simpang 4 Mungkur Tangguk|23870|24504
+makan|banjar|Pondok Makan Danau Rahmat|24813|29977
+makan|banjar|Warung Makan Mirna|25046|30195
+makan|laut|Kolam Pandawa Lima|28873|36321
+makan|banjar|RM Sudimampir|25920|32888
+makan|banjar|Rumah Makan Panala|26697|35635
+makan|banjar|Rumah Makan Marina|26465|34759
+# ---------- olahraga ----------
+olahraga|renang|Gelanggang Renang Sarabakawa|1359|-1026
+olahraga|gor|GOR Tanjung Tabalong|1322|-698
+olahraga|gor|GOR Pembataan|1560|-286
+olahraga|gor|GOR Pertamina Tanjung|1664|2805
+olahraga|panjat|Panjat Tebing FPTI Tabalong|1292|-1031
+olahraga|futsal|MSC Futsal|2201|-607
+olahraga|futsal|PMC Futsal|1993|-1485
+olahraga|gym|Power Gym Tanjung|2433|-777
+olahraga|gym|Hercules Fitness|1486|640
+olahraga|gym|MIS Gym and Fitness|1801|-789
+olahraga|gym|Kalua Sport Fitnes|-8246|-11153
+olahraga|tenis|Lapangan Tenis Barunak|-236|484
+olahraga|tenis|Lapangan Tenis Pertamina|1624|2731
+olahraga|basket|Lapangan Basket Perbasi|1934|1482
+olahraga|basket|Lapangan Basket SMP Plus|1664|2565
+olahraga|basket|Lapangan Basket Stadion Saraba Kawa|1466|-896
+olahraga|basket|Lapangan Basket SMKN 1 Tanjung|1716|-987
+olahraga|basket|Lapangan Basket Kelua|-10175|-13057
+olahraga|voli|Lapangan Voli Stadion Saraba Kawa|1468|-834
+olahraga|voli|Lapangan Voli Komperta|1562|2825
+olahraga|voli|Lapangan Voli Haruai|15336|13719
+olahraga|voli|Lapangan Voli Masukau|4136|4528
+olahraga|voli|Lapangan Voli Upau|25238|10978
+olahraga|voli|Lapangan Voli Pudak Setegal|-10192|-13013
+olahraga|voli|Lapangan Voli Sungai Turak|-11520|-21159
+olahraga|golf|Lapangan Golf Tanjung|2089|1753
+olahraga|bola|Lapangan Sepak Bola Murung Pudak|1580|2622
+olahraga|bola|Lapangan Bola Tangki Hijau|1282|1757
+olahraga|bola|Lapangan Gelatik|1464|482
+olahraga|bola|Lapangan Sima Marta Juai|3067|8799
+olahraga|bola|Lapangan Lembah Meratus|23691|31030
+olahraga|bola|Lapangan Andalas Haruai|16566|16498
+olahraga|bola|Lapangan Galigur|-10375|-6772
+olahraga|bola|Lapangan Sepak Bola Duhat|-2103|-11204
+olahraga|bola|Lapangan Banua Lawas|-11902|-16897
+olahraga|bola|Lapangan Usih Bintang Ara|6950|19792
+olahraga|sepeda|Sirkuit Marido|7831|2342
+# ---------- pemerintahan ----------
+dinas|disdik|Dinas Pendidikan dan Kebudayaan|6090|-1341
+dinas|pupr|Dinas Pekerjaan Umum dan Penataan Ruang|1635|-418
+dinas|jaksa|Kejaksaan Negeri Tabalong|5743|-1715
+dinas|kemenag|Kantor Kementerian Agama Tabalong|2409|-385
+dinas|bawaslu|Bawaslu Tabalong|1252|-764
+dinas|pajak|KPP Pratama Tanjung|3515|-557
+dinas|samsat|Samsat Tabalong|2297|-415
+dinas|lapas|Lapas Kelas IIB Tanjung|6451|-1027
+dinas|kpu|KPU Tabalong|2253|-443
+dinas|ikan|Dinas Perikanan|4154|57
+dinas|pangan|Dinas Ketahanan Pangan|5108|-951
+dinas|dlh|Dinas Lingkungan Hidup|2273|-502
+dinas|bkpsdm|BKPSDM Tabalong|2234|-932
+dinas|pa|Pengadilan Agama Tanjung|2117|-842
+dinas|pn|Pengadilan Negeri Tanjung|-215|231
+dinas|bps|BPS Kabupaten Tabalong|-497|868
+dinas|perkim|Dinas Perumahan Rakyat|1583|-405
+dinas|bpn|Kantor Pertanahan Tabalong|1661|-460
+dinas|dishub|Dinas Perhubungan|4330|-912
+dinas|bapperida|Bapperida Tabalong|-110|857
+dinas|naker|Dinas Tenaga Kerja|274|-688
+dinas|bapenda|BPPRD Tabalong|-326|416
+dinas|sosial|Dinas Sosial|3737|-150
+dinas|kph|KPH Tabalong|5109|242
+dinas|inspektorat|Inspektorat Tabalong|-158|221
+dinas|satpol|Satpol PP Tabalong|-360|250
+dinas|kominfo|Dinas Komunikasi dan Informatika|-261|435
+dinas|dinkes|Dinas Kesehatan|-556|272
+dinas|bpkad|BPKAD Tabalong|-327|325
+dinas|bpbd|BPBD Tabalong|4733|-196
+dinas|bpjs|BPJS Kesehatan Tabalong|4526|-863
+dinas|dispora|Disporapar Tabalong|1398|-906
+dinas|mpp|Mal Pelayanan Publik Tabalong|3658|-532
+dinas|bupati|Kantor Bupati Tabalong|-277|371
+dinas|dprd|Gedung DPRD Tabalong|3798|-867
+dinas|kua|KUA Murung Pudak|1873|1662
+dinas|kua|KUA Tanta|-1130|-3954
+dinas|bpp|Balai Penyuluhan Pertanian Muara Uya|22434|28627
+dinas|bbi|Balai Benih Ikan Kambitin|-2827|10517
+dinas|telkom|Plasa Telkom Tanjung|-384|419
+dinas|disdik|Sanggar Kegiatan Belajar Tabalong|6015|-1219
+# ---------- polisi, pemadam, pos, angkutan ----------
+polisi|polres|Polres Tabalong|1422|-347
+polisi|polsek|Polsek Banua Lawas|-11848|-16952
+polisi|polsek|Polsek Muara Uya|24688|29491
+polisi|polsek|Polsek Muara Harus|-6633|-8609
+polisi|polsek|Polsek Tanjung|-1649|-444
+polisi|polsek|Polsek Tanta|-1162|-3920
+polisi|polsek|Polsek Bintang Ara|6668|21751
+polisi|polsek|Polsek Haruai|13861|16741
+polisi|polsek|Polsek Upau|25252|10251
+polisi|polsek|Polsek Murung Pudak|1771|626
+polisi|polsek|Polsek Kelua|-9400|-11705
+polisi|polsek|Polsek Jaro|26716|35623
+polisi|polsek|Pos Polisi Gunung Halat|33611|49742
+polisi|brimob|Mako Brimob Tanjung|7653|2458
+damkar||Pemadam Kebakaran Tabalong|-344|286
+pos||Kantor Pos Tanjung|-430|372
+pos||Kantor Pos Murung Pudak|1219|2614
+pos||Kantor Pos Kelua|-9793|-12403
+terminal||Terminal Mabuun|3594|-578
+terminal||Terminal Wirang|22495|17392
+# ---------- bank ----------
+bank||BRI Cabang Tanjung|-36|292
+bank||BNI Tanjung|3434|-646
+bank||Bank Kalsel Tanjung|-252|217
+bank||BCA Tanjung|3398|-625
+bank||Bank Mandiri Tanjung|2191|-352
+bank||Bank Mandiri Mabuun|4419|-848
+bank||BSI Tanjung|1025|-470
+bank||Bank Mega Tanjung|-359|318
+bank||BTN Tanjung|2259|-409
+bank||BRI Unit Kelua|-9862|-12535
+bank||Bank Kalsel Kelua|-9937|-12686
+bank||BRI Unit Jaro|26701|35657
+bank||BRI Unit Muara Uya|23579|31082
+bank||BRI Unit Pasar Wirang|22674|18288
+# ---------- penginapan ----------
+hotel|besar|Aston Tanjung City Hotel|4294|-1013
+hotel|besar|Hotel Jelita Tanjung|1271|-441
+hotel|sedang|Hotel Indiana Syariah|-347|-147
+hotel|kecil|Safira Guest House|-154|-252
+hotel|sedang|Hotel Beza|3857|-998
+hotel|sedang|Hotel Cakra|4125|-949
+hotel|sedang|Hotel Arofah|-26|387
+hotel|kecil|Hotel Sinar Arifin|2|541
+hotel|kecil|Hotel Tabalong|-84|290
+hotel|kecil|Hotel Hikmah|-14|320
+hotel|kecil|Penginapan Sederhana|4373|93
+hotel|sedang|Hotel Surya|590|-615
+hotel|kecil|Anugerah Guest House|527|-631
+hotel|kecil|Hotel Ridha|-61|456
+hotel|kecil|Dianie Hotel|-295|468
+hotel|kecil|Hotel Pandan Sari|-605|411
+hotel|kecil|Saidah Guest House|4257|-837
+hotel|kecil|Indah Guest House|464|-614
+hotel|kecil|Khanza Guest House Syariah|1731|-365
+hotel|kecil|Qiu Guest House Syariah|3485|-760
+hotel|kecil|Guest House Melinda|4358|-884
+hotel|kecil|Hotel Daffa|-9553|-11881
+hotel|kecil|Hotel Al-Afwan|-9124|-11734
+# ---------- kesehatan ----------
+klinik||Klinik Sikamali|4615|-165
+klinik||Klinik Ultra Medica|3948|-437
+klinik||Klinik Bunga Tanjung|333|1342
+klinik||Klinik Annisa|3555|-282
+klinik||Klinik Bornmeds|1858|-371
+klinik||Klinik Assalam|4201|-36
+klinik||Primera Clinica|4529|-870
+klinik||Klinik Olive Sahabat Bunda|1705|756
+klinik||Puskesmas Kelua|-9644|-12359
+klinik||Puskesmas Mungkur Agung|-12014|-8402
+klinik||Puskesmas Hikun|618|3725
+klinik||Puskesmas Wirang|22555|17544
+klinik||Puskesmas Tanjung|-5059|-3510
+apotek||Apotek Kanzin|2870|-497
+apotek||Apotek Cahaya Mulia|2703|-472
+apotek||Apotek Kimia Farma Tanjung|3276|-375
+apotek||Apotek Mulia Farma|-249|-209
+apotek||Apotek Asheeqa|-10267|-15182
+apotek||Apotek K24 Tanjung|4429|-843
+apotek||Apotek Fatimah Kelua|-9815|-12510
+# ---------- pendidikan tinggi dan bacaan ----------
+kampus||STIA Tabalong|1237|-897
+perpus||Dinas Perpustakaan dan Kearsipan|1211|-968
+# ---------- belanja ----------
+toko|mini|Mini Market Karmina|1599|1373
+toko|mini|Bersinar Mart|-283|205
+toko|mini|Mini Market Dedy|1621|-2016
+toko|mini|Mini Market Cendrawasih|335|-167
+toko|mini|Minimarket Flamboyan|1817|492
+toko|mini|Toko Rama Maburai|6814|-3117
+toko|hp|Irwan Computer|-478|174
+toko|hp|Toko Elektronik Asri Paran|2714|-476
+toko|hp|123 Computer Kelua|-9622|-11694
+toko|hp|My Cellular|-67|-355
+toko|hp|Mina Ponsel Muara Uya|23541|31074
+toko|hp|Waroeng Pulsa Kelua|-9009|-11789
+toko|hp|Dillah Ponsel Mabuun|4808|-853
+toko|baju|Al-Zahra Tanjung|1164|-386
+toko|baju|Toko Dwi Collection Kelua|-10078|-13095
+toko|baju|Naila Sasirangan|24232|28442
+toko|baju|Normal Clothes|218|-641
+toko|baju|Boutique 99|672|-560
+toko|baju|Rumah Fataya|1649|206
+toko|baju|Toko Albarsya|3434|-736
+toko|pancing|MSK Fishing|1331|3059
+toko|sport|Toko Sogol Sport|1630|-344
+toko|bunga|Sekar Garden|4738|-793
+toko|bunga|Azka Gallery|30|-330
+toko|mebel|Meubel Anugerah|609|3514
+toko|bangunan|UD Ardezia|5983|1285
+toko|mebel|Toko Murah Meriah|2480|-711
+toko|bayi|MayMuth Baby Shop|2113|800
+toko|bayi|Noora's Baby Shop|1797|1079
+# ---------- kendaraan ----------
+motor|dealer|Trio Motor Tanjung|1617|-337
+motor|dealer|Trio Motor Mabuun|4658|-811
+motor|dealer|Wira Toyota Tanjung|4066|-1080
+motor|dealer|Suzuki Tanjung|3856|-1067
+motor|dealer|Isuzu Tanjung|4114|-988
+motor|dealer|Daihatsu Tanjung|4578|-835
+motor|cuci|Ilham Car Wash|-439|-895
+motor|cuci|WAW Carwash|994|4391
+motor|cuci|AZ Mabuun Car Wash|4497|156
+motor|cuci|Hamada Motor|3918|-419
+motor|bengkel|Bengkel Gunung Bantheng|4029|-977
+motor|bengkel|Denso Esel AC|4163|2
+# ---------- perawatan diri dan hiburan ----------
+salon||One Barbershop|1802|399
+salon||Lisda Salon|770|3476
+salon||RED Salon|1646|206
+salon||GLAMS Salon|2381|-439
+hiburan|bioskop|Bioskop Permata|1550|2448
+hiburan|karaoke|Inul Vizta Tanjung|4155|-900
+hiburan|biliar|BB Biliar|1644|-353
+hiburan|pancing|Kolam Pemancingan Murung Pudak|2316|2441
+hiburan|pancing|Kolam Eka Paksi|5305|-1833
+hiburan|pancing|Pemancingan Taufik Putra|-2079|9516
+hiburan|pancing|Pemancingan Utri Kadaman|5722|2205
+hiburan|foto|Hellomoto Studio|26|564
+hiburan|anak|Kiddos Mabuun|3653|-1087
+# ---------- gedung dan sosial ----------
+gedung||Pendopo Bersinar|1501|-620
+gedung||Gedung Saraba Kawa Tanjung|-307|256
+gedung||Gedung Serba Guna Pembataan|1981|-390
+gedung||Balai Gembira Mutiara Patra|1592|2756
+gedung||Gedung Serbaguna Tanta|-1123|-4006
+gedung||Gedung Serbaguna Haruai|13849|16803
+gedung||Balai Wartawan|1889|-371
+gedung||Balai Pelatihan Masyarakat Desa|-7850|-7048
+sosial|pmi|PMI Tabalong|710|-598
+sosial|baznas|Baznas Tabalong|1239|-672
+sosial|panti|Panti Asuhan Kasih Ibu|1814|-255
+sosial|panti|Panti Asuhan Amal Shaleh|1304|2847
+# ---------- taman tambahan ----------
+taman||Taman Wisata Laburan|7496|-6639
+taman||Taman Siring Bersinar|-245|173
+taman||Taman Gajah Komperta|1555|2511
+taman||Danau Biru Ampukung|-9805|-13796

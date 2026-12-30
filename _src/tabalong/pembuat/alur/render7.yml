@@ -1,0 +1,109 @@
+name: Render petugas
+on: {push: {paths: ['.github/workflows/render7.yml']}}
+permissions: {contents: write}
+env: {S: /home/claude/tabalong/seni}
+jobs:
+  orang:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 'o-julak', c: 'python orang.py julak $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-julak2', c: 'python orang.py julak2 $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-nini', c: 'python orang.py nini $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-polisi', c: 'python orang.py polisi $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-polantas', c: 'python orang.py polantas $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-polwan', c: 'python orang.py polwan $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-damkar', c: 'python orang.py damkar $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-relawan', c: 'python orang.py relawan $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-satpol', c: 'python orang.py satpol $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-dishub', c: 'python orang.py dishub $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-tni', c: 'python orang.py tni $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-perawat', c: 'python orang.py perawat $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-kebersihan', c: 'python orang.py kebersihan $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-satpam', c: 'python orang.py satpam $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-parkir', c: 'python orang.py parkir $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-listrik', c: 'python orang.py listrik $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-siswasmp', c: 'python orang.py siswasmp $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-siswismp', c: 'python orang.py siswismp $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-siswasma', c: 'python orang.py siswasma $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-siswisma', c: 'python orang.py siswisma $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-pramuka', c: 'python orang.py pramuka $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-pramukap', c: 'python orang.py pramukap $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-jamaah', c: 'python orang.py jamaah $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-jamaah2', c: 'python orang.py jamaah2 $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-santri', c: 'python orang.py santri $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-mukena', c: 'python orang.py mukena $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-mukena2', c: 'python orang.py mukena2 $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-pedagang', c: 'python orang.py pedagang $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-bakul', c: 'python orang.py bakul $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-pnsw', c: 'python orang.py pnsw $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-bpbd', c: 'python orang.py bpbd $GITHUB_WORKSPACE/hasil'}
+          - {id: 'o-operator', c: 'python orang.py operator $GITHUB_WORKSPACE/hasil'}
+          - {id: 't0', c: 'for n in petani utuh; do TAMBAH=1 python orang.py $n $GITHUB_WORKSPACE/hasil; done'}
+          - {id: 't1', c: 'for n in acil acil2; do TAMBAH=1 python orang.py $n $GITHUB_WORKSPACE/hasil; done'}
+          - {id: 't2', c: 'for n in acil3 anak; do TAMBAH=1 python orang.py $n $GITHUB_WORKSPACE/hasil; done'}
+          - {id: 't3', c: 'for n in anak2 pns; do TAMBAH=1 python orang.py $n $GITHUB_WORKSPACE/hasil; done'}
+          - {id: 'k0', c: 'python duniaseni.py bus_karyawan,motor_polisi $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k1', c: 'python duniaseni.py bus_sekolah,mobil_dishub $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k2', c: 'python duniaseni.py truk_damkar,angkot $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k3', c: 'python duniaseni.py truk_sampah,sepeda_a $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k4', c: 'python duniaseni.py mobil_pusling,sepeda_b $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k5', c: 'python duniaseni.py mobil_polisi,sepeda_c $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k6', c: 'python duniaseni.py mobil_bpbd,motor_sma $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k7', c: 'python duniaseni.py ambulans,motor_sekolah $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k8', c: 'python duniaseni.py pikap_bpk,motor_pentol $GITHUB_WORKSPACE/hasil'}
+          - {id: 'k9', c: 'python duniaseni.py mobil_satpol $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b0', c: 'python putar.py pospolisi,tendaposyandu,rbtikungkanan,rbmasjid $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b1', c: 'python putar.py sandalmasjid,tikarhidang,rbtikungkiri $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b2', c: 'python putar.py lapakikan,pompaapi,rbjembatan $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b3', c: 'python putar.py lapaksayur,tanggalistrik,rbsimpang $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b4', c: 'python putar.py lapakbuah,apilahan,rbtiga $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b5', c: 'python putar.py gerobakbakso,halte,rblampu $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b6', c: 'python putar.py gerobakes,pangkalanojek,rblicin $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b7', c: 'python putar.py gerobakgoreng,tendaposko,rb40 $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b8', c: 'python putar.py gerobakmartabak,menarabts,rbstop $GITHUB_WORKSPACE/hasil'}
+          - {id: 'b9', c: 'python putar.py mejawadai,rbsekolah,rbzebra $GITHUB_WORKSPACE/hasil'}
+          - {id: 'p0', c: 'python potret.py polisi,siswasmp,pnsw,satpam~0,mukena2~0,tni~1,jamaah2~1,relawan~2,pramuka~2,polantas~3,siswismp~3,bpbd~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p1', c: 'python potret.py polantas,siswismp,bpbd,parkir~0,pedagang~0,perawat~1,santri~1,satpol~2,pramukap~2,polwan~3,siswasma~3,operator~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p2', c: 'python potret.py polwan,siswasma,operator,listrik~0,bakul~0,kebersihan~1,mukena~1,dishub~2,jamaah~2,damkar~3,siswisma~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p3', c: 'python potret.py damkar,siswisma,polisi~0,siswasmp~0,pnsw~0,satpam~1,mukena2~1,tni~2,jamaah2~2,relawan~3,pramuka~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p4', c: 'python potret.py relawan,pramuka,polantas~0,siswismp~0,bpbd~0,parkir~1,pedagang~1,perawat~2,santri~2,satpol~3,pramukap~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p5', c: 'python potret.py satpol,pramukap,polwan~0,siswasma~0,operator~0,listrik~1,bakul~1,kebersihan~2,mukena~2,dishub~3,jamaah~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p6', c: 'python potret.py dishub,jamaah,damkar~0,siswisma~0,polisi~1,siswasmp~1,pnsw~1,satpam~2,mukena2~2,tni~3,jamaah2~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p7', c: 'python potret.py tni,jamaah2,relawan~0,pramuka~0,polantas~1,siswismp~1,bpbd~1,parkir~2,pedagang~2,perawat~3,santri~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p8', c: 'python potret.py perawat,santri,satpol~0,pramukap~0,polwan~1,siswasma~1,operator~1,listrik~2,bakul~2,kebersihan~3,mukena~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p9', c: 'python potret.py kebersihan,mukena,dishub~0,jamaah~0,damkar~1,siswisma~1,polisi~2,siswasmp~2,pnsw~2,satpam~3,mukena2~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p10', c: 'python potret.py satpam,mukena2,tni~0,jamaah2~0,relawan~1,pramuka~1,polantas~2,siswismp~2,bpbd~2,parkir~3,pedagang~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p11', c: 'python potret.py parkir,pedagang,perawat~0,santri~0,satpol~1,pramukap~1,polwan~2,siswasma~2,operator~2,listrik~3,bakul~3 $GITHUB_WORKSPACE/hasil p,pb'}
+          - {id: 'p12', c: 'python potret.py listrik,bakul,kebersihan~0,mukena~0,dishub~1,jamaah~1,damkar~2,siswisma~2,polisi~3,siswasmp~3,pnsw~3 $GITHUB_WORKSPACE/hasil p,pb'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni5.zip -d $S && unzip -qo seni6.zip -d $S && unzip -qo seni7.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY"; cd /tmp
+          git clone -q --depth 1 -b dt-tokoh $U tk & git clone -q --depth 1 -b dt-dasar $U ds & git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /home/claude/tabalong/luar/mpfb2 & wait
+          mkdir -p aset aset/dasar && cat tk/tokoh.tar.xz.* | xz -T0 -d | tar -x -C aset & (mkdir -p aset/dasar; cat ds/dasar.tar.xz.* | xz -T0 -d | tar -x -C aset/dasar) & wait
+          D=/home/claude/tabalong/mpfbdata/data; mkdir -p $D; for p in aset/*/; do (cd $p && for q in */; do cp -r --update=none $q $D/; done); done; ls $D
+      - run: |
+          cd $S && export SAMPEL=46 && (${{ matrix.c }}) 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved\|WARN" | tail -30; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: hasil}
+  kumpul:
+    needs: [orang]
+    if: always()
+    runs-on: ubuntu-latest
+    env: {TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: hasil}
+      - run: |
+          cd hasil && find . -name '*.png' | wc -l && du -sh . && git init -q -b dt-petugas && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'gambar'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-petugas

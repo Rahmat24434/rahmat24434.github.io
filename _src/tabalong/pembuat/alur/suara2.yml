@@ -1,0 +1,20 @@
+name: Ambil suara dua
+on: {push: {paths: ['.github/workflows/suara2.yml']}}
+permissions: {contents: write}
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    env: {TOKEN: '${{ github.token }}', UA: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
+    steps:
+      - run: |
+          set +e; mkdir h && cd h
+          for u in RTB45/sounds/257821 bagustris/sounds/227245 RJStefanski/sounds/255231 panda_bookclub/sounds/648427; do n=${u##*/}; curl -sL -A "$UA" "https://freesound.org/people/$u/" > $n.html; grep -oE 'https?://[^" ]*previews[^" ]*' $n.html | sort -u > $n.txt; p=$(grep -E 'hq\.(ogg|mp3)' $n.txt | sort -r | head -1); [ -n "$p" ] && curl -sL -A "$UA" -o $n.${p##*.} "$p"; grep -oE 'creativecommons.org/[^" ]*' $n.html | sort -u >> $n.txt; ls -la $n.* >> $n.txt; head -c 1500 $n.html > $n.awal; done
+          for q in adzan "adzan subuh" "azan indonesia" "pasar indonesia" "sekolah anak" "school children playground" "traditional market crowd" "fire truck siren" "school bell"; do f=$(echo "$q" | tr ' ' _); curl -sL -A "$UA" "https://freesound.org/search/?q=$(echo "$q" | sed 's/ /%20/g')" > cari_$f.html; python3 - "cari_$f.html" >> cari.txt <<'P'
+          import re,sys,html
+          t=open(sys.argv[1],errors='ignore').read(); print('==',sys.argv[1],len(t))
+          for m in re.finditer(r'href="(/people/([^/]+)/sounds/(\d+)/)"',t): pass
+          for b in re.split(r'(?=data-sound-id=)',t)[1:]:
+              i=re.match(r'data-sound-id="(\d+)"',b); d=re.findall(r'data-(title|duration|ogg|mp3|username|license)="([^"]*)"',b[:4000]); l=re.findall(r'(Creative Commons 0|Attribution NonCommercial|Attribution)',b[:9000]); print(i and i.group(1),d[:5],l[:1])
+          P
+          done; rm -f cari_*.html
+          git init -q -b dt-suara && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm suara && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-suara

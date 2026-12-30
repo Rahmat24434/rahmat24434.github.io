@@ -1,0 +1,2 @@
+// mulai permainan baru cepat, lewati pembuka
+module.exports = async (p, tidur, o = {}) => { await p.click('[data-a=baru]'); await tidur(300); await p.fill('.nmr input', 'Rahmat'); if (o.p) await p.click('.plh [data-j=p]'); await p.click('[data-ok]'); await tidur(1200); for (let i = 0; i < 90; i++) { if (!await p.$('.dlg')) break; await p.keyboard.press('Enter'); await tidur(70); } await tidur(400); await p.evaluate(v => { WB.atur.lihat = v; }, +(process.env.T3L || 1)); if (o.S) await p.evaluate(s => Object.assign(S_(), s), o.S); };

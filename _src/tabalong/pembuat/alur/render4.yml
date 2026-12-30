@@ -1,0 +1,66 @@
+name: Render tokoh
+on: {push: {paths: ['.github/workflows/render4.yml']}}
+permissions: {contents: write}
+env: {S: /home/claude/tabalong/seni}
+jobs:
+  orang:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 'orang-nini', p: 'orang.py nini', a: ''}
+          - {id: 'orang-acil', p: 'orang.py acil', a: ''}
+          - {id: 'orang-acil2', p: 'orang.py acil2', a: ''}
+          - {id: 'orang-acil3', p: 'orang.py acil3', a: ''}
+          - {id: 'orang-mahasiswi', p: 'orang.py mahasiswi', a: ''}
+          - {id: 'orang-anak2', p: 'orang.py anak2', a: ''}
+          - {id: 'orang-rahmah', p: 'orang.py rahmah', a: ''}
+          - {id: 'orang-nadia', p: 'orang.py nadia', a: ''}
+          - {id: 'orang-lina', p: 'orang.py lina', a: ''}
+          - {id: 'orang-sefa', p: 'orang.py sefa', a: ''}
+          - {id: 'orang-ratih', p: 'orang.py ratih', a: ''}
+          - {id: 'orang-pengantin_p', p: 'orang.py pengantin_p', a: ''}
+          - {id: 'orang-pemain_p', p: 'orang.py pemain_p', a: ''}
+          - {id: 'potret-pemain_l-julak-julak2', p: 'pemain_l julak julak2', a: 'pt'}
+          - {id: 'potret-utuh-pemuda2-anak', p: 'utuh pemuda2 anak', a: 'pt'}
+          - {id: 'potret-pns-pakrt-tambang', p: 'pns pakrt tambang', a: 'pt'}
+          - {id: 'potret-petani-ojek-anang', p: 'petani ojek anang', a: 'pt'}
+          - {id: 'potret-rudi-salim-markus', p: 'rudi salim markus', a: 'pt'}
+          - {id: 'potret-bimo-pengantin_l', p: 'bimo pengantin_l', a: 'pt'}
+          - {id: 'tokohw-nini', p: 'sprit.py nini', a: ''}
+          - {id: 'tokohw-acil', p: 'sprit.py acil', a: ''}
+          - {id: 'tokohw-acil2', p: 'sprit.py acil2', a: ''}
+          - {id: 'tokohw-acil3', p: 'sprit.py acil3', a: ''}
+          - {id: 'tokohw-mahasiswi', p: 'sprit.py mahasiswi', a: ''}
+          - {id: 'tokohw-anak2', p: 'sprit.py anak2', a: ''}
+          - {id: 'tokohw-pemain_p', p: 'sprit.py pemain_p', a: ''}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni3.zip -d $S && unzip -qo seni4.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY"; cd /tmp
+          git clone -q --depth 1 -b dt-tokoh $U tk & git clone -q --depth 1 -b dt-dasar $U ds & git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /home/claude/tabalong/luar/mpfb2 & wait
+          mkdir -p aset aset/dasar && cat tk/tokoh.tar.xz.* | xz -T0 -d | tar -x -C aset & (mkdir -p aset/dasar; cat ds/dasar.tar.xz.* | xz -T0 -d | tar -x -C aset/dasar) & wait
+          D=/home/claude/tabalong/mpfbdata/data; mkdir -p $D; for p in aset/*/; do (cd $p && for q in */; do cp -r --update=none $q $D/; done); done; ls $D
+      - run: |
+          cd $S && export SAMPEL=46 && if [ "${{ matrix.a }}" = pt ]; then for n in ${{ matrix.p }}; do python orang.py $n $GITHUB_WORKSPACE/hasil pt; done; else python ${{ matrix.p }} $GITHUB_WORKSPACE/hasil; fi 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved\|WARN" | tail -30; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: hasil}
+  kumpul:
+    needs: [orang]
+    if: always()
+    runs-on: ubuntu-latest
+    env: {TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: hasil}
+      - run: |
+          cd hasil && find . -name '*.png' | wc -l && du -sh . && git init -q -b dt-wanita && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'gambar'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-wanita

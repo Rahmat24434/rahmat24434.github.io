@@ -1,0 +1,18 @@
+name: Ambil tempat
+on: {push: {branches: [dt-osm], paths: ['.github/workflows/ambil4.yml']}}
+permissions: {contents: write}
+jobs:
+  tempat:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q overturemaps duckdb
+      - run: |
+          mkdir -p hasil
+          overturemaps download --bbox=115.09,-2.39,115.79,-1.29 -f geojsonseq --type=place -o hasil/tempat.jsonl || overturemaps download --bbox=115.09,-2.39,115.79,-1.29 -f geojson --type=place -o hasil/tempat.geojson
+          ls -la hasil; head -c 1500 hasil/tempat.* || true; gzip -9 hasil/tempat.*
+      - name: Kirim ke cabang sementara
+        env: {TOKEN: '${{ github.token }}'}
+        run: |
+          cd hasil && git init -q -b "dt-$GITHUB_JOB" && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "data $GITHUB_JOB"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "dt-$GITHUB_JOB"

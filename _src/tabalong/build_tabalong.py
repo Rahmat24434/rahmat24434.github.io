@@ -9,7 +9,7 @@ A = '/tabalong/'; DATA = os.environ.get('TB_DATA', '/home/claude/tabalong/keluar
 C = Cabang('tabalong', 'Keliling Tabalong', [(A, 'Beranda'), (A + 'main/', 'Main'), (A + 'wisata/', 'Tempat wisata'), (A + 'cara-main/', 'Cara main'), (A + 'pasang/', 'Pasang di HP'), (A + 'tentang/', 'Sumber data')], '#e8f0dc', '#11190d',
            'Peta dari kontributor <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Semua sumber data, foto, dan lisensi ada di <a href="/tabalong/tentang/">halaman sumber data</a>. Tidak berafiliasi dengan pemerintah daerah atau perusahaan mana pun.',
            huruf=['/tabalong/aset/lilita-one-latin-400-normal.woff2', '/tabalong/aset/nunito-latin-wght-normal.woff2'], tanggal='2026-12-29', desk='Game simulasi warung dan jelajah di peta Kabupaten Tabalong yang sebenarnya.')
-FOLDER = ['gambar', 'petak', 'foto', 'dalam', 'potret', 'kend', 'catur', 'warung', 'suara', 'tiga', 'jaring', 'jaring2']; BERKAS = ['jalan.bin', 'jalan-nama.json', 'tempat.json', 'rambu.json', 'petak.json', 'pita.bin', 'peta.webp', 'ikon.json', 'ikon.webp']
+FOLDER = ['gambar', 'petak', 'foto', 'dalam', 'potret', 'kend', 'catur', 'warung', 'suara', 'tiga', 'jaring2']; BERKAS = ['jalan.bin', 'jalan-nama.json', 'tempat.json', 'rambu.json', 'petak.json', 'pita.bin', 'peta.webp', 'ikon.json', 'ikon.webp']
 asal = DATA if os.path.exists(DATA + '/tempat.json') else os.path.join(HUB, 'tabalong'); H = {}
 for f in BERKAS + [os.path.relpath(p, asal) for d in FOLDER for p in sorted(glob.glob(f'{asal}/{d}/**/*', recursive=True)) if os.path.isfile(p)]:
     b = open(os.path.join(asal, f), 'rb').read(); C.tulis(f, b); H.setdefault(re.split(r'[-./]', f)[0], hashlib.sha1()).update(b)
@@ -48,7 +48,7 @@ C.tulis('main/index.html', f'''<!doctype html>
 <link rel="stylesheet" href="{C.aset('game.css')}">
 <div id="main"><canvas id="dunia" class="penuh" hidden></canvas><canvas id="warung" class="penuh" hidden></canvas><div id="cincin"></div><div id="hudk" class="hudq" hidden></div><div id="hudw" class="hudq" hidden></div><div id="hudatas" hidden><div class="kepala" id="kepala"></div><div class="duit" id="duit"></div></div><div id="toast"></div><div id="lapis"></div><div id="judul"></div><div id="tirai"></div></div>
 <noscript><p style="color:#fff;padding:2em">Permainan ini membutuhkan JavaScript.</p></noscript>
-<script>window.TB_AKAR='/tabalong/';window.WBV={json.dumps(VR, separators=(',', ':'))}{';window.TB_APK=' + json.dumps({k: APK[k] for k in ('u', 'v', 'mb')}, separators=(',', ':')) if APK else ''}</script>
+<script>window.TB_AKAR='/tabalong/';window.WBV={json.dumps({**VR, 'game': C.aset('game.js').split('v=')[1][:8]}, separators=(',', ':'))}{';window.TB_APK=' + json.dumps({k: APK[k] for k in ('u', 'v', 'mb')}, separators=(',', ':')) if APK else ''}</script>
 {STAT}
 </body></html>
 ''')

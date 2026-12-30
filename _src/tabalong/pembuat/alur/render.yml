@@ -1,0 +1,67 @@
+name: Render gambar
+on: {push: {paths: ['.github/workflows/render.yml']}}
+permissions: {contents: write}
+env: {S: /home/claude/tabalong/seni}
+jobs:
+  tokoh:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {nama: [pemain_l, pemain_p, nini, julak, julak2, acil, acil2, acil3, utuh, pemuda2, anak, anak2, pns, pakrt, tambang, petani, mahasiswi, ojek]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY"; cd /tmp
+          git clone -q --depth 1 -b dt-tokoh $U tk & git clone -q --depth 1 -b dt-dasar $U ds & git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /home/claude/tabalong/luar/mpfb2 & wait
+          mkdir -p aset aset/dasar && cat tk/tokoh.tar.xz.* | xz -T0 -d | tar -x -C aset & (mkdir -p aset/dasar; cat ds/dasar.tar.xz.* | xz -T0 -d | tar -x -C aset/dasar) & wait
+          D=/home/claude/tabalong/mpfbdata/data; mkdir -p $D; for p in aset/*/; do (cd $p && for q in */; do cp -r --update=none $q $D/; done); done; ls $D
+      - run: cd $S && python sprit.py ${{ matrix.nama }} $GITHUB_WORKSPACE/hasil 2>&1 | grep -v "INFO\|OBJ import\|^$" | tail -60; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: 'tokoh-${{ matrix.nama }}', path: hasil}
+  adegan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {cahaya: [siang, senja, malam], bagian: [dasar, kulkas, rak2, gas, pulsa, meja, freezer, lampu, khas, etalase]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy
+          cd $S && python kerja_adegan.py ${{ matrix.cahaya }} ${{ matrix.bagian }} $GITHUB_WORKSPACE/hasil 1 ${{ matrix.cahaya == 'malam' && 128 || 88 }} 2>&1 | grep -v "^$" | tail -20
+      - uses: actions/upload-artifact@v4
+        with: {name: 'adegan-${{ matrix.cahaya }}-${{ matrix.bagian }}', path: hasil}
+  ikon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy
+          cd $S && python ikon.py $GITHUB_WORKSPACE/hasil 2>&1 | grep -v "^$" | tail -20
+      - uses: actions/upload-artifact@v4
+        with: {name: ikon, path: hasil}
+  kumpul:
+    needs: [tokoh, adegan, ikon]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: hasil}
+      - env: {TOKEN: '${{ github.token }}'}
+        run: |
+          cd hasil && find . -name '*.png' | wc -l && du -sh . && git init -q -b dt-gambar && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'gambar'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-gambar

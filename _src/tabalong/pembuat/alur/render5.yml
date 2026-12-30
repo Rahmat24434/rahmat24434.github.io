@@ -1,0 +1,69 @@
+name: Render arah
+on: {push: {paths: ['.github/workflows/render5.yml']}}
+permissions: {contents: write}
+env: {S: /home/claude/tabalong/seni}
+jobs:
+  arah:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 'putar00', apa: 'masjidagung,parkirmotor'}
+          - {id: 'putar01', apa: 'rsud,gerobak'}
+          - {id: 'putar02', apa: 'pasar,kantorpos,lampumerah,tandon'}
+          - {id: 'putar03', apa: 'sekolah,minimarket,lapak2,bedeng1'}
+          - {id: 'putar04', apa: 'boiler,panggungmusik,lapak1,papangang'}
+          - {id: 'putar05', apa: 'hotelbesar,gerbangtambang,keramba,jemurkaret'}
+          - {id: 'putar06', apa: 'masjidpusaka,warungku,gapuraacara,jemurkerupuk'}
+          - {id: 'putar07', apa: 'praheater,cepatsaji,pangkas,jukung'}
+          - {id: 'putar08', apa: 'gudang,kolampancing,rm_kecil,tenda,baksampah'}
+          - {id: 'putar09', apa: 'gor,penginapan,gazebo,tiang'}
+          - {id: 'putar10', apa: 'rumahbanjar,lapvoli,panjattebing,sumur,jemuranbaju'}
+          - {id: 'putar11', apa: 'balaiadat,panti,tokobunga,batang,kayutumpuk'}
+          - {id: 'putar12', apa: 'kcamat,rm_pelana,kandang,posronda,bedeng0'}
+          - {id: 'putar13', apa: 'spbu,rm_panggung2,perancah,kolamikan,boks'}
+          - {id: 'putar14', apa: 'kampus,garduinduk,apotek,tiangtrafo'}
+          - {id: 'putar15', apa: 'kubahnafis,panggung,tokokue,lanting'}
+          - {id: 'putar16', apa: 'masjid1,tk_ruko1,pompa,angkringan'}
+          - {id: 'putar17', apa: 'barak,kiln,tuguburung,kandangayam,karungl'}
+          - {id: 'putar18', apa: 'kolamrenang,kdesa2,kafe,umbul2,pagarx'}
+          - {id: 'putar19', apa: 'terminal,gereja,gym,umbul1'}
+          - {id: 'putar20', apa: 'puskesmas,rm_panggung,tk_warung,pelaminan'}
+          - {id: 'putar21', apa: 'kantor,polisi,langgar,gapura'}
+          - {id: 'putar22', apa: 'lapbasket,rm_limas,klinik,pondok,jemurpadi'}
+          - {id: 'putar23', apa: 'hotelsedang,kdesa,cucikendaraan,tiangcctv'}
+          - {id: 'putar24', apa: 'dinas2,bank,bengkel,warungtenda'}
+          - {id: 'putar25', apa: 'tk_ruko2,tribun,tugu1des,lampujalan,kotakjual'}
+          - {id: 'putar26', apa: 'pesawat,dealer,cungkup,dermaga,bangkutaman'}
+          - {id: 'putar27', apa: 'rm_tingkat,bioskop,gapurabesar,lapak3,papandesa'}
+          - {id: 'putar28', apa: 'serbaguna,konveyor,tokomebel,tendaacara3,sampah'}
+          - {id: 'putar29', apa: 'futsal,walet,tokobaju,tendaacara1,batabata'}
+          - {id: 'putar30', apa: 'showroom,masjid2,karaoke,gawang,kiosbensin'}
+          - {id: 'putar31', apa: 'nuruliman,dinas1,rumahmakan,jagungbakar,tikarkeluarga'}
+          - {id: 'putar32', apa: 'laptenis,perpus,tokohp,tendaacara2,mejacatur'}
+          - {id: 'putar33', apa: 'damkar,rm_minimalis,tokobangunan,gerobakpentol'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni5.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          cd $S && export SAMPEL=56 && python putar.py ${{ matrix.apa }} $GITHUB_WORKSPACE/hasil 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved\|WARN" | tail -30; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: hasil}
+  kumpul:
+    needs: [arah]
+    if: always()
+    runs-on: ubuntu-latest
+    env: {TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: hasil}
+      - run: |
+          cd hasil && find . -name '*.png' | wc -l && du -sh . && git init -q -b dt-arah && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'gambar arah'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-arah

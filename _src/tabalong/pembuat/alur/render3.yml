@@ -1,0 +1,223 @@
+name: Render akhir
+on: {push: {paths: ['.github/workflows/render3.yml']}}
+permissions: {contents: write}
+env: {S: /home/claude/tabalong/seni}
+jobs:
+  dunia:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 'motor1', apa: 'motor_a,motor_b'}
+          - {id: 'motor2', apa: 'motor_c,taksi'}
+          - {id: 'pl1', apa: 'motor_l'}
+          - {id: 'pp1', apa: 'motor_p'}
+          - {id: 'pl2', apa: 'motorb_l'}
+          - {id: 'pp2', apa: 'motorb_p'}
+          - {id: 'pl3', apa: 'trail_l'}
+          - {id: 'pp3', apa: 'trail_p'}
+          - {id: 'rakit', apa: 'rakit_l,rakit_p'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni3.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY"; cd /tmp
+          git clone -q --depth 1 -b dt-tokoh $U tk & git clone -q --depth 1 -b dt-dasar $U ds & git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /home/claude/tabalong/luar/mpfb2 & wait
+          mkdir -p aset aset/dasar && cat tk/tokoh.tar.xz.* | xz -T0 -d | tar -x -C aset & (mkdir -p aset/dasar; cat ds/dasar.tar.xz.* | xz -T0 -d | tar -x -C aset/dasar) & wait
+          D=/home/claude/tabalong/mpfbdata/data; mkdir -p $D; for p in aset/*/; do (cd $p && for q in */; do cp -r --update=none $q $D/; done); done; ls $D
+      - run: |
+          cd $S && export SAMPEL=52 && if [ "${{ matrix.apa }}" = tanah ]; then python tanah.py $GITHUB_WORKSPACE/hasil; elif [ "${{ matrix.apa }}" = ikon2 ]; then SAMPEL=80 python ikon2.py $GITHUB_WORKSPACE/hasil; else python duniaseni.py "${{ matrix.apa }}" $GITHUB_WORKSPACE/hasil; fi 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved\|WARN" | tail -30; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: hasil}
+  benda:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 'pohon', apa: 'pohon'}
+          - {id: 'mobil1', apa: 'mobil_a,mobil_b'}
+          - {id: 'mobil2', apa: 'mobil_c,pikap'}
+          - {id: 'mobil3', apa: 'truk,bus'}
+          - {id: 'khusus1', apa: 'kdesa,kdesa2,kcamat,kantor'}
+          - {id: 'khusus2', apa: 'sekolah,masjid1,masjid2,langgar'}
+          - {id: 'khusus3', apa: 'gereja,puskesmas,rsud,pasar,spbu,lapak1,lapak2,lapak3'}
+          - {id: 'rumah1', apa: 'rm_limas,rm_pelana,rm_panggung'}
+          - {id: 'rumah2', apa: 'rm_panggung2,rm_minimalis,rm_tingkat'}
+          - {id: 'rumah3', apa: 'rm_kecil,pondok,tk_warung,tk_ruko1'}
+          - {id: 'rumah4', apa: 'tk_ruko2,gudang,walet,barak'}
+          - {id: 'landmark1', apa: 'warungku,obor,masjidagung,tugu1des,masjidpusaka,nuruliman,balaiadat,rumahbanjar'}
+          - {id: 'landmark2', apa: 'gapura,gapurabesar,tugu,tuguburung,kubahnafis,cungkup,goa,airterjun'}
+          - {id: 'landmark3', apa: 'riam,pompa,gazebo,panggung,pesawat,menara,bendungan,sutt,tangki,lampumerah'}
+          - {id: 'kecil', apa: 'kecil'}
+          - {id: 'kebun', apa: 'kebun'}
+          - {id: 'tualang', apa: 'tualang'}
+          - {id: 'tanah', apa: 'tanah'}
+          - {id: 'ikon2', apa: 'ikon2'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni3.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          cd $S && export SAMPEL=52 && if [ "${{ matrix.apa }}" = tanah ]; then python tanah.py $GITHUB_WORKSPACE/hasil; elif [ "${{ matrix.apa }}" = ikon2 ]; then SAMPEL=80 python ikon2.py $GITHUB_WORKSPACE/hasil; else python duniaseni.py "${{ matrix.apa }}" $GITHUB_WORKSPACE/hasil; fi 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved\|WARN" | tail -30; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: hasil}
+  orang:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 'pemain_l'}
+          - {n: 'pemain_p'}
+          - {n: 'nini'}
+          - {n: 'julak'}
+          - {n: 'julak2'}
+          - {n: 'acil'}
+          - {n: 'acil2'}
+          - {n: 'acil3'}
+          - {n: 'utuh'}
+          - {n: 'pemuda2'}
+          - {n: 'anak'}
+          - {n: 'anak2'}
+          - {n: 'pns'}
+          - {n: 'pakrt'}
+          - {n: 'tambang'}
+          - {n: 'petani'}
+          - {n: 'mahasiswi'}
+          - {n: 'ojek'}
+          - {n: 'rahmah'}
+          - {n: 'nadia'}
+          - {n: 'lina'}
+          - {n: 'sefa'}
+          - {n: 'ratih'}
+          - {n: 'anang'}
+          - {n: 'rudi'}
+          - {n: 'salim'}
+          - {n: 'markus'}
+          - {n: 'bimo'}
+          - {n: 'pengantin_l'}
+          - {n: 'pengantin_p'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni3.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY"; cd /tmp
+          git clone -q --depth 1 -b dt-tokoh $U tk & git clone -q --depth 1 -b dt-dasar $U ds & git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /home/claude/tabalong/luar/mpfb2 & wait
+          mkdir -p aset aset/dasar && cat tk/tokoh.tar.xz.* | xz -T0 -d | tar -x -C aset & (mkdir -p aset/dasar; cat ds/dasar.tar.xz.* | xz -T0 -d | tar -x -C aset/dasar) & wait
+          D=/home/claude/tabalong/mpfbdata/data; mkdir -p $D; for p in aset/*/; do (cd $p && for q in */; do cp -r --update=none $q $D/; done); done; ls $D
+      - run: |
+          cd $S && export SAMPEL=44 && python orang.py ${{ matrix.n }} $GITHUB_WORKSPACE/hasil 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved\|WARN" | tail -30; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: 'orang-${{ matrix.n }}', path: hasil}
+  hujan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {c: 'hujan', b: 'dasar'}
+          - {c: 'hujan', b: 'kulkas'}
+          - {c: 'hujan', b: 'rak2'}
+          - {c: 'hujan', b: 'gas'}
+          - {c: 'hujan', b: 'pulsa'}
+          - {c: 'hujan', b: 'meja'}
+          - {c: 'hujan', b: 'freezer'}
+          - {c: 'hujan', b: 'lampu'}
+          - {c: 'hujan', b: 'khas'}
+          - {c: 'malamhujan', b: 'dasar'}
+          - {c: 'malamhujan', b: 'kulkas'}
+          - {c: 'malamhujan', b: 'rak2'}
+          - {c: 'malamhujan', b: 'gas'}
+          - {c: 'malamhujan', b: 'pulsa'}
+          - {c: 'malamhujan', b: 'meja'}
+          - {c: 'malamhujan', b: 'freezer'}
+          - {c: 'malamhujan', b: 'lampu'}
+          - {c: 'malamhujan', b: 'khas'}
+          - {c: 'hujan', b: 'genang'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni3.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          cd $S && python kerja_adegan.py ${{ matrix.c }} ${{ matrix.b }} $GITHUB_WORKSPACE/hasil 1 104 2>&1 | grep -v "^$\|Saved" | tail -12
+      - uses: actions/upload-artifact@v4
+        with: {name: 'adegan-${{ matrix.c }}-${{ matrix.b }}', path: hasil}
+  rumah:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {g: 'kayu', c: 'siang', b: 'dasar'}
+          - {g: 'kayu', c: 'siang', b: 'dapur'}
+          - {g: 'kayu', c: 'siang', b: 'lemari'}
+          - {g: 'kayu', c: 'siang', b: 'tv'}
+          - {g: 'kayu', c: 'siang', b: 'sofa'}
+          - {g: 'kayu', c: 'siang', b: 'kulkas'}
+          - {g: 'kayu', c: 'siang', b: 'foto'}
+          - {g: 'kayu', c: 'malam', b: 'dasar'}
+          - {g: 'kayu', c: 'malam', b: 'dapur'}
+          - {g: 'kayu', c: 'malam', b: 'lemari'}
+          - {g: 'kayu', c: 'malam', b: 'tv'}
+          - {g: 'kayu', c: 'malam', b: 'sofa'}
+          - {g: 'kayu', c: 'malam', b: 'kulkas'}
+          - {g: 'kayu', c: 'malam', b: 'foto'}
+          - {g: 'beton', c: 'siang', b: 'dasar'}
+          - {g: 'beton', c: 'siang', b: 'dapur'}
+          - {g: 'beton', c: 'siang', b: 'lemari'}
+          - {g: 'beton', c: 'siang', b: 'tv'}
+          - {g: 'beton', c: 'siang', b: 'sofa'}
+          - {g: 'beton', c: 'siang', b: 'kulkas'}
+          - {g: 'beton', c: 'siang', b: 'foto'}
+          - {g: 'beton', c: 'malam', b: 'dasar'}
+          - {g: 'beton', c: 'malam', b: 'dapur'}
+          - {g: 'beton', c: 'malam', b: 'lemari'}
+          - {g: 'beton', c: 'malam', b: 'tv'}
+          - {g: 'beton', c: 'malam', b: 'sofa'}
+          - {g: 'beton', c: 'malam', b: 'kulkas'}
+          - {g: 'beton', c: 'malam', b: 'foto'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni3.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          cd $S && python rumah.py ${{ matrix.g }} ${{ matrix.c }} ${{ matrix.b }} $GITHUB_WORKSPACE/hasil 1 88 2>&1 | grep -v "^$\|Saved" | tail -12
+      - uses: actions/upload-artifact@v4
+        with: {name: 'dalam-${{ matrix.g }}-${{ matrix.c }}-${{ matrix.b }}', path: hasil}
+  kumpul:
+    needs: [dunia, benda, orang, hujan, rumah]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: hasil}
+      - env: {TOKEN: '${{ github.token }}'}
+        run: |
+          cd hasil && find . -name '*.png' | wc -l && du -sh . && git init -q -b dt-akhir && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'gambar'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-akhir
+# versi 2

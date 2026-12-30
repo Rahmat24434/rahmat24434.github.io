@@ -1,0 +1,40 @@
+name: Ambil suara empat
+on: {push: {paths: ['.github/workflows/suara4.yml']}}
+permissions: {contents: write}
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    env: {TOKEN: '${{ github.token }}', UA: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          set +e; mkdir h && cd h
+          git clone -q --depth 1 -b dt-suara https://github.com/$GITHUB_REPOSITORY ../lama
+          pip install -q faster-whisper > /dev/null 2>&1
+          for u in bagustris/sounds/508441 SDLx/sounds/260102 nickpursehouse/sounds/135776 deleted_user_7020630/sounds/378394 contramundum/sounds/315758 mateusrameh/sounds/829382 Nakhas/sounds/341548; do n=${u##*/}; curl -sL -A "$UA" "https://freesound.org/people/$u/" > $n.html; grep -oE 'https?://[^" ]*previews[^" ]*' $n.html | sort -u > $n.txt; p=$(grep -E 'hq\.(ogg|mp3)' $n.txt | sort -r | head -1); [ -n "$p" ] && curl -sL -A "$UA" -o $n.${p##*.} "$p"; grep -oE 'creativecommons.org/[^" ]*' $n.html | sort -u >> $n.txt; python3 - $n.html >> $n.txt <<'P'
+          import re,sys,html
+          t=open(sys.argv[1],errors='ignore').read(); m=re.search(r'<title>(.*?)</title>',t,re.S); print('JUDUL',html.unescape(m.group(1)).strip() if m else '')
+          for m in re.finditer(r'<meta[^>]*(?:description)"?[^>]*content="([^"]*)"',t): print('KET',html.unescape(m.group(1))[:600])
+          P
+          done
+          for q in azan adhan "call to prayer indonesia" "mosque indonesia" "pasar" "market indonesia" "asian market" "village indonesia" "street vendor indonesia" "children school indonesia" "mengaji" "quran recitation" "takbir" "sholawat"; do f=$(echo "$q" | tr ' ' _); curl -sL -A "$UA" "https://freesound.org/search/?q=$(echo "$q" | sed 's/ /%20/g')" > c.html; python3 - "$f" >> cari.txt <<'P'
+          import re,sys,html
+          t=open('c.html',errors='ignore').read(); print('==',sys.argv[1],len(t))
+          for b in re.split(r'(?=data-sound-id=)',t)[1:]:
+              i=re.match(r'data-sound-id="(\d+)"',b); d=dict(re.findall(r'data-(title|duration|username)="([^"]*)"',b[:6000])); l=re.findall(r'(Creative Commons 0|Attribution NonCommercial|Attribution)',b)
+              print(i and i.group(1),html.unescape(d.get('title','')),'|',d.get('username'),'|',d.get('duration'),'|',l[:1])
+          P
+          done
+          rm -f *.html
+          python3 - > ucap.txt 2>&1 <<'P'
+          from faster_whisper import WhisperModel
+          m=WhisperModel('large-v3',device='cpu',compute_type='int8',cpu_threads=4)
+          for f in ('508441.mp3','260102.mp3','../lama/648427.mp3','../lama/255231.mp3','../lama/257821.mp3'):
+              try:
+                  s,i=m.transcribe(f,language='ar',word_timestamps=True,vad_filter=False,condition_on_previous_text=False)
+                  print('##',f,i.duration,flush=True)
+                  for x in s: print(f'{x.start:.1f}-{x.end:.1f} {x.avg_logprob:.2f} {x.text}',flush=True)
+              except Exception as e: print('GAGAL',f,e,flush=True)
+          P
+          git init -q -b dt-suara2 && git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm suara && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-suara2

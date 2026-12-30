@@ -1,0 +1,112 @@
+name: Render muka
+on: {push: {paths: ['.github/workflows/render6.yml']}}
+permissions: {contents: write}
+env: {S: /home/claude/tabalong/seni}
+jobs:
+  orang:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 'orang-pemain_l', p: 'orang.py pemain_l', a: ''}
+          - {id: 'orang-pemain_p', p: 'orang.py pemain_p', a: ''}
+          - {id: 'orang-nini', p: 'orang.py nini', a: ''}
+          - {id: 'orang-julak', p: 'orang.py julak', a: ''}
+          - {id: 'orang-julak2', p: 'orang.py julak2', a: ''}
+          - {id: 'orang-acil', p: 'orang.py acil', a: ''}
+          - {id: 'orang-acil2', p: 'orang.py acil2', a: ''}
+          - {id: 'orang-acil3', p: 'orang.py acil3', a: ''}
+          - {id: 'orang-utuh', p: 'orang.py utuh', a: ''}
+          - {id: 'orang-pemuda2', p: 'orang.py pemuda2', a: ''}
+          - {id: 'orang-anak', p: 'orang.py anak', a: ''}
+          - {id: 'orang-anak2', p: 'orang.py anak2', a: ''}
+          - {id: 'orang-pns', p: 'orang.py pns', a: ''}
+          - {id: 'orang-pakrt', p: 'orang.py pakrt', a: ''}
+          - {id: 'orang-tambang', p: 'orang.py tambang', a: ''}
+          - {id: 'orang-petani', p: 'orang.py petani', a: ''}
+          - {id: 'orang-mahasiswi', p: 'orang.py mahasiswi', a: ''}
+          - {id: 'orang-ojek', p: 'orang.py ojek', a: ''}
+          - {id: 'orang-rahmah', p: 'orang.py rahmah', a: ''}
+          - {id: 'orang-nadia', p: 'orang.py nadia', a: ''}
+          - {id: 'orang-lina', p: 'orang.py lina', a: ''}
+          - {id: 'orang-sefa', p: 'orang.py sefa', a: ''}
+          - {id: 'orang-ratih', p: 'orang.py ratih', a: ''}
+          - {id: 'orang-anang', p: 'orang.py anang', a: ''}
+          - {id: 'orang-rudi', p: 'orang.py rudi', a: ''}
+          - {id: 'orang-salim', p: 'orang.py salim', a: ''}
+          - {id: 'orang-markus', p: 'orang.py markus', a: ''}
+          - {id: 'orang-bimo', p: 'orang.py bimo', a: ''}
+          - {id: 'orang-pengantin_l', p: 'orang.py pengantin_l', a: ''}
+          - {id: 'orang-pengantin_p', p: 'orang.py pengantin_p', a: ''}
+          - {id: 'orang-maya', p: 'orang.py maya', a: ''}
+          - {id: 'orang-intan', p: 'orang.py intan', a: ''}
+          - {id: 'orang-tari', p: 'orang.py tari', a: ''}
+          - {id: 'orang-wulan', p: 'orang.py wulan', a: ''}
+          - {id: 'orang-galuh', p: 'orang.py galuh', a: ''}
+          - {id: 'orang-yuni', p: 'orang.py yuni', a: ''}
+          - {id: 'orang-risma', p: 'orang.py risma', a: ''}
+          - {id: 'orang-monika', p: 'orang.py monika', a: ''}
+          - {id: 'tokohw-pemain_l', p: 'sprit.py pemain_l', a: ''}
+          - {id: 'tokohw-pemain_p', p: 'sprit.py pemain_p', a: ''}
+          - {id: 'tokohw-nini', p: 'sprit.py nini', a: ''}
+          - {id: 'tokohw-julak', p: 'sprit.py julak', a: ''}
+          - {id: 'tokohw-julak2', p: 'sprit.py julak2', a: ''}
+          - {id: 'tokohw-acil', p: 'sprit.py acil', a: ''}
+          - {id: 'tokohw-acil2', p: 'sprit.py acil2', a: ''}
+          - {id: 'tokohw-acil3', p: 'sprit.py acil3', a: ''}
+          - {id: 'tokohw-utuh', p: 'sprit.py utuh', a: ''}
+          - {id: 'tokohw-pemuda2', p: 'sprit.py pemuda2', a: ''}
+          - {id: 'tokohw-anak', p: 'sprit.py anak', a: ''}
+          - {id: 'tokohw-anak2', p: 'sprit.py anak2', a: ''}
+          - {id: 'tokohw-pns', p: 'sprit.py pns', a: ''}
+          - {id: 'tokohw-pakrt', p: 'sprit.py pakrt', a: ''}
+          - {id: 'tokohw-tambang', p: 'sprit.py tambang', a: ''}
+          - {id: 'tokohw-petani', p: 'sprit.py petani', a: ''}
+          - {id: 'tokohw-mahasiswi', p: 'sprit.py mahasiswi', a: ''}
+          - {id: 'tokohw-ojek', p: 'sprit.py ojek', a: ''}
+          - {id: 'potret-0', p: 'potret.py pemain_l,acil2,pns,rahmah,rudi,maya,risma', a: 'p,pb,pd,pk'}
+          - {id: 'potret-1', p: 'potret.py pemain_p,acil3,pakrt,nadia,salim,intan,monika', a: 'p,pb,pd,pk'}
+          - {id: 'potret-2', p: 'potret.py nini,utuh,tambang,lina,markus,tari', a: 'p,pb,pd,pk'}
+          - {id: 'potret-3', p: 'potret.py julak,pemuda2,petani,sefa,bimo,wulan', a: 'p,pb,pd,pk'}
+          - {id: 'potret-4', p: 'potret.py julak2,anak,mahasiswi,ratih,pengantin_l,galuh', a: 'p,pb,pd,pk'}
+          - {id: 'potret-5', p: 'potret.py acil,anak2,ojek,anang,pengantin_p,yuni', a: 'p,pb,pd,pk'}
+          - {id: 'warga-0', p: 'potret.py julak~0,julak2~2,utuh~4,pemuda2~6,petani~0,pns~2,ojek~4,tambang~6,acil2~0,acil3~2,mahasiswi~4,anak~6', a: 'p,pb'}
+          - {id: 'warga-1', p: 'potret.py julak~1,julak2~3,utuh~5,pemuda2~7,petani~1,pns~3,ojek~5,tambang~7,acil2~1,acil3~3,mahasiswi~5,anak~7', a: 'p,pb'}
+          - {id: 'warga-2', p: 'potret.py julak~2,julak2~4,utuh~6,pakrt~0,petani~2,pns~4,ojek~6,acil~0,acil2~2,acil3~4,mahasiswi~6,anak2~0', a: 'p,pb'}
+          - {id: 'warga-3', p: 'potret.py julak~3,julak2~5,utuh~7,pakrt~1,petani~3,pns~5,ojek~7,acil~1,acil2~3,acil3~5,mahasiswi~7,anak2~1', a: 'p,pb'}
+          - {id: 'warga-4', p: 'potret.py julak~4,julak2~6,pemuda2~0,pakrt~2,petani~4,pns~6,tambang~0,acil~2,acil2~4,acil3~6,anak~0,anak2~2', a: 'p,pb'}
+          - {id: 'warga-5', p: 'potret.py julak~5,julak2~7,pemuda2~1,pakrt~3,petani~5,pns~7,tambang~1,acil~3,acil2~5,acil3~7,anak~1,anak2~3', a: 'p,pb'}
+          - {id: 'warga-6', p: 'potret.py julak~6,utuh~0,pemuda2~2,pakrt~4,petani~6,ojek~0,tambang~2,acil~4,acil2~6,mahasiswi~0,anak~2,anak2~4', a: 'p,pb'}
+          - {id: 'warga-7', p: 'potret.py julak~7,utuh~1,pemuda2~3,pakrt~5,petani~7,ojek~1,tambang~3,acil~5,acil2~7,mahasiswi~1,anak~3,anak2~5', a: 'p,pb'}
+          - {id: 'warga-8', p: 'potret.py julak2~0,utuh~2,pemuda2~4,pakrt~6,pns~0,ojek~2,tambang~4,acil~6,acil3~0,mahasiswi~2,anak~4,anak2~6', a: 'p,pb'}
+          - {id: 'warga-9', p: 'potret.py julak2~1,utuh~3,pemuda2~5,pakrt~7,pns~1,ojek~3,tambang~5,acil~7,acil3~1,mahasiswi~3,anak~5,anak2~7', a: 'p,pb'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && mkdir -p $S && cat seni.zip.? > /tmp/s.zip && unzip -q /tmp/s.zip -d $S && unzip -qo seni5.zip -d $S && unzip -qo seni6.zip -d $S
+          (sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 zip) > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy OpenEXR
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY"; cd /tmp
+          git clone -q --depth 1 -b dt-tokoh $U tk & git clone -q --depth 1 -b dt-dasar $U ds & git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /home/claude/tabalong/luar/mpfb2 & wait
+          mkdir -p aset aset/dasar && cat tk/tokoh.tar.xz.* | xz -T0 -d | tar -x -C aset & (mkdir -p aset/dasar; cat ds/dasar.tar.xz.* | xz -T0 -d | tar -x -C aset/dasar) & wait
+          D=/home/claude/tabalong/mpfbdata/data; mkdir -p $D; for p in aset/*/; do (cd $p && for q in */; do cp -r --update=none $q $D/; done); done; ls $D
+      - run: |
+          cd $S && export SAMPEL=46 && python ${{ matrix.p }} $GITHUB_WORKSPACE/hasil ${{ matrix.a }} 2>&1 | grep -v "INFO\|OBJ import\|^$\|Saved\|WARN" | tail -30; ls $GITHUB_WORKSPACE/hasil | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: hasil}
+  kumpul:
+    needs: [orang]
+    if: always()
+    runs-on: ubuntu-latest
+    env: {TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: hasil}
+      - run: |
+          cd hasil && find . -name '*.png' | wc -l && du -sh . && git init -q -b dt-muka && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'gambar'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" dt-muka

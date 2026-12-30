@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GAGAL 508441.mp3 open() got an unexpected keyword argument 'metadata_errors'
+GAGAL 260102.mp3 open() got an unexpected keyword argument 'metadata_errors'
+GAGAL ../lama/648427.mp3 open() got an unexpected keyword argument 'metadata_errors'
+GAGAL ../lama/255231.mp3 open() got an unexpected keyword argument 'metadata_errors'
+GAGAL ../lama/257821.mp3 open() got an unexpected keyword argument 'metadata_errors'

@@ -1,0 +1,15 @@
+name: Ambil teks Kemenag
+on: {push: {branches: [dt-osm], paths: ['.github/workflows/ambilq.yml']}}
+permissions: {contents: write}
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir q; cd q
+          curl -sf https://web-api.qurankemenag.net/quran-surah -o surah.json
+          for s in $(seq 1 114); do for i in 1 2 3; do curl -sf "https://web-api.qurankemenag.net/quran-ayah?start=0&limit=300&surah=$s" -o $s.json && break; sleep 3; done; sleep 0.3; done
+          ls | wc -l; tar czf ../teks.tgz .
+          cd ..; git init -q h; cd h; mv ../teks.tgz .; git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q -b dt-quran; git add -A; git commit -qm 'teks Kemenag'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dt-quran
