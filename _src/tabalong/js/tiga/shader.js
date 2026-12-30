@@ -1,4 +1,5 @@
 // Naungan (shader) untuk mode 3D. Semua letak dihitung relatif terhadap kamera supaya tetap teliti di peta selebar 100 km.
+import { CAT, VELG, LAMPU, glsl } from '../warnacat.js';
 const P = 'precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler2DArrayShadow;\n';
 // Di Windows (Direct3D) pengambilan tekstur biasa di dalam percabangan membuat semua cabang ikut dihitung, jadi bayangan dibaca dengan turunan nol.
 const D3D = typeof navigator !== 'undefined' && /Windows/.test(navigator.userAgent) ? '#define SB(q) textureGrad(uTB,q,vec2(0.),vec2(0.))\n' : '#define SB(q) texture(uTB,q)\n';
@@ -68,7 +69,8 @@ vec3 gx=dFdx(vO),gy=dFdy(vO);n=normalize(vN);na=n;if(!gl_FrontFacing)n=-n;
 if(L>0){vec3 g=normalize(cross(gx,gy));float C=vI.x,Q=vI.y;mat3 M=mat3(vec3(C,Q,0.),vec3(-Q,C,0.),vec3(0.,0.,1.));vec3 gw=M*g;if(dot(gw,n)<0.)g=-g;al*=pola(L,vO,g,n,M,uMt.z,gx,gy);}
 #endif
 float h=vO.z;if((f&4)!=0){ks=.06;float t=vI.z*uAa.w;if(t>.01){vec2 k=floor(vec2(dot(vO.xy,vec2(1.31,.93)),vO.z)*1.05);float a=fract(sin(dot(k+vI.w,vec2(12.99,78.23)))*4375.5);al=mix(al,vec3(.35,.24,.12),.8);em+=t*(.28+.95*a);ce=vec3(1.,.4766,.1072);}else{vec2 k=floor(vec2(dot(vO.xy,vec2(.83,.61))*.62,vO.z*.33));float r=fract(sin(dot(k+vI.w,vec2(12.99,78.23)))*4375.5),w=dot(vO.xy,vec2(1.,1.));al*=.34;if(r>.45){float g=.72+.28*sin(w*31.);al=mix(al,mix(vec3(.62,.56,.44),vec3(.50,.58,.60),step(.78,r))*g,smoothstep(.30,.36,abs(fract(w*.55+r)-.5))*.85);}}}
-else{if(em>0.)em*=.10+uAa.w*vI.z*1.1;if(uHj.y>.0&&n.z>.6)ks=mix(ks,.25,uSc.w);}
+/* vI.z negatif = lampu lalu lintas: -1 merah, -2 kuning, -3 hijau; hanya bola yang sesuai yang menyala */
+else{if(em>0.){if(vI.z<-.5){float q=al.g>al.r?3.:al.g<al.r*.3?1.:2.;if(abs(q+vI.z)<.5){ce=q<1.5?vec3(1.,.03,.015):q<2.5?vec3(1.,.40,.02):vec3(.03,1.,.22);em=2.4;}else{al*=.30;em=0.;}}else em*=.10+uAa.w*vI.z*1.1;}if(uHj.y>.0&&n.z>.6)ks=mix(ks,.25,uSc.w);}
 /* rumput, pagar tanaman, dan daun yang menjadi bagian bangunan atau tugu: disamakan dengan rumput di sekitarnya */
 if((f&11)==0&&lg<.01){float r=al.r/max(al.g,.001),b=al.b/max(al.g,.001),v=smoothstep(.28,.40,r)*smoothstep(1.03,.96,r)*smoothstep(.46,.32,b)*step(.03,al.g);if(v>.01){vec2 q=vO.xy*2.6;float z=.5+.5*sin(q.x*1.7+sin(q.y*2.3)*1.4)*sin(q.y*1.9+sin(q.x*1.6)*1.7);vec3 w=hijau(al)*(.80+.20*z);
 #ifndef JAUH
@@ -86,7 +88,9 @@ void main(){vec4 t=texture(uLb,vec3(vU.xy,vM.x));if(t.a<.4)discard;vec3 al=lin(t
 /** kendaraan: roda, setang, dan badan bergerak; termasuk tulisan */
 export const KD_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=1) in vec4 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aM;layout(location=4) in vec2 aU;
 out vec3 vP,vN,vO;out vec4 vC;flat out vec4 vM,vI;out vec2 vU;
-` + RAKIT + `void main(){vec3 n=aN.xyz,q=q0(uA+aP.xyz*uD,n,int(aM.w)>>4);vO=q*i0.w;q=lereng(q,n);vP=pt(q)*i0.w+i0.xyz;vN=pt(n);vC=aC;vM=aM;vU=aU;vI=i1;gl_Position=uVP*vec4(vP,1.);}`;
+` + RAKIT + glsl('CTK', CAT) + glsl('VLG', VELG) + glsl('LMD', LAMPU) + `/** cat bengkel: i2.z memuat nomor cat, velg, dan lampu (warnacat.js). Helm pengendara roda dua tidak ikut dicat */
+vec3 modif(vec3 c,float z){int k=int(i2.z+.5)-2,a=k&15,v=(k>>4)&7,l=(k>>7)&3,w=int(aM.w)>>4;if(a>0&&(int(aM.w)&8)!=0&&(k<512||z<1.47))return CTK[a];if(v>0&&w>0&&aM.z>30.&&aM.z<100.5)return VLG[v]*(aM.z>70.?1.:.6);if(l>0&&aM.z>127.5&&c.r>.85&&c.g>.85)return LMD[l];return c;}
+void main(){vec3 n=aN.xyz,q=q0(uA+aP.xyz*uD,n,int(aM.w)>>4);vC=vec4(i2.z>1.5?modif(aC.rgb,uA.z+aP.z*uD.z):aC.rgb,aC.a);vO=q*i0.w;q=lereng(q,n);vP=pt(q)*i0.w+i0.xyz;vN=pt(n);vM=aM;vU=aU;vI=i1;gl_Position=uVP*vec4(vP,1.);}`;
 export const KD_F = F + CAHAYA + BAHAN + `in vec3 vP,vN,vO;in vec4 vC;flat in vec4 vM,vI;in vec2 vU;uniform sampler2DArray uLb;uniform float uDt;
 void main(){vec3 gx=dFdx(vO),gy=dFdy(vO);vec2 ux=dFdx(vU),uy=dFdy(vU);int L=int(vM.x+.5),f=int(vM.w+.5)&15;float ks=vM.y/255.,lg=vM.z<=100.5?vM.z/100.:0.,em=vM.z>=127.5?(vM.z-128.)/25.4:0.,ao=vC.a;vec3 c=vC.rgb,n=normalize(vN),na;if(uDt>.5){n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,vP)>0.)n=-n;na=n;}else{na=n;if(!gl_FrontFacing)n=-n;}
 vec3 al;if(L>15){vec4 t=textureGrad(uLb,vec3(vU,float(L-16)),ux,uy);if(t.a<.4)discard;al=lin(t.rgb);ks=.55;}
@@ -216,4 +220,4 @@ gl_Position=uK*vec4(p,1.);gl_Position.z+=.0003;
 gl_Position=uVP*vec4(p,1.);
 #endif
 }`;
-export const OR_F = F + CAHAYA + `in vec3 vP,vN;in vec4 vC;flat in vec4 vT;in float vH,vK;void main(){vec3 n=normalize(vN),c=vC.rgb;if(!gl_FrontFacing)n=-n;if(vT.x>.5&&vK>.02){float a=vT.x*.785;vec3 k=vec3(.57735),q=c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a));c=mix(c,max(q,0.),vK);}vec3 k=terangi(lin(c),n,normalize(vN),vP,.85,0.,vC.a*mix(.72,1.,smoothstep(0.,.5,vH)),vH);o=enk(kabut(k,vP));}`;
+export const OR_F = F + CAHAYA + `in vec3 vP,vN;in vec4 vC;flat in vec4 vT;in float vH,vK;void main(){vec3 n=normalize(vN),c=vC.rgb;if(!gl_FrontFacing)n=-n;if(vT.x>.5&&vK>.02){float a=vT.x*.785;vec3 k=vec3(.57735),q=c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a));c=mix(c,max(q,0.),vK);}else if(vT.y>.5&&vT.y<2.5&&c.b<.215&&max(c.r,c.g)>.62){/* garis pantul baju dinas */float z=vK*1.9;if(vT.y<1.5)c=mix(c,vec3(.86,.88,.90),smoothstep(.028,.020,abs(z-1.045))+smoothstep(.028,.020,abs(z-1.225)));else{float a=min(abs(z-1.13),abs(z-.33));c=mix(c,vec3(.80,.92,.20),smoothstep(.046,.038,a));c=mix(c,vec3(.88,.90,.92),smoothstep(.022,.015,a));}}vec3 k=terangi(lin(c),n,normalize(vN),vP,.85,0.,vC.a*mix(.72,1.,smoothstep(0.,.5,vH)),vH);o=enk(kabut(k,vP));}`;

@@ -15475,10 +15475,6 @@
 "Sold out",
 "Habis"
 ],
-"WASD atau panah untuk bergerak, Shift lari, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, G jalan otomatis, M peta, B tas, P HP.": [
-"WASD or arrows to move, Shift to run, E action, Q second action, F get on or off, H horn, + and - to zoom, G auto-drive, M map, B bag, P phone.",
-"WASD atau panah gasan bagarak, Shift bukah, E aksi, Q aksi kadua, F naik atau turun kandaraan, H klakson, + wan - maatur jarak pandangan, G jalan otomatis, M peta, B tas, P HP."
-],
 "Menyiapkan jalan dan rumah": [
 "Preparing roads and houses",
 "Manyiapakan jalan wan rumah"
@@ -17442,10 +17438,6 @@
 "Lincah": [
 "Lively",
 "Lincah"
-],
-"WASD atau panah untuk bergerak, Shift lari (L supaya lari terus), T petunjuk, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V pandangan 3D atau dari atas, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP.": [
-"WASD or arrows to move, Shift to run (L to keep running), T hints, E action, Q second action, F get on or off, H horn, + and - zoom, right-click to rotate the view, Z and X turn 45 degrees, C face north, V 3D or top view, U back to the road, O drone, G auto-drive, M map, B bag, P phone.",
-"WASD atawa panah gasan bagarak, Shift bukah (L supaya bukah tarus), T pitunjuk, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H kalaksun, + wan - maatur jarak pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V pandangan 3D atawa matan atas, U babulik ka jalan, O drone, G jalan utumatis, M peta, B tas, P HP."
 ],
 "Kendaraanmu jauh": [
 "Your vehicle is far away",
@@ -19426,5 +19418,1713 @@
 "hujan deras": [
 "heavy rain",
 "hujan labat"
+],
+"Cari penumpang": [
+"Look for passengers",
+"Cari panumpang"
+],
+"Orang yang melambai di tepi jalan sedang menunggu tumpangan. Berhenti tepat di sebelahnya.": [
+"People waving at the roadside are waiting for a ride. Stop right beside them.",
+"Urang nang malambai di higa jalan lagi mahadangi tumpangan. Ampih pas di higanya."
+],
+"Lihat kerja jalan": [
+"See road jobs",
+"Lihati gawian jalan"
+],
+"Coba jadi pengojek": [
+"Try being an ojek rider",
+"Cubai jadi tukang ojek"
+],
+"Penumpang melambai di tepi jalan. Makin halus caramu berkendara, makin besar bintang dan ongkosnya.": [
+"Passengers wave from the roadside. The smoother you ride, the more stars and the better the fare.",
+"Panumpang malambai di higa jalan. Makin halus caranya ikam mambawa, makin banyak bintang wan ungkusnya."
+],
+"Coba tugas darurat": [
+"Try emergency duty",
+"Cubai tugas darurat"
+],
+"Kemudikan ambulans, mobil pemadam, atau mobil patroli. Ada sirenenya.": [
+"Drive an ambulance, a fire engine, or a patrol car. Siren included.",
+"Bawa ambulan, mubil pamadam, atawa mubil patruli. Ada sirinenya."
+],
+"Coba balapan": [
+"Try racing",
+"Cubai balapan"
+],
+"Sirkuit Marido dan empat jalur trail terbuka kapan saja. Catatan waktumu tersimpan.": [
+"Marido Circuit and four trail routes are open any time. Your best times are saved.",
+"Sirkuit Marido wan ampat jalur trail tabuka bila haja. Catatan waktu ikam tasimpan."
+],
+"Percantik kendaraan": [
+"Dress up your vehicle",
+"Bungasi kandaraan"
+],
+"Ganti cat, velg, knalpot, dan lampu di bengkel.": [
+"Change the paint, rims, exhaust, and lights at a workshop.",
+"Ganti cat, pelek, knalpot, wan lampu di bingkil."
+],
+"Polisi": [
+"Police",
+"Pulisi"
+],
+"Satuan lalu lintas": [
+"Traffic unit",
+"Satuan lalu lintas"
+],
+"Sirkuit Marido": [
+"Marido Circuit",
+"Sirkuit Marido"
+],
+"Kamu sedang bertugas. Ketuk Selesai tugas di kartu kiri atas kalau mau berhenti.": [
+"You're on duty. Tap End duty on the top left card if you want to stop.",
+"Ikam lagi batugas. Tutuk Tuntung tugas di kartu kiwa atas amun handak ampih."
+],
+"Selesaikan balapannya dulu, atau ketuk Berhenti balapan.": [
+"Finish the race first, or tap Quit race.",
+"Tuntungakan balapannya dahulu, atawa tutuk Ampih balapan."
+],
+"Modifikasi kendaraan": [
+"Customise your vehicle",
+"Modipikasi kandaraan"
+],
+"Cat, velg, knalpot, dan lampu. Bisa dilihat dulu sebelum dibayar.": [
+"Paint, rims, exhaust, and lights. See it on your vehicle before you pay.",
+"Cat, pelek, knalpot, wan lampu. Kawa dilihati dahulu sabalum dibayar."
+],
+"Kerja jalan": [
+"Road jobs",
+"Gawian jalan"
+],
+"Aturan jalan": [
+"Road rules",
+"Aturan jalan"
+],
+"Teguran saja": [
+"Warnings only",
+"Taguran haja"
+],
+"Patroli jalan": [
+"Road patrol",
+"Patruli jalan"
+],
+"Kemudikan mobil patroli, jaga ternak, pengebut, dan kota": [
+"Drive the patrol car: stray cattle, speeders, and the town",
+"Bawa mubil patruli, jaga tarnak, pangabut, wan kuta"
+],
+"Berangkat memadamkan api": [
+"Go and put out a fire",
+"Tulak mamadamakan api"
+],
+"Kemudikan mobil pemadam, lalu semprot apinya sampai padam": [
+"Drive the fire engine, then hose the fire until it's out",
+"Bawa mubil pamadam, lalu samprut apinya sampai pajah"
+],
+"Jadi sopir ambulans": [
+"Be the ambulance driver",
+"Jadi supir ambulan"
+],
+"Jemput pasien, antar cepat tetapi halus": [
+"Pick up the patient, drive fast but smooth",
+"Ambili pasien, atari capat tapi halus"
+],
+"Modifikasi": [
+"Customise",
+"Modipikasi"
+],
+"Cat, velg, knalpot, dan lampu": [
+"Paint, rims, exhaust, and lights",
+"Cat, pelek, knalpot, wan lampu"
+],
+"Semuanya pilihan. Mulai dan berhenti kapan saja.": [
+"All optional. Start and stop whenever you like.",
+"Samunyaan pilihan. Mulai wan ampih bila haja."
+],
+"Ojek dan taksi": [
+"Ojek and taxi",
+"Ojek wan taksi"
+],
+"Penumpang melambai di tepi jalan. Berhenti di sebelahnya, lalu antar.": [
+"Passengers wave from the roadside. Stop beside them, then take them there.",
+"Panumpang malambai di higa jalan. Ampih di higanya, lalu atari."
+],
+"Dengan mobil kamu jadi sopir taksi.": [
+"With a car you're a taxi driver.",
+"Amun bamubil ikam jadi supir taksi."
+],
+"Dengan motor kamu jadi pengojek.": [
+"With a motorbike you're an ojek rider.",
+"Amun bamutur ikam jadi tukang ojek."
+],
+"Sopir ambulans": [
+"Ambulance driver",
+"Supir ambulan"
+],
+"Jemput pasien, antar cepat tetapi halus.": [
+"Pick up the patient, drive fast but smooth.",
+"Ambili pasien, atari capat tapi halus."
+],
+"Datangi api, lalu semprot sampai padam.": [
+"Get to the fire, then hose it until it's out.",
+"Datangi api, lalu samprut sampai pajah."
+],
+"Patroli polisi": [
+"Police patrol",
+"Patruli pulisi"
+],
+"Jaga jalan: ternak, pengebut, dan keliling kota.": [
+"Keep the roads safe: cattle, speeders, and a round of the town.",
+"Jaga jalan: tarnak, pangabut, wan bakuliling kuta."
+],
+"Sudah {} kali.": [
+"Done {} times.",
+"Sudah {} kali."
+],
+"Mulai dari {}, {}.": [
+"Starts at {}, {}.",
+"Mulai matan {}, {}."
+],
+"Waktu terbaikmu": [
+"Your best time:",
+"Waktu paling bagus ikam"
+],
+"Belum pernah dicoba.": [
+"Not tried yet.",
+"Balum suah dicubai."
+],
+"Bengkel modifikasi": [
+"Custom workshop",
+"Bingkil modipikasi"
+],
+"Buka": [
+"Open",
+"Buka"
+],
+"Cat": [
+"Paint",
+"Cat"
+],
+"Bawaan": [
+"Original",
+"Bawaan"
+],
+"Merah": [
+"Red",
+"Habang"
+],
+"Jingga": [
+"Orange",
+"Jingga"
+],
+"Kuning": [
+"Yellow",
+"Kuning"
+],
+"Hijau": [
+"Green",
+"Hijau"
+],
+"Merah muda": [
+"Pink",
+"Habang anum"
+],
+"Putih": [
+"White",
+"Putih"
+],
+"Abu-abu": [
+"Grey",
+"Habu-habu"
+],
+"Hitam": [
+"Black",
+"Hirang"
+],
+"Biru muda": [
+"Light blue",
+"Biru anum"
+],
+"Hijau lumut": [
+"Moss green",
+"Hijau lumut"
+],
+"Emas pasir": [
+"Sand gold",
+"Amas pasir"
+],
+"Velg": [
+"Rims",
+"Pelek"
+],
+"Emas": [
+"Gold",
+"Amas"
+],
+"Knalpot": [
+"Exhaust",
+"Knalpot"
+],
+"Halus": [
+"Quiet",
+"Halus"
+],
+"Balap": [
+"Racing",
+"Balap"
+],
+"Lampu depan": [
+"Headlight",
+"Lampu muka"
+],
+"Putih terang": [
+"Bright white",
+"Putih tarang"
+],
+"Kuning kabut": [
+"Fog yellow",
+"Kuning kabut"
+],
+"Lampu kolong": [
+"Underglow",
+"Lampu kulung"
+],
+"Tanpa": [
+"None",
+"Kada pakai"
+],
+"Kendaraan ini tidak bisa dimodifikasi.": [
+"This vehicle can't be customised.",
+"Kandaraan ini kada kawa dimodipikasi."
+],
+"Bawa kendaraanmu ke depan bengkel dulu.": [
+"Bring your vehicle to the workshop first.",
+"Bawa kandaraan ikam ka muka bingkil dahulu."
+],
+"Suara asli dari pabrik.": [
+"The factory sound.",
+"Bunyi asli matan pabrik."
+],
+"Lebih senyap, cocok untuk mengantar pasien dan julak.": [
+"Quieter, good for giving patients and elders a ride.",
+"Labih hinip, cucuk gasan maatar pasien wan julak."
+],
+"Lebih garang. Warga bisa terganggu di dekat rumah sakit, tempat ibadah, dan waktu malam.": [
+"Louder. It can bother people near hospitals, places of worship, and at night.",
+"Labih garang. Warga kawa taganggu di parak rumah sakit, wadah ibadah, wan pas malam."
+],
+"Terlihat setelah gelap.": [
+"Visible after dark.",
+"Kaliatan imbah kadap."
+],
+"Warna sorotnya terlihat di jalan pada malam hari.": [
+"You'll see the beam colour on the road at night.",
+"Warna suluhnya kaliatan di jalan pas malam."
+],
+"{} dikerjakan sambil menunggu.": [
+"{}: done while you wait.",
+"{} digawi sambil mahadang."
+],
+"Gratis kembali ke bawaan": [
+"Free to go back to original",
+"Parai babulik ka bawaan"
+],
+"Pilih yang kamu suka": [
+"Pick what you like",
+"Pilih nang ikam katuju"
+],
+"Uang kurang": [
+"Not enough money",
+"Duit kurang"
+],
+"{} selesai dikerjakan. Ongkosnya {}.": [
+"{} is done. It cost {}.",
+"{} tuntung digawi. Ungkusnya {}."
+],
+"{} kembali seperti bawaannya.": [
+"{} is back to its original look.",
+"{} babulik kaya bawaannya."
+],
+"Ke {t}, ya. Sebentar lagi bel berbunyi!": [
+"To {t}, please. The bell's about to ring!",
+"Ka {t}, lah. Satumat lagi lunsing babunyi!"
+],
+"Tolong ke {t}. Hari ini upacara, jangan sampai telat.": [
+"{t}, please. There's a flag ceremony today, I can't be late.",
+"Tulung ka {t}. Hari ini upacara, jangan sampai talat."
+],
+"Ke {t}, lah. Bukuku hampir ketinggalan tadi.": [
+"To {t}. I almost forgot my books.",
+"Ka {t}, lah. Bukuku parak tatinggal tadi."
+],
+"Ke {t}, lah. Mumpung sayurnya masih segar.": [
+"To {t}, while the vegetables are still fresh.",
+"Ka {t}, lah. Mumpung sayurnya masih sagar."
+],
+"Antar ke {t}. Belanjaanku banyak hari ini.": [
+"Take me to {t}. I've got a lot to buy today.",
+"Atari ka {t}. Balanjaanku banyak hari ini."
+],
+"Ke {t}. Katanya haruan lagi murah.": [
+"To {t}. They say snakehead fish is cheap now.",
+"Ka {t}. Jarnya haruan lagi murah."
+],
+"Ke {t}. Sebentar lagi ada rapat.": [
+"To {t}. I have a meeting soon.",
+"Ka {t}. Satumat lagi ada rapat."
+],
+"Tolong ke {t}, ada berkas yang harus ditandatangani.": [
+"{t}, please, I have papers to get signed.",
+"Tulung ka {t}, ada barkas nang musti ditapaki."
+],
+"Ke {t}, lah. Motorku masih di bengkel.": [
+"To {t}. My bike is still at the workshop.",
+"Ka {t}, lah. Muturku masih di bingkil."
+],
+"Ke {t}, Nak. Pelan saja, pinggangku sakit.": [
+"To {t}, dear. Slowly, my back hurts.",
+"Ka {t}, Nak. Lambat haja, pinggangku sakit."
+],
+"Antar ke {t}. Cuma kontrol tensi, jangan terburu-buru.": [
+"Take me to {t}. Just a blood pressure check, no rush.",
+"Atari ka {t}. Kuntrul tensi haja, jangan bagagancangan."
+],
+"Ke {t}. Obatku habis kemarin.": [
+"To {t}. I ran out of medicine yesterday.",
+"Ka {t}. Tatambaku habis kamarian."
+],
+"Ke {t}. Tugasku belum selesai juga.": [
+"To {t}. My assignment still isn't done.",
+"Ka {t}. Tugasku balum jua tuntung."
+],
+"Antar ke {t}, lah. Di sana sejuk dan ada WiFi.": [
+"Take me to {t}. It's cool there and they have WiFi.",
+"Atari ka {t}, lah. Di sana dingin wan ada WiFi."
+],
+"Ke {t}. Sebentar lagi iqamah.": [
+"To {t}. The prayer starts soon.",
+"Ka {t}. Satumat lagi qamat."
+],
+"Antar ke {t}, lah. Mumpung masih sempat berjamaah.": [
+"Take me to {t}. There's still time to join the prayer.",
+"Atari ka {t}, lah. Mumpung masih sampat bajamaah."
+],
+"Ke {t}! Kata temanku tempatnya bagus.": [
+"To {t}! My friend says it's lovely.",
+"Ka {t}! Jar kawanku wadahnya bagus."
+],
+"Antar ke {t}, lah. Mau foto-foto di sana.": [
+"Take me to {t}. I want to take photos there.",
+"Atari ka {t}, lah. Handak bapoto-poto di sana."
+],
+"Ke {t}. Sudah lama ingin ke situ.": [
+"To {t}. I've wanted to go there for ages.",
+"Ka {t}. Lawas sudah handak ka situ."
+],
+"Ke {t}, lah. Perutku sudah bernyanyi.": [
+"To {t}. My stomach is singing.",
+"Ka {t}, lah. Parutku sudah banyanyi."
+],
+"Antar ke {t}. Kawan-kawan sudah menunggu di meja.": [
+"Take me to {t}. My friends are already at the table.",
+"Atari ka {t}. Kakawanan sudah mahadangi di mija."
+],
+"Ke {t}. Bus ke Banjarmasin sebentar lagi berangkat.": [
+"To {t}. The bus to Banjarmasin leaves soon.",
+"Ka {t}. Bis ka Banjarmasin satumat lagi tulak."
+],
+"Antar ke {t}, lah. Tamuku menunggu di sana.": [
+"Take me to {t}. My guest is waiting there.",
+"Atari ka {t}, lah. Tamuku mahadangi di sana."
+],
+"Ke {t}. Ada yang harus dibeli untuk besok.": [
+"To {t}. I need to buy something for tomorrow.",
+"Ka {t}. Ada nang musti ditukar gasan isuk."
+],
+"Antar ke {t}, lah. Tidak lama.": [
+"Take me to {t}. It won't take long.",
+"Atari ka {t}, lah. Kada lawas."
+],
+"Pulang ke {t}, lah. Capek sekali hari ini.": [
+"Home to {t}. I'm so tired today.",
+"Bulik ka {t}, lah. Uyuh banar hari ini."
+],
+"Ke {t}, lah. Anakku sudah menunggu di rumah.": [
+"To {t}. My child is waiting at home.",
+"Ka {t}, lah. Anakku sudah mahadangi di rumah."
+],
+"Antar ke {t}. Mau menengok orang tua.": [
+"Take me to {t}. I'm visiting my parents.",
+"Atari ka {t}. Handak mailangi kuwitan."
+],
+"Aduh, remnya halus-halus saja.": [
+"Ouch, easy on the brakes.",
+"Aduh, remnya halus-halus haja."
+],
+"Hampir terlempar aku.": [
+"I nearly flew off.",
+"Parak tahambur aku."
+],
+"Pegangan dulu, lah. Remnya pakem betul.": [
+"Let me hold on. Those brakes really bite.",
+"Bapingkutan dahulu, lah. Remnya pakam banar."
+],
+"Pelan sedikit di tikungan, lah.": [
+"A bit slower in the bends, please.",
+"Lambat sadikit di tikungan, lah."
+],
+"Miringnya jangan terlalu.": [
+"Don't lean so far.",
+"Miringnya jangan talalu."
+],
+"Aduh, pinggangku!": [
+"Ouch, my back!",
+"Aduh, pinggangku!"
+],
+"Lubangnya kelihatan, kan?": [
+"You did see that pothole, right?",
+"Lubangnya kaliatan, kalu?"
+],
+"Pelan kalau ada polisi tidur, lah.": [
+"Slow down for speed bumps, please.",
+"Lambat amun ada pulisi guring, lah."
+],
+"Astagfirullah! Hati-hati, lah!": [
+"Goodness! Be careful!",
+"Astagfirullah! Ati-ati, lah!"
+],
+"Nah, kan. Tidak usah ngebut.": [
+"See? No need to speed.",
+"Nah, kalu. Kada usah mangabut."
+],
+"Jantungku hampir copot.": [
+"My heart nearly stopped.",
+"Jantungku parak gugur."
+],
+"Jangan kencang-kencang, lah.": [
+"Not so fast, please.",
+"Jangan kancang-kancang, lah."
+],
+"Tidak apa-apa pelan, yang penting sampai.": [
+"Slow is fine, as long as we get there.",
+"Kada papa lambat, nang panting sampai."
+],
+"Eh, tadi lampunya merah, lah.": [
+"Hey, that light was red.",
+"Eh, tadi lampunya habang, lah."
+],
+"Lampu merah jangan diterobos.": [
+"Don't run red lights.",
+"Lampu habang jangan ditarubus."
+],
+"Langsat Tanjung lagi manis-manisnya, lho.": [
+"Tanjung langsat is at its sweetest now, you know.",
+"Langsat Tanjung lagi manis-manisnya, lho."
+],
+"Dulu jalan ini masih tanah merah.": [
+"This road used to be red dirt.",
+"Bahari jalan ini masih tanah habang."
+],
+"Kalau malam, Tugu Obor itu indah sekali.": [
+"The Torch Monument is beautiful at night.",
+"Amun malam, Tugu Obor itu bungas banar."
+],
+"Anakku kerja di tambang, pulangnya dua minggu sekali.": [
+"My son works at the mine, home every two weeks.",
+"Anakku bagawi di tambang, buliknya dua minggu sakali."
+],
+"Sudah makan ketupat Kandangan belum?": [
+"Have you tried Kandangan ketupat yet?",
+"Sudah makan katupat Kandangan kah balum?"
+],
+"Hujan begini jalan ke kebun licin.": [
+"In this rain the path to the garden is slippery.",
+"Hujan kaya ini jalan ka kabun licak."
+],
+"Karet lagi naik sedikit harganya, syukurlah.": [
+"Rubber prices are up a little, thank goodness.",
+"Gatah lagi naik sadikit haraganya, syukurlah."
+],
+"Di pasar tadi ramai betul.": [
+"The market was packed today.",
+"Di pasar tadi rami banar."
+],
+"Warung Nini Aluh itu langganan ibuku.": [
+"My mum is a regular at Nini Aluh's shop.",
+"Warung Nini Aluh itu langganan umaku."
+],
+"Pernah ke Riam Kinarum? Airnya dingin.": [
+"Been to Kinarum Rapids? The water is cold.",
+"Suah ka Riam Kinarum? Banyunya dingin."
+],
+"Kota kita ini tambah ramai saja, ya.": [
+"Our town keeps getting busier, doesn't it.",
+"Kuta kita ini tambah rami haja, lah."
+],
+"Aku kalau naik ojek suka mengantuk.": [
+"I always get sleepy on an ojek.",
+"Aku amun naik ojek katuju mangantuk."
+],
+"Cucuku baru bisa jalan minggu lalu.": [
+"My grandchild started walking last week.",
+"Cucuku hanyar kawa bajalan minggu tadi."
+],
+"Tetanggaku kemarin dapat ikan tauman besar.": [
+"My neighbour caught a huge tauman yesterday.",
+"Sabalah rumahku kamarian dapat iwak tauman ganal."
+],
+"Sungai Tabalong lagi tenang airnya.": [
+"The Tabalong river is calm these days.",
+"Sungai Tabalong lagi hinak banyunya."
+],
+"Antar dulu penumpang dari papan kerja.": [
+"Take the passenger from the job board first.",
+"Atari dahulu panumpang matan papan gawian."
+],
+"Naik kendaraanmu, lalu berkeliling. Penumpang melambai di tepi jalan.": [
+"Get on your vehicle and drive around. Passengers wave from the roadside.",
+"Naiki kandaraan ikam, lalu bakuliling. Panumpang malambai di higa jalan."
+],
+"Lampu taksimu menyala. Cari orang yang melambai di tepi jalan, lalu berhenti di sebelahnya.": [
+"Your taxi light is on. Look for people waving at the roadside, then stop beside them.",
+"Lampu taksi ikam hidup. Cari urang nang malambai di higa jalan, lalu ampih di higanya."
+],
+"Kamu mulai mengojek. Cari orang yang melambai di tepi jalan, lalu berhenti di sebelahnya.": [
+"You're now an ojek rider. Look for people waving at the roadside, then stop beside them.",
+"Ikam mulai maojek. Cari urang nang malambai di higa jalan, lalu ampih di higanya."
+],
+"Berhenti narik. Pendapatanmu dari penumpang sejauh ini {}.": [
+"Off duty. You've earned {} from passengers so far.",
+"Ampih manarik. Pandapatan ikam matan panumpang sampai wayah ini {}."
+],
+"Berhenti narik dulu.": [
+"Off duty for now.",
+"Ampih manarik dahulu."
+],
+"{} mau ke {}, {}. Ongkosnya {}.": [
+"{} is going to {}, {}. The fare is {}.",
+"{} handak ka {}, {}. Ungkusnya {}."
+],
+"Halus sekali. Terima kasih, lah!": [
+"So smooth. Thank you!",
+"Halus banar. Tarima kasih, lah!"
+],
+"Cepat dan selamat. Besok aku cari kamu lagi.": [
+"Fast and safe. I'll look for you again tomorrow.",
+"Capat wan salamat. Isuk aku mancari ikam lagi."
+],
+"Enak naik denganmu. Kembaliannya ambil saja.": [
+"Nice riding with you. Keep the change.",
+"Nyaman naik lawan ikam. Susuknya ambil haja."
+],
+"Terima kasih, sudah sampai.": [
+"Thanks, here we are.",
+"Tarima kasih, sudah sampai."
+],
+"Lumayan. Terima kasih, lah.": [
+"Not bad. Thank you.",
+"Lumayan. Tarima kasih, lah."
+],
+"Akhirnya sampai juga. Pelan-pelan lain kali, lah.": [
+"Here at last. Slower next time, please.",
+"Ahirnya sampai jua. Lambat-lambat lain kali, lah."
+],
+"Kakiku masih gemetar ini.": [
+"My legs are still shaking.",
+"Batisku masih manggatar ini."
+],
+"{} dari 5.": [
+"{} out of 5.",
+"{} matan 5."
+],
+"Ongkos {}{}.{}": [
+"Fare {}{}.{}",
+"Ungkus {}{}.{}"
+],
+"Remnya masih mendadak.": [
+"The braking is still sudden.",
+"Remnya masih manggagap."
+],
+"Tikungannya masih tajam.": [
+"The turns are still sharp.",
+"Tikungannya masih landap."
+],
+"Hindari lubang dan polisi tidur.": [
+"Avoid potholes and speed bumps.",
+"Hindari lubang wan pulisi guring."
+],
+"Jaga jarak supaya tidak menyenggol.": [
+"Keep your distance so you don't bump anyone.",
+"Jaga jarak supaya kada manyinggul."
+],
+"Kurangi kecepatan di jalan kecil.": [
+"Slow down on small roads.",
+"Kurangi kacapatan di jalan halus."
+],
+"Patuhi lampu merah.": [
+"Stop at red lights.",
+"Patuhi lampu habang."
+],
+"Lain kali sedikit lebih cepat.": [
+"A little quicker next time.",
+"Lain kali sadikit labih capat."
+],
+"Dengan jalan otomatis penumpang tidak memberi tip.": [
+"Passengers don't tip when auto-drive does the work.",
+"Amun jalan otomatis panumpang kada mambari tip."
+],
+"Pengojek andalan": [
+"Trusted ojek rider",
+"Tukang ojek andalan"
+],
+"Sepuluh penumpang puas. Ongkosmu naik sedikit.": [
+"Ten happy passengers. Your fares go up a little.",
+"Sapuluh panumpang puas. Ungkus ikam naik sadikit."
+],
+"Tidak apa-apa, aku cari yang lain.": [
+"That's okay, I'll find another ride.",
+"Kada papa, aku mancari nang lain."
+],
+"Taksi! Sini!": [
+"Taxi! Over here!",
+"Taksi! Sini!"
+],
+"Taksinya kosong kah?": [
+"Is this taxi free?",
+"Taksinya puang kah?"
+],
+"Ojek! Ojek!": [
+"Ojek! Ojek!",
+"Ojek! Ojek!"
+],
+"Kosong kah?": [
+"Are you free?",
+"Puang kah?"
+],
+"Ojek! Sini, lah!": [
+"Ojek! Over here!",
+"Ojek! Sini, lah!"
+],
+"Eh, tunggu dulu!": [
+"Hey, wait for me!",
+"Eh, hadangi dahulu!"
+],
+"Penumpangmu bosan menunggu, lalu mencari kendaraan lain.": [
+"Your passenger got tired of waiting and found another ride.",
+"Panumpang ikam muyak mahadangi, lalu mancari kandaraan lain."
+],
+"Nah, di depan situ. Berhenti, lah.": [
+"There, just ahead. Stop here, please.",
+"Nah, di muka situ. Ampih, lah."
+],
+"Itu tempatnya. Menepi di sana, ya.": [
+"That's the place. Pull over there, please.",
+"Itu wadahnya. Manapi di sana, lah."
+],
+"Taksi: kosong": [
+"Taxi: free",
+"Taksi: puang"
+],
+"Ojek: kosong": [
+"Ojek: free",
+"Ojek: puang"
+],
+"Penumpangnya sedang naik": [
+"The passenger is getting on",
+"Panumpangnya lagi naik"
+],
+"Naik kendaraanmu dulu": [
+"Get on your vehicle first",
+"Naiki kandaraan ikam dahulu"
+],
+"Ada yang melambai, {}": [
+"Someone is waving, {}",
+"Ada nang malambai, {}"
+],
+"Berkeliling di jalan yang ada rumahnya": [
+"Drive around where people live",
+"Bakuliling di jalan nang ada rumahnya"
+],
+"Penumpang mulai gelisah": [
+"Your passenger is getting restless",
+"Panumpang mulai galisah"
+],
+"Ambulans": [
+"Ambulance",
+"Ambulan"
+],
+"Mobil pemadam": [
+"Fire engine",
+"Mubil pamadam"
+],
+"Mobil patroli": [
+"Patrol car",
+"Mubil patruli"
+],
+"Perawat jaga": [
+"Duty nurse",
+"Parawat jaga"
+],
+"Sopir kami masih mengantar pasien lain. Bisa pian bantu memegang ambulans? Suara sirene membuka jalan, tetapi pasien tetap butuh jalan yang halus.": [
+"Our driver is still out with another patient. Could you take the ambulance? The siren clears the road, but the patient still needs a smooth ride.",
+"Supir kami masih maatar pasien lain. Kawakah pian mambantu mambawa ambulan? Bunyi sirine mambuka jalan, tapi pasien tatap handak jalan nang halus."
+],
+"Komandan regu": [
+"Crew chief",
+"Kumandan rigu"
+],
+"Regu kurang satu sopir malam dan siang. Kalau pian siap, mobilnya sudah penuh air. Datangi apinya, turun, lalu semprot sampai padam.": [
+"The crew is a driver short, day and night. If you're ready, the engine is full of water. Get to the fire, step out, and hose it until it's out.",
+"Rigu kurang asa supir siang malam. Amun pian siap, mubilnya sudah hibak banyu. Datangi apinya, turun, lalu samprut sampai pajah."
+],
+"Petugas piket": [
+"Duty officer",
+"Patugas pikit"
+],
+"Kami butuh relawan untuk menemani patroli. Tugasnya menjaga jalan: menghalau ternak, menghentikan pengebut, dan menyapa warga.": [
+"We need a volunteer for patrol. The job is keeping the roads safe: moving cattle, stopping speeders, and saying hello to people.",
+"Kami handak rilawan gasan mangawani patruli. Tugasnya manjaga jalan: mahalau tarnak, maampihakan pangabut, wan managur warga."
+],
+"Jatuh dari pohon langsat": [
+"Fell from a langsat tree",
+"Gugur matan puhun langsat"
+],
+"Demam tinggi sejak semalam": [
+"High fever since last night",
+"Panas tinggi matan malam tadi"
+],
+"Sesak napas kena asap": [
+"Short of breath from smoke",
+"Sasak napas kana asap"
+],
+"Terkilir waktu main bola": [
+"Sprained an ankle at football",
+"Takilir pas bamain bal"
+],
+"Mau melahirkan": [
+"Going into labour",
+"Handak baranak"
+],
+"Digigit ular di kebun karet": [
+"Snake bite in the rubber garden",
+"Diigut ular di kabun gatah"
+],
+"Pusing dan lemas mendadak": [
+"Suddenly dizzy and weak",
+"Pusing wan lamah tiba-tiba"
+],
+"Kakinya terkena parang": [
+"Cut a foot with a machete",
+"Batisnya kana parang"
+],
+"Maag kambuh, belum makan sejak pagi": [
+"Stomach pains, hasn't eaten since morning",
+"Mag kambuh, balum makan matan baisukan"
+],
+"Jatuh di kamar mandi": [
+"Fell in the bathroom",
+"Gugur di kamar mandi"
+],
+"Semak di lahan kosong terbakar": [
+"Brush fire on empty land",
+"Samak di lahan puang tabakar"
+],
+"Pondok kebun terbakar, orangnya sudah keluar semua": [
+"A garden hut is on fire, everyone is out",
+"Pundok kabun tabakar, urangnya sudah kaluar samunyaan"
+],
+"Tumpukan sampah terbakar dan apinya menjalar": [
+"A rubbish pile is burning and spreading",
+"Tumpukan ratik tabakar wan apinya manjalar"
+],
+"Kendaraan lain menepi selama sirene menyala. Sirene dan tombol selesai ada di kartu kiri atas.": [
+"Other vehicles pull over while the siren is on. The siren and end buttons are on the top left card.",
+"Kandaraan lain manapi salawas sirine hidup. Sirine wan tumbul tuntung ada di kartu kiwa atas."
+],
+"Tugas selesai. {} panggilan ditangani, uang saku {}. Kendaraanmu menunggu di tempat tadi.": [
+"Duty over. {} calls handled, {} earned. Your vehicle is waiting where you left it.",
+"Tugas tuntung. {} panggilan diurus, duit saku {}. Kandaraan ikam mahadangi di wadah tadi."
+],
+"Mobil dinasnya sudah dikembalikan.": [
+"The duty vehicle has been returned.",
+"Mubil dinasnya sudah dibulikakan."
+],
+"Semuanya sedang tenang. Coba lagi nanti.": [
+"All quiet right now. Try again later.",
+"Samunyaan lagi hinak. Cubai lagi kaina."
+],
+"Panggilan ambulans": [
+"Ambulance call",
+"Panggilan ambulan"
+],
+"Jemput pasien dekat": [
+"Pick up the patient near",
+"Ambili pasien parak"
+],
+"Panggilan kebakaran": [
+"Fire call",
+"Panggilan kabakaran"
+],
+"Datangi api dekat": [
+"Get to the fire near",
+"Datangi api parak"
+],
+"Sapi di tengah jalan": [
+"Cows on the road",
+"Sapi di tangah jalan"
+],
+"Kambing di tengah jalan": [
+"Goats on the road",
+"Kambing di tangah jalan"
+],
+"Laporan warga dekat {}": [
+"Reported near {}",
+"Lapuran warga parak {}"
+],
+"Halau sapi dekat {}": [
+"Move the cows near {}",
+"Halau sapi parak {}"
+],
+"Halau kambing dekat {}": [
+"Move the goats near {}",
+"Halau kambing parak {}"
+],
+"Balap liar": [
+"Street racing",
+"Balap liar"
+],
+"Anak muda berkumpul dekat {}": [
+"Youngsters gathering near {}",
+"Kakanakan anum bakumpulan parak {}"
+],
+"Bubarkan balap liar dekat": [
+"Break up the street race near",
+"Bubarakan balap liar parak"
+],
+"Patroli keliling": [
+"Round patrol",
+"Patruli kuliling"
+],
+"Sapa warga di tiga tempat. Santai saja, tanpa sirene.": [
+"Say hello at three places. Take it easy, no siren.",
+"Taguri warga di talu wadah. Santai haja, kada pakai sirine."
+],
+"Patroli ke": [
+"Patrol to",
+"Patruli ka"
+],
+"Pengendara ugal-ugalan": [
+"Reckless rider",
+"Pamutur ugal-ugalan"
+],
+"Ikuti dari belakang dengan jarak aman sampai ia menepi": [
+"Follow at a safe distance until he pulls over",
+"Umpati matan balakang bajarak aman sampai inya manapi"
+],
+"Cari motor yang ngebut": [
+"Find the speeding motorbike",
+"Cari mutur nang mangabut"
+],
+"Di sini! Di sini ambulansnya!": [
+"Here! Over here, ambulance!",
+"Di sini! Di sini ambulannya!"
+],
+"Sebelah sini, cepat!": [
+"This way, quick!",
+"Di sabalah sini, capat!"
+],
+"Tolong, ini orangnya!": [
+"Help, here's the patient!",
+"Tulung, ini urangnya!"
+],
+"Pelan-pelan, sandarkan ke saya.": [
+"Slowly now, lean on me.",
+"Lambat-lambat, sandarakan ka ulun."
+],
+"Antar pasien ke": [
+"Take the patient to",
+"Atari pasien ka"
+],
+"Pasien sudah di dalam. Antar ke {}, cepat tetapi halus.": [
+"The patient is on board. Drive to {}, fast but smooth.",
+"Pasien sudah di dalam. Atari ka {}, capat tapi halus."
+],
+"Remnya pelan, pasiennya masih lemas.": [
+"Brake gently, the patient is still weak.",
+"Remnya lambati, pasiennya masih lamah."
+],
+"Tikungannya pelan sedikit!": [
+"Slower in the turns!",
+"Tikungannya lambat sadikit!"
+],
+"Awas lubang! Infusnya bergoyang.": [
+"Mind the potholes! The drip is swinging.",
+"Awas lubang! Inpusnya bagoyang."
+],
+"Hati-hati! Pegangan semua!": [
+"Careful! Everyone hold on!",
+"Ati-ati! Bapingkutan samunyaan!"
+],
+"Sudah cukup cepat, jaga halusnya.": [
+"That's fast enough, keep it smooth.",
+"Sudah cukup capat, jaga halusnya."
+],
+"Bawa masuk! Dokternya sudah siap.": [
+"Bring them in! The doctor is ready.",
+"Bawa masuk! Dukternya sudah siap."
+],
+"Bayinya lahir selamat. Ibunya menitip salam untuk sopirnya.": [
+"The baby was born safely. Mum sends her thanks to the driver.",
+"Bayinya lahir salamat. Umanya bakirim salam gasan supirnya."
+],
+"Bayinya lahir selamat, ibunya butuh istirahat panjang.": [
+"The baby was born safely, mum needs a long rest.",
+"Bayinya lahir salamat, umanya musti baistirahat lawas."
+],
+"Pasien sampai dalam keadaan tenang. Dokter langsung menanganinya.": [
+"The patient arrived calm. A doctor is already with them.",
+"Pasien sampai hinak haja. Dukter langsung maurusinya."
+],
+"Pasien sudah ditangani dokter. Lain kali lebih halus lagi, lah.": [
+"A doctor is with the patient. A little smoother next time.",
+"Pasien sudah diurus dukter. Lain kali labih halus lagi, lah."
+],
+"Pasien sampai, tetapi lemas. Untung dokternya cepat.": [
+"The patient arrived weak. Luckily the doctor was quick.",
+"Pasien sampai, tapi lamah. Untung dukternya capat."
+],
+"Keadaan pasien": [
+"Patient's condition",
+"Kaadaan pasien"
+],
+"Tiba menjemput": [
+"Pick-up",
+"Sampai maambili"
+],
+"Terlambat": [
+"Late by",
+"Talat"
+],
+"Tepat waktu": [
+"On time",
+"Pas waktu"
+],
+"Lokasinya diperbarui: dekat {}.": [
+"Location updated: near {}.",
+"Lukasinya dibaruakan: parak {}."
+],
+"Mobil pemadamnya datang!": [
+"The fire engine is here!",
+"Mubil pamadamnya datang!"
+],
+"Di sini apinya, cepat!": [
+"The fire's here, hurry!",
+"Di sini apinya, capat!"
+],
+"Mundur semua, mundur!": [
+"Everybody back, get back!",
+"Mundur samunyaan, mundur!"
+],
+"Pondoknya bisa diselamatkan. Pemiliknya menyeduh kopi untuk satu regu.": [
+"The hut was saved. The owner is making coffee for the whole crew.",
+"Pundoknya kawa disalamatakan. Nang ampunnya maulahakan kupi gasan sarigu."
+],
+"Apinya padam sebelum sampai ke rumah warga.": [
+"The fire is out before it reached any homes.",
+"Apinya pajah sabalum sampai ka rumah warga."
+],
+"Tiba di lokasi": [
+"Arrival",
+"Sampai di lukasi"
+],
+"Lama memadamkan": [
+"Time to put it out",
+"Lawas mamadamakan"
+],
+"Arahkan air ke api dengan tongkat di kiri bawah.": [
+"Aim the water at the fire with the stick at the bottom left.",
+"Arahakan banyu ka api pakai tungkat di kiwa bawah."
+],
+"Arahkan air ke api dengan WASD atau tombol panah.": [
+"Aim the water at the fire with WASD or the arrow keys.",
+"Arahakan banyu ka api pakai WASD atawa tumbul panah."
+],
+"Tinggal satu lagi!": [
+"Just one left!",
+"Tinggal asa lagi!"
+],
+"Tinggal {} titik api.": [
+"{} spots still burning.",
+"Tinggal {} titik api."
+],
+"Terima kasih, Damkar!": [
+"Thank you, firefighters!",
+"Tarima kasih, Damkar!"
+],
+"Untung cepat datangnya.": [
+"Good thing you came so fast.",
+"Untung capat datangnya."
+],
+"Nah, itu dia larinya ke jalan!": [
+"There they are, right on the road!",
+"Nah, itu inya bukahnya ka jalan!"
+],
+"Dekati pelan, lalu tekan klakson untuk menghalau.": [
+"Get close slowly, then press the horn to move them.",
+"Paraki lambat, lalu picik klakson gasan mahalau."
+],
+"Dekati pelan, lalu tekan H untuk menghalau dengan klakson.": [
+"Get close slowly, then press H to move them with the horn.",
+"Paraki lambat, lalu picik H gasan mahalau pakai klakson."
+],
+"Tinggal {} lagi.": [
+"{} to go.",
+"Tinggal {} lagi."
+],
+"Terima kasih banyak! Kandangnya kupagari sore ini.": [
+"Thank you so much! I'll fence the pen this afternoon.",
+"Tarima kasih banyak! Kandangnya kupagari kamarian ini."
+],
+"Jalan sudah aman lagi, dan ternaknya kembali ke rumput.": [
+"The road is safe again, and the animals are back on the grass.",
+"Jalan sudah aman lagi, wan tarnaknya babulik ka rumput."
+],
+"Ternak dihalau": [
+"Animals moved",
+"Tarnak dihalau"
+],
+"Ikuti motor bertanda merah": [
+"Follow the motorbike with the red mark",
+"Umpati mutur nang batanda habang"
+],
+"Pengendara motor di depan, silakan menepi.": [
+"Rider ahead, please pull over.",
+"Pamutur di muka, silakan manapi."
+],
+"Kurangi kecepatan, menepi di kiri!": [
+"Slow down, pull over on the left!",
+"Kurangi kacapatan, manapi di kiwa!"
+],
+"Jangan dikejar rapat, cukup diikuti.": [
+"Don't chase close, just follow.",
+"Jangan diuber rapat, cukup diumpati."
+],
+"Motornya lolos, tetapi nomornya sudah dicatat. Suratnya menyusul ke rumah.": [
+"He got away, but the plate was noted. The letter will reach his house.",
+"Muturnya lulus, tapi numurnya sudah dicatat. Suratnya manyusul ka rumah."
+],
+"Lama diikuti": [
+"Time followed",
+"Lawas diumpati"
+],
+"Ia menepi. Berhenti di belakangnya.": [
+"He's pulling over. Stop behind him.",
+"Inya manapi. Ampih di balakangnya."
+],
+"{}. Tahu kenapa dihentikan?": [
+"{}. Do you know why I stopped you?",
+"{}. Tahu kah kanapa diampihakan?"
+],
+"Selamat pagi": [
+"Good morning",
+"Salamat pagi"
+],
+"Selamat siang": [
+"Good afternoon",
+"Salamat siang"
+],
+"Selamat sore": [
+"Good afternoon",
+"Salamat sore"
+],
+"Selamat malam": [
+"Good evening",
+"Salamat malam"
+],
+":( Maaf, Pak. Aku takut telat masuk kerja.": [
+":( Sorry, sir. I was afraid of being late for work.",
+":( Maap, Pak. Aku takutan talat masuk gawian."
+],
+"Beri nasihat keselamatan": [
+"Give safety advice",
+"Bari nasihat kasalamatan"
+],
+"Beri surat tilang": [
+"Write a ticket",
+"Bari surat tilang"
+],
+"Telat lima menit lebih baik daripada tidak pulang. Pelan-pelan, lah.": [
+"Five minutes late beats never getting home. Take it slow.",
+"Talat lima manit labih baik pada kada bulik. Lambat-lambat, lah."
+],
+":) Siap, Pak. Terima kasih sudah diingatkan.": [
+":) Yes, sir. Thanks for the reminder.",
+":) Siap, Pak. Tarima kasih sudah diingatakan."
+],
+"Ini suratnya. Bayarnya lewat bank atau aplikasi, jangan ke petugas.": [
+"Here's the ticket. Pay at the bank or in the app, never to an officer.",
+"Ini suratnya. Bayarnya liwat bank atawa aplikasi, jangan ka patugas."
+],
+"Baik, Pak. Kapok aku.": [
+"All right, sir. Lesson learned.",
+"Inggih, Pak. Jara aku."
+],
+"Pengendaranya melanjutkan perjalanan pelan-pelan, dengan helm terpasang rapi.": [
+"The rider set off again slowly, helmet strapped on properly.",
+"Pamuturnya manarusakan jalan lambat-lambat, hilmnya tapasang bagus."
+],
+"Tabrakan": [
+"Collisions",
+"Tabrakan"
+],
+"Tidak ada": [
+"None",
+"Kadada"
+],
+"Selamat bertugas, lah!": [
+"Have a good shift!",
+"Salamat batugas, lah!"
+],
+"Aman saja di sini.": [
+"All safe here.",
+"Aman haja di sini."
+],
+"Mampir minum teh dulu, lah.": [
+"Stop by for some tea.",
+"Singgah minum teh dahulu, lah."
+],
+"Tadi malam sepi, syukurlah.": [
+"Quiet last night, thank goodness.",
+"Malam tadi sunyi, syukurlah."
+],
+"Tiga tempat aman. Warga senang petugasnya mau menyapa.": [
+"Three places, all safe. People like it when officers say hello.",
+"Talu wadah aman. Warga himung patugasnya hakun managur."
+],
+"Tempat disapa": [
+"Places visited",
+"Wadah ditaguri"
+],
+"Aman. Berikutnya {}.": [
+"All safe. Next: {}.",
+"Aman. Imbah itu {}."
+],
+"Polisi! Bubar, bubar!": [
+"Police! Scatter!",
+"Pulisi! Bubar, bubar!"
+],
+"Nyalakan sirene supaya mereka bubar.": [
+"Turn on the siren to send them off.",
+"Hidupi sirine supaya buhannya bubar."
+],
+"Jalannya sepi lagi sebelum ada yang celaka. Mereka diarahkan ke Sirkuit Marido.": [
+"The road is clear before anyone got hurt. They were pointed to Marido Circuit instead.",
+"Jalannya sunyi lagi sabalum ada nang cilaka. Buhannya diarahakan ka Sirkuit Marido."
+],
+"Tugas berhasil": [
+"Well done",
+"Tugas bahasil"
+],
+"Tugas selesai": [
+"Duty done",
+"Tugas tuntung"
+],
+"Uang saku": [
+"Pay",
+"Duit saku"
+],
+"Selesai bertugas": [
+"Go off duty",
+"Tuntung batugas"
+],
+"Panggilan berikutnya": [
+"Next call",
+"Panggilan imbah ini"
+],
+"Bantu jadi sopir ambulans": [
+"Help drive the ambulance",
+"Bantu jadi supir ambulan"
+],
+"Bertugas sebagai pemadam": [
+"Go on fire duty",
+"Batugas jadi pamadam"
+],
+"Ikut patroli polisi": [
+"Join the police patrol",
+"Umpat patruli pulisi"
+],
+"Api dipadamkan": [
+"Fire put out",
+"Api dipadamakan"
+],
+"Berhenti di belakangnya": [
+"Stop behind him",
+"Ampih di balakangnya"
+],
+"Dekati lagi": [
+"Get closer",
+"Paraki lagi"
+],
+"Tahan jarak ini": [
+"Hold this distance",
+"Tahan jarak ini"
+],
+"Pasien sedang dinaikkan": [
+"The patient is being helped in",
+"Pasien lagi dinaikakan"
+],
+"Pasien sedang diturunkan": [
+"The patient is being taken in",
+"Pasien lagi diturunakan"
+],
+"Berhenti dekat apinya": [
+"Stop near the fire",
+"Ampih parak apinya"
+],
+"Klakson dari dekat": [
+"Honk from close by",
+"Klakson matan parak"
+],
+"Datang dengan sirene menyala": [
+"Arrive with the siren on",
+"Datang lawan sirine hidup"
+],
+"Tempat {} dari {}, berhenti sebentar": [
+"Place {} of {}, stop briefly",
+"Wadah {} matan {}, ampih satumat"
+],
+"Jaga jarak, jangan menabrak": [
+"Keep your distance, no bumping",
+"Jaga jarak, jangan manabrak"
+],
+"di depan": [
+"ahead",
+"di muka"
+],
+"Berkeliling di jalan besar": [
+"Drive around the main roads",
+"Bakuliling di jalan ganal"
+],
+"Selesai tugas": [
+"End duty",
+"Tuntung tugas"
+],
+"Sirene nyala": [
+"Siren on",
+"Sirine hidup"
+],
+"Sirene mati": [
+"Siren off",
+"Sirine mati"
+],
+"Lintasan balap di Kasiau, dua putaran, tiga lawan.": [
+"The race track in Kasiau: two laps, three rivals.",
+"Lintasan balap di Kasiau, dua putaran, talu lawan."
+],
+"Trail Kasiau": [
+"Kasiau Trail",
+"Trail Kasiau"
+],
+"Jalan tanah landai di Murung Pudak, cocok untuk mulai.": [
+"A gentle dirt road in Murung Pudak, good to start with.",
+"Jalan tanah landai di Murung Pudak, cucuk gasan mulai."
+],
+"Trail Binjai": [
+"Binjai Trail",
+"Trail Binjai"
+],
+"Tikungan beruntun di Muara Uya.": [
+"Bend after bend in Muara Uya.",
+"Tikungan baruntun di Muara Uya."
+],
+"Turunan Solan": [
+"Solan Descent",
+"Turunan Solan"
+],
+"Perbukitan Jaro, menurun terus sampai lembah.": [
+"The Jaro hills, downhill all the way to the valley.",
+"Pagunungan Jaro, manurun tarus sampai ka lambah."
+],
+"Tanjakan Dambung": [
+"Dambung Climb",
+"Tanjakan Dambung"
+],
+"Menanjak di Bintang Ara, tujuh puluh meter lebih tinggi di ujungnya.": [
+"A climb in Bintang Ara, seventy metres higher at the finish.",
+"Manaiki di Bintang Ara, pitung puluh mitir labih tinggi di ujungnya."
+],
+"Perunggu": [
+"Bronze",
+"Parunggu"
+],
+"Perak": [
+"Silver",
+"Pirak"
+],
+"Balapan:": [
+"Race:",
+"Balapan:"
+],
+"{} km{} dengan {}": [
+"{} km{}, vehicle: {}",
+"{} km{} lawan {}"
+],
+"{} Jalannya ditutup selama lomba.{}": [
+"{} The road is closed during the race.{}",
+"{} Jalannya ditutup salawas lomba.{}"
+],
+"Motor trail paling cocok di sini, tetapi waktunya disesuaikan dengan kendaraanmu.": [
+"A trail bike suits this best, but the target times are adjusted to your vehicle.",
+"Mutur trail paling cucuk di sini, tapi waktunya disasuaiakan lawan kandaraan ikam."
+],
+"Di bawah {}": [
+"Under {}",
+"Di bawah {}"
+],
+"Waktu terbaikmu {}. Bayangannya ikut melaju di lintasan.": [
+"Your best is {}. Its ghost rides along with you.",
+"Waktu paling bagus ikam {}. Bayangannya umpat balaju di lintasan."
+],
+"Sendiri saja": [
+"Ride alone",
+"Saurangan haja"
+],
+"Lawan 3 pembalap": [
+"Race 3 rivals",
+"Lawan 3 pambalap"
+],
+"Mulai!": [
+"Go!",
+"Mulai!"
+],
+"Bensinmu hampir habis. Isi dulu sebelum balapan.": [
+"You're almost out of petrol. Fill up before racing.",
+"Bensin ikam parak habis. Isii dahulu sabalum balapan."
+],
+"Kamu keluar lintasan. Ikuti garis hijau.": [
+"You're off the track. Follow the green line.",
+"Ikam kaluar lintasan. Umpati garis hijau."
+],
+"Arahnya terbalik.": [
+"Wrong way.",
+"Arahnya tabalik."
+],
+"Putaran {} selesai, {}.": [
+"Lap {} done, {}.",
+"Putaran {} tuntung, {}."
+],
+"Putaran {} dari {}": [
+"Lap {} of {}",
+"Putaran {} matan {}"
+],
+"{} m lagi": [
+"{} m to go",
+"{} m lagi"
+],
+"Urutan {} dari {}": [
+"Position {} of {}",
+"Urutan {} matan {}"
+],
+"Finis urutan": [
+"Finished in place",
+"Finis urutan"
+],
+"Medali": [
+"Medal:",
+"Midali"
+],
+"Sampai garis akhir": [
+"You made it to the finish",
+"Sampai garis ahir"
+],
+"Waktumu": [
+"Your time",
+"Waktu ikam"
+],
+"Waktu terbaik sebelumnya": [
+"Previous best",
+"Waktu paling bagus sabalumnya"
+],
+"Sasaran emas": [
+"Gold target",
+"Sasaran amas"
+],
+"Medali waktu": [
+"Time medal",
+"Midali waktu"
+],
+"Rekor barumu! Bayangannya akan menemanimu di putaran berikutnya.": [
+"A new record! Its ghost will ride with you next time.",
+"Rikur hanyar ikam! Bayangannya mangawani ikam imbah ini."
+],
+"Untuk {}, kurangi {} lagi. Lepas gas sebelum tikungan, lalu gas lagi sesudahnya.": [
+"For {}, shave off {} more. Ease off before the bend, then throttle up after it.",
+"Gasan {}, kurangi {} lagi. Lapas gas sabalum tikungan, lalu gas lagi imbahnya."
+],
+"Bersih dan cepat. Warga di pinggir lintasan bertepuk tangan.": [
+"Clean and fast. The crowd by the track is clapping.",
+"Barasih wan capat. Warga di higa lintasan batapuk tangan."
+],
+"Balapan dihentikan. Lintasannya selalu terbuka.": [
+"Race stopped. The track is always open.",
+"Balapan diampihakan. Lintasannya salalu tabuka."
+],
+"Berhenti balapan": [
+"Quit race",
+"Ampih balapan"
+],
+"Terlalu kencang di zona sekolah": [
+"Too fast in a school zone",
+"Talalu kancang di zona sakulah"
+],
+"Menerobos lampu merah": [
+"Ran a red light",
+"Manarubus lampu habang"
+],
+"Zona sekolah. Paling cepat 30 km/jam di sini.": [
+"School zone. 30 km/h at most here.",
+"Zona sakulah. Paling capat 30 km/jam di sini."
+],
+"Knalpotnya, lah! Telingaku sakit.": [
+"That exhaust! My ears hurt.",
+"Knalpotnya, lah! Talingaku sakit."
+],
+"Berisik sekali. Ada yang sedang istirahat.": [
+"So noisy. People are resting.",
+"Ribut banar. Ada nang lagi istirahat."
+],
+"Pelankan suaranya, lah.": [
+"Keep the noise down, please.",
+"Lambati bunyinya, lah."
+],
+"Lampunya merah, lah!": [
+"That's a red light!",
+"Lampunya habang, lah!"
+],
+"Hei, belum hijau itu!": [
+"Hey, it's not green yet!",
+"Hei, balum hijau itu!"
+],
+"Pelan! Banyak anak sekolah!": [
+"Slow down! Lots of school kids!",
+"Lambat! Banyak kakanakan sakulah!"
+],
+"Ini depan sekolah, lah. Pelan-pelan.": [
+"This is a school. Easy now.",
+"Ini muka sakulah, lah. Lambat-lambat."
+],
+"Lampunya masih merah. Tunggu hijau sebelum jalan.": [
+"The light is still red. Wait for green before you go.",
+"Lampunya masih habang. Hadangi hijau sabalum bajalan."
+],
+"Kamu melaju {} km/jam di depan sekolah. Batasnya 30.": [
+"You did {} km/h past a school. The limit is 30.",
+"Ikam balaju {} km/jam di muka sakulah. Watasnya 30."
+],
+"Polisi memintamu menepi. Berhenti di kiri jalan.": [
+"The police want you to pull over. Stop on the left.",
+"Pulisi maminta ikam manapi. Ampih di kiwa jalan."
+],
+"Nomor kendaraanmu sudah dicatat. Surat tilangnya datang lewat HP.": [
+"Your plate has been noted. The ticket will come to your phone.",
+"Numur kandaraan ikam sudah dicatat. Surat tilangnya datang liwat HP."
+],
+"{}. Denda {}, bayar di HP: Kerja jalan, Aturan jalan.": [
+"{}. Fine {}, pay on your phone: Road jobs, Road rules.",
+"{}. Danda {}, bayar di HP: Gawian jalan, Aturan jalan."
+],
+"Polisi lalu lintas": [
+"Traffic police",
+"Pulisi lalu lintas"
+],
+"{}. Boleh lihat SIM dan STNK-nya?": [
+"{}. May I see your licence and registration?",
+"{}. Bulih malihat SIM wan STNK-nya?"
+],
+"STNK-nya ini, Pak. SIM-nya belum ada.": [
+"Here's the registration, sir. I don't have a licence yet.",
+"STNK-nya ini, Pak. SIM-nya balum ada."
+],
+"Ini, Pak.": [
+"Here you are, sir.",
+"Ini, Pak."
+],
+"Tadi lampunya sudah merah, tetapi pian jalan terus. Dari arah lain sedang hijau.": [
+"The light was already red, but you kept going. The other side had green.",
+"Tadi lampunya sudah habang, tapi pian bajalan tarus. Matan arah lain lagi hijau."
+],
+"Tadi lajunya {} km/jam di zona sekolah. Batasnya 30, anak-anak suka menyeberang tiba-tiba.": [
+"You were doing {} km/h in a school zone. The limit is 30, children cross without warning.",
+"Tadi lajunya {} km/jam di zona sakulah. Watasnya 30, kakanakan rancak manyubarang tiba-tiba."
+],
+"Maaf, Pak. Saya salah": [
+"Sorry, sir. My mistake",
+"Maap, Pak. Ulun nang salah"
+],
+"Boleh lihat buktinya?": [
+"May I see the proof?",
+"Bulih malihat buktinya?"
+],
+"Tidak bisa damai saja, Pak?": [
+"Can't we settle this here, sir?",
+"Kada kawa badamai haja kah, Pak?"
+],
+"Boleh. Ini rekaman kamera simpangnya, jelas kelihatan.": [
+"Of course. Here's the junction camera footage, clear as day.",
+"Bulih. Ini rikaman kamira simpangnya, jalas kaliatan."
+],
+"Boleh. Ini angka di alat ukurnya, jam dan tempatnya tercatat.": [
+"Of course. Here's the reading, with the time and place.",
+"Bulih. Ini angka di alat ukurnya, jam wan wadahnya tacatat."
+],
+"Yang menawarkan dan yang menerima sama-sama salah.": [
+"Offering and accepting are equally wrong.",
+"Nang manawarakan wan nang manarima sama-sama salah."
+],
+"Ini surat tilangnya, {}.{} Mau dibayar sekarang lewat HP?": [
+"Here's your ticket, {}.{} Would you like to pay now on your phone?",
+"Ini surat tilangnya, {}.{} Handak dibayar wayahini liwat HP kah?"
+],
+"Ujian SIM ada di kantor polisi mana saja, cukup menebak rambu.": [
+"You can take the licence test at any police station, just name the road signs.",
+"Ujian SIM ada di kantur pulisi mana haja, cukup manabak rambu."
+],
+"Bayar sekarang": [
+"Pay now",
+"Bayar wayahini"
+],
+"Nanti lewat HP": [
+"Later on the phone",
+"Kaina liwat HP"
+],
+"Denda {} terbayar. Terima kasih sudah tertib.": [
+"Fine of {} paid. Thanks for following the rules.",
+"Danda {} tabayar. Tarima kasih sudah tartib."
+],
+"Suratnya tersimpan di HP: Kerja jalan, Aturan jalan.": [
+"The ticket is on your phone: Road jobs, Road rules.",
+"Suratnya tasimpan di HP: Gawian jalan, Aturan jalan."
+],
+":) Hati-hati di jalan. Keluarga menunggu di rumah.": [
+":) Drive safely. Your family is waiting at home.",
+":) Ati-ati di jalan. Kaluarga mahadangi di rumah."
+],
+"Polisi memintamu menepi": [
+"The police want you to pull over",
+"Pulisi maminta ikam manapi"
+],
+"Berhenti di kiri jalan, tidak perlu panik": [
+"Stop on the left, no need to panic",
+"Ampih di kiwa jalan, kada usah panik"
+],
+"{} detik": [
+"{} seconds",
+"{} datik"
+],
+"{}. {} Zona sekolah 30 km/jam, lampu merah berhenti.": [
+"{}. {} School zones 30 km/h, stop at red lights.",
+"{}. {} Zona sakulah 30 km/jam, lampu habang ampih."
+],
+"{} surat tilang belum dibayar.": [
+"{} unpaid ticket(s).",
+"{} surat tilang balum dibayar."
+],
+"Tidak ada surat tilang.": [
+"No tickets.",
+"Kadada surat tilang."
+],
+"Tertib itu untuk keselamatan, bukan untuk ditakuti.": [
+"Rules are for safety, not for fear.",
+"Tartib itu gasan kasalamatan, lain gasan ditakuti."
+],
+"Zona sekolah, 30 km/jam": [
+"School zone, 30 km/h",
+"Zona sakulah, 30 km/jam"
+],
+"Hari sekolah pukul 06.30 sampai 14.00. Tanda 30 muncul di sebelah penunjuk laju.": [
+"School days, 06.30 to 14.00. A 30 sign appears next to the speedometer.",
+"Hari sakulah pukul 06.30 sampai 14.00. Tanda 30 muncul di higa panunjuk laju."
+],
+"Lampu merah berhenti": [
+"Stop at red lights",
+"Lampu habang ampih"
+],
+"Berhenti di garis sebelum tiang lampu. Jalan otomatis ikut berhenti.": [
+"Stop at the line before the light pole. Auto-drive stops too.",
+"Ampih di garis sabalum tihang lampu. Jalan otomatis umpat ampih."
+],
+"Beri jalan untuk sirene": [
+"Make way for sirens",
+"Bari jalan gasan sirine"
+],
+"Ambulans, pemadam, dan polisi didahulukan.": [
+"Ambulances, fire engines, and police go first.",
+"Ambulan, pamadam, wan pulisi didahuluakan."
+],
+"Surat tilang": [
+"Tickets",
+"Surat tilang"
+],
+"Bayar semua {}": [
+"Pay all {}",
+"Bayar samunyaan {}"
+],
+"Bersih. Pertahankan, lah.": [
+"Clean record. Keep it up.",
+"Barasih. Pertahanakan, lah."
+],
+"Lunas. Terima kasih sudah tertib.": [
+"All paid. Thanks for following the rules.",
+"Lunas. Tarima kasih sudah tartib."
+],
+"Uang hadiah": [
+"Prize money",
+"Duit hadiah"
+],
+"Balapan lagi": [
+"Race again",
+"Balapan lagi"
+],
+"Tidak bisa. Denda dibayar ke negara lewat bank atau aplikasi, bukan ke petugas.": [
+"No. Fines go to the state through a bank or the app, never to an officer.",
+"Kada kawa. Danda dibayar ka nagara liwat bank atawa aplikasi, lain ka patugas."
+],
+"Pengawasan": [
+"Enforcement",
+"Pangawasan"
+],
+"WASD atau panah untuk bergerak, Shift lari, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, G jalan otomatis, M peta, B tas, P HP.": [
+"WASD or arrows to move, Shift to run, E action, Q second action, F get on or off, H horn, + and - to zoom, G auto-drive, M map, B bag, P phone.",
+"WASD atau panah gasan bagarak, Shift bukah, E aksi, Q aksi kadua, F naik atau turun kandaraan, H klakson, + wan - maatur jarak pandangan, G jalan otomatis, M peta, B tas, P HP."
+],
+"WASD atau panah untuk bergerak, Shift lari (L supaya lari terus), T petunjuk, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V pandangan 3D atau dari atas, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP, J kerja jalan, N sirene saat bertugas.": [
+"WASD or arrows to move, Shift to run (L to keep running), T hints, E action, Q second action, F get on or off, H horn, + and - zoom, right-click to rotate the view, Z and X turn 45 degrees, C face north, V 3D or top view, U back to the road, O drone, G auto-drive, M map, B bag, P phone, J road jobs, N siren while on duty.",
+"WASD atawa panah gasan bagarak, Shift bukah (L supaya bukah tarus), T pitunjuk, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H kalaksun, + wan - maatur jarak pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V pandangan 3D atawa matan atas, U babulik ka jalan, O drone, G jalan utumatis, M peta, B tas, P HP, J gawian jalan, N sirine pas batugas."
+],
+"Ganti cat, velg, knalpot, dan lampu kendaraanmu.{}": [
+"Change your vehicle's paint, rims, exhaust, and lights.{}",
+"Ganti cat, pelek, knalpot, wan lampu kandaraan ikam.{}"
+],
+"Regu pemadam": [
+"Fire crew",
+"Rigu pamadam"
+],
+"Ikuti motor bertanda merah dari belakang dengan sirene menyala. Jaga jarak sampai batangnya penuh, lalu berhenti di belakangnya.": [
+"Follow the motorbike with the red mark, siren on. Keep your distance until the bar fills, then stop behind it.",
+"Umpati mutur nang batanda habang matan balakang lawan sirine hidup. Jaga jarak sampai batangnya hibak, lalu ampih di balakangnya."
+],
+"Ikuti garis di jalan. Setelah dekat, bunyikan klakson supaya ternaknya menyingkir.": [
+"Follow the line on the road. When you get close, honk so the animals move aside.",
+"Umpati garis di jalan. Imbah parak, bunyiakan klakson supaya tarnaknya mahindar."
+],
+"Ikuti garis di jalan, berhenti di dekat apinya, lalu arahkan semprotan sampai semua titik api padam.": [
+"Follow the line on the road, stop near the fire, then aim the hose until every flame is out.",
+"Umpati garis di jalan, ampih parak apinya, lalu arahakan samprutan sampai samunyaan titik api pajah."
+],
+"Ikuti garis di jalan, lalu berhenti penuh di lingkaran yang menyala.": [
+"Follow the line on the road, then come to a full stop in the glowing circle.",
+"Umpati garis di jalan, lalu ampih panuh di lingkaran nang manyala."
+],
+"Ikuti garis di jalan, lalu berhenti penuh di depan tujuannya. Rem dan belok pelan supaya bintangnya utuh.": [
+"Follow the line on the road, then come to a full stop at the destination. Brake and turn gently to keep all the stars.",
+"Umpati garis di jalan, lalu ampih panuh di muka tujuannya. Rem wan belok lambat supaya bintangnya utuh."
 ]
 }

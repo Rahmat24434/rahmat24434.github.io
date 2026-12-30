@@ -62,3 +62,13 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
 - `kepadatan.js` dan `lintasubin.js`: rumah yang bertumpuk atau menjorok ke jalan, di dalam satu ubin dan di antara ubin yang bersebelahan.
 - `hadaprumah.js`: berapa persen rumah yang pintunya menghadap jalan. `halamanpohon.js`: pohon di atas halaman semen. `tugujalan.js`: tugu dan gapura yang menjorok ke jalan. `waktuubin.js`: lama menyusun satu ubin.
 - `kameradekat.js`: kamera di belakang pengendara saat ada dinding, papan, atau pohon di dekatnya.
+- `ojekuji.js`: penumpang ojek dan taksi dari melambai sampai turun. `daruratuji.js`: tugas ambulans, pemadam, dan patroli tahap demi tahap.
+- `balapuji.js`: satu balapan lengkap dengan gambar. `jalurbalap.js`: menempuh seluruh lintasan tanpa menggambar, mencari titik yang membuat tersangkut.
+- `modifuji.js` dan `catatas.js`: hasil cat, velg, dan lampu di 3D dan dari atas. `tilanguji.js`: zona sekolah, lampu merah, dan surat tilang.
+
+## Kerja jalan
+- `js/jalanan.js` memegang kelima kegiatan dan memanggilnya tiap bingkai dari `keliling.js`. Tidak ada yang memakai `K.tiap` atau `K.fokus`, jadi pandangan 3D tetap berjalan.
+- `js/lampu.js`: 36 lampu lalu lintas di letak aslinya, dikelompokkan per simpang. `depan(x, y, h)` memberi lampu yang sedang didekati.
+- `js/lintas.json`: garis lintasan (seperempat meter, selisih dari titik sebelumnya). Dibuat dari jaring jalan; lintasan trail diambil dari jalan tanah yang tersambung ke jalan besar.
+- `js/warnacat.js`: daftar warna bengkel. Dipakai bersama oleh shader 3D (`KD_V`), shader papan (`SP_F`), dan jendelanya.
+

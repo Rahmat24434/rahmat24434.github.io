@@ -52,6 +52,8 @@ export function pita(besar, kecil, ms = 2600, tempat = false) { if (Qp.some(q =>
 function giliran() { const q = Qp[0]; if (!q) { pitaJalan = false; return; } pitaJalan = true; if (sibuk()) return void setTimeout(giliran, 500); const [besar, kecil, ms, t] = q, e = buat(`<div class="pitaq ${t ? 'tmp' : ''}"><b>${besar}</b>${kecil ? `<span>${kecil}</span>` : ''}</div>`, $('#main')); setTimeout(() => e.classList.add('pergi'), ms); setTimeout(() => { e.remove(); Qp.shift(); giliran(); }, ms + 420); }
 export const bintang = r => `<span class="bintang" aria-label="${r.toFixed(1)} dari 5">${[1, 2, 3, 4, 5].map(i => `<i style="--p:${batas(r - i + 1, 0, 1) * 100}%"></i>`).join('')}</span>`;
 export const hati = n => `<span class="hatis" aria-label="${n} dari 10 hati">${Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+/** menyamakan isi elemen a dengan b tanpa mengganti elemennya, supaya ketukan pada tombol yang angkanya terus berubah tidak hilang */
+export function samakan(a, b) { const A = [...a.childNodes], B = [...b.childNodes]; if (A.length !== B.length || A.some((x, i) => x.nodeName !== B[i].nodeName)) { a.replaceChildren(...B); return; } A.forEach((x, i) => { const y = B[i]; if (x.nodeType === 3) { if (x.data !== y.data) x.data = y.data; return; } if (x.nodeType !== 1) return; for (const n of new Set([...x.getAttributeNames(), ...y.getAttributeNames()])) { const v = y.getAttribute(n); if (v === null) x.removeAttribute(n); else if (x.getAttribute(n) !== v) x.setAttribute(n, v); } samakan(x, y); }); }
 export const bar = (v, k = '') => `<span class="bar ${k}"><i style="width:${batas(v, 0, 100)}%"></i></span>`;
 export const kosong = t => `<p class="kosong">${t}</p>`;
 export { nm, rp, rb, jam, tgl };

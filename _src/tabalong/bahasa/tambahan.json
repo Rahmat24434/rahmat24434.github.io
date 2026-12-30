@@ -206,6 +206,10 @@
 "bibit": [
 "seeds:",
 "bibit"
+],
+"{} ke {}": [
+"{} to {}",
+"{} ka {}"
 ]
 },
 "olahraga.js": {
@@ -230,6 +234,10 @@
 "buah": [
 "pcs",
 "buah"
+],
+", kira-kira {}.": [
+", about {}.",
+", kira-kira {}."
 ]
 },
 "panelwarung.js": {
@@ -336,6 +344,14 @@
 "kali": [
 "times",
 "kali"
+],
+", sehat +": [
+", health +",
+", sihat +"
+],
+"paket oleh-oleh": [
+"a souvenir parcel",
+"pakit ulih-ulih"
 ]
 },
 "toko.js": {
@@ -366,6 +382,98 @@
 "bisa dibeli.": [
 "can be bought.",
 "kawa ditukar."
+]
+},
+"modif.js": {
+"Cokelat": [
+"Brown",
+"Cukulat"
+],
+"Pasang": [
+"Fit it",
+"Pasang"
+]
+},
+"ojek.js": {
+"dan tip": [
+"and a tip of",
+"wan tip"
+]
+},
+"darurat.js": {
+"detik": [
+"seconds",
+"datik"
+],
+"ekor": [
+"animals",
+"ikung"
+],
+"{}, dekat {}": [
+"{}, near {}",
+"{}, parak {}"
+]
+},
+"balap.js": {
+"detik": [
+"seconds",
+"datik"
+],
+", {} putaran": [
+", {} laps",
+", {} putaran"
+],
+", medali": [
+", medal:",
+", midali"
+]
+},
+"jalanan.js": {
+"{} {} {} dari sini.": [
+"{} {} {} from here.",
+"{} {} {} matan sini."
+],
+"{} penumpang diantar, nilaimu {} dari 5.": [
+"{} passengers served, your rating is {} out of 5.",
+"{} panumpang diatari, nilai ikam {} matan 5."
+]
+},
+"petunjuk.js": {
+"dan": [
+"and",
+"wan"
+],
+"{} {} lagi": [
+"{} {} more",
+"{} {} lagi"
+]
+},
+"hp.js": {
+"buah, kenyang +{}, tenaga +{}": [
+"pcs, fullness +{}, energy +{}",
+"buah, kanyang +{}, tanaga +{}"
+]
+},
+"perjalanan.js": {
+", wisata {}/{}": [
+", sights {}/{}",
+", wisata {}/{}"
+]
+},
+"ritme.js": {
+"kilometer": [
+"kilometres",
+"kilumitir"
+],
+"meter": [
+"metres",
+"mitir"
+]
+},
+"ujilancar.js": {
+", jarak {} persen": [
+", view distance {} percent",
+", jarak {} parsin"
 ]
 }
 }
