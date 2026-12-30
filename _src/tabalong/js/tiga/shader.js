@@ -34,8 +34,8 @@ const INST = `layout(location=5) in vec4 i0;layout(location=6) in vec4 i1;layout
 const RAKIT = `#ifdef KEND
 uniform vec4 uRd[8];vec3 q0(vec3 q,inout vec3 n,int w){if(w>0){vec4 r=uRd[w-1];q-=r.xyz;float a=i3.z/r.w,c=cos(a),s=sin(a);q=vec3(q.x*c+q.z*s,q.y,-q.x*s+q.z*c);n=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c);if(r.x>.1){c=cos(i3.w);s=sin(i3.w);q=vec3(q.x*c-q.y*s,q.x*s+q.y*c,q.z);n=vec3(n.x*c-n.y*s,n.x*s+n.y*c,n.z);}q+=r.xyz;}
 else{float c=cos(i3.x),s=sin(i3.x);q=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c);n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);}float c=cos(i3.y),s=sin(i3.y);q=vec3(q.x,q.y*c-q.z*s,q.y*s+q.z*c);n=vec3(n.x,n.y*c-n.z*s,n.y*s+n.z*c);return q;}
-/** seluruh kendaraan, rodanya juga, rebah mengikuti jalan: i2.x menanjak, i2.y miring ke samping */
-vec3 lereng(vec3 q,inout vec3 n){float c=cos(i2.x),s=sin(i2.x);q=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c);n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);c=cos(i2.y);s=sin(i2.y);q=vec3(q.x,q.y*c-q.z*s,q.y*s+q.z*c);n=vec3(n.x,n.y*c-n.z*s,n.y*s+n.z*c);return q;}
+/** seluruh kendaraan, rodanya juga, rebah mengikuti jalan: i2.x menanjak, i2.y miring ke samping. Hanya bila i2.w = -1; bangunan yang modelnya memuat roda memakai i2 untuk warna */
+vec3 lereng(vec3 q,inout vec3 n){if(i2.w>-.5)return q;float c=cos(i2.x),s=sin(i2.x);q=vec3(q.x*c-q.z*s,q.y,q.x*s+q.z*c);n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);c=cos(i2.y);s=sin(i2.y);q=vec3(q.x,q.y*c-q.z*s,q.y*s+q.z*c);n=vec3(n.x,n.y*c-n.z*s,n.y*s+n.z*c);return q;}
 #else
 vec3 q0(vec3 q,inout vec3 n,int w){return q;}
 vec3 lereng(vec3 q,inout vec3 n){return q;}
@@ -43,7 +43,7 @@ vec3 lereng(vec3 q,inout vec3 n){return q;}
 vec3 pt(vec3 v){return vec3(v.x*i1.x-v.y*i1.y,v.x*i1.y+v.y*i1.x,v.z);}
 `;
 /** bangunan dan benda diam: warna cat dan atap dihitung per titik, tanpa bagian tembus pandang, supaya kartu gambar dapat melewati bagian yang tertutup. JAUH: arah permukaan dihitung di layar (titiknya digabung) dan tanpa pola halus */
-const WARNA = `vec3 warna(vec4 a,int f){vec3 c=a.rgb;if((f&1)!=0)c*=i2.rgb;if((f&2)!=0)c=i3.rgb*(c.r*.32+.76);if((f&8)!=0&&i2.w>.5)c=mix(c,i2.rgb*max(c.r,max(c.g,c.b))*1.15,step(.12,abs(c.r-c.g)+abs(c.g-c.b)));return c*(c*(c*.305306011+.682171111)+.012522878);}\n`;
+const WARNA = `vec3 warna(vec4 a,int f){vec3 c=a.rgb;if((f&1)!=0&&i2.w>-.5)c*=i2.rgb;if((f&2)!=0)c=i3.rgb*(c.r*.32+.76);if((f&8)!=0&&i2.w>.5)c=mix(c,i2.rgb*max(c.r,max(c.g,c.b))*1.15,step(.12,abs(c.r-c.g)+abs(c.g-c.b)));return c*(c*(c*.305306011+.682171111)+.012522878);}\n`;
 export const BD_V = V + UB + INST + `layout(location=0) in vec4 aP;layout(location=1) in vec4 aN;layout(location=2) in vec4 aC;layout(location=3) in vec4 aM;
 out vec3 vP,vO;out vec4 vC;flat out vec4 vM,vI;
 #ifndef JAUH
