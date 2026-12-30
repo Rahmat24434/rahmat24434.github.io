@@ -43,7 +43,7 @@ if(wl>.004){vec3 kb=ws<.996?textureGrad(uTn,vec3(p/8.,3.),gz.xy,gz.zw).rgb:vec3(
 r*=1.06;vec3 sr=sat/max(r,vec3(.08));float sl=dot(sr,vec3(.3,.59,.11));sr=mix(vec3(sl),sr,.55);c*=mix(vec3(1.),clamp(sr,.62,1.32),.55);c*=.90+n1.a*.14;c.rb*=vec2(.965,.95);c*=vL;
 if(uGoa>.5){c=mix(vec3(.30,.28,.25),vec3(.22,.21,.20),n2.r)*(.8+n1.g*.5);air=-20.;}
 c*=1.-.34*smoothstep(-5.5,-.4,air)*step(air,.6);vec2 uv=gl_FragCoord.xy/uLyr;
-float gn=smoothstep(.60,.65,n1.r*.45+n2.a*.55+uGenang*.24-.250-.06*wr)*step(.02,uGenang)*(1.-wh*.6)*(1.-wl);
+float gn=smoothstep(.60,.65,n1.r*.45+n2.a*.55+uGenang*.24-.250-.095*wr)*step(.02,uGenang)*(1.-wh*.6)*(1.-wl);
 vec2 rp=vec2(0.);if(uHujan>.02&&(gn>.01||air>-.5))rp=riak(dn(vP.xy)+uP2(),uW)*uHujan*.55;
 c*=1.-uBasah*.24*(1.-gn);vec3 h;
 if(air>-1.){
@@ -74,7 +74,7 @@ else{c=mix(vec3(.475,.465,.45),vec3(.42,.412,.405),step(k,2.5));c*=.93+n.r*.10+(
 if(sp<.5){float m=smoothstep(7.,10.,tp);if(k<3.5||k>7.5){float w=k>7.5?.45:.075;float g=smoothstep(w+aa,w,abs(u))*step(fract(s/(k>7.5?60.:7.)),.5)*m;c=mix(c,vec3(.93,.92,.86),g*.92);}
 if(k<2.5||k>7.5){float g=smoothstep(.07+aa,.07,abs(d+.38))*m;c=mix(c,vec3(.93,.92,.88),g*.85);}c=mix(c,vec3(.74,.73,.70),jb*smoothstep(-.42,-.30,d));if(k>1.5&&k<5.5&&jb<.5){float kr=smoothstep(.030,.006,abs(n3.b-.5))*smoothstep(.55,.70,n.g+(k-3.)*.02);c*=1.-.24*kr;c=mix(c,vec3(.50,.36,.25),smoothstep(-.55,.05,d+(n3.r-.5)*.9)*smoothstep(3.,4.5,k)*.55);}}}
 if(a<.004)discard;
-float lek=smoothstep(.9,.0,abs(abs(u)-hw*.78))*.10;float gn=k>9.5?0.:smoothstep(.60,.64,n.r*.5+n.a*.5+uGenang*.26-.235+lek*uGenang)*step(.02,uGenang);if(k>11.5)gn=max(k<13.5?gn:0.,lbg*smoothstep(.06,.16,uBasah));
+float lek=smoothstep(.9,.0,abs(abs(u)-hw*.78))*.10;float gn=k>9.5?0.:smoothstep(.60,.64,n.r*.5+n.a*.5+uGenang*.26-.268+lek*uGenang)*step(.02,uGenang);if(k>11.5)gn=max(k<13.5?gn:0.,lbg*smoothstep(.06,.16,uBasah));
 vec2 rp=vec2(0.);if(uHujan>.02&&uBasah>.05)rp=riak(dn(vP.xy)+uP2(),uW)*uHujan*mix(.16,.6,gn);
 c*=1.-uBasah*.34;vec3 h=gn>.01||uBasah>.03?permukaan(mix(c,c*.72,gn),vP,mix(mix(ks,.30,uBasah),.045,gn),gn,uv,rp,mix(uBasah*.15,.46,gn)):c*uAmb+lampu(vP,vec3(0.,0.,1.),c,ks,0.);o=vec4(h*a,a);}`;
 const SP_V = V + KON + `layout(location=0) in vec4 a0;layout(location=1) in vec4 a1;layout(location=2) in vec4 a2;layout(location=3) in vec4 a3;layout(location=4) in vec4 a4;layout(location=5) in vec4 a5;uniform vec4 uS;uniform float uW,uBalik;uniform vec2 uZ;out vec3 vT;flat out vec4 vI,vJ,vR,vQ,vO;out vec2 vM;flat out vec3 vB;
@@ -293,11 +293,11 @@ export class Gambar {
 }
 /** suasana dari jam (0..24) dan cuaca {hujan 0..1, basah, kabut, mendung} */
 export function suasana(jam, cu = {}) {
-  const T = [[0, [.44, .52, .77], 1], [4.6, [.45, .53, .77], 1], [5.6, [.54, .52, .62], .62], [6.3, [.88, .76, .66], .18], [7.4, [1.0, .95, .86], 0], [10, [1, 1, 1], 0], [15, [1.0, .99, .95], 0], [16.8, [1.04, .92, .76], 0], [17.8, [1.0, .77, .60], .14], [18.5, [.68, .52, .56], .60], [19.3, [.53, .54, .74], .96], [21, [.46, .54, .79], 1], [24, [.44, .52, .77], 1]];
+  const T = [[0, [.44, .52, .77], 1], [4.6, [.45, .53, .77], 1], [5.6, [.54, .52, .62], .62], [6.3, [.88, .76, .66], .18], [7.4, [1.0, .95, .86], 0], [10, [1, 1, 1], 0], [15, [1.0, .99, .95], 0], [16.8, [1.02, .945, .84], 0], [17.8, [1.0, .79, .64], .14], [18.5, [.68, .52, .56], .60], [19.3, [.53, .54, .74], .96], [21, [.46, .54, .79], 1], [24, [.44, .52, .77], 1]];
   let i = 0; while (i < T.length - 2 && T[i + 1][0] < jam) i++; const a = T[i], b = T[i + 1], f = Math.max(0, Math.min(1, (jam - a[0]) / (b[0] - a[0]))), g = f * f * (3 - 2 * f), md = Math.max(cu.mendung || 0, (cu.hujan || 0) * .9); let amb = a[1].map((v, q) => v + (b[1][q] - v) * g); const malam = a[2] + (b[2] - a[2]) * g; const ab = [.80, .85, .92]; amb = amb.map((v, q) => v * (1 + (ab[q] - 1) * md * (1 - malam * .6)));
   const siang = 1 - malam, lg = [.50, .68, .92].map((v, q) => (v * (1 - md) + [.60, .66, .72][q] * md) * siang * (.55 + .45 * amb[q]) + [.035, .05, .11][q] * malam), lh = [.86, .90, .94].map((v, q) => (v * (1 - md) + [.72, .77, .82][q] * md) * siang * amb[q] + [.06, .08, .15][q] * malam);
   const wk = [.86, .90, .93].map((v, q) => v * (siang * (.35 + .65 * amb[q])) + [.22, .27, .38][q] * malam);
   // warna tropis: siang hijau-hangat dan tegas, senja jingga dengan bayangan biru kehijauan, malam biru tenang
-  const ge = Math.max(0, 1 - Math.abs(jam - 17.45) / 1.35, .8 * (1 - Math.abs(jam - 6.5) / .9)) * (1 - md * .75), cm = (a, b, c) => [0, 1, 2].map(i => a[i] * siang * (1 - ge) * (1 - md * .6) + b[i] * ge + c[i] * malam * (1 - ge)), tnBayang = cm([.004, .012, .016], [-.012, .014, .040], [-.012, .0, .030]), tnTerang = cm([.030, .020, -.012], [.070, .030, -.030], [.012, .010, .0]), kontras = (.20 * siang + .16 * ge + .10 * malam) * (1 - md * .5);
-  return { tnBayang, tnTerang, kontras, jam, amb, malam, langit: lg, langit2: lh, basah: cu.basah || 0, genang: cu.genang ?? Math.max(0, (cu.basah || 0) - .25) * 1.33, hujan: cu.hujan || 0, kabut: cu.kabut || 0, warnaKabut: wk, bayang: (1 - malam * .90) * (1 - md * .62), angin: cu.angin || 0, kilat: cu.kilat || 0, jenuh: 1.05 - md * .14, sudut: .34 + malam * .16, rona: [1, 1, 1] };
+  const ge = Math.max(0, 1 - Math.abs(jam - 17.6) / 1.1, .8 * (1 - Math.abs(jam - 6.5) / .9)) * (1 - md * .75), cm = (a, b, c) => [0, 1, 2].map(i => a[i] * siang * (1 - ge) * (1 - md * .6) + b[i] * ge + c[i] * malam * (1 - ge)), tnBayang = cm([.004, .012, .016], [-.012, .014, .040], [-.012, .0, .030]), tnTerang = cm([.030, .020, -.012], [.070, .030, -.030], [.012, .010, .0]), kontras = (.20 * siang + .16 * ge + .10 * malam) * (1 - md * .5);
+  return { tnBayang, tnTerang, kontras, jam, amb, malam, langit: lg, langit2: lh, basah: cu.basah || 0, genang: cu.genang ?? Math.max(0, (cu.basah || 0) - .25) * 1.33, hujan: cu.hujan || 0, kabut: cu.kabut || 0, warnaKabut: wk, bayang: (1 - malam * .90) * (1 - md * .62), angin: cu.angin || 0, kilat: cu.kilat || 0, jenuh: .97 - md * .07, sudut: .34 + malam * .16, rona: [1, 1, 1] };
 }

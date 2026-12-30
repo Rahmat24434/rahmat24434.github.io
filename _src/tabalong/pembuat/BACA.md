@@ -22,7 +22,9 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
    `tampak/` berisi program C kecil untuk menghitung segitiga yang terlihat.
 5. **Suara** (`suara/`). `ucap.txt` berisi kalimat, `cari.txt` berisi suara CC0 dari Freesound. Alurnya di `alur/suara*.yml`.
 6. **Permainan**. `python3 _src/tabalong/build_tabalong.py`, lalu `python3 _src/build.py`.
-7. **Aplikasi Android** (`android/`). Alurnya di `alur/android.yml`. Kunci tanda tangannya disimpan pemilik situs, tidak ada di sini.
+7. **Kalimat warga** (`isi/`). `ritme1.py` berisi kalimat tiap kecamatan menurut jam dan cuaca, `kawan1.py` dan `kawan2.py` berisi warga tetap beserta sapaannya
+   dalam bahasa Indonesia, Inggris, dan Banjar. `pasang280.py` menulisnya ke `js/kawan.js` dan `bahasa/kamus.json`.
+8. **Aplikasi Android** (`android/`). Alurnya di `alur/android.yml`. Kunci tanda tangannya disimpan pemilik situs, tidak ada di sini.
 
 ## Uji
 
@@ -42,3 +44,10 @@ Hasil jadinya sudah ada di `/tabalong/`. Naskah permainannya sendiri ada di `_sr
 - `antar.js`: jalan otomatis ke banyak tujuan dengan lalu lintas menyala.
 - `giattes.js` dan `giatdinding.js`: memotret kegiatan warga dan mencari orang yang berdiri di dalam dinding.
 - `sisir.js`: memotret setiap jenis bangunan khusus di letak aslinya.
+- `cahaya.js` dan `cahaya2.js`: memotret tempat yang sama pada siang, sore, hujan, senja, dan malam untuk dibandingkan dengan foto asli.
+- `batas.js` dan `sambung.js`: menyusuri batas kecamatan dan sambungan petak, mencari lompatan warna, kabut, suara, dan tinggi tanah.
+- `kawan.js`: 24 warga tetap di tiap bagian hari dan saat hujan, lengkap dengan potretnya.
+- `hangat.js` dan `buku.js`: pita waktu, sapaan, duduk sebentar, dan buku kunjungan.
+- `pulang.js` dan `teduh.js`: kegiatan mulai, selesai, atau kehujanan di depan mata; orangnya harus datang, pulang, atau berteduh dengan berjalan.
+- `tepijalan.js` dan `ramaijalan.js`: pejalan kaki tidak menembus dinding, dan tidak ada orang atau kendaraan yang muncul mendadak saat melaju.
+- `pamerbenda.js`: semua benda kecil dari dekat.

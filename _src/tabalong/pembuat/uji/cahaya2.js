@@ -1,0 +1,6 @@
+// sama seperti cahaya.js, tetapi pandangan biasa (dari atas, 2D)
+module.exports = async ({ p, foto, tidur }) => { const awal = require('/tmp/awal.js'); await awal(p, tidur, { S: { uang: 5e6 } }); await awal.dunia(p, tidur, { jam: 12, lihat: 0 }); await awal.polos(p); const A = process.env.AW || 'c2d_', T = { kota: [-226, 296], jlkota: [-140, 330], desa: [-2790, -10330], sawah: [-9760, -12600] };
+ const W = { cerah: { hujan: 0, basah: 0, kabut: 0, mendung: .08, angin: .1, suhu: 31 }, hujan: { hujan: .7, basah: 1, kabut: .22, mendung: .9, angin: .5, suhu: 26 } };
+ const J = (process.env.J || 'siang:12:cerah,sore:16.6:cerah,hujan:14:hujan,malam:20.5:cerah').split(',').map(a => a.split(':')); const TT = (process.env.T || Object.keys(T).join(',')).split(',');
+ for (const t of TT) { const [x, y] = T[t]; await p.evaluate(async ([x, y]) => { const K = WB.keliling, D = K.D; const [u, v] = K.bebas(x, y, 12); K.p.x = u; K.p.y = v; const t0 = performance.now(); while (!D.siapDi(x, y, 260) && performance.now() - t0 < 12000) await new Promise(r => setTimeout(r, 40)); }, [x, y]);
+  for (const [n, jm, cu] of J) { await awal.jam(p, +jm); await p.evaluate(w => { WB.keliling.g.cuaca = () => ({ ...w }); }, W[cu]); await tidur(+(process.env.TG || 3200)); await foto(A + t + '_' + n); } } };

@@ -1,6 +1,6 @@
 // Acara: kalender Tabalong menurut tanggal sebenarnya, lomba harian yang berpindah tempat, dan keramaiannya di dunia (panggung, tenda, bianglala, warga, kembang api).
 import { S, tgl, jam, kini, pecah, keMs, lama, batas, acak, pilih, simpan, rp } from './simpan.js'; import { h32 } from './dunia.js'; import { SE, CE } from './gambar.js'; import { LOMBA, ikut } from './lomba.js'; import { siapa, kata } from './warga.js';
-import { NAMA_L, NAMA_P } from './data.js'; import * as U from './ui.js'; import { bunyi, putar } from './suara.js'; const { ik, ti, $ } = U, TAU = Math.PI * 2;
+import { NAMA_L, NAMA_P } from './data.js'; import * as U from './ui.js'; import { bunyi } from './suara.js'; const { ik, ti, $ } = U, TAU = Math.PI * 2;
 const hk = (y, b, t) => Math.round((Date.UTC(y, b, t) - Date.UTC(2026, 11, 1)) / 864e5), antara = (h, a, b) => h >= hk(...a) && h <= hk(...b);
 
 // ---------- kalender ----------
@@ -69,7 +69,7 @@ export class Acara {
     const t = kini(); let dkt = 999; for (const a of this.ada.values()) { const [x, y] = a.pusat, d = Math.hypot(x - K.p.x, y - K.p.y); if (d < dkt && a.e.tema !== 'bazar') dkt = d; if (d > 140) continue; for (const o of a.O) { if (o.senam) { o.lambai = Math.sin(K.w * 4.2) > 0 ? K.w + .1 : 0; o.zz = Math.abs(Math.sin(K.w * 4.2)) * .07; continue; } o.sorak -= dt; if (o.sorak < 0) { o.sorak = acak(2, 7); o.lambai = K.w + acak(.6, 1.6); } o.zz = (o.tggi || 0) + (o.loncat && o.lambai > K.w ? Math.abs(Math.sin(K.w * 8 + o.ax)) * .16 : 0); }
       const kb = a.e.kb; if (kb && t > kb[0] && t < kb[1]) { const tm = keMs(pecah(kb[0])[0] + 1, 0), puncak = a.e.id.startsWith('tahunbaru') && t > tm - 4000 && t < tm + 3e5; a.puncak = a.e.id.startsWith('tahunbaru') && t > tm - 14000 && t < tm + 3e5 && d < 90; a.nk = (a.nk || 0) - dt; if (a.nk < 0) { a.nk = puncak ? acak(.18, .5) : acak(1.6, 4.5); if (d < 90) this.kembang(K, puncak); } if (a.e.id.startsWith('tahunbaru') && t > tm - 12000 && t < tm + 500) { const s = Math.ceil((tm - t) / 1000); if (s !== a.hit && s >= 0 && s <= 10) { a.hit = s; if (s) { U.pita(String(s), '', 640); bunyi('klik'); } else { U.pita('Selamat Tahun Baru ' + tgl(pecah(tm)[0]).y, 'Dari Mabuun, Tabalong', 6000); bunyi('besar'); } } } } }
     K.jauh = [...this.ada.values()].some(a => a.puncak) ? .72 : 1;
-    const mau = dkt < 75; if (mau !== this.lagu) { this.lagu = mau; putar(mau ? 'pesta' : S.menit > 1110 || S.menit < 300 ? 'malam' : 'jalan'); }
+    const mau = dkt < 75; this.lagu = mau; /* musiknya dipilih ritme.js */
   }
   /** kembang api meletus di dalam pandangan kamera */
   kembang(K, besar) {

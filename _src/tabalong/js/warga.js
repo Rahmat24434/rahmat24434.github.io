@@ -6,8 +6,18 @@ const lonceng = (j, p, l) => Math.exp(-(((j - p) / l) ** 2)), rentang = (j, a, b
 /** libur sekolah: akhir semester dan tengah tahun */
 export const liburSekolah = h => { const d = tgl(h); if (window.WB?.atur?.sekolah !== 'kalender') return d.h === 0; return d.h === 0 || (d.b === 11 && d.t > 20) || (d.b === 0 && d.t < 4) || (d.b === 5 && d.t > 19) || (d.b === 6 && d.t < 13); };
 const SOLAT = () => waktuSalat(S.hari).map(m => m / 60 + .12);
+/** kota dan jalan besar tidur belakangan; kampung bangun lebih pagi, sepi saat terik, dan gelap lebih awal */
+export const KOTA = /^(Tanjung|Murung Pudak)$/; let kecI = ''; export const IRAMA = { tidur: 21.5, bangun: 5, lampu: [4.4, 20.6, 3.3] };
+export function aturIrama(kc) { if (kc === kecI) return; kecI = kc; const k = KOTA.test(kc); IRAMA.tidur = k ? 21.9 : 20.7; IRAMA.bangun = k ? 5 : 4.5; IRAMA.lampu = k ? [4.5, 21, 3.4] : [3.9, 19.8, 2.5]; }
+const naik_ = (a, b, x) => { const t = batas((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+function irama(t) {
+  const j = S.menit / 60, h = tgl(S.hari).h; let k = 1; if (!KOTA.test(kecI)) { if (j > 20) k *= 1 - .72 * naik_(20, 21.6, j); else if (j < 4.2) k *= .28; else if (j < 6.8) k *= 1.35; else if (j > 11.6 && j < 14.2 && !['makan', 'masjid', 'langgar', 'sekolah', 'kafe'].includes(t.j)) k *= .68; }
+  else if (kecI === 'Murung Pudak') { if (['industri', 'terminal', 'spbu', 'makan'].includes(t.j)) k *= 1 + .55 * lonceng(j, 5.7, .7) + .55 * lonceng(j, 17.7, .8); if (j > 20 && j < 23.2 && ['makan', 'taman', 'rth', 'hiburan'].includes(t.j)) k *= 1.25; }
+  /* hari pasar Kelua, hari ziarah Banua Lawas, hari pasar Jaro */ if ((kecI === 'Kelua' && h === 0 && t.j === 'pasar') || (kecI === 'Jaro' && h === 6 && /^(pasar|rth|kantor|desa|makan)$/.test(t.j)) || (kecI === 'Banua Lawas' && h === 3 && /^(wisata|masjid|makam|pasar)$/.test(t.j))) k *= j > 5 && j < 15 ? 1.8 : 1.15; return k;
+}
 /** berapa orang tambahan di sekitar satu titik */
-export function ramai(t) {
+export const ramai = t => ramai0(t) * irama(t);
+function ramai0(t) {
   const j = S.menit / 60, d = tgl(S.hari), akhir = d.h === 0 || d.h === 6, kerja = d.h > 0 && d.h < 6 && !(d.b === 0 && d.t === 1);
   switch (t.j) {
     case 'pasar': return 3 + 17 * lonceng(j, 7.8, 2.6) + 8 * rentang(j, 9, 17) + 7 * lonceng(j, 19.5, 1.6) + (akhir ? 4 : 0) * rentang(j, 6, 12);

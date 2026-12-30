@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+# Kalimat ritme waktu tiap kecamatan: (Indonesia, Inggris, Banjar). Urutan: subuh, pagi, siang, sore, malam, larut, hujan
+R = {
+'Tanjung': [
+ ("Lampu pasar sudah menyala, penjual sayur menata dagangan.","The market lights are on and the vegetable sellers are setting out their goods.","Lampu pasar sudah manyala, panjual sayur manata dagangan."),
+ ("Toko membuka pintu, anak sekolah dan pegawai memenuhi jalan.","Shops open their doors as students and office workers fill the streets.","Tuku mambuka lawang, anak sakulah wan pagawai mahibaki jalan."),
+ ("Kota melambat sebentar. Warung makan penuh, bangku taman teduh.","The town slows for a while. Food stalls are full and the park benches are shady.","Kuta balambat satumat. Warung makan hibak, bangku taman taduh."),
+ ("Taman mulai ramai. Orang tua berjalan pelan, anak-anak berlari.","The park fills up. Old folks stroll while children run.","Taman mulai rami. Urang tuha bajalan lambat, kakanakan bukahan."),
+ ("Lampu kota menyala, gerobak makanan mengepul di pinggir jalan.","City lights come on and food carts steam along the roadside.","Lampu kuta manyala, girubak makanan bahawap di higa jalan."),
+ ("Kota tidur. Tinggal lampu jalan dan suara jangkrik.","The town is asleep. Only street lamps and crickets remain.","Kuta guring. Tinggal lampu jalan wan bunyi jangkrik."),
+ ("Hujan di atas atap seng. Orang menunggu reda di teras toko.","Rain on tin roofs. People wait it out on shop porches.","Hujan di atas hatap sing. Urang mahadang taduh di palatar tuku.")],
+'Murung Pudak': [
+ ("Bus karyawan menjemput sif pagi. Kopi pertama sudah habis.","Company buses collect the morning shift. The first coffee is already gone.","Bus karyawan manjaput sip baisukan. Kupi panambayan sudah habis."),
+ ("Sif malam pulang, sif pagi berangkat. Jalan besar tidak pernah kosong.","The night shift goes home as the morning shift leaves. The main road is never empty.","Sip malam bulik, sip baisukan tulak. Jalan ganal kada suah kusung."),
+ ("Matahari tinggi di jalan besar. Orang berteduh di warung pinggir jalan.","The sun is high over the main road. People shelter at roadside stalls.","Matahari tinggi di jalan ganal. Urang bataduh di warung higa jalan."),
+ ("Pekerja pulang satu per satu, lapangan mulai terisi.","Workers head home one by one and the sports fields start to fill.","Pagawi bulik satu-satu, lapangan mulai taisi."),
+ ("Kafe dan warung tenda menyala. Di sini orang tidur paling akhir.","Cafés and tent stalls light up. People here go to bed last.","Kapi wan warung tenda manyala. Di sini urang guring paling pauncitan."),
+ ("Jalan besar lengang. Lampu-lampu jauh berkedip pelan.","The main road is empty. Distant lights blink slowly.","Jalan ganal langang. Lampu-lampu jauh bakijip lambat."),
+ ("Jalan besar basah dan berkilat. Truk lewat pelan.","The main road is wet and gleaming. Trucks pass slowly.","Jalan ganal basah wan bakilat. Trak liwat lambat.")],
+'Tanta': [
+ ("Asap dapur naik dari rumah pembuat gula habang.","Smoke rises from the kitchens of the palm sugar makers.","Kukus dapur naik matan rumah paulah gula habang."),
+ ("Getah karet diangkut ke tepi jalan, menunggu ditimbang.","Rubber is carried to the roadside, waiting to be weighed.","Gatah karit diangkut ka higa jalan, mahadang ditimbang."),
+ ("Kebun karet teduh, hanya suara daun kering terinjak.","The rubber groves are shady, with only dry leaves underfoot.","Kabun karit taduh, wastu bunyi daun karing tajajak."),
+ ("Orang pulang dari kebun, sepeda motor penuh rumput dan kayu.","People come home from the fields, motorbikes loaded with grass and wood.","Urang bulik matan kabun, mutur hibak kumpai wan kayu."),
+ ("Rumah-rumah berjauhan, lampunya seperti bintang rendah.","The houses stand far apart, their lights like low stars.","Rumah-rumah bajauhan, lampunya nangkaya bintang randah."),
+ ("Sunyi. Satu dua motor lewat menuju kota.","Silence. One or two motorbikes pass on their way to town.","Sunyi. Satu dua mutur liwat manuju kuta."),
+ ("Hujan jatuh di daun karet, bunyinya panjang dan rata.","Rain falls on the rubber leaves, long and even.","Hujan gugur di daun karit, bunyinya panjang wan rata.")],
+'Kelua': [
+ ("Pedagang datang dari kampung sekitar, lampu pasar mendahului matahari.","Traders arrive from nearby villages; the market lights beat the sun.","Padagang datangan matan kampung sakitar, lampu pasar mandahului matahari."),
+ ("Pasar ramai, tawar-menawar terdengar sampai ke jalan.","The market is busy and the bargaining carries out to the road.","Pasar rami, batatawaran tadangar sampai ka jalan."),
+ ("Toko tua di tepi jalan setengah menutup pintunya.","The old shops by the road have their doors half closed.","Tuku tuha di higa jalan satangah manutup lawangnya."),
+ ("Orang duduk di depan rumah, menunggu angin dari sungai.","People sit in front of their homes, waiting for the river breeze.","Urang duduk di hadapan rumah, mahadang angin matan sungai."),
+ ("Warung kopi menyala, cerita lama diulang lagi.","The coffee stalls light up and old stories are told again.","Warung kupi manyala, kisah lawas diulangi pulang."),
+ ("Pasar kosong. Hanya kucing yang masih berkeliling.","The market is empty. Only the cats are still about.","Pasar kusung. Wastu batingas nang magun bakuliling."),
+ ("Payung berjajar di depan pasar, dagangan ditutup terpal.","Umbrellas line the market front and the goods are under tarps.","Payung bajajar di hadapan pasar, dagangan ditutupi tarpal.")],
+'Muara Harus': [
+ ("Kabut tipis di atas sawah. Katak belum berhenti bernyanyi.","Thin mist over the rice fields. The frogs haven't stopped singing.","Kabut nipis di atas pahumaan. Kudok balum ampih banyanyi."),
+ ("Petani turun ke sawah sebelum panas datang.","Farmers head into the fields before the heat arrives.","Urang pahumaan turun ka sawah sabalum panas datang."),
+ ("Padi dijemur di halaman. Ayam menunggu orang lengah.","Rice dries in the yards. The chickens wait for someone to look away.","Padi dijamur di halaman. Hayam mahadang urang talimpai."),
+ ("Angin menyisir padi. Anak-anak menerbangkan layangan.","The wind combs the rice. Children fly their kites.","Angin manyurui padi. Kakanakan manarabangakan kalayangan."),
+ ("Sawah yang gelap membuat langit terasa lebih dekat.","The dark fields make the sky feel closer.","Pahumaan nang kadap maulah langit tarasa labih parak."),
+ ("Katak, jangkrik, dan air yang mengalir pelan.","Frogs, crickets, and slow running water.","Kudok, jangkrik, wan banyu nang mangalir lambat."),
+ ("Sawah minum banyak hari ini.","The rice fields drink deeply today.","Pahumaan banyak nginum hari ini.")],
+'Pugaan': [
+ ("Perahu kecil berangkat sebelum terang, jala masih kering.","Small boats leave before light, their nets still dry.","Jukung halus tulak sabalum tarang, lunta magun karing."),
+ ("Padi dan air di mana-mana. Orang bekerja sambil berbincang.","Rice and water everywhere. People chat as they work.","Padi wan banyu di mana-mana. Urang bagawi sambil bapandiran."),
+ ("Panas memantul dari air. Semua mencari teduh.","Heat bounces off the water. Everyone looks for shade.","Panas mamantul matan banyu. Samunyaan mancari taduh."),
+ ("Semangka dan ikan ditata di tepi jalan untuk orang yang pulang.","Watermelons and fish are laid out by the road for people heading home.","Samangka wan iwak ditata di higa jalan gasan urang nang bulikan."),
+ ("Suara katak lebih ramai dari suara orang.","The frogs are louder than the people.","Bunyi kudok labih rami pada suara urang."),
+ ("Lampu tinggal satu dua. Kampung ini bangun paling pagi.","Only a lamp or two left. This village wakes the earliest.","Lampu tinggal satu dua. Kampung ini bangun paling subuh."),
+ ("Air naik sejengkal. Perahu ditambat lebih kencang.","The water is up a hand's width. Boats are tied tighter.","Banyu naik sajangkal. Jukung ditambat labih kancang.")],
+'Banua Lawas': [
+ ("Suara mengaji dari masjid tua terdengar sampai ke seberang rawa.","Recitation from the old mosque carries across the swamp.","Suara mangaji matan masigit tuha tadangar sampai ka subarang rawa."),
+ ("Peziarah mulai berdatangan, anak-anak berangkat lewat titian kayu.","Pilgrims start to arrive as children cross the wooden walkways.","Urang baziarah mulai badatangan, kakanakan tulak liwat titian kayu."),
+ ("Lantai ulin tetap sejuk walau matahari di atas kepala.","The ironwood floor stays cool even with the sun overhead.","Lantai ulin tatap dingin biar matahari di atas kapala."),
+ ("Rawa memantulkan langit. Jukung pulang satu per satu.","The swamp mirrors the sky. Canoes come home one by one.","Rawa mamantulakan langit. Jukung bulik satu-satu."),
+ ("Kampung tua ini tenang. Orang berbicara pelan.","This old village is calm. People speak softly.","Kampung tuha ini tanang. Urang bapandir lambat."),
+ ("Air rawa hitam dan diam. Bintang ada di atas dan di bawah.","The swamp is black and still. There are stars above and below.","Banyu rawa hirang wan diam. Bintang ada di atas wan di bawah."),
+ ("Rawa dan hujan bertemu, batasnya tidak kelihatan.","Swamp and rain meet, and you can't see where one ends.","Rawa wan hujan batamuan, watasnya kada kalihatan.")],
+'Haruai': [
+ ("Udara dingin turun dari bukit ke jalan besar.","Cold air comes down from the hills to the main road.","Hawa dingin turun matan gunung ka jalan ganal."),
+ ("Anak sekolah berjalan berbaris di tepi jalan yang teduh.","Students walk in a line along the shady roadside.","Anak sakulah bajalan babaris di higa jalan nang taduh."),
+ ("Kebun dan jalan panjang. Warung kecil jadi tempat singgah.","Gardens and a long road. The little stall is where people stop.","Kabun wan jalan panjang. Warung halus jadi wadah singgah."),
+ ("Bukit menguning kena matahari terakhir.","The hills turn gold in the last sunlight.","Gunung manguning kana matahari pauncitan."),
+ ("Angin bukit datang. Orang menutup jendela lebih awal.","The hill wind arrives. People close their windows early.","Angin gunung datang. Urang manutup lalungkang labih awal."),
+ ("Jalan panjang tanpa lampu. Pelan-pelan saja.","A long road without lights. Take it slow.","Jalan panjang kada balampu. Lambat-lambat haja."),
+ ("Bukit menghilang di balik hujan.","The hills vanish behind the rain.","Gunung hilang di balik hujan.")],
+'Bintang Ara': [
+ ("Penyadap karet berangkat dengan lampu di kepala.","Rubber tappers set out with lamps on their heads.","Panurih gatah tulak lawan lampu di kapala."),
+ ("Kabut naik pelan dari kebun. Jalannya berkelok dan sepi.","Mist rises slowly from the groves. The road winds and is quiet.","Kabut naik lambat matan kabun. Jalannya bakilung wan langang."),
+ ("Teduh di bawah pohon langsat dan karet.","Shade under the langsat and rubber trees.","Taduh di bawah puhun langsat wan karit."),
+ ("Getah dikumpulkan, lalu semua duduk sebentar sebelum pulang.","The latex is gathered, then everyone sits a while before going home.","Gatah dikumpulakan, imbah itu samunyaan duduk satumat sabalum bulik."),
+ ("Rumah berjauhan, tapi lampunya saling kelihatan.","The houses are far apart, but their lights can see each other.","Rumah bajauhan, tagal lampunya saling kalihatan."),
+ ("Hutan berbunyi sendiri. Kampung sudah lama tidur.","The forest sings to itself. The village fell asleep long ago.","Hutan babunyi saurang. Kampung sudah lawas guring."),
+ ("Jalan tanah licin. Orang di sini tidak pernah tergesa.","The dirt road is slippery. Nobody here is ever in a hurry.","Jalan tanah licak. Urang di sini kada suah tagagancang.")],
+'Upau': [
+ ("Kabut menutup kaki bukit, ayam jantan bersahutan.","Mist covers the foot of the hills as roosters answer each other.","Kabut manutupi batis gunung, hayam jagau basasahutan."),
+ ("Kampung bangun, asap dapur menyatu dengan kabut.","The village wakes and kitchen smoke blends with the mist.","Kampung bangun, kukus dapur bacampur lawan kabut."),
+ ("Air riam terdengar dari jalan kalau mesin dimatikan.","Turn off the engine and you can hear the rapids from the road.","Banyu riam tadangar matan jalan amun masin dipajahi."),
+ ("Orang menganyam rotan di teras sambil menunggu gelap.","People weave rattan on their porches while waiting for dark.","Urang maanyam paikat di palatar sambil mahadang kadap."),
+ ("Langit penuh bintang di atas atap balai.","The sky is full of stars above the hall roof.","Langit hibak bintang di atas hatap balai."),
+ ("Hanya air dan serangga yang masih bekerja.","Only the water and the insects are still at work.","Wastu banyu wan binatang halus nang magun bagawi."),
+ ("Air turun dari bukit, riam terdengar lebih dekat.","Water runs off the hills and the rapids sound closer.","Banyu turun matan gunung, riam tadangar labih parak.")],
+'Muara Uya': [
+ ("Kabut tebal menunggu matahari lewat di atas bukit batu.","Thick mist waits for the sun to clear the limestone hills.","Kabut kandal mahadang matahari liwat di atas gunung batu."),
+ ("Pasar kecil buka sebentar, lalu semua ke kebun.","The little market opens briefly, then everyone goes to the fields.","Pasar halus buka satumat, imbah itu samunyaan ka kabun."),
+ ("Sungai bening mengalir di antara bukit batu.","A clear river runs between the limestone hills.","Sungai janih mangalir di antara gunung batu."),
+ ("Anak-anak mandi di sungai sampai dipanggil pulang.","Children swim in the river until they are called home.","Kakanakan mandi di sungai sampai dikiau bulik."),
+ ("Suara panting terdengar dari salah satu rumah.","The sound of a panting lute drifts from one of the houses.","Bunyi panting tadangar matan salah satu rumah."),
+ ("Bukit batu berdiri gelap seperti dinding.","The limestone hills stand dark like a wall.","Gunung batu badiri kadap nangkaya dinding."),
+ ("Sungai berubah warna. Jangan menyeberang dulu.","The river changes colour. Don't cross just yet.","Sungai baubah warna. Jangan manyubarang dahulu.")],
+'Jaro': [
+ ("Udara dingin dari bukit perbatasan. Kopi diseduh sebelum matahari.","Cold air from the border hills. Coffee is brewed before sunrise.","Hawa dingin matan gunung pawatasan. Kupi disiduh sabalum matahari."),
+ ("Pemetik kopi berangkat membawa keranjang di punggung.","Coffee pickers leave with baskets on their backs.","Pamutik kupi tulak mambawa lanjung di balakang."),
+ ("Jalan perbatasan sepi, truk lewat satu dua.","The border road is quiet, with a truck now and then.","Jalan pawatasan langang, trak liwat satu dua."),
+ ("Matahari turun di balik bukit lebih cepat di sini.","The sun drops behind the hills sooner here.","Matahari turun di balik gunung labih lakas di sini."),
+ ("Orang berkumpul di teras, kopi dan cerita dari dua provinsi.","People gather on porches with coffee and stories from two provinces.","Urang bakumpulan di palatar, kupi wan kisah matan dua prupinsi."),
+ ("Dingin. Selimut tebal dan lampu kecil.","Cold. A thick blanket and a small lamp.","Dingin. Salimut kandal wan lampu halus."),
+ ("Hujan di bukit, kabut turun sampai ke jalan.","Rain on the hills, and the mist comes down to the road.","Hujan di gunung, kabut turun sampai ka jalan.")],
+}
+# hari khusus: (kecamatan, hari 0 = Minggu)
+H = {
+ ('Kelua', 0): ("Hari Minggu, hari pasar. Kelua paling ramai hari ini.","Sunday is market day. Kelua is at its busiest today.","Hari Ahad, hari pasar. Kelua paling rami hari ini."),
+ ('Jaro', 6): ("Hari Sabtu, Pasar Jaro ramai sejak pagi.","It's Saturday, and Jaro Market has been busy since morning.","Hari Sabtu, Pasar Jaro rami matan baisukan."),
+ ('Banua Lawas', 3): ("Hari Rabu, masjid pusaka ramai oleh peziarah.","It's Wednesday, and the heritage mosque is full of pilgrims.","Hari Arba, masigit pusaka rami ulih urang baziarah."),
+}
+F = [("Subuh di {}","Dawn in {}","Subuh di {}"),("Pagi di {}","Morning in {}","Baisukan di {}"),("Siang di {}","Midday in {}","Tangah hari di {}"),("Sore di {}","Late afternoon in {}","Kamarian di {}"),("Malam di {}","Evening in {}","Malam di {}"),("Larut malam di {}","Late night in {}","Landung malam di {}"),("Hujan di {}","Rain in {}","Hujan di {}")]

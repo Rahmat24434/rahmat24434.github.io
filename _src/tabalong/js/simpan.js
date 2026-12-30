@@ -19,7 +19,7 @@ const awal = () => ({
   stok: { 'mi-goreng': 14, 'mi-kuah': 10, telur: 16, beras: 6, gula: 6, minyak: 5, kopi: 16, sayur: 8, permen: 30, kerupuk: 12, roti: 8 }, harga: {}, naik: 0, kirim: [], hutang: [], promo: 0, promoS: 0, jaga: 0,
   tas: { bibitkangkung: 8 }, alat: { cangkul: 1, gembor: 1, joran: 1, parang: 1, senter: 0, kamera: 0 }, kend: 'motor', punya: { motor: 1 }, bensin: { motor: 3 }, pos: null, turun: null, tempat: 'warung',
   rumah: 0, bangun: null, perabot: {}, petak: Array.from({ length: 6 }, () => null), ternak: [], hati: {}, temu: {}, hadiah: {}, bicara: {}, acara: {}, pacar: null, nikah: null, siap: null, kado: 0,
-  bab: 0, langkah: 0, album: {}, misi: null, papan: null, selesai: {}, kartu: {}, wisata: {}, kunjung: {}, pesan: [], foto: 0, stat: { layan: 0, untung: 0, km: 0, panen: 0, ikan: 0, antar: 0, ojek: 0, benar: 0 }, hariIni: { jual: 0, untung: 0, layan: 0, pergi: 0 }, kemarin: null, rth: {}, wifi: null, industri: {}, piala: {}, lomba: {}, lapor: 0, ajar: {}, bugar: 0, sudah: {}, cicip: {}, rekor: {}, baca: {}, bank: null, baju: 0, umpan: 0, izin: 0, sim: 0, sensus: null,
+  bab: 0, langkah: 0, album: {}, misi: null, papan: null, selesai: {}, kartu: {}, wisata: {}, kunjung: {}, pesan: [], foto: 0, stat: { layan: 0, untung: 0, km: 0, panen: 0, ikan: 0, antar: 0, ojek: 0, benar: 0 }, hariIni: { jual: 0, untung: 0, layan: 0, pergi: 0 }, kemarin: null, rth: {}, wifi: null, industri: {}, piala: {}, lomba: {}, lapor: 0, ajar: {}, bugar: 0, sudah: {}, cicip: {}, rekor: {}, baca: {}, bank: null, baju: 0, umpan: 0, izin: 0, sim: 0, sensus: null, kawan: {}, catat: [], duduk: 0,
 });
 export let S = awal();
 const buka = t => { try { return JSON.parse(t); } catch (e) { return null; } };
@@ -38,7 +38,9 @@ export function baru(nama, jk, mudah) { S = awal(); S.nama = nama; S.jk = jk; S.
 export function hapus() { try { localStorage.removeItem(KUNCI); localStorage.removeItem(CAD); } catch (e) { } S = awal(); }
 export const kode = () => { const b = new TextEncoder().encode(JSON.stringify(S)); let s = ''; for (const c of b) s += String.fromCharCode(c); return 'WB1.' + btoa(s); };
 export function dariKode(t) { t = t.trim(); if (!t.startsWith('WB1.')) return false; try { const s = atob(t.slice(4)), b = Uint8Array.from(s, c => c.charCodeAt(0)), d = JSON.parse(new TextDecoder().decode(b)); if (d.v !== 1 || !d.nama) return false; S = Object.assign(awal(), rapikan(d)); selaraskan(); simpan(true); return true; } catch (e) { return false; } }
-export const batas = (v, a, b) => v < a ? a : v > b ? b : v, acak = (a, b) => a + Math.random() * (b - a), pilih = a => a[(Math.random() * a.length) | 0];
+export const batas = (v, a, b) => v < a ? a : v > b ? b : v, acak = (a, b) => a + Math.random() * (b - a), BARUSAN = [new Map(), new WeakMap()];
+/** mengambil satu secara acak; kalimat yang baru saja dipakai dilewati supaya warga tidak mengulang ucapan yang sama */
+export const pilih = a => { const n = a.length, k = a[0], j = typeof k; let i = (Math.random() * n) | 0; if (n < 3 || (j !== 'string' && (j !== 'object' || !k))) return a[i]; const M = BARUSAN[j === 'string' ? 0 : 1], L = M.get(k) || []; for (let c = 0; c < 6 && L.includes(i); c++) i = (Math.random() * n) | 0; L.push(i); if (L.length > Math.min(7, n >> 1)) L.shift(); M.set(k, L); return a[i]; };
 /** tambah atau kurangi barang bawaan */
 export function tas(id, n) { if (n === undefined) return S.tas[id] || 0; const v = (S.tas[id] || 0) + n; if (v <= 0) delete S.tas[id]; else S.tas[id] = v; simpan(); return v; }
 export const isiTas = () => Object.entries(S.tas).reduce((a, [k, v]) => a + (k.startsWith('bibit') ? 0 : v * (k === 'kayu' || k === 'bata' || k === 'semen' ? 2 : 1)), 0), muatan = () => 20 + (KENDARAAN[S.kend]?.muat || 0);
