@@ -17446,5 +17446,33 @@
 "WASD atau panah untuk bergerak, Shift lari (L supaya lari terus), T petunjuk, E aksi, Q aksi kedua, F naik atau turun kendaraan, H klakson, + dan - mengatur jarak pandangan, klik kanan memutar pandangan, Z dan X memutar 45 derajat, C menghadap utara, V pandangan 3D atau dari atas, U kembali ke jalan, O drone, G jalan otomatis, M peta, B tas, P HP.": [
 "WASD or arrows to move, Shift to run (L to keep running), T hints, E action, Q second action, F get on or off, H horn, + and - zoom, right-click to rotate the view, Z and X turn 45 degrees, C face north, V 3D or top view, U back to the road, O drone, G auto-drive, M map, B bag, P phone.",
 "WASD atawa panah gasan bagarak, Shift bukah (L supaya bukah tarus), T pitunjuk, E aksi, Q aksi kadua, F naik atawa turun kandaraan, H kalaksun, + wan - maatur jarak pandangan, klik kanan mamutar pandangan, Z wan X mamutar 45 darajat, C mahadap utara, V pandangan 3D atawa matan atas, U babulik ka jalan, O drone, G jalan utumatis, M peta, B tas, P HP."
+],
+"Kendaraanmu jauh": [
+"Your vehicle is far away",
+"Kandaraan ikam jauh"
+],
+"{}, terparkir {} dari sini": [
+"{}, parked {} from here",
+"{}, taparkir {} matan sini"
+],
+"Ambil kendaraan": [
+"Get my vehicle",
+"Ambil kandaraan"
+],
+"Ikuti garis di jalan sampai ke kendaraanmu.": [
+"Follow the line on the road to your vehicle.",
+"Umpati garis di jalan sampai ka kandaraan ikam."
+],
+"Minta diantar ke sini": [
+"Have it brought here",
+"Minta atarakan ka sini"
+],
+"Orang bengkel Rudi yang membawanya. Gratis.": [
+"Someone from Rudi's workshop brings it. Free.",
+"Urang bingkil Rudi nang mambawaakannya. Gratis."
+],
+"Kendaraanmu sudah di dekatmu. Dekati, lalu naik.": [
+"Your vehicle is near you now. Walk up and get on.",
+"Kandaraan ikam sudah di parak ikam. Paraki, imbah itu naik."
 ]
 }

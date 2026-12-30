@@ -1,5 +1,5 @@
 // Orang dan hewan mode 3D: tiap tokoh satu jala; letak titik tiap sikap disimpan di tekstur, jadi ratusan orang cukup beberapa kali gambar per tokoh.
-const { floor, sin, cos, min, max, abs } = Math, PI = Math.PI;
+const { floor, sin, cos, min, max, abs } = Math, PI = Math.PI, batas = (v, a, b) => v < a ? a : v > b ? b : v;
 import { Lar } from './lar.js'; import { bongkarOrang } from './bongkar.js';
 export class Orang {
   constructor(G) { this.G = G; this.M = new Map(); this.ambil = 0; this.nm = new Map(); }
@@ -14,11 +14,11 @@ export class Orang {
     if (d > 190) return; const m = this.model(q.b); if (!m) return; const G = this.G, w = G.w, c = G.cam, o = a.o3; let h = a.h3; if (h === undefined) h = q.d * PI / 4; let f0 = m.S.i ?? 0, f1 = f0, t = 0; const S = m.S;
     if (q.s === 'w' || q.s === 'x') { const n = m.nw || 1, p = o ? ((o.f || 0) / 6 % 1 + 1) % 1 * n : q.f / 6 * n, i = floor(p); f0 = S['w' + i % n]; f1 = S['w' + (i + 1) % n]; t = p - i; } else if (q.s === 't' && S.t !== undefined) { f0 = S.t; } else if (q.s !== 'i' && q.s !== 'k') { const k = S[q.s + q.f] ?? S[q.s] ?? S[q.s + '0']; if (k !== undefined) { f0 = k; const k2 = S[q.s + (q.f ? 0 : 1)]; f1 = k2 ?? k; const u = (w * .9 + (a.x * 3 | 0) * .37) % 2; t = k2 === undefined ? 0 : u < .3 ? u / .3 : u < 1 ? 1 : u < 1.3 ? 1 - (u - 1) / .3 : 0; if (q.f) t = 1 - t; } }
     if (o) { o._h3 = o._h3 === undefined ? h : o._h3 + Math.atan2(sin(h - o._h3), cos(h - o._h3)) * .25; h = o._h3; }
-    const fx = cos(c.yaw), fy = sin(c.yaw), f = x * fx + y * fy, l = abs(x * fy - y * fx), tw = G.th * G.as * 1.05, I = L => L.t(x, y, z, a.sk || 1, cos(h), sin(h), f0, f1, a.w > 9.5 ? a.w - 10 : 0, 0, t, o?.cd || 0, 0, 0, 0, 0); if (f > -1.5 && l < f * tw + 2) { const e = d * d * G.kl; I(m.L[e < 200 ? 0 : e < 1700 ? 1 : 2]); } if (d < 34 && G.bsk[0]) I(m.B[0]); else if (d < 110 && G.bsk[1]) I(m.B[1]);
+    const fx = cos(c.yaw), fy = sin(c.yaw), f = x * fx + y * fy, l = abs(x * fy - y * fx), tw = G.th * G.as * 1.05, D = G.D, e_ = .3, zx = d < 60 ? batas((D.tinggi(a.x + e_, a.y, a.z) - D.tinggi(a.x - e_, a.y, a.z)) / (2 * e_), -.5, .5) : 0, zy = d < 60 ? batas((D.tinggi(a.x, a.y + e_, a.z) - D.tinggi(a.x, a.y - e_, a.z)) / (2 * e_), -.5, .5) : 0, I = L => L.t(x, y, z, a.sk || 1, cos(h), sin(h), f0, f1, a.w > 9.5 ? a.w - 10 : 0, 0, t, o?.cd || 0, zx, zy, 0, 0); if (f > -1.5 && l < f * tw + 2) { const e = d * d * G.kl; I(m.L[e < 200 ? 0 : e < 1700 ? 1 : 2]); } if (d < 34 && G.bsk[0]) I(m.B[0]); else if (d < 110 && G.bsk[1]) I(m.B[1]);
   }
   tulis(t) { for (const m of this.M.values()) if (m) { for (let i = 0; i < 3; i++) m.g[i] = t(m.L[i]); m.gb[0] = t(m.B[0]); m.gb[1] = t(m.B[1]); } }
   /** l = tingkat rincian */
-  satu(u, m, [off, n], l) { const gl = this.G.gl; gl.bindVertexArray(m.v); this.G.tek(13, m.t); gl.uniform3fv(u.uA, m.a); gl.uniform3fv(u.uD, m.d); gl.uniform1i(u.uNv, m.nv); gl.uniform2i(u.uTg3, m.W, m.H); gl.bindBuffer(gl.ARRAY_BUFFER, this.G.bI); for (let i = 0; i < 3; i++) gl.vertexAttribPointer(5 + i, 4, gl.FLOAT, false, 64, off * 64 + i * 16); gl.drawElementsInstanced(gl.TRIANGLES, m.q[l * 2 + 1], gl.UNSIGNED_SHORT, m.q[l * 2], n); }
+  satu(u, m, [off, n], l) { const gl = this.G.gl; gl.bindVertexArray(m.v); this.G.tek(13, m.t); gl.uniform3fv(u.uA, m.a); gl.uniform3fv(u.uD, m.d); gl.uniform1i(u.uNv, m.nv); gl.uniform2i(u.uTg3, m.W, m.H); gl.bindBuffer(gl.ARRAY_BUFFER, this.G.bI); for (let i = 0; i < 4; i++) gl.vertexAttribPointer(5 + i, 4, gl.FLOAT, false, 64, off * 64 + i * 16); gl.drawElementsInstanced(gl.TRIANGLES, m.q[l * 2 + 1], gl.UNSIGNED_SHORT, m.q[l * 2], n); }
   bayang(i, K) { if (i > 1) return; const gl = this.G.gl; let u = null; for (const m of this.M.values()) if (m?.gb?.[i]) { if (!u) { u = this.G.pakai('ob'); gl.uniformMatrix4fv(u.uK, false, K); } this.satu(u, m, m.gb[i], i + 1); } }
   gambar() { let u = null; for (let l = 0; l < 3; l++) for (const m of this.M.values()) if (m?.g?.[l]) { if (!u) u = this.G.pakai('or'); this.satu(u, m, m.g[l], l); } }
 }
