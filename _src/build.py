@@ -355,6 +355,9 @@ def buat_indeks():
                 r.append(2)
             baris.append(r)
     # aplikasi berbayar di etalase: bisa dicari, tetapi tidak dihitung sebagai alat gratis
+    situs.append(['wallpaper', 'Wallpaper', '/wallpaper/aset/ikon.png'])
+    baris.append([len(situs) - 1, '', 'Wallpaper HP 4K', 'walpaper gambar latar hp android iphone keren aesthetic lucu gelap amoled sasirangan batik nusantara islami abstrak gratis hd layar kunci', 3])
+    baris.append([len(situs) - 1, 'tema/', 'Tema HP Android', 'theme thema launcher ikon icon pack jam widget samsung xiaomi oppo vivo realme infinix gratis ganti tampilan layar depan', 3])
     situs.append(['etalase', 'Etalase', '/etalase/favicon.svg'])
     baris.append([len(situs) - 1, '', 'Etalase aplikasi usaha', 'aplikasi android offline berbayar demo lisensi beli jual umkm bisnis usaha toko', 2])
     for a in ETALASE:
@@ -886,7 +889,7 @@ UMUR = """<script>window.__umur = function (s) {
 
 
 
-KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/tabalong/', 'Game Keliling Tabalong'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/etalase/', 'Etalase aplikasi usaha'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
+KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/tabalong/', 'Game Keliling Tabalong'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/wallpaper/', 'Wallpaper dan tema HP'), ('/etalase/', 'Etalase aplikasi usaha'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
 KAKI = f"""<footer class="kaki"><div class="kaki-isi">
   <div><p class="janji">Semua alatnya gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p><p>Kalau terbantu, kamu bisa <a href="{SAWERIA}" rel="noopener">mendukung lewat Saweria</a>. Yang berbayar hanya aplikasi Android di <a href="/etalase/">etalase</a>.</p></div>
   <nav aria-label="Halaman lain"><ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in KAKI_TAUT)}</ul></nav>
@@ -1212,6 +1215,12 @@ def musiman():
 <script>(function () {{ var n = new Date(), h = (n.getMonth() + 1) * 100 + n.getDate(); document.querySelectorAll('[data-musim]').forEach(function (x) {{ var m = x.getAttribute('data-musim').split('-').map(Number); if (!(m[0] > m[1] ? h >= m[0] || h <= m[1] : h >= m[0] && h <= m[1])) x.remove(); }}); }})();</script>"""
 
 
+def wallpaper():
+    """Pita wallpaper dan tema HP di halaman depan; gambarnya hasil gambar aplikasi Tema HP sendiri."""
+    g = ''.join(f'<img src="/wallpaper/tema/gambar/{x}.webp" alt="" width="432" height="960" loading="lazy" decoding="async">' for x in ('subuh', 'kucing', 'raksa', 'pulau', 'bara', 'kambang'))
+    return f"""<section class="bagian wp" id="wallpaper" aria-labelledby="wp-judul"><div class="wp-kotak"><div class="wp-teks"><h2 id="wp-judul">Ganti suasana HP-mu</h2><p>100 wallpaper 4K dan 50 tema HP buatan sendiri. Temanya mengganti ikon dan jam sekalian.</p><div class="wp-aksi"><a href="/wallpaper/" data-stat="sorot-wallpaper">Pilih wallpaper</a><a href="/wallpaper/tema/" data-stat="sorot-tema">Lihat tema HP</a></div></div><div class="wp-hp" aria-hidden="true">{g}</div></div></section>"""
+
+
 def etalase():
     """Etalase aplikasi Android berbayar, paling bawah di halaman depan. Potongannya dibuat _src/etalase/build_etalase.py."""
     ruko = open(os.path.join(AKAR_HUB, '_src', 'etalase', 'ruko.html'), encoding='utf-8').read()
@@ -1262,6 +1271,7 @@ def halaman_induk(v):
   <ul class="senarai sering">{''.join(baris(p, tanda=False, ket=False) for p in POPULER)}</ul>
 </section>
 {bagian_baru()}
+{wallpaper()}
 {musiman()}
 {etalase()}"""
     css = f'<link rel="stylesheet" href="/aset/beranda.css?v={v["cssb"]}">\n'
@@ -1345,6 +1355,8 @@ def halaman_404(v):
 
 # Alamat pendek yang mudah disebut: urusanku.id/fotoku, urusanku.id/desain, dan urusanku.id/video. Pratinjau tautannya diambil dari halaman ini juga.
 PENDEK = {
+    'tema': ('/wallpaper/tema/', '50 Tema HP Android Gratis', 'Wallpaper, ikon, dan jam berganti sekali ketuk. Jalan di semua Android.', '/wallpaper/aset/og-tema.jpg', '/wallpaper/aset/ikon.png'),
+    'walpaper': ('/wallpaper/', '100 Wallpaper HP 4K Gratis', 'Wallpaper 4K buatan sendiri untuk HP.', '/wallpaper/aset/og.jpg', '/wallpaper/aset/ikon.png'),
     **{a['id']: (f"/etalase/{a['id']}/", f"{a['nama']}: Aplikasi {a['cari'][0]}", a['ket'], f"/etalase/og/{a['id']}.jpg", '/etalase/favicon.svg') for a in ETALASE},
     'tabalong-game': ('/tabalong/', 'Keliling Tabalong: Game di Peta Tabalong', 'Jaga warung, jelajahi 131 desa, memancing, main catur, dan bangun rumah di peta Tabalong yang sebenarnya.', '/tabalong/og.png', '/tabalong/favicon.svg'),
     'kodingku': ('/pemrograman/', 'Kodingku: Belajar 45 Bahasa Pemrograman', 'Python, JavaScript, Java, C++, PHP, dan lainnya. Contohnya langsung dijalankan, latihannya diperiksa otomatis.', '/pemrograman/og.png', '/pemrograman/favicon.svg'),
@@ -1426,6 +1438,7 @@ sys.path.pop(0)
 PENDAMPING = [(f'/loker/latihan-interview/{s}/', 'Interview ' + (n if i in ('it', 'inggris', 'cs', 'sales') else n[0].lower() + n[1:]), f'{len(_IV.G[i]["q"])} pertanyaan dan contoh jawabannya.', 'message-square-quote', 'cari-kerja')
               for i, (s, _, n, _) in _IV.HAL.items() if f'loker/latihan-interview/{s}/' not in ALAT] + [
                   (f'/loker/posisi/{x["slug"]}/', f'Loker {x["nama"] if x["slug"] == "it" else x["nama"][0].lower() + x["nama"][1:]}', 'Tugas, syarat, tes, dan lowongannya.', 'briefcase-business', 'cari-kerja') for x in _LOWONG if f'loker/posisi/{x["slug"]}/' not in ALAT] + [
+                  ('/wallpaper/', 'Wallpaper HP 4K', '100 wallpaper 4K buatan sendiri untuk layar HP. Gratis diunduh.', 'image', 'desain-konten'), ('/wallpaper/tema/', 'Tema HP Android', '50 tema: wallpaper, ikon, dan jam berganti sekali ketuk.', 'palette', 'desain-konten'),
                   ('/etalase/', 'Etalase aplikasi usaha', 'Aplikasi Android berbayar untuk warung, laundry, kos, bengkel, dan servis HP. Bisa dicoba di browser.', 'store', 'usaha')] + [(f"/etalase/{a['id']}/", f"{a['nama']}, aplikasi {a['cari'][0]}", a['ket'], a['ikon'], 'usaha') for a in ETALASE]
 
 
@@ -1504,7 +1517,7 @@ def main():
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{DASAR}/{k}</loc><lastmod>{hari}</lastmod></url>\n' for k in [''] + [u['slug'] + '/' for u in U.URUSAN] + ['aplikasi/', 'tanya/']) + '</urlset>\n')
-    peta = [f'{DASAR}/sitemap.xml'] + [f'{DASAR}/{k}/sitemap.xml' for k in ['alatku', 'hitungku', 'siapcpns', 'cvku', 'pasfotoku', 'suratku', 'psikotesku', 'tanahku', 'pangkatku', 'bendaharaku'] + CABANG]
+    peta = [f'{DASAR}/sitemap.xml'] + [f'{DASAR}/{k}/sitemap.xml' for k in ['alatku', 'hitungku', 'siapcpns', 'cvku', 'pasfotoku', 'suratku', 'psikotesku', 'tanahku', 'pangkatku', 'bendaharaku', 'wallpaper'] + CABANG]
     open('robots.txt', 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\n' + ''.join(f'Sitemap: {u}\n' for u in peta))
     print(f"{len(indeks['h'])} halaman di indeks ({os.path.getsize('cari.json')} byte); css {v['css']}, js {v['js']}, indeks {v['indeks']}")
 
