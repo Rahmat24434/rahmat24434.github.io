@@ -11,7 +11,6 @@
     jalan.then(function () { if (aktif === i) { x.style.setProperty('--maju', 1); setTimeout(function () { if (aktif === i) { aktif = -1; rapi(); } }, 900); } }); return jalan;
   }
   A.forEach(function (x, i) { x.querySelector('.tonton').addEventListener('click', function () { putar(i); }); });
-  [].slice.call(d.querySelectorAll('[data-nyala]')).forEach(function (t) { t.addEventListener('click', function (e) { if (!lebar.matches) return; e.preventDefault(); siap().nyala(); P.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
   if (!lebar.matches) return; siap();
   var hemat = navigator.connection && navigator.connection.saveData, tenang = matchMedia('(prefers-reduced-motion: reduce)').matches; if (hemat) return;
   function hidup() { siap().nyala().then(function (p) {

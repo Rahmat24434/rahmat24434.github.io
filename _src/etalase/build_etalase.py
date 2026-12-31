@@ -83,7 +83,7 @@ def ruko(jalur_h='h2'):
     """Deretan ruko; dipakai di halaman etalase dan (lewat build.py) di halaman depan."""
     li = ''
     for i, a in enumerate(APP):
-        li += f'''<li class="rk" style="{warna(a)}"><div class="rk-toko"><button type="button" class="rk-papan" aria-expanded="false" aria-controls="rk-{a['id']}">{logo(a)}</button><span class="rk-gulung" aria-hidden="true"></span><div class="rk-tirai"><div class="rk-dalam" id="rk-{a['id']}"><figure class="rk-foto"><img src="{gambar(a['id'] + '-utama')}" alt="Layar utama {a['nama']}" width="390" height="820" loading="lazy" decoding="async"></figure><div class="rk-ket"><h3>{a['jenis']} untuk {a['untuk']}</h3><p>{a['h1']}.</p><div class="rk-tombol"><a class="rk-tb" href="/etalase/{a['id']}/coba/">Coba di browser</a><a class="rk-tb rk-kedua" href="/etalase/{a['id']}/">Lihat isinya</a></div></div></div></div></div></li>'''
+        li += f'''<li class="rk" style="{warna(a)}"><div class="rk-toko"><button type="button" class="rk-papan" aria-expanded="false" aria-controls="rk-{a['id']}">{logo(a)}</button><span class="rk-gulung" aria-hidden="true"></span><a class="rk-cepat" href="/etalase/{a['id']}/coba/" aria-label="Coba {a['nama']} di browser">Coba</a><div class="rk-tirai"><div class="rk-dalam" id="rk-{a['id']}"><a class="rk-foto" href="/etalase/{a['id']}/coba/" aria-label="Coba {a['nama']} di browser"><img src="{gambar(a['id'] + '-utama')}" alt="" width="390" height="820" loading="lazy" decoding="async"></a><div class="rk-ket"><h3>{a['jenis']} untuk {a['untuk']}</h3><p>{a['h1']}.</p><div class="rk-tombol"><a class="rk-tb" href="/etalase/{a['id']}/coba/">Coba di browser</a><a class="rk-tb rk-kedua" href="/etalase/{a['id']}/">Lihat isinya</a></div></div></div></div></div></li>'''
     return f'<div class="rk-jalan"><ul class="rk-deret">{li}</ul><div class="rk-lantai" aria-hidden="true"></div></div>'
 
 
@@ -100,7 +100,7 @@ def halaman_app(a):
     adegan = ''.join(f'''<li><h3>{j}</h3><p>{k}</p><button type="button" class="tonton">{ik('play')}<span>Tonton</span></button><img src="{gambar(f"{a['id']}-{i + 1}")}" alt="{e(j)} di {nm}" width="390" height="820" loading="lazy" decoding="async"{' style="--op:50% 100%"' if f"{a['id']}-{i + 1}" in BAWAH else ''}></li>''' for i, (j, k, _) in enumerate(a['adegan']))
     muka = f'''<div class="muka"><div class="lebar"><div class="cerita">{remah([('Etalase', '/etalase/'), (nm, '')])}{logo(a, 'logo')}
 <h1>{a['h1']}</h1><p>{a['p']}</p>
-<div class="aksi"><a class="tb isi" href="/etalase/{a['id']}/coba/" data-nyala>Coba di browser</a><a class="tb" href="{unduh}" download data-stat="unduh-{a['id']}">{ik('download')}<span>Unduh demo <small>{a['ukuran']}</small></span></a></div>
+<div class="aksi"><a class="tb isi" href="/etalase/{a['id']}/coba/">Coba di browser</a><a class="tb" href="{unduh}" download data-stat="unduh-{a['id']}">{ik('download')}<span>Unduh demo <small>{a['ukuran']}</small></span></a></div>
 <ul class="fakta"><li>{ik('wifi-off')}Jalan tanpa internet</li><li>{ik('smartphone')}Android 7 ke atas</li><li>{ik('printer')}Printer 58 dan 80 mm</li></ul>
 <ol class="adegan">{adegan}</ol></div>
 <div class="panggung" data-app="{a['id']}" data-nama="{nm}" data-src="/etalase/{a['id']}/app/"><div class="hp"><div class="layar"><img src="{gambar(a['id'] + '-utama')}" alt="Layar utama {nm}" width="390" height="820" decoding="async"><button type="button" class="nyalakan"><i>{ik('play')}</i>Nyalakan {nm}</button></div></div>{PRINTER}</div></div></div>'''
