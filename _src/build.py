@@ -698,7 +698,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:100]
 TANDAI = set(TERBARU[:80])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'program-psikotes': '2026-12-31T20:00+08:00', 'siapkerja': '2026-12-31T20:00+08:00', 'tabalong': '2026-12-29T15:30+08:00', 'pemrograman': '2026-12-29T08:30+08:00', 'dimensiku': '2026-12-28T23:50+08:00', 'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
+LAHIR_APLIKASI = {'wallpaper': '2026-12-31T22:00+08:00', 'program-psikotes': '2026-12-31T20:00+08:00', 'siapkerja': '2026-12-31T20:00+08:00', 'tabalong': '2026-12-29T15:30+08:00', 'pemrograman': '2026-12-29T08:30+08:00', 'dimensiku': '2026-12-28T23:50+08:00', 'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
 
 
 def warna(u):
@@ -1110,93 +1110,17 @@ def besar_tabalong():
     return f"""<li class="bs bs-tabalong" data-lahir="{LAHIR_APLIKASI['tabalong']}"><img class="bs-latar" src="/tabalong/gbr/tugu.webp?v={sidik('tabalong/gbr/tugu.webp')}" alt="Tugu Obor Tabalong saat senja di dalam permainan" width="1920" height="1080" loading="lazy" decoding="async"><div class="bs-teks"><h3><a href="/tabalong/" data-stat="sorot-tabalong">Keliling Tabalong</a></h3><p>Game di peta Tabalong yang sebenarnya. Jaga warung Nini, jelajahi 131 desa, memancing, main catur, dan bangun rumah.</p>{tautan(kl, 'sorot-tabalong')}</div></li>"""
 
 
-def besar_psikotes():
-    """Lembar Kraepelin yang bisa diisi: tujuh lajur kiri sudah dikerjakan, lajur tengah menunggu jari pengunjung."""
-    kl = [('/psikotesku/program-latihan/', 'Program latihan harian', 'program'), ('/psikotesku/psikotes-operator-pabrik/', 'Operator pabrik', 'pabrik'), ('/psikotesku/psikotes-bank/', 'Bank', 'bank'), ('/psikotesku/psikotes-admin/', 'Admin', 'admin'), ('/psikotesku/tes-akhlak-bumn/', 'BUMN', 'bumn')]
-    LJ, BR, SX, SY, X0, DASAR = 14, 9, 44, 36, 24, 316
-    acak = random.Random(20270120)
-    A = [[acak.randint(1, 9) for _ in range(BR)] for _ in range(LJ)]
-    isi = [4, 5, 5, 6, 5, 6, 6]
-    x, y = (lambda k: X0 + k * SX), (lambda r: DASAR - r * SY)
-    angka = ''.join(f'<text class="pk-a{" lalu" if k < len(isi) else ""}">' + ''.join(f'<tspan x="{x(k)}" y="{y(r)}">{d}</tspan>' for r, d in enumerate(L)) + '</text>' for k, L in enumerate(A))
-    tulis = ''.join('<text class="pk-t">' + ''.join(f'<tspan x="{x(k) + 17}" y="{y(r) - SY / 2}">{(A[k][r] + A[k][r + 1]) % 10}</tspan>' for r in range(n)) + '</text>' for k, n in enumerate(isi))
-    pena = ' '.join(f'{x(k) + 17},{y(n)}' for k, n in enumerate(isi))
-    k0 = len(isi)
-    tombol = ''.join(f'<button type="button" data-v="{d}">{d}</button>' for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 0))
-    data = json.dumps({'a': A[k0:], 'k': k0, 'x': X0, 'sx': SX, 'sy': SY, 'y': DASAR}, separators=(',', ':'))
-    return f"""<li class="bs bs-psikotes" data-lahir="{LAHIR_APLIKASI['program-psikotes']}"><div class="bs-teks"><h3><a href="/psikotesku/" data-stat="sorot-psikotes">Psikotesku</a></h3><p>Isi tanggal tesmu, dapatkan latihan psikotes harian yang makin lama makin mirip tes sungguhan. Ada simulasi untuk pabrik, bank, kasir, admin, dan BUMN.</p><p class="pk-program" data-program hidden></p>{tautan(kl, 'sorot-psikotes')}</div>
-    <div class="pk" data-lembar='{data}'><svg viewBox="0 0 620 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lembar tes Kraepelin dengan garis hasil kerja"><rect class="pk-s" x="{x(k0) - 15}" y="{y(1) - 26}" width="46" height="{SY + 33}" rx="8"/>{angka}{tulis}<polyline class="pk-g" points="{pena}"/></svg>
-    <div class="pk-papan" role="group" aria-label="Tombol angka">{tombol}</div><p class="pk-ket" aria-live="polite">Coba: jumlahkan dua angka yang disorot, ketuk angka terakhirnya. 7 + 8 = 15, ketuk 5.</p></div></li>"""
-
-
-def besar_koding():
-    kl = [('/pemrograman/html/', 'HTML', 'html'), ('/pemrograman/sql/', 'SQL', 'sql'), ('/pemrograman/pilih/', 'Bantu memilih bahasa', 'pilih'), ('/pemrograman/banding/', 'Bandingkan dua bahasa', 'banding'), ('/pemrograman/editor/', 'Editor kode online', 'editor')]
-    W = {'web': ('#ff9c7d', '#cf6a4b'), 'app': ('#8dbfff', '#588fd6'), 'sis': ('#c6d0d9', '#94a2af'), 'dat': ('#88dbaa', '#4fa877'), 'skr': ('#ffd05a', '#d29d24'), 'kla': ('#eee1c2', '#bfae84')}
-    T = [('python', 'Py', 'Python', 'dat', 'print("Halo, dunia!")'), ('javascript', 'JS', 'JavaScript', 'web', 'console.log("Halo, dunia!");'), ('java', 'Java', 'Java', 'app', 'System.out.println("Halo, dunia!");'), ('c', 'C', 'C', 'sis', 'printf("Halo, dunia!\\n");'), ('cpp', 'C++', 'C++', 'sis', 'cout << "Halo, dunia!";'),
-         ('csharp', 'C#', 'C#', 'app', 'Console.WriteLine("Halo, dunia!");'), ('php', 'PHP', 'PHP', 'web', 'echo "Halo, dunia!";'), ('kotlin', 'Kt', 'Kotlin', 'app', 'println("Halo, dunia!")'), ('go', 'Go', 'Go', 'sis', 'fmt.Println("Halo, dunia!")'), ('rust', 'Rs', 'Rust', 'sis', 'println!("Halo, dunia!");'),
-         ('ruby', 'Rb', 'Ruby', 'skr', 'puts "Halo, dunia!"'), ('pascal', 'Pas', 'Pascal', 'kla', "writeln('Halo, dunia!');"), ('lua', 'Lua', 'Lua', 'skr', 'print("Halo, dunia!")'), ('r', 'R', 'R', 'dat', 'cat("Halo, dunia!")'), ('bash', 'Sh', 'Bash', 'skr', 'echo "Halo, dunia!"')]
-    tb = ''.join(f'<button type="button" style="--a:{W[r][0]};--b:{W[r][1]}" data-id="{i}" data-nm="{e(n)}" data-kd="{e(k)}" aria-pressed="{"true" if i == "python" else "false"}" aria-label="{e(n)}"><span>{e(s)}</span></button>' for i, s, n, r, k in T)
-    return f"""<li class="bs bs-koding" data-lahir="{LAHIR_APLIKASI['pemrograman']}"><div class="bs-teks"><h3><a href="/pemrograman/" data-stat="sorot-koding">Kodingku</a></h3><p>Belajar 45 bahasa pemrograman dari nol. Contohnya langsung dijalankan, latihannya diperiksa otomatis.</p>{tautan(kl, 'sorot-koding')}</div>
-    <div class="kd" data-koding><div class="kd-layar"><code>{e(T[0][4])}</code><a href="/pemrograman/python/" data-stat="sorot-koding-bahasa">Belajar Python</a></div><div class="kd-papan" role="group" aria-label="Pilih bahasa">{tb}</div></div></li>"""
-
-
-def besar_buku():
-    sampul = ''.join(f'<li><a href="/buku/{k}/" data-stat="sorot-buku"><img src="/buku/sampul/{k}.webp" alt="{e(next(b for b in _bk if b[0] == k)[1])}" width="360" height="540" loading="lazy" decoding="async"></a></li>' for k in BUKU_DEPAN)
-    kt = [('/buku/kategori/detektif/', 'Detektif', 'detektif'), ('/buku/kategori/romansa/', 'Kisah cinta', 'romansa'), ('/buku/kategori/anak/', 'Anak', 'anak'), ('/buku/indonesia/', 'Buku lama Indonesia', 'indonesia'), ('/buku/sekolah/', 'Buku sekolah', 'sekolah'), ('/makalah/', 'Jurnal dan makalah', 'makalah')]
-    return f"""<li class="bs bs-buku" data-lahir="{LAHIR_APLIKASI['buku']}"><div class="bs-teks"><h3><a href="/buku/" data-stat="sorot-buku">Toko Buku</a></h3><p>{len(_bk)} buku gratis. Halamannya dibalik seperti buku asli, banyak yang bergambar.</p>{tautan(kt, 'sorot-buku')}</div>
-    <ul class="bs-rak" aria-label="Buku di rak">{sampul}</ul></li>"""
-
-
-def besar_perbaikan():
-    kl = [('/perbaikan/kipas-angin/#gejala-1', 'Kipas mendengung', 'kipas'), ('/perbaikan/keran/#gejala-1', 'Keran menetes', 'keran'), ('/perbaikan/mesin-cuci/', 'Mesin cuci', 'mesin-cuci'), ('/perbaikan/motor/', 'Motor', 'motor'), ('/perbaikan/hp/', 'HP', 'hp'), ('/perbaikan/laptop/', 'Laptop', 'laptop')]
-    return f"""<li class="bs bs-bengkel" data-lahir="{LAHIR_APLIKASI['perbaikan']}"><div class="bs-teks"><h3><a href="/perbaikan/" data-stat="sorot-bengkel">Bengkel Sendiri</a></h3><p>{_pb["panduan"]} panduan bergambar untuk memperbaiki barang rusak, langkah demi langkah.</p>{tautan(kl, 'sorot-bengkel')}</div>
-    <div class="bs-kipas" data-kipas="/aset/sorot/kipas.avif?v={sidik('aset/sorot/kipas.avif')}"><img src="/aset/sorot/kipas.webp?v={sidik('aset/sorot/kipas.webp')}" alt="Kipas angin yang terbongkar: jaring, baling, dinamo, dan tutupnya" width="953" height="579" loading="lazy" decoding="async"></div>
-    <div class="bs-meteran"><label for="bongkar">Geser untuk membongkar</label><input id="bongkar" type="range" min="0" max="100" value="100"></div></li>"""
-
-
-def besar_foto():
-    kl = [('/alatku/buka-psd.html', 'Buka file PSD', 'psd'), ('/alatku/hapus-background.html', 'Hapus latar foto', 'latar'), ('/alatku/hapus-objek.html', 'Hapus objek', 'objek'), ('/alatku/perjelas-foto.html', 'Perjelas foto', 'perjelas')]
-    lp = [('akhir', 'akhir tahun'), ('liburan', 'LIBURAN'), ('bingkai', 'Bingkai'), ('senja', 'Warna senja')]
-
-    def im(k, x='alt=""'):
-        return f'<img src="/aset/sorot/foto-{k}.webp?v={sidik("aset/sorot/foto-" + k + ".webp")}" {x} width="480" height="600" loading="lazy" decoding="async">'
-    tumpuk = im('pantai', 'alt="Contoh poster liburan yang tersusun dari lima lapisan"') + ''.join(im(k, f'alt="" data-k="{k}"') for k, _ in reversed(lp))
-    baris_lapis = ''.join(f'<li><label title="Tampilkan atau sembunyikan">{im(k)}<span>{n}</span><input type="checkbox" checked data-l="{k}" aria-label="Tampilkan lapisan {n}">{svg("eye")}{svg("eye-off")}</label></li>' for k, n in lp)
-    return f"""<li class="bs bs-foto" data-lahir="{LAHIR_APLIKASI['fotoku']}"><div class="bs-teks"><h3><a href="/alatku/fotoku.html" data-stat="sorot-foto">Fotoku</a></h3><p>Edit foto berlapis seperti di Photoshop, langsung di browser. File PSD bisa dibuka dan disimpan.</p>{tautan(kl, 'sorot-foto')}</div>
-    <div class="fl" data-fl><a class="fl-kanvas" href="/alatku/fotoku.html" data-stat="sorot-foto-contoh" aria-label="Buka Fotoku">{tumpuk}</a>
-    <ul class="fl-lapis" aria-label="Lapisan contoh">{baris_lapis}<li><div>{im('pantai')}<span>Pantai</span>{svg('lock')}</div></li></ul></div></li>"""
-
-
-def besar_tiga():
-    kl = [('/alatku/tulisan-3d.html', 'Tulisan 3D', 'tulisan'), ('/alatku/logo-3d.html', 'Logo jadi 3D', 'logo'), ('/alatku/ikon-3d.html', 'Ikon 3D gratis', 'ikon'), ('/alatku/buka-file-3d.html', 'Buka file GLB dan STL', 'buka')]
-    return f"""<li class="bs bs-tiga" data-lahir="{LAHIR_APLIKASI['dimensiku']}"><div class="bs-teks"><h3><a href="/alatku/dimensiku.html" data-stat="sorot-tiga">Dimensiku</a></h3><p>Desain 3D langsung di browser. Susun model yang sudah jadi, ganti bahannya, beri gerak, lalu unduh sebagai gambar, video, atau file untuk dicetak 3D.</p>{tautan(kl, 'sorot-tiga')}</div>
-    <div class="bs-putar" data-putar="/aset/sorot/warung3d.avif?v={sidik('aset/sorot/warung3d.avif')}" tabindex="0" role="slider" aria-label="Putar warung 3D" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="0 derajat"><img src="/aset/sorot/warung3d.webp?v={sidik('aset/sorot/warung3d.webp')}" alt="Warung kecil 3D dengan mobil merah, pohon, dan seorang pembeli" width="482" height="372" loading="lazy" decoding="async" draggable="false"><span aria-hidden="true">Geser untuk memutar</span></div></li>"""
-
-
-def besar_radio():
-    g = [('berita', 'Berita'), ('pop', 'Pop'), ('dangdut', 'Dangdut'), ('kenangan', 'Kenangan'), ('daerah', 'Musik daerah'), ('islami', 'Islami'), ('rohani', 'Rohani'), ('santai', 'Santai')]
-    lb = ''.join(f'<li><a href="/alatku/radio-online.html#{k}" data-stat="sorot-radio-{k}"{" class=on" if k == "dangdut" else ""}>{n}</a></li>' for k, n in g)
-    return f"""<li class="bs bs-radio"><div class="bs-teks"><img src="/alatku/assets/ikon-radio.svg" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3><a href="/alatku/radio-online.html" data-stat="sorot-radio">Radio Online</a></h3><p>Ratusan radio Indonesia dan dunia. Bisa disetel berhenti sendiri saat kamu tertidur.</p></div><a class="rd-nyala" href="/alatku/radio-online.html#dangdut" data-stat="sorot-radio-nyala">Dengarkan <span>Dangdut</span></a></div>
-    <div class="rd-dial" data-dial><ul aria-label="Jenis siaran">{lb}</ul><input type="range" min="0" max="7" step="0.01" value="2" aria-label="Geser jarum radio" aria-valuetext="Dangdut"></div></li>"""
-
-
-def besar_lagu():
-    kl = [('/lagu/backsound/', 'Backsound video', 'backsound'), ('/lagu/indonesia/', 'Musisi Indonesia', 'indonesia'), ('/lagu/daerah/', 'Lagu daerah', 'daerah'), ('/lagu/indonesia-raya/', 'Indonesia Raya', 'raya'), ('/lagu/klasik/', 'Musik klasik', 'klasik')]
-    rk = [('pop', 'Pop', '#ef2b6d', '#fff', 'Shrikhand', 1.5), ('jazz', 'Jazz', '#16316e', '#ffd56b', 'Limelight', 1.6), ('akustik', 'Akustik', '#f47a1f', '#241300', 'Yellowtail', 1.9), ('rock', 'Rock', '#d4202c', '#fff', 'Anton', 1.5),
-          ('lofi', 'Lo-fi', '#6552e0', '#fff', 'Titan', 1.5), ('piano', 'Piano', '#fbfbfb', '#15151a', 'Playfair', 1.5), ('hip-hop', 'Hip-hop', '#ffc400', '#1b1400', 'Bungee', 1.4), ('reggae', 'Reggae', '#0b7a40', '#fff', 'Chango', 1.28)]
-    return f"""<li class="bs bs-lagu" data-lahir="{LAHIR_APLIKASI['lagu']}"><div class="bs-teks"><h3><a href="/lagu/" data-stat="sorot-lagu">Lagu Gratis</a></h3><p>Cari, dengarkan, dan unduh MP3 yang memang dibagikan musisinya. Lebih dari 290 ribu rilis.</p>
-    <form class="bs-cari" action="/lagu/" role="search"><input type="search" name="q" placeholder="Judul atau suasana" aria-label="Cari lagu gratis" autocomplete="off" enterkeyhint="search"><button>Cari lagu</button></form>{tautan(kl, 'sorot-lagu')}</div>
-    <ul class="bs-kaset" aria-label="Genre">{''.join(f'<li><a href="/lagu/{j}/" style="--k:{w};--t:{t};--h:P{h};--u:{u}rem" data-stat="sorot-lagu-{j}">{n}</a></li>' for j, n, w, t, h, u in rk)}</ul></li>"""
-
-
-def kecil():
+def sorotan():
+    """Kisi sorotan: tiap kelompok satu baris berisi empat kotak yang ukurannya sama."""
     R = os.path.join(AKAR_HUB, '..', 'situs', 'siapcpns')
     n = int(re.search(r'(\d+) paket tryout, ([\d.]+) soal', open(os.path.join(R, 'index.html'), encoding='utf-8').read())[2].replace('.', '')) + int(re.search(r'(\d+) soal latihan SKB', open(os.path.join(R, 'skb', 'index.html'), encoding='utf-8').read())[1])
-    D = [('cpns', '/siapcpns/', 'SiapCPNS', f'Simulasi CAT dan {ribu(n)} soal berpembahasan.', None), ('siapkerja', '/loker/siap-kerja/', 'Siap kerja', 'CV, lowongan, psikotes, sampai interview.', 'siapkerja'),
-         ('loker', '/loker/', 'Lowongan kerja', 'Di 514 kabupaten dan kota, plus latihan interview.', 'loker'), ('undangan', '/undangan/', 'Undangan digital', '24 tema dengan nama tamu, peta, dan musik.', 'undangan'),
-         ('dokumen', '/dokumen/', 'Urus dokumen', 'Syarat, biaya, dan langkah KTP sampai paspor.', 'dokumen'), ('sim', '/sim/', 'Ujian SIM', '75 soal bergambar seperti di Satpas.', 'sim'),
-         ('baca', '/baca/', 'Cerita dan komik', f'{_bc["cerita"]} cerita yang bisa dibacakan, dan komik asli.', 'baca'), ('pasfoto', '/pasfotoku/', 'Pas foto', 'Ganti latar merah, biru, atau putih, lalu cetak.', None)]
-    return ''.join(f'<li{f" data-lahir={chr(34)}{LAHIR_APLIKASI[a]}{chr(34)}" if a else ""}><a href="{u}" data-stat="sorot-{k}"><img src="/aset/sorot/{k}.webp?v={sidik(f"aset/sorot/{k}.webp")}" alt="" width="640" height="460" loading="lazy" decoding="async"><span><b>{e(j)}</b></span><small>{e(t)}</small></a></li>' for k, u, j, t, a in D)
+    G = [('Bikin sesuatu', [('u-video', '/alatku/edit-video.html', 'Editor video', 'Potong, beri teks dan musik. Tanpa watermark.', None), ('u-fotoku', '/alatku/fotoku.html', 'Fotoku', 'Edit foto berlapis, bisa buka PSD.', None), ('u-desainku', '/alatku/desainku.html', 'Desainku', f'Poster sampai presentasi, {JUMLAH_DESAIN} template.', None), ('u-dimensiku', '/alatku/dimensiku.html', 'Dimensiku', 'Desain 3D langsung di browser.', None)]),
+         ('Cari kerja', [('u-psikotesku', '/psikotesku/', 'Psikotesku', 'Latihan harian sampai hari tes.', 'program-psikotes'), ('cpns', '/siapcpns/', 'SiapCPNS', f'Simulasi CAT dan {ribu(n)} soal.', None), ('loker', '/loker/', 'Lowongan kerja', 'Di 514 kabupaten dan kota.', None), ('siapkerja', '/loker/siap-kerja/', 'Siap kerja', 'Dari CV sampai interview.', 'siapkerja')]),
+         ('Belajar dan membaca', [('u-kodingku', '/pemrograman/', 'Kodingku', '45 bahasa pemrograman dari nol.', None), ('u-buku', '/buku/', 'Toko Buku', f'{len(_bk)} buku gratis, dibalik seperti asli.', None), ('baca', '/baca/', 'Cerita dan komik', f'{_bc["cerita"]} cerita yang bisa dibacakan.', None), ('sim', '/sim/', 'Ujian SIM', '75 soal bergambar seperti di Satpas.', None)]),
+         ('Santai', [('u-radio', '/alatku/radio-online.html', 'Radio Online', 'Ratusan stasiun Indonesia dan dunia.', None), ('u-lagu', '/lagu/', 'Lagu Gratis', 'Unduh MP3 yang memang dibagikan.', None), ('u-wallpaper', '/wallpaper/', 'Wallpaper 4K', '100 gambar buatan sendiri.', 'wallpaper'), ('u-tema', '/wallpaper/tema/', 'Tema HP', '50 tema: ikon dan jam ikut berganti.', 'wallpaper')]),
+         ('Urusan rumah', [('u-bengkel', '/perbaikan/', 'Bengkel Sendiri', f'{_pb["panduan"]} panduan memperbaiki barang.', None), ('dokumen', '/dokumen/', 'Urus dokumen', 'Syarat dan langkah KTP sampai paspor.', None), ('undangan', '/undangan/', 'Undangan digital', '24 tema dengan nama tamu dan peta.', None), ('pasfoto', '/pasfotoku/', 'Pas foto', 'Ganti latar, lalu cetak.', None)])]
+    kt = lambda k, u, j, t, a: f'<li{f" data-lahir={chr(34)}{LAHIR_APLIKASI[a]}{chr(34)}" if a else ""}><a href="{u}" data-stat="sorot-{k.removeprefix("u-")}"><img src="/aset/sorot/{k}.webp?v={sidik(f"aset/sorot/{k}.webp")}" alt="" width="640" height="460" loading="lazy" decoding="async"><span><b>{e(j)}</b></span><small>{e(t)}</small></a></li>'
+    return ''.join(f'<h3 class="klp">{g}</h3><ul class="kecil">{"".join(kt(*x) for x in L)}</ul>' for g, L in G)
 
 
 # empat kotak musiman; tanggalnya diperiksa di browser, jadi berganti sendiri
@@ -1213,12 +1137,6 @@ def musiman():
   </ul>
 </section>
 <script>(function () {{ var n = new Date(), h = (n.getMonth() + 1) * 100 + n.getDate(); document.querySelectorAll('[data-musim]').forEach(function (x) {{ var m = x.getAttribute('data-musim').split('-').map(Number); if (!(m[0] > m[1] ? h >= m[0] || h <= m[1] : h >= m[0] && h <= m[1])) x.remove(); }}); }})();</script>"""
-
-
-def wallpaper():
-    """Pita wallpaper dan tema HP di halaman depan; gambarnya hasil gambar aplikasi Tema HP sendiri."""
-    g = ''.join(f'<img src="/wallpaper/tema/gambar/{x}.webp" alt="" width="432" height="960" loading="lazy" decoding="async">' for x in ('subuh', 'kucing', 'raksa', 'pulau', 'bara', 'kambang'))
-    return f"""<section class="bagian wp" id="wallpaper" aria-labelledby="wp-judul"><div class="wp-kotak"><div class="wp-teks"><h2 id="wp-judul">Ganti suasana HP-mu</h2><p>100 wallpaper 4K dan 50 tema HP buatan sendiri. Temanya mengganti ikon dan jam sekalian.</p><div class="wp-aksi"><a href="/wallpaper/" data-stat="sorot-wallpaper">Pilih wallpaper</a><a href="/wallpaper/tema/" data-stat="sorot-tema">Lihat tema HP</a></div></div><div class="wp-hp" aria-hidden="true">{g}</div></div></section>"""
 
 
 def etalase():
@@ -1250,29 +1168,18 @@ def halaman_induk(v):
             {'@type': 'ListItem', 'position': n + 1, 'url': DASAR + alamat(k), 'name': APLIKASI[k][0]} for n, k in enumerate(URUT)]}]}
     isi = f"""{lemari(v)}
 {hari_ini()}
-<section class="bagian" data-sorotan aria-labelledby="sorot-judul">
-  <div class="judul"><h2 id="sorot-judul">Sorotan</h2><a href="/aplikasi/">Semua aplikasi</a></div>
-  <ul class="besar">{besar_tabalong()}
-  {besar_psikotes()}
-  <li data-lahir="{LAHIR_APLIKASI['video']}">{panel_video()}</li>
-  {besar_foto()}
-  {besar_tiga()}
-  {besar_radio()}
-  {besar_buku()}
-  {besar_perbaikan()}
-  {besar_koding()}
-  <li data-lahir="{LAHIR_APLIKASI['desainku']}">{panel_desainku()}</li>
-  {besar_lagu()}</ul>
-  <ul class="kecil">{kecil()}</ul>
-</section>
-<script>__umur(document.querySelector('[data-sorotan]'));</script>
 <section class="bagian" aria-labelledby="sering-judul">
   <div class="judul"><h2 id="sering-judul">Paling sering dipakai</h2></div>
   <ul class="senarai sering">{''.join(baris(p, tanda=False, ket=False) for p in POPULER)}</ul>
 </section>
-{bagian_baru()}
-{wallpaper()}
 {musiman()}
+<section class="bagian" data-sorotan aria-labelledby="sorot-judul">
+  <div class="judul"><h2 id="sorot-judul">Sorotan</h2><a href="/aplikasi/">Semua aplikasi</a></div>
+  <ul class="besar satu">{besar_tabalong()}</ul>
+  {sorotan()}
+</section>
+<script>__umur(document.querySelector('[data-sorotan]'));</script>
+{bagian_baru()}
 {etalase()}"""
     css = f'<link rel="stylesheet" href="/aset/beranda.css?v={v["cssb"]}">\n'
     return kepala(judul, desk, f'<link rel="canonical" href="{DASAR}/">\n', v['css'], css + og('Urusanku: aplikasi web gratis berbahasa Indonesia', desk, '/', v) + ld(data)) + badan('/', isi, v, utama=True)
