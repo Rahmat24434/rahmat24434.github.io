@@ -76,6 +76,21 @@ def kambing(p, mk, a='#8a4f28', b='#f3ece0'):
     w = lambda x, y, z: '#2c2622' if z < .035 else b if ((z < .28 and x < .34) or (abs(x + .05) < .2 and a != b)) else a
     empat(p, .72, .46, .20, .037, (.20, .26), (.095, .17), w, (.35, .95, .28, 1.3, -.05, -.45), ([(-.1, .4, .8), (-.45, .55, 1.6), (-1.0, .7, 1.95)], .15, '#4b4038'), (.02, .03, a, None), mk, res=.016)
 kambing2 = lambda p, mk: kambing(p, mk, '#efe8da', '#efe8da')
+def kuda(p, mk, a='#7a4222', b='#1c1411', c='#f1ebe0'):  # cokelat, surai hitam, kaus kaki putih
+    w = lambda x, y, z: '#1d1916' if z < .06 else c if z < .26 and (x < 0 or y > 0) else c if x > 1.18 and abs(y) < .035 and z > 1.3 else b if (.38 < x < 1.02 and abs(y) < .05 and z > 1.18 + (x - .4) * .75) else a
+    empat(p, 1.36, 1.0, .325, .060, (.42, .60), (.142, .40), w, (.22, .30, .62, .62, .95, .12), None, (.62, .045, b, b), mk, punuk=.02)
+kuda2 = lambda p, mk: kuda(p, mk, '#d8cbb4', '#f4eee2', '#8f8578')
+def anjing(p, mk, a='#b9793a', b='#f3e6cf'):
+    w = lambda x, y, z: b if (z < .10 or (x > .34 and z < .47) or (x > .12 and z < .27)) else a
+    if mk:   # duduk
+        B = [(-.10, 0, .13, .13), (-.05, 0, .21, .125), (.02, 0, .30, .11), (.07, 0, .39, .092), (.12, 0, .50, .092), (.19, 0, .475, .062), (.24, 0, .46, .046)] + [q for t in (-1, 1) for q in ((.12, t * .06, .22, .042), (.13, t * .06, .13, .036), (.14, t * .06, .04, .038), (-.05, t * .12, .08, .08), (.05, t * .13, .035, .04))]
+        lebur(B, lambda x, y, z: b if z < .06 or (x > .09 and z < .42) or x > .2 else a, .010); MATA(.185, .047, .53, .015); telur((.018, .02, .015), (.285, 0, .475), '#15100e', kasar=.25); [telur((.025, .042, .062), (.085, t * .085, .555), bulu2('#8a5526'), (t * -.5, .2, 0)) for t in (-1, 1)]; pipa([(-.2, 0, .06), (-.31, .05, .07), (-.36, .1, .15)], .026, a, .9); return
+    empat(p, .50, .30, .115, .030, (.13, .15), (.085, .115), w, (.28, .42, .66, .85, .55, .55), None, None, 0, res=.012); q = 0 if p is None else .05 * sin(2 * pi * p); pipa([(-.32, 0, .40), (-.43, q, .47), (-.48, q * 2, .57), (-.44, q * 3, .64)], .024, a, .9); telur((.018, .02, .015), (.525 if not mk else .5, 0, .435), '#15100e', kasar=.25)
+anjing2 = lambda p, mk: anjing(p, mk, '#2b2622', '#e8ddcb')
+def sapi2(p, mk):  # sapi perah belang
+    r_ = random.Random(7); T = [(r_.uniform(-.8, .75), r_.choice((-1, 1)) * r_.uniform(.1, .4), r_.uniform(.75, 1.35), r_.uniform(.14, .27)) for _ in range(11)]
+    w = lambda x, y, z: '#2a211c' if z < .07 else '#e7a9a0' if (x > 1.2 and z < 1.2) or (-.35 < x < -.05 and z < .66 and abs(y) < .2) else '#201d1c' if any((x - a) ** 2 + (y - b) ** 2 + (z - c) ** 2 < d * d for a, b, c, d in T) or (x > .95 and z > 1.33) else '#f4f0e8'
+    empat(p, 1.38, .90, .385, .068, (.36, .28), (.165, .30), w, (.32, .95, .30, 1.55, .25, .25), ([(-.1, .55, .7), (-.05, .95, 1.05), (.05, 1.05, 1.4)], .15, '#d8ccb4'), (.72, .022, '#f4f0e8', '#1c1512'), mk, punuk=.02); telur((.17, .15, .12), (-.32, 0, .60), '#e7a9a0', kasar=.7)
 def rusa(p, mk):
     r_ = random.Random(4); T = [(r_.uniform(-.55, .45), r_.uniform(.12, .3), r_.uniform(.88, 1.12)) for _ in range(34)]
     w = lambda x, y, z: '#f0dfc3' if any((x - a) ** 2 + (abs(y) - b) ** 2 + (z - c) ** 2 < .0011 for a, b, c in T) else '#2c2018' if z < .04 else '#ead9bd' if .5 < z < .62 and x < .4 else '#8a4a22'
@@ -128,7 +143,7 @@ def terbang(p, w, sayap, rent, k, paruh=None, ekor='#f2efe6', ujung='#1c1a18'):
 enggang = lambda p, mk: terbang(p, lambda x, y, z: '#1b1a1a' if x > -.2 else '#f2efe6', '#201f1f', .82, 1.5, '#eeb63a')
 pipit = lambda p, mk: terbang(p, lambda x, y, z: '#a8713f' if z > 0 else '#efe2cc', '#8a5a30', .34, .55, None, '#6d4a2c', '#5a3a20')
 bangau = lambda p, mk: terbang(p, lambda x, y, z: '#f6f4ee', '#fbfaf6', .72, 1.1, None, '#f6f4ee', '#efece4')
-UK = dict(sapi=(3.2, 3.0, 40), kerbau=(3.6, 3.0, 40), kambing=(1.9, 1.8, 48), kambing2=(1.9, 1.8, 48), rusa=(2.4, 2.6, 44), kucing=(1.2, 1.1, 64), kucing2=(1.2, 1.1, 64), kucing3=(1.2, 1.1, 64), itik=(1.0, 1.0, 64), ayam=(1.05, 1.0, 64), ayam2=(1.0, .95, 64), bekantan=(1.9, 1.7, 52), enggang=(3.4, 3.0, 40), pipit=(.9, .8, 64), bangau=(2.4, 2.2, 40))
+UK = dict(sapi=(3.2, 3.0, 40), kerbau=(3.6, 3.0, 40), kambing=(1.9, 1.8, 48), kambing2=(1.9, 1.8, 48), rusa=(2.4, 2.6, 44), kuda=(3.4, 3.2, 40), kuda2=(3.4, 3.2, 40), anjing=(1.6, 1.4, 56), anjing2=(1.6, 1.4, 56), sapi2=(3.2, 3.0, 40), kucing=(1.2, 1.1, 64), kucing2=(1.2, 1.1, 64), kucing3=(1.2, 1.1, 64), itik=(1.0, 1.0, 64), ayam=(1.05, 1.0, 64), ayam2=(1.0, .95, 64), bekantan=(1.9, 1.7, 52), enggang=(3.4, 3.0, 40), pipit=(.9, .8, 64), bangau=(2.4, 2.2, 40))
 W_, H_, PPM = UK[n]; UU = H_ * .42; f_ = globals()[n]; udara = n in ('enggang', 'pipit', 'bangau')
 if udara: al.hide_render = True
 F = [(f't{i}', i / 4, 0) for i in range(4)] if udara else [('i', None, 0), ('m', None, 1)] + [(f'w{i}', i / 4, 0) for i in range(4)]

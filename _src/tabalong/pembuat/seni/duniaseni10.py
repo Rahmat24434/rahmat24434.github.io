@@ -66,6 +66,19 @@ def sepeda_a(): return sp(buatsepeda('#c62a24', .27, .88) + pesepeda('anak', .76
 def sepeda_b(): return sp(buatsepeda('#2f8fb4', .29, .94, '#b98a52') + pesepeda('siswismp', .84))
 @daftar
 def sepeda_c(): return sp(buatsepeda('#26282c', .32, 1.02) + pesepeda('petani', .93) + [A.bantal(.42, .55, .24, A.bahan('krgb0', '#d9b06a', .9, bercak=.3), (-.52, 0, .92), (0, 0, 0), 8)])
+def spp(w, r_, k, jk, zh, krj=None): return sp(buatsepeda(w, r_, k, krj) + pesepeda('pemain_' + jk, zh))
+@daftar
+def sepeda_d(): return spp('#2c3a30', .33, 1.02, 'l', .93)
+@daftar
+def sepeda_e(): return spp('#2c3a30', .33, 1.02, 'p', .93)
+@daftar
+def sepeda_f(): return spp('#2f8fb4', .30, 1.0, 'l', .91, '#b98a52')
+@daftar
+def sepeda_g(): return spp('#2f8fb4', .30, 1.0, 'p', .91, '#b98a52')
+@daftar
+def sepeda_h(): return spp('#d8362c', .33, 1.04, 'l', .95)
+@daftar
+def sepeda_i(): return spp('#d8362c', .33, 1.04, 'p', .95)
 @daftar
 def motor_sma(): return wadah(buatmotor('#26282c', '#d8432f') + pengendara('siswasma', '#22252b', -.10) + pengendara('siswisma', '#e8e4da', xh=-.52, zh=.93)), 32, 30, (1.6, 1.05, 1.95)
 @daftar
