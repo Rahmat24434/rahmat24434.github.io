@@ -30,7 +30,7 @@ export function panel(o) {
 export const tanya = (judul, teks, opsi = ['Ya', 'Batal'], kelas = 'kecil') => panel({ judul, kelas, isi: (e, t) => { e.innerHTML = `<p class="teks">${teks}</p><div class="baris kanan">${opsi.map((o, i) => `<button class="tb ${i === 0 ? 'utama' : ''}" data-i="${i}">${o}</button>`).join('')}</div>`; e.onclick = v => { const b = v.target.closest('[data-i]'); if (b) t(+b.dataset.i); }; } }).janji.then(v => v ?? opsi.length - 1);
 
 // ---------- percakapan ----------
-export const potret = (id, r = 'p') => { const n = id === 'pemain' ? 'pemain_' + S.jk : id; return `${AK}potret/${n}-${r}.webp`; };
+export const potret = (id, r = 'p') => { const n = id === 'pemain' ? 'pemain_' + S.jk : id; if ((r === 'pd' || r === 'pk') && /_\d$/.test(n)) r = 'p'; /* ragam warna baju hanya punya raut biasa dan senyum */ return `${AK}potret/${n}-${r}.webp`; };
 /** muka warga: tiap warga punya potret sendiri, sama dengan warna bajunya di dunia */
 export const muka = o => o.mv !== undefined ? (o.mv < 4 ? `${o.n}_${o.mv}` : o.n) : !o.mis && o.w >= 10 && o.w < 18 && /^(julak2?|utuh|pemuda2|pakrt|petani|pns|ojek|tambang|acil[23]?|mahasiswi|anak2?)$/.test(o.n) ? `${o.n}_${Math.round(o.w - 10)}` : o.n;
 const RAUT = { ':)': 'pb', ':(': 'pd', ':o': 'pk' };
