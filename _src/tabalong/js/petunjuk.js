@@ -38,7 +38,7 @@ export function tawarkan(g, dt) { const K = g.keliling, p = K.p; if (!K.aktif ||
 /** kendaraan jauh dari pemain: tunjukkan jalannya, atau diantar ke tempat pemain berdiri */
 export function cariKend(g) {
   const K = g.keliling, p = K.p, t = S.turun; if (!K.aktif || !p || p.naik) return; const d = t ? Math.hypot(t[0] - p.x, t[1] - p.y) : 0, n = KENDARAAN[S.kend].n;
-  return U.panel({ judul: 'Kendaraanmu jauh', sub: t ? `${n}, terparkir ${jauh(d)} dari sini` : n, kelas: 'kecil', isi: (e, x) => {
+  return U.panel({ judul: t && d < 60 ? 'Kendaraanmu di dekat sini' : 'Kendaraanmu jauh', sub: t ? `${n}, terparkir ${jauh(d)} dari sini` : n, kelas: 'kecil', isi: (e, x) => {
     e.innerHTML = `<div class="daftar">${t ? `<button class="dbr" data-v="jalan">${ik('u-peta')}<div><b>Tunjukkan jalan</b><small>Ikuti garis di jalan sampai ke kendaraanmu.</small></div>${ti('kanan')}</button>` : ''}<button class="dbr" data-v="antar">${ik('kunci')}<div><b>Minta diantar ke sini</b><small>Orang bengkel Rudi yang membawanya. Gratis.</small></div>${ti('kanan')}</button></div>`;
     e.onclick = async v => { const b = v.target.closest('[data-v]'); if (!b) return; x(); if (b.dataset.v === 'jalan') return g.arahkan({ x: t[0], y: t[1], n: 'kendaraanmu', r: 5 });
       await g.gelap(true); const j = Jl.terdekat(K.J, p.x, p.y, 60, 7); let q = null, h = p.h; if (j && !K.J.E[j.e].jb) { const o = Jl.LEBAR[K.J.E[j.e].k] / 2 - .7, sd = Math.sign((p.x - j.x) * -Math.sin(j.h) + (p.y - j.y) * Math.cos(j.h)) || 1; q = [j.x - Math.sin(j.h) * o * sd, j.y + Math.cos(j.h) * o * sd]; h = j.h; if (Math.hypot(q[0] - p.x, q[1] - p.y) > 6 || K.tabrak(q[0], q[1], .75)) q = null; } if (!q) q = K.bebas(p.x + 2.2, p.y, 6);

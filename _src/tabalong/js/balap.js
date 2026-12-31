@@ -31,7 +31,7 @@ export class Balap {
   constructor(g, J) { this.g = g; this.J = J; this.b = null; }
   get K() { return this.g.keliling; }
   /** garis mulai tiap lintasan; sirkuit dibuka dari gerbangnya */
-  awal(k) { const K = this.K; if (k === 'marido') { const t = K.titik.find(t => t.j === 'wisata' && t.n.startsWith('Sirkuit Marido')); if (t) return t; } const [x, y] = garis(k).di(0); return { x, y, rx: x, ry: y, n: LINTASAN[k].n }; }
+  awal(k) { const K = this.K; if (k === 'marido') { const t = K.titik.find(t => t.j === 'wisata' && /^Sirkuit Marido/.test(t.n)); if (t) return t; } const [x, y] = garis(k).di(0); return { x, y, rx: x, ry: y, n: LINTASAN[k].n }; }
   daftar() { const K = this.K, p = K.p || { x: K.T.warung[0], y: K.T.warung[1] }; return Object.entries(LINTASAN).map(([k, L]) => { const t = this.awal(k), r = S.balap?.[k]; return { k, n: L.n, ket: L.ket, t, d: Math.hypot(t.x - p.x, t.y - p.y), rekor: r?.w ? `${detik(r.w)}${r.m ? ', medali ' + MEDALI[r.m].toLowerCase() : ''}` : '' }; }).sort((a, b) => a.d - b.d); }
   /** waktu medali dihitung menurut kendaraan yang dipakai, jadi motor tua pun bisa mendapat emas */
   sasaran(k, kd = S.kend) { const L = LINTASAN[k], T = garis(k).profil(lajuJalan(KENDARAAN[kd], L.k)).T * L.lap; return [0, T * 1.78, T * 1.46, T * 1.24]; }

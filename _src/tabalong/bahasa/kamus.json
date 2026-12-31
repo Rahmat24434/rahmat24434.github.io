@@ -12508,7 +12508,7 @@
 "Handak manonton nang mana? Tikitnya Rp35.000."
 ],
 "Penjaga loket": [
-"Ticket seller",
+"Ticket clerk",
 "Panjaga lukit"
 ],
 "Filmnya bagus. Hati ringan lagi.": [
@@ -25410,5 +25410,1945 @@
 "Main bola 3D dan tiga permainan lain di TV.": [
 "Play 3D football and three other games on TV.",
 "Main bal 3D wan talu parmainan lain di TV."
+],
+"Lob": [
+"Lob",
+"Lob"
+],
+"Smes": [
+"Smash",
+"Smes"
+],
+"Drop": [
+"Drop",
+"Drop"
+],
+"Lari ke lingkaran, lalu tekan saat bolanya sampai. {oper} memukul datar, {umpan} melambung tinggi, {tembak} menghantam keras, {lari} jatuh pelan dekat net. Tahan arah saat memukul untuk mengarahkan bola.": [
+"Run to the circle, then press as the ball arrives. {oper} hits flat, {umpan} sends it high, {tembak} smashes it, {lari} drops it softly near the net. Hold a direction while hitting to aim.",
+"Bukah ka lingkaran, imbah itu picik pas balnya sampai. {oper} mamukul datar, {umpan} malambung tinggi, {tembak} mahantam karas, {lari} gugur pilan parak net. Tahani arah pas mamukul gasan maarahakan bal."
+],
+"Gim {} : {}": [
+"Game {} : {}",
+"Gim {} : {}"
+],
+"Gim {}": [
+"Game {}",
+"Gim {}"
+],
+"Servis keras!": [
+"Powerful serve!",
+"Servis karas!"
+],
+"{oper}: servis pendek. {umpan}: servis tinggi": [
+"{oper}: short serve. {umpan}: high serve",
+"{oper}: servis handap. {umpan}: servis tinggi"
+],
+"Tekan lagi saat bola di puncak!": [
+"Press again when the ball is at its peak!",
+"Picik pulang pas bal di puncak!"
+],
+"Tekan untuk melambungkan bola": [
+"Press to toss the ball",
+"Picik gasan malambungakan bal"
+],
+"Kena net": [
+"Into the net",
+"Kana net"
+],
+"Poin!": [
+"Point!",
+"Poin!"
+],
+"Keluar garis": [
+"Out!",
+"Kaluar garis"
+],
+"Tidak terkejar!": [
+"Out of reach!",
+"Kada tasusul!"
+],
+"Tidak terkejar": [
+"Out of reach",
+"Kada tasusul"
+],
+"Plesing": [
+"Tip",
+"Plesing"
+],
+"Lari ke lingkaran, lalu tekan {oper} saat bola sampai untuk menerima dan mengumpan. Tekan {tembak} saat bola di puncak untuk smes, atau {umpan} untuk menaruhnya pelan. Saat lawan menyerang, {tembak} di depan net untuk memblok. Tahan arah untuk mengarahkan.": [
+"Run to the circle, then press {oper} as the ball arrives to receive and set. Press {tembak} at the ball's peak to spike, or {umpan} to tip it softly. When the other team attacks, {tembak} at the net to block. Hold a direction to aim.",
+"Bukah ka lingkaran, imbah itu picik {oper} pas bal sampai gasan manarima wan maumpan. Picik {tembak} pas bal di puncak gasan smes, atau {umpan} gasan maandaknya pilan. Pas lawan manyarang, {tembak} di muka net gasan mamblok. Tahani arah gasan maarahakan."
+],
+"Kampung": [
+"Village",
+"Kampung"
+],
+"Voli tiga lawan tiga": [
+"Three-a-side volleyball",
+"Voli talu lawan talu"
+],
+"Servis tajam!": [
+"Sharp serve!",
+"Servis landap!"
+],
+"Bola liar": [
+"Wild ball",
+"Bal liar"
+],
+"Smes keras!": [
+"Hard spike!",
+"Smes karas!"
+],
+"{oper}: servis": [
+"{oper}: serve",
+"{oper}: servis"
+],
+"{tembak}: blok saat lawan memukul": [
+"{tembak}: block as they hit",
+"{tembak}: blok pas lawan mamukul"
+],
+"{oper}: terima bola": [
+"{oper}: receive the ball",
+"{oper}: tarima bal"
+],
+"{oper}: umpan, tahan kiri atau kanan": [
+"{oper}: set, hold left or right",
+"{oper}: umpan, tahani kiwa atau kanan"
+],
+"{tembak}: smes. {umpan}: plesing|Smes atau Plesing!": [
+"{tembak}: spike. {umpan}: tip|Smash or Tip!",
+"{tembak}: smes. {umpan}: plesing|Smes atau Plesing!"
+],
+"Kena blok": [
+"Off the block",
+"Kana blok"
+],
+"Diblok lawan!": [
+"Blocked!",
+"Diblok lawan!"
+],
+"Blok!": [
+"Block!",
+"Blok!"
+],
+"Blok": [
+"Block",
+"Blok"
+],
+"Bola jatuh": [
+"Ball down",
+"Bal gugur"
+],
+"Masuk! Tidak terjangkau": [
+"In! They couldn't reach it",
+"Masuk! Kada tajangkau"
+],
+"Smes masuk!": [
+"Spike lands!",
+"Smes masuk!"
+],
+"Kelit": [
+"Dodge",
+"Kilah"
+],
+"Rebut!": [
+"Steal!",
+"Rabut!"
+],
+"{oper:Oper} ke teman yang searah. Tahan {tembak:Tembak}, lalu lepas saat garisnya di bagian hijau. {umpan:Kelit} untuk melewati lawan, {lari} untuk menambah kecepatan. Saat bertahan: {oper:Ganti} mengganti pemain, {umpan:Rebut!} merebut bola, {tembak:Blok} melompat memblok. Dari luar busur bernilai 2, di dalam bernilai 1.": [
+"{oper:Pass} to the teammate you're facing. Hold {tembak:Shoot}, then let go when the line is in the green. {umpan:Dodge} to get past a defender, {lari} to go faster. On defence: {oper:Switch} changes player, {umpan:Steal!} takes the ball, {tembak:Block} jumps to block. Outside the arc is worth 2, inside is worth 1.",
+"{oper:Upir} ka kawan nang saarah. Tahani {tembak:Timbak}, imbah itu lapas pas garisnya di bagian hijau. {umpan:Kilah} gasan malalui lawan, {lari} gasan manambah kalakasan. Pas batahan: {oper:Ganti} mangganti pamain, {umpan:Rabut!} marabut bal, {tembak:Blok} malumpat mamblok. Matan luar busur banilai 2, di dalam banilai 1."
+],
+"Basket tiga lawan tiga": [
+"Three-on-three basketball",
+"Basket talu lawan talu"
+],
+"Terlalu cepat": [
+"Too early",
+"Talalu hancap"
+],
+"Terlalu lama": [
+"Too late",
+"Talalu lawas"
+],
+"Bola direbut lawan": [
+"Ball stolen",
+"Bal dirabut lawan"
+],
+"Bola direbut!": [
+"Stolen!",
+"Bal dirabut!"
+],
+"Waktu serangan habis": [
+"Shot clock ran out",
+"Waktu sarangan habis"
+],
+"Operan dipotong": [
+"Pass intercepted",
+"Upiran dipotong"
+],
+"Operan dipotong!": [
+"Interception!",
+"Upiran dipotong!"
+],
+"Dua angka!": [
+"Two points!",
+"Dua angka!"
+],
+"Bola keluar": [
+"Out of bounds",
+"Bal kaluar"
+],
+"Lawan menguasai bola": [
+"Their ball",
+"Lawan manguasai bal"
+],
+"Bola kita!": [
+"Our ball!",
+"Bal kita!"
+],
+"{} detik lagi, tembak!": [
+"{} seconds left, shoot!",
+"{} datik lagi, timbak!"
+],
+"{tembak}: masukkan dari dekat": [
+"{tembak}: lay it in",
+"{tembak}: masukakan matan parak"
+],
+"{umpan}: rebut. {tembak}: blok|Dekati, lalu Rebut atau Blok": [
+"{umpan}: steal. {tembak}: block|Get close, then Steal or Block",
+"{umpan}: rabut. {tembak}: blok|Paraki, imbah itu Rabut atau Blok"
+],
+"Bulu tangkis 3D": [
+"3D badminton",
+"Bulu tangkis 3D"
+],
+"Satu lawan satu, siapa cepat tujuh poin": [
+"One on one, first to seven points",
+"Saikung lawan saikung, siapa dahulu pitu poin"
+],
+"Tenis 3D": [
+"3D tennis",
+"Tenis 3D"
+],
+"Satu lawan satu, dua gim kemenangan": [
+"One on one, first to two games",
+"Saikung lawan saikung, dua gim kamanangan"
+],
+"Voli 3D": [
+"3D volleyball",
+"Voli 3D"
+],
+"Tiga lawan tiga, terima, umpan, lalu smes": [
+"Three a side: receive, set, spike",
+"Talu lawan talu, tarima, umpan, imbah itu smes"
+],
+"Basket 3D": [
+"3D basketball",
+"Basket 3D"
+],
+"Tiga lawan tiga setengah lapangan": [
+"Three on three, half court",
+"Talu lawan talu satangah lapangan"
+],
+"Lawan ramah, larimu dibantu": [
+"Friendly rivals, running assistance",
+"Lawan ramah, bukah ikam dibantui"
+],
+"Lawan cepat dan jarang salah": [
+"Fast rivals who rarely miss",
+"Lawan hancap wan jarang salah"
+],
+"Penonton ikut berteriak.": [
+"The crowd shouted along.",
+"Panonton umpat bakuciak."
+],
+"Lawannya minta tanding ulang.": [
+"They want a rematch.",
+"Lawannya minta tanding pulang."
+],
+"Tinggal sedikit lagi.": [
+"So close.",
+"Tinggal sadikit lagi."
+],
+"Latihan sebentar, pasti bisa.": [
+"A little practice and you'll get there.",
+"Latihan satumat, pasti kawa."
+],
+"Hadiah {}.": [
+"Prize {}.",
+"Hadiah {}."
+],
+"Lambung": [
+"Lob",
+"Lambung"
+],
+"Geser tuas kiri untuk bergerak. Oper untuk operan pendek, Lambung untuk umpan tinggi, tahan Tembak supaya kuat, Lari untuk mengejar. Saat bertahan: Ganti mengganti pemain, Rebut merebut bola.": [
+"Slide the left stick to move. Pass for short passes, Lob for high balls, hold Shoot for power, Run to chase. When defending: Switch changes player, Tackle wins the ball.",
+"Gisir tuas kiwa gasan bagarak. Upir gasan upiran handap, Lambung gasan umpan tinggi, tahani Timbak supaya kuat, Bukah gasan maasak. Pas batahan: Ganti mangganti pamain, Rabut marabut bal."
+],
+"Voli Banua": [
+"Banua Volley",
+"Voli Banua"
+],
+"Tiga lawan tiga di lapangan desa": [
+"Three a side on the village court",
+"Talu lawan talu di lapangan disa"
+],
+"Basket Kampung": [
+"Village Basketball",
+"Basket Kampung"
+],
+"Tiga lawan tiga, setengah lapangan": [
+"Three on three, half court",
+"Talu lawan talu, satangah lapangan"
+],
+"Raket Emas": [
+"Golden Racket",
+"Raket Amas"
+],
+"Bulu tangkis satu lawan satu": [
+"One-on-one badminton",
+"Bulu tangkis saikung lawan saikung"
+],
+"Tenis Siang Bolong": [
+"High Noon Tennis",
+"Tenis Tangah Hari"
+],
+"Dua gim, angin sepoi": [
+"Two games, gentle breeze",
+"Dua gim, angin lamah"
+],
+"Menunggu jemputan. Ada urusan kerja dua hari di sini.": [
+"Waiting for my ride. I'm here two days for work.",
+"Mahadangi japutan. Ada urusan gawian dua hari di sini."
+],
+"Banjarmasin. Jalannya lancar, cuma lapar di tengah jalan.": [
+"Banjarmasin. The road was clear, I just got hungry halfway.",
+"Banjarmasin. Jalannya lancar, cuma lapar di tangah jalan."
+],
+"Sudah jalan-jalan?": [
+"Have you looked around?",
+"Sudah bajalanan?"
+],
+"Belum. Kata orang, pagi-pagi di bukit pemandangannya bagus.": [
+"Not yet. They say the hills are lovely in the early morning.",
+"Balum. Jar urang, baisukan di gunung pamandangannya bagus."
+],
+"Mengerjakan tugas. Di rumah adikku berisik, di sini cuma kipas yang bunyi.": [
+"Doing homework. My little brother is noisy at home; here only the fan makes a sound.",
+"Manggawi tugas. Di rumah adikku ribut, di sini cuma kipas nang bunyi."
+],
+"Tugas apa?": [
+"What homework?",
+"Tugas apa?"
+],
+"Sejarah Banjar. Bukunya tebal, gambarnya sedikit.": [
+"Banjar history. Thick book, few pictures.",
+"Sajarah Banjar. Bukunya kandal, gambarnya sadikit."
+],
+"Hampir tiap hari. Pustakawannya sudah hafal namaku.": [
+"Almost every day. The librarian knows my name by now.",
+"Parak saban hari. Pustakawannya sudah hapal ngaranku."
+],
+"Menunggu filmnya mulai. Popcorn sudah setengah habis, padahal lampunya belum padam.": [
+"Waiting for the film. My popcorn is half gone and the lights are still on.",
+"Mahadangi filmnya mulai. Popcorn sudah satangah habis, padahal lampunya balum pajah."
+],
+"Nonton apa?": [
+"What are you watching?",
+"Manonton apa?"
+],
+"Balap Jukung. Katanya ujungnya seru sekali.": [
+"The Jukung Race. I hear the ending is thrilling.",
+"Balap Jukung. Jarnya ujungnya rami banar."
+],
+"Sendirian?": [
+"On your own?",
+"Saurangan?"
+],
+"Berdua. Dia masih antre minum.": [
+"With someone. They're still in the drinks queue.",
+"Badua. Inya masih antri minum."
+],
+"Mengurus surat kehilangan. Dompetku jatuh di jalan, SIM-nya ikut.": [
+"Filing a lost-item report. I dropped my wallet on the road, licence and all.",
+"Maurusi surat kahilangan. Dumpitku gugur di jalan, SIM-nya umpat."
+],
+"Sudah dicari?": [
+"Did you look for it?",
+"Sudah dicari?"
+],
+"Sudah tiga kali bolak-balik. Semoga ada yang menemukan.": [
+"Three times up and down. I hope someone finds it.",
+"Sudah talu kali bolak-balik. Muga ada nang mandapati."
+],
+"Lama mengurusnya?": [
+"Does it take long?",
+"Lawas kah maurusinya?"
+],
+"Cepat saja. Yang lama itu menyesalnya.": [
+"It's quick. The regret is what takes long.",
+"Lakas haja. Nang lawas itu manyesalnya."
+],
+"{} warga sudah kamu tolong.": [
+"You have helped {} residents.",
+"{} warga sudah ikam tulung."
+],
+"{} sudah bersama ibunya.": [
+"{} is back with their mother.",
+"{} sudah basamaan umanya."
+],
+"{} porsi {} masuk tas.": [
+"{} portions of {} went into your bag.",
+"{} porsi {} masuk tas."
+],
+"{} Rekor {}.": [
+"{} Record {}.",
+"{} Rekor {}."
+],
+"{} menggesekkan kepala ke kakimu.": [
+"{} rubs its head against your leg.",
+"{} manggisikakan kapala ka batis ikam."
+],
+"{} minta diusap lagi.": [
+"{} wants to be petted again.",
+"{} minta diusap lagi."
+],
+"{} menyenggol bahumu pelan.": [
+"{} nudges your shoulder gently.",
+"{} manyinggul bahu ikam pilan."
+],
+"{} makan dengan lahap.": [
+"{} eats eagerly.",
+"{} makan lahap banar."
+],
+"{} memandangmu dari tadi.": [
+"{} has been watching you for a while.",
+"{} mamandangi ikam matan tadi."
+],
+"{}. Punya {} dari {}": [
+"{}. You own {} of {}",
+"{}. Baisi {} matan {}"
+],
+"{} punya anak. {} kecil itu masih belajar berdiri.": [
+"{} had a baby. The little {} is still learning to stand.",
+"{} baisi anak. {} halus itu masih balajar badiri."
+],
+"{} {}. Uangmu belum cukup.": [
+"{} {}. You don't have enough money yet.",
+"{} {}. Duit ikam balum cukup."
+],
+"{} Beli seharga {}?": [
+"{} Buy it for {}?",
+"{} Tukar saharga {}?"
+],
+"Kamarnya bersih. Sarapannya juga lengkap.": [
+"The room is clean. Breakfast is generous too.",
+"Kamarnya barasih. Sarapannya jua langkap."
+],
+"Besok pagi ada rapat di Pendopo.": [
+"I have a meeting at the Pendopo tomorrow morning.",
+"Isuk baisukan ada rapat di Pendopo."
+],
+"Aku tamu dari Banjarmasin. Di sini udaranya lebih enak.": [
+"I'm visiting from Banjarmasin. The air is nicer here.",
+"Aku tamu matan Banjarmasin. Di sini hawanya labih nyaman."
+],
+"Haruannya besar-besar hari ini.": [
+"The snakeheads are big today.",
+"Haruannya ganal-ganal hari ini."
+],
+"Aku cuma disuruh beli bawang. Pulangnya bawa tiga kantong.": [
+"I was only sent for onions. I'm going home with three bags.",
+"Aku cuma disuruh tukar bawang. Buliknya bawa talu kantung."
+],
+"Tawar dulu, siapa tahu dapat.": [
+"Haggle first, you never know.",
+"Tawar dahulu, siapa tahu dapat."
+],
+"Ssst, pelan-pelan.": [
+"Shh, quietly.",
+"Ssst, pilan-pilan."
+],
+"Tugasnya dikumpulkan besok. Aku baru buka halaman satu.": [
+"The homework is due tomorrow. I've just opened page one.",
+"Tugasnya dikumpulakan isuk. Aku hanyar mambuka halaman satu."
+],
+"Buku ini bagus, sayang halaman akhirnya hilang.": [
+"Good book, shame the last page is missing.",
+"Buku ini bagus, sayang halaman pahabisannya hilang."
+],
+"Katanya yang jukung paling lucu.": [
+"They say the jukung one is the funniest.",
+"Jarnya nang jukung paling lucu."
+],
+"Aku pilih kursi tengah. Lehernya tidak pegal.": [
+"I pick the middle seats. Easier on the neck.",
+"Aku mamilih kursi tangah. Gulunya kada pagal."
+],
+"Popcornku habis sebelum iklannya selesai.": [
+"My popcorn was gone before the ads ended.",
+"Popcornku habis sabalum iklannya tuntung."
+],
+"Mengurus surat kehilangan. Dompetku jatuh di jalan.": [
+"Filing a lost-item report. I dropped my wallet on the road.",
+"Maurusi surat kahilangan. Dumpitku gugur di jalan."
+],
+"Mau ujian SIM. Rambunya sudah kuhafal, mudah-mudahan.": [
+"Here for the licence test. I've memorised the signs, I hope.",
+"Handak ujian SIM. Rambunya sudah kuhapal, mudah-mudahan."
+],
+"Antar teman melapor. Aku saksinya.": [
+"I came with a friend to file a report. I'm the witness.",
+"Atar kawan malapur. Aku saksinya."
+],
+". Sewa": [
+". Rent",
+". Siwa"
+],
+"BERITA BANUA": [
+"BANUA NEWS",
+"BARITA BANUA"
+],
+"Dua!": [
+"Two!",
+"Dua!"
+],
+"Drama keluarga": [
+"Family drama",
+"Drama kaluarga"
+],
+"Sepuluh tahun di kota, Idris pulang membawa satu koper.": [
+"After ten years in the city, Idris comes home with one suitcase.",
+"Sapuluh tahun di kuta, Idris bulik mambawa satu kupir."
+],
+"Kebun langsat Kai sudah jadi semak. Kai sendiri tinggal di foto.": [
+"Grandpa's langsat orchard has gone wild. Grandpa himself lives on in a photo.",
+"Kabun langsat Kai sudah jadi samak. Kai saurang tinggal di putu."
+],
+"Hari pertama tangannya melepuh. Hari ketujuh ia mulai tertawa.": [
+"On the first day his hands blister. On the seventh he starts to laugh.",
+"Hari panambayan tangannya malapuh. Hari kapitu inya mulai tatawa."
+],
+"Di laci Kai ada surat: tanah ini menunggumu, bukan menyuruhmu.": [
+"In Grandpa's drawer there is a letter: this land waits for you, it does not order you.",
+"Di laci Kai ada surat: tanah ini mahadangi ikam, lain manyuruh ikam."
+],
+"Musim berikutnya, satu kampung ikut memanen.": [
+"The next season, the whole village joins the harvest.",
+"Musim imbahnya, sakampungan umpat mangatam."
+],
+"Tamat": [
+"The End",
+"Tamat"
+],
+"Komedi, tiga sahabat": [
+"Comedy, three friends",
+"Komedi, talu kawalan"
+],
+"Jukungnya bocor. Semangatnya tidak.": [
+"The jukung leaks. Their spirit does not.",
+"Jukungnya bocor. Samangatnya kada."
+],
+"Satu! Dua! Satu! Dua lagi!": [
+"One! Two! One! Two again!",
+"Satu! Dua! Satu! Dua lagi!"
+],
+"Lomba terbesar tahun ini dimulai.": [
+"The biggest race of the year begins.",
+"Lomba paling ganal tahun ini dimulai."
+],
+"Udin menimba, Jali mendayung, Sani berdoa.": [
+"Udin bails, Jali paddles, Sani prays.",
+"Udin manimba, Jali bakayuh, Sani badu’a."
+],
+"Menang sejengkal. Tenggelam sejengkal sesudahnya.": [
+"They win by a hand's width. A hand's width later, they sink.",
+"Manang sajangkal. Tinggalam sajangkal imbahnya."
+],
+"Petualangan, sedikit seram": [
+"Adventure, a little spooky",
+"Patualangan, sadikit manakutakan"
+],
+"Dua peneliti masuk goa sebelum hujan turun.": [
+"Two researchers enter the cave before the rain.",
+"Dua paneliti masuk goa sabalum hujan turun."
+],
+"Lampu pertama padam di belokan ketiga.": [
+"The first lamp dies at the third bend.",
+"Lampu panambayan pajah di bilokan katalu."
+],
+"Ctek.": [
+"Click.",
+"Citik."
+],
+"Lalu ada yang menyapa dari kegelapan.": [
+"Then something greets them from the dark.",
+"Imbah itu ada nang manyapa matan kakadapan."
+],
+"Permisi?": [
+"Excuse me?",
+"Parmisi?"
+],
+"Kukang dan kunang-kunang. Yang satu pemalu, yang seribu penunjuk jalan.": [
+"A slow loris and fireflies. One is shy, a thousand light the way.",
+"Kukang wan kunang-kunang. Nang saikung panyupan, nang saribu panunjuk jalan."
+],
+"Di dinding itu ada gambar tangan. Kecil, seperti tangan anak-anak.": [
+"On that wall is a handprint. Small, like a child's.",
+"Di dinding itu ada gambar tangan. Halus, kaya tangan kakanakan."
+],
+". Tiket ada di loket belakang.": [
+". Tickets at the counter in the back.",
+". Tiket ada di lukit balakang."
+],
+"{} Upah {}.": [
+"{} Pay {}.",
+"{} Upah {}."
+],
+"Bantu menyapu": [
+"Help sweep",
+"Bantui manyapu"
+],
+"Jaga amanah, sekecil apa pun titipannya.": [
+"Keep a trust, however small it is.",
+"Jaga amanah, sakecil apa gin titipannya."
+],
+"Tetangga yang susah didatangi dulu, sebelum ia datang meminta.": [
+"Visit a neighbour in need before they have to ask.",
+"Tatangga nang susah didatangi dahulu, sabalum inya datang maminta."
+],
+"Berkata jujur saat berdagang, itu juga ibadah.": [
+"Being honest in trade is worship too.",
+"Bapandir jujur pas badagang, itu jua ibadah."
+],
+"Sungai dan hutan ini titipan. Jangan kotori airnya.": [
+"These rivers and forests are entrusted to us. Don't foul the water.",
+"Sungai wan hutan ini titipan. Jangan dirigati banyunya."
+],
+"Maafkan lebih dulu. Hati jadi ringan.": [
+"Be the first to forgive. Your heart grows lighter.",
+"Maafakan labih dahulu. Hati jadi ringan."
+],
+"Pandai menahan jari sebelum menyebarkan kabar.": [
+"Learn to hold your finger before spreading news.",
+"Pintar-pintar manahani jari sabalum manyabarakan habar."
+],
+"Salat {} sudah dikerjakan. Duduk dulu, atau baca Al-Qur’an sebentar.": [
+"You have already prayed {}. Sit a while, or read the Qur'an.",
+"Sambahyang {} sudah digawi. Duduk dahulu, atau baca Al-Qur’an satumat."
+],
+"Waktu {} masih lama, pukul {}. Boleh duduk dulu.": [
+"{} is still a while off, at {}. You can sit for now.",
+"Waktu {} magun lawas, pukul {}. Kawa duduk dahulu."
+],
+"Khutbah Jumat": [
+"Friday sermon",
+"Khutbah Jumahat"
+],
+"Salat {}": [
+"{} prayer",
+"Sambahyang {}"
+],
+"Assalamualaikum warahmatullah": [
+"Assalamualaikum warahmatullah",
+"Assalamualaikum warahmatullah"
+],
+"Salat {} berjamaah selesai. Badan dan pikiran lebih ringan.": [
+"{} prayer in congregation is done. Body and mind feel lighter.",
+"Sambahyang {} bajamaah tuntung. Awak wan pikiran labih ringan."
+],
+"Salat {} selesai. Badan dan pikiran lebih ringan.": [
+"{} prayer is done. Body and mind feel lighter.",
+"Sambahyang {} tuntung. Awak wan pikiran labih ringan."
+],
+"Selesai satu halaman. Hati lebih tenang.": [
+"One page done. Your heart is calmer.",
+"Tuntung satu halaman. Hati labih tanang."
+],
+"Mari, saf depan masih ada.": [
+"Come, there's still room in the front row.",
+"Ayu, saf muka masih ada."
+],
+"Sebentar lagi iqamah.": [
+"The iqamah is about to be called.",
+"Satumat lagi iqamah."
+],
+"Sandalnya sudah ditata? Supaya tidak tertukar.": [
+"Did you line up your sandals? So they don't get mixed up.",
+"Sandalnya sudah ditata? Supaya kada taganti."
+],
+"Imam": [
+"Imam",
+"Imam"
+],
+"Luruskan saf, rapatkan barisan.": [
+"Straighten the rows, close the gaps.",
+"Lurusakan saf, rapatakan barisan."
+],
+"Selamat datang. Yang jauh merapat, yang dekat bergeser.": [
+"Welcome. Those far away come closer, those close make room.",
+"Salamat datang. Nang jauh marapat, nang parak bagisir."
+],
+"Ustaz": [
+"Ustaz",
+"Ustaz"
+],
+"Pelan-pelan saja. Yang penting bacaannya benar dulu.": [
+"Take it slowly. Getting the recitation right comes first.",
+"Pilan-pilan haja. Nang panting bacaannya bujur dahulu."
+],
+"Mereka paling semangat kalau hafalannya disimak bergantian.": [
+"They're keenest when they take turns reciting from memory.",
+"Buhannya paling samangat amun hapalannya disimak bagantian."
+],
+"Hari ini belajar adab: salam dulu, baru bertanya.": [
+"Today we learn manners: greet first, then ask.",
+"Hari ini balajar adab: salam dahulu, hanyar batakun."
+],
+"Habis mengaji baru boleh main layangan.": [
+"Kites only after Qur'an class.",
+"Habis mangaji hanyar kawa main kalayangan."
+],
+"Ustaznya baik. Kalau salah, disuruh ulang, tidak dimarahi.": [
+"The ustaz is kind. If we slip, we try again, no scolding.",
+"Ustaznya baik. Amun salah, disuruh maulang, kada disariki."
+],
+"Istirahat sebentar. Di sini paling sejuk.": [
+"A short rest. It's coolest in here.",
+"Istirahat satumat. Di sini paling sajuk."
+],
+"Menunggu waktu salat sambil membaca.": [
+"Waiting for prayer time, reading meanwhile.",
+"Mahadangi waktu sambahyang sambil mambaca."
+],
+"Tadi motorku mogok. Untung dekat masjid.": [
+"My motorbike broke down. Luckily near a mosque.",
+"Tadi muturku mogok. Untung parak masjid."
+],
+"Airnya dingin, wudu jadi segar.": [
+"The water is cold, ablution feels fresh.",
+"Banyunya dingin, bawudu jadi sagar."
+],
+"Kaum masjid": [
+"Mosque keeper",
+"Kaum masjid"
+],
+"Karpetnya baru dijemur. Pian duduk saja, tidak apa-apa.": [
+"The carpet has just been aired. Go ahead and sit.",
+"Karpetnya hanyar dijamur. Pian duduk haja, kada papa."
+],
+"Yang memukul bedug bergiliran. Sore ini giliran anak-anak.": [
+"We take turns on the drum. This afternoon is the children's turn.",
+"Nang mamukul baduk bagiliran. Kamarian ini giliran kakanakan."
+],
+"Kotak amal ini untuk listrik, air, dan buka puasa nanti.": [
+"This box pays for power, water, and the fast-breaking meals.",
+"Kutak amal ini gasan listrik, banyu, wan buka puasa kaina."
+],
+"Kalau lupa bawa sarung, ambil di lemari. Nanti kembalikan.": [
+"If you forgot your sarong, take one from the cupboard. Bring it back later.",
+"Amun kada ingat mambawa tapih, ambil di lamari. Kaina bulikakan."
+],
+"Salat {} berjamaah": [
+"{} prayer in congregation",
+"Sambahyang {} bajamaah"
+],
+"Duduk di karpet": [
+"Sit on the carpet",
+"Duduk di karpet"
+],
+"Sejuk dan tenang. Tenagamu bertambah.": [
+"Cool and calm. Your energy rises.",
+"Sajuk wan tanang. Tanaga ikam batambah."
+],
+"Baca Al-Qur’an": [
+"Read the Qur'an",
+"Baca Al-Qur’an"
+],
+"Ambil Al-Qur’an": [
+"Take a Qur'an",
+"Ambil Al-Qur’an"
+],
+"Pukul bedug": [
+"Beat the drum",
+"Pukul baduk"
+],
+"Bedug dipukul saat masuk waktu salat. Berikutnya {}, pukul {}.": [
+"The drum is beaten at prayer time. Next is {}, at {}.",
+"Baduk dipukul pas masuk waktu sambahyang. Imbahnya {}, pukul {}."
+],
+"Sudah dipukul. Biarkan orang mendengar azannya.": [
+"Already done. Let people hear the call to prayer.",
+"Sudah dipukul. Biarakan urang mandangar azannya."
+],
+"Dung, dung, dung. Orang-orang mulai berdatangan.": [
+"Boom, boom, boom. People start to arrive.",
+"Dung, dung, dung. Urang mulai badatangan."
+],
+"Kotak amal": [
+"Donation box",
+"Kotak amal"
+],
+"Lantainya bersih. Kaum masjid mengucapkan terima kasih.": [
+"The floor is clean. The mosque keeper thanks you.",
+"Lantainya barasih. Kaum masjid mangucapakan tarima kasih."
+],
+"Sandal dilepas dulu. Jadwal salat di dinding atas: {} berikutnya.": [
+"Shoes off first. The prayer times are up on the wall: {} is next.",
+"Sandal dilapas dahulu. Jadwal sambahyang di dinding atas: {} salanjutnya."
+],
+"Pastor": [
+"Priest",
+"Pastor"
+],
+"Pendeta": [
+"Pastor",
+"Pandeta"
+],
+"Hari ini kita belajar tentang memberi tanpa menghitung.": [
+"Today we learn about giving without counting.",
+"Hari ini kita balajar tentang mambari kada mahitung."
+],
+"Silakan duduk di mana saja. Pintu ini terbuka untuk semua.": [
+"Please sit anywhere. This door is open to everyone.",
+"Silakan duduk di mana haja. Lawang ini tabuka gasan samunyaan urang."
+],
+"Selamat datang. Duduklah selama yang kamu perlu.": [
+"Welcome. Sit as long as you need.",
+"Salamat datang. Duduk ha salawas nang ikam handaki."
+],
+"Sore nanti latihan paduan suara. Suara sumbang juga diterima.": [
+"Choir practice this afternoon. Off-key voices welcome too.",
+"Kamarian kaina latihan paduan suara. Suara manyumbang jua ditarima."
+],
+"Kemarin kami membungkus sembako untuk korban banjir. Yang menerima dari mana saja.": [
+"Yesterday we packed food for flood victims. It goes to anyone, whoever they are.",
+"Samalam kami mambungkusi sambaku gasan nang kana banjir. Nang manarima matan mana haja."
+],
+"Ssst. Nanti sesudah ibadah kita mengobrol.": [
+"Shh. We'll talk after the service.",
+"Ssst. Kaina imbah ibadah kita bapandiran."
+],
+"Lagunya bagus tadi. Merinding.": [
+"That hymn was lovely. I got goosebumps.",
+"Lagunya bagus tadi. Marinding."
+],
+"Duduk sebentar sebelum pulang kerja.": [
+"Just sitting a while before heading home from work.",
+"Duduk satumat sabalum bulik matan gawian."
+],
+"Ibuku dulu yang merangkai bunga di altar.": [
+"My mother used to arrange the altar flowers.",
+"Umaku dahulu nang marangkai kambang di altar."
+],
+"Natal kemarin tetangga ikut menjaga parkir. Kami gantian saat Lebaran.": [
+"Last Christmas the neighbours helped with parking. We return the favour at Eid.",
+"Natal samalam tatangga umpat manjagaakan parkir. Kami bagantian pas hari raya."
+],
+"Hening. Tenagamu bertambah.": [
+"Silence. Your energy rises.",
+"Hining. Tanaga ikam batambah."
+],
+"Ganti bunga altar": [
+"Change the altar flowers",
+"Ganti kambang altar"
+],
+"Bunga yang layu diganti dengan yang segar.": [
+"The wilted flowers are replaced with fresh ones.",
+"Kambang nang layu diganti lawan nang sagar."
+],
+"Kotak persembahan": [
+"Offering box",
+"Kotak parsambahan"
+],
+"Lantainya bersih. Pengurus gereja mengucapkan terima kasih.": [
+"The floor is clean. The church caretaker thanks you.",
+"Lantainya barasih. Pangurus garija mangucapakan tarima kasih."
+],
+"Coba orgel": [
+"Try the organ",
+"Cuba orgel"
+],
+"Nadanya memenuhi ruangan. Beberapa orang ikut bersenandung.": [
+"The notes fill the room. A few people hum along.",
+"Nadanya mamanuhi ruangan. Babarapa urang umpat basanandung."
+],
+"{}% dari {} = ?": [
+"{}% of {} = ?",
+"{}% matan {} = ?"
+],
+"{}x + {} = {}. Berapa x?": [
+"{}x + {} = {}. What is x?",
+"{}x + {} = {}. Barapa x?"
+],
+"x² = {}, x positif. Berapa x?": [
+"x² = {}, x is positive. What is x?",
+"x² = {}, x positip. Barapa x?"
+],
+"{}, {}, {}, {}, berapa berikutnya?": [
+"{}, {}, {}, {}, what comes next?",
+"{}, {}, {}, {}, barapa imbahnya?"
+],
+"Jika f(x) = {}x − {}, berapa f({})?": [
+"If f(x) = {}x − {}, what is f({})?",
+"Amun f(x) = {}x − {}, barapa f({})?"
+],
+"Coba kerjakan di papan: {}": [
+"Try it on the board: {}",
+"Cuba gawi di papan: {}"
+],
+"Hampir. Jawabannya {}. Besok coba lagi, lah.": [
+"Close. The answer is {}. Try again tomorrow.",
+"Parak. Jawabannya {}. Isuk cuba lagi, lah."
+],
+"Betul! Seisi kelas bertepuk tangan.": [
+"Correct! The whole class claps.",
+"Bujur! Saisi kalas batapuk tangan."
+],
+"Betul! Gurunya mengacungkan jempol.": [
+"Correct! The teacher gives a thumbs up.",
+"Bujur! Gurunya maacungakan jampul."
+],
+"paling utara": [
+"furthest north",
+"paling utara"
+],
+"paling selatan": [
+"furthest south",
+"paling salatan"
+],
+"paling timur": [
+"furthest east",
+"paling timur"
+],
+"paling barat": [
+"furthest west",
+"paling barat"
+],
+"Lihat petanya. Dari tiga kecamatan ini, mana yang letaknya {}?": [
+"Look at the map. Of these three districts, which one is {}?",
+"Lihati petanya. Matan talu kacamatan ini, mana nang wadahnya {}?"
+],
+"Betul, {}.": [
+"Correct, {}.",
+"Bujur, {}."
+],
+"Bukan. Yang {} {}.": [
+"No. The one {} is {}.",
+"Lain. Nang {} {}."
+],
+"Ruang kelas": [
+"Classroom",
+"Ruang kalas"
+],
+"Dosen": [
+"Lecturer",
+"Dosen"
+],
+"Bicara dengan dosen": [
+"Talk to the lecturer",
+"Bapandir lawan dosen"
+],
+"Bicara dengan guru": [
+"Talk to the teacher",
+"Bapandir lawan guru"
+],
+"Kebetulan sekali. Anak-anak senang kalau ada tamu.": [
+"Perfect timing. The children love having a guest.",
+"Kabatulan banar. Kakanakan himung amun ada tamu."
+],
+"Silakan masuk. Kami baru sampai bab dua.": [
+"Come in. We've only reached chapter two.",
+"Silakan masuk. Kami hanyar sampai bab dua."
+],
+"Kelasnya kosong. Saya merapikan nilai dulu.": [
+"The class is empty. I'm tidying up the grades.",
+"Kalasnya kusung. Ulun marapikan nilai dahulu."
+],
+"Anak-anak sudah pulang. Papan tulisnya boleh dipakai.": [
+"The children have gone home. You can use the board.",
+"Kakanakan sudah bulik. Papan tulisnya kawa dipakai."
+],
+"Ada yang bisa kubantu?": [
+"Can I help you?",
+"Ada nang kawa kubantu?"
+],
+"Nomor lima belum ketemu. Kamu tahu?": [
+"I'm stuck on number five. Do you know it?",
+"Nomor lima balum tadapat. Ikam tahu?"
+],
+"Sebentar lagi istirahat. Aku mau beli pentol.": [
+"Break is coming. I'm going to buy meatballs.",
+"Satumat lagi istirahat. Aku handak tukar pentol."
+],
+"Besok ulangan. Jangan ingatkan aku.": [
+"There's a test tomorrow. Don't remind me.",
+"Isuk ulangan. Jangan diingatakan aku."
+],
+"Cita-citaku jadi pilot. Atau pemain bola. Atau dua-duanya.": [
+"I want to be a pilot. Or a footballer. Or both.",
+"Cita-citaku jadi pilot. Atau pamain bal. Atau dua-duanya."
+],
+"Tadi aku maju ke papan. Lututku gemetar, tapi benar.": [
+"I went up to the board earlier. My knees shook, but I got it right.",
+"Tadi aku maju ka papan. Lintuhutku manggatar, tagal bujur."
+],
+"Skripsiku judulnya sudah. Isinya belum.": [
+"My thesis has a title. Just no contents yet.",
+"Skripsiku judulnya sudah. Isinya balum."
+],
+"Kuliah pagi, kerja sore. Yang penting lulus.": [
+"Classes in the morning, work in the afternoon. Graduating is what matters.",
+"Kuliah baisukan, bagawi kamarian. Nang panting lulus."
+],
+"Absenku tinggal satu. Jadi aku tidak boleh sakit.": [
+"I have one absence left. So I can't get sick.",
+"Absenku tinggal satu. Jadi aku kada kawa sakit."
+],
+"Maju ke papan tulis": [
+"Go up to the board",
+"Maju ka papan tulis"
+],
+"Tebak letak kecamatan": [
+"Guess the district's place",
+"Tangguh wadah kacamatan"
+],
+"Baca buku kelas": [
+"Read a class book",
+"Baca buku kalas"
+],
+"Duduk di bangku kelas": [
+"Sit at a desk",
+"Duduk di bangku kalas"
+],
+"Gurunya menoleh. Kamu pura-pura membuka buku.": [
+"The teacher looks over. You pretend to open a book.",
+"Gurunya manoleh. Ikam pura-pura mambuka buku."
+],
+"Ikut belajar": [
+"Join the lesson",
+"Umpat balajar"
+],
+"Ruang kuliah": [
+"Lecture room",
+"Ruang kuliah"
+],
+"Resepsionis": [
+"Receptionist",
+"Rasapsionis"
+],
+"Kamarnya masih atas nama {}. Ada yang bisa dibantu?": [
+"The room is still under the name {}. How can I help?",
+"Kamarnya masih atas ngaran {}. Ada nang kawa dibantu?"
+],
+"Keperluan lain": [
+"Something else",
+"Kaperluan lain"
+],
+"Selamat datang di {}. Kamar semalam {}, sudah termasuk sarapan.": [
+"Welcome to {}. A night is {}, breakfast included.",
+"Salamat datang di {}. Kamar samalaman {}, sudah tamasuk sarapan."
+],
+"penginapan kami": [
+"our inn",
+"panginapan kami"
+],
+"Ambil kamarnya": [
+"Take the room",
+"Ambil kamarnya"
+],
+"Lihat-lihat dulu": [
+"Just looking",
+"Malihat-lihat dahulu"
+],
+":) Terima kasih. Kamarnya di sebelah kanan, di balik dinding kayu itu.": [
+":) Thank you. Your room is on the right, behind that wooden wall.",
+":) Tarima kasih. Kamarnya di subalah kanan, di balik dinding kayu itu."
+],
+"Sarapan boleh diambil kapan saja di meja panjang.": [
+"Breakfast is on the long table, any time you like.",
+"Sarapan kawa diambil pabila haja di meja panjang."
+],
+"Restoran": [
+"Restaurant",
+"Rastoran"
+],
+"Kamar ini untuk tamu. Daftar dulu di resepsi.": [
+"This room is for guests. Check in at the desk first.",
+"Kamar ini gasan tamu. Daptar dahulu di resepsi."
+],
+"Hotel": [
+"Hotel",
+"Hotel"
+],
+"Bicara dengan resepsionis": [
+"Talk to the receptionist",
+"Bapandir lawan rasapsionis"
+],
+"Daftar di resepsi": [
+"Check in at the desk",
+"Daptar di resepsi"
+],
+"Ambil brosur wisata": [
+"Take a travel brochure",
+"Ambil brosur wisata"
+],
+"Brosurnya habis. Besok dicetak lagi.": [
+"No brochures left. More will be printed tomorrow.",
+"Brosurnya habis. Isuk dicitak lagi."
+],
+"Brosur wisata": [
+"Travel brochure",
+"Brosur wisata"
+],
+"Yang terdekat dari penginapan ini.": [
+"The closest ones to this inn.",
+"Nang paling parak matan panginapan ini."
+],
+"Sudah pernah kamu datangi": [
+"You've been there",
+"Sudah suah ikam datangi"
+],
+"Belum pernah kamu datangi": [
+"You haven't been there yet",
+"Balum suah ikam datangi"
+],
+"Kasurnya empuk. Tapi kamu belum mengantuk.": [
+"The bed is soft. But you're not sleepy yet.",
+"Kasurnya lamak. Tapi ikam balum mangantuk."
+],
+"Kamarnya sejuk dan tenang.": [
+"The room is cool and quiet.",
+"Kamarnya sajuk wan tanang."
+],
+"Tenagamu pulih sepenuhnya. Sarapan sudah menunggu.": [
+"You're fully rested. Breakfast is waiting.",
+"Tanaga ikam pulih samunyaan. Sarapan sudah mahadangi."
+],
+"Setrika baju": [
+"Iron your clothes",
+"Satrika baju"
+],
+"Baju licin, siap jalan-jalan.": [
+"Crisp clothes, ready to go out.",
+"Baju lincir, siap bajalanan."
+],
+"Ambil sarapan": [
+"Get breakfast",
+"Ambil sarapan"
+],
+"Perutmu masih penuh. Sarapannya tidak lari.": [
+"You're still full. Breakfast isn't going anywhere.",
+"Parut ikam masih hibak. Sarapannya kada bukah."
+],
+"Nasi kuning, telur, dan teh panas. Gratis untuk tamu kamar.": [
+"Yellow rice, egg and hot tea. Free for guests.",
+"Nasi kuning, hintalu, wan teh panas. Gratis gasan tamu kamar."
+],
+"Lapak ikan": [
+"Fish stall",
+"Lapak iwak"
+],
+"Untuk haruan bakar": [
+"For grilled snakehead",
+"Gasan haruan babanam"
+],
+"Kecil, paling gurih": [
+"Small, the tastiest",
+"Halus, paling gurih"
+],
+"Enak dipaliat": [
+"Good in paliat",
+"Nyaman dipaliat"
+],
+"Digoreng kering": [
+"Fried crisp",
+"Diguring karing"
+],
+"Masih melompat": [
+"Still jumping",
+"Masih malumpat"
+],
+"Segenggam penuh": [
+"A full handful",
+"Sakamal hibak"
+],
+"Udang galah besar": [
+"Big river prawns",
+"Hundang galah ganal"
+],
+"Haruan ini subuh tadi masih di rawa Kelua.": [
+"This snakehead was still in the Kelua swamp at dawn.",
+"Haruan ini subuh tadi masih di rawa Kelua."
+],
+"Papuyunya masih hidup. Hati-hati, melompat.": [
+"The climbing perch are still alive. Careful, they jump.",
+"Papuyunya masih hidup. Ati-ati, malumpat."
+],
+"Mau dibersihkan sekalian? Tidak bayar.": [
+"Want it cleaned too? No charge.",
+"Handak dibarasihi sakalian? Kada bayar."
+],
+"Lapak ayam": [
+"Poultry stall",
+"Lapak hayam"
+],
+"Ayamnya dari kandang sendiri, tidak pakai suntik.": [
+"Chickens from my own coop, no injections.",
+"Hayamnya matan kandang saurang, kada pakai suntik."
+],
+"Mau yang hidup untuk dipelihara juga ada.": [
+"I've got live ones to raise, too.",
+"Handak nang hidup gasan diingu jua ada."
+],
+"Lapak telur": [
+"Egg stall",
+"Lapak hintalu"
+],
+"Telur ayam kampung": [
+"Free-range eggs",
+"Hintalu hayam kampung"
+],
+"Susu segar pagi ini": [
+"Fresh milk, this morning's",
+"Susu sagar baisukan ini"
+],
+"Telurnya masih hangat. Ayamnya baru saja ribut.": [
+"The eggs are still warm. The hens were just making a fuss.",
+"Hintalunya magun hangat. Hayamnya hanyar tu ribut."
+],
+"Pecah satu kuganti dua. Asal jangan disengaja.": [
+"Break one and I'll give you two. As long as it's not on purpose.",
+"Pacah satu kuganti dua. Asal jangan disengaja."
+],
+"Lapak sayur": [
+"Vegetable stall",
+"Lapak sayur"
+],
+"Seikat campur": [
+"A mixed bunch",
+"Sakabat campur"
+],
+"Dipetik subuh": [
+"Picked at dawn",
+"Dipatik subuh"
+],
+"Merah semua": [
+"All red",
+"Habang samunyaan"
+],
+"Baru dicabut": [
+"Just pulled up",
+"Hanyar dicabut"
+],
+"Kangkungnya dipetik subuh. Lihat, masih berembun.": [
+"The water spinach was picked at dawn. Look, still dewy.",
+"Kangkungnya dipatik subuh. Lihati, magun baambun."
+],
+"Beli dua ikat, lah. Satu untuk pian, satu untuk mertua.": [
+"Take two bunches. One for you, one for your in-laws.",
+"Tukar dua kabat, lah. Satu gasan pian, satu gasan martua."
+],
+"Sayurnya murah, senyumnya gratis.": [
+"The vegetables are cheap, the smile is free.",
+"Sayurnya murah, takurihingnya gratis."
+],
+"Lapak bumbu": [
+"Spice stall",
+"Lapak bumbu"
+],
+"Pedasnya jujur": [
+"Honestly hot",
+"Padasnya jujur"
+],
+"Racikan sendiri": [
+"My own blend",
+"Racikan saurang"
+],
+"Madu wanyi hutan": [
+"Wild forest honey",
+"Madu wanyi hutan"
+],
+"Cabai naik lagi. Yang tidak naik cuma kesabaran pembeli.": [
+"Chillies went up again. The only thing not rising is buyers' patience.",
+"Lumbuk naik lagi. Nang kada naik cuma kasabaran panukar."
+],
+"Bumbu habangnya sudah kuulek. Tinggal masuk wajan.": [
+"I've already ground the red spice paste. Straight into the pan.",
+"Bumbu habangnya sudah kuulek. Tinggal masuk rinjing."
+],
+"Lapak buah": [
+"Fruit stall",
+"Lapak buah"
+],
+"Seikat": [
+"A bunch",
+"Sakabat"
+],
+"Wangi sampai ke rumah": [
+"You'll smell it all the way home",
+"Harum sampai ka rumah"
+],
+"Boleh dicium dulu": [
+"Smell it first",
+"Kawa dicium dahulu"
+],
+"Cicip satu dulu. Kalau tidak manis, jangan dibeli.": [
+"Taste one first. If it's not sweet, don't buy it.",
+"Rasai saikung dahulu. Amun kada manis, jangan ditukar."
+],
+"Langsatnya dari Tanjung asli, bukan yang mengaku-ngaku.": [
+"Real Tanjung langsat, not the pretenders.",
+"Langsatnya matan Tanjung asli, lain nang mangaku-ngaku."
+],
+"Semangka ini bunyinya bagus. Coba ketuk.": [
+"This watermelon sounds right. Give it a knock.",
+"Samangka ini bunyinya bagus. Cuba tuktuk."
+],
+"Lapak wadai": [
+"Cake stall",
+"Lapak wadai"
+],
+"Bingka, untuk, dan cincin": [
+"Bingka, untuk and cincin cakes",
+"Bingka, untuk, wan cincin"
+],
+"Ketan bambu bakar": [
+"Sticky rice grilled in bamboo",
+"Ketan paring babanam"
+],
+"Kerupuk ikan": [
+"Fish crackers",
+"Karupuk iwak"
+],
+"Bingkanya masih panas. Tunggu dingin kalau sabar.": [
+"The bingka is still hot. Wait for it to cool, if you can.",
+"Bingkanya masih panas. Hadangi dingin amun sabar."
+],
+"Untuk-untuknya tinggal sedikit. Orang kantor borong tadi.": [
+"Only a few untuk left. The office crowd cleaned me out.",
+"Untuk-untuknya tinggal sadikit. Urang kantur mamborong tadi."
+],
+"Sembako": [
+"Staples",
+"Sambaku"
+],
+"Beras baru datang. Untuk warung kuberi harga agen.": [
+"Rice just came in. Agent price for shop owners.",
+"Baras hanyar datang. Gasan warung kubari haraga agin."
+],
+"Minyak ambil dua dus, kuantar sampai depan pintu.": [
+"Take two boxes of oil and I'll deliver to your door.",
+"Minyak ambil dua dus, kuatari sampai muka lawang."
+],
+"Lapak baju": [
+"Clothes stall",
+"Lapak baju"
+],
+"Kausnya katun, tidak panas dipakai siang.": [
+"Cotton shirts, not hot in the daytime.",
+"Kausnya katun, kada panas dipakai siang."
+],
+"Warnanya tidak luntur. Aku sendiri yang memakai.": [
+"The colours don't run. I wear them myself.",
+"Warnanya kada luntur. Aku saurang nang mamakai."
+],
+"Pengepul": [
+"Produce buyer",
+"Pangumpul"
+],
+"Bawa hasil kebun? Kutimbang jujur, kubayar tunai.": [
+"Brought your harvest? Honest scales, cash in hand.",
+"Bawa hasil kabun? Kutimbang jujur, kubayar kuntan."
+],
+"Ikan sungai laku cepat. Bawa saja, berapa pun.": [
+"River fish sells fast. Bring it, any amount.",
+"Iwak sungai payu lakas. Bawa haja, barapa gin."
+],
+"Bibitnya dari kebun sendiri. Disiram tiap sore, lah.": [
+"Seedlings from my own garden. Water them every afternoon.",
+"Bibitnya matan kabun saurang. Disirami saban kamarian, lah."
+],
+"Duduk sini kalau capek. Tikarnya cukup untuk berdua.": [
+"Sit here if you're tired. The mat fits two.",
+"Duduk sini amun uyuh. Tikarnya cukup gasan badua."
+],
+"Boleh ditawar, asal jangan sampai aku menangis.": [
+"You can haggle, just don't make me cry.",
+"Kawa ditawar, asal jangan sampai aku manangis."
+],
+"Harga pas, tapi coba sebut dulu.": [
+"Fixed price, but go on, name yours.",
+"Haraga pas, tapi cuba sebut dahulu."
+],
+"Pian mau berapa memangnya?": [
+"How much did you have in mind?",
+"Pian handak barapa mimangnya?"
+],
+"Kurang sedikit, lah": [
+"A little less?",
+"Kurang sadikit, lah"
+],
+"Kalau langganan, dapat harga baik?": [
+"A good price for a regular?",
+"Amun langganan, dapat haraga baik?"
+],
+"Setengah harga!": [
+"Half price!",
+"Satangah haraga!"
+],
+":) Ya sudah, untuk pian saja. Jangan bilang yang lain.": [
+":) All right, just for you. Don't tell the others.",
+":) Lah sudah, gasan pian haja. Jangan padahakan nang lain."
+],
+":) Baiklah. Hitung-hitung penglaris.": [
+":) Fine. Call it a lucky first sale.",
+":) Ayuha. Hitung-hitung palaris."
+],
+":o Setengah? Itu harga untuk mertua, dan mertuaku pun tidak kuberi.": [
+":o Half? That's a price for in-laws, and even mine don't get it.",
+":o Satangah? Itu haraga gasan martua, wan martuaku gin kada kubari."
+],
+":) Setengah boleh. Barangnya juga setengah.": [
+":) Half price, sure. Half the goods, too.",
+":) Satangah kawa. Barangnya jua satangah."
+],
+"Aduh, belum bisa. Modalnya saja sudah segitu.": [
+"Oh, I can't. That's what it cost me.",
+"Aduh, balum kawa. Mudalnya haja sudah sagitu."
+],
+"Harga turun 10% selama kamu di pasar.": [
+"Prices are down 10% while you're at the market.",
+"Haraga turun 10% salawas ikam di pasar."
+],
+"Harga turun 16% selama kamu di pasar.": [
+"Prices are down 16% while you're at the market.",
+"Haraga turun 16% salawas ikam di pasar."
+],
+"Paket bahan masak": [
+"Cooking kits",
+"Paket bahan bamasak"
+],
+"Tawar dulu": [
+"Haggle first",
+"Tawar dahulu"
+],
+"Bahan {} lengkap di tas. Tinggal dimasak di rumah.": [
+"Everything for {} is in your bag. Just cook it at home.",
+"Bahan {} langkap di tas. Tinggal dimasak di rumah."
+],
+"Lihat dagangannya": [
+"See the goods",
+"Lihat dagangannya"
+],
+"Pilih ikan": [
+"Choose fish",
+"Pilih iwak"
+],
+"Beli ayam dan ternak": [
+"Buy chicken and livestock",
+"Tukar hayam wan tarnak"
+],
+"Beli telur": [
+"Buy eggs",
+"Tukar hintalu"
+],
+"Pilih sayur": [
+"Choose vegetables",
+"Pilih sayur"
+],
+"Beli bumbu": [
+"Buy spices",
+"Tukar bumbu"
+],
+"Rak sembako": [
+"Staples shelf",
+"Rak sambaku"
+],
+"Stok untuk warung": [
+"Stock for the shop",
+"Stok gasan warung"
+],
+"Jual hasil kebun": [
+"Sell your harvest",
+"Jual hasil kabun"
+],
+"Komputer perpustakaan": [
+"Library computer",
+"Komputer parpustakaan"
+],
+"Gratis, satu orang satu jam.": [
+"Free, one hour per person.",
+"Gratis, satu urang satu jam."
+],
+"Belajar aman di internet": [
+"Learn to stay safe online",
+"Balajar aman di internet"
+],
+"Tiga soal keamanan akun": [
+"Three questions on account safety",
+"Talu soal kaamanan akun"
+],
+"Latihan pengetahuan umum": [
+"General knowledge practice",
+"Latihan pangatahuan umum"
+],
+"Belajar tentang Tabalong": [
+"Learn about Tabalong",
+"Balajar tentang Tabalong"
+],
+"Sejarah dan wilayah": [
+"History and places",
+"Sajarah wan wilayah"
+],
+"Baca cerita": [
+"Read a story",
+"Baca kisah"
+],
+"Koleksi cerita daerah": [
+"Local story collection",
+"Kulaksi kisah daerah"
+],
+"Pustakawan": [
+"Librarian",
+"Pustakawan"
+],
+"Bicara dengan pustakawan": [
+"Talk to the librarian",
+"Bapandir lawan pustakawan"
+],
+"Suaranya pelan-pelan, lah. Yang di pojok sedang ujian daring.": [
+"Keep it down, please. The one in the corner is taking an online exam.",
+"Suaranya pilan-pilan, lah. Nang di pojok lagi ujian daring."
+],
+"Buku yang baru datang ada di rak belakang.": [
+"New arrivals are on the back shelf.",
+"Buku nang hanyar datang ada di rak balakang."
+],
+"Baca di tempat gratis. Mengantuk juga gratis, asal tidak mendengkur.": [
+"Reading here is free. So is dozing off, as long as you don't snore.",
+"Mambaca di sini gratis. Mangantuk jua gratis, asal kada mandangkur."
+],
+"Aku baca yang gambarnya banyak.": [
+"I read the ones with lots of pictures.",
+"Aku mambaca nang gambarnya banyak."
+],
+"Kakaknya mau membacakan cerita tidak?": [
+"Will you read us a story?",
+"Kakaknya handak mambacaakan kisah kada?"
+],
+"Ini kancilnya pintar. Buayanya kasihan.": [
+"The mouse-deer is clever. I feel sorry for the crocodile.",
+"Ini kancilnya pandai. Buayanya kasihan."
+],
+"Ambil buku": [
+"Take a book",
+"Ambil buku"
+],
+"Meja pustakawan": [
+"Librarian's desk",
+"Meja pustakawan"
+],
+"Pakai komputer": [
+"Use a computer",
+"Pakai komputer"
+],
+"Duduk dan baca": [
+"Sit and read",
+"Duduk wan baca"
+],
+"Rebahan sambil baca": [
+"Lie back and read",
+"Babaring sambil baca"
+],
+"Empuk. Buku apa pun jadi menarik.": [
+"So soft. Any book becomes interesting.",
+"Lamak. Buku apa gin jadi manarik."
+],
+"Filmnya sedang diputar. Duduk dulu.": [
+"The film is playing. Take a seat.",
+"Filmnya lagi diputar. Duduk dahulu."
+],
+"Tiketnya sudah ada. Mau ganti film?": [
+"You already have a ticket. Want a different film?",
+"Tiketnya sudah ada. Handak ganti film?"
+],
+"Tiket “{}” di tangan. Pilih kursimu.": [
+"You have a ticket to “{}”. Pick your seat.",
+"Tiket “{}” di tangan. Pilih kursi ikam."
+],
+"Ketiga filmnya sudah kamu tonton. Penjaga loket mulai hafal wajahmu.": [
+"You've seen all three films. The ticket clerk knows your face now.",
+"Katalu filmnya sudah ikam tonton. Panjaga lukit mulai hapal muha ikam."
+],
+"Lampu menyala. Seisi ruangan bertepuk tangan.": [
+"The lights come up. The whole room applauds.",
+"Lampu manyala. Saisi ruangan batapuk tangan."
+],
+"Bioskop": [
+"Cinema",
+"Bioskop"
+],
+"Ssst! Lagi seru.": [
+"Shh! This is the good part.",
+"Ssst! Lagi rami."
+],
+"Nanti ceritanya. Lihat dulu.": [
+"Talk later. Watch first.",
+"Kaina kisahnya. Lihat dahulu."
+],
+"Popcornnya geser sedikit, lah.": [
+"Pass the popcorn over a bit.",
+"Popcornnya gisir sadikit, lah."
+],
+"Bicara dengan penjaga loket": [
+"Talk to the ticket clerk",
+"Bapandir lawan panjaga lukit"
+],
+"Beli tiket": [
+"Buy a ticket",
+"Tukar tiket"
+],
+"Beli popcorn": [
+"Buy popcorn",
+"Tukar popcorn"
+],
+"Popcornnya baru meletus. Mau yang mana?": [
+"Freshly popped. Which one would you like?",
+"Popcornnya hanyar maletus. Handak nang mana?"
+],
+"Popcorn karamel {}": [
+"Caramel popcorn {}",
+"Popcorn karamel {}"
+],
+"Popcorn dan teh dingin {}": [
+"Popcorn and iced tea {}",
+"Popcorn wan teh dingin {}"
+],
+"Renyah. Setengahnya habis sebelum film mulai.": [
+"Crunchy. Half of it is gone before the film starts.",
+"Garing. Satangahnya habis sabalum film mulai."
+],
+"Duduk di sini": [
+"Sit here",
+"Duduk di sini"
+],
+"Kursinya untuk yang bertiket. Loketnya di belakang.": [
+"Seats are for ticket holders. The counter is at the back.",
+"Kursinya gasan nang batiket. Lukitnya di balakang."
+],
+"Kamu keluar dari barisan. Tiketnya masih berlaku untuk hari ini.": [
+"You leave your row. The ticket is still good for today.",
+"Ikam kaluar matan barisan. Tiketnya masih balaku gasan hari ini."
+],
+"Mulai filmnya": [
+"Start the film",
+"Mulai filmnya"
+],
+"Dompet dan suratku hilang": [
+"I lost my wallet and papers",
+"Dumpit wan suratku hilang"
+],
+"Tenang dulu. Hilangnya di mana, kira-kira jam berapa?": [
+"Stay calm. Where did you lose it, and about what time?",
+"Tanang dahulu. Hilangnya di mana, kira-kira jam barapa?"
+],
+"Ini surat keterangan hilang. Pakai untuk mengurus KTP, SIM, dan kartu bank yang baru.": [
+"Here's a lost-item statement. Use it to replace your ID card, licence and bank card.",
+"Ini surat katerangan hilang. Pakai gasan maurusi KTP, SIM, wan kartu bank nang hanyar."
+],
+"Telepon banknya hari ini juga supaya kartunya diblokir.": [
+"Call your bank today so they block the card.",
+"Tilpun banknya hari ini jua supaya kartunya diblokir."
+],
+"Aku tertipu lewat HP": [
+"I was scammed by phone",
+"Aku tatipu liwat HP"
+],
+"Jangan hapus pesannya. Simpan tangkapan layar, nomor telepon, dan bukti transfernya.": [
+"Don't delete the messages. Keep screenshots, the phone number and the transfer receipt.",
+"Jangan hapus pesannya. Simpan tangkapan layar, nomor tilpun, wan bukti transfernya."
+],
+"Hubungi banknya sekarang, minta rekening tujuannya diperiksa. Lebih cepat lebih baik.": [
+"Contact your bank now and ask them to check the receiving account. The sooner the better.",
+"Talipun banknya wayahini, minta rekening tujuannya dipariksa. Labih lakas labih baik."
+],
+"Ingat, polisi dan bank tidak pernah meminta kode OTP atau PIN.": [
+"Remember, police and banks never ask for your OTP code or PIN.",
+"Ingat, pulisi wan bank kada suah maminta kode OTP atau PIN."
+],
+"Kalau ada kejadian darurat?": [
+"What about emergencies?",
+"Amun ada kajadian darurat?"
+],
+"Telepon 110. Gratis dan dijawab 24 jam.": [
+"Call 110. It's free and answered 24 hours a day.",
+"Tilpun 110. Gratis wan dijawab 24 jam."
+],
+"Sebutkan tempatnya dulu, baru kejadiannya. Jangan tutup telepon sebelum diminta.": [
+"Say where you are first, then what happened. Don't hang up until you're told to.",
+"Sambatakan wadahnya dahulu, hanyar kajadiannya. Jangan tutup tilpun sabalum disuruh."
+],
+"Balapan liar di jalan": [
+"Street racing",
+"Balapan liar di jalan"
+],
+"Terima kasih sudah melapor baik-baik, tidak mengejar sendiri.": [
+"Thank you for reporting it and not chasing them yourself.",
+"Tarima kasih sudah malapur baik-baik, kada maasak saurang."
+],
+"Malam ini patroli lewat sana. Kalau masih ada, hubungi lagi.": [
+"Tonight's patrol will pass there. If they're still around, call again.",
+"Malam ini patruli liwat sana. Amun magun ada, talipun pulang."
+],
+":) Selamat datang. Ada yang bisa kami bantu?": [
+":) Welcome. How can we help you?",
+":) Salamat datang. Ada nang kawa kami bantui?"
+],
+"Lapor ke petugas": [
+"Talk to the officer",
+"Lapur ka patugas"
+],
+"Latihan rambu": [
+"Practise road signs",
+"Latihan rambu"
+],
+"Ulangi ujian": [
+"Retake the test",
+"Ulangi ujian"
+],
+"Lihat peta wilayah": [
+"Look at the area map",
+"Lihat peta wilayah"
+],
+"Hujan. Jalan ke Jaro berkabut dan licin, nyalakan lampu dan kurangi laju.": [
+"It's raining. The road to Jaro is foggy and slippery: lights on, slow down.",
+"Hujan. Jalan ka Jaro bakabut wan licak, hidupi lampu wan kurangi laju."
+],
+"Pos Operasi Lilin Intan ditandai merah. Capek menyetir? Mampir saja, ada kopinya.": [
+"The Operasi Lilin Intan posts are marked in red. Tired of driving? Drop by, there's coffee.",
+"Pos Operasi Lilin Intan ditandai habang. Uyuh manyetir? Singgah haja, ada kupinya."
+],
+"Titik kuning itu simpang yang sering macet jam pulang sekolah.": [
+"The yellow dot is a junction that jams when school lets out.",
+"Titik kuning itu simpang nang rancak macat jam bulik sakulah."
+],
+"Tanda merah: tikungan yang butuh pelan. Klakson sebelum masuk.": [
+"Red marks: bends to take slowly. Sound your horn before entering.",
+"Tanda habang: tikungan nang parlu lambat. Klakson sabalum masuk."
+],
+"Tiap titik di peta ini pernah didatangi patroli bulan ini.": [
+"Every dot on this map has been visited by a patrol this month.",
+"Saban titik di peta ini suah didatangi patruli bulan ini."
+],
+"Ikut patroli": [
+"Join a patrol",
+"Umpat patruli"
+],
+"Lihat piala": [
+"Look at the trophies",
+"Lihat piala"
+],
+"Juara satu voli antar kecamatan. Yang kecil di belakang: juara harapan lomba balogo.": [
+"First place, inter-district volleyball. The little one behind: honourable mention, balogo.",
+"Juara satu voli atar kacamatan. Nang halus di balakang: juara harapan lomba balogo."
+],
+"Daftar harian dulu di meja depan, Rp25.000.": [
+"Get a day pass at the front desk first, Rp25,000.",
+"Daptar harian dahulu di meja muka, Rp25.000."
+],
+"Pelatih": [
+"Coach",
+"Palatih"
+],
+"Pemanasan dulu lima menit. Jangan langsung angkat berat.": [
+"Warm up for five minutes. Don't go heavy right away.",
+"Pamanasan dahulu lima manit. Jangan langsung angkat barat."
+],
+"Minum sedikit-sedikit, jangan menunggu haus.": [
+"Sip often, don't wait until you're thirsty.",
+"Minum sadikit-sadikit, jangan mahadangi haus."
+],
+"Punggung lurus, napas dibuang waktu mengangkat.": [
+"Back straight, breathe out as you lift.",
+"Balakang lurus, hinak dibuang pas maangkat."
+],
+"Latihan harian {}. Semua alat boleh dipakai sampai tutup.": [
+"A day pass is {}. Use everything until closing.",
+"Latihan harian {}. Samunyaan alat kawa dipakai sampai tutup."
+],
+"Daftar hari ini": [
+"Get a day pass",
+"Daptar hari ini"
+],
+"Selamat berlatih. Handuk dan air ada di sudut.": [
+"Enjoy your workout. Towels and water are in the corner.",
+"Salamat balatih. Handuk wan banyu ada di sudut."
+],
+"{} km. Kebugaranmu {}%.": [
+"{} km. Your fitness is {}%.",
+"{} km. Kabugaran ikam {}%."
+],
+"{} Kebugaranmu {}%.": [
+"{} Your fitness is {}%.",
+"{} Kabugaran ikam {}%."
+],
+"Lumayan. Napasnya diatur lagi.": [
+"Not bad. Mind your breathing.",
+"Lumayan. Hinaknya diatur lagi."
+],
+"Pelan-pelan saja. Besok lebih baik.": [
+"Take it slowly. Tomorrow will be better.",
+"Pilan-pilan haja. Isuk labih baik."
+],
+"Gym": [
+"Gym",
+"Gym"
+],
+"Targetku turun lima kilo sebelum Lebaran. Baru turun satu.": [
+"My goal is to lose five kilos before Eid. One down so far.",
+"Targitku turun lima kilu sabalum hari raya. Hanyar turun sakilu."
+],
+"Alat paling berat di sini? Pintu masuknya.": [
+"The heaviest thing here? The front door.",
+"Alat paling barat di sini? Lawang masuknya."
+],
+"Habis ini makan sate. Jangan bilang pelatih.": [
+"Satay after this. Don't tell the coach.",
+"Habis ini makan sate. Jangan padahakan palatih."
+],
+"Kakiku sudah tidak terasa. Berarti berhasil.": [
+"I can't feel my legs. That means it's working.",
+"Batisku sudah kada tarasa. Baarti bahasil."
+],
+"Bicara dengan pelatih": [
+"Talk to the coach",
+"Bapandir lawan palatih"
+],
+"Istirahat antar set. Sudah lima belas menit.": [
+"Resting between sets. It's been fifteen minutes.",
+"Baristirahat antara set. Sudah lima walas manit."
+],
+"Temanku bilang sebentar lagi sampai. Itu satu jam lalu.": [
+"My friend said almost there. That was an hour ago.",
+"Jar kawanku satumat lagi sampai. Itu sajam nang lalu."
+],
+"Daftar latihan": [
+"Sign up to train",
+"Daptar latihan"
+],
+"Lari di treadmill": [
+"Run on the treadmill",
+"Bukah di treadmill"
+],
+"Lebih cepat": [
+"Faster",
+"Labih hancap"
+],
+"Lebih pelan": [
+"Slower",
+"Labih pilan"
+],
+"Pelatihnya ikut berteriak.": [
+"The coach shouts along.",
+"Palatihnya umpat bakuciak."
+],
+"Otot mulai terasa.": [
+"You're starting to feel it.",
+"Otot mulai tarasa."
+],
+"Latihan dumbel": [
+"Dumbbell training",
+"Latihan dumbel"
+],
+"Angkatan": [
+"Rep",
+"Angkatan"
+],
+"Lengannya mulai berisi.": [
+"Your arms are filling out.",
+"Langannya mulai baisi."
+],
+"Pukul samsak": [
+"Hit the punching bag",
+"Pukul samsak"
+],
+"Pukulan": [
+"Punch",
+"Pukulan"
+],
+"Pukul!": [
+"Hit!",
+"Pukul!"
+],
+"Samsaknya sampai mundur.": [
+"Even the bag backs off.",
+"Samsaknya sampai mundur."
+],
+"Peregangan": [
+"Stretching",
+"Paregangan"
+],
+"Badanmu sudah lentur.": [
+"You're already limber.",
+"Awak ikam sudah lamah."
+],
+"Bunyi krek itu wajar. Badan lebih enteng.": [
+"That crack is normal. Your body feels lighter.",
+"Bunyi krek itu wajar. Awak labih ringan."
+],
+"Minum": [
+"Drink",
+"Minum"
+],
+"Perutmu sudah kembung.": [
+"Your belly is full of water.",
+"Parut ikam sudah kambung."
+],
+"Cukup. Tenagamu hampir habis.": [
+"That's enough. You're almost out of energy.",
+"Cukup. Tanaga ikam parak habis."
+],
+"Petugas": [
+"Officer",
+"Patugas"
+],
+"Bicara dengan petugas": [
+"Talk to the officer",
+"Bapandir lawan patugas"
+],
+"Perawat": [
+"Nurse",
+"Parawat"
+],
+"Bicara dengan perawat": [
+"Talk to the nurse",
+"Bapandir lawan parawat"
+],
+"Bangunan umum bisa dimasuki": [
+"Public buildings are open",
+"Bangunan umum kawa dimasuki"
+],
+"Masjid, gereja, sekolah, pasar, hotel, bioskop, perpustakaan, kantor polisi, dan gym.": [
+"Mosques, churches, schools, markets, hotels, the cinema, libraries, police stations and the gym.",
+"Masjid, garija, sakulah, pasar, hotel, bioskop, parpustakaan, kantur pulisi, wan gym."
+],
+"Olahraga 3D": [
+"3D sports",
+"Olahraga 3D"
+],
+"Voli, basket, bulu tangkis, tenis, dan sepak bola. Main di lapangannya atau di konsol rumah.": [
+"Volleyball, basketball, badminton, tennis and football. Play on the court or on your console at home.",
+"Voli, basket, bulu tangkis, tenis, wan sipak bal. Main di lapangannya atau di konsol rumah."
+],
+"Kendaraanmu di dekat sini": [
+"Your vehicle is nearby",
+"Kandaraan ikam di parak sini"
+],
+"km/jam": [
+"km/h",
+"km/jam"
 ]
 }
