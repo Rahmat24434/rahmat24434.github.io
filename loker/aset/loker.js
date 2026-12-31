@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/loker/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Pencarian loker: menyusun tautan ke Karirhub dan portal lain dari posisi dan daerah yang diketik. */
 (function () {
   'use strict';
@@ -48,3 +49,4 @@
   F.addEventListener('submit', function (e) { e.preventDefault(); (iw.value ? muat() : Promise.resolve()).then(function () { perbarui(); U.hitung('cari loker'); var a = U.q('#buka'); a.click(); }); });
   U.qa('[data-posisi]').forEach(function (b) { b.addEventListener('click', function () { iq.value = b.getAttribute('data-posisi'); perbarui(); F.scrollIntoView({ block: 'center' }); U.q('#buka').focus({ preventScroll: true }); }); });
 })();
+})(0);

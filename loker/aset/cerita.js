@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/loker/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Cerita pengalaman (situasi, tugas, tindakan, hasil) dan ceklis hari interview. Tersimpan di perangkat. */
 (function () {
   'use strict';
@@ -36,3 +37,4 @@
   var HR = U.muat('loker-hari', {}) || {};
   U.qa('[data-hari]').forEach(function (c) { var k = c.getAttribute('data-hari'); c.checked = !!HR[k]; c.onchange = function () { if (c.checked) HR[k] = 1; else delete HR[k]; U.simpan('loker-hari', Object.keys(HR).length ? HR : null); }; });
 })();
+})(0);

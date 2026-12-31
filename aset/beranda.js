@@ -41,6 +41,40 @@
     var tp = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; tp.disconnect(); muat().then(function () { var t0 = 0; (function l(t) { if (pegang || P.classList.contains('pernah')) return; if (!t0) t0 = t; var p = Math.min(1, Math.max(0, (t - t0 - 250) / 2600)); a = N * (1 - Math.pow(1 - p, 3)); gambar(); if (p < 1) jln = requestAnimationFrame(l); else a = 0; })(performance.now()); }, function () { /* abaikan */ }); }, { threshold: .55 }); tp.observe(P);
   })();
 
+  // Psikotesku: lembar Kraepelin yang bisa diisi. Waktu mulai saat jawaban pertama: empat lajur, tujuh detik per lajur.
+  var LB = d.querySelector('[data-lembar]');
+  if (LB) (function () {
+    var D = JSON.parse(LB.getAttribute('data-lembar')), s = LB.querySelector('svg'), sr = s.querySelector('.pk-s'), g = s.querySelector('.pk-g'), ket = LB.querySelector('.pk-ket'), awal = g.getAttribute('points'), NS = 'http://www.w3.org/2000/svg', LAMA = 7, LJ = 4, PENUH = 7, k = 0, r = 0, n = 0, salah = 0, kerja = [], t0 = 0, mulai = 0, jam = 0, t = null, selesai = false;
+    function X(i) { return D.x + (D.k + i) * D.sx; } function Y(i) { return D.y - i * D.sy; }
+    function sorot() { sr.setAttribute('x', X(k) - 15); sr.setAttribute('y', Y(r + 1) - 26); }
+    function garis() { g.setAttribute('points', awal + kerja.map(function (v, i) { return ' ' + (X(i) + 17) + ',' + Y(v); }).join('')); }
+    function lajur() { t = d.createElementNS(NS, 'text'); t.setAttribute('class', 'pk-t baru'); s.insertBefore(t, g); }
+    function pindah() { kerja.push(r); garis(); if (kerja.length >= LJ) return akhir(); k++; r = 0; lajur(); sorot(); mulai = Date.now(); if (navigator.vibrate) try { navigator.vibrate(50); } catch (e) { /* abaikan */ } }
+    function akhir() {
+      selesai = true; clearInterval(jam); sr.setAttribute('opacity', 0); var dt = Math.max(1, Math.round((Date.now() - t0) / 1000));
+      ket.innerHTML = '<b></b> <a href="/psikotesku/tes-kraepelin/" data-stat="sorot-psikotes-penuh">Kerjakan tes Kraepelin</a> atau <a href="#" data-lagi>ulangi</a>.'; ket.firstChild.textContent = n + ' jawaban dalam ' + dt + ' detik, ' + (salah ? salah + ' salah.' : 'semua benar.');
+    }
+    function ulang() {
+      s.querySelectorAll('.pk-t.baru').forEach(function (x) { x.remove(); }); clearInterval(jam); k = r = n = salah = mulai = 0; kerja = []; selesai = false; sr.setAttribute('opacity', 1);
+      for (var i = 0; i < LJ; i++) { var A = s.querySelectorAll('.pk-a')[D.k + i].children; for (var b = 0; b < A.length; b++) A[b].textContent = D.a[i][b] = 1 + Math.floor(Math.random() * 9); }
+      lajur(); garis(); sorot(); ket.textContent = 'Waktunya mulai saat kamu mengetuk jawaban pertama.';
+    }
+    function detak() { var l = (Date.now() - mulai) / 1000; if (l >= LAMA) return pindah(); ket.textContent = 'Lajur ' + (k + 1) + ' dari ' + LJ + ', sisa ' + Math.ceil(LAMA - l) + ' detik. ' + n + ' jawaban' + (salah ? ', ' + salah + ' salah.' : '.'); }
+    function jawab(v) {
+      if (selesai) return; if (!mulai) { t0 = mulai = Date.now(); jam = setInterval(detak, 200); } if (!t) lajur();
+      var ok = (D.a[k][r] + D.a[k][r + 1]) % 10 === v, x = d.createElementNS(NS, 'tspan'); x.setAttribute('x', X(k) + 17); x.setAttribute('y', Y(r) - D.sy / 2); x.textContent = v; if (!ok) { x.setAttribute('class', 'keliru'); salah++; } t.appendChild(x); n++; r++;
+      if (r >= PENUH) pindah(); else sorot();
+    }
+    LB.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b) { b.classList.add('kena'); setTimeout(function () { b.classList.remove('kena'); }, 110); jawab(+b.getAttribute('data-v')); return; } if (e.target.closest('[data-lagi]')) { e.preventDefault(); ulang(); } });
+    LB.addEventListener('keydown', function (e) { if (/^[0-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); jawab(+e.key); } });
+    // program latihan yang sedang berjalan di perangkat ini
+    try {
+      var P = JSON.parse(localStorage.getItem('psikotesku:program') || 'null'), W = d.querySelector('[data-program]'), h = function (t) { var a = t.split('-'); return new Date(+a[0], a[1] - 1, +a[2]).getTime(); }, q = new Date(), hr = new Date(q.getFullYear(), q.getMonth(), q.getDate()).getTime();
+      if (P && P.tgl && P.mulai && W) { var sisa = Math.round((h(P.tgl) - hr) / 864e5), ke = Math.round((hr - h(P.mulai)) / 864e5) + 1, tot = Math.round((h(P.tgl) - h(P.mulai)) / 864e5), F = P.kini && h(P.kini.tgl) === hr ? P.kini.daftar : null, brk = F && F.filter(function (x) { return !x.beres; })[0];
+        if (sisa > -8) { var tx = sisa > 0 ? 'Hari ke-' + ke + ' dari ' + tot + (F ? (brk ? ', berikutnya ' + brk.nama : ', latihan hari ini selesai') : '') : sisa === 0 ? 'Hari ini tesmu' : 'Bagaimana tesnya?', a = d.createElement('a'); W.textContent = tx; a.href = '/psikotesku/program-latihan/'; a.textContent = sisa > 0 && (brk || !F) ? 'Lanjutkan' : 'Buka'; a.setAttribute('data-stat', 'sorot-psikotes-lanjut'); W.appendChild(a); W.hidden = false; } }
+    } catch (e) { /* abaikan */ }
+  })();
+
   // Kodingku: tombol bahasa mengganti baris program di layar kecil
   var KD = d.querySelector('[data-koding]');
   if (KD) (function () { var k = KD.querySelector('code'), t = KD.querySelector('.kd-layar a'), jm = 0;

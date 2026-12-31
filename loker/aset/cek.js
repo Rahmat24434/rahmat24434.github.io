@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/loker/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Pemeriksa loker palsu. Semua pemeriksaan berjalan di perangkat; teks tidak dikirim ke mana pun. */
 (function () {
   'use strict';
@@ -79,3 +80,4 @@
   U.q('#bersih').onclick = function () { T.value = ''; H.hidden = true; U.qa('#tanya-cek input').forEach(function (c) { c.checked = false; }); T.focus(); };
   window.__periksa = periksa;
 })();
+})(0);

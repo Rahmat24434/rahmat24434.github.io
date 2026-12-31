@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/loker/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Penyusun perkenalan diri: lengkapi kalimat, pilih panjang, lalu salin atau dengarkan. Isian tersimpan di perangkat. */
 (function () {
   'use strict';
@@ -51,3 +52,4 @@
     window.addEventListener('pagehide', function () { if (window.speechSynthesis) speechSynthesis.cancel(); });
   }).catch(function () { U.q('#kn-ket').textContent = 'Penyusunnya belum bisa dimuat. Contohnya tetap bisa dibaca di bawah.'; });
 })();
+})(0);

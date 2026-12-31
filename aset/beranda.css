@@ -79,7 +79,7 @@
 .bagian { margin-top: clamp(54px, 6.4vw, 92px); }
 .judul h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem); letter-spacing: -0.042em; }
 
-/* ---------- sorotan: empat kotak besar, delapan kecil ---------- */
+/* ---------- sorotan: kotak besar, lalu delapan kecil ---------- */
 .besar { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 16px; }
 .besar > li { display: grid; min-width: 0; }
 .bs { --pd: clamp(20px, 2.3vw, 32px); grid-template-columns: minmax(0, 1fr); position: relative; overflow: hidden; align-content: space-between; border-radius: 30px; }
@@ -123,6 +123,36 @@
 .bs-meteran input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 56px; border: 0; border-radius: 0; background: linear-gradient(90deg, #1c2429 0 2px, #f4f6f7 2px 9px, #a9b5bb 9px 30px, #8b999f 30px); }
 .bs-meteran input::-moz-range-thumb { width: 34px; height: 56px; border: 0; border-radius: 0; background: linear-gradient(90deg, #1c2429 0 2px, #f4f6f7 2px 9px, #a9b5bb 9px 30px, #8b999f 30px); }
 .bs-meteran input:focus-visible { outline: 3px solid #1c2429; outline-offset: -3px; border-radius: 0; }
+
+/* Psikotesku: lembar Kraepelin yang bisa diisi. Lajur yang selesai disambung pulpen merah, seperti cara penilai membacanya. */
+@font-face { font-family: Tulisan; src: url(/psikotesku/assets/fonts/tulisan-tangan-angka.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+.bs-psikotes { background: #d4f25c; color: #1d2126; }
+.bs-psikotes p { color: #343c22; }
+.bs-psikotes .cip a { background: rgba(29, 33, 38, 0.1); }
+.bs-psikotes .cip li:first-child a { background: #1d2126; color: #fff; }
+.bs-psikotes .cip a:hover { background: #1d2126; color: #fff; }
+.bs-psikotes h3 .umur { color: #fff; background: #1d2126; }
+.bs-psikotes :focus-visible { outline-color: #1d2126; }
+.bs-psikotes .pk-program { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 10px 10px 16px; border-radius: 14px; background: #fff; color: #1d2126; font-weight: 650; }
+.bs-psikotes .pk-program[hidden] { display: none; }
+.pk-program a { padding: 7px 14px; border-radius: 10px; background: #1d2126; color: #fff; font-weight: 700; text-decoration: none; }
+.pk { position: relative; display: grid; align-content: end; margin: 24px var(--pd) 0; padding: 0 0 18px; background: #fff; color: #1d2126; border-radius: 6px 6px 0 0; box-shadow: 0 18px 40px -14px rgba(48, 62, 0, 0.5); }
+.pk svg { display: block; width: 100%; height: clamp(230px, 24vw, 310px); -webkit-user-select: none; user-select: none; }
+.pk-a { font: 650 24px var(--huruf); fill: #2b3037; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.pk-a.lalu { fill: #8b929c; }
+.pk-t { font: 700 21px Tulisan, var(--huruf); fill: #1d4fd8; text-anchor: middle; }
+.pk-t .keliru { fill: #d1312b; }
+.pk-s { fill: #d4f25c; transition: x 0.18s, y 0.12s; }
+.pk-g { fill: none; stroke: #d1312b; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.pk-papan { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin: 10px 16px 0; touch-action: manipulation; }
+.pk-papan button { min-height: 48px; padding: 0; border: 0; border-radius: 11px; background: #eceff2; color: #1d2126; font: 750 1.22rem var(--huruf); font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pk-papan button:hover { background: #dfe4e9; }
+.pk-papan button.kena { background: #d4f25c; }
+.bs .pk-ket { max-width: none; min-height: 2.9em; margin: 10px 18px 0; color: #4b525c; font-size: 0.98rem; line-height: 1.42; }
+.pk-ket a { color: #1d2126; font-weight: 700; }
+@media (min-width: 900px) { .bs-psikotes { grid-column: 1 / -1; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; } .bs-psikotes .bs-teks { padding-bottom: var(--pd); } .bs-psikotes h3 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); } .pk { margin: clamp(26px, 3vw, 44px) var(--pd) 0 0; align-self: end; } }
+@media (max-width: 640px) { .pk { margin-inline: 14px; } .pk svg { height: 250px; } .pk-papan { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-inline: 12px; } .pk-papan button { min-height: 50px; font-size: 1.34rem; } .bs .pk-ket { margin-inline: 14px; } }
+@media (prefers-reduced-motion: reduce) { .pk-s { transition: none; } }
 
 /* Dimensiku: warung kecil yang bisa diputar */
 /* Kodingku: layar kecil dan papan ketik, satu tombol satu bahasa */

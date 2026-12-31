@@ -1,3 +1,4 @@
+(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/loker/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
 /* Latihan interview: pewawancara bertanya, kamu menjawab dengan suara, lalu menilai diri. Rekaman dan catatan tidak meninggalkan perangkat. */
 (function () {
   'use strict';
@@ -205,3 +206,4 @@
   });
   window.addEventListener('pagehide', lepas);
 })();
+})(0);

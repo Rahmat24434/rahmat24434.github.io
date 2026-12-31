@@ -1,4 +1,5 @@
-(function jalan(n) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/pemrograman/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
+(function jalan(n, m) { if (!window.Cabang) { if (n > 2) return; var s = document.createElement('script'); s.src = '/pemrograman/aset/cabang.js?v=57631efd2b&u=' + (n + 1); s.onload = function () { jalan(n + 1); }; s.onerror = function () { setTimeout(function () { jalan(n + 1); }, 1500 * (n + 1)); }; document.head.appendChild(s); return; }
+  var K = [['KD', 'halaman.js'], ['KDJ', 'jalan.js']].filter(function (k) { return !window[k[0]]; })[0]; if (K) { m = (m || 0) + 1; if (m > 40) return; if (m === 2 && !(window.cbSiap || {})[K[1]]) { var t = document.createElement('script'); t.src = '/pemrograman/aset/' + K[1] + '?u=1'; document.head.appendChild(t); } setTimeout(function () { jalan(n, m); }, 250); return; }
 /* Kodingku: editor online untuk semua bahasa, dengan tautan berbagi. */
 (function (w, d) {
   'use strict';

@@ -11,6 +11,7 @@ import hashlib
 import html
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -79,10 +80,10 @@ APLIKASI = {
                  [('simulasi/', 'Simulasi CAT'), ('latihan/tiu/', 'Latihan TIU'), ('materi/', 'Rangkuman materi'), ('info/passing-grade-skd-2026/', 'Passing grade'),
                   ('info/jadwal-cpns-2026/', 'Jadwal CPNS 2026'), ('info/cpns-2027/', 'CPNS 2027')]),
     'psikotesku': ('Psikotesku', '/psikotesku/assets/img/favicon.svg',
-                   '27 latihan psikotes kerja: Kraepelin, IST, IQ, Wartegg, kepribadian, dan simulasi lengkap.',
-                   'psikotes kraepelin pauli deret angka hitungan verbal logika wartegg ketelitian tes kerja koran ist iq gambar kepribadian disc konsentrasi buta warna',
-                   [('tes-kraepelin/', 'Tes Kraepelin'), ('simulasi-psikotes/', 'Simulasi psikotes'), ('tes-ist/', 'Tes IST'),
-                    ('tes-kepribadian/', 'Tes kepribadian'), ('tes-pauli/', 'Tes Pauli'), ('deret-angka/', 'Deret angka')]),
+                   'Program latihan harian sampai hari tes, 52 latihan psikotes, dan simulasi untuk pabrik, bank, kasir, admin, dan BUMN.',
+                   'psikotes kraepelin pauli deret angka hitungan verbal logika wartegg ketelitian tes kerja koran ist iq gambar kepribadian disc konsentrasi buta warna program jadwal harian pabrik bank kasir admin bumn excel',
+                   [('program-latihan/', 'Program latihan harian'), ('tes-kraepelin/', 'Tes Kraepelin'), ('simulasi-psikotes/', 'Simulasi psikotes'), ('psikotes-operator-pabrik/', 'Operator pabrik'),
+                    ('psikotes-bank/', 'Bank'), ('tes-kepribadian/', 'Tes kepribadian')]),
     'loker': ('Loker', '/loker/favicon.svg',
               'Lowongan kerja di 514 kabupaten dan kota lewat situs resminya, pemeriksa loker palsu, latihan interview, dan catatan lamaran.',
               'lowongan kerja loker info karir karier pekerjaan melamar rekrutmen recruitment bumn cpns magang freelance part time disnaker karirhub jobstreet wfh',
@@ -228,6 +229,15 @@ KUNCI = {
         'tes-gaya-belajar/': 'visual auditori kinestetik vak',
         'soal-cerita/': 'matematika aritmetika numerik tabel grafik',
         'lembar-kraepelin/': 'pdf print kertas koran a4',
+        'program-latihan/': 'jadwal harian belajar persiapan target hari tes tanggal rutin pengingat rencana',
+        'psikotes-operator-pabrik/': 'operator produksi garmen astra honda toyota manufaktur smk teknisi buruh karyawan',
+        'psikotes-bank/': 'teller customer service cs bri bca mandiri bni odp frontliner perbankan',
+        'psikotes-kasir-pramuniaga/': 'indomaret alfamart minimarket swalayan spg toko ritel crew store pramusaji',
+        'psikotes-admin/': 'administrasi sekretaris tata usaha staf kantor data entry',
+        'soal-hitungan-kasir/': 'kembalian diskon belanja struk toko',
+        'soal-hitungan-bank/': 'bunga deposito kurs angsuran numerik',
+        'soal-excel/': 'vlookup if sum countif rumus spreadsheet tes komputer',
+        'tes-mengarsip/': 'filing urut abjad alfabet nomor surat kearsipan',
     },
     'suratku': {
         'surat-izin-tidak-masuk-kerja/': 'sakit absen cuti', 'surat-izin-sekolah/': 'sakit anak murid siswa', 'surat-pengunduran-diri/': 'resign keluar kerja', 'surat-kuasa/': 'bpkb bank pengambilan ijazah',
@@ -670,7 +680,7 @@ _urut = {p: n for n, p in enumerate(U.DAHULU)}
 TERBARU = sorted(ALAT, key=lambda p: (_urut.get(p, 999)))
 TERBARU = sorted(TERBARU, key=lambda p: ALAT[p]['lahir'], reverse=True)[:100]
 TANDAI = set(TERBARU[:80])  # yang diberi tanda "Baru" di daftar kategori
-LAHIR_APLIKASI = {'tabalong': '2026-12-29T15:30+08:00', 'pemrograman': '2026-12-29T08:30+08:00', 'dimensiku': '2026-12-28T23:50+08:00', 'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
+LAHIR_APLIKASI = {'program-psikotes': '2026-12-31T20:00+08:00', 'siapkerja': '2026-12-31T20:00+08:00', 'tabalong': '2026-12-29T15:30+08:00', 'pemrograman': '2026-12-29T08:30+08:00', 'dimensiku': '2026-12-28T23:50+08:00', 'fotoku': '2026-12-28T21:40+08:00', 'lagu': '2026-12-28T20:15+08:00', 'hapus-akun': '2026-12-28T20:15+08:00', 'perbaikan': '2026-12-28T09:30+08:00', 'buku': '2026-12-28T10:00+08:00', 'makalah': '2026-12-28T10:00+08:00', 'desainku': '2026-12-25T22:00+08:00', 'video': '2026-12-25T16:30+08:00', 'baca': '2026-12-27T09:00+08:00', 'loker': '2026-12-27T09:40+08:00', 'kodepos': '2026-12-27T09:53+08:00', 'undangan': '2026-12-27T10:45+08:00', 'sim': '2026-12-27T11:30+08:00', 'dokumen': '2026-12-27T12:29+08:00'}
 
 
 def warna(u):
@@ -1082,6 +1092,25 @@ def besar_tabalong():
     return f"""<li class="bs bs-tabalong" data-lahir="{LAHIR_APLIKASI['tabalong']}"><img class="bs-latar" src="/tabalong/gbr/tugu.webp?v={sidik('tabalong/gbr/tugu.webp')}" alt="Tugu Obor Tabalong saat senja di dalam permainan" width="1920" height="1080" loading="lazy" decoding="async"><div class="bs-teks"><h3><a href="/tabalong/" data-stat="sorot-tabalong">Keliling Tabalong</a></h3><p>Game di peta Tabalong yang sebenarnya. Jaga warung Nini, jelajahi 131 desa, memancing, main catur, dan bangun rumah.</p>{tautan(kl, 'sorot-tabalong')}</div></li>"""
 
 
+def besar_psikotes():
+    """Lembar Kraepelin yang bisa diisi: tujuh lajur kiri sudah dikerjakan, lajur tengah menunggu jari pengunjung."""
+    kl = [('/psikotesku/program-latihan/', 'Program latihan harian', 'program'), ('/psikotesku/psikotes-operator-pabrik/', 'Operator pabrik', 'pabrik'), ('/psikotesku/psikotes-bank/', 'Bank', 'bank'), ('/psikotesku/psikotes-admin/', 'Admin', 'admin'), ('/psikotesku/tes-akhlak-bumn/', 'BUMN', 'bumn')]
+    LJ, BR, SX, SY, X0, DASAR = 14, 9, 44, 36, 24, 316
+    acak = random.Random(20270120)
+    A = [[acak.randint(1, 9) for _ in range(BR)] for _ in range(LJ)]
+    isi = [4, 5, 5, 6, 5, 6, 6]
+    x, y = (lambda k: X0 + k * SX), (lambda r: DASAR - r * SY)
+    angka = ''.join(f'<text class="pk-a{" lalu" if k < len(isi) else ""}">' + ''.join(f'<tspan x="{x(k)}" y="{y(r)}">{d}</tspan>' for r, d in enumerate(L)) + '</text>' for k, L in enumerate(A))
+    tulis = ''.join('<text class="pk-t">' + ''.join(f'<tspan x="{x(k) + 17}" y="{y(r) - SY / 2}">{(A[k][r] + A[k][r + 1]) % 10}</tspan>' for r in range(n)) + '</text>' for k, n in enumerate(isi))
+    pena = ' '.join(f'{x(k) + 17},{y(n)}' for k, n in enumerate(isi))
+    k0 = len(isi)
+    tombol = ''.join(f'<button type="button" data-v="{d}">{d}</button>' for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 0))
+    data = json.dumps({'a': A[k0:], 'k': k0, 'x': X0, 'sx': SX, 'sy': SY, 'y': DASAR}, separators=(',', ':'))
+    return f"""<li class="bs bs-psikotes" data-lahir="{LAHIR_APLIKASI['program-psikotes']}"><div class="bs-teks"><h3><a href="/psikotesku/" data-stat="sorot-psikotes">Psikotesku</a></h3><p>Isi tanggal tesmu, dapatkan latihan psikotes harian yang makin lama makin mirip tes sungguhan. Ada simulasi untuk pabrik, bank, kasir, admin, dan BUMN.</p><p class="pk-program" data-program hidden></p>{tautan(kl, 'sorot-psikotes')}</div>
+    <div class="pk" data-lembar='{data}'><svg viewBox="0 0 620 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lembar tes Kraepelin dengan garis hasil kerja"><rect class="pk-s" x="{x(k0) - 15}" y="{y(1) - 26}" width="46" height="{SY + 33}" rx="8"/>{angka}{tulis}<polyline class="pk-g" points="{pena}"/></svg>
+    <div class="pk-papan" role="group" aria-label="Tombol angka">{tombol}</div><p class="pk-ket" aria-live="polite">Coba: jumlahkan dua angka yang disorot, ketuk angka terakhirnya. 7 + 8 = 15, ketuk 5.</p></div></li>"""
+
+
 def besar_koding():
     kl = [('/pemrograman/html/', 'HTML', 'html'), ('/pemrograman/sql/', 'SQL', 'sql'), ('/pemrograman/pilih/', 'Bantu memilih bahasa', 'pilih'), ('/pemrograman/banding/', 'Bandingkan dua bahasa', 'banding'), ('/pemrograman/editor/', 'Editor kode online', 'editor')]
     W = {'web': ('#ff9c7d', '#cf6a4b'), 'app': ('#8dbfff', '#588fd6'), 'sis': ('#c6d0d9', '#94a2af'), 'dat': ('#88dbaa', '#4fa877'), 'skr': ('#ffd05a', '#d29d24'), 'kla': ('#eee1c2', '#bfae84')}
@@ -1145,7 +1174,7 @@ def besar_lagu():
 def kecil():
     R = os.path.join(AKAR_HUB, '..', 'situs', 'siapcpns')
     n = int(re.search(r'(\d+) paket tryout, ([\d.]+) soal', open(os.path.join(R, 'index.html'), encoding='utf-8').read())[2].replace('.', '')) + int(re.search(r'(\d+) soal latihan SKB', open(os.path.join(R, 'skb', 'index.html'), encoding='utf-8').read())[1])
-    D = [('cpns', '/siapcpns/', 'SiapCPNS', f'Simulasi CAT dan {ribu(n)} soal berpembahasan.', None), ('psikotes', '/psikotesku/', 'Psikotesku', 'Kraepelin, IST, Wartegg, dan tes kerja lain.', None),
+    D = [('cpns', '/siapcpns/', 'SiapCPNS', f'Simulasi CAT dan {ribu(n)} soal berpembahasan.', None), ('siapkerja', '/loker/siap-kerja/', 'Siap kerja', 'CV, lowongan, psikotes, sampai interview.', 'siapkerja'),
          ('loker', '/loker/', 'Lowongan kerja', 'Di 514 kabupaten dan kota, plus latihan interview.', 'loker'), ('undangan', '/undangan/', 'Undangan digital', '24 tema dengan nama tamu, peta, dan musik.', 'undangan'),
          ('dokumen', '/dokumen/', 'Urus dokumen', 'Syarat, biaya, dan langkah KTP sampai paspor.', 'dokumen'), ('sim', '/sim/', 'Ujian SIM', '75 soal bergambar seperti di Satpas.', 'sim'),
          ('baca', '/baca/', 'Cerita dan komik', f'{_bc["cerita"]} cerita yang bisa dibacakan, dan komik asli.', 'baca'), ('pasfoto', '/pasfotoku/', 'Pas foto', 'Ganti latar merah, biru, atau putih, lalu cetak.', None)]
@@ -1190,6 +1219,7 @@ def halaman_induk(v):
 <section class="bagian" data-sorotan aria-labelledby="sorot-judul">
   <div class="judul"><h2 id="sorot-judul">Sorotan</h2><a href="/aplikasi/">Semua aplikasi</a></div>
   <ul class="besar">{besar_tabalong()}
+  {besar_psikotes()}
   <li data-lahir="{LAHIR_APLIKASI['video']}">{panel_video()}</li>
   {besar_foto()}
   {besar_tiga()}
@@ -1312,6 +1342,8 @@ PENDEK = {
     'langit': ('/alatku/peta-bintang.html', 'Peta Bintang Malam Ini', 'Arahkan HP ke langit untuk mengenali rasi, planet, dan Bulan.', 'og.png', 'favicon.svg'),
     'dengar': ('/alatku/buku-audio.html', 'Buku Audio Gratis', 'Dengarkan ribuan buku klasik dan dongeng.', 'og.png', 'favicon.svg'),
     'radio': ('/alatku/radio-online.html', 'Radio Online Indonesia', 'Dengarkan radio Indonesia dan dunia langsung di browser.', 'og-radio.jpg', 'ikon-radio.svg'),
+    'siap-kerja': ('/loker/siap-kerja/', 'Siap Kerja: Lima Langkah dari CV sampai Interview', 'Buat CV, cari lowongan, latihan psikotes harian, latihan interview, dan daftar periksa hari H.', '/loker/og.png', '/loker/favicon.svg'),
+    'psikotes-harian': ('/psikotesku/program-latihan/', 'Program Latihan Psikotes Harian sampai Hari Tes', 'Isi tanggal tesmu, dapatkan latihan harian yang naik bertahap.', '/psikotesku/assets/img/og.png', '/psikotesku/assets/img/favicon.svg'),
     'video': ('/alatku/edit-video.html', 'Editor Video Online Gratis, Tanpa Watermark', 'Potong, gabung, beri teks, musik, dan efek langsung di browser HP atau laptop.', 'og-video.jpg', 'ikon-video.svg'),
 }
 

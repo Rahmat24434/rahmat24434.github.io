@@ -63,9 +63,24 @@ def kartu(daftar):
     return '<ul class="tj">' + ''.join(f'<li><a href="{u}">{ik(i)}<b>{n}</b><span>{k}</span></a></li>' for u, i, n, k in daftar) + '</ul>'
 
 
-def jaga(isi, alamat):
-    """cabang.js bisa gagal terunduh saat sinyal putus: muat ulang sampai tiga kali, baru jalankan skrip halaman."""
-    return (f"(function jalan(n) {{ if (!window.Cabang) {{ if (n > 2) return; var s = document.createElement('script'); s.src = '{alamat}&u=' + (n + 1); s.onload = function () {{ jalan(n + 1); }}; s.onerror = function () {{ setTimeout(function () {{ jalan(n + 1); }}, 1500 * (n + 1)); }}; document.head.appendChild(s); return; }}\n").encode() + isi.rstrip() + b"\n})(0);\n"
+# Skrip halaman yang memakai alat dari skrip lain di cabang yang sama: nama alatnya dan berkas yang membuatnya.
+PENYEDIA = {'KD': 'halaman.js', 'KDW': 'warna.js', 'KDJ': 'jalan.js'}
+
+
+def perlu(nama, isi):
+    return [g for g, f in PENYEDIA.items() if f != nama and re.search(rb'(?:var |, )\w+ = w\.' + g.encode() + rb'[,;]', isi)]
+
+
+def jaga(isi, alamat, nama=''):
+    """cabang.js bisa gagal terunduh saat sinyal putus: muat ulang sampai tiga kali, baru jalankan skrip halaman.
+    Bila skrip ini butuh alat dari skrip lain, tunggu sampai ada; kalau skrip itu gagal terunduh, muat sekali lagi."""
+    dasar, butuh = alamat.split('cabang.js')[0], perlu(nama, isi)
+    tunggu = ''
+    if butuh:
+        daftar = ', '.join(f"['{g}', '{PENYEDIA[g]}']" for g in butuh)
+        tunggu = (f"  var K = [{daftar}].filter(function (k) {{ return !window[k[0]]; }})[0]; if (K) {{ m = (m || 0) + 1; if (m > 40) return; if (m === 2 && !(window.cbSiap || {{}})[K[1]]) {{ var t = document.createElement('script'); t.src = '{dasar}' + K[1] + '?u=1'; document.head.appendChild(t); }} setTimeout(function () {{ jalan(n, m); }}, 250); return; }}\n")
+    tanda = f"(window.cbSiap = window.cbSiap || {{}})['{nama}'] = 1;\n" if nama in PENYEDIA.values() else ''
+    return (f"{tanda}(function jalan(n{', m' if butuh else ''}) {{ if (!window.Cabang) {{ if (n > 2) return; var s = document.createElement('script'); s.src = '{alamat}&u=' + (n + 1); s.onload = function () {{ jalan(n + 1); }}; s.onerror = function () {{ setTimeout(function () {{ jalan(n + 1); }}, 1500 * (n + 1)); }}; document.head.appendChild(s); return; }}\n{tunggu}").encode() + isi.rstrip() + b"\n})(0);\n"
 
 
 class Cabang:
@@ -83,15 +98,15 @@ class Cabang:
             if f != kunci + '.css':
                 s.berkas[f] = open(os.path.join(a, f), 'rb').read()
                 if f.endswith('.js') and re.search(rb'\bw(indow)?\.Cabang\b', s.berkas[f]):
-                    s.berkas[f] = jaga(s.berkas[f], f"/{kunci}/aset/cabang.js?v={sidik(s.berkas['cabang.js'])}")
+                    s.berkas[f] = jaga(s.berkas[f], f"/{kunci}/aset/cabang.js?v={sidik(s.berkas['cabang.js'])}", f)
         s.v = {f: sidik(b) for f, b in s.berkas.items()}
         s.ikon = open(os.path.join(s.src, 'favicon.svg'), 'rb').read()
         s.vi = sidik(s.ikon)
 
     def tambah(s, f, isi):
         s.berkas[f] = isi if isinstance(isi, bytes) else isi.encode()
-        if f.endswith('.js') and re.search(rb'\bw(indow)?\.Cabang\b', s.berkas[f]) and f != 'cabang.js' and not s.berkas[f].startswith(b'(function jalan(n)'):
-            s.berkas[f] = jaga(s.berkas[f], f"/{s.kunci}/aset/cabang.js?v={s.v['cabang.js']}")
+        if f.endswith('.js') and re.search(rb'\bw(indow)?\.Cabang\b', s.berkas[f]) and f != 'cabang.js' and b'(function jalan(n' not in s.berkas[f][:200]:
+            s.berkas[f] = jaga(s.berkas[f], f"/{s.kunci}/aset/cabang.js?v={s.v['cabang.js']}", f)
         s.v[f] = sidik(s.berkas[f])
 
     def aset(s, f):

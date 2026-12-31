@@ -14,7 +14,7 @@ from posisi import P  # noqa: E402
 from resmi import KELOMPOK  # noqa: E402
 
 D = json.load(open(os.path.join(SINI, 'data.json'), encoding='utf-8'))  # dibuat oleh data.py: provinsi, kota, UMP, UMK, id Karirhub
-C = Cabang('loker', 'Loker Urusanku', [('/loker/#cari', 'Cari'), ('/loker/#provinsi', 'Per daerah'), ('/loker/rekrutmen-resmi/', 'Rekrutmen resmi'), ('/loker/cek-loker-palsu/', 'Cek loker palsu'), ('/loker/latihan-interview/', 'Latihan interview'), ('/loker/catatan-lamaran/', 'Catatan lamaran')],
+C = Cabang('loker', 'Loker Urusanku', [('/loker/#cari', 'Cari'), ('/loker/#provinsi', 'Per daerah'), ('/loker/rekrutmen-resmi/', 'Rekrutmen resmi'), ('/loker/cek-loker-palsu/', 'Cek loker palsu'), ('/loker/latihan-interview/', 'Latihan interview'), ('/loker/catatan-lamaran/', 'Catatan lamaran'), ('/loker/siap-kerja/', 'Siap kerja')],
            '#f1f2ef', '#131517', 'Lowongannya dibuka langsung di situs penyelenggara, seperti Karirhub Kementerian Ketenagakerjaan. Urusanku tidak memungut biaya, tidak menerima lamaran, dan tidak bekerja sama dengan perekrut mana pun.',
            huruf=['/aset/schibsted-grotesk-latin-700-normal.woff2', '/aset/schibsted-grotesk-latin-400-normal.woff2'], desk='Cari lowongan kerja resmi per kota, cek loker palsu, latihan interview, dan catat lamaranmu.')
 KH = 'https://karirhub.kemnaker.go.id/lowongan-dalam-negeri/lowongan'
@@ -236,6 +236,30 @@ def catatan():
               aktif='/loker/catatan-lamaran/', skrip=['catatan.js'], jejak=[('Loker', '/loker/'), ('Catatan lamaran', '/loker/catatan-lamaran/')])
 
 
+def siap():
+    centang = '<svg class="sk-cek" viewBox="0 0 64 56" aria-hidden="true"><path d="M7 31c5 4 9 9 13 17C27 31 38 16 57 6"/></svg>'
+    L = [('cv', 'CV dan berkas', 'Satu CV rapi satu halaman, surat lamaran, dan pas foto.', [('/cvku/buat-cv/', 'Buat CV'), ('/cvku/cek-cv-ats/', 'Cek CV terhadap iklan'), ('/cvku/surat-lamaran/', 'Surat lamaran'), ('/pasfotoku/', 'Pas foto')]),
+         ('lamar', 'Cari dan lamar', 'Lamar lewat situs resminya, periksa iklan yang mencurigakan, lalu catat.', [('/loker/#cari', 'Cari di kotamu'), ('/loker/cek-loker-palsu/', 'Cek loker palsu'), ('/loker/rekrutmen-resmi/', 'Rekrutmen resmi'), ('/loker/catatan-lamaran/', 'Catatan lamaran')]),
+         ('psikotes', 'Psikotes', 'Latihan harian sampai hari tes, sesuai pekerjaan yang dilamar.', [('/psikotesku/program-latihan/', 'Program latihan harian'), ('/psikotesku/psikotes-operator-pabrik/', 'Operator pabrik'), ('/psikotesku/psikotes-bank/', 'Bank'), ('/psikotesku/psikotes-kasir-pramuniaga/', 'Kasir'), ('/psikotesku/psikotes-admin/', 'Admin'), ('/psikotesku/tes-akhlak-bumn/', 'BUMN')]),
+         ('interview', 'Interview', 'Susun perkenalan diri, siapkan tiga cerita, lalu latihan menjawab dengan suara.', [('/loker/latihan-interview/', 'Latihan interview'), ('/loker/perkenalan-diri/', 'Perkenalan diri'), ('/loker/latihan-interview/pertanyaan-umum/', 'Pertanyaan umum')]),
+         ('hari', 'Hari tes atau interview', 'Centang malam sebelumnya supaya paginya tinggal berangkat.', [])]
+    cek = ['KTP, kartu tes, dan map berkas', 'Alat tulis: dua pulpen, pensil, penghapus', 'Rute dan jam berangkat, lebih awal 30 menit', 'Pakaian sudah disetrika', 'Nama dan nomor orang yang dihubungi', 'HP terisi penuh, alarm terpasang']
+    baris = ''.join(f'''<li id="sk-{k}" data-langkah="{k}"><span class="sk-no">{i}</span><div><h2>{n}</h2><p class="sk-ket">{t}</p>{'<ul class="sk-senarai">' + ''.join(f'<li><label><input type="checkbox" data-cek="{j}"> <span>{c}</span></label></li>' for j, c in enumerate(cek)) + '</ul>' if k == 'hari' else ''}{'<p class="sk-tautan">' + ''.join(f'<a href="{u}">{l}</a>' for u, l in T) + '</p>' if T else ''}</div><p class="sk-tanda"><span>Belum</span>{centang}</p></li>''' for i, (k, n, t, T) in enumerate(L, 1))
+    fq = [('Mulai dari mana kalau belum pernah kerja?', 'Dari CV. Isi pendidikan, praktik kerja, organisasi, dan keahlian yang benar-benar bisa kamu lakukan. Setelah itu lamar yang syaratnya cocok, bukan sebanyak-banyaknya.'),
+          ('Berapa lama persiapan psikotes yang cukup?', 'Dua sampai tiga minggu dengan 15 menit sehari sudah membuatmu terbiasa. Kalau jadwalnya mendadak, <a href="/psikotesku/program-latihan/">program latihan</a> otomatis dipadatkan.'),
+          ('Apakah urutannya harus begini?', 'Tidak. Ini urutan yang paling umum. Kalau sudah dipanggil interview, langsung buka langkah keempat.'),
+          ('Dari mana halaman ini tahu kemajuanku?', 'Dari data yang tersimpan di perangkatmu saat memakai CVku, catatan lamaran, Psikotesku, dan latihan interview. Tidak ada yang dikirim ke server.')]
+    isi = f'''<main id="isi"><div class="lebar">{remah([('Loker', '/loker/'), ('Siap kerja', '')])}
+<header class="sk-atas"><h1>Siap kerja, langkah demi langkah</h1><p class="sk-kalimat" id="sk-kini" aria-live="polite">Langkahmu berikutnya: <mark>buat CV</mark></p><p class="baris"><a class="tb isi" id="sk-buka" href="/cvku/buat-cv/">Buka pembuat CV</a><span id="sk-alasan">Lima langkah dari CV sampai hari interview. Kemajuanmu terisi sendiri.</span></p></header>
+<section id="sk-jadwal" class="sk-jadwal" hidden aria-labelledby="skj"><h2 id="skj">Jadwal terdekat</h2><ul></ul></section>
+<ol class="sk-jalur">{baris}</ol>
+<section class="bagian bacaan"><h2>Setelah diterima</h2><p>Minta tawaran tertulis yang menyebut gaji, tunjangan, masa percobaan, dan jam kerja. Hitung dulu yang benar-benar masuk ke rekeningmu lewat <a href="/hitungku/kalkulator-gaji-bersih.html">kalkulator gaji bersih</a>. Masih bekerja di tempat lain? Kirim <a href="/suratku/surat-pengunduran-diri/">surat pengunduran diri</a> sesuai masa pemberitahuan di kontrakmu.</p></section>
+<section class="bagian bacaan"><h2>Pertanyaan umum</h2>{tanya(fq)}</section>
+</div></main>'''
+    C.halaman('siap-kerja/', 'Siap Kerja: Langkah Melamar dari CV sampai Interview', 'Lima langkah melamar kerja: buat CV, cari lowongan, latihan psikotes harian, latihan interview, dan daftar periksa hari-H. Kemajuanmu terisi sendiri. Gratis.', isi,
+              aktif='/loker/siap-kerja/', skrip=['siap.js'], jejak=[('Loker', '/loker/'), ('Siap kerja', '/loker/siap-kerja/')], ld=[ld_tanya(fq)])
+
+
 def latihan():
     IV.buat(C, dict(ik=ik, tanya=tanya, ld_tanya=ld_tanya, remah=remah, P=P, BARU=BARU))
 
@@ -250,6 +274,7 @@ def main():
     rekrutmen()
     cek()
     catatan()
+    siap()
     latihan()
     C.selesai()
 
