@@ -686,5 +686,10 @@ perbaikan/dasar = multimeter|cara pakai multimeter|avometer|solder|menyolder|sam
 perbaikan/suku-cadang = suku cadang|sparepart|spare part|onderdil|kapasitor|sekring|komponen elektronik
 perbaikan/alat = perkakas|nama perkakas|obeng|tang|kunci inggris|alat pertukangan|nama alat bengkel|toolbox|tespen
 perbaikan/layak-diperbaiki = perbaiki atau beli baru|servis atau beli baru|layak servis|mending servis|lebih baik beli baru
+a:barang-bawaan-mudik = bawaan mudik|barang bawaan mudik|barang mudik|barang yang dibawa mudik|packing mudik|daftar barang mudik
+a:perencana-mudik = perencana mudik|rencana mudik|mudik lebaran|biaya mudik|jam berangkat mudik|estimasi mudik|ongkos mudik|pulang kampung|tarif tol|biaya tol|rute mudik|jadwal mudik|patungan mudik|rest area
+a:modal-hampers = hampers|modal hampers|parsel|parcel lebaran|hampers lebaran|modal kue kering|kue kering|kue lebaran|modal nastar|harga jual nastar|harga jual kue kering|label toples|label kue kering|resep nastar jualan
+a:spmb = spmb|ppdb|daftar sekolah|masuk sekolah|daftar tk|masuk tk|daftar sekolah anak|daftar sekolah baru|spmb 2027|ppdb 2027|zonasi|jalur domisili|jalur zonasi|jarak rumah ke sekolah|ukur jarak rumah ke sekolah|sekolah terdekat|umur masuk sd|usia masuk sd|syarat masuk sd|syarat daftar sekolah|jalur prestasi|jalur afirmasi|jalur mutasi
+a:tes-kebal-tipu = tes kebal tipu|kebal tipu|tes penipuan|simulasi penipuan|contoh penipuan|contoh pesan penipuan|contoh phishing|latihan phishing|simulasi phishing|game penipuan|kuis penipuan|ciri penipuan|modus penipuan|penyuluhan penipuan|bahan sosialisasi penipuan
 a:gambar-ke-teks = tulisan di foto|tulisan foto diketik|foto susah dibaca|tulisan foto susah dibaca|ketik ulang dari foto
 `.trim().split('\n').map((b) => b.split(' = ')).map(([p, s]) => [p.trim(), s.trim()]);

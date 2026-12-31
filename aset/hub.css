@@ -809,6 +809,19 @@ main > .laci { margin-top: 8px; }
 .g-sim svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; max-width: 128px; margin: 0 auto; }
 
 /* kotak buku kegiatan Ramadan */
+/* mudik, hampers, SPMB, dan tes kebal tipu */
+.uk-mudik { --lat: #d5ebf8; --hrf: #0f2a44; --cip: rgba(15, 42, 68, 0.1); }
+.uk-hampers { --lat: #f6dfe0; --hrf: #4d0f1f; --cip: rgba(77, 15, 31, 0.1); }
+.uk-spmb { --lat: #dcead9; --hrf: #14321d; --cip: rgba(20, 50, 29, 0.1); }
+.uk-tipu { --lat: #14342f; --hrf: #fff; --cip: rgba(255, 255, 255, 0.16); }
+.ubin .uk-mudik > ul, .ubin .uk-spmb > ul, .ubin .uk-tipu > ul { order: 0; margin-top: 0; }
+.ubin .kotak.uk-mudik .gbr, .ubin .kotak.uk-spmb .gbr { width: calc(100% + 48px); align-self: stretch; margin: auto -24px -22px; padding: 14px 0 0; }
+.ubin .kotak.uk-hampers .gbr { width: calc(100% + 20px); margin: auto -10px -10px; padding: 10px 0 0; }
+.ubin .kotak.uk-tipu .gbr { margin: auto 0 -22px; padding: 14px 0 0; height: 210px; overflow: hidden; }
+.uk-mudik img, .uk-hampers img, .uk-spmb img, .uk-tipu img { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.uk-mudik img, .uk-spmb img { max-width: none; }
+.uk-tipu img { max-width: 290px; }
+.uk-hampers:hover img, .uk-tipu:hover img { transform: translateY(-6px); }
 .uk-buku { --lat: #0f6b66; --hrf: #fff; --cip: rgba(255, 255, 255, 0.16); }
 .uk-buku ul { margin-top: 14px; }
 .uk-buku .gbr { position: relative; min-height: 200px; margin-top: auto; }
