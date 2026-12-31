@@ -1,0 +1,1 @@
+window.COBA={"kode": "laundry", "nama": "Cucira", "berkas": "Cucira", "ekor": "laundry", "tanda": 1279545905, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "contoh": "contoh.db?v=1ad115af88", "dasar": "2026-12-31"};

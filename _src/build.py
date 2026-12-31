@@ -24,7 +24,7 @@ import urusan as U
 DASAR = 'https://urusanku.id'
 AKAR_HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AKAR_REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AKAR_HUB)
-CABANG = ['tabalong', 'pemrograman', 'perbaikan', 'baca', 'buku', 'makalah', 'lagu', 'loker', 'kodepos', 'undangan', 'sim', 'dokumen', 'hapus-akun']  # bagian yang tinggal di repo ini
+CABANG = ['tabalong', 'pemrograman', 'perbaikan', 'baca', 'buku', 'makalah', 'lagu', 'loker', 'kodepos', 'undangan', 'sim', 'dokumen', 'hapus-akun', 'etalase']  # bagian yang tinggal di repo ini
 FOLDER = {'alatku': 'alatku-repo', **{c: os.path.join(AKAR_HUB, c) for c in CABANG}}
 SAWERIA = 'https://saweria.co/raditsalju'
 _alatku = os.path.join(AKAR_REPO, 'alatku-repo')
@@ -295,6 +295,16 @@ KUNCI['perbaikan'] = _pb['kunci']  # keluhan yang ditangani tiap panduan
 KATA_BERANDA = {'tabalong': 'game permainan simulator warung peta kalimantan selatan', 'pemrograman': 'belajar bahasa pemrograman koding coding ngoding programming', 'lagu': 'download unduh mp3 musik gratis situs', 'hapus-akun': 'hapus tutup nonaktifkan delete akun medsos'}
 
 
+# aplikasi Android berbayar di /etalase/: (id, nama, sebutan dan kata pencarian)
+ETALASE = [
+    {'id': 'kasira', 'nama': 'Kasira', 'cari': ('kasir Android', 'pos point of sale warung toko stok barang struk printer bluetooth barcode laba rugi kasbon offline apk demo'), 'ket': 'Kasir, stok, dan laba untuk warung dan toko. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'shopping-cart'},
+    {'id': 'cucira', 'nama': 'Cucira', 'cari': ('laundry Android', 'loundry cucian kiloan satuan nota status rak kasbon offline apk demo'), 'ket': 'Nota dan status cucian untuk laundry. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'washing-machine'},
+    {'id': 'kosira', 'nama': 'Kosira', 'cari': ('kos dan kontrakan Android', 'kost kosan kontrakan kamar penyewa tagihan sewa kuitansi meteran listrik offline apk demo'), 'ket': 'Kamar, penyewa, dan tagihan kos. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'door-open'},
+    {'id': 'montira', 'nama': 'Montira', 'cari': ('bengkel motor Android', 'servis sepeda motor mekanik sparepart suku cadang plat nomor komisi garansi nota offline apk demo'), 'ket': 'Nota servis, sparepart, dan komisi mekanik bengkel motor. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'bike'},
+    {'id': 'servira', 'nama': 'Servira', 'cari': ('servis HP Android', 'service handphone laptop elektronik konter teknisi tanda terima garansi imei nota offline apk demo'), 'ket': 'Tanda terima, biaya, dan garansi servis HP. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'smartphone'},
+]
+
+
 def buat_indeks():
     situs = [[RUMAH[k][0] if k in RUMAH else k, APLIKASI[k][0], APLIKASI[k][1]] for k in URUT]
     i_desain = URUT.index('desainku')
@@ -344,6 +354,11 @@ def buat_indeks():
             elif jalur in UTAMA.get(k, ()):
                 r.append(2)
             baris.append(r)
+    # aplikasi berbayar di etalase: bisa dicari, tetapi tidak dihitung sebagai alat gratis
+    situs.append(['etalase', 'Etalase', '/etalase/favicon.svg'])
+    baris.append([len(situs) - 1, '', 'Etalase aplikasi usaha', 'aplikasi android offline berbayar demo lisensi beli jual umkm bisnis usaha toko', 2])
+    for a in ETALASE:
+        baris.append([len(situs) - 1, a['id'] + '/', f"{a['nama']}, aplikasi {a['cari'][0]}", a['cari'][1], 2])
     # kategori ikut bisa dicari; alamatnya langsung di akar situs
     situs.append(['', 'Kategori', '/favicon.svg?v=3'])
     for u in U.URUSAN:
@@ -871,9 +886,9 @@ UMUR = """<script>window.__umur = function (s) {
 
 
 
-KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/tabalong/', 'Game Keliling Tabalong'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
+KAKI_TAUT = [('/aplikasi/', 'Semua aplikasi'), ('/baru/', 'Alat baru'), ('/tanya/', 'Tanya Laci'), ('/tabalong/', 'Game Keliling Tabalong'), ('/pemrograman/', 'Belajar pemrograman'), ('/buku/', 'Toko Buku'), ('/makalah/', 'Cari makalah'), ('/lagu/', 'Lagu gratis'), ('/perbaikan/', 'Bengkel Sendiri'), ('/loker/', 'Lowongan kerja'), ('/etalase/', 'Etalase aplikasi usaha'), ('/alatku/edit-video.html', 'Editor video'), ('/alatku/desainku.html', 'Desainku'), ('/alatku/dimensiku.html', 'Dimensiku 3D'), ('/kodepos/', 'Kode pos'), ('/hapus-akun/', 'Hapus akun')]
 KAKI = f"""<footer class="kaki"><div class="kaki-isi">
-  <div><p class="janji">Semua gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p><p>Kalau terbantu, kamu bisa <a href="{SAWERIA}" rel="noopener">mendukung lewat Saweria</a>.</p></div>
+  <div><p class="janji">Semua alatnya gratis dan tanpa daftar. Berkas dan isianmu diolah di perangkatmu sendiri, tidak diunggah ke server.</p><p>Kalau terbantu, kamu bisa <a href="{SAWERIA}" rel="noopener">mendukung lewat Saweria</a>. Yang berbayar hanya aplikasi Android di <a href="/etalase/">etalase</a>.</p></div>
   <nav aria-label="Halaman lain"><ul>{''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in KAKI_TAUT)}</ul></nav>
   <div class="kaki-bawah"><p class="pembuat">Created by Rahmat Ridhatullah</p><p class="catatan">Kunjungan dihitung tanpa cookie lewat GoatCounter: hanya alamat halaman, judul, situs perujuk, ukuran layar, dan alat yang dipakai. Tombol suka, komentar, kata pencarian yang tidak ketemu, dan catatan galat disimpan di Google Sheets milik pembuat situs, tanpa nama kecuali kamu menulisnya. Daftar alat yang terakhir dibuka hanya tersimpan di perangkatmu. Data gempa dari BMKG, cuaca dari MET Norway, kurs dari Bank Sentral Eropa, dan hari libur dari SKB 3 Menteri.</p></div>
 </div></footer>"""
@@ -1197,6 +1212,16 @@ def musiman():
 <script>(function () {{ var n = new Date(), h = (n.getMonth() + 1) * 100 + n.getDate(); document.querySelectorAll('[data-musim]').forEach(function (x) {{ var m = x.getAttribute('data-musim').split('-').map(Number); if (!(m[0] > m[1] ? h >= m[0] || h <= m[1] : h >= m[0] && h <= m[1])) x.remove(); }}); }})();</script>"""
 
 
+def etalase():
+    """Etalase aplikasi Android berbayar, paling bawah di halaman depan. Potongannya dibuat _src/etalase/build_etalase.py."""
+    ruko = open(os.path.join(AKAR_HUB, '_src', 'etalase', 'ruko.html'), encoding='utf-8').read()
+    return f"""<section class="bagian etalase" id="etalase" aria-labelledby="etalase-judul">
+  <div class="judul"><h2 id="etalase-judul">Etalase aplikasi usaha</h2><a href="/etalase/">Lihat semuanya</a></div>
+  <p class="etalase-ket">Aplikasi Android untuk usaha kecil, jalan tanpa internet. Coba langsung di browser, pasang demonya 14 hari, beli kalau cocok.</p>
+  {ruko}
+</section>"""
+
+
 def bagian_baru():
     return f"""<section class="bagian" data-bagian-baru aria-labelledby="baru-judul">
   <div class="judul"><h2 id="baru-judul">Baru minggu ini</h2><a href="/baru/">Semua yang baru</a></div>
@@ -1237,7 +1262,8 @@ def halaman_induk(v):
   <ul class="senarai sering">{''.join(baris(p, tanda=False, ket=False) for p in POPULER)}</ul>
 </section>
 {bagian_baru()}
-{musiman()}"""
+{musiman()}
+{etalase()}"""
     css = f'<link rel="stylesheet" href="/aset/beranda.css?v={v["cssb"]}">\n'
     return kepala(judul, desk, f'<link rel="canonical" href="{DASAR}/">\n', v['css'], css + og('Urusanku: aplikasi web gratis berbahasa Indonesia', desk, '/', v) + ld(data)) + badan('/', isi, v, utama=True)
 
@@ -1319,6 +1345,7 @@ def halaman_404(v):
 
 # Alamat pendek yang mudah disebut: urusanku.id/fotoku, urusanku.id/desain, dan urusanku.id/video. Pratinjau tautannya diambil dari halaman ini juga.
 PENDEK = {
+    **{a['id']: (f"/etalase/{a['id']}/", f"{a['nama']}: Aplikasi {a['cari'][0]}", a['ket'], f"/etalase/og/{a['id']}.jpg", '/etalase/favicon.svg') for a in ETALASE},
     'tabalong-game': ('/tabalong/', 'Keliling Tabalong: Game di Peta Tabalong', 'Jaga warung, jelajahi 131 desa, memancing, main catur, dan bangun rumah di peta Tabalong yang sebenarnya.', '/tabalong/og.png', '/tabalong/favicon.svg'),
     'kodingku': ('/pemrograman/', 'Kodingku: Belajar 45 Bahasa Pemrograman', 'Python, JavaScript, Java, C++, PHP, dan lainnya. Contohnya langsung dijalankan, latihannya diperiksa otomatis.', '/pemrograman/og.png', '/pemrograman/favicon.svg'),
     '3d': ('/alatku/dimensiku.html', 'Dimensiku: Desain 3D Online Gratis', 'Buat tulisan, logo, ikon, dan animasi 3D di browser, lalu unduh sebagai gambar, video, atau file 3D.', 'og-3d.jpg', 'ikon-dimensiku.svg'),
@@ -1398,7 +1425,8 @@ sys.path.pop(0)
 # halaman isi yang dikenal asisten tetapi tidak dihitung sebagai alat: (alamat, nama, keterangan, ikon, kategori)
 PENDAMPING = [(f'/loker/latihan-interview/{s}/', 'Interview ' + (n if i in ('it', 'inggris', 'cs', 'sales') else n[0].lower() + n[1:]), f'{len(_IV.G[i]["q"])} pertanyaan dan contoh jawabannya.', 'message-square-quote', 'cari-kerja')
               for i, (s, _, n, _) in _IV.HAL.items() if f'loker/latihan-interview/{s}/' not in ALAT] + [
-                  (f'/loker/posisi/{x["slug"]}/', f'Loker {x["nama"] if x["slug"] == "it" else x["nama"][0].lower() + x["nama"][1:]}', 'Tugas, syarat, tes, dan lowongannya.', 'briefcase-business', 'cari-kerja') for x in _LOWONG if f'loker/posisi/{x["slug"]}/' not in ALAT]
+                  (f'/loker/posisi/{x["slug"]}/', f'Loker {x["nama"] if x["slug"] == "it" else x["nama"][0].lower() + x["nama"][1:]}', 'Tugas, syarat, tes, dan lowongannya.', 'briefcase-business', 'cari-kerja') for x in _LOWONG if f'loker/posisi/{x["slug"]}/' not in ALAT] + [
+                  ('/etalase/', 'Etalase aplikasi usaha', 'Aplikasi Android berbayar untuk warung, laundry, kos, bengkel, dan servis HP. Bisa dicoba di browser.', 'store', 'usaha')] + [(f"/etalase/{a['id']}/", f"{a['nama']}, aplikasi {a['cari'][0]}", a['ket'], a['ikon'], 'usaha') for a in ETALASE]
 
 
 def data_tanya(indeks):

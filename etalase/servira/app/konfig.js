@@ -1,0 +1,1 @@
+window.COBA={"kode": "servis", "nama": "Servira", "berkas": "Servira", "ekor": "servis", "tanda": 1397904945, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "contoh": "contoh.db?v=24d7c8e18d", "dasar": "2026-12-31"};

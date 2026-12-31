@@ -1,0 +1,2 @@
+/* Menghitung unduhan demo dan ketukan tanya harga, tanpa cookie. */
+(function () { 'use strict'; document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-stat]'); if (!t) return; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'pakai: ' + t.getAttribute('data-stat'), title: t.getAttribute('data-stat'), event: true }); } catch (x) { /* abaikan */ } }); })();

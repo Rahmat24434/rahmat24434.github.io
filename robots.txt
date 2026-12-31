@@ -25,3 +25,4 @@ Sitemap: https://urusanku.id/undangan/sitemap.xml
 Sitemap: https://urusanku.id/sim/sitemap.xml
 Sitemap: https://urusanku.id/dokumen/sitemap.xml
 Sitemap: https://urusanku.id/hapus-akun/sitemap.xml
+Sitemap: https://urusanku.id/etalase/sitemap.xml

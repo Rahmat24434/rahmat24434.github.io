@@ -1,0 +1,1 @@
+window.COBA={"kode": "bengkel", "nama": "Montira", "berkas": "Montira", "ekor": "bengkel", "tanda": 1112230961, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "contoh": "contoh.db?v=4d5912720d", "dasar": "2026-12-31"};

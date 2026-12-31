@@ -1,0 +1,45 @@
+/* Deretan ruko etalase: papan nama menyala, pintu gulungnya naik saat dibuka. Dipakai di /etalase/ dan di halaman depan urusanku.id. */
+.rk-jalan *,.rk-jalan *::before,.rk-jalan *::after{box-sizing:border-box}
+.rk-jalan .rk-tb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 18px;border:1.5px solid transparent;border-radius:13px;font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
+.rk-jalan{position:relative;isolation:isolate;background:#0c0f1f;color:#fff;border-radius:clamp(22px,3vw,36px);padding:clamp(16px,2.6vw,34px) clamp(14px,2.6vw,34px) 0;overflow:hidden}
+.rk-jalan::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 46% at 50% 100%,rgb(255 196 104/.2),transparent 70%),linear-gradient(#0c0f1f00 40%,#1b1f3a)}
+.rk-deret{display:flex;gap:10px;height:clamp(430px,min(40vw,calc(100svh - 336px)),600px);list-style:none;margin:0;padding:0}
+.rk{position:relative;flex:1 1 0;min-width:0;margin:0;transition:flex-grow .6s cubic-bezier(.3,.85,.25,1)}
+.rk.buka{flex-grow:4.3}
+.rk-toko{position:absolute;inset:0;border-radius:16px 16px 0 0;overflow:hidden;background:var(--m1);box-shadow:inset 0 0 0 1px rgb(255 255 255/.07)}
+.rk-papan{position:relative;z-index:3;display:grid;place-items:center;width:100%;height:96px;padding:0 12px;border:0;background:linear-gradient(var(--m2),var(--m1));cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.42),0 6px 0 rgb(255 255 255/.08)}
+.rk-papan svg{width:min(100%,206px);height:auto;max-height:52px;opacity:.86;transition:opacity .4s,filter .4s}
+.rk.buka .rk-papan svg,.rk-papan:hover svg{opacity:1;filter:drop-shadow(0 0 12px rgb(252 209 2/.5))}
+.rk-papan:focus-visible{outline-offset:-6px;outline-color:#fcd102;border-radius:16px 16px 0 0}
+.rk-gulung{position:absolute;inset:96px 0 0;z-index:2;background:repeating-linear-gradient(rgb(255 255 255/.17) 0 1px,rgb(255 255 255/.05) 1px 9px,rgb(0 0 0/.3) 9px 13px,rgb(0 0 0/.12) 13px 14px),linear-gradient(90deg,rgb(0 0 0/.26),transparent 16% 84%,rgb(0 0 0/.26)),color-mix(in srgb,var(--m2) 72%,#8e95ad);transform:translateY(-13%);transition:transform .75s cubic-bezier(.45,.05,.2,1);pointer-events:none}
+.rk-gulung::after{content:'';position:absolute;inset:auto 0 0;height:15px;background:linear-gradient(#c9cede,#7b8199 60%,#4c5168);box-shadow:0 8px 16px rgb(0 0 0/.35)}
+.rk.buka .rk-gulung{transform:translateY(calc(-100% + 16px))}
+.rk:not(.buka):hover .rk-gulung{transform:translateY(-22%)}
+.rk-dalam{position:absolute;inset:96px 0 0;z-index:1;display:flex;gap:clamp(18px,1.9vw,28px);padding:clamp(26px,2.4vw,36px) 20px 0 clamp(18px,2vw,28px);background:radial-gradient(80% 60% at 32% 0,#fffaf0,transparent 75%),linear-gradient(#fff1d2,#ffd993);color:#1b1710}
+.rk-dalam .rk-foto{flex:none;width:clamp(200px,17.4vw,244px);align-self:flex-start;margin:0;border-radius:30px 30px 0 0;padding:8px 8px 0;background:#12131c;box-shadow:0 0 0 1px rgb(255 255 255/.12) inset,0 18px 44px rgb(90 50 0/.38)}
+.rk-dalam .rk-foto img{display:block;width:100%;height:auto;border-radius:23px 23px 0 0;aspect-ratio:390/760;object-fit:cover;object-position:top}
+.rk-dalam .rk-ket{min-width:0;flex:1;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.rk.buka .rk-ket{opacity:1;transform:none;transition-delay:.28s}
+.rk:not(.buka) .rk-dalam{visibility:hidden;transition:visibility 0s .7s}.rk.buka .rk-dalam{visibility:visible}
+.rk:not(.buka) .rk-toko::before{content:'';position:absolute;inset:auto 0 0;height:20%;z-index:0;background:linear-gradient(#ffe7b8,#ffcf7c)}
+.rk-ket h3{margin:0;font-size:clamp(1.4rem,.7rem + 1.15vw,1.85rem);line-height:1.12;text-wrap:balance;font-weight:800;letter-spacing:-.03em}
+.rk-ket p{margin:10px 0 0;max-width:34ch;line-height:1.45}
+.rk-ket .rk-tombol{display:grid;gap:9px;margin-top:20px;justify-items:start}
+.rk-ket .rk-tb{background:var(--m1);color:#fff}.rk-ket .rk-tb:hover{background:var(--m2)}
+.rk-ket .rk-tb.rk-kedua{background:rgb(255 255 255/.62);color:#1b1710}.rk-ket .rk-tb.rk-kedua:hover{background:#fff}
+.rk-ket small{display:block;margin-top:14px;font-size:.9rem;color:#5b4a26}
+.rk-lantai{position:relative;height:clamp(30px,4vw,54px);margin:0 calc(clamp(14px,2.6vw,34px)*-1);background:linear-gradient(#343a58,#23283f 14%,#171b2e)}
+.rk-lantai::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgb(0 0 0/.3) 118px 120px)}
+.rk::after{content:'';position:absolute;inset:100% 2% auto;height:54px;background:radial-gradient(50% 90% at 50% 0,rgb(255 205 120/.75),transparent 72%);opacity:.22;transition:opacity .6s;z-index:2;pointer-events:none}
+.rk.buka::after{opacity:1}
+@media (max-width:1099px){
+ .rk-deret{flex-direction:column;height:auto;gap:9px}.rk{flex:none}.rk::after{display:none}.rk-toko{position:relative;inset:auto;border-radius:16px}
+ .rk-papan{height:78px;justify-items:start;padding:0 60px 0 20px}.rk-papan svg{width:auto;height:36px;max-height:none}
+ .rk-papan::after{content:'';position:absolute;right:22px;top:50%;width:11px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg);opacity:.8;transition:transform .3s}.rk.buka .rk-papan::after{transform:translateY(-20%) rotate(225deg)}
+ .rk-gulung{inset:78px 0 auto;height:100%;transform:none!important}.rk:not(.buka) .rk-toko::before{display:none}
+ .rk-tirai{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.85,.25,1)}.rk.buka .rk-tirai{grid-template-rows:1fr}
+ .rk-dalam{position:relative;inset:auto;min-height:0;overflow:hidden;padding-block:0;gap:16px;align-items:end}.rk.buka .rk-dalam{padding-top:26px}
+ .rk-gulung{display:none}.rk-dalam .rk-foto{width:min(40%,230px);align-self:flex-end;box-shadow:0 0 0 1px rgb(255 255 255/.12) inset,0 6px 30px rgb(90 50 0/.3);padding:5px 5px 0;border-radius:20px 20px 0 0}.rk-dalam .rk-foto img{border-radius:15px 15px 0 0;aspect-ratio:390/760}
+ .rk-dalam .rk-ket{min-width:0;align-self:center;padding-bottom:22px}.rk-ket .rk-tb{width:100%;padding-inline:12px}.rk-ket .rk-tombol{justify-items:stretch}.rk-lantai{margin-top:14px}
+}
+@media (min-width:1100px){.rk-tirai{display:contents}}
