@@ -1,6 +1,6 @@
 // Perlombaan rakyat: balogo, balap jukung, dan balap karung (permainan baru), ditambah lomba dari tantangan yang sudah ada. Papan juara dan piala.
 import { S, simpan, rp, batas, acak, pilih } from './simpan.js'; import { NAMA_L, NAMA_P } from './data.js'; import * as U from './ui.js'; import { bunyi, putar } from './suara.js'; import { h32 } from './dunia.js';
-import * as Tt from './tantangan.js'; import { soal } from './catur.js'; import { suasana } from './gambar.js'; import { cuaca } from './cuaca.js'; const { $, $$, ik } = U, TAU = Math.PI * 2, { papan, tombol, dunialain } = Tt;
+import * as Tt from './tantangan.js'; import { soal } from './catur.js'; import { suasana } from './gambar.js'; import { cuaca } from './cuaca.js'; import { adegan, bisa } from './alam3.js'; const { $, $$, ik } = U, TAU = Math.PI * 2, { papan, tombol, dunialain } = Tt;
 // h = hadiah juara satu; d = [nilai rata-rata lawan, sebaran]
 export const LOMBA = {
   balogo: { n: 'Balogo', ket: 'Luncurkan logo tempurung dan robohkan logo lawan.', cara: 'Ketuk sekali untuk mengunci arah, sekali lagi untuk mengunci tenaga.', h: 160000, d: [62, 20], ik: 'u-piala', s: 'poin' },
@@ -17,7 +17,7 @@ export const LOMBA = {
 const RUPA = ['utuh', 'pemuda2', 'mahasiswi', 'pns', 'petani', 'acil2', 'pakrt', 'acil3'];
 /** lawan tetap untuk satu acara: nama, gambar, dan nilainya */
 function lawan(e, L) { const b = Array.from({ length: 4 }, (_, i) => { const r = k => h32(e.a / 6e4 | 0, i * 7 + k, 41), n = RUPA[(r(1) * RUPA.length) | 0], pr = ['mahasiswi', 'acil2', 'acil3'].includes(n); return { nama: (pr ? NAMA_P : NAMA_L)[(r(2) * 12) | 0], n, v: Math.max(1, Math.round(L.d[0] + (r(3) + r(4) - 1) * L.d[1] * 1.6 + (S.mudah - 1) * 7)) }; }); return b; }
-const main = { balogo, jukung, karung, mancing: g => Tt.pancing(g, { waktu: 90 }), catur: (g, e) => soal(g, { waktu: 120, benih: e.a / 6e4 | 0 }), lari: g => Tt.lari(g, { lomba: 1 }), musik: g => Tt.irama(g, { lomba: 1, penari: 'sefa' }), foto: (g, e) => Tt.foto(g, { lomba: 1, tempat: e.n, i: e.wis ?? -1 }), manau: g => Tt.manau(g, { lomba: 1 }), pinang: g => Tt.manau(g, { lomba: 1, pinang: 1 }) };
+const main = { balogo: async g => { let v = null; if (bisa(g)) { const h = await adegan(g, 'laga', { jenis: 'balogo', nama: 'Lomba balogo', catat: (_, q) => { v = Math.max(v ?? 0, Math.min(98, 22 + q.nilai * 3)); return {}; } }); if (h) return v; } return balogo(g); }, jukung, karung, mancing: g => Tt.pancing(g, { waktu: 90 }), catur: (g, e) => soal(g, { waktu: 120, benih: e.a / 6e4 | 0 }), lari: g => Tt.lari(g, { lomba: 1 }), musik: g => Tt.irama(g, { lomba: 1, penari: 'sefa' }), foto: (g, e) => Tt.foto(g, { lomba: 1, tempat: e.n, i: e.wis ?? -1 }), manau: g => Tt.manau(g, { lomba: 1 }), pinang: g => Tt.manau(g, { lomba: 1, pinang: 1 }) };
 
 /** ikut lomba milik acara e */
 export async function ikut(g, e) {

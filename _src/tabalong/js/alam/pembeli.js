@@ -1,0 +1,75 @@
+// Pembeli yang hidup: datang, antre, memesan, menunggu, membawa makanannya, duduk makan, lalu pulang. Dipakai semua tempat makan 3D.
+import * as T from 'three'; import * as G from './gerak.js'; import { warna, kotak, jala } from './benda.js'; import { Santap, SAJI } from './santap.js';
+const { sin, cos, PI, hypot, min, max, abs, atan2, exp, ceil, round } = Math, acak = (a, b) => a + Math.random() * (b - a), pilih = a => a[Math.random() * a.length | 0], sudut = (a, b) => { let d = (b - a) % (PI * 2); if (d > PI) d -= PI * 2; if (d < -PI) d += PI * 2; return d; }, dekati = (a, b, k, dt) => a + (b - a) * (1 - exp(-k * dt)), V3 = (x, y, z) => new T.Vector3(x, y, z);
+
+/** peta petak bebas-halangan, untuk mencari jalan di antara meja dan kursi */
+export class Petak {
+  constructor(A, x0, z0, x1, z1, g = .3, r = .23) { this.g = g; this.x0 = x0; this.z0 = z0; this.w = ceil((x1 - x0) / g) + 1; this.h = ceil((z1 - z0) / g) + 1; this.B = new Uint8Array(this.w * this.h); for (let j = 0; j < this.h; j++) for (let i = 0; i < this.w; i++) { const x = x0 + i * g, z = z0 + j * g, [a, b] = A.med.lepas(x, z, r); if (hypot(a - x, b - z) > .03) this.B[j * this.w + i] = 1; } }
+  id(x, z) { const i = round((x - this.x0) / this.g), j = round((z - this.z0) / this.g); return max(0, min(this.h - 1, j)) * this.w + max(0, min(this.w - 1, i)); }
+  ttk(i) { return [this.x0 + (i % this.w) * this.g, this.z0 + ((i / this.w) | 0) * this.g]; }
+  /** petak bebas terdekat */
+  bebas(x, z) { const s = this.id(x, z); if (!this.B[s]) return s; const a = s % this.w, b = (s / this.w) | 0; let t = -1, td = 1e9; for (let r = 1; r < 7 && t < 0; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const u = a + i, v = b + j; if (u < 0 || v < 0 || u >= this.w || v >= this.h || this.B[v * this.w + u]) continue; const d = hypot(this.x0 + u * this.g - x, this.z0 + v * this.g - z); if (d < td) { td = d; t = v * this.w + u; } } return t < 0 ? s : t; }
+  lurus(a, b, c, d) { const n = ceil(hypot(c - a, d - b) / (this.g * .5)); for (let i = 1; i < n; i++) if (this.B[this.id(a + (c - a) * i / n, b + (d - b) * i / n)]) return false; return true; }
+  cari(ax, az, bx, bz) {
+    const s = this.bebas(ax, az), t = this.bebas(bx, bz), w = this.w, n = w * this.h, J = new Float32Array(n).fill(1e9), D = new Int32Array(n).fill(-1), S = new Uint8Array(n), tx = t % w, tz = (t / w) | 0, F = new Map(), h = i => { const dx = abs(i % w - tx), dz = abs(((i / w) | 0) - tz); return dx + dz - .586 * min(dx, dz); }; J[s] = 0; F.set(s, h(s)); let k = 6000;
+    while (F.size && k--) { let c = -1, f = 1e9; for (const [i, v] of F) if (v < f) { f = v; c = i; } if (c === t) break; F.delete(c); S[c] = 1; const x = c % w, z = (c / w) | 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { if (!a && !b) continue; const u = x + a, v = z + b, i = v * w + u; if (u < 0 || v < 0 || u >= w || v >= this.h || S[i] || this.B[i] || (a && b && (this.B[z * w + u] || this.B[v * w + x]))) continue; const g = J[c] + (a && b ? 1.414 : 1); if (g < J[i]) { J[i] = g; D[i] = c; F.set(i, g + h(i)); } } }
+    if (D[t] < 0 && s !== t) return [[bx, bz]]; const P = []; for (let i = t; i >= 0 && i !== s; i = D[i]) P.push(this.ttk(i)); P.reverse(); const Q = []; let a = [ax, az]; for (let i = 0; i < P.length;) { let j = P.length - 1; while (j > i && !this.lurus(a[0], a[1], P[j][0], P[j][1])) j--; Q.push(P[j]); a = P[j]; i = j + 1; } Q.push([bx, bz]); return Q;
+  }
+}
+/** baki dengan makanan dan minuman di atasnya */
+export function baki(mk, mi) { const g = new T.Group(), k = warna('#8a5a32', .5); g.add(kotak(.42, .012, .29, k, 0, 0, 0)); for (const [w, d, x, z] of [[.42, .012, 0, .139], [.42, .012, 0, -.139], [.012, .29, .204, 0], [.012, .29, -.204, 0]]) g.add(kotak(w, .028, d, k, x, .012, z)); const a = SAJI[mk], b = SAJI[mi]; if (a) { const w = a.j === 'gigit' ? new T.Group() : a.w(), i = new T.Group(); a.i(i); w.add(i); w.position.set(b ? .07 : 0, a.j === 'gigit' ? .035 : .008, 0); g.add(w); } if (b) { const q = b.g(); q.position.set(a ? -.13 : 0, .008, .03); g.add(q); } return g; }
+/** kantong plastik berisi bungkusan */
+export function kantong() { const g = new T.Group(), p = warna('#e8e4da', .4, 0, { transparent: true, opacity: .78, side: T.DoubleSide }); g.add(jala(new T.SphereGeometry(.088, 12, 10), p, 0, -.19, .0, { s: [1, 1.05, .72] }), jala(new T.ConeGeometry(.062, .12, 10, 1, true), p, 0, -.085, 0), kotak(.10, .06, .07, warna('#b98a55', .8), 0, -.205, 0), jala(new T.TorusGeometry(.030, .004, 6, 14), p, 0, -.018, 0)); return g; }
+const ORANG = ['utuh', 'mahasiswi', 'pakrt', 'acil2', 'pemuda2', 'acil3', 'pns', 'pnsw', 'julak', 'ojek', 'petani', 'siswasma', 'siswisma', 'yuni', 'bimo', 'intan', 'ratih', 'nadia', 'maya', 'galuh'];
+const SEBUT = { l: ['Bang Rudi', 'Kak Aman', 'Bang Iwan', 'Pak Samsul', 'Kak Fauzi', 'Pak Yusuf', 'Bang Anto', 'Kak Rizal'], p: ['Kak Ratna', 'Bu Yanti', 'Kak Siti', 'Bu Norma', 'Kak Lina', 'Kak Wati', 'Bu Ijah', 'Kak Dewi'] }, LAKI = new Set(['utuh', 'pakrt', 'pemuda2', 'pns', 'julak', 'ojek', 'petani', 'siswasma', 'bimo', 'julak2', 'tambang', 'siswasmp', 'anak', 'jamaah']);
+export const namaAcak = n => pilih(SEBUT[LAKI.has(n) ? 'l' : 'p']);
+const PESAN = ['Satu, seperti biasa.', 'Yang pedas satu, ya.', 'Dua bungkus, minumnya satu.', 'Ini masih ada? Satu, lah.', 'Pedasnya sedikit saja.', 'Satu porsi, kuahnya dibanyakin.', 'Buat anakku, jangan pakai cabai.'], JAWAB = ['Siap, tunggu sebentar.', 'Oke. Makan sini atau bungkus?', 'Sebentar, ya. Masih panas.', 'Duduk dulu, nanti kupanggil.'], TUNGGU = ['Harum sekali.', 'Lapar dari tadi.', 'Antrenya cepat hari ini.', 'Kamu duluan datang, kan?'], KEMBALI = ['Ini kembaliannya.', 'Terima kasih, datang lagi!', 'Hati-hati, masih panas.', 'Selamat makan!'], PULANG = ['Kenyang. Pulang dulu.', 'Enak, Cil. Besok ke sini lagi.', 'Duluan, ya!'];
+
+class Pembeli {
+  constructor(H, q, i) { this.H = H; this.q = q; this.i = i; this.st = 'luar'; this.t = acak(.5, 3) + i * 3.2; this.mac = 0; q.visible = false; q.diam_ = 1; q.h0 = null; q.pb = this; q.kg = { sapa: () => { if (this.w) { this.bp0 = this.w.bp; this.w.ganti('jeda'); } else { q.bc = 1; q.main(G.bicara); } }, lanjut: () => { q.bc = 0; if (this.w) this.w.ganti('makan'); else q.main(G.gerakBiasa); } }; }
+  get A() { return this.H.A; }
+  ke(x, z) { const p = this.q.position; this.rute = this.H.g.cari(p.x, p.z, x, z); this.mac = 0; }
+  /** menyusuri rute; true bila sudah sampai */
+  jalan(dt, v = 1.2) {
+    const q = this.q, R = this.rute; if (!R?.length) { q.v = dekati(q.v || 0, 0, 10, dt); return true; } const [x, z] = R[0], p = q.position, dx = x - p.x, dz = z - p.z, d = hypot(dx, dz); if (d < (R.length > 1 ? .26 : .06)) { R.shift(); return !R.length; }
+    let vt = R.length > 1 ? v : v * min(1, d / .55 + .25); const hx = p.x + dx / d * .5, hz = p.z + dz / d * .5; let hl = 0; for (const o of this.H.P) if (o !== this && o.q.visible && !o.w && hypot(o.q.position.x - hx, o.q.position.z - hz) < .36) hl = 1; const P = this.A.pm?.position; if (P && hypot(P.x - hx, P.z - hz) < .42) hl = 1; if (hl) { this.mac += dt; if (this.mac < 1.5) vt = 0; } else this.mac = max(0, this.mac - dt * .5);
+    q.v = dekati(q.v || 0, vt, 6, dt); q.rotation.y += sudut(q.rotation.y, atan2(dx, dz)) * (1 - exp(-7 * dt)); const l = min(d, q.v * dt); p.x += dx / d * l; p.z += dz / d * l; p.y = this.A.med.pijak(p.x, p.z, p.y + 1); q.f = (q.f || 0) + l / (1.0 + .42 * q.v); return false;
+  }
+  hadap(h, dt) { const q = this.q; q.rotation.y += sudut(q.rotation.y, h) * (1 - exp(-6 * dt)); }
+  dekatPemain(r = 9) { const P = this.A.pm?.position, p = this.q.position; return P && hypot(P.x - p.x, P.z - p.z) < r; }
+  kata(t, d = 2.4) { if (this.dekatPemain() && !this.A.cm) this.A.kata(this.q, t, d); this.q.omong = 1; this.q.omT = d; }
+  lepasSlot() { const S = this.H.slot, i = S.indexOf(this); if (i >= 0) S[i] = null; }
+  /** duduk: bergeser dari belakang kursi ke atas dudukan */
+  dudukkan(K, dt) { const q = this.q, p = q.position; this.hadap(K.lh, dt); this.tk = min(1, (this.tk || 0) + dt * 1.7); const k = this.tk * this.tk * (3 - 2 * this.tk); p.x = this.a0[0] + (K.lx - this.a0[0]) * k; p.z = this.a0[1] + (K.lz - this.a0[1]) * k; if (this.tk > .25 && !this.dd) { this.dd = 1; q.ks = K.ks ?? .46; q.main(K.sila ? G.sila : G.duduk, .45); } return this.tk >= 1; }
+  langsungDuduk(K, mk, mi) { const q = this.q; this.K = K; K.isi = this; q.visible = true; q.position.set(K.lx, K.y ?? this.A.med.pijak(K.lx, K.lz), K.lz); q.rotation.y = K.lh; q.ks = K.sila ? 0 : K.ks ?? .46; q.main(K.sila ? G.sila : G.duduk); this.mulaiMakan(mk, mi); this.w.tw = acak(0, 3); this.lama = acak(8, 30); this.w.n = this.w.a ? Math.random() * (this.w.s - 2) | 0 : 0; if (this.w.n && !this.w.o.terus) this.w.kecil(); }
+  mulaiMakan(mk, mi) { const K = this.K; this.st = 'makan'; this.w = new Santap(this.A, this.q, mk, mi, K.meja || [0, .755, .42], { terus: 0, lama: acak(3, 4.2), pedas: Math.random() < .35 ? 1.2 : .2, kepedasan: () => this.kata(pilih(['Huh... hah! Pedas!', 'Aduh, sambalnya!', 'Air! Mana airku?']), 2) }); if (K.pijak) this.q.pijak = K.pijak; }
+  maju(dt) {
+    const q = this.q, H = this.H, A = this.A; if (A.cm === q) { q.v = dekati(q.v || 0, 0, 10, dt); if (!this.w) { const P = A.pm.position; this.hadap(atan2(P.x - q.position.x, P.z - q.position.z), dt); } else this.w.maju(dt * .0 + (this.w.bp === 'jeda' ? 0 : dt)); return; } if (q.omT > 0 && (q.omT -= dt) <= 0) q.omong = 0;
+    switch (this.st) {
+      case 'luar': if ((this.t -= dt) > 0 || H.penuh()) return; { const m = pilih(H.o.masuk); q.position.set(m[0], A.med.pijak(m[0], m[1]), m[1]); q.rotation.y = m[2] ?? 0; q.visible = true; q.v = 1; q.main(G.gerakBiasa); const k = H.slotKosong(); if (k < 0) { q.visible = false; this.t = 2; return; } H.slot[k] = this; this.k = k; this.mn = pilih(H.o.menu); this.bks = Math.random() < (H.o.bungkus ?? .4); this.ke(...H.o.antre[k]); this.st = 'antre'; H.o.saatMasuk?.(); } return;
+      case 'antre': { const s = this.jalan(dt); if (this.k > 0 && !H.slot[this.k - 1]) { H.slot[this.k] = null; H.slot[--this.k] = this; this.ke(...H.o.antre[this.k]); return; } if (!s) return; this.hadap(H.o.hadap, dt); if (this.k === 0 && !H.sibuk && !H.pemain) { this.st = 'pesan'; this.t = 2.3; H.sibuk = this; this.kata(pilih(H.o.pesan || PESAN), 2.3); H.o.penjual.tatap = this.tm = this.tm || V3(0, 0, 0); } else if (Math.random() < dt * .05) this.kata(pilih(TUNGGU), 2); if (this.k && !this.hp && Math.random() < dt * .15) { this.hp = 1; } return; }
+      case 'pesan': this.hadap(H.o.hadap, dt); this.tm.set(q.position.x, q.position.y + 1.45, q.position.z); if ((this.t -= dt) < 0) { this.st = 'tunggu'; this.t = acak(3.8, 6.2); A.cm || (this.dekatPemain() && A.kata(H.o.penjual, pilih(JAWAB), 2)); H.o.penjual.omong = 1; A.nanti(1.8, () => { H.o.penjual.omong = 0; H.o.penjual.tatap = null; }); H.kerja(1); } return;
+      case 'tunggu': this.hadap(H.o.hadap, dt); if ((this.t -= dt) < 0) { H.kerja(0); H.sibuk = null; this.lepasSlot(); if (this.dekatPemain() && !A.cm) A.kata(H.o.penjual, pilih(KEMBALI), 1.8); const K = this.bks ? null : H.kursiKosong(); if (K) { K.isi = this; this.K = K; const b = this.bk = baki(...this.mn); q.add(b); q.bk = b; q.tg = G.membawaBaki; this.ke(K.x, K.z); this.st = 'keKursi'; } else { const b = this.ktg = H.o.kantong === 0 ? null : kantong(); if (b) { q.pegangan(1).add(b); q.tg = G.menjinjing; } this.pulang(); } } return;
+      case 'keKursi': if (!this.jalan(dt, .95)) return; if (!this.a0) { this.a0 = [q.position.x, q.position.z]; this.tk = 0; this.dd = 0; } if (this.dudukkan(this.K, dt)) { this.buangBaki(); this.a0 = null; this.mulaiMakan(...this.mn); this.lama = acak(26, 55); } return;
+      case 'makan': if ((this.lama -= dt) < 0 || this.w.beres) { this.w.buang(); this.w = null; this.st = 'bangun'; this.tk = 0; q.main(G.gerakBiasa, .5); q.v = 0; this.a0 = [q.position.x, q.position.z]; if (Math.random() < .5) this.kata(pilih(PULANG), 2); return; } if (q.visible && this.dekatPemain(13)) this.w.maju(dt); return;
+      case 'bangun': { const K = this.K; this.tk = min(1, this.tk + dt * 1.5); q.position.x = this.a0[0] + (K.x - this.a0[0]) * this.tk; q.position.z = this.a0[1] + (K.z - this.a0[1]) * this.tk; if (this.tk >= 1) { K.isi = null; this.K = null; this.a0 = null; q.ks = undefined; q.pijak = 0; this.pulang(); } return; }
+      case 'pulang': if (this.jalan(dt, 1.3)) { q.visible = false; this.ktg?.removeFromParent(); this.ktg = null; q.tg = null; this.st = 'luar'; this.t = acak(2, 9); H.o.saatKeluar?.(); } return;
+    }
+  }
+  buangBaki() { this.bk?.removeFromParent(); this.bk = null; this.q.bk = null; this.q.tg = null; }
+  pulang() { const m = pilih(this.H.o.keluar || this.H.o.masuk); this.ke(m[0], m[1]); this.st = 'pulang'; }
+}
+/** pengatur antrean. o: { penjual, antre: [[x, z]], hadap, masuk: [[x, z, h]], keluar, kursi: [{ x, z: pendekatan, lx, lz, lh, ks, sila, meja }], menu: [[makanan, minuman]], maks, batas: [x0, z0, x1, z1], bungkus } */
+export class Antrean {
+  constructor(A, o) { this.A = A; this.o = o; this.P = []; this.slot = o.antre.map(() => null); this.g = new Petak(A, ...o.batas, o.petak); this.maks = o.maks ?? [3, 4, 6, 7][A.mutu]; for (const K of o.kursi) if (K.x == null) { const b = K.sila ? .75 : .62, i = this.g.bebas(K.lx - sin(K.lh) * b, K.lz - cos(K.lh) * b); [K.x, K.z] = this.g.ttk(i); } }
+  async siap(duduk = .5) { const N = [...(this.o.orang || ORANG)].sort(() => Math.random() - .5), A = this.A; for (let i = 0; i < this.maks; i++) { const n = N[i % N.length], q = await A.orang(n, { nama: namaAcak(n), lepas: this.o.kursi[0]?.sila ? 1 : 0, atas: this.o.warna && n !== 'acil' && Math.random() < .6 ? pilih(this.o.warna) : undefined }); A.wg.push(q); q.main(G.gerakBiasa); q.d = { us: /^sisw/.test(n) ? 'muda' : 'dewasa', nama: q.nama, n, giat: 'makan' }; const p = new Pembeli(this, q, i); this.P.push(p); if (i < this.maks * duduk) { const K = this.kursiKosong(); if (K) p.langsungDuduk(K, ...pilih(this.o.menu)); } A.titik({ x: 0, z: 0, y: 0, r: 1.5, jl: 2.6, t: 'Ngobrol', orang: q, syarat: () => q.visible && ['antre', 'tunggu', 'makan'].includes(p.st), f: () => A.ngobrol(q) }); } return this; }
+  slotKosong() { if (this.pemain && !this.slot[0]) return -1; for (let i = 0; i < this.slot.length; i++) if (!this.slot[i] && !(i === 0 && this.pemain)) return i; return -1; }
+  penuh() { const n = this.slot.filter(Boolean).length; return n >= this.slot.length || (this.pemain && n > 1); }
+  /** kursi acak yang kosong, menyisakan beberapa untuk pemain */
+  kursiKosong() { const L = this.o.kursi.filter(K => !K.isi && !K.pemain && !K.simpan); return L.length > 2 ? pilih(L) : null; }
+  kerja(v) { this.o.kerja?.(v); }
+  /** pemain minta dilayani: pembeli yang sedang dilayani diselesaikan dulu */
+  tunggu(f) { this.pemain = 1; this.fp = f; }
+  selesai() { this.pemain = 0; }
+  maju(dt) { for (const p of this.P) p.maju(dt); if (this.pemain === 1 && !this.sibuk) { const d = this.slot[0]; if (d && d.st === 'antre') { /* yang paling depan belum memesan: mempersilakan pemain */ } this.pemain = 2; const f = this.fp; this.fp = null; f?.(); } }
+}

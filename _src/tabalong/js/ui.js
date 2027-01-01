@@ -15,7 +15,7 @@ export const T = { // gambar garis kecil untuk tombol
 };
 export const ti = n => `<span class="ti">${T[n]}</span>`;
 
-const lapis = () => $('#lapis'); let kunci = 0, akhir = -1e4; export const sibuk = () => kunci > 0, /** baru saja menutup panel atau percakapan */ baruTutup = (ms = 380) => performance.now() - akhir < ms;
+const lapis = () => $('#lapis'); let kunci = 0, akhir = -1e4; /** menahan kendali permainan selama sebuah lembar terbuka */ export const tahanKendali = n => { kunci += n; if (n < 0) akhir = performance.now(); }; export const sibuk = () => kunci > 0, /** baru saja menutup panel atau percakapan */ baruTutup = (ms = 380) => performance.now() - akhir < ms;
 /** kabar dari latar (hewan baru, tiba di desa) menunggu sampai jendela yang sedang dibaca ditutup; tanggapan atas ketukan pemain langsung tampil */
 let sentuh = -1e4, Qt = [], tQt = 0; for (const n of ['pointerdown', 'keydown']) addEventListener(n, () => { sentuh = performance.now(); }, true);
 export function toast(t, id, k = '') { if (sibuk() && performance.now() - sentuh > 900) { if (!Qt.some(q => q[0] === t)) Qt.push([t, id, k]); Qt = Qt.slice(-3); if (!tQt) tQt = setInterval(() => { if (sibuk()) return; const q = Qt.shift(); if (q) toast(...q); if (!Qt.length) { clearInterval(tQt); tQt = 0; } }, 700); return; } const e = buat(`<div class="toast ${k}">${id ? ik(id) : ''}<span>${t}</span></div>`, $('#toast')); setTimeout(() => e.classList.add('pergi'), 2600 + t.length * 22); setTimeout(() => e.remove(), 3100 + t.length * 22); while ($('#toast').children.length > 4) $('#toast').firstChild.remove(); }

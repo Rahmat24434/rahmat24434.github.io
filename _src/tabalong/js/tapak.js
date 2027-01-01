@@ -10,7 +10,7 @@ export function depanModel(m) { const L = TAPAK[m]; if (!L) return null; let y =
 export const papanKhusus = (SP, k) => k[1] >= 0 ? k[0] + '-' + k[1] : SP.s[k[0]] ? k[0] : k[0] + '-0';
 export const punyaTapak = m => !!TAPAK[m];
 /** letak bangunan umum di pandangan 3D: k.r3 = [sudut putar, geser x, geser y] terhadap letaknya di pandangan atas */
-export function pasangHadap(L) { if (HADAP.n !== L.length) return []; const O = []; for (const [i, v] of Object.entries(HADAP.h)) { const k = L[i]; if (!k || k.r3) continue; k.r3 = [v[0] * D2R, v[1] || 0, v[2] || 0]; O.push(k); } return O; }
+export function pasangHadap(L) { if (HADAP.n !== L.length - (L.tambahan || 0)) return []; const O = []; for (const [i, v] of Object.entries(HADAP.h)) { const k = L[i]; if (!k || k.r3) continue; k.r3 = [v[0] * D2R, v[1] || 0, v[2] || 0]; O.push(k); } return O; }
 /** seluruh alas bangunan umum termasuk halaman semennya, sebagai satu kotak */
 export function alasBenda(m, a, x, y, sk, O) { const L = HADAP.l?.[m]; if (!L) return; const c = Math.cos(a), s = Math.sin(a), u = (L[0] + L[2]) / 2, v = (L[1] + L[3]) / 2; O.push(x + (u * c - v * s) * sk, y + (u * s + v * c) * sk, (L[2] - L[0]) / 2 * sk, (L[3] - L[1]) / 2 * sk, c, s); }
 /** memindahkan titik x,y dari letak pandangan atas ke letak 3D bangunan k (atau sebaliknya bila b tidak benar) */

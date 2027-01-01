@@ -1,0 +1,33 @@
+// Semua olahraga dan permainan 3D: daftar, sewa, rekor, hadiah, dan halaman Olahraga di HP. Adegannya di alam/laga*.js.
+import { S, simpan, batas, rp, kini, JAM } from './simpan.js'; import * as U from './ui.js'; import { adegan, bisa } from './alam3.js'; import { bunyi } from './suara.js'; import { mainLapangan, LAPANGAN } from './lapangan3.js'; import { mainBola } from './bola3.js';
+/** jenis: [nama, kelompok, keterangan, sewa, tenaga] */
+export const LAGA = {
+  renang: ['Renang gaya bebas', 'o', 'Empat jalur, atur napas dan ayunan tangan', 15000, 9], golf: ['Golf', 'o', 'Tiga lubang, usahakan pukulan sesedikit mungkin', 75000, 5], silat: ['Silat', 'o', 'Dua babak di gelanggang, pukul, tendang, tangkis', 0, 9], panjat: ['Panjat tebing', 'o', 'Balapan ke puncak dinding dua belas meter', 10000, 9], panahan: ['Panahan', 'o', 'Enam anak panah, sasaran delapan belas meter', 10000, 4], street: ['Street soccer', 'o', 'Jaga bola di udara, lalu lima tembakan', 0, 7],
+  balogo: ['Balogo', 't', 'Dorong logo tempurung, robohkan logo lawan', 0, 3], bagasing: ['Bagasing', 't', 'Adu gasing, siapa berputar paling lama', 0, 3], ketapel: ['Ketapel', 't', 'Dua belas batu kerikil untuk lima belas kaleng', 0, 3], egrang: ['Egrang', 't', 'Balap egrang bambu sambil menjaga imbang', 0, 6], bakiak: ['Bakiak', 't', 'Bertiga di atas satu bakiak, langkahnya harus kompak', 0, 6], karung: ['Balap karung', 't', 'Melompat dalam karung sampai garis akhir', 0, 7], balok: ['Lari balok', 't', 'Pindahkan balok, kaki tidak boleh menyentuh tanah', 0, 6], gebuk: ['Gebuk bantal', 't', 'Adu bantal di atas batang pinang di tengah kolam', 0, 6], tambang: ['Tarik tambang', 't', 'Empat lawan empat, tarik bersama-sama', 0, 8],
+  senam: ['Senam bersama', 'r', 'Ikuti instruktur di panggung mengikuti musik', 0, 5], gateball: ['Gateball', 'r', 'Loloskan bola lewat tiga gawang kecil', 0, 3], fespati: ['Panahan tradisional', 'r', 'Busur bambu gaya lama sambil duduk bersila', 0, 3], lambat: ['Sepeda lambat', 'r', 'Yang terakhir sampai justru menang', 0, 4], layang: ['Adu layang-layang', 'r', 'Gesek benang lawan sampai putus', 0, 3], bboy: ['Adu b-boy', 'r', 'Tiga babak melawan kru tetangga', 0, 8], domino: ['Domino', 'r', 'Di pos ronda tanpa taruhan, yang kalah dicoret bedak', 0, 1],
+};
+const LAIN = { bola: ['Sepak bola', 'o', 'Tujuh lawan tujuh di lapangan besar', 0, 10, g => mainBola(g)], ...Object.fromEntries(Object.entries({ bulu: ['Bulu tangkis', 15000], tenis: ['Tenis', 0], voli: ['Voli', 0], basket: ['Basket', 0] }).map(([k, [n, h]]) => [k, [n, 'o', LAPANGAN[k][1], h, 9, g => mainLapangan(g, k)]])) };
+const URUT = Object.keys(LAGA), KEL = [['', 'Semua'], ['o', 'Olahraga'], ['t', 'Tradisional'], ['r', 'Rekreasi']], angka = v => Number(v).toLocaleString('id-ID');
+/** dicatat setiap kali satu permainan selesai; kembali keterangan untuk kartu hasil */
+function catat(g, j, h) {
+  const L = LAGA[j], R = S.laga = S.laga || {}, r = R[j] || { n: 0, b: 0 }, ada = r.v != null, baik = h.bintang > 0 && (!ada || (h.kecil ? h.nilai < r.v : h.nilai > r.v)), dulu = ada ? `${angka(r.v)} ${r.s}` : '', k = 'ol' + S.hari; let hd = '';
+  S.latih = S.latih?.[0] === k ? S.latih : [k, 0]; S.latih[1]++; const v = S.latih[1] > 5 ? .35 : 1; S.bugar = batas((S.bugar || 0) + (1.1 + h.bintang * 1.1) * v, 0, 100); S.sehat = batas(S.sehat + 1 + h.bintang, 0, 100); S.tenaga = Math.max(3, S.tenaga - L[4]); S.kenyang = Math.max(3, S.kenyang - 3); S.stat.olahraga = (S.stat.olahraga || 0) + 1;
+  if (h.bintang === 3 && r.b < 3) { S.uang += 50000; S.rep = batas(S.rep + .03, 0, 5); hd = `Hadiah tiga bintang pertama: ${rp(50000)}`; } else if (h.bintang === 3) { S.sudah = S.sudah || {}; if (!(S.sudah['laga' + j] > kini())) { S.sudah['laga' + j] = kini() + 20 * JAM; S.uang += 10000; hd = `Hadiah hari ini: ${rp(10000)}`; } }
+  R[j] = { n: r.n + 1, b: Math.max(r.b, h.bintang), ...(baik ? { v: h.nilai, s: h.satuan } : ada ? { v: r.v, s: r.s } : {}) }; simpan(); g.segar(); return { rekor: baik && ada, terbaik: dulu, hadiah: hd };
+}
+/** mainkan satu jenis. o.lama: cara lama untuk perangkat tanpa 3D. Kembali 0..1, atau null bila tidak jadi */
+export async function mainLaga(g, j, o = {}) {
+  const X = LAIN[j], L = LAGA[j] || X, K = g.keliling; if (!L) return null; if (S.tenaga < 10) { U.toast('Tenagamu habis. Makan atau istirahat dulu.', null, 'buruk'); return null; } const h = o.gratis ? 0 : L[3]; if (S.uang < h) { U.toast(`Sewanya ${rp(h)}. Uangmu belum cukup.`, 'u-koin', 'buruk'); return null; } if (K.p?.naik) K.gantiKend();
+  if (X) { const r = await X[5](g); if (r && !r.batal) { S.uang = Math.max(0, S.uang - h); simpan(); } g.segar(); return r && !r.batal ? 1 : null; }
+  if (!bisa(g)) { if (o.lama) return o.lama(g); U.toast('Permainan ini butuh tampilan 3D. Nyalakan di Pengaturan.', 'bola'); return null; }
+  let n = 0, b = 0; const r = await adegan(g, 'laga', { jenis: j, nama: L[0], catat: (_, q) => { if (!n++ && h) { S.uang -= h; bunyi('koin'); } b = Math.max(b, q.bintang); return catat(g, j, q); } }); if (!r) return o.lama ? o.lama(g) : null; simpan(true); g.segar(); return n ? .25 + b * .25 : null;
+}
+/** halaman Olahraga: semua permainan berikut bintang dan rekornya */
+export function bukaOlahraga(g, kel = '') {
+  const R = S.laga || {}, bt = URUT.reduce((a, k) => a + (R[k]?.b || 0), 0); U.panel({ judul: 'Olahraga dan permainan', sub: `${bt} dari ${URUT.length * 3} bintang. Kebugaran ${Math.round(S.bugar || 0)}%.`, kelas: 'lebar', isi: (e, t) => {
+    const gb = () => { const A = Object.entries({ ...LAGA, ...LAIN }).filter(([, L]) => !kel || L[1] === kel); e.innerHTML = `<div class="lgt">${KEL.map(([k, n]) => `<button class="tb kc${k === kel ? ' utama' : ''}" data-k="${k}">${n}</button>`).join('')}</div><div class="lgk">${A.map(([k, L]) => { const r = R[k], i = URUT.indexOf(k), gm = i < 0 ? URUT.length + Object.keys(LAIN).indexOf(k) : i; return `<button data-j="${k}"><i class="lgg" style="background-image:url(${g.akar}${U.vs('alam/laga.webp')});background-position:${(gm % 6) * 20}% ${(gm / 6 | 0) * 25}%"></i><b>${L[0]}</b><small>${L[2]}${L[3] ? `. Sewa ${rp(L[3])}` : ''}</small>${i < 0 ? '' : `<span>${'★'.repeat(r?.b || 0)}${'☆'.repeat(3 - (r?.b || 0))}${r?.v != null ? `<em>${angka(r.v)} ${r.s}</em>` : ''}</span>`}</button>`; }).join('')}</div>`; };
+    gb(); e.onclick = v => { const a = v.target.closest('[data-k]'), b = v.target.closest('[data-j]'); if (a) { kel = a.dataset.k; bunyi('klik'); gb(); } if (b) { bunyi('klik'); t(); mainLaga(g, b.dataset.j).then(() => 0); } };
+  } });
+}
+/** permainan tradisional yang dilombakan hari ini di satu tempat */
+export const tradisiHari = (i = 0) => ['egrang', 'bakiak', 'karung', 'balok', 'gebuk', 'tambang', 'ketapel'][(S.hari + i) % 7];

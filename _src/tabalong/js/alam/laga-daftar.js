@@ -1,0 +1,4 @@
+// Daftar olahraga 3D: jenis -> kelas adegannya.
+import { Lintas } from './laga-lintas.js'; import { Bidik } from './laga-bidik.js'; import { Sodok } from './laga-sodok.js'; import { Badan } from './laga-badan.js'; import { Mainan } from './laga-mainan.js';
+const JENIS = {}; for (const k of ['egrang', 'bakiak', 'karung', 'balok', 'lambat', 'renang', 'tambang']) JENIS[k] = Lintas; for (const k of ['panahan', 'fespati', 'ketapel']) JENIS[k] = Bidik; for (const k of ['golf', 'gateball', 'balogo']) JENIS[k] = Sodok; for (const k of ['senam', 'bboy', 'silat', 'gebuk', 'panjat']) JENIS[k] = Badan; for (const k of ['bagasing', 'layang', 'domino', 'street']) JENIS[k] = Mainan;
+export const buatLaga = (A, o) => { const K = JENIS[o.jenis]; if (!K) throw new Error('olahraga ' + o.jenis); return new K(A, o); };

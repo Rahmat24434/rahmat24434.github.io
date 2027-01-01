@@ -47,6 +47,18 @@ export const makan = (s, t, o) => {
 };
 /** minum: gelas dari meja ke mulut. o.mn = { p: letak gelas, T } ; o.teguk = 0..1 */
 export const minum = (s, t, o) => { const m = o.mn, T_ = m.T || 3.6, f = bt((o.tw ?? t) / T_, 0, 1), k = hl(.12, .36, f) * (1 - hl(.70, .92, f)), M0 = s.R.U.mulut; o.teguk = k; s.punggung((o.condong ?? 6) - 3 * k); s.lihat(campur(m.p, [0, M0[1] + .1, 1], k), .7 - .2 * k); const kp = s.kp; s.kepala(kp[0] - 13 * hl(.36, .5, f) * (1 - hl(.66, .76, f)), kp[1]); const u = s.mulut(), mr = hl(.36, .52, f) * (1 - hl(.64, .74, f)), A = vt(u, [-.035, -.055 + .03 * mr, .085]); s.tangan(1, campur(vt(m.p, [0, .03, 0]), A, k), { arah: campur([.55, 0, .85], [.80, .1 - .2 * mr, -.45], k), telapak: campur([.8, 0, -.5], [.35, .05 + .5 * mr, -.9], k), tiang: [-1, -.5, 0], jari: 44 }); const L = m.kiri || [.17, m.p[1] - .02, m.p[2] - .02]; s.tangan(0, L, { arah: [-.5, -.1, .8], telapak: [-.3, -.8, 0], tiang: [.9, -.6, 0] }); s.dagu(f > .36 && f < .7 ? 6 + 2 * sin(t * 9) : 0); };
+/** menggigit makanan yang dipegang (jagung, burger, es krim). o.mk = { T, dua: jarak setengah antara dua tangan }; o.gp = letak makanannya, dibaca benda */
+export const gigit = (s, t, o) => {
+  const m = o.mk, f = bt(t / (m.T || 3), 0, 1), k = hl(.10, .32, f) * (1 - hl(.50, .72, f)), M0 = s.R.U.mulut; o.suap = f; o.kunyah = f > .48 && f < .98; s.punggung((o.condong ?? 4) + 5 * k); if (o.bhT) o.bhT(s, t, o); s.lihat(campur([0, M0[1] - .30, .8], [0, M0[1] - .03, 1.1], f > .5 ? 1 : k), .55); const u = s.mulut(), P = campur(vt(s.P[3], [-.02, -.05, .30]), vt(u, [0, -.012, m.dua ? .062 : .05]), k), w = m.dua; o.gp = P; o.gk = k;
+  if (w) for (const i of [0, 1]) { const d = i ? -1 : 1; s.tangan(i, vt(P, [d * (w + .012), -.022, -.022]), { arah: [-d * .45, .78, .42], telapak: [-d * .75, -.05, .6], tiang: [d * .9, -.75, -.05], jari: 48 }); } else { s.tangan(1, vt(P, [-.034, -.062, -.012]), { arah: [.75, .22, .5], telapak: [.45, 0, .8], tiang: [-1, -.6, 0], jari: 52 }); s.tangan(0, [.16, s.P[0][1] + .06, .20], { arah: [-.5, -.1, .9], telapak: [-.2, -.9, 0], tiang: [.9, -.6, 0] }); }
+  s.dagu(f > .24 && f < .46 ? 18 * pulse(f, .24, .33, .37, .46) : o.kunyah ? 4.5 * (.5 + .5 * sin(t * 11.5)) : 0);
+};
+/** kepedasan: mengipasi mulut dengan tangan */
+export const kepedasan = (s, t, o) => { s.punggung(3 + 2 * sin(t * 5)); s.kepala(-5 + 3 * sin(t * 8.5), 7 * sin(t * 2.3), 5 * sin(t * 3.1)); const u = s.mulut(), w = sin(t * 19); s.tangan(1, vt(u, [-.085 + .03 * w, -.035, .17]), { arah: [.5, .8, .1], telapak: [.55 * w + .2, .1, -1], tiang: [-1, -.55, .1], jari: 8 }); s.tangan(0, [.17, s.P[0][1] + .05 + (o.ks || 0) * .0, .24], { arah: [-.5, -.1, .9], telapak: [0, -1, 0], tiang: [.9, -.6, 0] }); s.dagu(13 + 5 * sin(t * 8.5)); };
+/** dua tangan di depan dada membawa baki; o.bk = benda yang mengikuti tinggi pinggang */
+export const membawaBaki = (s, t, o) => { const y = s.P[0][1] + .10, z = .31; s.tangan(0, [.165, y, z], { arah: [-.22, .0, 1], telapak: [-.35, 1, 0], tiang: [.55, -.85, -.5], jari: 22 }); s.tangan(1, [-.165, y, z], { arah: [.22, .0, 1], telapak: [.35, 1, 0], tiang: [-.55, -.85, -.5], jari: 22 }); if (o.bk) o.bk.position.set(0, y + .028, z + .075); };
+/** menjinjing kantong di tangan kanan sambil berjalan */
+export const menjinjing = (s, t, o) => { const b = .03 * sin((o.f || 0) * TAU); s.tangan(1, [-.245, s.P[0][1] - .10, .04 + b], { arah: [0, -1, .12], telapak: [1, 0, 0], tiang: [-.4, -.2, -1], jari: 58 }); };
 /** dipakai sebagai o.tg waktu duduk: makan lalu sesekali minum */
 export const tanganMakan = (s, t, o) => { if (o.minum_) minum(s, t, o); else makan(s, t, o); };
 export const kosongKepala = () => { };
