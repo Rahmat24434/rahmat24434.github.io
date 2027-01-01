@@ -3,6 +3,8 @@ import { Jelajah, T, G, V3, acak, batas, pilih, halus as hl, dekati, sudut } fro
 const { sin, cos, PI, hypot, min, max, abs, exp, atan2 } = Math, D2R = PI / 180;
 /** rasa di wajah dan kepala: ditumpangkan di atas gerak apa pun */
 const rasa = (s, t, o) => { const r = o.rs; if (!r || r.t <= 0) return; const k = hl(0, .25, r.a) * hl(0, .5, r.t), m = s.mu, [a, b, c] = s.kp; let x = 0, y = 0, z = 0; if (r.j === 's') { x = 5 * max(0, sin(r.a * 5.2)) * exp(-r.a * .8); z = 3 * sin(t * 1.1); } else if (r.j === 't') { x = -7 + 4 * sin(t * 13); z = 4 * sin(t * 2.2); } else if (r.j === 'd') { x = 11; z = 5; } else if (r.j === 'k') { x = -8; } else if (r.j === 'p') { x = -9; y = 15; z = -4; } else if (r.j === 'm') { x = 12; y = -13; z = 6; } else if (r.j === 'g') { y = 9 * sin(t * 6) * exp(-r.a * .7); x = 3; } s.kepala(a + x * k, b + y * k, (c || 0) + z * k); if (m) s.dagu(m); else if (r.j === 't' || r.j === 'k') s.dagu(7 * k); };
+/** dua orang saling menutupi bila dilihat dari (x, z) */
+const berimpit = (x, z, p, q) => abs(sudut(atan2(p.x - x, p.z - z), atan2(q.x - x, q.z - z))) < .3;
 const SIPIT = { t: .75, s: .12, k: -.8, g: .35, d: .1, m: .2 };
 export const berasa = f => { const g = (s, t, o) => { f(s, t, o); rasa(s, t, o); }; g.asal = f; return g; };
 export class Rumah extends Jelajah {
@@ -23,7 +25,7 @@ export class Rumah extends Jelajah {
   }
   saatSiap() { super.saatSiap(); this.papan(''); const q = this.org.find(q => !q.d.diam && q.d.us !== 'anak') || this.org[0]; if (q) { const s = this.o.sambut; if (s) { this.kata(q, s, 3.4); q.tatap = this._mt; this.nanti(4, () => { if (!this.cm) q.tatap = q.tt0 || null; }); } } this.nanti(.4, () => this.info(this.A.sentuh ? 'Dekati orangnya untuk mengobrol.' : 'Dekati orangnya, lalu tekan <kbd>E</kbd> untuk mengobrol.')); }
   /** duduk di kursi kosong; kam menghadap ke depan kursi */
-  dudukDi(t, o = {}) { const P = this.pm, ks = t.y || 0; P.ks = ks > .2 ? ks : 0; const g = ks > .2 ? G.duduk : G.sila; this.pakai({ p: [t.lx, 0, t.lz], h: t.lh, gerak: g, t: o.t || 'Berdiri', tl: o.tl, lompat: o.lompat, ke: [t.x, t.z], kam: { j: o.j ?? 2.1, y: o.y ?? 1.05 }, maju: o.maju, akhir: o.akhir, info: o.info, aksi: o.aksi }); this.ky = t.lh + (o.py ?? PI * .82); this.kp_ = o.pt ?? .2; }
+  dudukDi(t, o = {}) { const P = this.pm, ks = t.y || 0; P.ks = ks > .2 ? ks : 0; const g = ks > .2 ? G.duduk : G.sila; this.pakai({ p: [t.lx, 0, t.lz], h: t.lh, gerak: g, t: o.t || 'Berdiri', tl: o.tl, lompat: o.lompat, ke: [t.x, t.z], kam: o.kam || { j: o.j ?? 2.1, y: o.y ?? 1.05 }, maju: o.maju, akhir: o.akhir, info: o.info, aksi: o.aksi }); this.ky = t.lh + (o.py ?? PI * .82); this.kp_ = o.pt ?? .2; }
   // ---------- mengobrol ----------
   async ngobrol(q, o = {}) {
     if (this.cm || !this.hd) return; const P = this.pm; this.cm = q; this.st0 = this.st; this.gW = this.w; this.info(''); this.$('.al-joy').style.display = 'none'; this.namai('aksi', ''); this.namai('lompat', ''); q.tatap = this._mt; q.hdT = 0; P.tatap = q.getWorldPosition(V3(0, 0, 0)).add(V3(0, 1.4, 0)); if (this.st === 'jalan') { P.v = 0; const d = hypot(P.position.x - q.position.x, P.position.z - q.position.z); this.hd_ = atan2(q.position.x - P.position.x, q.position.z - P.position.z); P.rotation.y = this.hd_; void d; } q.kg?.sapa?.(q); this.q.classList.add('ngobrol');
@@ -43,6 +45,8 @@ export class Rumah extends Jelajah {
   /** dinding tipis tidak boleh ditembus kamera */
   jarakK(t, jr) { if (!this.med.sinar) return super.jarakK(t, jr); const y = this.ky, p = this.kp_, d = this._dk || (this._dk = V3(0, 0, 0)); d.set(-sin(y) * cos(p), sin(p), -cos(y) * cos(p)); return max(.35, this.med.sinar(t, d, jr + .12) - .12); }
   cubit(f) { this.kj = batas(this.kj * f, .9, this.med.sinar ? 4.2 : 8); }
+  /** kamera kegiatan tidak boleh di balik dinding: di awal dicari arah yang lapang di sekeliling sasarannya, lalu jaraknya dipendekkan bila perlu */
+  kamBebas(k, [a, b]) { const M = this.med; if (!M.sinar) return [a, b]; const d = this._kf || (this._kf = V3(0, 0, 0)); d.copy(a).sub(b); const n0 = max(.3, d.length()), L = n0 * (k.lain && this.LB < this.TG ? 1.28 : 1), y = d.y / n0, m = hypot(d.x, d.z) / n0, h = atan2(d.x, d.z), arah = w => d.set(sin(h + w) * m, y, cos(h + w) * m), bebas = () => min(L, M.sinar(b, d, L + .16) - .16); b.x = batas(b.x, .22 - M.W / 2, M.W / 2 - .22); b.z = batas(b.z, .22 - M.D / 2, M.D / 2 - .22); if (k.arah_ == null) { let n = -9; for (const w of [0, .35, -.35, .7, -.7, 1.05, -1.05, 1.45, -1.45, 1.9, -1.9, 2.4, -2.4, PI]) { arah(w); const r = bebas(), v = min(r, 1.9) - abs(w) * .16 - (M.kena(b.x + d.x * r, b.z + d.z * r, .12) ? .3 : 0) - (k.lain && berimpit(b.x + d.x * r, b.z + d.z * r, this.pm.position, k.lain.position) ? .34 : 0); if (v > n + .03) { n = v; k.arah_ = w; } } } arah(k.arah_); a.copy(b).addScaledVector(d, max(.5, bebas())); return [a, b]; }
   sesudah(dt) {
     const P = this.pm, q = this.cm; if (!q) { if (this.nr0 && this.c.near !== this.nr0) { this.c.near = this.nr0; this.c.updateProjectionMatrix(); } super.sesudah(dt); const d = this.c.position.distanceTo(this._p || P.position), h = hypot(this.c.position.x - P.position.x, this.c.position.z - P.position.z); P.visible = h > .5; void d; return; }
     // tatap muka: kamera setinggi mata pemain, wajahnya di bagian layar yang tidak tertutup panel
