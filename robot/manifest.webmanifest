@@ -1,0 +1,1 @@
+{"name": "Coret Jadi Robot", "short_name": "Coret Robot", "start_url": "/robot/", "scope": "/robot/", "display": "fullscreen", "background_color": "#bfe3f2", "theme_color": "#bfe3f2", "lang": "id", "icons": [{"src": "/robot/ikon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}

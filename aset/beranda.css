@@ -350,5 +350,8 @@
 .klp ~ .kecil b { overflow-wrap: anywhere; }
 @media (max-width: 819px) { .klp + .kecil { gap: 20px 12px; } .kecil small { font-size: 0.9rem; } .kecil img { border-radius: 16px; } }
 .besar.satu { display: grid; gap: var(--sela, 16px); }
+.bs-robot .bs-latar { object-position: 62% 60%; }
+.bs-robot::after { background: linear-gradient(90deg, rgba(8, 52, 92, .93) 0, rgba(8, 52, 92, .78) 28%, rgba(8, 52, 92, 0) 58%) !important; }
+@media (max-width: 700px) { .bs-robot { min-height: 440px; background: #08345c; } .bs-robot .bs-latar { height: 62%; bottom: auto; object-position: 66% 60%; } .bs-robot::after { background: linear-gradient(transparent 42%, #08345c 61%) !important; } }
 .bs-catur .bs-latar { object-position: 70% 50%; }
 @media (max-width: 700px) { .bs-catur { min-height: 380px; } .bs-catur .bs-latar { object-position: 62% 50%; } .bs-catur::after { background: linear-gradient(transparent 20%, rgba(20, 10, 5, .94) 72%); } }

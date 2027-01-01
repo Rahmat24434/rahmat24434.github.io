@@ -13,6 +13,7 @@ Sitemap: https://urusanku.id/tanahku/sitemap.xml
 Sitemap: https://urusanku.id/pangkatku/sitemap.xml
 Sitemap: https://urusanku.id/bendaharaku/sitemap.xml
 Sitemap: https://urusanku.id/wallpaper/sitemap.xml
+Sitemap: https://urusanku.id/robot/sitemap.xml
 Sitemap: https://urusanku.id/catur/sitemap.xml
 Sitemap: https://urusanku.id/tabalong/sitemap.xml
 Sitemap: https://urusanku.id/pemrograman/sitemap.xml
