@@ -8,16 +8,20 @@ export const LENCANA = {
   waktu: { w: '#d2691e', n: 'Waktu habis', ket: 'Waktu pemain ini habis.', isi: [['M12 5.200a6.800 6.800 0 1 0 0 13.600 6.800 6.800 0 1 0 0-13.600z', 's', 1.9], ['M12 8.200V12l2.800 1.900', 's', 1.9]] },
   remis: { w: '#6c7680', n: 'Remis', ket: 'Partai berakhir seri.', teks: '½' },
   skak: { w: '#c2281c', n: 'Skak', pil: 'Skak' },
+  brilian: { w: '#0e8f98', n: 'Brilian', ket: 'Mengorbankan bidak, dan itu langkah yang tepat.', teks: '!!' },
   hebat: { w: '#2b6fb3', n: 'Hebat', ket: 'Satu-satunya langkah yang bagus.', teks: '!' },
   terbaik: { w: '#3f9142', n: 'Terbaik', ket: 'Sama dengan pilihan mesin.', isi: [['M12 4.300l2.300 4.900 5.300.7-3.900 3.700 1 5.300L12 16.300l-4.700 2.600 1-5.300L4.400 9.900l5.300-.7z', 'f']] },
-  bagus: { w: '#6d9a4f', n: 'Bagus', ket: 'Hampir sama kuat dengan pilihan mesin.', isi: [['M6 12.500l4 4 8-8.800', 's', 2.7]] },
+  istimewa: { w: '#5a9a45', n: 'Sangat bagus', ket: 'Hampir tidak ada bedanya dengan pilihan mesin.', isi: [['M4.800 10.800h3v8h-3zM9.200 10.800l3-6.300c1.400 0 2.100 1 1.800 2.300L13.500 9.700h4.400c1.100 0 1.700.9 1.500 1.900l-1.300 5.700c-.2.900-.9 1.500-1.800 1.500H9.200z', 'f']] },
+  bagus: { w: '#6d9a4f', n: 'Bagus', ket: 'Baik, walau ada yang sedikit lebih kuat.', isi: [['M6 12.500l4 4 8-8.800', 's', 2.7]] },
   buku: { w: '#8a6746', n: 'Pembukaan', ket: 'Langkah yang dikenal dalam teori pembukaan.', isi: [['M4.300 7.100c2.500-.9 5-.7 7 .7v10c-2-1.400-4.500-1.600-7-.7zM19.700 7.100c-2.500-.9-5-.7-7 .7v10c2-1.400 4.500-1.600 7-.7z', 'f']] },
   kurang: { w: '#c98a10', n: 'Kurang tepat', ket: 'Ada langkah yang sedikit lebih baik.', teks: '?!' },
   salah: { w: '#d96f1b', n: 'Salah', ket: 'Keunggulan berkurang cukup banyak.', teks: '?' },
+  lewat: { w: '#b34d78', n: 'Terlewat', ket: 'Lawan baru saja keliru, tetapi tidak dimanfaatkan.', isi: [['M7.500 7.500l9 9M16.500 7.500l-9 9', 's', 2.900]] },
   blunder: { w: '#c5301f', n: 'Blunder', ket: 'Kesalahan besar yang mengubah jalannya partai.', teks: '??' },
   benar: { w: '#3f9142', n: 'Benar', ket: 'Jawabanmu benar.', isi: [['M6 12.500l4 4 8-8.800', 's', 2.9]] },
   keliru: { w: '#c5301f', n: 'Belum tepat', ket: 'Coba langkah lain.', isi: [['M7.300 7.300l9.400 9.400M16.700 7.300l-9.400 9.400', 's', 2.9]] }
 };
+export const NL = { c: 'brilian', h: 'hebat', t: 'terbaik', e: 'istimewa', g: 'bagus', u: 'buku', k: 'kurang', s: 'salah', l: 'lewat', b: 'blunder' };
 const TR = 'translate(12 12.3) rotate(-90) scale(.178) translate(-50 -49)';
 export function svgLencana(j, w = 'b') {
   const L = LENCANA[j]; if (!L) return ''; if (L.pil) return `<b class="pil" style="background:${L.w}">${L.pil}</b>`;
