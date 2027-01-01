@@ -5,7 +5,7 @@ export const aman = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 export const buat = (h, a) => { const d = document.createElement('template'); d.innerHTML = h.trim(); const e = d.content.firstElementChild; if (a) a.append(e); return e; };
 export let AK = './', IK = {}; export const aturAset = (a, ik) => { AK = a; IK = ik; };
 /** tambahkan sidik supaya berkas data baru tidak tercampur dengan simpanan lama peramban */
-const VR = window.WBV || {}; export const vs = u => { const m = /(gambar|petak|warung|potret|kend|ikon|jalan|tempat|pita|suara|rambu|tiga|jaring2|ruang|hewan)[^/]*(\/[^/]*){0,2}$/.exec(u); return m && VR[m[1]] ? u + '?v=' + VR[m[1]] : u; };
+const VR = window.WBV || {}; export const vs = u => { const m = /(gambar|petak|warung|potret|kend|ikon|jalan|tempat|pita|suara|rambu|tiga|jaring2|ruang|hewan|alam)[^/]*(\/[^/]*){0,2}$/.exec(u); return m && VR[m[1]] ? u + '?v=' + VR[m[1]] : u; };
 /** ikon barang dari satu lembar gambar */
 export const ik = (id, k = '') => { const i = IK.d?.[id] ?? 0, n = IK.n || 10; if (window.__tangkap && IK.d && !(id in IK.d)) console.error('ikon tidak ada: ' + id); return `<i class="ik ${k}" style="background-position:${(i % n) / (n - 1) * 100}% ${Math.floor(i / n) / ((IK.m || n) - 1) * 100}%"></i>`; };
 export const T = { // gambar garis kecil untuk tombol

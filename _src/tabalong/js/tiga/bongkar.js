@@ -1,7 +1,7 @@
 // Membuka kemasan jala dari seni3/mampat.py: letak berupa selisih antar titik, segitiga berupa jarak dari titik terbaru.
 /** bilangan 16 bita berselang tanda, disimpan bita rendah dahulu baru bita tinggi; k kolom masing-masing v titik, ditulis ke o berjarak l */
-function selisih(b, p, v, k, o, l) { const n = v * k; for (let c = 0; c < k; c++) { let x = 0, a = p + c * v, t = a + n, q = c; for (let i = 0; i < v; i++, a++, t++, q += l) { const z = b[a] | b[t] << 8; x = x + ((z >> 1) ^ -(z & 1)) & 65535; o[q] = x; } } return p + n * 2; }
-function segitiga(b, p, n, u4) { const I = u4 ? new Uint32Array(n) : new Uint16Array(n), n2 = n * 2, n3 = n * 3; let h = 0; for (let i = 0, a = p; i < n; i++, a++) { const z = u4 ? b[a] | b[a + n] << 8 | b[a + n2] << 16 | b[a + n3] << 24 : b[a] | b[a + n] << 8; I[i] = h - z; if (!z) h++; } return I; }
+export function selisih(b, p, v, k, o, l) { const n = v * k; for (let c = 0; c < k; c++) { let x = 0, a = p + c * v, t = a + n, q = c; for (let i = 0; i < v; i++, a++, t++, q += l) { const z = b[a] | b[t] << 8; x = x + ((z >> 1) ^ -(z & 1)) & 65535; o[q] = x; } } return p + n * 2; }
+export function segitiga(b, p, n, u4) { const I = u4 ? new Uint32Array(n) : new Uint16Array(n), n2 = n * 2, n3 = n * 3; let h = 0; for (let i = 0, a = p; i < n; i++, a++) { const z = u4 ? b[a] | b[a + n] << 8 | b[a + n2] << 16 | b[a + n3] << 24 : b[a] | b[a + n] << 8; I[i] = h - z; if (!z) h++; } return I; }
 /** bagian yang menghadap ke luar digambar dahulu, supaya bagian yang tertutup tidak perlu diwarnai: potongan 12 segitiga diurutkan menurut letak dan arahnya */
 function luarDahulu(I, a, n, P) {
   const K = 12, m = Math.ceil(n / K); if (m < 4) return; const C = new Float32Array(m * 6), k = new Float32Array(m); let cx = 0, cy = 0, cz = 0;

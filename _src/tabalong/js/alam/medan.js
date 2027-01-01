@@ -1,0 +1,42 @@
+// Medan serbaguna: tanah berbukit, air (danau, kolam, sungai datar, laut kecil), tumbuhan, pijakan, dan penghalang.
+import * as T from 'three'; import { baca, bahanTanah, bahanLapis } from './bahan.js'; import { bahanAir, kisi, Cermin } from './air.js'; import { batu2 } from './benda.js'; import { Rimba } from './tumbuh.js'; import { benih } from './sungai.js';
+const { sin, cos, min, max, abs, hypot, PI } = Math, hl = (a, b, x) => { const t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const derau2 = (x, z, s = .02, c = 0) => baca(x * s + c * 1.7, z * s + c * 3.1, c % 4);
+/** jarak titik ke garis patah P [[x, z, lebar?]] ; kembali [jarak, t 0..1, lebar] */
+export function kePita(P, x, z) { let b = 1e9, t = 0, w = 0; const n = P.length - 1; for (let i = 0; i < n; i++) { const [a, c, l = 1] = P[i], [d, e, m = 1] = P[i + 1], u = d - a, v = e - c, q = max(0, min(1, ((x - a) * u + (z - c) * v) / (u * u + v * v || 1))), r = hypot(x - a - u * q, z - c - v * q); if (r < b) { b = r; t = (i + q) / n; w = l + (m - l) * q; } } return [b, t, w]; }
+export class Medan {
+  /** o: { R, n, a, h(x, z), lap(x, z, L), jalan: [[pita, jenis]], air: {...} | null, bn } */
+  constructor(o) { this.o = { R: 150, a: .30, ...o }; this.r = benih(o.bn || 1); this.H = []; this.P = []; this.kotak = []; }
+  /** tinggi tanah */
+  y(x, z) { return this.o.h(x, z); }
+  /** tempat berpijak: lantai buatan bila ada, kalau tidak tanah */
+  pijak(x, z, y = 99) { let t = this.o.h(x, z); for (const q of this.P) { const u = x - q.x, v = z - q.z, c = q.c, s = q.s, a = u * c - v * s, b = u * s + v * c; if (abs(a) <= q.a && abs(b) <= q.b) { const h = typeof q.y === 'function' ? q.y(a, b) : q.y; if (h > t && h < y + .75) t = h; } } return t; }
+  /** lantai: pusat x,z, setengah ukuran a (melintang) dan b (memanjang), putar h, tinggi y (angka atau f(a, b)) */
+  lantai(x, z, a, b, y, h = 0) { this.P.push({ x, z, a, b, y, c: cos(h), s: sin(h) }); return this; }
+  halang(x, z, r) { this.H.push([x, z, r]); return this; }
+  /** dinding kotak: pusat, setengah ukuran, putaran */
+  dinding(x, z, a, b, h = 0) { this.kotak.push({ x, z, a, b, c: cos(h), s: sin(h) }); return this; }
+  /** geser titik keluar dari penghalang; kembali [x, z] */
+  lepas(x, z, r = .3) { for (const [a, b, q] of this.H) { const u = x - a, v = z - b, d = hypot(u, v), R = q + r; if (d < R && d > 1e-4) { x = a + u / d * R; z = b + v / d * R; } } for (const k of this.kotak) { const u = x - k.x, v = z - k.z, a = u * k.c - v * k.s, b = u * k.s + v * k.c, A = k.a + r, B = k.b + r; if (abs(a) < A && abs(b) < B) { let p = a, q = b; if (A - abs(a) < B - abs(b)) p = Math.sign(a || 1) * A; else q = Math.sign(b || 1) * B; x = k.x + p * k.c + q * k.s; z = k.z - p * k.s + q * k.c; } } return [x, z]; }
+  bangun(A, { peta, ch, M = 2 }) {
+    const o = this.o, g = this.g = new T.Group(), R = o.R, n = o.n || [64, 84, 128, 150][M], m = u => R * (o.a * u + (1 - o.a) * u ** 3); A.s.add(g); this.A = A; const ay = o.air ? o.air.y ?? 0 : -99, E = .3, cx = o.cx || 0, cz = o.cz || 0;
+    const q = kisi(n, n, (i, j) => { const x = cx + m(j / n * 2 - 1), z = cz + m(i / n * 2 - 1), y = o.h(x, z), gx = (o.h(x + E, z) - o.h(x - E, z)) / 2 / E, gz = (o.h(x, z + E) - o.h(x, z - E)) / 2 / E, c = hypot(gx, gz), l = hypot(gx, 1, gz), n1 = derau2(x, z, .037, 3), n2 = derau2(x, z, .024, 2), cr = hl(.85, 1.5, c + (n1 - .5) * .5), tp = o.air ? 1 - hl(ay + .15, ay + 1.1, y + (n1 - .5) * .9) : 0, rm = hl(.28, .62, n2 + (o.rumput ?? 0)), L = [(1 - tp) * (1 - rm), (1 - tp) * rm, tp * (1 - (o.pasir ?? .5)), tp * (o.pasir ?? .5)].map(v => v * (1 - cr)); for (const [P, jn, lb] of o.jalan || []) { const [d, , w] = kePita(P, x, z), k = 1 - hl((lb || w) * .5 - .3, (lb || w) * .5 + .5, d + (n1 - .5) * .7); if (k > 0) { for (let e = 0; e < 4; e++) L[e] *= 1 - k; if (jn === 'pasir') L[3] += k; else if (jn === 'kerikil') L[2] += k; else if (jn === 'serasah') L[0] += k; else { L[2] += k * .45; L[3] += k * .55; } } } o.lap?.(x, z, L, n1, y); return { p: [x, y, z], normal: [-gx / l, 1 / l, -gz / l], bb: L }; }, { normal: 3, bb: 4 }); q.computeBoundingSphere(); this.mt = bahanTanah({ air: ay, halus: M > 0 }); const e = this.tn = new T.Mesh(q, this.mt); e.receiveShadow = true; g.add(e);
+    if (o.air) { const a = o.air, W = a.R || R, p = a.n || [40, 56, 84, 110][M], w = u => W * ((a.a ?? .35) * u + (1 - (a.a ?? .35)) * u ** 3), ax = a.cx ?? cx, az = a.cz ?? cz; const k = kisi(p, p, (i, j) => { const x = ax + w(j / p * 2 - 1), z = az + w(i / p * 2 - 1), d = ay - o.h(x, z), f = a.arus ? a.arus(x, z) : [.05, .03]; return { p: [x, ay, z], al: [f[0], f[1], 0], dl: [d, a.buih ? a.buih(x, z) : 0] }; }, { al: 3, dl: 2 }); const pt = this.pt = M > 1 && a.pantul !== false; this.ma = bahanAir(ch, { jernih: a.jernih ?? .9, dangkal: a.dangkal || '#8fb7a2', dalam: a.dalam || '#274f4c', riak: a.riak ?? .7, pantul: pt, gelombang: a.gel ?? .03 }); const u = this.ar = new T.Mesh(k, this.ma); u.renderOrder = 5; u.frustumCulled = false; g.add(u); if (pt) this.cm = new Cermin(A.r, ay, M > 2 ? .6 : .45); }
+    this.R = new Rimba(g, peta, { ringan: M < 2, halus: M > 1, bayang: M > 0 }); this.M = M; return this;
+  }
+  /** sebar tumbuhan atau batu. n banyak, L jenis, f(x, z) boleh?, o: { s: [min, maks], d: [jarak min, maks dari pusat], x, z, bd: jadi penghalang } */
+  sebar(n, L, f, o = {}) { const r = this.r, [s0, s1] = o.s || [.8, 1.3], [d0, d1] = o.d || [0, this.o.R * .9], cx = o.x || 0, cz = o.z || 0; let c = 0; n = n * [.5, .7, 1, 1][this.M] | 0; for (let i = 0; i < n * 6 && c < n; i++) { const a = r() * PI * 2, d = Math.sqrt(d0 * d0 + (d1 * d1 - d0 * d0) * r()), x = cx + cos(a) * d, z = cz + sin(a) * d; if (!f(x, z)) continue; const s = s0 + r() * (s1 - s0), j = L[r() * L.length | 0]; this.R.taruh(j, x, this.y(x, z) - .1, z, s, r() * 6.3); if (o.bd) this.halang(x, z, (o.bd === true ? .35 : o.bd) * s); c++; } return this; }
+  batu(n, f, o = {}) { const r = this.r, L = [], [s0, s1] = o.s || [.3, 1.4], [d0, d1] = o.d || [0, this.o.R * .6], cx = o.x || 0, cz = o.z || 0; for (let i = 0, c = 0; i < n * 6 && c < n; i++) { const a = r() * PI * 2, d = Math.sqrt(d0 * d0 + (d1 * d1 - d0 * d0) * r()), x = cx + cos(a) * d, z = cz + sin(a) * d; if (!f(x, z)) continue; const s = s0 + r() ** 2.2 * (s1 - s0); L.push([x, this.y(x, z) - s * .2, z, [s * (1 + r() * .4), s * (.6 + r() * .4), s * (1 + r() * .4)], r() * 6.3]); if (s > .5) this.halang(x, z, s * 1.05); c++; } if (L.length) this.batuJadi(L, o); return this; }
+  batuJadi(L, o = {}) { const m = this['mb' + (o.warna || '')] || (this['mb' + (o.warna || '')] = bahanLapis({ lapis: 'batu', skala: o.skala || .26, lumut: o.lumut ?? .8, kasar: .94, warna: o.warna || '#e2e6de', basah: this.o.air ? (this.o.air.y ?? 0) + .05 : undefined })), K = new Map(); for (const b of L) { const c = Math.round(b[0] / 60) + ',' + Math.round(b[2] / 60); if (!K.has(c)) K.set(c, []); K.get(c).push(b); } for (const Q of K.values()) batu2(this.g, Q, m, o.ragam || 4); return this; }
+  tanam(sel = 50) { this.R.jadi(sel); return this; }
+  /** dipanggil tiap setengah detik: sembunyikan yang jauh */
+  saring(x, z, k = 1) { const M = this.M; this.R.saring(x, z, [36, 50, 84, 120][M] * k); this.R.jauh(x, z, [130, 170, 260, 340][M] * k, [26, 36, 64, 90][M] * k); }
+  /** gambar pantulan; dipanggil di sebelum() */
+  pantul(c, L = []) { if (!this.cm || !this.pt) return; this.fr = (this.fr || 0) + 1; if (this.fr % 2 && this.fr > 2) return; this.cm.gambar(this.A.s, c, [this.ma], [this.ar, ...L]); }
+  buang() { this.R?.buang(); this.cm?.buang(); }
+}
+/** riak lingkaran di muka air */
+export class Riak { constructor(induk, n = 14, w = '#e8f4f2') { this.L = []; const g = new T.RingGeometry(.86, 1, 40, 1).rotateX(-PI / 2); for (let i = 0; i < n; i++) { const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: w, transparent: true, opacity: 0, depthWrite: false })); m.visible = false; m.renderOrder = 7; induk.add(m); this.L.push({ m, t: 0, l: 0 }); } this.i = 0; }
+  buat(x, y, z, r = 1, l = 1.4, al = .6) { const q = this.L[this.i = (this.i + 1) % this.L.length]; q.t = 0; q.l = l; q.r = r; q.al = al; q.m.position.set(x, y + .015, z); q.m.visible = true; }
+  maju(dt) { for (const q of this.L) { if (!q.m.visible) continue; q.t += dt; const k = q.t / q.l; if (k >= 1) { q.m.visible = false; continue; } q.m.scale.setScalar(.05 + q.r * (1 - (1 - k) ** 2)); q.m.material.opacity = q.al * (1 - k) ** 1.3; } } }
+void sin;
