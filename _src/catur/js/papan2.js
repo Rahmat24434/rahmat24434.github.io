@@ -1,12 +1,12 @@
 // Papan dari atas: ringan, paling jelas di HP. Cara pakainya sama dengan meja 3D.
-import { h } from './alat.js'; import { tema, gbr } from './tema.js'; import { svgLencana, LENCANA } from './lencana.js';
+import { h, HP } from './alat.js'; import { tema, gbr } from './tema.js'; import { svgLencana, LENCANA } from './lencana.js';
 export class Papan2 {
   constructor(el, o = {}) {
     this.o = o; this.sisi = 'w'; this.m = new Map(); this.el = el; this.d = h('div', { kelas: 'papan2' + (o.mini ? ' mini' : '') }); this.t = h('div', { kelas: 'p2t' }); this.b = h('div', { kelas: 'p2b' }); this.l = h('div', { kelas: 'p2l', 'aria-hidden': 'true' }); this.s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.s.setAttribute('viewBox', '0 0 8 8'); this.s.setAttribute('class', 'p2s'); this.k = h('div', { kelas: 'p2k', 'aria-hidden': 'true' }); this.d.append(this.k, this.t, this.b, this.s, this.l); el.append(this.d);
     this._koor(); this.ro = new ResizeObserver(() => this.ukur()); this.ro.observe(el); this._tm = () => { for (const e of this.b.children) this._gbr(e); this._koor(); this.ukur(); this.tanda(this._t); }; addEventListener('catur:tema', this._tm); this.ukur();
   }
   async siap() { return this; }
-  ukur() { const g = getComputedStyle(this.el), p = parseFloat(g.paddingLeft) + parseFloat(g.paddingRight) || 0, T = tema(), tepi = !this.o.mini && T.koor === 'tepi' ? 44 : 0, w = this.el.clientWidth - p - tepi, t = this.el.clientHeight - p - tepi, k = !this.o.mini && innerWidth > 900 ? T.ukuran / 100 : 1, u = Math.floor(Math.min(w, t) * k / 8) * 8; if (u > 0) this.d.style.width = this.d.style.height = u + 'px'; }
+  ukur() { const g = getComputedStyle(this.el), p = parseFloat(g.paddingLeft) + parseFloat(g.paddingRight) || 0, T = tema(), tepi = !this.o.mini && T.koor === 'tepi' ? 44 : 0, w = this.el.clientWidth - p - tepi, t = this.el.clientHeight - p - tepi, k = !this.o.mini && !HP() ? T.ukuran / 100 : 1, u = Math.floor(Math.min(w, t) * k / 8) * 8; if (u > 0) this.d.style.width = this.d.style.height = u + 'px'; }
   xy(s) { const x = s & 7, y = s >> 3; return this.sisi === 'w' ? [x, 7 - y] : [7 - x, y]; }
   _koor() { // huruf di sudut kiri bawah, angka di sudut kanan atas; atau di luar papan, atau di semua petak
     const m = this.o.mini ? 'tanpa' : tema().koor, L = []; this.k.className = 'p2k k-' + m; const sq = (i, j) => this.sisi === 'w' ? i + (7 - j) * 8 : 7 - i + j * 8, tr = (i, j) => (i + j) % 2 ? 'gl' : 'tr';

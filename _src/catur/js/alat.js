@@ -1,3 +1,5 @@
+// susunan bertumpuk: HP tegak dan tablet tegak (HP miring memakai papan di kiri, panel di kanan)
+export const HP = () => matchMedia('(max-width:900px) and (orientation:portrait),(max-width:560px)').matches;
 export const $ = (s, a = document) => a.querySelector(s), $$ = (s, a = document) => [...a.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export function h(t, a = {}, ...anak) { const e = document.createElement(t); for (const k in a) { const v = a[k]; if (v == null || v === false) continue; if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'kelas') e.className = v; else if (v === true) e.setAttribute(k, ''); else e.setAttribute(k, v); } for (const c of anak.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c)); return e; }
