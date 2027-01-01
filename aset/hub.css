@@ -814,10 +814,11 @@ main > .laci { margin-top: 8px; }
 .uk-hampers { --lat: #f6dfe0; --hrf: #4d0f1f; --cip: rgba(77, 15, 31, 0.1); }
 .uk-spmb { --lat: #dcead9; --hrf: #14321d; --cip: rgba(20, 50, 29, 0.1); }
 .uk-spt { --lat: #ffd84d; --hrf: #1c1f26; --cip: rgba(28, 31, 38, 0.1); }
+.uk-kurban { --lat: #9fd08a; --hrf: #15331c; --cip: rgba(21, 51, 28, 0.12); }
 .uk-kuliah { --lat: #101c42; --hrf: #fff; --cip: rgba(255, 255, 255, 0.16); }
-.ubin .uk-spt > ul, .ubin .uk-kuliah > ul { order: 0; margin-top: 0; }
-.ubin .kotak.uk-spt .gbr, .ubin .kotak.uk-kuliah .gbr { width: calc(100% + 48px); align-self: stretch; margin: auto -24px -22px; padding: 10px 0 0; }
-.uk-spt img, .uk-kuliah img { display: block; width: 100%; height: auto; }
+.ubin .uk-spt > ul, .ubin .uk-kuliah > ul, .ubin .uk-kurban > ul { order: 0; margin-top: 0; }
+.ubin .kotak.uk-spt .gbr, .ubin .kotak.uk-kuliah .gbr, .ubin .kotak.uk-kurban .gbr { width: calc(100% + 48px); align-self: stretch; margin: auto -24px -22px; padding: 10px 0 0; }
+.uk-spt img, .uk-kuliah img, .uk-kurban img { display: block; width: 100%; height: auto; }
 .uk-tipu { --lat: #14342f; --hrf: #fff; --cip: rgba(255, 255, 255, 0.16); }
 .ubin .uk-mudik > ul, .ubin .uk-spmb > ul, .ubin .uk-tipu > ul { order: 0; margin-top: 0; }
 .ubin .kotak.uk-mudik .gbr, .ubin .kotak.uk-spmb .gbr { width: calc(100% + 48px); align-self: stretch; margin: auto -24px -22px; padding: 14px 0 0; }
