@@ -349,3 +349,6 @@
 .klp + .kecil { margin-top: 14px; }
 .klp ~ .kecil b { overflow-wrap: anywhere; }
 @media (max-width: 819px) { .klp + .kecil { gap: 20px 12px; } .kecil small { font-size: 0.9rem; } .kecil img { border-radius: 16px; } }
+.besar.satu { display: grid; gap: var(--sela, 16px); }
+.bs-catur .bs-latar { object-position: 70% 50%; }
+@media (max-width: 700px) { .bs-catur { min-height: 380px; } .bs-catur .bs-latar { object-position: 62% 50%; } .bs-catur::after { background: linear-gradient(transparent 20%, rgba(20, 10, 5, .94) 72%); } }

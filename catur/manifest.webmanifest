@@ -1,0 +1,1 @@
+{"name": "Meja Catur", "short_name": "Meja Catur", "start_url": "/catur/", "scope": "/catur/", "display": "standalone", "background_color": "#1c120c", "theme_color": "#291a11", "icons": [{"src": "/catur/ikon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}

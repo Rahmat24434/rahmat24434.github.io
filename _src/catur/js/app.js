@@ -1,0 +1,3 @@
+import { $ } from './alat.js';
+const P = { teman: () => import('./teman.js').then(m => m.teman), komputer: () => import('./komputer.js').then(m => m.komputer), analisis: () => import('./analisis.js').then(m => m.analisis), taktik: () => import('./taktik.js').then(m => m.taktik), belajar: () => import('./belajar.js').then(m => m.belajar), turnamen: () => import('./turnamen.js').then(m => m.turnamen), beranda: () => import('./beranda.js').then(m => m.beranda) };
+const j = document.body.dataset.hal; if (P[j]) P[j]().then(f => f($('#app'))).catch(e => { console.error(e); const a = $('#app'); if (a) a.innerHTML = '<p class="muat">Halaman ini gagal dimuat. Periksa internetmu, lalu muat ulang.</p>'; });
