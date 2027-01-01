@@ -1,5 +1,5 @@
 /* Jalan pertokoan: tiap aplikasi satu kios dengan papan nama, pintu gulung, dan kaca etalase. Dipakai di /etalase/. */
-.rak{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dasar) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--garis)}
+.rak{position:sticky;top:0;z-index:20;overflow-x:clip;background:color-mix(in srgb,var(--dasar) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--garis)}
 .rak .lebar{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:10px 14px;padding-block:12px}
 .cari{position:relative;display:block;grid-row:1;grid-column:1}.cari .ik{position:absolute;left:18px;top:50%;width:24px;height:24px;margin-top:-12px;color:var(--redup);pointer-events:none}
 .cari input{width:100%;min-height:58px;padding:0 20px 0 54px;border:2px solid var(--tinta);border-radius:17px;background:var(--muka);color:var(--tinta);font-size:1.12rem;font-weight:600;appearance:none}
