@@ -3,6 +3,7 @@ import { CAT, VELG, LAMPU, glsl } from '../warnacat.js';
 const P = 'precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler2DArrayShadow;\n';
 // Di Windows (Direct3D) pengambilan tekstur biasa di dalam percabangan membuat semua cabang ikut dihitung, jadi bayangan dibaca dengan turunan nol.
 const D3D = typeof navigator !== 'undefined' && /Windows/.test(navigator.userAgent) ? '#define SB(q) textureGrad(uTB,q,vec2(0.),vec2(0.))\n' : '#define SB(q) texture(uTB,q)\n';
+import { RUMUS } from './foto.js';
 export const V = '#version 300 es\n' + P, F = '#version 300 es\n' + P + D3D + 'layout(location=0) out vec4 o;\n';
 /** nilai bersama satu bingkai. uO: geser dunia (mod 960), tinggi kamera, waktu. uHj: hujan, genangan, angin, 1/ukuran bayangan. uMt: mutu */
 export const UB = `layout(std140) uniform G{mat4 uVP;mat4 uBy[3];vec4 uO;vec4 uS;vec4 uSc;vec4 uAa;vec4 uAb;vec4 uKb;vec4 uZn;vec4 uGl;vec4 uLm;vec4 uSr;vec4 uSa;vec4 uHj;vec4 uCs;vec4 uMt;};\n`;
@@ -207,7 +208,11 @@ export const PS_F = F + DEK + `in vec2 vK,vQ;uniform vec2 uMx;uniform sampler2D 
 vec3 ambil(vec2 k){if(uFx<.5)return texture(uG,k).rgb;vec3 m=texture(uG,k).rgb;vec3 l=vec3(.299,.587,.114);float M=dot(m,l),a=dot(texture(uG,k+vec2(-uX.x,-uX.y)).rgb,l),b=dot(texture(uG,k+vec2(uX.x,-uX.y)).rgb,l),c=dot(texture(uG,k+vec2(-uX.x,uX.y)).rgb,l),d=dot(texture(uG,k+vec2(uX.x,uX.y)).rgb,l),lo=min(M,min(min(a,b),min(c,d))),hi=max(M,max(max(a,b),max(c,d)));if(hi-lo<.06)return m;vec2 e=vec2(-((a+b)-(c+d)),(a+c)-(b+d));float r=1./(min(abs(e.x),abs(e.y))+max((a+b+c+d)*.03,.0078));e=clamp(e*r,-8.,8.)*uX;vec3 A=.5*(texture(uG,k+e*(1./3.-.5)).rgb+texture(uG,k+e*(2./3.-.5)).rgb),B=A*.5+.25*(texture(uG,k-e*.5).rgb+texture(uG,k+e*.5).rgb);float L=dot(B,l);return L<lo||L>hi?A:B;}
 void main(){vec2 k=min(vK,uMx);vec3 c=dek(ambil(k));c+=texture(uB,k).rgb*uE.y;c*=uE.x;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uE.z);c+=uW1*(1.-l)*(1.-l)+uW2*l*l;vec2 q=vQ-.5;c*=1.-dot(q,q)*uE.w;c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;o=vec4(c,1.);}`;
 // ---------- orang: gerak dari tekstur ----------
-export const OR_V = V + UB + `layout(location=1) in vec4 aC;layout(location=5) in vec4 i0;layout(location=6) in vec4 i1;layout(location=7) in vec4 i2;layout(location=8) in vec4 i3;layout(location=2) in float aK;uniform highp usampler2D uGr;uniform vec3 uA,uD;uniform int uNv;uniform ivec2 uTg3;
+export const OR_V = V + UB + `layout(location=1) in vec4 aC;layout(location=5) in vec4 i0;layout(location=6) in vec4 i1;layout(location=7) in vec4 i2;layout(location=8) in vec4 i3;layout(location=2) in float aK;
+#ifndef BYG
+layout(location=9) in vec3 aV;layout(location=10) in vec3 aQ;layout(location=11) in vec3 aR;out vec3 vFp,vFn,vFs;
+#endif
+uniform highp usampler2D uGr;uniform vec3 uA,uD;uniform int uNv;uniform ivec2 uTg3;
 #ifdef BYG
 uniform mat4 uK;
 #endif
@@ -217,7 +222,7 @@ void main(){uvec4 a=am(int(i1.z)),b=am(int(i1.w));vec3 q=uA+mix(vec3(a.xyz),vec3
 #ifdef BYG
 gl_Position=uK*vec4(p,1.);gl_Position.z+=.0003;
 #else
-gl_Position=uVP*vec4(p,1.);
+vFp=aQ;vFn=aR;vFs=aV;gl_Position=uVP*vec4(p,1.);
 #endif
 }`;
-export const OR_F = F + CAHAYA + `in vec3 vP,vN;in vec4 vC;flat in vec4 vT;in float vH,vK;void main(){vec3 n=normalize(vN),c=vC.rgb;if(!gl_FrontFacing)n=-n;if(vT.x>.5&&vK>.02){float a=vT.x*.785;vec3 k=vec3(.57735),q=c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a));c=mix(c,max(q,0.),vK);}else if(vT.y>.5&&vT.y<2.5&&c.b<.215&&max(c.r,c.g)>.62){/* garis pantul baju dinas */float z=vK*1.9;if(vT.y<1.5)c=mix(c,vec3(.86,.88,.90),smoothstep(.028,.020,abs(z-1.045))+smoothstep(.028,.020,abs(z-1.225)));else{float a=min(abs(z-1.13),abs(z-.33));c=mix(c,vec3(.80,.92,.20),smoothstep(.046,.038,a));c=mix(c,vec3(.88,.90,.92),smoothstep(.022,.015,a));}}vec3 k=terangi(lin(c),n,normalize(vN),vP,.85,0.,vC.a*mix(.72,1.,smoothstep(0.,.5,vH)),vH);o=enk(kabut(k,vP));}`;
+export const OR_F = F + CAHAYA + `in vec3 vP,vN,vFp,vFn,vFs;in vec4 vC;flat in vec4 vT;in float vH,vK;uniform sampler2D uFt;uniform vec3 uFo;vec3 ft_(vec2 p){return texture(uFt,p/1024.).rgb;}void main(){vec3 n=normalize(vN),c=vC.rgb;if(!gl_FrontFacing)n=-n;if(uFo.x>.5)${RUMUS('ft_', 'c', 'vFp', 'vFn', 'vFs', 'uFo.yz')}if(vT.x>.5&&vK>.02){float a=vT.x*.785;vec3 k=vec3(.57735),q=c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a));c=mix(c,max(q,0.),vK);}else if(uFo.x<.5&&vT.y>.5&&vT.y<2.5&&c.b<.215&&max(c.r,c.g)>.62){/* garis pantul baju dinas */float z=vK*1.9;if(vT.y<1.5)c=mix(c,vec3(.86,.88,.90),smoothstep(.028,.020,abs(z-1.045))+smoothstep(.028,.020,abs(z-1.225)));else{float a=min(abs(z-1.13),abs(z-.33));c=mix(c,vec3(.80,.92,.20),smoothstep(.046,.038,a));c=mix(c,vec3(.88,.90,.92),smoothstep(.022,.015,a));}}vec3 k=terangi(lin(c),n,normalize(vN),vP,.85,0.,vC.a*mix(.72,1.,smoothstep(0.,.5,vH)),vH);o=enk(kabut(k,vP));}`;

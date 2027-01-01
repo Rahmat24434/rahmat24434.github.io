@@ -45,6 +45,7 @@ const bangkuBekal = o => ({ mulai: [0, -3.4, 0], batas: 22, gunung: .6, daun: .8
 
 export class Kedai extends Rumah {
   constructor(A, o = {}) { const L = LATAR[o.jenis] || LATAR.gerobak; super(A, { fov: 56, sepatu: 1, tanyaKeluar: 'Mau lanjut di sini atau pergi?', ...o, ...(L.ruang ? { ruang: L.ruang } : { susunan: L.susun(o) }) }); this.Lt = L; this.hsl = []; }
+  orangRinci() { return undefined; }
   async susun() { await super.susun(); this.tombol([{ id: 'aksi', t: '', k: ['KeyE', 'Enter'], w: '#1f7fb8', b: 1, kt: 'E' }, { id: 'lompat', t: 'Lompat', k: ['Space'], w: '#2a8a4a', kt: 'Spasi' }, { id: 'bumbu', t: '', k: ['KeyB'], w: '#c2521f', kt: 'B' }, { id: 'obrol', t: '', k: ['KeyT'], w: '#7a5f8f', kt: 'T' }]); for (const k of ['aksi', 'bumbu', 'obrol']) this.namai(k, ''); if (this.Lt.ruang) this.namai('lompat', ''); }
   /** tinggi permukaan meja di (x, z) yang terendah antara batas */
   tinggiMeja(x, z, atas = 1.6) { const r = new T.Raycaster(V3(x, atas, z), V3(0, -1, 0)), O = (this.R?.g || this.grb); O.updateMatrixWorld(true); const h = r.intersectObject(O, true)[0]; return h ? h.point.y : 1; }

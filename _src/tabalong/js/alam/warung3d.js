@@ -20,6 +20,7 @@ const TEMPAT = { mulai: [0, -.62, 0], batas: 40, gunung: .4, daun: .5, burung: [
 } };
 export class Warung3 extends Jelajah {
   constructor(A, o = {}) { super(A, { ...o, susunan: TEMPAT, fov: 50, bayang: 13 }); this.q.classList.add('wr3'); document.getElementById('warung')?.after(this.q); this.O3 = new Map(); this.KD = []; this.bd = []; o.pegang?.(this); }
+  orangRinci() { return this.mutu > 0 ? 1 : 0; }
   /** papan ketik tetap milik permainan; layar boleh diseret untuk menoleh */
   kendali() { let x = null; this.yw = this.yt = 0; this.k.onpointerdown = e => { x = e.clientX; try { this.k.setPointerCapture(e.pointerId); } catch { /* */ } }; this.k.onpointermove = e => { if (x == null) return; this.yt = batas(this.yt + (e.clientX - x) * .003, -.55, .55); x = e.clientX; }; this.k.onpointerup = this.k.onpointercancel = () => { x = null; }; }
   tanya() { } saatSiap() { this.q.classList.add('siap'); this.jm0 = this.A.jam(); this.o.jadi?.(this); } info() { } papanJ() { }

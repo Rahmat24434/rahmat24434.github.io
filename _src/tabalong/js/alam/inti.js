@@ -26,7 +26,7 @@ export class Alam {
   gambar() { this.sebelum?.(); this.r.render(this.s, this.c); }
   nanti(d, f) { this.jd.push([this.w + d, f]); }
   /** tambah orang ke adegan */
-  async orang(n, o = {}) { const p = await orang(this.A, n, o); this.orangs.push(p); this.s.add(p); return p; }
+  async orang(n, o = {}) { const k = this.orangRinci?.(n), p = await orang(this.A, n, { mutu: this.mutu, ...(k === undefined ? {} : { rinci: k }), ...o }); this.orangs.push(p); this.s.add(p); return p; }
   lepasOrang(p) { const i = this.orangs.indexOf(p); if (i >= 0) this.orangs.splice(i, 1); p.buang(); }
   /** gelembung kata di atas kepala orang atau di titik (Vector3) */
   kata(o, t, d = 2.8, k = '') { const L = this.bk || (this.bk = []); let q = L.find(q => q.o === o); if (!q) { q = { o, e: this.A.U.buat('<div class="al-label al-kata"></div>') }; this.q.insertBefore(q.e, this.$('.al-atas')); L.push(q); } q.e.textContent = t; q.e.className = 'al-label al-kata ' + k; q.t = d; if (o.isObject3D && o.gerak) o.omong = 1; q.p = q.p || new T.Vector3(); return q; }
