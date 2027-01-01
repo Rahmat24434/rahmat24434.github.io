@@ -1,0 +1,1 @@
+window.COBA={"kode": "pom", "nama": "Pomira", "berkas": "Pomira", "ekor": "pom", "tanda": 1347374385, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "zxing": "/etalase/aset/zxing_reader.wasm?v=55c93d2276", "dasar": "2026-12-31", "hitung": ["sales"], "kunci": ["jobs", "tenants"], "geser": "hari", "contoh": "contoh.db.gz?v=478bfc2331"};

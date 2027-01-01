@@ -1,67 +1,38 @@
-"""Isi etalase aplikasi usaha. Fitur ditulis dari menu dan teks yang memang ada di aplikasinya (versi 1.0.0).
-Adegan: langkah yang dijalankan di aplikasi asli. m=menu, k=ketuk teks (k? bila ada), i=isi kolom, t=tunggu ms, g=gulir."""
+"""Isi etalase aplikasi usaha: gabungan semua kelompok, diurutkan seperti daftar harga pembuatnya.
+Mengubah harga: cari nama aplikasinya di data_*.py, ganti angka harga=..., lalu jalankan build_etalase.py dan build.py.
+teknis.json berisi pengenal tiap aplikasi dan aturan data contohnya (dibuat sekali dari APK)."""
+import json
+import os
+
+import data_jasa
+import data_kuliner
+import data_lain
+import data_lama
+import data_sewa
+import data_toko
+import data_uang
+
 PENJUAL = 'Radit007x'
 HARI, TRANSAKSI = 14, 50
-APP = [
- dict(kode='kasir', id='kasira', nama='Kasira', jenis='Kasir dan stok', untuk='warung dan toko', toko='Warung Berkah', warna=('#001a41', '#00337d', '#0566f5', '#e6f0ff'), ekor='kasir', tanda=1263751729, utama='Kasir', ikon='shopping-cart',
-  judul='Aplikasi Kasir Android Offline untuk Warung dan Toko: Kasira',
-  desk='Kasira mencatat penjualan, stok, kasbon, dan laba warung di HP Android tanpa internet. Cetak struk Bluetooth. Coba langsung di browser, demo gratis 14 hari.',
-  h1='Jualan, stok, dan laba warung dalam satu HP', p='Ketuk barangnya, terima uangnya, struknya keluar. Semuanya jalan tanpa internet, dan catatannya hanya ada di HP-mu.',
-  adegan=[
-   ('Jualan selesai dalam beberapa ketukan', 'Ketuk barangnya atau pindai barcode dengan kamera. Kembalian dihitung sendiri, lalu struknya dicetak lewat printer Bluetooth atau dikirim ke WhatsApp.', [['m', 'Kasir'], ['k', '=.pcard'], ['k', '=.pcard'], ['k', 'Minuman'], ['t', 250], ['k', 'Air Mineral'], ['k?', '=.cartbar'], ['t', 300], ['k', 'Bayar Tunai'], ['t', 300], ['k', '100.000'], ['k', 'Selesaikan transaksi'], ['t', 500], ['k', 'Cetak Struk']]),
-   ('Laba bersih tanpa hitung manual', 'Penjualan dikurangi harga beli dan pengeluaran. Laporannya bisa dilihat per hari sampai per bulan, dikirim sebagai PDF atau Excel, atau dicetak.', [['m', 'Laporan'], ['k', 'Laba/Rugi'], ['k', '7 hari'], ['t', 400]]),
-   ('Barang yang hampir habis ketahuan', 'Tiap barang punya batas minimal. Barang masuk dicatat dari supplier, dan harga belinya dihitung rata-rata supaya laba tetap tepat.', [['m', 'Stok Persediaan'], ['t', 400]]),
-   ('Kasbon tidak lagi di buku', 'Catat siapa yang berutang dan kapan jatuh temponya. Pesan penagihannya sudah tertulis, tinggal dikirim lewat WhatsApp.', [['m', 'Hutang/Piutang'], ['t', 400], ['k', '=main .lrow'], ['t', 500], ['k', 'Ingatkan'], ['t', 500]]),
-   ('Daftar barang dipindah dari Excel', 'Isi ratusan barang sekaligus dari berkas Excel atau CSV. Berkas ekspor iPOS dikenali langsung, dan daftarnya bisa diekspor lagi kapan saja.', [['m', 'Pengaturan'], ['t', 300], ['k', 'Impor & ekspor produk'], ['t', 500]])],
-  juga=['Bayar tunai, QRIS, transfer, atau kasbon', 'QRIS toko tampil di layar dengan nominal yang sudah terisi', 'Transaksi bisa ditahan saat pembeli masih memilih', 'Akun kasir dengan PIN: laba dan harga beli tidak terlihat', 'Struk 58 mm dan 80 mm, nama dan pesan struk bisa diganti', 'Backup dengan kata sandi, bisa disimpan ke Google Drive'],
-  batas='Satu HP untuk satu toko. Datanya tidak tersambung antar-HP, dan QRIS tidak memeriksa uang masuk secara otomatis.',
-  gratis=('/alatku/kasir-gratis.html', 'Kasir gratis di browser', 'Lebih sederhana, dan gratis selamanya.')),
- dict(kode='laundry', id='cucira', nama='Cucira', jenis='Nota dan status cucian', untuk='laundry kiloan dan satuan', toko='Bersih Laundry', warna=('#002128', '#02404c', '#048691', '#e2f8fa'), ekor='laundry', tanda=1279545905, utama='Cucian', ikon='washing-machine',
-  judul='Aplikasi Laundry Android Offline: Nota, Status, Pengingat | Cucira',
-  desk='Cucira mencatat cucian masuk, nota kiloan dan satuan, rak, serta kasbon laundry di HP Android tanpa internet. Coba langsung di browser, demo gratis 14 hari.',
-  h1='Tidak ada lagi cucian yang tertukar atau lupa diambil', p='Terima cucian, timbang, cetak notanya. Tiap cucian punya status dan nomor rak, dan pelanggannya bisa dikabari lewat WhatsApp.',
-  adegan=[
-   ('Terima cucian, notanya langsung jadi', 'Pilih layanannya, isi beratnya, dan perkiraan selesai dihitung sendiri. Nota dicetak lewat printer Bluetooth atau dikirim ke WhatsApp.', [['m', 'Cucian'], ['k', 'Terima cucian'], ['t', 300], ['k', 'Pilih atau tambah'], ['t', 350], ['k', 'Bu Hana'], ['t', 350], ['k', 'Cuci setrika Reguler'], ['t', 250], ['i', '=.sheet input[inputmode=decimal]', '4,5'], ['k', 'Lavender'], ['k', 'Simpan'], ['t', 600], ['k', 'Cetak'], ['k', 'Nota laundry']]),
-   ('Semua cucian terlihat dalam satu layar', 'Diterima, dikerjakan, atau siap diambil, lengkap dengan rak dan jam selesainya. Pindah status cukup sekali ketuk.', [['m', 'Cucian'], ['k', 'Siap diambil'], ['t', 500]]),
-   ('Pelanggan dikabari saat cuciannya siap', 'Pesannya sudah berisi nama, nomor nota, dan sisa pembayaran. Kamu tinggal menekan kirim di WhatsApp.', [['m', 'Cucian'], ['k', 'Dikerjakan'], ['t', 200], ['k', 'Dimas'], ['t', 400], ['k', 'Siap diambil'], ['t', 300], ['k', 'B2'], ['k', 'Simpan, siap diambil'], ['t', 500], ['k', 'Buka WhatsApp'], ['t', 400]]),
-   ('Harga dan lama cuci diatur sendiri', 'Kiloan atau satuan, reguler sampai kilat, dengan berat minimal dan lama pengerjaan masing-masing.', [['m', 'Layanan & Harga'], ['t', 500]]),
-   ('Pendapatan dan biaya per bulan', 'Pendapatan dikurangi deterjen, listrik, gas, dan gaji. Layanan yang paling laku juga terlihat.', [['m', 'Laporan'], ['k', 'Laba/Rugi'], ['k', '7 hari'], ['t', 400]])],
-  juga=['Bayar di awal atau saat diambil', 'Pengingat cucian yang belum diambil berhari-hari', 'Pilihan parfum, jumlah potong, dan catatan noda', 'Kasbon pelanggan beserta riwayat bayarnya', 'Akun karyawan dengan PIN tanpa akses laporan', 'Backup dengan kata sandi, bisa disimpan ke Google Drive'],
-  batas='Satu HP untuk satu tempat laundry. Datanya tidak tersambung antar-HP, jadi belum cocok untuk laundry dengan beberapa cabang.', gratis=('/alatku/aplikasi-laundry.html', 'Aplikasi laundry gratis di browser', 'Lebih sederhana, dan gratis selamanya.')),
- dict(kode='kos', id='kosira', nama='Kosira', jenis='Kamar dan tagihan', untuk='kos dan kontrakan', toko='Kos Melati', warna=('#022317', '#00442f', '#028d58', '#e7f8ed'), ekor='kos', tanda=1263489841, utama='Kamar', ikon='door-open',
-  judul='Aplikasi Kos dan Kontrakan Android: Tagihan Otomatis | Kosira',
-  desk='Kosira mencatat kamar, penyewa, tagihan, dan kuitansi kos di HP Android tanpa internet. Yang telat langsung terlihat. Coba di browser, demo gratis 14 hari.',
-  h1='Kamar mana yang telat bayar, langsung kelihatan', p='Tagihan dibuat sendiri menjelang jatuh tempo. Kamu tinggal mengirim pesannya, menerima uangnya, dan mencetak kuitansinya.',
-  adegan=[
-   ('Terima uang sewa, kuitansinya langsung jadi', 'Boleh dibayar penuh atau sebagian, tunai, QRIS, atau transfer. Kuitansinya dicetak atau dikirim ke penyewa.', [['m', 'Kamar'], ['k', 'Rizal'], ['t', 400], ['k', 'Terima bayar'], ['t', 350], ['k', 'Pilih cara bayar'], ['t', 350], ['k', 'Transfer bank'], ['t', 700], ['k', 'Cetak Kuitansi']]),
-   ('Tagihan dibuat sendiri', 'Tujuh hari sebelum jatuh tempo, tagihan bulan berikutnya sudah siap, lengkap dengan wifi atau parkir. Jumlah harinya bisa diubah.', [['m', 'Tagihan'], ['t', 600]]),
-   ('Menagih tanpa perlu merangkai kata', 'Pesannya sudah berisi nama, kamar, masa sewa, jumlah, dan rekening. Bahasanya berbeda untuk yang belum dan yang sudah lewat jatuh tempo.', [['m', 'Kamar'], ['k', 'Fitri'], ['t', 500], ['k', 'Tagih'], ['t', 700]]),
-   ('Listrik per kamar dihitung dari meteran', 'Isi angka meterannya, pemakaiannya dihitung dan masuk ke tagihan kamar itu.', [['m', 'Tagihan'], ['k', 'Meteran'], ['t', 600]]),
-   ('Pemasukan dan tunggakan tiap bulan', 'Uang sewa yang masuk, siapa yang menunggak, dan sisa bersih setelah listrik, air, dan perbaikan.', [['m', 'Laporan'], ['k', 'Laba/Rugi'], ['k', 'Bulan lalu'], ['t', 400]])],
-  juga=['Uang jaminan dicatat terpisah dari pemasukan', 'Penyewa pindah kamar atau keluar, riwayatnya tetap ada', 'Kamar yang sedang diperbaiki ditandai sendiri', 'Tambah banyak kamar sekaligus, misalnya A1 sampai A10', 'Akun penjaga kos dengan PIN tanpa akses laporan', 'Backup dengan kata sandi, bisa disimpan ke Google Drive'],
-  batas='Dipakai pemilik atau penjaga di satu HP. Penyewa tidak punya akun sendiri, dan pembayaran tidak terpotong otomatis.', gratis=('/alatku/kelola-kos.html', 'Aplikasi kos gratis di browser', 'Lebih sederhana, dan gratis selamanya.')),
- dict(kode='bengkel', id='montira', nama='Montira', jenis='Nota servis dan sparepart', untuk='bengkel motor', toko='Bengkel Jaya Motor', warna=('#171c27', '#2f394d', '#c04e00', '#fff0e9'), ekor='bengkel', tanda=1112230961, utama='Servis', ikon='bike',
-  judul='Aplikasi Bengkel Motor Android: Nota Servis, Stok | Montira',
-  desk='Montira mencatat servis per plat nomor, stok sparepart, dan komisi mekanik bengkel motor di HP Android tanpa internet. Coba di browser, demo gratis 14 hari.',
-  h1='Riwayat tiap motor, stok, dan komisi mekanik tercatat sendiri', p='Catat platnya sekali. Servis berikutnya, pemiliknya, dan part yang pernah diganti sudah ada saat motornya datang lagi.',
-  adegan=[
-   ('Motor masuk, surat kerjanya langsung jadi', 'Isi plat, keluhan, dan mekaniknya. Surat perintah kerja dicetak atau dikirim ke WhatsApp pemiliknya.', [['m', 'Servis'], ['k', 'Servis baru'], ['t', 350], ['i', '=.plat-in', 'DA 7788 KX'], ['k', 'Ganti oli'], ['k', 'Rem'], ['k', 'Simpan servis'], ['t', 600], ['k', 'Cetak'], ['k', 'Surat perintah kerja']]),
-   ('Jasa dan sparepart dalam satu nota', 'Stok sparepart berkurang sendiri saat dipasang. Nota mencantumkan garansi dan servis berikutnya.', [['m', 'Servis'], ['k', 'DA 2468 GH'], ['t', 450], ['k', 'Bayar Rp'], ['t', 500], ['k', 'Lanjut ke pembayaran'], ['t', 350], ['k', 'Tunai'], ['t', 400], ['k', 'Uang pas'], ['t', 200], ['k', 'Selesaikan transaksi'], ['t', 600], ['k', 'Cetak Nota']]),
-   ('Riwayat servis per plat nomor', 'Terakhir ganti oli kapan, di kilometer berapa, dan siapa mekaniknya. Pemiliknya bisa diingatkan saat waktunya servis lagi.', [['m', 'Motor'], ['t', 300], ['i', '=main input', '4512'], ['t', 300], ['k', '=main .lrow'], ['t', 500]]),
-   ('Komisi mekanik dihitung dari jasanya', 'Tiap mekanik punya persentase sendiri. Komisi yang belum dibayar terlihat, dan pembayarannya langsung masuk pengeluaran.', [['m', 'Mekanik'], ['t', 500]]),
-   ('Sparepart yang tinggal sedikit ketahuan', 'Barang masuk, keluar, dan hitung fisik tercatat. Oli dan sparepart juga bisa dijual langsung tanpa servis.', [['m', 'Stok Sparepart'], ['t', 500]])],
-  juga=['Status antre, dikerjakan, tunggu part, dan selesai', 'Garansi jasa dengan jumlah hari yang bisa diatur', 'Foto kondisi motor saat masuk', 'Uang muka untuk part yang harus dipesan', 'Impor daftar sparepart dari Excel atau CSV', 'Backup dengan kata sandi, bisa disimpan ke Google Drive'],
-  batas='Satu HP untuk satu bengkel. Datanya tidak tersambung antar-HP, dan daftar harga part diisi sendiri.', gratis=('/alatku/aplikasi-servis.html', 'Aplikasi servis gratis di browser', 'Lebih sederhana, dan gratis selamanya.')),
- dict(kode='servis', id='servira', nama='Servira', jenis='Tanda terima dan garansi', untuk='servis HP dan elektronik', toko='Sinar Servis', warna=('#1d133d', '#3b2675', '#7f50e8', '#f3f1ff'), ekor='servis', tanda=1397904945, utama='Servis', ikon='smartphone',
-  judul='Aplikasi Servis HP Android: Tanda Terima, Garansi | Servira',
-  desk='Servira mencatat servis HP dan elektronik: tanda terima, persetujuan biaya, garansi, dan stok di HP Android tanpa internet. Coba di browser, demo gratis 14 hari.',
-  h1='Tanda terima rapi, biaya disetujui dulu, garansi tercatat', p='Kelengkapan, kondisi, dan IMEI dicatat saat barang masuk, jadi tidak ada perdebatan saat barang diambil.',
-  adegan=[
-   ('Barang masuk, tanda terimanya langsung jadi', 'Catat merek, keluhan, dan kelengkapan yang dititipkan. Tanda terimanya dicetak atau dikirim ke WhatsApp.', [['m', 'Servis'], ['k', 'Terima servis'], ['t', 350], ['k', 'Pilih atau tambah'], ['t', 350], ['k', 'Bu Hana'], ['t', 350], ['i', '=input[placeholder="Samsung A52"]', 'Oppo A78'], ['k', 'Layar pecah'], ['k', 'Unit saja'], ['k', 'Simpan servis'], ['t', 600], ['k', 'Cetak'], ['k', 'Tanda terima servis']]),
-   ('Biaya disetujui dulu sebelum dikerjakan', 'Setelah dicek, perkiraan biayanya dikirim ke pemilik barang. Statusnya menunggu sampai ada jawaban.', [['m', 'Servis'], ['k', 'Semua'], ['t', 200], ['k', 'Asus X441'], ['t', 400], ['k', 'Mulai dicek'], ['t', 500], ['k', 'Minta setuju'], ['t', 500]]),
-   ('Bayar, lalu garansinya berjalan', 'Nota mencantumkan masa garansi. Saat barangnya kembali, IMEI-nya dikenali dan bisa dicatat sebagai klaim.', [['m', 'Servis'], ['k', 'Semua'], ['t', 200], ['k', 'Lenovo Ideapad 3'], ['t', 450], ['k', 'Bayar'], ['t', 500], ['k', 'Lanjut ke pembayaran'], ['t', 350], ['k', 'Tunai'], ['t', 400], ['k', 'Uang pas'], ['t', 200], ['k', 'Selesaikan transaksi'], ['t', 600], ['k', 'Cetak Nota']]),
-   ('Komisi teknisi dihitung dari jasanya', 'Tiap teknisi punya persentase sendiri. Yang belum dibayar terlihat, dan pembayarannya langsung masuk pengeluaran.', [['m', 'Teknisi'], ['t', 500]]),
-   ('Laba dari jasa dan sparepart', 'Pendapatan dikurangi harga beli sparepart, komisi, dan pengeluaran tempat servis.', [['m', 'Laporan'], ['k', 'Laba/Rugi'], ['k', '7 hari'], ['t', 400]])],
-  juga=['Status dari dicek, tunggu part, sampai siap diambil', 'PIN atau pola barang terhapus setelah diambil, dan tidak ikut tercetak', 'Pindai IMEI atau nomor seri dengan kamera', 'Kasir untuk menjual charger, casing, dan aksesori', 'Pengingat barang yang belum diambil', 'Backup dengan kata sandi, bisa disimpan ke Google Drive'],
-  batas='Satu HP untuk satu tempat servis. Datanya tidak tersambung antar-HP, dan pemilik barang tidak bisa memeriksa status sendiri.', gratis=('/alatku/aplikasi-servis.html', 'Aplikasi servis gratis di browser', 'Lebih sederhana, dan gratis selamanya.')),
+# (kunci, nama, ikon lucide, keterangan, urutan aplikasi)
+KELOMPOK = [
+    ('toko', 'Toko dan kasir', 'store', 'Warung, grosir, baju, bangunan, apotek, sampai pom mini.', 'kasira grosira pulsira modira bangunira frozira partira gasira pomira apotira'),
+    ('jasa', 'Jasa dan bengkel', 'wrench', 'Bengkel, laundry, servis, salon, penjahit, dan percetakan.', 'montira otomira kilapira cucira servira ademira cukira salonira jahitira cetakira fotira satwira mebelira'),
+    ('kuliner', 'Kuliner', 'utensils', 'Warung makan, kedai kopi, katering, dan toko kue.', 'rasira kopira katerira rotira modalira'),
+    ('sewa', 'Sewa dan kos', 'key-round', 'Kos, rental kendaraan, PlayStation, tenda, lapangan, dan homestay.', 'kosira rentira gamira tendira arenira adatira kemahira inapira'),
+    ('uang', 'Uang dan warga', 'wallet', 'Uang pribadi, utang, arisan, kas RT, kas masjid, dan gaji.', 'catatira lunasira arisira cicilira wargira amanira gajira'),
+    ('lain', 'Belajar dan lainnya', 'graduation-cap', 'Bimbel, PAUD, gym, dan peternakan.', 'belajira tunasira bugarira ternakira'),
 ]
+PILIHAN = ['kasira', 'montira', 'rasira', 'kosira', 'catatira', 'belajira']  # satu dari tiap kelompok, tampil di halaman depan
+TEKNIS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'teknis.json'), encoding='utf-8'))
+_semua = {a['id']: a for M in (data_lama, data_toko, data_jasa, data_kuliner, data_sewa, data_uang, data_lain) for a in M.APP}
+APP = []
+for _k, _n, _i, _d, _u in KELOMPOK:
+    for _a in _u.split():
+        a = _semua.pop(_a)
+        a['kelompok'] = _k
+        for x, y in TEKNIS[_a].items():
+            a.setdefault(x, y)
+        a['adegan'] = [tuple(t) + (None,) * (4 - len(t)) for t in a['adegan']]  # (judul, teks, langkah, langkah sebelum foto)
+        APP.append(a)
+assert not _semua, list(_semua)

@@ -1,0 +1,1102 @@
+{
+"adatira": {
+"ekor": "adat",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "adat",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1094997041,
+"toko": "Busana Anggun",
+"warna": [
+"#2c1317",
+"#56292f",
+"#d03149",
+"#ffefef"
+]
+},
+"ademira": {
+"ekor": "ac",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "ac",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1094931249,
+"toko": "Sejuk Servis AC",
+"warna": [
+"#001e36",
+"#003b63",
+"#007fbb",
+"#e8f5ff"
+]
+},
+"amanira": {
+"ekor": "masjid",
+"geser": "minggu",
+"hitung": [
+"cash"
+],
+"kode": "masjid",
+"kunci": [
+"notes"
+],
+"satuan": "catatan",
+"sisa": [
+[
+"cash",
+"id BETWEEN 2 AND 7",
+[
+"dt"
+]
+],
+[
+"notes",
+"kind = 'kegiatan'",
+[
+"dt"
+]
+]
+],
+"tanda": 1297304113,
+"toko": "Masjid Al-Hidayah",
+"warna": [
+"#002316",
+"#00442f",
+"#008d5c",
+"#e7f8ee"
+]
+},
+"apotira": {
+"ekor": "apotek",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "apotek",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1095783473,
+"toko": "Apotek Sehat Bersama",
+"warna": [
+"#00221c",
+"#004339",
+"#028c65",
+"#e6f8ef"
+]
+},
+"arenira": {
+"ekor": "lapangan",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "lapangan",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1280329521,
+"toko": "Arena Sport",
+"warna": [
+"#08220f",
+"#114421",
+"#2a8e01",
+"#ebf7e9"
+]
+},
+"arisira": {
+"ekor": "arisan",
+"geser": "bulan",
+"hitung": [
+"sales"
+],
+"kode": "arisan",
+"kunci": [
+"members"
+],
+"satuan": "setoran",
+"tanda": 1095914289,
+"toko": "Arisan Melati",
+"varian": [
+"01",
+"04",
+"10",
+"17",
+"25"
+],
+"warna": [
+"#2e1215",
+"#59272c",
+"#d91a3d",
+"#feefef"
+]
+},
+"bangunira": {
+"ekor": "bangunan",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "bangunan",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1111969329,
+"toko": "TB Karya Bangun",
+"warna": [
+"#281714",
+"#4f2f2a",
+"#c84400",
+"#fef0eb"
+]
+},
+"belajira": {
+"ekor": "les",
+"geser": "bulan",
+"hitung": [
+"sales"
+],
+"kode": "les",
+"kunci": [
+"members"
+],
+"namaHari": [
+"classes"
+],
+"satuan": "transaksi",
+"tanda": 1279611697,
+"toko": "Bimbel Cerdas",
+"varian": [
+"01",
+"04",
+"10",
+"17",
+"25"
+],
+"warna": [
+"#141a35",
+"#293466",
+"#3266fa",
+"#eef3ff"
+]
+},
+"bugarira": {
+"ekor": "gym",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "gym",
+"kunci": [
+"members"
+],
+"satuan": "transaksi",
+"tanda": 1197034801,
+"toko": "Bugar Gym",
+"warna": [
+"#131c2b",
+"#283955",
+"#dd0525",
+"#feefed"
+]
+},
+"catatira": {
+"ekor": "keuangan",
+"geser": "bulan",
+"hitung": [
+"cash"
+],
+"kode": "keuangan",
+"kunci": [],
+"satuan": "catatan",
+"tanda": 1262834993,
+"toko": "Keluarga Kami",
+"varian": [
+"01",
+"04",
+"10",
+"17",
+"25"
+],
+"warna": [
+"#002319",
+"#014433",
+"#028c65",
+"#e6f8ef"
+]
+},
+"cetakira": {
+"ekor": "cetak",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "cetak",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1129597745,
+"toko": "Warna Print",
+"warna": [
+"#1a1639",
+"#352d6e",
+"#01878d",
+"#e2f8f9"
+]
+},
+"cicilira": {
+"ekor": "kredit",
+"geser": "bulan",
+"hitung": [
+"sales"
+],
+"kode": "kredit",
+"kunci": [
+"members",
+"classes"
+],
+"satuan": "transaksi",
+"tanda": 1263682609,
+"toko": "Mitra Kredit",
+"varian": [
+"01",
+"04",
+"10",
+"17",
+"25"
+],
+"warna": [
+"#002128",
+"#00404d",
+"#088691",
+"#e4f8fa"
+]
+},
+"cucira": {
+"ekor": "laundry",
+"kode": "laundry",
+"satuan": "transaksi",
+"tanda": 1279545905,
+"toko": "Bersih Laundry",
+"warna": [
+"#002128",
+"#02404c",
+"#048691",
+"#e2f8fa"
+]
+},
+"cukira": {
+"ekor": "barber",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "barber",
+"kunci": [
+"jobs",
+"tenants"
+],
+"langsung": {
+"aturan": [
+[
+"job_logs",
+"job_id IN (SELECT id FROM jobs WHERE status IN ('antre', 'kerja'))",
+[
+"dt"
+]
+],
+[
+"jobs",
+"status IN ('antre', 'kerja')",
+[
+"dt",
+"mulai",
+"sampai"
+]
+]
+],
+"jam": "07:30"
+},
+"satuan": "transaksi",
+"tanda": 1112687153,
+"toko": "Rapi Barbershop",
+"warna": [
+"#281716",
+"#4f2f2f",
+"#d91f1e",
+"#ffefed"
+]
+},
+"fotira": {
+"ekor": "foto",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "foto",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1179930417,
+"toko": "Cahaya Studio",
+"warna": [
+"#181b29",
+"#323751",
+"#3d6ce7",
+"#eef3fe"
+]
+},
+"frozira": {
+"ekor": "frozen",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "frozen",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1179802161,
+"toko": "Beku Segar",
+"warna": [
+"#00202c",
+"#003f53",
+"#008598",
+"#e3f7fc"
+]
+},
+"gajira": {
+"ekor": "gaji",
+"geser": "bulan",
+"hitung": [
+"bills"
+],
+"kode": "gaji",
+"kunci": [
+"members"
+],
+"satuan": "slip gaji",
+"tanda": 1195461169,
+"toko": "Toko Maju Bersama",
+"varian": [
+"01",
+"04",
+"10",
+"17",
+"25"
+],
+"warna": [
+"#001f2e",
+"#013e56",
+"#0084a0",
+"#e5f7fd"
+]
+},
+"gamira": {
+"ekor": "ps",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "ps",
+"kunci": [
+"jobs",
+"tenants"
+],
+"langsung": {
+"aturan": [
+[
+"job_logs",
+"job_id IN (SELECT id FROM jobs WHERE status = 'kerja')",
+[
+"dt"
+]
+],
+[
+"jobs",
+"status = 'kerja'",
+[
+"dt",
+"mulai",
+"sampai"
+]
+]
+],
+"jam": "07:30"
+},
+"satuan": "transaksi",
+"tanda": 1347637809,
+"toko": "Rental PS Ceria",
+"warna": [
+"#171738",
+"#30306c",
+"#4761fa",
+"#eff3ff"
+]
+},
+"gasira": {
+"ekor": "gas",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "gas",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1195463473,
+"toko": "Pangkalan Gas Murni",
+"warna": [
+"#012318",
+"#024432",
+"#578700",
+"#eef6e7"
+]
+},
+"grosira": {
+"ekor": "grosir",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "grosir",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1196577585,
+"toko": "Grosir Makmur",
+"warna": [
+"#002123",
+"#024244",
+"#058f41",
+"#e9f8ec"
+]
+},
+"inapira": {
+"ekor": "inap",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "inap",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1229869105,
+"toko": "Homestay Teduh",
+"warna": [
+"#002126",
+"#004149",
+"#088888",
+"#e4f8f7"
+]
+},
+"jahitira": {
+"ekor": "jahit",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "jahit",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1246254129,
+"toko": "Penjahit Serasi",
+"warna": [
+"#22162a",
+"#452e52",
+"#a641c3",
+"#f9effc"
+]
+},
+"kasira": {
+"ekor": "kasir",
+"kode": "kasir",
+"satuan": "transaksi",
+"tanda": 1263751729,
+"toko": "Warung Berkah",
+"warna": [
+"#001a41",
+"#00337d",
+"#0566f5",
+"#e6f0ff"
+]
+},
+"katerira": {
+"ekor": "katering",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "katering",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1263817266,
+"toko": "Dapur Bunda Catering",
+"warna": [
+"#2b1512",
+"#542c27",
+"#d42740",
+"#feefee"
+]
+},
+"kemahira": {
+"ekor": "kemah",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "kemah",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1263355953,
+"toko": "Rimba Outdoor",
+"warna": [
+"#0a2213",
+"#164329",
+"#008f40",
+"#ebf7ed"
+]
+},
+"kilapira": {
+"ekor": "cuci",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "cuci",
+"kunci": [
+"jobs",
+"tenants"
+],
+"langsung": {
+"aturan": [
+[
+"job_logs",
+"job_id IN (SELECT id FROM jobs WHERE status IN ('antre', 'kerja'))",
+[
+"dt"
+]
+],
+[
+"jobs",
+"status IN ('antre', 'kerja')",
+[
+"dt",
+"mulai",
+"sampai"
+]
+]
+],
+"jam": "07:30"
+},
+"satuan": "transaksi",
+"tanda": 1129661233,
+"toko": "Kinclong Cuci Mobil",
+"warna": [
+"#001f2e",
+"#013e56",
+"#0384a2",
+"#e3f7fe"
+]
+},
+"kopira": {
+"ekor": "kafe",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "kafe",
+"kunci": [
+"jobs",
+"tenants"
+],
+"langsung": {
+"aturan": [
+[
+"held_carts",
+"1 = 1",
+[
+"dt"
+]
+],
+[
+"notes",
+"kind = 'dapur' AND info LIKE '%\"status\":\"buat\"%'",
+[
+"dt"
+]
+]
+],
+"jam": "11:44"
+},
+"satuan": "transaksi",
+"tanda": 1262896433,
+"toko": "Kopi Senja",
+"warna": [
+"#28170e",
+"#4f301e",
+"#b35b00",
+"#fef0e8"
+]
+},
+"kosira": {
+"ekor": "kos",
+"kode": "kos",
+"satuan": "transaksi",
+"tanda": 1263489841,
+"toko": "Kos Melati",
+"warna": [
+"#022317",
+"#00442f",
+"#028d58",
+"#e7f8ed"
+]
+},
+"lunasira": {
+"ekor": "utang",
+"geser": "hari",
+"hitung": [
+"debts"
+],
+"kode": "utang",
+"kunci": [],
+"satuan": "catatan",
+"tanda": 1431586609,
+"toko": "Catatan Rina",
+"warna": [
+"#002221",
+"#004241",
+"#06897e",
+"#e4f8f5"
+]
+},
+"mebelira": {
+"ekor": "mebel",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "mebel",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1296188721,
+"toko": "Mebel Kayu Jaya",
+"warna": [
+"#291809",
+"#503115",
+"#ab6204",
+"#fef0e5"
+]
+},
+"modalira": {
+"ekor": "hpp",
+"geser": "hari",
+"hitung": [
+"notes"
+],
+"kode": "hpp",
+"kunci": [],
+"satuan": "produk",
+"tanda": 1213222961,
+"toko": "Dapur Kue Rina",
+"warna": [
+"#0d1b36",
+"#1c3669",
+"#0079d0",
+"#ebf4ff"
+]
+},
+"modira": {
+"ekor": "baju",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "baju",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1112167729,
+"toko": "Butik Cantika",
+"warna": [
+"#241724",
+"#472f48",
+"#ba36a5",
+"#fdeef9"
+]
+},
+"montira": {
+"ekor": "bengkel",
+"kode": "bengkel",
+"satuan": "transaksi",
+"tanda": 1112230961,
+"toko": "Bengkel Jaya Motor",
+"warna": [
+"#171c27",
+"#2f394d",
+"#c04e00",
+"#fff0e9"
+]
+},
+"otomira": {
+"ekor": "mobil",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "mobil",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1296190513,
+"toko": "Bengkel Prima Auto",
+"warna": [
+"#101c31",
+"#23385f",
+"#0074e1",
+"#ecf4ff"
+]
+},
+"partira": {
+"ekor": "sparepart",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "sparepart",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1397773361,
+"toko": "Sumber Part Motor",
+"warna": [
+"#141c2b",
+"#293955",
+"#d91a3d",
+"#feefef"
+]
+},
+"pomira": {
+"ekor": "pom",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "pom",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1347374385,
+"toko": "Pom Mini Lancar",
+"warna": [
+"#082215",
+"#12432b",
+"#019025",
+"#eaf8ea"
+]
+},
+"pulsira": {
+"ekor": "konter",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "konter",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1263817265,
+"toko": "Konter Jaya Cell",
+"warna": [
+"#1a1639",
+"#352d6e",
+"#585ff2",
+"#f0f3fe"
+]
+},
+"rasira": {
+"ekor": "warung",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "warung",
+"kunci": [
+"jobs",
+"tenants"
+],
+"langsung": {
+"aturan": [
+[
+"held_carts",
+"1 = 1",
+[
+"dt"
+]
+],
+[
+"notes",
+"kind = 'dapur' AND info LIKE '%\"status\":\"buat\"%'",
+[
+"dt"
+]
+]
+],
+"jam": "11:44"
+},
+"satuan": "transaksi",
+"tanda": 1465009969,
+"toko": "Warung Makan Bu Siti",
+"warna": [
+"#2c150d",
+"#562b1c",
+"#d13500",
+"#ffefeb"
+]
+},
+"rentira": {
+"ekor": "rental",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "rental",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1380865073,
+"toko": "Lancar Rental",
+"warna": [
+"#001f30",
+"#013e59",
+"#0084a3",
+"#e4f7fe"
+]
+},
+"rotira": {
+"ekor": "kue",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "kue",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1263879473,
+"toko": "Toko Kue Manis",
+"warna": [
+"#271620",
+"#4d2d3f",
+"#c72d87",
+"#ffeef5"
+]
+},
+"salonira": {
+"ekor": "salon",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "salon",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1397509681,
+"toko": "Salon Ayu",
+"warna": [
+"#2b1321",
+"#532742",
+"#cc2184",
+"#ffeef4"
+]
+},
+"satwira": {
+"ekor": "pet",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "pet",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1346720817,
+"toko": "Sahabat Pet Shop",
+"warna": [
+"#00221c",
+"#004339",
+"#008c69",
+"#e6f8f0"
+]
+},
+"servira": {
+"ekor": "servis",
+"kode": "servis",
+"satuan": "transaksi",
+"tanda": 1397904945,
+"toko": "Sinar Servis",
+"warna": [
+"#1d133d",
+"#3b2675",
+"#7f50e8",
+"#f3f1ff"
+]
+},
+"tendira": {
+"ekor": "pesta",
+"geser": "hari",
+"hitung": [
+"sales"
+],
+"kode": "pesta",
+"kunci": [
+"jobs",
+"tenants"
+],
+"satuan": "transaksi",
+"tanda": 1347638321,
+"toko": "Tenda Bahagia",
+"warna": [
+"#1f182b",
+"#3e3154",
+"#8a52d5",
+"#f5f0ff"
+]
+},
+"ternakira": {
+"ekor": "ternak",
+"geser": "hari",
+"hitung": [
+"notes"
+],
+"kode": "ternak",
+"kunci": [
+"cash",
+"classes"
+],
+"satuan": "catatan",
+"tanda": 1414680113,
+"toko": "Ternak Subur",
+"warna": [
+"#1d1e05",
+"#3b3c0a",
+"#967000",
+"#f9f3e6"
+]
+},
+"tunasira": {
+"ekor": "paud",
+"geser": "bulan",
+"hitung": [
+"sales"
+],
+"kode": "paud",
+"kunci": [
+"members"
+],
+"satuan": "transaksi",
+"tanda": 1346458929,
+"toko": "PAUD Tunas Ceria",
+"varian": [
+"01",
+"04",
+"10",
+"17",
+"25"
+],
+"warna": [
+"#291324",
+"#502948",
+"#c22a9d",
+"#feeef8"
+]
+},
+"wargira": {
+"ekor": "rt",
+"geser": "bulan",
+"hitung": [
+"cash"
+],
+"kode": "rt",
+"kunci": [
+"members"
+],
+"satuan": "catatan",
+"tanda": 1381259057,
+"toko": "RT 05 Melati",
+"varian": [
+"01",
+"04",
+"10",
+"17",
+"25"
+],
+"warna": [
+"#0f1b33",
+"#213763",
+"#0074e1",
+"#ecf4fe"
+]
+}
+}

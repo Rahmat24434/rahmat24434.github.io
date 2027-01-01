@@ -295,14 +295,12 @@ KUNCI['perbaikan'] = _pb['kunci']  # keluhan yang ditangani tiap panduan
 KATA_BERANDA = {'tabalong': 'game permainan simulator warung peta kalimantan selatan', 'pemrograman': 'belajar bahasa pemrograman koding coding ngoding programming', 'lagu': 'download unduh mp3 musik gratis situs', 'hapus-akun': 'hapus tutup nonaktifkan delete akun medsos'}
 
 
-# aplikasi Android berbayar di /etalase/: (id, nama, sebutan dan kata pencarian)
-ETALASE = [
-    {'id': 'kasira', 'nama': 'Kasira', 'cari': ('kasir Android', 'pos point of sale warung toko stok barang struk printer bluetooth barcode laba rugi kasbon offline apk demo'), 'ket': 'Kasir, stok, dan laba untuk warung dan toko. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'shopping-cart'},
-    {'id': 'cucira', 'nama': 'Cucira', 'cari': ('laundry Android', 'loundry cucian kiloan satuan nota status rak kasbon offline apk demo'), 'ket': 'Nota dan status cucian untuk laundry. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'washing-machine'},
-    {'id': 'kosira', 'nama': 'Kosira', 'cari': ('kos dan kontrakan Android', 'kost kosan kontrakan kamar penyewa tagihan sewa kuitansi meteran listrik offline apk demo'), 'ket': 'Kamar, penyewa, dan tagihan kos. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'door-open'},
-    {'id': 'montira', 'nama': 'Montira', 'cari': ('bengkel motor Android', 'servis sepeda motor mekanik sparepart suku cadang plat nomor komisi garansi nota offline apk demo'), 'ket': 'Nota servis, sparepart, dan komisi mekanik bengkel motor. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'bike'},
-    {'id': 'servira', 'nama': 'Servira', 'cari': ('servis HP Android', 'service handphone laptop elektronik konter teknisi tanda terima garansi imei nota offline apk demo'), 'ket': 'Tanda terima, biaya, dan garansi servis HP. Aplikasi Android berbayar, bisa dicoba di browser.', 'ikon': 'smartphone'},
-]
+# aplikasi Android berbayar di /etalase/; isinya diambil dari _src/etalase/data*.py
+sys.path.insert(1, os.path.join(AKAR_HUB, '_src', 'etalase'))
+import data as _et  # noqa: E402
+sys.modules.pop('data', None)  # cabang lain punya modul bernama sama
+sys.path.remove(os.path.join(AKAR_HUB, '_src', 'etalase'))
+ETALASE = [{'id': a['id'], 'nama': a['nama'], 'cari': a['cari'], 'ket': f"{a['jenis']} untuk {a['untuk']}. Aplikasi Android berbayar, bisa dicoba di browser.", 'ikon': a['ikon']} for a in _et.APP]
 
 
 def buat_indeks():
@@ -1143,8 +1141,8 @@ def etalase():
     """Etalase aplikasi Android berbayar, paling bawah di halaman depan. Potongannya dibuat _src/etalase/build_etalase.py."""
     ruko = open(os.path.join(AKAR_HUB, '_src', 'etalase', 'ruko.html'), encoding='utf-8').read()
     return f"""<section class="bagian etalase" id="etalase" aria-labelledby="etalase-judul">
-  <div class="judul"><h2 id="etalase-judul">Etalase aplikasi usaha</h2><a href="/etalase/">Lihat semuanya</a></div>
-  <p class="etalase-ket">Aplikasi Android untuk usaha kecil, jalan tanpa internet. Coba langsung di browser, pasang demonya 14 hari, beli kalau cocok.</p>
+  <div class="judul"><h2 id="etalase-judul">Etalase aplikasi usaha</h2><a href="/etalase/">Lihat {len(ETALASE)} aplikasi</a></div>
+  <p class="etalase-ket">{len(ETALASE)} aplikasi Android untuk toko, jasa, kuliner, sewa, sampai kas masjid. Jalan tanpa internet, bisa dicoba langsung di browser, dan dibayar sekali.</p>
   {ruko}
 </section>"""
 
@@ -1346,7 +1344,7 @@ PENDAMPING = [(f'/loker/latihan-interview/{s}/', 'Interview ' + (n if i in ('it'
               for i, (s, _, n, _) in _IV.HAL.items() if f'loker/latihan-interview/{s}/' not in ALAT] + [
                   (f'/loker/posisi/{x["slug"]}/', f'Loker {x["nama"] if x["slug"] == "it" else x["nama"][0].lower() + x["nama"][1:]}', 'Tugas, syarat, tes, dan lowongannya.', 'briefcase-business', 'cari-kerja') for x in _LOWONG if f'loker/posisi/{x["slug"]}/' not in ALAT] + [
                   ('/wallpaper/', 'Wallpaper HP 4K', '100 wallpaper 4K buatan sendiri untuk layar HP. Gratis diunduh.', 'image', 'desain-konten'), ('/wallpaper/tema/', 'Tema HP Android', '50 tema: wallpaper, ikon, dan jam berganti sekali ketuk.', 'palette', 'desain-konten'),
-                  ('/etalase/', 'Etalase aplikasi usaha', 'Aplikasi Android berbayar untuk warung, laundry, kos, bengkel, dan servis HP. Bisa dicoba di browser.', 'store', 'usaha')] + [(f"/etalase/{a['id']}/", f"{a['nama']}, aplikasi {a['cari'][0]}", a['ket'], a['ikon'], 'usaha') for a in ETALASE]
+                  ('/etalase/', 'Etalase aplikasi usaha', f'{len(ETALASE)} aplikasi Android berbayar untuk toko, jasa, kuliner, sewa, dan kas warga. Bisa dicoba di browser.', 'store', 'usaha')] + [(f"/etalase/{a['id']}/", f"{a['nama']}, aplikasi {a['cari'][0]}", a['ket'], a['ikon'], 'usaha') for a in ETALASE]
 
 
 def data_tanya(indeks):

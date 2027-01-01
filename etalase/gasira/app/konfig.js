@@ -1,0 +1,1 @@
+window.COBA={"kode": "gas", "nama": "Gasira", "berkas": "Gasira", "ekor": "gas", "tanda": 1195463473, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "zxing": "/etalase/aset/zxing_reader.wasm?v=55c93d2276", "dasar": "2026-12-31", "hitung": ["sales"], "kunci": ["jobs", "tenants"], "geser": "hari", "contoh": "contoh.db.gz?v=0d897b0f4e"};

@@ -47,7 +47,7 @@
 
   // ---------- panggung ----------
   function Panggung(akar, o) {
-    var s = this; o = o || {}; this.akar = akar; this.o = o; this.app = akar.getAttribute('data-app'); this.nama = akar.getAttribute('data-nama'); this.src = akar.getAttribute('data-src');
+    var s = this; o = o || {}; this.akar = akar; this.o = o; this.app = akar.getAttribute('data-app'); this.nama = akar.getAttribute('data-nama'); this.harga = akar.getAttribute('data-harga'); this.src = akar.getAttribute('data-src');
     this.layar = akar.querySelector('.layar'); this.printer = akar.querySelector('.printer') ? new Printer(akar.querySelector('.printer')) : null; this.main = 0;
     var b = this.layar.querySelector('.nyalakan'); if (b) b.addEventListener('click', function () { s.nyala(); });
     if (this.printer) this.printer.k.addEventListener('click', function (e) { var t = e.target.closest('[data-kertas]'); if (!t) return; if (t.getAttribute('data-kertas') === 'sobek') { s.printer.sobek(); if (o.tutupPrinter) o.tutupPrinter(); } else s.printer.simpan('struk-' + s.nama.toLowerCase()); });
@@ -79,7 +79,7 @@
   };
   P.tautan = function (u) {
     var s = this, m = /^https:\/\/wa\.me\/(\d*)(?:\?text=(.*))?$/.exec(u);
-    if (/^https:\/\/t\.me\//.test(u)) { var t = 'Halo, saya sudah mencoba ' + this.nama + ' di urusanku.id. Saya mau tanya harga versi penuhnya.', p = el('p', '', 'Kode aktivasi versi penuh dibeli dari pembuatnya lewat Telegram.'); this.lembar('Aktifkan ' + this.nama, p, [['Buka Telegram', function () { hitung('beli-' + s.app); w.open('https://t.me/Radit007x?text=' + encodeURIComponent(t), '_blank', 'noopener'); }]]); return; }
+    if (/^https:\/\/t\.me\//.test(u)) { var t = 'Halo, saya sudah mencoba ' + this.nama + ' di urusanku.id dan mau membeli versi penuhnya (' + this.harga + '). Kode perangkat saya: ', p = el('p', '', 'Kode aktivasi versi penuh dibeli dari pembuatnya lewat Telegram. Harganya ' + this.harga + ', sekali bayar untuk satu HP. Pasang dulu aplikasinya di HP Android, karena kode perangkatnya berbeda di tiap HP.'); this.lembar('Aktifkan ' + this.nama, p, [['Buka Telegram', function () { hitung('beli-' + s.app); w.open('https://t.me/Radit007x?text=' + encodeURIComponent(t), '_blank', 'noopener'); }]]); return; }
     if (m) { var teks = m[2] ? decodeURIComponent(m[2]) : '', b = el('div', 'gelembung', teks || 'Percakapan dengan pelanggan ini terbuka di WhatsApp.'); this.lembar(teks ? 'Pesan yang siap dikirim lewat WhatsApp' : 'Buka WhatsApp', b, teks ? [['Buka WhatsApp', function () { w.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank', 'noopener'); }]] : []); return; }
     if (/^tel:/.test(u)) this.catat('Di HP, tombol ini langsung menelepon.');
   };
@@ -95,6 +95,8 @@
   function cari(dd, t) {
     var L = [].slice.call(dd.querySelectorAll('.sheet, [role=dialog]')).filter(kelihatan), a = L.length ? L[L.length - 1] : dd;
     if (t[0] === '=') return a.querySelector(t.slice(1)) || dd.querySelector(t.slice(1));
+    // ~Nama: kolom isian yang labelnya berawalan "Nama"
+    if (t[0] === '~') { var lb = [].slice.call(a.querySelectorAll('label')).filter(function (x) { var b = x.querySelector('.lb') || x.querySelector('span'); return b && kelihatan(x) && b.textContent.trim().indexOf(t.slice(1)) === 0; })[0]; return lb ? lb.querySelector('input,textarea') : null; }
     var pilih = function (r) { return [].slice.call(r.querySelectorAll('button, label, [role=button], a')).filter(function (x) { return kelihatan(x) && !x.disabled && x.innerText.replace(/\s+/g, ' ').trim().indexOf(t) >= 0; }).sort(function (x, y) { return x.innerText.length - y.innerText.length; })[0]; };
     return pilih(a) || (a !== dd ? pilih(dd) : null);
   }

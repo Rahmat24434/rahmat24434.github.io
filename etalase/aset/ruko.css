@@ -8,7 +8,7 @@
 .rk:not(.buka){cursor:pointer}.rk.buka{flex-grow:4.3}
 .rk-toko{position:absolute;inset:0;border-radius:16px 16px 0 0;overflow:hidden;background:var(--m1);box-shadow:inset 0 0 0 1px rgb(255 255 255/.07)}
 .rk-papan{position:relative;z-index:3;display:grid;place-items:center;width:100%;height:96px;padding:0 12px;border:0;background:linear-gradient(var(--m2),var(--m1));cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.42),0 6px 0 rgb(255 255 255/.08)}
-.rk-papan svg{width:min(100%,206px);height:auto;max-height:52px;opacity:.86;transition:opacity .4s,filter .4s}
+.rk-papan svg{overflow:visible;width:min(100%,206px);height:auto;max-height:52px;opacity:.86;transition:opacity .4s,filter .4s}
 .rk.buka .rk-papan svg,.rk-papan:hover svg{opacity:1;filter:drop-shadow(0 0 12px rgb(252 209 2/.5))}
 .rk-papan:focus-visible{outline-offset:-6px;outline-color:#fcd102;border-radius:16px 16px 0 0}
 .rk-gulung{position:absolute;inset:96px 0 0;z-index:2;background:repeating-linear-gradient(rgb(255 255 255/.17) 0 1px,rgb(255 255 255/.05) 1px 9px,rgb(0 0 0/.3) 9px 13px,rgb(0 0 0/.12) 13px 14px),linear-gradient(90deg,rgb(0 0 0/.26),transparent 16% 84%,rgb(0 0 0/.26)),color-mix(in srgb,var(--m2) 72%,#8e95ad);transform:translateY(-13%);transition:transform .75s cubic-bezier(.45,.05,.2,1);pointer-events:none}
@@ -27,6 +27,7 @@
 .rk-ket .rk-tombol{display:grid;gap:9px;margin-top:20px;justify-items:start}
 .rk-ket .rk-tb{background:var(--m1);color:#fff}.rk-ket .rk-tb:hover{background:var(--m2)}
 .rk-ket .rk-tb.rk-kedua{background:rgb(255 255 255/.62);color:#1b1710}.rk-ket .rk-tb.rk-kedua:hover{background:#fff}
+.rk-ket .rk-harga{margin-top:14px;font-weight:600;color:#5b4a26}.rk-harga b{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;color:#1b1710;margin-right:5px}
 .rk-ket small{display:block;margin-top:14px;font-size:.9rem;color:#5b4a26}
 .rk-jalan .rk-cepat{position:absolute;z-index:4;left:50%;bottom:34%;transform:translateX(-50%);display:grid;place-items:center;min-width:84px;min-height:46px;padding:0 20px;border-radius:13px;background:#fcd102;color:#14110a;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgb(0 0 0/.4);transition:opacity .2s}
 .rk-jalan .rk-cepat:hover{background:#ffe04a}.rk.buka .rk-cepat{opacity:0;visibility:hidden;pointer-events:none}
@@ -37,7 +38,7 @@
 .rk.buka::after{opacity:1}
 @media (max-width:1099px){
  .rk-deret{flex-direction:column;height:auto;gap:9px}.rk{flex:none}.rk::after{display:none}.rk-toko{position:relative;inset:auto;border-radius:16px}
- .rk-papan{height:78px;justify-items:start;padding:0 136px 0 20px}.rk-papan svg{width:auto;height:36px;max-height:none}
+ .rk-papan{height:78px;justify-items:start;padding:0 136px 0 20px}.rk-papan svg{width:auto;height:clamp(27px,8vw,36px);max-height:none}
  .rk-papan::after{content:'';position:absolute;right:22px;top:50%;width:11px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg);opacity:.8;transition:transform .3s}.rk.buka .rk-papan::after{transform:translateY(-20%) rotate(225deg)}
  .rk-gulung{inset:78px 0 auto;height:100%;transform:none!important}.rk:not(.buka) .rk-toko::before{display:none}
  .rk-tirai{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.85,.25,1)}.rk.buka .rk-tirai{grid-template-rows:1fr}
@@ -47,3 +48,9 @@
  .rk-dalam .rk-ket{min-width:0;align-self:center;padding-bottom:22px}.rk-ket .rk-tb{width:100%;padding-inline:12px}.rk-ket .rk-tombol{justify-items:stretch}.rk-lantai{margin-top:14px}
 }
 @media (min-width:1100px){.rk-tirai{display:contents}}
+/* pintu ke tiap kelompok, di trotoar */
+.rk-lantai{height:auto;min-height:clamp(30px,4vw,54px);padding:20px clamp(14px,2.6vw,34px) clamp(18px,2.2vw,26px)}
+.rk-pintu{position:relative;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;list-style:none;margin:0;padding:0}.rk-pintu li{margin:0}
+.rk-pintu a{display:flex;align-items:center;gap:11px;min-height:64px;height:100%;padding:9px 13px;border-radius:14px;background:rgb(255 255 255/.09);color:#fff;text-decoration:none;line-height:1.22}.rk-pintu a:hover{background:rgb(255 255 255/.18)}
+.rk-ik{flex:none;width:24px;height:24px;fill:none;stroke:#fcd102;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.rk-pintu b{display:block;font-weight:700;font-size:.98rem}.rk-pintu small{font-size:.9rem;color:rgb(255 255 255/.74)}
+@media (max-width:1099px){.rk-pintu{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){.rk-pintu{grid-template-columns:1fr 1fr}.rk-pintu a{padding:9px 11px;gap:9px}}

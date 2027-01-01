@@ -1,0 +1,52 @@
+/* Jalan pertokoan: tiap aplikasi satu kios dengan papan nama, pintu gulung, dan kaca etalase. Dipakai di /etalase/. */
+.rak{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dasar) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--garis)}
+.rak .lebar{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:10px 14px;padding-block:12px}
+.cari{position:relative;display:block;grid-row:1;grid-column:1}.cari .ik{position:absolute;left:18px;top:50%;width:24px;height:24px;margin-top:-12px;color:var(--redup);pointer-events:none}
+.cari input{width:100%;min-height:58px;padding:0 20px 0 54px;border:2px solid var(--tinta);border-radius:17px;background:var(--muka);color:var(--tinta);font-size:1.12rem;font-weight:600;appearance:none}
+.cari input::placeholder{color:var(--redup);font-weight:500;opacity:1}.cari input:focus{outline:3px solid var(--sorot);outline-offset:0}
+.urut{grid-row:1;grid-column:2;display:inline-flex;align-items:center;gap:9px;min-height:58px;padding:0 20px;border:1.5px solid var(--garis);border-radius:17px;background:var(--muka);font-weight:700;white-space:nowrap}.urut:hover{border-color:var(--tinta)}
+.saring{grid-row:2;grid-column:1/-1;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);scroll-snap-type:x proximity}
+.saring button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1.5px solid var(--garis);border-radius:13px;background:var(--muka);font-weight:650;font-size:.98rem;scroll-snap-align:center}.saring button:hover{border-color:var(--tinta)}
+.saring .ik{width:18px;height:18px}.saring small{font-size:.86rem;color:var(--redup);font-weight:600}
+.saring [aria-pressed=true],.urut[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--dasar)}.saring [aria-pressed=true] small{color:inherit;opacity:.75}
+
+.jalan{position:relative;margin-top:clamp(22px,2.6vw,34px);padding:clamp(20px,2.6vw,34px) clamp(14px,2.4vw,32px) 0;border-radius:clamp(22px,3vw,36px);overflow:hidden;color:#fff;background:radial-gradient(70% 34% at 50% 100%,rgb(255 196 104/.22),transparent 72%),linear-gradient(#0c0f1f 30%,#1b1f3a);scroll-margin-top:170px;isolation:isolate}
+.jalan header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:clamp(18px,2vw,26px)}
+/* papan nama jalan */
+.jalan h2{position:relative;font-size:clamp(1.25rem,1.05rem + .7vw,1.6rem);line-height:1.15;padding:9px 18px 10px;border-radius:9px;background:#0c7a3e;box-shadow:inset 0 0 0 2px #0c7a3e,inset 0 0 0 4px rgb(255 255 255/.85),0 6px 18px rgb(0 0 0/.35)}
+.jalan header p{margin:0;color:rgb(255 255 255/.8);font-size:1rem;line-height:1.4}
+.ks-deret{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:clamp(16px,1.8vw,24px) clamp(10px,1.3vw,18px);list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.ks{position:relative;margin:0;display:flex;flex-direction:column;border-radius:16px 16px 9px 9px;background:linear-gradient(var(--m2),var(--m1));box-shadow:0 14px 26px -8px rgb(0 0 0/.6),inset 0 0 0 1px rgb(255 255 255/.09)}
+.ks-papan{position:relative;z-index:2;margin:0;height:72px;border-radius:16px 16px 0 0;background:linear-gradient(var(--m2),var(--m1));box-shadow:0 4px 0 rgb(0 0 0/.42),0 5px 0 rgb(255 255 255/.1)}
+.ks-papan a{display:grid;place-items:center;height:100%;padding:0 12px}.ks-papan a::after{content:'';position:absolute;inset:0;bottom:auto;height:var(--tinggi,1000px)}
+.ks-papan a:focus-visible{outline-color:#fcd102;outline-offset:-5px;border-radius:16px 16px 0 0}
+.ks-papan svg{overflow:visible;width:min(100%,148px);height:auto;max-height:40px;opacity:.93;transition:filter .3s}
+.ks-kaca{position:relative;height:clamp(176px,15.4vw,206px);overflow:hidden;background:radial-gradient(90% 70% at 50% 0,#fffaf0,transparent 78%),linear-gradient(#fff1d2,#ffd28a)}
+.ks-kaca i{position:absolute;inset:0 0 auto;z-index:2;height:34px;background:repeating-linear-gradient(rgb(255 255 255/.2) 0 1px,rgb(255 255 255/.05) 1px 7px,rgb(0 0 0/.28) 7px 10px,rgb(0 0 0/.1) 10px 11px),color-mix(in srgb,var(--m2) 66%,#99a0b8);transition:transform .45s cubic-bezier(.3,.85,.25,1)}
+.ks-kaca i::after{content:'';position:absolute;inset:auto 0 0;height:8px;background:linear-gradient(#c9cede,#7b8199 60%,#4c5168);box-shadow:0 5px 10px rgb(0 0 0/.3)}
+.ks-kaca img{position:absolute;left:50%;top:54px;width:min(66%,142px);height:auto;aspect-ratio:300/330;object-fit:cover;object-position:top;border-radius:17px 17px 0 0;border:5px solid #12131c;border-bottom:0;background:#12131c;transform:translateX(-50%);box-shadow:0 12px 26px rgb(90 50 0/.42);transition:transform .45s cubic-bezier(.3,.85,.25,1)}
+/* label harga digantung di kaca */
+.ks-tag{position:absolute;z-index:3;top:96px;right:8px;margin:0;padding:6px 11px 6px 22px;border-radius:5px 8px 8px 5px;background:#fff;color:#14110a;font-weight:800;font-size:.95rem;line-height:1.2;letter-spacing:-.01em;box-shadow:0 5px 12px rgb(60 30 0/.34);transform:rotate(4deg);transform-origin:12px 50%;pointer-events:none}
+.ks-tag::before{content:'';position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#b98a3a;box-shadow:inset 0 1px 1px rgb(0 0 0/.5)}
+.ks-ket{flex:1;margin:0;padding:14px 14px 12px;font-size:.95rem;line-height:1.35;color:rgb(255 255 255/.8)}.ks-ket b{display:block;color:#fff;font-weight:750;font-size:1.02rem;line-height:1.25;letter-spacing:-.01em;margin-bottom:3px;text-wrap:balance}
+.ks .ks-coba{position:relative;z-index:4;display:grid;place-items:center;min-height:46px;margin:0 10px 10px;border-radius:12px;background:#fcd102;color:#14110a;font-weight:800;text-decoration:none}.ks .ks-coba:hover{background:#ffe04a}
+@media (hover:hover){.ks:hover .ks-kaca i,.ks:focus-within .ks-kaca i{transform:translateY(-17px)}.ks:hover .ks-kaca img,.ks:focus-within .ks-kaca img{transform:translate(-50%,-14px)}.ks:hover .ks-papan svg{filter:drop-shadow(0 0 10px rgb(252 209 2/.55))}}
+.trotoar{position:relative;height:clamp(30px,3.4vw,44px);margin:10px calc(clamp(14px,2.4vw,32px)*-1) 0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgb(0 0 0/.3) 118px 120px),linear-gradient(#343a58,#23283f 14%,#171b2e)}
+.jalan.satu{display:none}.ks-lagi{display:none}
+.nihil{margin-top:30px;padding:clamp(24px,4vw,46px);border-radius:28px;background:var(--muka2)}.nihil p{margin:10px 0 20px;color:var(--redup);max-width:52ch}
+
+.daftar-harga{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px clamp(26px,4vw,56px)}
+.daftar-harga h3{margin:0 0 4px}.daftar-harga ul{list-style:none;margin:0;padding:0}
+.daftar-harga li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:baseline;margin:0;padding:10px 0;border-bottom:1px solid var(--garis);line-height:1.35}
+.daftar-harga a{font-weight:750;color:var(--tinta)}.daftar-harga span{color:var(--redup);font-size:.97rem}.daftar-harga b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+ .rak .lebar{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding-block:10px}
+ .cari input{min-height:52px;font-size:1.06rem;padding-left:48px;border-radius:15px}.cari .ik{left:15px;width:22px;height:22px;margin-top:-11px}
+ .urut{min-height:52px;padding:0 15px;font-size:0;gap:0;border-radius:15px}.urut .ik{width:24px;height:24px}
+ .jalan{margin-inline:-6px;padding-inline:10px}.jalan header{margin-inline:4px}.ks-deret{grid-template-columns:1fr 1fr;gap:14px 10px}.trotoar{margin-inline:-10px}
+ .ks-papan{height:60px}.ks-papan svg{max-height:32px}.ks-kaca{height:172px}.ks-kaca img{top:50px;width:72%}.ks-kaca i{height:28px}.ks-tag{top:80px;right:5px;font-size:.92rem;padding:5px 9px 5px 20px}
+ .rak{top:-73px}#jalan:not(.lengkap) .jalan:not(.lengkap) .ks:nth-child(n+5){display:none}#jalan:not(.lengkap) .jalan:not(.lengkap) .ks-lagi{display:block;position:relative;z-index:1;width:100%;min-height:50px;margin-top:14px;border:1.5px solid rgb(255 255 255/.36);border-radius:13px;background:rgb(255 255 255/.07);color:#fff;font-weight:700}
+ .ks-ket{padding:12px 11px 10px;font-size:.94rem}.ks-ket b{font-size:.99rem}.ks .ks-coba{margin:0 8px 8px}
+}
+@media (max-width:359px){.ks-ket b{font-size:.94rem}}
+@media (prefers-reduced-motion:reduce){.ks-kaca i,.ks-kaca img{transition:none}}

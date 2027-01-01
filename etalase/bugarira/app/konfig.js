@@ -1,0 +1,1 @@
+window.COBA={"kode": "gym", "nama": "Bugarira", "berkas": "Bugarira", "ekor": "gym", "tanda": 1197034801, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "zxing": "/etalase/aset/zxing_reader.wasm?v=55c93d2276", "dasar": "2026-12-31", "hitung": ["sales"], "kunci": ["members"], "geser": "hari", "contoh": "contoh.db.gz?v=cd7e2e72de"};

@@ -1,1 +1,1 @@
-window.COBA={"kode": "bengkel", "nama": "Montira", "berkas": "Montira", "ekor": "bengkel", "tanda": 1112230961, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "contoh": "contoh.db?v=4d5912720d", "dasar": "2026-12-31"};
+window.COBA={"kode": "bengkel", "nama": "Montira", "berkas": "Montira", "ekor": "bengkel", "tanda": 1112230961, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "zxing": "/etalase/aset/zxing_reader.wasm?v=55c93d2276", "dasar": "2026-12-31", "contoh": "contoh.db?v=4d5912720d"};

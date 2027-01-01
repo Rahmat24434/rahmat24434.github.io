@@ -1,0 +1,1 @@
+window.COBA={"kode": "utang", "nama": "Lunasira", "berkas": "Lunasira", "ekor": "utang", "tanda": 1431586609, "app": "1.0.0", "versi": 1, "wasm": "/etalase/aset/sql-wasm-browser.wasm?v=bab1aa6e97", "zxing": "/etalase/aset/zxing_reader.wasm?v=55c93d2276", "dasar": "2026-12-31", "hitung": ["debts"], "kunci": [], "geser": "hari", "contoh": "contoh.db.gz?v=6a4f80ff40"};
