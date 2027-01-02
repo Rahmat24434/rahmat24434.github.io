@@ -127,9 +127,9 @@ APLIKASI = {
                  'catur online chess skak main catur dengan teman kamera video lawan komputer taktik puzzle belajar catur pembukaan skakmat analisis stockfish turnamen swiss',
                  [('teman/', 'Main dengan teman'), ('komputer/', 'Lawan komputer'), ('taktik/', 'Latihan taktik'), ('belajar/', 'Belajar catur'), ('turnamen/', 'Turnamen catur')]),
     'tabalong': ('Keliling Tabalong', '/tabalong/favicon.svg',
-                 'Game gratis di peta Kabupaten Tabalong yang sebenarnya. Jaga warung, jelajahi 131 desa, memancing, main catur, dan bangun rumah.',
-                 'game tabalong permainan simulator simulasi warung kasir jelajah keliling peta tanjung kalimantan selatan banjar wisata memancing catur harvest moon open world motor truk',
-                 [('', 'Game Keliling Tabalong'), ('wisata/', 'Tempat wisata Tabalong'), ('cara-main/', 'Cara main')]),
+                 'Game gratis di peta Kabupaten Tabalong yang sebenarnya. Jaga warung, jelajahi 131 desa, mendaki gunung dan balapan bareng teman, lalu bangun rumah.',
+                 'game tabalong permainan simulator simulasi warung kasir jelajah keliling peta tanjung kalimantan selatan banjar wisata memancing catur harvest moon open world motor truk mendaki pendakian gunung puncak karamo jaro balap balapan motor bebek sirkuit marido main bareng teman mabar multiplayer online 3d',
+                 [('', 'Game Keliling Tabalong'), ('bareng/', 'Main bareng teman'), ('wisata/', 'Tempat wisata Tabalong'), ('cara-main/', 'Cara main')]),
     'pemrograman': ('Kodingku', '/pemrograman/favicon.svg',
                     'Belajar 45 bahasa pemrograman dari nol: Python, JavaScript, Java, C++, PHP, dan lainnya. Contohnya langsung dijalankan, latihannya diperiksa otomatis.',
                     'belajar bahasa pemrograman koding coding ngoding programming program tutorial kursus w3schools petani kode python javascript java c c++ cpp php html css sql kotlin go golang rust swift dart flutter ruby r pascal lua bash visual basic vb assembly compiler online kompilator editor ide algoritma',
@@ -301,7 +301,7 @@ KUNCI['perbaikan'] = _pb['kunci']  # keluhan yang ditangani tiap panduan
 
 
 # kata tambahan untuk baris pencarian halaman utama satu bagian
-KATA_BERANDA = {'robot': 'game anak robot menggambar mewarnai coret coretan balita paud tk', 'catur': 'skak chess catur online main bareng kamera', 'tabalong': 'game permainan simulator warung peta kalimantan selatan', 'pemrograman': 'belajar bahasa pemrograman koding coding ngoding programming', 'lagu': 'download unduh mp3 musik gratis situs', 'hapus-akun': 'hapus tutup nonaktifkan delete akun medsos'}
+KATA_BERANDA = {'robot': 'game anak robot menggambar mewarnai coret coretan balita paud tk', 'catur': 'skak chess catur online main bareng kamera', 'tabalong': 'game permainan simulator warung peta kalimantan selatan mabar main bareng teman multiplayer mendaki gunung pendakian balap motor', 'pemrograman': 'belajar bahasa pemrograman koding coding ngoding programming', 'lagu': 'download unduh mp3 musik gratis situs', 'hapus-akun': 'hapus tutup nonaktifkan delete akun medsos'}
 
 
 # aplikasi Android berbayar di /etalase/; isinya diambil dari _src/etalase/data*.py
@@ -1125,8 +1125,8 @@ def tautan(l, awal):
 
 
 def besar_tabalong():
-    kl = [('/tabalong/main/', 'Main sekarang', 'main'), ('/tabalong/wisata/', 'Tempat wisata Tabalong', 'wisata'), ('/tabalong/cara-main/', 'Cara main', 'cara')]
-    return f"""<li class="bs bs-tabalong" data-lahir="{LAHIR_APLIKASI['tabalong']}"><img class="bs-latar" src="/tabalong/gbr/tugu.webp?v={sidik('tabalong/gbr/tugu.webp')}" alt="Tugu Obor Tabalong saat senja di dalam permainan" width="1920" height="1080" loading="lazy" decoding="async"><div class="bs-teks"><h3><a href="/tabalong/" data-stat="sorot-tabalong">Keliling Tabalong</a></h3><p>Game di peta Tabalong yang sebenarnya. Jaga warung Nini, jelajahi 131 desa, memancing, main catur, dan bangun rumah.</p>{tautan(kl, 'sorot-tabalong')}</div></li>"""
+    kl = [('/tabalong/main/', 'Main sekarang', 'main'), ('/tabalong/bareng/', 'Main bareng teman', 'bareng'), ('/tabalong/wisata/', 'Tempat wisata', 'wisata'), ('/tabalong/cara-main/', 'Cara main', 'cara')]
+    return f"""<li class="bs bs-tabalong" data-lahir="{LAHIR_APLIKASI['tabalong']}"><img class="bs-latar" src="/tabalong/gbr/tugu.webp?v={sidik('tabalong/gbr/tugu.webp')}" alt="Tugu Obor Tabalong saat senja di dalam permainan" width="1920" height="1080" loading="lazy" decoding="async"><div class="bs-teks"><h3><a href="/tabalong/" data-stat="sorot-tabalong">Keliling Tabalong</a></h3><p>Game di peta Tabalong yang sebenarnya. Jaga warung Nini, jelajahi 131 desa, lalu mendaki Puncak Karamo atau balapan motor bareng teman.</p>{tautan(kl, 'sorot-tabalong')}</div></li>"""
 
 
 def besar_robot():
@@ -1298,7 +1298,7 @@ PENDEK = {
     'tema': ('/wallpaper/tema/', '50 Tema HP Android Gratis', 'Wallpaper, ikon, dan jam berganti sekali ketuk. Jalan di semua Android.', '/wallpaper/aset/og-tema.jpg', '/wallpaper/aset/ikon.png'),
     'walpaper': ('/wallpaper/', '100 Wallpaper HP 4K Gratis', 'Wallpaper 4K buatan sendiri untuk HP.', '/wallpaper/aset/og.jpg', '/wallpaper/aset/ikon.png'),
     **{a['id']: (f"/etalase/{a['id']}/", f"{a['nama']}: Aplikasi {a['cari'][0]}", a['ket'], f"/etalase/og/{a['id']}.jpg", '/etalase/favicon.svg') for a in ETALASE},
-    'tabalong-game': ('/tabalong/', 'Keliling Tabalong: Game di Peta Tabalong', 'Jaga warung, jelajahi 131 desa, memancing, main catur, dan bangun rumah di peta Tabalong yang sebenarnya.', '/tabalong/og.png', '/tabalong/favicon.svg'),
+    'tabalong-game': ('/tabalong/', 'Keliling Tabalong: Game di Peta Tabalong', 'Jaga warung, jelajahi 131 desa, mendaki gunung, dan balapan motor bareng teman di peta Tabalong yang sebenarnya.', '/tabalong/og.png', '/tabalong/favicon.svg'),
     'kodingku': ('/pemrograman/', 'Kodingku: Belajar 45 Bahasa Pemrograman', 'Python, JavaScript, Java, C++, PHP, dan lainnya. Contohnya langsung dijalankan, latihannya diperiksa otomatis.', '/pemrograman/og.png', '/pemrograman/favicon.svg'),
     '3d': ('/alatku/dimensiku.html', 'Dimensiku: Desain 3D Online Gratis', 'Buat tulisan, logo, ikon, dan animasi 3D di browser, lalu unduh sebagai gambar, video, atau file 3D.', 'og-3d.jpg', 'ikon-dimensiku.svg'),
     'fotoku': ('/alatku/fotoku.html', 'Fotoku: Edit Foto Berlapis Online seperti Photoshop', 'Lapisan, topeng, kurva, penghilang noda, filter, efek teks, dan berkas PSD, langsung di browser.', 'og-foto.jpg', 'ikon-fotoku.svg'),

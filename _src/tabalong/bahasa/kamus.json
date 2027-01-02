@@ -45114,5 +45114,613 @@
 "Pendakian butuh tampilan 3D. Nyalakan di Pengaturan.": [
 "The hike needs 3D view. Turn it on in Settings.",
 "Pandakian butuh tampilan 3D. Hidupi di Pengaturan."
+],
+"Menyiapkan pendakian. Pertama kali sekitar 5 MB, sesudah itu cepat.": [
+"Preparing the hike. About 5 MB the first time, quick after that.",
+"Manyiapakan pandakian. Pamulaan sakitar 5 MB, imbah itu lakas."
+],
+"Menyiapkan lintasan. Pertama kali sekitar 5 MB, sesudah itu cepat.": [
+"Preparing the track. About 5 MB the first time, quick after that.",
+"Manyiapakan lintasan. Pamulaan sakitar 5 MB, imbah itu lakas."
+],
+"Mau lanjut atau keluar?": [
+"Keep playing or leave?",
+"Handak tarus atawa kaluar?"
+],
+"Browser ini belum bisa menampilkan 3D. Coba Chrome, Edge, atau Safari versi baru.": [
+"This browser can't show 3D yet. Try a recent Chrome, Edge, or Safari.",
+"Browser ini balum kawa manampaiakan 3D. Cubai Chrome, Edge, atawa Safari versi hanyar."
+],
+"Permainannya gagal dibuka. Periksa internetmu, lalu coba lagi.": [
+"The game couldn't be opened. Check your internet, then try again.",
+"Pamainannya kada tabuka. Pariksa internet ikam, lalu cubai lagi."
+],
+"Temanmu mengajak mendaki Puncak Karamo": [
+"Your friend invites you to hike Karamo Peak",
+"Kawan ikam maajak mandaki Puncak Karamo"
+],
+"Temanmu mengajak balapan di Sirkuit Marido": [
+"Your friend invites you to race at Marido Circuit",
+"Kawan ikam maajak balapan di Sirkuit Marido"
+],
+"Ikut mendaki": [
+"Join the hike",
+"Umpat mandaki"
+],
+"Ikut balapan": [
+"Join the race",
+"Umpat balapan"
+],
+"Kodenya 6 angka.": [
+"The code has 6 digits.",
+"Kodenya 6 angka."
+],
+"Balapan bareng teman": [
+"Race with friends",
+"Balapan baimbai kawan"
+],
+"Sampai empat orang, cukup kirim kodenya": [
+"Up to four people, just send the code",
+"Sampai ampat urang, cukup kirim kodenya"
+],
+"belum finis": [
+"did not finish",
+"balum finis"
+],
+"Balapannya tetap berjalan. Kodenya dari kamu, jadi kalau kamu keluar, temanmu melanjutkan sendiri-sendiri.": [
+"The race keeps going. The code is yours, so if you leave, your friends carry on separately.",
+"Balapannya tatap bajalan. Kodenya matan ikam, jadi amun ikam kaluar, kawan ikam manarusakan saurang-saurang."
+],
+"Balapannya tetap berjalan. Kalau keluar, kamu bisa masuk lagi dengan kode yang sama.": [
+"The race keeps going. If you leave, you can come back with the same code.",
+"Balapannya tatap bajalan. Amun kaluar, ikam kawa masuk lagi lawan kode nang sama."
+],
+"Pelan-pelan, ada rusa di lereng sebelah kiri.": [
+"Slowly now, there are deer on the slope to the left.",
+"Lalaunan, ada rusa di laring subalah kiwa."
+],
+"Mendaki bareng teman": [
+"Hike with friends",
+"Mandaki baimbai kawan"
+],
+"Kamu diajak mendaki": [
+"You're invited to hike",
+"Ikam diajak mandaki"
+],
+"Naik ke Puncak Karamo bersama-sama: saling menyapa, berbagi bekal, tidur di tenda yang sama, lalu berfoto di puncak.": [
+"Climb Karamo Peak together: greet each other, share supplies, sleep in the same tent, then take a photo at the top.",
+"Naik ka Puncak Karamo baimbaian: basasapaan, babagi sangu, guring di tinda nang sama, lalu baputu di puncak."
+],
+"Ayo mendaki Puncak Karamo bareng aku di Keliling Tabalong. Buka tautan ini:": [
+"Come hike Karamo Peak with me in Keliling Tabalong. Open this link:",
+"Ayu mandaki Puncak Karamo lawan aku di Keliling Tabalong. Bukai tautan ini:"
+],
+"Kamu menyusul lewat jalan kebun dan sudah di dekat temanmu.": [
+"You took the plantation road and caught up with your friends.",
+"Ikam manyusul liwat jalan kabun wan sudah parak kawan ikam."
+],
+"Ransel siap": [
+"Backpack ready",
+"Ransil siap"
+],
+"Tidak ada tenda di ranselmu. Pak Hadran menitipkan satu di sini, pakai saja.": [
+"There's no tent in your backpack. Pak Hadran left one here, just use it.",
+"Kadada tinda di ransil ikam. Pak Hadran manitipakan asa di sini, pakai haja."
+],
+"Seratus meter lagi ke puncak. Pakai jaketmu.": [
+"A hundred metres to the top. Put your jacket on.",
+"Saratus mitir lagi ka puncak. Pakai jakit ikam."
+],
+"Jangan keluar jalur.": [
+"Stay on the trail.",
+"Jangan kaluar jalur."
+],
+"Kalian berkemah di sini. Dirikan tenda dulu, ya.": [
+"You're camping here. Put the tent up first.",
+"Buhan ikam bakimah di sini. Dirikan tinda dahulu, lah."
+],
+"Teman-temanmu tetap berjalan. Kodenya dari kamu, jadi kalau kamu keluar mereka melanjutkan sendiri-sendiri.": [
+"Your friends keep walking. The code is yours, so if you leave they carry on separately.",
+"Kakawanan ikam tatap bajalan. Kodenya matan ikam, jadi amun ikam kaluar bubuhannya manarusakan saurang-saurang."
+],
+"Teman-temanmu tetap berjalan. Kalau keluar, kamu bisa menyusul lagi dengan kode yang sama.": [
+"Your friends keep walking. If you leave, you can catch up again with the same code.",
+"Kakawanan ikam tatap bajalan. Amun kaluar, ikam kawa manyusul lagi lawan kode nang sama."
+],
+"Sambunganmu terputus. Mencoba lagi.": [
+"You lost connection. Trying again.",
+"Sambungan ikam pagat. Mancubai lagi."
+],
+"Tersambung lagi.": [
+"Connected again.",
+"Tasambung lagi."
+],
+"Bicara dengan teman": [
+"Talk with friends",
+"Bapandir lawan kawan"
+],
+"Mikrofonmu menyala": [
+"Your microphone is on",
+"Mikropun ikam manyala"
+],
+"Mikrofonmu mati": [
+"Your microphone is off",
+"Mikropun ikam mati"
+],
+"menunggu balapan berikutnya.": [
+"is waiting for the next race.",
+"mahadangi balapan imbahnya."
+],
+"Pembuat kode keluar. Kamu melanjutkan sendiri": [
+"The host left. You carry on alone",
+"Nang maulah kode kaluar. Ikam manarusakan saurang"
+],
+"Sambungan putus. Kamu melanjutkan sendiri": [
+"Connection lost. You carry on alone",
+"Sambungan pagat. Ikam manarusakan saurang"
+],
+"Menunggu {} sampai garis finis.": [
+"Waiting for {} to finish.",
+"Mahadangi {} sampai garis finis."
+],
+"Ruang tunggu": [
+"Waiting room",
+"Ruang hadangan"
+],
+"Menunggu pembuat kode": [
+"Waiting for the host",
+"Mahadangi nang maulah kode"
+],
+"Kamu diajak balapan": [
+"You're invited to race",
+"Ikam diajak balapan"
+],
+"Sampai empat orang di Sirkuit Marido, mulai bersamaan, dengan atau tanpa lawan komputer.": [
+"Up to four people at Marido Circuit, starting together, with or without computer riders.",
+"Sampai ampat urang di Sirkuit Marido, mulai basamaan, lawan atawa kada lawan komputer."
+],
+"Ayo balapan motor bebek lawan aku di Sirkuit Marido, Keliling Tabalong. Buka tautan ini:": [
+"Race me on underbone bikes at Marido Circuit in Keliling Tabalong. Open this link:",
+"Ayu balapan kandaraan bebek lawan aku di Sirkuit Marido, Keliling Tabalong. Bukai tautan ini:"
+],
+"Mulai balapan": [
+"Start the race",
+"Mulai balapan"
+],
+"Bantuan ikut mengerem dan membelokkan motormu sebelum tikungan.": [
+"Assist helps you brake and steer before corners.",
+"Bantuan umpat marim wan mambilukakan kandaraan ikam sabalum tikungan."
+],
+"Balapan sedang berjalan.": [
+"A race is under way.",
+"Balapan lagi bajalan."
+],
+"Kamu ikut di balapan berikutnya.": [
+"You join the next race.",
+"Ikam umpat di balapan imbahnya."
+],
+"Lawan komputer": [
+"Computer riders",
+"Lawan komputer"
+],
+"putaran.": [
+"laps.",
+"putaran."
+],
+"Tanpa lawan komputer": [
+"No computer riders",
+"Kada pakai lawan komputer"
+],
+"Lawan komputer:": [
+"Computer riders:",
+"Lawan komputer:"
+],
+"Lambai": [
+"Wave",
+"Lambai"
+],
+"Tepuk tangan": [
+"Clap",
+"Batapuk"
+],
+"Sorak": [
+"Cheer",
+"Basurak"
+],
+"Tunjuk": [
+"Point",
+"Tunjuk"
+],
+"Ayo, semangat!": [
+"Come on, you can do it!",
+"Ayu, sumangat!"
+],
+"Tunggu aku!": [
+"Wait for me!",
+"Hadangi aku!"
+],
+"Istirahat dulu, ya.": [
+"Let's take a break.",
+"Baampih dahulu, lah."
+],
+"Lihat ke sana!": [
+"Look over there!",
+"Lihati ka sana!"
+],
+"Pelan-pelan, licin.": [
+"Careful, it's slippery.",
+"Lalaunan, licin."
+],
+"Aku haus.": [
+"I'm thirsty.",
+"Aku haus."
+],
+"Kita foto dulu!": [
+"Let's take a photo!",
+"Kita baputu dahulu!"
+],
+"Ayo jalan lagi.": [
+"Let's keep going.",
+"Ayu bajalan lagi."
+],
+"Indah sekali!": [
+"So beautiful!",
+"Bungas banar!"
+],
+"terputus. Menunggu tersambung lagi.": [
+"lost connection. Waiting for them to return.",
+"tapagat. Mahadangi tasambung lagi."
+],
+"tersambung lagi.": [
+"is connected again.",
+"tasambung lagi."
+],
+"Sambunganmu terputus. Mencoba menyambung lagi.": [
+"You lost connection. Trying to reconnect.",
+"Sambungan ikam pagat. Mancubai manyambung lagi."
+],
+"Mikrofonmu menyala. Makin dekat, makin jelas terdengar.": [
+"Your microphone is on. The closer you are, the clearer it sounds.",
+"Mikropun ikam manyala. Makin parak, makin nyaring kadangaran."
+],
+"Mikrofonmu mati.": [
+"Your microphone is off.",
+"Mikropun ikam mati."
+],
+"Tos": [
+"High five",
+"Tos"
+],
+"sudah selesai mendaki.": [
+"has finished hiking.",
+"sudah tuntung mandaki."
+],
+"keluar dari rombongan.": [
+"left the group.",
+"kaluar matan rumbungan."
+],
+"Pembuat kode sudah keluar. Kamu bisa melanjutkan sendiri.": [
+"The host has left. You can carry on alone.",
+"Nang maulah kode sudah kaluar. Ikam kawa manarusakan saurang."
+],
+"Kamu dikeluarkan dari rombongan. Kamu bisa melanjutkan sendiri.": [
+"You were removed from the group. You can carry on alone.",
+"Ikam dikaluarakan matan rumbungan. Ikam kawa manarusakan saurang."
+],
+"Sambungannya tidak kembali. Kamu bisa melanjutkan sendiri.": [
+"The connection didn't come back. You can carry on alone.",
+"Sambungannya kada bulik. Ikam kawa manarusakan saurang."
+],
+"sudah mendirikan tenda. Cukup untuk semua.": [
+"has put up the tent. There's room for everyone.",
+"sudah mandiriakan tinda. Cukup gasan sabarataan."
+],
+"masuk tenda. Kalau semua tidur, malamnya cepat lewat.": [
+"went into the tent. If everyone sleeps, the night passes quickly.",
+"masuk tinda. Amun sabarataan guring, malamnya lakas liwat."
+],
+"membagi wadainya denganmu.": [
+"shared some cake with you.",
+"mambagi wadainya lawan ikam."
+],
+"memberimu minum.": [
+"gave you a drink.",
+"mambari ikam minum."
+],
+"sampai di puncak!": [
+"reached the top!",
+"sampai di puncak!"
+],
+"mengajak foto bersama. Pilih Foto bersama di dekat tiang bendera.": [
+"wants a group photo. Choose Group photo near the flagpole.",
+"maajak baputu baimbai. Pilih Putu baimbai parak tihang bandira."
+],
+"Kamu memberi {} minum. Sisa {} teguk.": [
+"You gave {} a drink. {} sips left.",
+"Ikam mambari {} minum. Sisa {} taguk."
+],
+"Kamu membagi wadai dengan {}.": [
+"You shared cake with {}.",
+"Ikam mambagi wadai lawan {}."
+],
+"Semua sudah tidur.": [
+"Everyone is asleep.",
+"Sabarataan sudah guring."
+],
+"Menunggu yang lain masuk tenda. {} dari {} sudah tidur.": [
+"Waiting for the others to enter the tent. {} of {} asleep.",
+"Mahadangi nang lain masuk tinda. {} matan {} sudah guring."
+],
+"Waktunya berjalan biasa, karena temanmu masih di jalan.": [
+"Time passes normally because your friends are still on the way.",
+"Waktunya bajalan biasa, karana kawan ikam masih di jalan."
+],
+"di puncak": [
+"at the top",
+"di puncak"
+],
+"di dekatmu": [
+"near you",
+"di parak ikam"
+],
+"{} m di depan": [
+"{} m ahead",
+"{} m di muka"
+],
+"{} m di belakang": [
+"{} m behind",
+"{} m di balakang"
+],
+"Beri minum": [
+"Give water",
+"Bari minum"
+],
+"Bagi wadai": [
+"Share cake",
+"Bagi wadai"
+],
+"Tulis pesan": [
+"Write a message",
+"Tulis pasan"
+],
+"Sapa": [
+"Greet",
+"Sapa"
+],
+"Bicara": [
+"Talk",
+"Bapandir"
+],
+"Browser ini tidak memberi akses mikrofon.": [
+"This browser doesn't give microphone access.",
+"Browser ini kada mambari akses mikropun."
+],
+"Izin mikrofon ditolak. Buka izinnya lewat ikon gembok di samping alamat, lalu coba lagi.": [
+"Microphone permission was denied. Allow it from the padlock icon next to the address, then try again.",
+"Izin mikropun ditulak. Bukai izinnya liwat ikon gembok di higa alamat, lalu cubai lagi."
+],
+"Mikrofon tidak ditemukan di perangkat ini.": [
+"No microphone was found on this device.",
+"Mikropun kada tatamu di parangkat ini."
+],
+"Mikrofon tidak bisa dinyalakan.": [
+"The microphone couldn't be turned on.",
+"Mikropun kada kawa dihidupakan."
+],
+"Rombongannya sudah penuh. Paling banyak empat orang.": [
+"The group is full. Four people at most.",
+"Rumbungannya sudah hibak. Paling banyak ampat urang."
+],
+"Versi permainannya berbeda. Muat ulang halaman ini di kedua perangkat, lalu coba lagi.": [
+"The game versions differ. Reload this page on both devices, then try again.",
+"Versi pamainannya balain. Muat ulang halaman ini di kadua parangkat, lalu cubai lagi."
+],
+"Pembuat kode tidak membuka tempat untukmu.": [
+"The host didn't keep a place for you.",
+"Nang maulah kode kada mambuka wadah gasan ikam."
+],
+"Tidak bisa tersambung. Periksa internet di kedua perangkat.": [
+"Can't connect. Check the internet on both devices.",
+"Kada kawa tasambung. Pariksa internet di kadua parangkat."
+],
+"Kodenya benar, tetapi jaringan kedua perangkat tidak bisa saling tersambung. Coba salah satu pindah ke Wi-Fi atau ke data seluler.": [
+"The code is right, but the two networks can't reach each other. Try moving one device to Wi-Fi or to mobile data.",
+"Kodenya bujur, tapi jaringan kadua parangkat kada kawa basambung. Cubai salah asa bapindah ka Wi-Fi atawa ka data seluler."
+],
+"Kode ini belum dibuka. Pastikan kodenya benar dan temanmu masih membuka permainannya.": [
+"This code isn't open yet. Make sure it's right and your friend still has the game open.",
+"Kode ini balum dibuka. Pastiakan kodenya bujur wan kawan ikam masih mambuka pamainannya."
+],
+"Browser ini belum bisa main bareng. Coba Chrome, Edge, Firefox, atau Safari versi baru.": [
+"This browser can't play together yet. Try a recent Chrome, Edge, Firefox, or Safari.",
+"Browser ini balum kawa bamainan baimbai. Cubai Chrome, Edge, Firefox, atawa Safari versi hanyar."
+],
+"Pilih tokohmu": [
+"Choose your character",
+"Pilih tukuh ikam"
+],
+"Sampai empat orang. Bagikan kodenya hanya ke orang yang kamu kenal.": [
+"Up to four people. Share the code only with people you know.",
+"Sampai ampat urang. Bagikan kodenya ka urang nang ikam kenal haja."
+],
+"Tokoh": [
+"Character",
+"Tukuh"
+],
+"Masuk, kode {}": [
+"Join, code {}",
+"Masuk, kode {}"
+],
+"6 angka": [
+"6 digits",
+"6 angka"
+],
+"Kode dari teman": [
+"Friend's code",
+"Kode matan kawan"
+],
+"Buat kode untuk teman": [
+"Create a code for friends",
+"Ulah kode gasan kawan"
+],
+"Sudah punya kode?": [
+"Already have a code?",
+"Sudah baisi kode?"
+],
+"Pemain": [
+"Player",
+"Pamain"
+],
+"Membuka kode…": [
+"Opening a code…",
+"Mambuka kode…"
+],
+"Itu kode balapan. Masuknya lewat Balapan bareng teman.": [
+"That's a race code. Use Race with friends.",
+"Itu kode balapan. Masuknya liwat Balapan baimbai kawan."
+],
+"Itu kode pendakian. Masuknya lewat Mendaki bareng teman.": [
+"That's a hike code. Use Hike with friends.",
+"Itu kode pandakian. Masuknya liwat Mandaki baimbai kawan."
+],
+"Mencari kode {}…": [
+"Looking for code {}…",
+"Mancari kode {}…"
+],
+"Kalau temanmu sedang membuka WhatsApp, tunggu sampai ia kembali ke permainannya.": [
+"If your friend is in WhatsApp, wait until they return to the game.",
+"Amun kawan ikam lagi mambuka WhatsApp, hadangi sampai inya bulik ka pamainannya."
+],
+"Kode": [
+"Code",
+"Kode"
+],
+"Bagikan": [
+"Share",
+"Bagikan"
+],
+"Salin tautan": [
+"Copy link",
+"Salin tautan"
+],
+"Kode {}. Permainan dimulai oleh pembuat kode.": [
+"Code {}. The host starts the game.",
+"Kode {}. Pamainan dimulai ulih nang maulah kode."
+],
+"Matikan mikrofon": [
+"Turn off microphone",
+"Pajahi mikropun"
+],
+"Nyalakan mikrofon": [
+"Turn on microphone",
+"Hidupakan mikropun"
+],
+"pembuat kode": [
+"host",
+"nang maulah kode"
+],
+"kamu sendiri": [
+"you",
+"ikam saurang"
+],
+"sudah siap": [
+"ready",
+"sudah siap"
+],
+"masih bersiap": [
+"getting ready",
+"masih basiap"
+],
+"sedang terputus": [
+"disconnected",
+"lagi tapagat"
+],
+"sedang terputus.": [
+"lost connection.",
+"lagi tapagat."
+],
+"sudah keluar.": [
+"has left.",
+"sudah kaluar."
+],
+"ikut bergabung.": [
+"joined.",
+"umpat bagabung."
+],
+"sedang tidur": [
+"asleep",
+"lagi guring"
+],
+"sedang haus": [
+"thirsty",
+"lagi haus"
+],
+"sedang lapar": [
+"hungry",
+"lagi lapar"
+],
+"sedang lelah": [
+"tired",
+"lagi uyuh"
+],
+"sudah finis.": [
+"has finished.",
+"sudah finis."
+],
+"Keluarkan": [
+"Remove",
+"Kaluarakan"
+],
+"Masih ada tempat": [
+"Room for more",
+"Masih ada wadah"
+],
+"Menunggu temanmu masuk": [
+"Waiting for your friend to join",
+"Mahadangi kawan ikam masuk"
+],
+"Belum siap": [
+"Not ready",
+"Balum siap"
+],
+"Aku siap": [
+"I'm ready",
+"Aku siap"
+],
+"{} belum menekan siap. Kamu tetap boleh mulai.": [
+"{} not ready yet. You can still start.",
+"{} balum manakan siap. Ikam tatap kawa mulai."
+],
+"Tautan disalin. Kirim ke temanmu.": [
+"Link copied. Send it to your friend.",
+"Tautan disalin. Kirim ka kawan ikam."
+],
+"Kirim kode {} ke temanmu.": [
+"Send code {} to your friend.",
+"Kirim kode {} ka kawan ikam."
+],
+"Pembuat kode menutup ruangnya.": [
+"The host closed the room.",
+"Nang maulah kode manutup ruangnya."
+],
+"Sambungannya terputus.": [
+"The connection was lost.",
+"Sambungannya tapagat."
+],
+"Main bareng teman sungguhan": [
+"Play with real friends",
+"Bamainan baimbai kawan sabujurannya"
+],
+"Mendaki atau balapan motor sampai empat orang, dari HP dan laptop masing-masing. Buka menu pendakian atau balapan, buat kode, lalu kirim ke temanmu.": [
+"Hike or race bikes with up to four people, each on their own phone or laptop. Open the hike or race menu, create a code, then send it to your friends.",
+"Mandaki atawa balapan kandaraan sampai ampat urang, matan HP wan laptop saurang-saurang. Bukai menu pandakian atawa balapan, ulah kode, lalu kirim ka kawan ikam."
+],
+"Bantuan kendali": [
+"Riding assist",
+"Bantuan kandali"
+],
+"Kamu bisa turun berjalan kaki, atau dijemput ojek dari sini.": [
+"You can walk down, or have an ojek pick you up from here.",
+"Ikam kawa turun bajalan batis, atawa diambil ojek matan sini."
 ]
 }

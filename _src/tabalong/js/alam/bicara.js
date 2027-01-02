@@ -1,0 +1,18 @@
+// Bicara dengan teman sepermainan. Suara berjalan langsung antarperangkat, tidak direkam, dan mati sampai pemain menyalakannya sendiri.
+const { max, min } = Math; export const MIK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>';
+export class Bicara {
+  /** ubah(): dipanggil tiap keadaan berganti */
+  constructor(G, ubah) { this.G = G; this.ubah = ubah || (() => { }); this.s = null; this.K = new Map(); this.D = new Map(); G.pada({ panggil: c => this._masuk(c) }); }
+  get hidup() { return !!this.s; }
+  async ganti() { if (this.s) { this.mati(); return false; } const M = navigator.mediaDevices; if (!M?.getUserMedia) throw new Error('Browser ini tidak memberi akses mikrofon.'); let s; try { s = await M.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false }); } catch (e) { throw new Error(e.name === 'NotAllowedError' ? 'Izin mikrofon ditolak. Buka izinnya lewat ikon gembok di samping alamat, lalu coba lagi.' : e.name === 'NotFoundError' ? 'Mikrofon tidak ditemukan di perangkat ini.' : 'Mikrofon tidak bisa dinyalakan.'); } if (this.ttp) { s.getTracks().forEach(t => t.stop()); return false; } this.s = s; this.G.mik(1); for (const k of this.G.teman) this.panggil(k); this.ubah(); return true; }
+  mati() { for (const c of this.K.values()) try { c.close(); } catch { /* */ } this.K.clear(); this.s?.getTracks().forEach(t => t.stop()); this.s = null; this.G.mik(0); this.ubah(); }
+  /** dipanggil waktu teman baru masuk atau tersambung lagi */
+  panggil(k) { if (!this.s || !k.ada || !k.pid || !this.G.p || this.G.p.destroyed) return; try { this.K.get(k.id)?.close(); const c = this.G.p.call(k.pid, this.s); if (c) this.K.set(k.id, c); } catch { /* dicoba lagi waktu ia kembali */ } }
+  _masuk(c) { const k = this.G.teman.find(k => k.pid === c.peer); if (!k) return c.close(); c.answer(); c.on('stream', s => { this.lepas(k.id); const a = new Audio(); a.autoplay = true; a.srcObject = s; const d = { a, c, v: 1 }; this.D.set(k.id, d); a.play().catch(() => { d.tahan = 1; }); try { const A = this.ac || (this.ac = new (window.AudioContext || window.webkitAudioContext)()); d.n = A.createAnalyser(); d.n.fftSize = 256; d.b = new Uint8Array(128); A.createMediaStreamSource(s).connect(d.n); } catch { /* tanpa petunjuk bicara */ } this.ubah(); }); c.on('close', () => { if (this.D.get(k.id)?.c === c) this.lepas(k.id); }); }
+  lepas(id) { const d = this.D.get(id); if (!d) return; this.D.delete(id); d.a.srcObject = null; d.a.remove(); this.ubah(); }
+  pergi(id) { this.lepas(id); try { this.K.get(id)?.close(); } catch { /* */ } this.K.delete(id); }
+  /** makin jauh makin pelan. jarak(k) dalam meter; kembalinya ditandai di k.bc */
+  maju(dt, jarak) { if (!this.D.size || (this.t = (this.t || 0) - dt) > 0) return; this.t = .12; for (const [id, d] of this.D) { const k = this.G.kw.get(id); if (!k) { this.lepas(id); continue; } const j = jarak(k), v = max(.12, min(1, 1.15 - j / 24)); if (abs(v - d.v) > .02) { d.v = v; d.a.volume = v; } if (d.tahan && navigator.userActivation?.hasBeenActive) { d.tahan = 0; d.a.play().catch(() => { d.tahan = 1; }); } if (d.n) { d.n.getByteFrequencyData(d.b); let s = 0; for (let i = 2; i < 40; i++) s += d.b[i]; d.h = max((d.h || 0) * .7, s / 38); k.bc = d.h > 34 ? 1 : 0; } } }
+  tutup() { this.ttp = 1; if (this.s) { this.s.getTracks().forEach(t => t.stop()); this.s = null; } for (const c of this.K.values()) try { c.close(); } catch { /* */ } for (const id of [...this.D.keys()]) this.lepas(id); this.ac?.close().catch(() => { }); }
+}
+const abs = Math.abs;

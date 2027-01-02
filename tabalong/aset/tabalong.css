@@ -99,6 +99,13 @@ dialog::backdrop{background:rgb(10 12 16/.55)}
 @media print{.atas,.kaki,.jangan-cetak,.roti{display:none!important}body{background:#fff;color:#000}}
 
 body{overflow-x:clip}
+.brh{min-height:min(74vh,660px)}.brh h1{max-width:6em}.brkd label{display:block;font-weight:800;margin-bottom:8px}.brkd div{display:flex;gap:10px;max-width:24rem}.brkd input{flex:1;min-width:0;font:800 1.375rem/1 var(--ui);letter-spacing:.08em;padding:12px 16px;border-radius:var(--sudut);border:2px solid #ffffff80;background:#fffdf4;color:#22130a}.brkd input::placeholder{letter-spacing:0;color:#6b5a4c}
+.brud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:30px 0 0;padding:20px 24px;border-radius:14px;background:var(--sorot);color:var(--atas-sorot)}.brud[hidden],.brst[hidden]{display:none}.brud h2{font-size:1.625rem;margin:0}.brud p{margin:.2em 0 0;font-size:1.125rem}.brud .tb.isi{background:#1d2b16;border-color:#1d2b16;color:#fff;font-size:1.1875rem;min-height:54px;padding-inline:28px}
+.brst{margin:20px 0 0;padding:12px 16px;border-radius:10px;background:var(--muka);border:1px solid var(--garis);font-weight:700}
+.brg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.brg2 img{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:16px}.brg2 h2{margin:0 0 .3em}.brb{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.diundang .brkd,.diundang .brh p{display:none}.diundang .brh{min-height:min(44vh,380px)}
+#mutu{font:700 1.0625rem var(--ui);padding:10px 14px;border-radius:var(--sudut);border:1px solid var(--garis);background:var(--muka);color:var(--tinta)}
+@media (max-width:640px){.brh picture img{object-position:50% 0}}
+@media (max-width:760px){.brg2{grid-template-columns:1fr}.brb .tb{flex:1 1 100%;justify-content:center}.brud .tb{flex:1 1 100%;justify-content:center}}
 .pbk{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:#2a1a12;overflow:hidden}
 .pbk picture,.pbk picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pbk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(24 12 6/.86),rgb(24 12 6/.35) 52%,transparent 74%),linear-gradient(0deg,rgb(24 12 6/.6),transparent 45%)}
