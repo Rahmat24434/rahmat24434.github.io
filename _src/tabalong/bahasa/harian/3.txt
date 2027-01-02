@@ -1,0 +1,195 @@
+=== harga
+~ \b(harga|mahal|murah|naik|turun|price|expensive|cheap)\b.*\b(beras|cabe|cabai|lombok|minyak|telur|gula|bensin|sawit|karet|emas|bawang|sembako|ikan|daging|ayam|rice|chilli|oil|rubber)\b|\b(beras|cabe|cabai|lombok|minyak|telur|gula|bensin|sawit|karet|emas|bawang|sembako|ikan|daging|ayam|rice|chilli|oil|rubber)\b.*\b(harga|mahal|murah|naik|turun|berapa|price|expensive|cheap)\b
+bensin ¦ Iya. Sekarang motorku kuajak lewat jalan yang menurun saja. ¦ It has. These days I only take my bike downhill. ¦ Inggih. Wayah ini kandaraanku kuajak lalu jalan nang manurun haja.
+kebun ¦ Naik turun terus, seperti orang main ayunan. Yang penting dapurnya jangan ikut turun. ¦ Up and down all the time, like someone on a swing. As long as the kitchen doesn't go down with it. ¦ Naik turun tarus, kaya urang main ayunan. Nang panting dapurnya jangan umpat turun.
+a ¦ Jangan ditanya. Sekarang ke pasar bawa uang banyak, pulangnya bawa kantong kecil. ¦ Don't ask. These days you take big money to the market and come back with a small bag. ¦ Jangan ditakuni. Wayah ini ka pasar mambawa duit banyak, buliknya mambawa kantung halus.
+a ¦ Makanya aku tanam cabai sendiri. Tiga pohon, yang dua dimakan ayam. ¦ That's why I grow my own chillies. Three plants, two of them eaten by chickens. ¦ Makanya aku batanam lumbuk saurang. Tiga puhun, nang dua dimakan hayam.
+k ¦ Pentol naik jadi seribu lima ratus, Kak. Ini keadaan darurat. ¦ Meatballs went up to one thousand five hundred. This is an emergency. ¦ Pintul naik jadi saribu lima ratus, Kak. Ini kaadaan darurat.
+=== hargaumum
+~ \b(harga|harganya|berapa duit|berapaan|how much)\b
+jual ¦ Tertulis di papan. Kalau tulisannya pudar, berarti harganya lama tidak berubah. ¦ It's on the board. If the writing's faded, the price hasn't changed in years. ¦ Tatulis di papan. Amun tulisannya pudar, baarti harganya lawas kada baubah.
+a ¦ Tergantung siapa yang menawar. Kalau ibuku yang menawar, penjualnya yang minta maaf. ¦ Depends on who's haggling. When my mother does it, the seller apologises. ¦ Tagantung siapa nang manawar. Amun mamaku nang manawar, panjualnya nang minta maaf.
+=== panen
+~ \b(panen|sawah|ladang|padi|huma|katam|kebun(?! binatang)|harvest|rice field|farm)\b
+tani ¦ Kalau airnya cukup, dua bulan lagi. Kalau tikusnya yang cukup, lebih cepat habisnya. ¦ If there's enough water, two more months. If there's enough mice, it'll be gone sooner. ¦ Amun banyunya cukup, dua bulan lagi. Amun tikusnya nang cukup, labih lakas habisnya.
+a ¦ Tanya yang punya sawah. Aku cuma ahli bagian makannya. ¦ Ask whoever owns the field. I'm only an expert at the eating part. ¦ Takuni nang baisi pahumaan. Aku ahli bagian makannya haja.
+k ¦ Di sawah ada belut, Kak! Licin. Aku pernah pegang, dia tidak mau dipegang. ¦ There are eels in the rice field! Slippery. I held one once, it didn't want to be held. ¦ Di pahumaan ada walut, Kak! Licak. Aku suah maigut, inya kada hakun diigut.
+=== musim
+~ musim (apa|hujan|kemarau|panas)|what season|^musim
+hujan ¦ Musim hujan. Payung jangan ditinggal, nanti menyesal di tengah jalan. ¦ Rainy season. Don't leave the umbrella behind, you'll regret it halfway. ¦ Musim hujan. Payung jangan ditinggal, kaina manyasal di tangah jalan.
+a ¦ Sekarang tidak tentu. Pagi kemarau, sorenya musim hujan. ¦ Hard to say these days. Dry season in the morning, rainy season by evening. ¦ Wayah ini kada tantu. Baisukan kamarau, kamariannya musim hujan.
+=== hujanterang
+~ \b(hujan|mendung|rain|raining)\b.*\b(terus|sekali|lagi|deras|lebat|besar|a lot)\b|^(kok )?hujan( terus)?$
+! s=terang
+a ¦ Sekarang terang, tapi jemuran tetap kuawasi. Langit sini suka berubah pikiran. ¦ It's clear now, but I'm still watching the laundry. The sky here changes its mind. ¦ Wayah ini tarang, tapi jamuran tatap kulihati. Langit sini katuju barubah pikiran.
+=== panashujan
+~ \b(panas|terik|gerah|hot)\b
+! s=hujan
+a ¦ Ini hujan, lho. Tapi iya, kemarin panasnya bukan main. ¦ It's raining, you know. But yes, yesterday was terribly hot. ¦ Ini hujan, nah. Tapi inggih, samalam panasnya lain main.
+=== besokhari
+~ (besok|lusa|isuk)( itu)? hari apa|what day is tomorrow
+a ¦ Besok {bh}. Cepat sekali, rasanya {hari} baru saja dibuka. ¦ Tomorrow is {bh}. So quick, it feels like {hari} was only just opened. ¦ Isuk {bh}. Lakas banar, rasanya {hari} hanyar haja dibuka.
+=== tanggal
+~ tanggal (berapa|brp)|(hari ini )?tanggal$|what( s| is) the date|what date
+a ¦ Hari ini {tg}. Aku tahu karena tadi merobek kalender. ¦ Today is {tg}. I know because I just tore the calendar. ¦ Hari ini {tg}. Aku tahu karana tadi manarabik kalindir.
+=== lahir
+~ lahir (tahun|tanggal|kapan|di mana|berapa)|(kapan|kapankah) (kamu )?(lahir|ulang tahun)|ulang tahun (kamu|mu|kapan|nya|tanggal)|when (were|is|was) (kamu|your).*(born|birthday)
+a ¦ Lahirnya tahun {th}. Yang membantu bidan kampung, yang ribut ayam sekandang. ¦ Born in {th}. The village midwife helped, and a whole coop of chickens made the noise. ¦ Lahirnya tahun {th}. Nang mambantu bidan kampung, nang ribut hayam sakurungan.
+k ¦ Tahun {th}! Nanti kalau aku ulang tahun, kuenya harus gambar truk. ¦ In {th}! For my birthday the cake must have a truck on it. ¦ Tahun {th}! Kaina amun aku ulang tahun, kuihnya musti gambar trak.
+=== berat
+~ berat badan|tinggi badan|\b(bb|tb) (kamu|mu|berapa)|how (tall|heavy)|your weight
+a ¦ Itu rahasia antara aku dan timbangan. Timbangannya juga sudah kuminta diam. ¦ That's between me and the scale. I've asked the scale to keep quiet too. ¦ Itu rahasia antara aku lawan timbangan. Timbangannya jua sudah kuminta badiam.
+k ¦ Aku sudah setinggi gagang pintu! Ukur saja. ¦ I'm as tall as the door handle now! Measure me. ¦ Aku sudah satinggi gagang lawang! Ukur haja.
+=== kontak
+~ \b(nomor|nomer|no) ?(wa|hp|telepon|telpon|whatsapp|kamu|mu)\b|\b(ig|instagram|tiktok|facebook|fb|sosmed|medsos|whatsapp|wa|telegram)\b|phone number|social media
+a ¦ Nomor jangan disebar sembarangan, kata petugas waktu sosialisasi. Ketuk pintu saja, lebih cepat dibalas. ¦ Don't hand out your number carelessly, the officer told us. Just knock, you'll get a faster reply. ¦ Numur jangan disabar sambarangan, ujar patugas wayah susialisasi. Katuk lawang haja, labih lakas dibalas.
+sosmed ¦ Ada, tapi isinya cuma foto masakan dan ucapan selamat pagi. ¦ I have one, but it's all food photos and good morning wishes. ¦ Ada, tapi isinya photo masakan wan ucapan salamat pagi haja.
+k ¦ Kata Mama tidak boleh kasih nomor ke siapa-siapa. Ke Kakak juga. ¦ Mama says I can't give my number to anyone. Not even you. ¦ Ujar Mama kada bulih mambari numur ka siapa-siapa. Ka Kakak jua.
+=== pantun
+~ \bpantun\b
+! r=t
+a ¦ Beli langsat di Pasar Mabuun, pulangnya singgah membeli kain. || Kalau kamu rajin berkebun, jangan lupa bagi yang lain. ¦ Bought some langsat at Mabuun, stopped for cloth along the way. || If your garden's blooming soon, share a little every day. ¦ Manukar langsat di Pasar Mabuun, buliknya singgah manukar kain. || Amun ikam rajin bakabun, jangan lupa bagi nang lain.
+a ¦ Naik jukung menyusur hulu, berhenti sebentar mencari ikan. || Kalau datang jangan malu-malu, kopi dan wadai sudah disiapkan. ¦ Paddled upstream in the sun, stopped to fish where waters bend. || When you visit, don't be shy, son, there's coffee and cake for every friend. ¦ Naik jukung manyusur hulu, ampih satumat mancari iwak. || Amun datang jangan supan-supan dahulu, kupi wan wadai sudah kuandak.
+a ¦ Pagi-pagi menyiram cabai, cabainya merah tumbuh berderet. || Kalau hatimu belum damai, duduk dulu minum teh anget. ¦ Water the chillies early on, red ones standing in a line. || If your peace of mind is gone, sit and have some tea of mine. ¦ Baisukan manyiram lumbuk, lumbuknya habang tumbuh bajajar. || Amun hati ikam lagi sumpuk, duduk dahulu nginum teh sabantar.
+a ¦ Ke Kelua membeli itik, itiknya lari masuk ke parit. || Kalau bicara pilih yang baik, mulut itu pintu yang sempit. ¦ Bought a duck from Kelua town, it ran and hid inside a ditch. || Choose your words before they're down, a mouth's a door no one can switch. ¦ Ka Kalua manukar itik, itiknya bukah masuk ka parit. || Amun bapandir pilih nang baik, muntung itu lawang nang sampit.
+a ¦ Malam Minggu makan jagung, jagungnya hangus sebelah saja. || Bukan aku suka menyanjung, kamu memang enak diajak bicara. ¦ Roasted corn on Saturday night, only one side burnt and black. || I don't flatter, but I'm right, talking with you brings good luck back. ¦ Malam Minggu makan jagung, jagungnya hangit sabalah haja. || Lain aku katuju manyanjung, ikam mimang nyaman diajak bakisah jua.
+k ¦ Ada ayam naik sepeda, sepedanya jatuh ke kali. || Kakak jangan pulang dulu, ya, aku belum menang sekali. ¦ A chicken rode upon a bike, the bike fell in the river, splash. || Don't go home yet, if you like, I haven't won a single dash. ¦ Ada hayam naik sapida, sapidanya gugur ka kali. || Kakak jangan bulik dahulu, lah, aku balum manang sakali.
+=== nyanyi
+~ \b(nyanyi|menyanyi|bernyanyi|karaoke|sing|song)\b|\blagu( apa| nya| itu| ini|$)
+nyanyi ¦ Satu baris saja, ya. La la la... sudah. Sisanya berbayar. ¦ One line only. La la la... done. The rest costs money. ¦ Sabaris haja, lah. La la la... sudah. Sisanya babayar.
+a ¦ Suaraku cuma bagus di kamar mandi, itu pun kata embernya. ¦ My voice is only good in the bathroom, and that's just what the bucket says. ¦ Suaraku bagus di kamar mandi haja, itu gin ujar imbirnya.
+radio ¦ Itu dari radio tetangga. Seleranya bagus, volumenya yang tidak. ¦ That's the neighbour's radio. Good taste, bad volume. ¦ Itu matan radiu tatangga. Siliranya bagus, vulumnya nang kada.
+k ¦ Aku bisa lagu balonku! Tapi jumlah balonnya selalu berbeda. ¦ I can sing the balloon song! But the number of balloons keeps changing. ¦ Aku kawa lagu balunku! Tapi jumlah balunnya salalu lain.
+=== bolasiaran
+~ \b(timnas|liga|piala|juara|klub|gol|pemain bola|world cup|champions?|league)\b
+a ¦ Siapa pun yang main, aku menontonnya sampai habis. Tidurnya besok saja. ¦ Whoever plays, I watch to the end. Sleep can wait till tomorrow. ¦ Siapa haja nang main, aku manuntunnya sampai habis. Guringnya isuk haja.
+a ¦ Soal bola aku netral. Netral ke yang menang. ¦ In football I'm neutral. Neutral towards whoever wins. ¦ Soal bal aku nitral. Nitral ka nang manang.
+k ¦ Aku kalau main bola jadi kiper, Kak. Karena yang lain larinya kencang. ¦ I play goalkeeper. Because the others run too fast. ¦ Aku amun main bal jadi kipir, Kak. Karana nang lain bukahnya kancang.
+=== caramain
+~ (ini|this) (game|gim|permainan)|cara (main|bermain|naik|dapat)|tutorial|how (do i|to) play|what game
+a ¦ Kalau bingung, ketuk tanda tanya di pojok atas. Petunjuknya lebih sabar dari aku. ¦ If you're lost, tap the question mark in the top corner. It's more patient than I am. ¦ Amun bingung, katuk tanda takun di pujuk atas. Patunjuknya labih sabar pada aku.
+k ¦ Tekan tanda tanya di atas, Kak! Aku saja tahu. ¦ Press the question mark up there! Even I know that. ¦ Picik tanda takun di atas, Kak! Aku haja tahu.
+=== pembuat
+~ siapa( yang)? (buat|membuat|bikin|menciptakan|pembuat|ciptakan)|who (made|created|built)
+a ¦ Yang membuatku? Ibu dan Bapak, lah. Pertanyaanmu ada-ada saja. ¦ Who made me? Mum and Dad, of course. You ask the funniest things. ¦ Nang maulah aku? Mama wan Abah, pang. Patakunan ikam ada-ada haja.
+=== manusia
+~ kamu.*\b(manusia|nyata|asli|real|human)\b|^(manusia|nyata)$
+! f=robot
+=== carikerja
+~ \b(cari|dapat|lowongan|butuh|mencari|find|get)( a)? (kerja|kerjaan|pekerjaan|uang|duit|job|money|work)|di mana( bisa)? kerja|cara (cari|dapat|mendapatkan) (uang|duit)|(earn|make) money
+a ¦ Banyak jalannya. Mengojek, memancing, berkebun, atau melayani di warung. Asal mau, uangnya ikut. ¦ There are many ways. Give rides, fish, farm, or serve at the stall. If you're willing, money follows. ¦ Banyak jalannya. Maujik, maunjun, bakabun, atawa malayani di warung. Asal hakun, duitnya umpat.
+a ¦ Lihat papan kerja harian, tiap hari ada yang baru. Yang jujur bayarnya kadang pelan, tapi sampai. ¦ Check the daily job board, there's something new each day. Honest pay can be slow, but it arrives. ¦ Lihati papan gawi harian, saban hari ada nang hanyar. Nang jujur bayarnya kadang lambat, tapi sampai.
+k ¦ Aku dapat uang kalau gigiku copot, Kak. Kakak masih punya gigi? ¦ I get money when my teeth fall out. Do you still have teeth? ¦ Aku dapat duit amun gigiku tatanggal, Kak. Kakak masih baisi gigi?
+=== jualan
+~ ^aku.*\b(jualan|berjualan|dagang|berdagang|buka (warung|usaha|toko|lapak)|bisnis|usaha|business)\b
+a ¦ Bagus. Mulai kecil saja, yang penting tiap hari buka. Nini Aluh juga mulainya dari satu toples. ¦ Good. Start small, just open every day. Nini Aluh began with a single jar too. ¦ Bagus. Mulai halus haja, nang panting saban hari buka. Nini Aluh jua mulainya matan sabuting tuplis.
+a ¦ Nanti aku pembeli pertama. Pembeli pertama itu biasanya yang paling cerewet, jadi bersiaplah. ¦ I'll be your first customer. The first is usually the fussiest, so be ready. ¦ Kaina aku panukar partama. Panukar partama itu biasanya nang paling carawis, jadi basiaplah.
+=== negara
+~ \b(pemerintah|pejabat|korupsi|dprd|government|presiden|gubernur|bupati|wali kota|pemilu|pilkada|partai|politik|menteri|dpr|president|election|politics)\b
+a ¦ Kalau soal itu, aku ikut berita resmi saja. Di sini yang kupimpin cuma dapur. ¦ On that I just follow the official news. The only thing I govern here is the kitchen. ¦ Amun soal itu, aku umpat habar rasmi haja. Di sini nang kupimpin dapur haja.
+a ¦ Jangan politik dulu, nanti kopinya dingin. Cerita yang lain, yuk. ¦ No politics, the coffee will go cold. Let's talk about something else. ¦ Jangan pulitik dahulu, kaina kupinya dingin. Kisah nang lain, yuk.
+k ¦ Aku mau jadi presiden! Nanti hari Senin kuhapus. ¦ I want to be president! I'll abolish Mondays. ¦ Aku handak jadi prasidin! Kaina hari Sanayan kuhapus.
+=== rank
+~ \b(rank|ranked|mythic|epic|legend|ml|mobile legend|mobile legends|ff|pubg|push rank|winstreak|mabar)\b
+yuk ¦ Ayo, tapi timnya sudah lima. Kamu jadi pelatih dulu, tugasnya menyalahkan. ¦ Sure, but the team's already five. You be the coach. The job is blaming people. ¦ Ayu, tapi timnya sudah lima. Ikam jadi palatih dahulu, tugasnya manyalahakan.
+gim ¦ Masih di tengah. Naik dua, turun tiga. Seperti harga cabai. ¦ Still in the middle. Up two, down three. Like chilli prices. ¦ Masih di tangah. Naik dua, turun tiga. Kaya harga lumbuk.
+a ¦ Itu yang di HP, ya? Anak-anak sini kalau main itu, dipanggil makan pun tidak dengar. ¦ That's the phone one, right? When the kids here play it, they don't even hear the call for dinner. ¦ Itu nang di HP, lah? Kakanakan sini amun main itu, dikiau makan gin kada mandangar.
+k ¦ Mama cuma kasih tiga puluh menit, Kak. Rank-ku rank sabar. ¦ Mama only gives me thirty minutes. My rank is "patient". ¦ Mama mambari talung puluh manit haja, Kak. Rank-ku rank sabar.
+=== wisata
+~ \b(wisata|tempat (bagus|indah|menarik|jalan jalan|nongkrong|liburan|seru|keren)|jalan jalan ke mana|rekomendasi (tempat|wisata)|tourist|places? to (visit|go|see)|sightseeing)\b|ke mana( yang)? (enak|bagus|seru)|liburan ke mana
+a ¦ Coba ke {n}. Dari sini ke arah {ar}, kira-kira {jr}. Sudah kutandai di petamu. ¦ Try {n}. Head {ar} from here, about {jr}. I've marked it on your map. ¦ Cuba ka {n}. Matan sini ka arah {ar}, kira-kira {jr}. Sudah kutandai di pita ikam.
+umum ¦ Riam, gua, danau, semuanya ada. Buka peta di HP-mu, yang bertanda wisata itu bagus-bagus. ¦ Rapids, caves, lakes, we have them all. Open your phone map, the sights marked there are lovely. ¦ Riam, guha, danau, samunyaan ada. Buka pita di HP ikam, nang batanda wisata itu bagus-bagus.
+=== khas
+~ (makanan|masakan|kuliner|oleh oleh|kue|wadai|food|snack).*\b(khas|apa yang enak|yang enak|paling enak|andalan|sini|local|famous)\b|\bkhas (sini|tabalong|tanjung|banjar|daerah)|(wadai|kue) apa|local food|(makanan|masakan|kuliner).*\b(wajib|harus|dicoba)\b
+a ¦ Gangan paliat. Santannya kental, ikannya baung atau haruan. Di Kelua malah ada desa yang namanya Paliat. ¦ Gangan paliat. Thick coconut broth with baung or snakehead fish. There's even a village called Paliat in Kelua. ¦ Gangan paliat. Santannya likat, iwaknya baung atawa haruan. Di Kalua malah ada desa nang ngarannya Paliat.
+a ¦ Kalau wadai, coba bingka atau lamang. Kalau buah, langsat Tanjung, asal sedang musim. ¦ For cakes, try bingka or lamang. For fruit, Tanjung langsat, when it's in season. ¦ Amun wadai, cuba bingka atawa lamang. Amun buah, langsat Tanjung, asal lagi musim.
+k ¦ Pentol! Bukan khas sini, tapi khas aku. ¦ Meatballs! Not a local speciality, but my speciality. ¦ Pintul! Lain khas sini, tapi khas aku.
+=== gunung
+~ \b(gunung|bukit|pegunungan|meratus|mountains?|hills?)\b
+a ¦ Di timur itu Pegunungan Meratus. Pagi-pagi kelihatan biru, seperti baru dicuci. ¦ To the east are the Meratus Mountains. In the morning they look blue, as if freshly washed. ¦ Di timur itu Pagunungan Meratus. Baisukan kalihatan biru, kaya hanyar ditapas.
+k ¦ Kata Bapak di gunung ada awan yang bisa dipegang. Aku mau bawa pulang satu. ¦ Dad says there are clouds you can touch on the mountain. I want to take one home. ¦ Ujar Abah di gunung ada awan nang kawa dijapai. Aku handak mambawa bulik sabuting.
+=== sekolahmu
+~ (sekolah|kuliah|lulusan|sakulah|school|college).*\b(di mana|mana|apa|where)\b|\b(jurusan|lulusan) (apa|mana)
+! f=sekolah
+=== gurumu
+~ \b(guru|dosen|teacher)( nya| mu| kamu)?\b.*\b(galak|baik|cantik|ganteng|killer|siapa|strict|nice)\b
+a ¦ Dulu iya. Sekarang kalau ketemu di pasar, beliau yang menyapa duluan. ¦ Back then, yes. Now when we meet at the market, they greet me first. ¦ Bahari inggih. Wayah ini amun tatamu di pasar, sidin nang manyapa badahulu.
+k ¦ Baik, kok. Galaknya cuma kalau kami lupa PR. Jadi... lumayan sering. ¦ Nice, actually. Only strict when we forget homework. So... quite often. ¦ Baik, pang. Galaknya amun kami lupa PR haja. Jadi... lumayan rancak.
+=== belajar
+~ belajar apa|pelajaran apa|\b(pr|tugas)( nya| mu)? (apa|susah|banyak)|what are kamu (learning|studying)
+a ¦ Sudah lama tidak sekolah. Belajarnya sekarang dari kesalahan, gurunya lengkap. ¦ I left school long ago. Now I learn from mistakes, plenty of teachers there. ¦ Sudah lawas kada sakulah. Balajarnya wayah ini matan kasalahan, gurunya langkap.
+k ¦ Perkalian tujuh. Delapannya besok, kata Bu Guru jangan serakah. ¦ The seven times table. Eights are tomorrow, my teacher says don't be greedy. ¦ Parkalian pitu. Dalapannya isuk, ujar Bu Guru jangan sarakah.
+m ¦ Statistika. Aku dan angkanya masih tahap saling curiga. ¦ Statistics. The numbers and I are still suspicious of each other. ¦ Statistika. Aku lawan angkanya masih tahap saling curiga.
+=== akuujian
+~ \baku\b.*\b(ujian|ulangan|interview|wawancara|sidang|lamaran|tes|presentasi|lomba|tanding|exam|test)\b
+! h=3
+a ¦ Kudoakan lancar. Malam ini tidur yang cukup, otak itu tidak suka lembur. ¦ I'll pray it goes well. Sleep enough tonight, brains don't like overtime. ¦ Kudoaakan lancar. Malam ini guring nang cukup, utak itu kada katuju limbur.
+a ¦ Tarik napas, baca pelan-pelan, kerjakan yang mudah dulu. Itu nasihat yang dulu tidak kuikuti. ¦ Breathe, read slowly, do the easy ones first. That's the advice I never followed. ¦ Tarik hinak, baca lambat-lambat, gawi nang mudah dahulu. Itu nasihat nang bahari kada kuumpati.
+k ¦ Semangat, Kak! Kalau tidak tahu, pilih C. Kata kakak kelasku begitu. ¦ Good luck! If you don't know, pick C. That's what the older kids say. ¦ Samangat, Kak! Amun kada tahu, pilih C. Ujar kakak kalasku kaya itu.
+=== akucapek
+~ ^(aku |i m |im )?(baru )?(putus|diputusin|ditolak|patah hati|broken|heartbroken)( cinta| sama pacar| hati| pacar| kerja)?$|\baku\b.*\b(putus cinta|putus sama|patah hati|dipecat|phk)\b
+! f=sedih
+=== lanjut
+~ ^(?!lagi (apa|bagaimana|gimana|what))(terus|lalu|lanjut|lanjutkan|lanjutin|teruskan|habis itu|kemudian|selanjutnya|apa lagi|ada lagi|cerita lagi|lagi|imbah tu|and then|go on|continue|what else|then|tell me more|more)( (apa|bagaimana|ceritanya|cerita|nya|gimana|what))*$
+! f=lanjut
+ganti ¦ Yang itu sudah habis ceritanya. Yang lain saja, ya. ¦ That story's finished. Let me tell you another. ¦ Nang itu sudah habis kisahnya. Nang lain haja, lah.
+ganti ¦ Terus ayamnya bertelur. Sudah, ganti cerita. ¦ And then the chicken laid an egg. Right, new story. ¦ Tarus hayamnya bahintalu. Sudah, baganti kisah.
+bingung ¦ Terus... ya begitu. Ceritaku pendek, umurnya yang panjang. ¦ And then... that's it. My stories are short, it's my life that's long. ¦ Tarus... ya kaya itu. Kisahku handap, umurnya nang panjang.
+=== oh
+~ ^(oh|o|ooh|uh|hm+|hmm+|ah|eh|baiklah|owalah|oalah|noted|i see|got it|begitu|gitu|paham|mengerti|benar juga|betul juga|(oh )?(iya|ya)( juga| sih| ya)+|oh (begitu|gitu|iya|ya|okay|ok|paham|i see)( ya)?|interesting|menarik)$
+! f=oh
+a ¦ Iya, begitulah kira-kira. ¦ Yes, that's about it. ¦ Inggih, kaya itu pang kira-kira.
+a ¦ Begitu ceritanya. Sekarang giliranmu, ada cerita apa? ¦ That's the story. Your turn now, what's new? ¦ Kaya itu kisahnya. Wayah ini giliran ikam, ada kisah apa?
+a ¦ Kamu pendengar yang baik. Jarang ada yang mengangguk sampai selesai. ¦ You're a good listener. Few people nod to the end. ¦ Ikam pandangar nang baik. Jarang ada nang baangguk sampai tuntung.
+k ¦ Kakak kalau bilang begitu mukanya lucu. ¦ You look funny when you say that. ¦ Kakak amun mamadah kaya itu muhanya lucu.
+=== serius
+~ ^(kamu )?(serius|beneran|sungguh|sungguhan|yang benar|masa|masa sih|masak|really|seriously|for real|no way|bujur|bujuran)( kamu| itu| saja)?$|\b(bohong|ngibul|boong|hoaks|hoax|dusta|lying|liar|bungul)\b|tidak percaya|don t believe
+! r=k
+a ¦ Serius. Kalau bohong, biar sandalku hilang sebelah. ¦ Seriously. If I'm lying, may I lose one sandal. ¦ Bujuran. Amun badusta, biar sandalku hilang sabalah.
+a ¦ Betul, lah. Tanya saja ayamku, dia saksinya. ¦ It's true. Ask my chicken, it was there. ¦ Bujur, pang. Takuni haja hayamku, inya saksinya.
+k ¦ Sumpah kelingking, Kak! Kelingkingku tidak pernah bohong. ¦ Pinky promise! My pinky never lies. ¦ Janji kilingking, Kak! Kilingkingku kada suah badusta.
+=== kamusendiri
+~ ^(kalau |amun )?(kamu|pian)( sendiri| saurang)?( bagaimana)?$|(what|how) about kamu|^and kamu$|^(kamu )?(sehat|waras)( selalu)?$
+! f=kabar
+=== ultah
+~ selamat ulang tahun|happy birthday|^hbd
+! r=t
+a ¦ Lho, ulang tahunku bukan hari ini. Tapi kalau ada kuenya, boleh sekarang. ¦ My birthday isn't today. But if there's cake, today is fine. ¦ Lah, ulang tahunku lain hari ini. Tapi amun ada kuihnya, bulih wayah ini.
+k ¦ Aku ulang tahun?! Mana kuenya? ¦ It's my birthday?! Where's the cake? ¦ Aku ulang tahun?! Mana kuihnya?
+=== tahunbaru
+~ (selamat |happy )tahun baru|happy new year|salamat tahun hanyar
+! r=t
+a ¦ Selamat tahun baru juga, {nama}. Semoga rezekinya rajin mengetuk pintu. ¦ Happy New Year to you too, {nama}. May good fortune knock often. ¦ Salamat tahun hanyar jua, {nama}. Mudahan rajakinya rajin mangatuk lawang.
+=== lebaran
+~ (idul fitri|idul adha|lebaran|labaran|mohon maaf lahir|minal aidin|eid mubarak|happy eid)
+a ¦ Selamat Lebaran. Mohon maaf lahir batin, ya. Ketupatnya jangan ditolak. ¦ Happy Eid. Forgive my mistakes. And don't refuse the ketupat. ¦ Salamat hari raya. Mohon maaf lahir batin, lah. Katupatnya jangan ditulak.
+=== harisuci
+~ selamat (natal|nyepi|waisak|imlek|galungan|paskah|hari raya|puasa|berpuasa|menunaikan|hari)|merry christmas|happy (easter|holidays|ramadan|lunar)
+a ¦ Selamat juga untukmu dan keluarga, {nama}. Semoga semua sehat dan rukun. ¦ The same to you and your family, {nama}. May everyone be healthy and at peace. ¦ Salamat jua gasan ikam wan kaluarga, {nama}. Mudahan samunyaan sihat wan rukun.
+=== pamit2
+~ ^(aku )?(sudah|udahan|dah|sudahan) dulu$|^(aku )?(mau )?(balik|cabut|jalan|berangkat|kerja|pulang|tidur|pergi|duluan|off|tulak|bulik)( dulu)?$|(sampai|see) (nanti|besok|kamu|later|ketemu|jumpa)|gotta go|^i (have to|should|must|need to) (go|leave)|^aku dulu$|selamat (tidur|istirahat)|good night kamu|^aku (mau )?(ke|balik ke) \p{L}+ dulu$
+! f=pamit
+=== gaji
+~ \b(gaji|penghasilan|pendapatan|salary|income)\b|^cukup (untuk|buat)\b
+a ¦ Cukup untuk makan, kurang untuk pamer. ¦ Enough to eat, not enough to show off. ¦ Cukup gasan makan, kurang gasan bagaya.
+a ¦ Lewat saja, Nak. Datangnya tanggal satu, perginya tanggal dua. ¦ It just passes through. Comes on the first, leaves on the second. ¦ Lalu haja. Datangnya tanggal satu, tulaknya tanggal dua.
+k ¦ Uang jajanku dua ribu sehari. Itu rahasia perusahaan. ¦ My pocket money is two thousand a day. That's a trade secret. ¦ Duit jajanku dua ribu sahari. Itu rahasia parusahaan.
+=== rumahmu
+~ rumah (kamu|mu|pian|nya) (yang )?(di )?mana|(di mana|mana|where is) (rumah|your house)( kamu| mu| nya)?$|kamu tinggal di mana|where do kamu live
+a ¦ Ini rumahku. Kamu sedang duduk di dalamnya. ¦ This is my house. You're sitting in it. ¦ Ini rumahku. Ikam lagi duduk di dalamnya.
+l ¦ Tidak jauh dari sini. Yang pagarnya belum dicat itu. ¦ Not far from here. The one with the unpainted fence. ¦ Kada jauh matan sini. Nang pagarnya balum dicat itu.
+=== jamtidur
+~ (bangun|tidur|guring) (jam|pukul) berapa|what time do kamu (wake|sleep|get up)|begadang
+a ¦ Bangun sebelum ayam. Kadang ayamnya yang kubangunkan. ¦ Up before the chickens. Sometimes I'm the one who wakes them. ¦ Bangun sabalum hayam. Kadang hayamnya nang kubangunakan.
+m ¦ Niatnya jam sepuluh. Tahu-tahu sudah jam satu, layarnya masih menyala. ¦ I plan for ten. Suddenly it's one and the screen's still on. ¦ Niatnya jam sapuluh. Tahu-tahu sudah jam satu, layarnya masih banyala.
+k ¦ Jam sembilan harus tidur. Jam sembilan itu cepat sekali datangnya. ¦ Bed at nine. Nine o'clock comes so fast. ¦ Jam sambilan musti guring. Jam sambilan itu lakas banar datangnya.
+=== padam
+~ mati lampu|(listrik|lampu)( nya)? (mati|padam)|pemadaman|blackout|power (cut|outage)
+a ¦ Kalau padam, lilin ada di laci, kipasnya pakai tutup panci. Hidup tetap jalan. ¦ When the power's out, candles are in the drawer and a pot lid is the fan. Life goes on. ¦ Amun pajah, lilin ada di laci, kipasnya pakai tutup rinjing. Hidup tatap bajalan.
+k ¦ Kalau mati lampu kami main bayangan tangan. Aku bisa bikin buaya. ¦ When the lights go out we make hand shadows. I can do a crocodile. ¦ Amun mati lampu kami main bayangan tangan. Aku kawa maulah buhaya.
+=== sinyal
+~ \b(sinyal|signal|internet|lemot|jaringan)\b
+a ¦ Sinyal di sini paling bagus di dekat jemuran. Jangan tanya kenapa. ¦ The signal is best next to the clothesline. Don't ask why. ¦ Sinyal di sini paling bagus di parak jamuran. Jangan takuni kanapa.
+=== banjirku
+~ (air|sungai)( nya)? (naik|meluap|pasang|tinggi)|takut banjir
+a ¦ Kalau air naik sampai anak tangga kedua, barang kami angkat. Sudah hafal urutannya, yang pertama selalu beras. ¦ When the water reaches the second step, we lift our things. We know the order, rice always goes first. ¦ Amun banyu naik sampai anak tangga kadua, barang kami angkat. Sudah hapal urutannya, nang partama salalu baras.

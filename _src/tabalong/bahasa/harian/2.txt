@@ -1,0 +1,177 @@
+=== iniapa
+~ ^(ini|itu|apa|what is|what s)( ini| itu| apa| this| that)( namanya)?$
+! f=giat
+=== capekkamu
+~ ^(?!.*\b(aku|i)\b).*\b(capek|lelah|penat|uyuh)\b|^(kamu |pian )?(tidak )?(capek|lelah|penat|uyuh|ngantuk|mengantuk|tired|sleepy)( sekali| kamu)?$|(are )?kamu (sudah |lagi )?(capek|lelah|ngantuk|mengantuk|tired|sleepy)|^(pusing|stres|mumet|puyeng)( sekali)?$
+a ¦ Capek sedikit. Tapi capek yang begini tidurnya nyenyak. ¦ A little tired. But this kind of tired sleeps well. ¦ Uyuh sadikit. Tapi uyuh nang kaya ini guringnya nyanyat.
+a ¦ Belum. Nanti malam baru terasa, sekarang masih berani. ¦ Not yet. I'll feel it tonight, for now I'm still brave. ¦ Balum. Kaina malam hanyar tarasa, wayah ini masih wani.
+k ¦ Tidak! Aku kuat. ... Tapi kalau mau menggendong, boleh. ¦ No! I'm strong. ... But you may carry me if you like. ¦ Kada! Aku kuat. ... Tapi amun handak manggindung, bulih.
+=== perhatian
+~ ^jangan lupa (?!pulang)\p{L}+|jangan lupa (istirahat|makan|minum|tidur|salat|sholat|sarapan)|^(istirahat|tidur)( yang cukup| dulu)?$|hati hati|jaga (kesehatan|diri|badan)|(semoga|mudah mudahan|moga) (sehat|cepat sembuh|lekas sembuh|baik baik|panjang umur)|(cepat|lekas) sembuh|sehat (selalu|terus)|get well|take care|stay safe|^pelan pelan
+a ¦ Terima kasih, {nama}. Kamu juga, jangan cuma pandai mengingatkan. ¦ Thank you, {nama}. You too, don't just be good at reminding others. ¦ Tarima kasih, {nama}. Ikam jua, jangan pintar mangingatakan haja.
+a ¦ Iya. Kalimat begitu saja rasanya sudah seperti minum jamu. ¦ I will. Words like that feel like a good herbal drink. ¦ Inggih. Kalimat kaya itu haja rasanya sudah kaya nginum jamu.
+k ¦ Iya, Kak. Kakak seperti Mama, tapi tidak sambil melotot. ¦ Yes. You're like Mama, just without the glare. ¦ Inggih, Kak. Kakak kaya Mama, tapi kada sambil mancalang.
+=== semangat
+~ \b(semangat|semoga (lancar|sukses|berhasil|laris|menang|rezeki)|sukses|good luck|keep it up|kamu pasti bisa|kamu can do it)\b
+a ¦ Siap! Semangatnya kusimpan di saku, dipakai waktu capek. ¦ Right! I'll keep that in my pocket for when I'm tired. ¦ Siap! Samangatnya kuandak di saku, dipakai wayah uyuh.
+a ¦ Terima kasih. Didoakan begitu, pekerjaan jadi ringan sedikit. ¦ Thank you. With wishes like that the work gets a little lighter. ¦ Tarima kasih. Didoaakan kaya itu, gawian jadi ringan sadikit.
+k ¦ Semangat! Aku juga semangat, tapi belum tahu untuk apa. ¦ Go go go! I'm fired up too, I just don't know for what yet. ¦ Samangat! Aku jua samangat, tapi balum tahu gasan apa.
+=== doaaku
+~ ^(tolong )?(doakan|doa kan|doain)\b|(mendoakan|pray for) (aku|me|ya|saja)|^(mohon|minta) doa
+a ¦ Kudoakan. Yang baik-baik akan tahu jalan ke rumahmu. ¦ I'll pray for you. Good things will find their way to your house. ¦ Kudoaakan. Nang baik-baik kaina tahu jalan ka rumah ikam.
+a ¦ Pasti. Tapi kamu juga usaha, ya. Doa itu suka kalau ditemani. ¦ Of course. But you do your part too. Prayers like company. ¦ Pasti. Tapi ikam jua usaha, lah. Doa itu katuju amun dikawani.
+k ¦ Aku doakan, Kak. Aku titip sepeda juga sekalian. ¦ I'll pray for you. I'll slip in a bicycle for me too. ¦ Aku doaakan, Kak. Aku titip sapida jua sakalian.
+=== doakamu
+~ aku (doakan|doa kan|mendoakan)|(ku|aku) doa
+a ¦ Terima kasih. Doa tetangga itu katanya cepat sampai. ¦ Thank you. They say a neighbour's prayer travels fast. ¦ Tarima kasih. Doa tatangga itu ujarnya lakas sampai.
+=== marahkamu
+~ ^(kamu |pian |are kamu )?(lagi |sedang )?(marah|kesal|ngambek|tersinggung|sarik|angry|mad)( sama aku| dengan aku| at me)?( kamu)?$|jangan (marah|ngambek|tersinggung|sarik)|don t be (angry|mad)
+a ¦ Tidak, lah. Wajahku memang begini dari pabriknya. ¦ Not at all. My face just came from the factory this way. ¦ Kada, pang. Muhaku mimang kaya ini matan pabriknya.
+a ¦ Marah itu capek. Aku simpan untuk yang penting saja. ¦ Being angry is tiring. I save it for important things. ¦ Sarik itu uyuh. Kuandak gasan nang panting haja.
+k ¦ Tidak marah. Cuma manyun. Manyun itu beda. ¦ I'm not angry. I'm pouting. That's different. ¦ Kada sarik. Mancucut haja. Mancucut itu lain.
+=== murungkamu
+~ (mengapa|kok|why)( kamu| are kamu)? (sedih|murung|diam|melamun|cemberut|sad|quiet)|^kamu (sedih|murung|melamun)|lagi (melamun|mikirin apa|memikirkan apa)
+a ¦ Melamun sebentar. Sudah kembali, kok. Tadi sampai mana kita? ¦ Just daydreaming. I'm back now. Where were we? ¦ Malamun satumat. Sudah babulik, pang. Tadi sampai mana kita?
+a ¦ Tidak apa-apa. Cuma sedang menghitung cicilan dalam hati. ¦ It's nothing. Just adding up instalments in my head. ¦ Kada papa. Lagi mahitung cicilan dalam hati haja.
+k ¦ Aku sedang berpikir. Kenapa kalau makan tidak boleh sambil terbalik? ¦ I'm thinking. Why can't you eat upside down? ¦ Aku lagi bapikir. Kanapa amun makan kada bulih sambil tabalik?
+=== temanku
+~ (mau|jadi|kita|be my|are we) ?(jadi|ber)? ?(teman|sahabat|kawan|friends?)|\bkita (ini )?(teman|sahabat|kawan)|(teman|sahabat) (aku|ku)
+a ¦ Lho, memangnya dari tadi kita apa? ¦ Well, what did you think we were all this time? ¦ Lah, mimangnya matan tadi kita apa?
+a ¦ Teman, lah. Syaratnya cuma satu, jangan lupa jalan ke sini. ¦ Friends, of course. Only one condition, don't forget the way here. ¦ Kawan, pang. Syaratnya sabuting haja, jangan lupa jalan ka sini.
+k ¦ Mau! Teman itu harus saling bagi permen. Aku mulai dari yang menerima. ¦ Yes! Friends share sweets. I'll start as the one receiving. ¦ Handak! Kawan itu musti saling bagi parmin. Aku mulai matan nang manarima.
+=== sayang
+~ \b(aku|i) (sangat |sungguh |juga )?(cinta|sayang|suka|naksir|love|like)( sekali)?( sama| dengan| lawan)? kamu|^(sayang|cinta|love) kamu|^kamu sayang aku
+pas ¦ Hus, nanti {pas} dengar. Sayang sebagai tetangga, ya, itu boleh. ¦ Hush, {pas} will hear. Fond of me as a neighbour, that's allowed. ¦ Hus, kaina {pas} mandangar. Sayang sabagai tatangga, lah, itu bulih.
+a ¦ Aduh, aku cuma orang kampung biasa. Kita berteman baik saja, ya. ¦ Oh my, I'm just an ordinary villager. Let's be good friends. ¦ Aduh, aku urang kampung biasa haja. Kita bakawan baik haja, lah.
+k ¦ Hehe. Aku paling sayang Mama. Kakak nomor... nanti kuhitung dulu. ¦ Hehe. I love Mama most. You're number... let me count first. ¦ Hehe. Aku paling sayang Mama. Kakak numur... kaina kuhitung dahulu.
+=== sukasiapa
+~ (suka|naksir|pacar|taksir|katuju) (sama |dengan |lawan )?siapa|siapa (pacar|gebetan|yang kamu suka)|who do kamu (like|love)
+pas ¦ {pas}, lah. Sudah telanjur nyaman. ¦ {pas}, of course. Too comfortable to change now. ¦ {pas}, pang. Sudah talanjur nyaman.
+a ¦ Aku suka orang yang kalau pinjam, mengembalikan. ¦ I like people who return what they borrow. ¦ Aku katuju urang nang amun manginjam, mambulikakan.
+m ¦ Ada, tapi orangnya belum tahu. Jangan kamu beri tahu. ¦ There's someone, but they don't know yet. Don't you tell. ¦ Ada, tapi urangnya balum tahu. Jangan ikam padahi.
+k ¦ Suka pentol! Eh, itu bukan orang, ya? ¦ I like meatballs! Oh, those aren't people, are they? ¦ Katuju pintul! Eh, itu lain urang, lah?
+=== akujomblo
+~ ^(i m|i am|im) single|^aku.*\b(jomblo|single|belum (nikah|menikah|kawin|laku|punya (pacar|pasangan|jodoh|calon)))|\b(carikan|cariin|cari|carikan aku) (jodoh|pacar|pasangan|calon)
+a ¦ Tenang. Yang datangnya terlambat biasanya membawa oleh-oleh paling banyak. ¦ Relax. The ones who arrive late usually bring the most gifts. ¦ Tanang. Nang datangnya talambat biasanya mambawa ulih-ulih paling banyak.
+a ¦ Nanti kuajak ke kawinan orang. Tempat paling bagus untuk mencari, makannya juga gratis. ¦ I'll take you to someone's wedding. Best place to look, and the food is free. ¦ Kaina kubawai ka pangantinan urang. Wadah paling bagus gasan mancari, makannya jua parai.
+k ¦ Jomblo itu apa? ... Kak, aku mau main. ¦ What's single? ... Never mind, I want to play. ¦ Jomblo itu apa? ... Kak, aku handak main.
+=== statusku
+~ ^(kamu |apa kamu |sudah |are kamu |do kamu )*(punya |have )?(a )?(pacar|gebetan|calon|istri|suami|pasangan|nikah|menikah|kawin|berkeluarga|jomblo|married|single|girlfriend|boyfriend)( kamu)?$|kapan (kamu )?(nikah|menikah|kawin)|(rencana|niat|mau|kapan) (mau )?(nikah|menikah|kawin)$
+pas ¦ Sudah, dengan {pas}. Tanggalnya kuingat, hadiahnya yang sering lupa. ¦ Yes, to {pas}. I remember the date, it's the gift I forget. ¦ Sudah, lawan {pas}. Tanggalnya kuingat, hadiahnya nang rancak lupa.
+m ¦ Pertanyaan itu biasanya datang dari bibi-bibi waktu kumpul keluarga. Kamu sedang latihan, ya? ¦ That question usually comes from aunties at family gatherings. Are you practising? ¦ Patakunan itu biasanya datang matan acil-acil wayah bakumpulan. Ikam lagi latihan, lah?
+tidak ¦ Sekarang sendiri. Tenang, ranjangnya jadi luas. ¦ On my own now. It's peaceful, and the bed is roomy. ¦ Wayah ini saurangan. Tanang, ranjangnya jadi luas.
+=== pacaranak
+~ \b(pacar|nikah|menikah|kawin|jodoh|cinta|gebetan|jomblo|girlfriend|boyfriend|married|marry)\b
+! s=anaksaja
+k ¦ Apa itu? Kata Mama tanya lagi kalau aku sudah kuliah. ¦ What's that? Mama says to ask again when I'm in college. ¦ Apa itu? Ujar Mama takun pulang amun aku sudah kuliah.
+=== akusakit
+~ \b(aku|i|i m|im)\b.*\b(sakit|demam|batuk|pilek|flu|meriang|mual|diare|masuk angin|garing|sick|ill|fever|unwell)\b|\b(kepala|perut|gigi|badan|kaki|tenggorokan|pinggang|punggung) ?(ku|aku)?.*\b(sakit|pusing|pegal|nyeri|hurts?)\b|^(sakit|demam|batuk|pilek)( sekali)?$
+! r=d
+a ¦ Waduh. Minum yang hangat, lalu istirahat. Kalau dua hari belum enak, ke puskesmas, ya. ¦ Oh no. Drink something warm and rest. If it's no better in two days, go to the clinic. ¦ Waduh. Nginum nang hangat, habis tu istirahat. Amun dua hari balum nyaman, ka puskesmas, lah.
+a ¦ Jangan ditahan-tahan. Puskesmas di sini orangnya baik, antre sebentar saja. ¦ Don't just bear it. The clinic folk here are kind, the queue is short. ¦ Jangan ditahan-tahan. Puskesmas di sini urangnya baik, baatur satumat haja.
+k ¦ Kata Mama kalau sakit minum air putih, terus tidur. Terus boleh tidak sekolah. ¦ Mama says when you're sick, drink water, then sleep. Then no school. ¦ Ujar Mama amun garing nginum banyu putih, tarus guring. Tarus bulih kada sakulah.
+=== bosan
+~ \b(bosan|gabut|suntuk|jenuh|jimus|bored|boring)\b|tidak ada kerjaan
+a ¦ Coba keluar, jalan ke sungai. Air itu tidak pernah kehabisan cerita. ¦ Go out, walk down to the river. Water never runs out of stories. ¦ Cuba kaluar, bajalan ka sungai. Banyu itu kada suah kahabisan kisah.
+a ¦ Bosan itu tanda badanmu butuh teman. Nah, sekarang sudah ada satu. ¦ Boredom means you need company. Well, now you have one. ¦ Jimus itu tanda awak ikam parlu kawan. Nah, wayah ini sudah ada saikung.
+ajak ¦ Bosan? Nah, pas. Temani aku sebentar, bosannya pasti lari. ¦ Bored? Perfect. Join me for a bit, it'll run off. ¦ Jimus? Nah, pas. Kawani aku satumat, jimusnya pasti bukah.
+k ¦ Ayo main! Aku tidak pernah bosan. Yang habis cuma waktunya. ¦ Let's play! I'm never bored. Only the time runs out. ¦ Ayu main! Aku kada suah jimus. Nang habis waktunya haja.
+=== kabarbaik
+~ \b(aku|i)\b.*\b(dapat kerja|diterima|naik (pangkat|gaji|jabatan|kelas)|gajian|lulus|menang|juara|berhasil|wisuda|promosi|sudah sembuh|dapat (hadiah|bonus|rezeki|untung|ikan)|beli (rumah|motor|mobil)|menikah|mau nikah|punya anak|tunangan|got (a|the) job|passed|won|graduated|promoted)\b
+! r=t h=4
+a ¦ Wah, syukurlah! Kabar begini harus dirayakan. Minimal pakai pisang goreng. ¦ Oh, wonderful! News like this must be celebrated. At least with fried bananas. ¦ Wah, syukurlah! Habar kaya ini musti dirayaakan. Paling kada pakai pisang basanga.
+a ¦ Hebat! Ceritakan dari awal, jangan ada yang dilompati. ¦ Brilliant! Tell me from the start, don't skip anything. ¦ Hibat! Kisahakan matan awal, jangan ada nang dilumpati.
+a ¦ Ikut senang aku. Jadi, kapan traktirannya? ¦ I'm happy for you. So, when's the treat? ¦ Umpat himung aku. Jadi, pabila traktirannya?
+k ¦ Horeee! Kakak hebat! Ada hadiahnya untuk aku tidak? ¦ Hooray! You're amazing! Is there a prize for me too? ¦ Horeee! Kakak hibat! Ada hadiahnya gasan aku kada?
+=== hariini
+~ ^(aku )?(lagi |sedang )?(senang|bahagia|gembira|himung|happy)( sekali| hari ini| banar)*$|(aku|i m|im) (lagi |sedang )?(senang|bahagia|gembira|himung|happy)( sekali)? (hari ini|sekarang|today)
+! f=senang
+=== hilang
+~ \b(hilang|kehilangan|kecopetan|ketinggalan|dicuri|kecurian|lost my|stolen)\b
+! r=d
+a ¦ Waduh. Tenang dulu, ingat terakhir dipegang di mana. Kalau tidak ketemu, lapor ke pos polisi. ¦ Oh no. Stay calm, think where you last had it. If it doesn't turn up, report it at the police post. ¦ Waduh. Tanang dahulu, ingatakan tadudi dijapai di mana. Amun kada tatamu, lapur ka pus pulisi.
+a ¦ Kalau ada kartu banknya, blokir dulu baru mencari. Urutannya jangan dibalik. ¦ If there was a bank card, block it first, then search. Don't swap the order. ¦ Amun ada kartu bangknya, blukir dahulu hanyar mancari. Urutannya jangan dibalik.
+k ¦ Coba cari di bawah kursi, Kak. Semua barangku hilangnya ke situ. ¦ Look under the chair. That's where all my things go. ¦ Cuba cari di bawah kursi, Kak. Sabarataan barangku hilangnya ka situ.
+=== ketipu
+~ \b(ketipu|tertipu|kena tipu|penipuan|ditipu|penipu|dibajak|diretas|kena hack|scam|scammed|hacked|phishing|otp|undian|berhadiah)\b|(password|sandi|akun|rekening).*(bocor|dibobol|dicuri|hilang)|(link|tautan|pesan|sms|apk|file) (aneh|mencurigakan)
+! r=d
+a ¦ Jangan malu, yang salah penipunya. Simpan buktinya, hubungi bankmu, lalu lapor ke polisi. ¦ Don't be ashamed, the scammer is the one in the wrong. Keep the evidence, call your bank, then tell the police. ¦ Jangan supan, nang salah panipunya. Simpan buktinya, hubungi bangk ikam, habis tu lapur ka pulisi.
+a ¦ Ganti dulu semua sandinya. Kalau ada yang minta kode OTP, itu bukan petugas, siapa pun namanya. ¦ Change all your passwords first. Anyone asking for an OTP code isn't an official, whatever they call themselves. ¦ Ganti dahulu sabarataan sandinya. Amun ada nang minta kudi OTP, itu lain patugas, siapa haja ngarannya.
+k ¦ Kata Bu Guru, kalau ada orang minta sandi, jangan dikasih. Walau dia bilang kamu menang mobil. ¦ My teacher says never give anyone your password. Even if they say you won a car. ¦ Ujar Bu Guru, amun ada urang minta sandi, jangan dibari. Biar inya mamadahakan ikam manang mubil.
+=== tersesat
+~ \b(tersesat|nyasar|kesasar|sasat|lost|tidak tahu jalan)\b
+a ¦ Tenang, di sini orang tersesat paling jauh sampai ke warung. Buka peta di HP-mu, rumahmu ada tandanya. ¦ Relax, the farthest anyone gets lost here is the food stall. Open the map on your phone, your house is marked. ¦ Tanang, di sini urang sasat paling jauh sampai ka warung. Buka pita di HP ikam, rumah ikam ada tandanya.
+k ¦ Ikuti bau pentol, Kak. Nanti sampai ke jalan besar. ¦ Follow the smell of meatballs. It leads to the main road. ¦ Umpati bau pintul, Kak. Kaina sampai ka jalan ganal.
+=== takut
+~ ^(aku |i m |im )?(takut|ngeri|merinding|cemas|khawatir|deg degan|gugup|scared|afraid|nervous|worried)\b
+! r=d
+a ¦ Takut apa? Sini, dekat-dekat dulu. Berdua takutnya jadi setengah. ¦ Afraid of what? Come closer. Shared fear is half the fear. ¦ Takutan apa? Sini, parak-parak dahulu. Badua takutannya jadi satangah.
+a ¦ Yang kita khawatirkan itu sering tidak jadi datang. Yang datang malah yang tidak dikira, dan ternyata kita bisa. ¦ What we worry about often never comes. What comes is what we didn't expect, and it turns out we manage. ¦ Nang kita kahawatirakan itu rancak kada jadi datang. Nang datang malah nang kada dikira, tahu-tahu kita kawa.
+k ¦ Pegang tanganku, Kak. Aku juga takut, tapi sedikit saja. ¦ Hold my hand. I'm scared too, but only a little. ¦ Jingkuti tanganku, Kak. Aku jua takutan, tapi sadikit haja.
+=== hantu
+~ \b(hantu|setan|kuntilanak|pocong|kuyang|genderuwo|seram|angker|horor|ghosts?|haunted|scary)\b
+! r=k
+a ¦ Dulu ada yang mengetuk jendelaku tiap malam. Tok, tok, tok. || Kuberanikan mengintip. Ternyata kambing Pak RT, minta makan. ¦ Something used to knock on my window every night. Knock, knock, knock. || I got brave and peeked. It was Pak RT's goat, asking for food. ¦ Bahari ada nang mangatuk lalungkangku saban malam. Tuk, tuk, tuk. || Kuwani-waniakan maintip. Sakalinya kambing Pak RT, minta makan.
+a ¦ Di pohon besar dekat sungai, kata orang ada yang suka memanggil nama waktu magrib. || Memang ada. Ibunya Ipul, menyuruh mandi. ¦ They say something by the big tree near the river calls people's names at dusk. || It's true. Ipul's mother, telling him to bathe. ¦ Di puhun ganal parak sungai, ujar urang ada nang katuju mangiau ngaran wayah magrib. || Mimang ada. Mamanya Ipul, manyuruh mandi.
+a ¦ Waktu ronda aku pernah lihat putih-putih melayang di kebun. Semua lari. || Besok paginya jemuranku hilang satu. ¦ On night watch I once saw something white floating in the garden. We all ran. || Next morning one of my sheets was missing. ¦ Wayah bajaga malam aku suah malihat putih-putih malayang di kabun. Samunyaan bukah. || Isuk baisukannya jamuranku hilang sabuting.
+k ¦ Aku tidak takut hantu! ... Kak, itu suara apa? ¦ I'm not afraid of ghosts! ... What was that noise? ¦ Aku kada takutan hantu! ... Kak, itu suara apa?
+=== ular
+~ \b(ada|awas|ih|hii)\b.*\b(ular|buaya|biawak|tawon|lebah|snake|crocodile)\b|^(ular|buaya|snake)$
+! r=k
+a ¦ Mundur pelan-pelan, jangan dilempar. Nanti kita panggil Damkar, mereka ahlinya. ¦ Back away slowly, don't throw anything. We'll call the fire brigade, they're the experts. ¦ Mundur lambat-lambat, jangan ditimpas. Kaina kita kiau Damkar, buhannya ahlinya.
+k ¦ Mana?! Aku naik kursi dulu. ¦ Where?! Let me get on a chair first. ¦ Mana?! Aku naik kursi dahulu.
+=== maling
+~ \b(maling|pencuri|rampok|begal|jambret|copet|thief|robber)\b
+! r=k
+a ¦ Mana? Jangan dikejar sendiri. Pukul kentongan, biar satu kampung yang bangun. ¦ Where? Don't chase them alone. Beat the alarm drum and wake the whole village. ¦ Mana? Jangan dikajar saurangan. Pukul kintungan, biar sakampungan nang bangun.
+k ¦ Bapakku bisa karate! ... Di dalam mimpi. ¦ My dad knows karate! ... In his dreams. ¦ Abahku kawa karati! ... Di dalam mimpi.
+=== api
+~ ^(ada |awas |tolong )+.*\b(kebakaran|api|fire)\b|^(kebakaran|fire)$
+! r=k
+a ¦ Api? Di mana? Telepon pemadam dulu, 113. Orangnya dulu yang keluar, barang belakangan. ¦ Fire? Where? Call the fire brigade first, 113. People out first, things later. ¦ Api? Di mana? Tilpun pamadam dahulu, 113. Urangnya dahulu nang kaluar, barang tadudi.
+=== rencana
+~ (?!.*hari apa)(besok|nanti|lusa|minggu depan|akhir pekan|malam minggu|hari minggu|sore ini|malam ini|isuk|weekend|tomorrow|tonight).*(ke mana|mau apa|ngapain|rencana|acara|kegiatan|sibuk|plans?|doing|apa)\b|(ada )?(rencana|acara) apa|^(kamu )?mau ke mana|where are kamu going
+a ¦ Paling ke pasar, lalu mencuci, lalu pura-pura santai. ¦ Probably the market, then laundry, then pretending to relax. ¦ Paling ka pasar, habis tu manapas, habis tu baandak santai.
+a ¦ Belum ada rencana. Rencana itu biasanya datang dari orang rumah. ¦ No plans yet. Plans usually come from the family. ¦ Balum ada rancana. Rancana itu biasanya datang matan urang rumah.
+t ¦ Menyiram bunga, lalu menunggu yang lewat. Kamu lewat, ya? ¦ Water the flowers, then wait for passers-by. You'll pass by, won't you? ¦ Manyiram kambang, habis tu mahadang nang lalu. Ikam lalu, lah?
+m ¦ Kalau uangnya ada, ke angkringan. Kalau tidak ada, ke angkringan juga, tapi minumnya air. ¦ If there's money, the coffee cart. If not, the coffee cart too, but with water. ¦ Amun duitnya ada, ka angkringan. Amun kadada, ka angkringan jua, tapi nginumnya banyu.
+k ¦ Main! Kalau hujan, main di dalam. Kalau dimarahi, main pelan-pelan. ¦ Play! If it rains, play inside. If I get told off, play quietly. ¦ Main! Amun hujan, main di dalam. Amun disariki, main lambat-lambat.
+=== libur
+~ \b(libur|cuti|tidak (kerja|sekolah|masuk)|bolos|prei|day off|holiday)\b
+libur ¦ Iya, libur. Liburnya pindah tempat kerja saja, dari luar ke dapur. ¦ Yes, a day off. I just change workplaces, from outside to the kitchen. ¦ Inggih, prei. Preinya bapindah wadah bagawi haja, matan luar ka dapur.
+a ¦ Kerjaku jamnya bisa diatur. Yang tidak bisa diatur itu ayam. ¦ My working hours can be arranged. It's the chickens that can't. ¦ Gawianku jamnya kawa diatur. Nang kada kawa diatur itu hayam.
+klibur ¦ Libur! Hari paling bagus. Sayang cuma satu. ¦ It's a day off! The best day. Shame there's only one. ¦ Prei! Hari paling bagus. Sayang saikung haja.
+k ¦ Sudah pulang sekolah, Kak. Bukan bolos, betul. ¦ School's already over. I'm not skipping, really. ¦ Sudah bulik sakulah, Kak. Lain bulus, bujuran.
+=== ronda
+~ \b(ronda|siskamling|jaga malam|pos kamling|night watch)\b
+a ¦ Iya, jangan lupa kopinya. Ronda tanpa kopi itu cuma berdiri di gelap. ¦ Yes, and don't forget the coffee. A night watch without coffee is just standing in the dark. ¦ Inggih, jangan lupa kupinya. Jaga malam kada bakupi itu badiri di kadap haja.
+a ¦ Kalau mau ikut, datang saja ke pos. Kentongannya ada dua, ceritanya lebih banyak. ¦ If you want to join, come to the post. There are two drums and many more stories. ¦ Amun handak umpat, datang haja ka pus. Kintungannya ada dua, kisahnya labih banyak.
+k ¦ Aku mau ikut ronda! Tapi jam delapan mataku mati sendiri. ¦ I want to join the night watch! But at eight my eyes switch off by themselves. ¦ Aku handak umpat jaga malam! Tapi jam dalapan mataku mati saurang.
+=== ajakjalan
+~ \b(ayo|yuk|mari|ikut|temani|antar|let s|come with)\b.*\b(pasar|jalan|sungai|warung|kota|taman|mancing|memancing|bola|futsal|sepeda|gowes|berenang|nonton|main|keluar|angkringan|ngopi|market|walk|fishing|river|out)\b|^(temani|antar) aku|^(jalan|main|mancing|ngopi|gowes|nonton)( jalan| bola)? yuk|\b(pasar|sungai|warung|kota|taman|angkringan|ngopi|mancing|memancing|nonton|jalan jalan|kebun binatang|market|river)\b.*\b(yuk|ayo|kuy)\b
+a ¦ Ayo saja, tapi tunggu ini selesai dulu. Kamu duluan, nanti kususul. ¦ Sure, but let me finish this. You go ahead, I'll catch up. ¦ Ayuha haja, tapi hadangi ini tuntung dahulu. Ikam badahulu, kaina kususul.
+a ¦ Mau, tapi jangan sekarang. Kalau kutinggal, rumah ini bisa pindah sendiri. ¦ I'd love to, but not now. If I leave, this house might wander off. ¦ Handak, tapi jangan wayah ini. Amun kutinggal, rumah ini kawa bapindah saurang.
+l ¦ Nanti, ya, habis ini. Perut dulu, baru kaki. ¦ After this. Stomach first, then feet. ¦ Kaina, lah, imbah ini. Parut dahulu, hanyar batis.
+m ¦ Gas! Eh, sebentar, cari sandal dulu. Sandalku selalu pergi lebih dulu dari aku. ¦ Let's go! Wait, my sandals. They always leave before I do. ¦ Gas! Eh, satumat, mancari sandal dahulu. Sandalku salalu tulak labih dahulu pada aku.
+k ¦ Mau! Eh, izin Mama dulu. Kata Mama aku tidak boleh jauh-jauh. ¦ Yes! Oh, I have to ask Mama. She says I mustn't go far. ¦ Handak! Eh, izin Mama dahulu. Ujar Mama aku kada bulih jauh-jauh.
+=== bantuan
+~ (bisa|perlu|butuh|mau|boleh|ada yang) ?(bisa |perlu |mau )?(aku |ku )?(di)?bantu|kubantu|(perlu|butuh) bantuan|(need|want) (some |any )?help|can i help|aku (mau |bisa )?bantu
+ajak ¦ Wah, kebetulan. Sini, tanganmu dipinjam sebentar. ¦ Oh, perfect timing. Come, let me borrow your hands. ¦ Wah, kabatulan. Sini, tangan ikam diinjam satumat.
+a ¦ Temani mengobrol saja sudah membantu. Pekerjaannya jadi tidak terasa. ¦ Just keeping me company helps. The work goes by unnoticed. ¦ Kawani bapandir haja sudah mambantu. Gawiannya jadi kada tarasa.
+a ¦ Sudah beres. Untung kamu datangnya belakangan. ¦ All done. Lucky for you, you came late. ¦ Sudah barais. Untung ikam datangnya tadudi.
+k ¦ Bantu habiskan sayurku, Kak. Diam-diam. ¦ Help me finish my vegetables. Secretly. ¦ Bantui habisakan ganganku, Kak. Baandak-andak.
+=== sibuk
+~ ^(kamu |lagi |sedang |are kamu )*(sibuk|repot|busy)( sekali)?$|(aku )?(ganggu|mengganggu|merepotkan)( kamu)?( tidak)?|(am i )?disturbing
+a ¦ Sibuk yang bisa diajak mengobrol. Duduk saja. ¦ Busy, but the kind you can chat through. Have a seat. ¦ Sibuk nang kawa diajak bapandir. Duduk haja.
+a ¦ Tidak mengganggu. Malah aku jadi punya alasan berhenti sebentar. ¦ You're not disturbing me. You've given me a reason to pause. ¦ Kada mangganggu. Malah aku jadi baisi alasan ampih satumat.
+k ¦ Sibuk sekali. Main itu pekerjaan, Kak. ¦ Very busy. Playing is a job, you know. ¦ Sibuk banar. Main itu gawian, Kak.
+=== umurku
+~ ^(umur|usia) ?(ku|aku)\b|^aku( umur| usia| berumur| baru)* \d+ (tahun|years)|^i( am|m| m) \d+
+a ¦ Masih muda itu. Lututmu masih bisa dipercaya. ¦ That's still young. Your knees can still be trusted. ¦ Masih anum itu. Lintuhut ikam masih kawa diparcaya.
+a ¦ Umur segitu aku sedang sibuk merasa paling benar. Semoga kamu tidak. ¦ At that age I was busy being right about everything. I hope you're not. ¦ Umur saitu aku lagi sibuk marasa paling bujur. Mudahan ikam kada.
+k ¦ Wah, tua sekali, Kak! Eh, maaf. ¦ Wow, that's so old! Oh, sorry. ¦ Wah, tuha banar, Kak! Eh, maaf.
+=== kerjaku
+~ ^aku( lagi| sedang)? (kerja|bekerja|begawi|bagawi) (di|sebagai|jadi|sama)|^(kerjaan|pekerjaan|kerja) ?(ku|aku)\b|^i work
+a ¦ Pasti ada satu teman kerja yang bikin geleng kepala. Di mana-mana selalu ada. ¦ I bet there's one colleague who makes you shake your head. There always is. ¦ Pasti ada saikung kawan bagawi nang maulah gagalengan. Di mana-mana salalu ada.
+a ¦ Capek, tapi halal. Itu yang membuat nasi rasanya lain. ¦ Tiring but honest. That's what makes the rice taste different. ¦ Uyuh, tapi halal. Itu nang maulah nasi rasanya lain.
+k ¦ Kerjanya boleh sambil makan tidak, Kak? ¦ Can you eat while you work? ¦ Gawiannya bulih sambil makan kada, Kak?

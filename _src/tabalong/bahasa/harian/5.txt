@@ -1,0 +1,178 @@
+# Jawaban yang diketik sendiri atas pertanyaan warga. id: ?pertanyaan ; op=n memakai jawaban pilihan ke-n ; umum=1 dicoba paling akhir ; {k} = kata pemain
+=== ?suka
+~ ^(apa saja|apa pun|terserah|semua|semuanya|bebas|anything|whatever|everything)
+a ¦ Jawaban paling aman. Tapi kalau kumasakkan pare, jangan mundur. ¦ The safest answer. But if I cook bitter melon, no backing out. ¦ Sahutan paling aman. Tapi amun kumasakakan paria, jangan mundur.
+=== ?suka
+~ ^(?!.*tidak).*\b(pedas|sambal|lombok|spicy)\b
+a ¦ Nah, sama. Cabainya kuhitung pakai genggam, bukan biji. ¦ Same here. I count chillies by the handful, not one by one. ¦ Nah, sama. Lumbuknya kuhitung pakai ganggam, lain bigi.
+=== ?suka
+~ \brepot\b|^(tidak usah|jangan)$|bother
+a ¦ Repot apa. Yang lama dari memasak itu menunggu yang makan. ¦ It's no bother. The long part of cooking is waiting for someone to eat it. ¦ Rapot apa. Nang lawas matan bamasak itu mahadangi nang makan.
+=== ?suka
+~ ^(aku )?(suka )?\p{L}+( \p{L}+){0,3}$
+! umum=1
+a ¦ {k}? Kucatat. Kalau gagal, anggap saja resep baru. ¦ {k}? Noted. If it goes wrong, call it a new recipe. ¦ {k}? Kucatat. Amun gagal, anggap haja risip hanyar.
+a ¦ {k}, ya? Datang lagi lusa, perutnya dikosongkan dulu. ¦ {k}, is it? Come back in two days, on an empty stomach. ¦ {k}, lah? Datang pulang lusa, parutnya dikusungakan dahulu.
+=== ?hobi
+~ \b(mancing|memancing|fishing)\b
+! op=0
+a ¦ - ¦ - ¦ -
+=== ?hobi
+~ ^(aku )?(suka )?(tidur|rebahan|bobo|sleep|sleeping)( siang| saja| terus)*$
+! r=t
+a ¦ Itu bukan hobi, itu kebutuhan yang dinikmati. Aku anggota juga. ¦ That's not a hobby, that's a need done well. I'm a member too. ¦ Itu lain hubi, itu kaparluan nang dinikmati. Aku anggota jua.
+=== ?hobi
+~ ^(aku )?(suka )?(main |buka )?(hp|scroll|tiktok|medsos|youtube|nonton|menonton|phone)( \p{L}+)?$
+! r=t
+a ¦ Jempolmu pasti yang paling bugar di keluarga. ¦ Your thumb must be the fittest in the family. ¦ Jampul ikam pasti nang paling bugar di kaluarga.
+=== ?hobi
+~ \b(ngoding|coding|koding|programming|program|komputer|laptop|ngetik)\b
+a ¦ Yang mengetik terus itu? Jangan lupa berkedip, ya. ¦ All that typing? Don't forget to blink. ¦ Nang mangatik tarus itu? Jangan lupa bakijip, lah.
+=== ?hobi
+~ ^(aku )?(kerja|sibuk|lembur|work)( kerja)?( terus| saja| melulu| mulu)*$
+a ¦ Kerja terus itu seperti makan tanpa minum. Mampir begini sudah benar. ¦ All work is like eating without drinking. Dropping in like this is exactly right. ¦ Bagawi tarus itu kaya makan kada banginum. Singgah kaya ini sudah bujur.
+=== ?hobi
+~ ^(tidak ada|tidak punya|belum ada|belum punya|nothing|none)( hobi| saja| apa apa)*$
+a ¦ Belum ketemu saja. Coba duduk di tepi sungai, biasanya hobinya datang sendiri. ¦ You just haven't found it. Sit by the river a while, hobbies tend to come to you. ¦ Balum tatamu haja. Cuba duduk di higa sungai, biasanya hubinya datang saurang.
+=== ?hobi
+~ ^(banyak|macam macam|many|lots)\b
+a ¦ Bagus. Yang satu bosan, yang lain menunggu. ¦ Good. When one gets dull there's another waiting. ¦ Bagus. Nang sabuting jimus, nang lain mahadangi.
+=== ?hobi
+~ \b(jalan jalan|traveling|travelling|wisata|touring|travel)\b
+a ¦ Daerah kita masih banyak yang belum difoto orang. Mulai dari yang dekat. ¦ There's plenty around here nobody has photographed yet. Start close by. ¦ Daerah kita masih banyak nang balum difoto urang. Mulai matan nang parak.
+=== ?hobi
+~ \b(catur|chess)\b
+! r=t
+a ¦ Berarti kalau kamu diam, itu sedang berpikir. Kalau aku diam, itu sedang lupa. ¦ So when you're quiet you're thinking. When I'm quiet, I've forgotten something. ¦ Baarti amun ikam badiam, itu lagi bapikir. Amun aku badiam, itu lagi lupa.
+=== ?hobi
+~ ^(aku )?(suka )?\p{L}+( \p{L}+){0,3}$
+! umum=1
+a ¦ {k}? Bagus. Yang penting waktunya terasa cepat. ¦ {k}? Good. What matters is that the time flies. ¦ {k}? Bagus. Nang panting waktunya tarasa lakas.
+a ¦ {k}, ya? Kapan-kapan ajari aku, asal alatnya tidak mahal. ¦ {k}, is it? Teach me sometime, as long as the gear isn't expensive. ¦ {k}, lah? Bilabila lajari aku, asal alatnya kada larang.
+=== ?kabar
+~ \b(kurang tidur|ngantuk|mengantuk|begadang|sleepy)\b
+a ¦ Kelihatan. Nanti malam HP-nya disuruh tidur duluan. ¦ I can tell. Tonight, send your phone to bed first. ¦ Kalihatan. Malam kaina HP-nya disuruh guring badahulu.
+=== ?kabar
+~ \b(capek|lelah|pusing|stres|galau|kurang baik|tidak baik|tidak enak|uyuh|tired|stressed|not good)\b
+! op=2
+a ¦ - ¦ - ¦ -
+=== ?kabar
+~ ^(b|biasa|gitu gitu|begitu begitu|begini begini) saja$|^(biasa|so so)$
+! op=1
+a ¦ - ¦ - ¦ -
+=== ?kabar
+~ ^(aku )?(baik|sehat|alhamdulillah|syukur|syukurlah|lumayan|aman|senang|bahagia|fine|good|great)( (baik|sehat|saja|sekali|lancar|semua|selalu|hari ini))*$
+! op=0
+a ¦ - ¦ - ¦ -
+=== ?nikah
+~ sudah (nikah|menikah|kawin|berkeluarga|punya (istri|suami|anak))|\bmarried\b
+! r=k
+a ¦ Eh, sudah? Maaf, maaf. Berarti yang kurang cuma mengajak dia ke sini. ¦ Oh, you are? Sorry, sorry. Then all that's missing is bringing them here. ¦ Eh, sudah? Maaf, maaf. Baarti nang kurang maajak inya ka sini haja.
+=== ?nikah
+~ ^belum (laku|ada|punya|dapat|ketemu|nemu)\b|\bjomblo\b
+! op=0
+a ¦ - ¦ - ¦ -
+=== ?nikah
+~ ^(doakan|doa nya|mohon doa|minta doa)|pray for
+a ¦ Kudoakan. Yang baik-baik akan tahu jalan ke rumahmu. ¦ I will. Good things will find the way to your house. ¦ Kudoakan. Nang baik-baik pacang tahu jalan ka rumah ikam.
+=== ?nikah
+~ ^(mengapa|kok|why)( kamu)?( (nanya|tanya|bertanya|ask|tahu|mau tahu)\p{L}*)*( itu| begitu)*$|\bkepo\b|nosy
+! r=t
+a ¦ Bawaan tetangga. Kalau tidak bertanya begini, aku dikira pendatang. ¦ It's what neighbours do. If I didn't ask, people would think I'd just moved in. ¦ Bawaan tatangga. Amun kada batakun kaya ini, aku dikira pandatang.
+=== ?nikah
+~ ^(tidak (mau|ingin|tahu|ada)|nanti|santai|belum mau|belum kepikiran|not interested|later)( saja| dulu)*$
+a ¦ Tidak apa-apa. Pertanyaannya kusimpan, biar bibimu yang menanyakan. ¦ That's fine. I'll put the question away and leave it to your aunts. ¦ Kada papa. Takunannya kusimpan, biar acil ikam nang manakunakan.
+=== ?rumahku
+~ ^(aku |rumah aku |rumah ku )?(di )?(dekat |samping |sebelah |belakang |depan )+(warung|nini|sini)( nini| aluh| ini)*$|^(dekat|parak)$
+! op=0
+a ¦ - ¦ - ¦ -
+=== ?rumahku
+~ ^(aku |masih |lagi |ikut )*(ngontrak|mengontrak|kontrak|kontrakan|kos|ngekos|sewa|menyewa|menumpang|numpang|rent|renting)( di| sama| bersama| rumah| orang tua| saudara| teman)*$
+! op=1
+a ¦ - ¦ - ¦ -
+=== ?rumahku
+~ ^(tidak|bukan|no)( dekat| juga)*$|^(agak |lumayan |cukup )?(jauh|far)\b
+a ¦ Jauh pun sampai. Buktinya kamu ada di sini. ¦ Far or not, you made it here. ¦ Jauh gin sampai. Buktinya ikam ada di sini.
+=== ?rumahku
+~ ^(di |ke |dekat |samping |seberang |belakang |depan |daerah |desa |kelurahan |jalan |gang |komplek |perumahan )\p{L}+( \p{L}+){0,3}$|^\p{L}+$
+! umum=1
+a ¦ {k}? Dekat itu. Di sini baru namanya jauh kalau habis dua kali isi bensin. ¦ {k}? That's close. Around here it's only far if it takes two tanks. ¦ {k}? Parak itu. Di sini hanyar ngarannya jauh amun habis dua kali maisi bensin.
+=== ?kampung
+~ ^(?!boleh|numpang).*\b(wifi|internet|sinyal|signal)\b
+! r=t
+a ¦ Setuju. Supaya yang duduk di pos ronda betah. Membangunkannya yang susah nanti. ¦ Agreed. It'd keep people at the night-watch post. Getting them up again is the problem. ¦ Satuju. Supaya nang duduk di pos ronda batah. Mambangunakannya nang ngalih kaina.
+=== ?kampung
+~ ^(?!.*lampu).*\b(jalan|aspal|lubang|jembatan|road|roads|bridge)\b
+a ¦ Nah, itu. Sudah kulaporkan dua kali, lubangnya sudah kuberi nama. ¦ Exactly. I've reported it twice. I've given the pothole a name. ¦ Nah, itu. Sudah kulapurakan dua kali, lubangnya sudah kubari ngaran.
+=== ?kampung
+~ ^(tidak tahu|entah|entahlah|bingung|no idea|i don t know)
+a ¦ Kalau begitu kupikirkan dulu sendiri. Kalau salah, kamu ikut menanggung. ¦ Then I'll think about it alone. If I get it wrong, you share the blame. ¦ Amun kaya itu kupikirakan dahulu saurang. Amun salah, ikam umpat mananggung.
+=== ?kampung
+~ ^(?!aku|i |(pekerjaan|kerja) (ku|aku)).*\b(sekolah|kerja|kerjaan|pekerjaan|pabrik|lapangan kerja|jobs?|school)\b
+a ¦ Betul. Supaya yang muda tidak harus merindukan rumah dari jauh. ¦ True. So the young don't have to miss home from far away. ¦ Bujur. Supaya nang anum kada musti taganang rumah matan jauh.
+=== ?kampung
+~ ^\p{L}+( \p{L}+){0,4}$
+! umum=1
+a ¦ {k}... Boleh juga. Nanti kuusulkan waktu rapat RT, namamu kusebut. ¦ {k}... Not bad. I'll bring it up at the neighbourhood meeting and mention your name. ¦ {k}... Bulih jua. Kaina kuusulakan wayah rapat RT, ngaran ikam kusambat.
+=== ?bantu
+~ insya ?allah|inshaallah|(di|ku)usahakan|i ll try
+! r=t
+a ¦ Insyaallah-nya yang sungguhan, ya, bukan yang versi sopan. ¦ I hope that's a real yes, not the polite kind. ¦ Insyaallah-nya nang babujuran, lah, lain nang virsi sopan.
+=== ?bantu
+~ ^(maaf )?(aku )?(lagi )?(tidak bisa|tidak sempat|sibuk|nanti|lihat nanti|lihat dulu|mungkin|belum tahu|can t|maybe|busy)\b(?! tidur)
+! op=1
+a ¦ - ¦ - ¦ -
+=== ?pagi
+~ \b(siang|kesiangan|late)\b
+! r=t
+a ¦ Bangun siang itu bangun pagi yang telat. Masih keluarga. ¦ A late start is an early start that got delayed. Same family. ¦ Bangun tangah hari itu bangun baisukan nang talambat. Masih kaluarga.
+=== ?pagi
+~ \b(tergantung|kadang|kadang kadang|depends|sometimes)\b
+a ¦ Tergantung ayamnya, ya? Aku juga. ¦ Depends on the rooster, right? Same here. ¦ Tagantung hayamnya, kalu? Aku jua.
+=== ?takut
+~ ^tidak (takut|ada|pernah)|\b(berani|nothing|fearless)\b
+! r=t
+a ¦ Wah, berani. Nanti kalau ada kecoak terbang, kupanggil kamu. ¦ Brave. Next time there's a flying cockroach, I'm calling you. ¦ Wah, wani. Kaina amun ada kacuak tarabang, kukiau ikam.
+=== ?takut
+~ \b(tinggi|ketinggian|heights?)\b
+a ¦ Sama. Naik kursi mengganti lampu saja aku berdoa dulu. ¦ Same. I say a prayer before climbing a chair to change a bulb. ¦ Sama. Naik kursi maganti lampu haja aku badua dahulu.
+=== ?takut
+~ \b(istri|suami|bos|boss|mertua|atasan|wife|husband)\b
+! r=t
+a ¦ Itu bukan takut, itu pengalaman. ¦ That's not fear, that's experience. ¦ Itu lain takutan, itu pangalaman.
+=== ?takut
+~ \b(kehilangan|ditinggal|sendiri|sendirian|kesepian|gagal|mati|masa depan|losing|alone|failure|failing|dying|death)\b
+! r=p
+a ¦ ... Aku juga. Makanya yang ada sekarang kupandangi lama-lama. ¦ ... Me too. That's why I look long at what's here now. ¦ ... Aku jua. Makanya nang ada wayah ini kulihati lawas-lawas.
+=== ?takut
+~ \b(gelap|kegelapan|kadap|dark)\b
+a ¦ Kalau listrik padam, cari aku. Aku punya lilin dan cerita. ¦ If the power goes out, find me. I've got candles and stories. ¦ Amun listrik pajah, cari aku. Aku baisi lilin wan kisah.
+=== ?takut
+~ \b(kecoak|kecoa|tikus|cicak|cacing|ulat|laba laba|cockroach(es)?|rats?|spiders?|geckos?)\b
+! r=t
+a ¦ Yang besar bisa diajak damai. Yang kecil begitu, kita yang naik kursi. ¦ You can make peace with big ones. With small ones like that, we climb a chair. ¦ Nang ganal kawa diajak badamai. Nang halus kaya itu, kita nang naik kursi.
+=== ?takut
+~ ^(?!aku takut$)(aku )?(takut )?\p{L}+( \p{L}+){0,3}$
+! umum=1
+a ¦ {k}? Baik, kucatat. Kalau datang, kita lari bersama. ¦ {k}? All right, noted. If it turns up, we run together. ¦ {k}? Baik, kucatat. Amun datang, kita bukah basamaan.
+=== ?aadik
+~ ^\p{L}+( \p{L}+){0,4}$
+! umum=1
+a ¦ Kalau aku nanti naik yang bannya lebih besar dari rumah! ¦ One day I'll ride one with tyres bigger than a house! ¦ Amun aku kaina naik nang bannya labih ganal pada rumah!
+=== ?apahlawan
+~ \b(dua|semua|keduanya|both)\b
+! r=k
+a ¦ Nanti mereka berkelahi, Kak! ¦ But they'd fight! ¦ Kaina buhannya bakalahi, Kak!
+=== ?apahlawan
+~ ^(aku )?(suka )?\p{L}+( \p{L}+){0,2}$
+! umum=1
+a ¦ {k}? Aku juga mau! Tapi disimpan di mana? ¦ {k}? I want one too! But where would we keep it? ¦ {k}? Aku jua handak! Tapi diandak di mana?
+=== ?akecil
+~ ^(?!tidak).*\b(nakal|bandel|naughty)\b
+! op=0
+a ¦ - ¦ - ¦ -
+=== ?ulang
+~ .
+a ¦ Itu jawaban, atau cara sopan menghindar? ¦ Is that an answer, or a polite way of dodging? ¦ Itu sahutan, atawa cara supan mahindar?
+a ¦ Hehe. Kusimpan dulu pertanyaannya, nanti kutagih. ¦ Hehe. I'll keep the question and ask again later. ¦ Hehe. Kusimpan dahulu takunannya, kaina kutagih.
+k ¦ Itu bukan jawaban, Kak! ¦ That's not an answer! ¦ Itu lain sahutan, Kak!

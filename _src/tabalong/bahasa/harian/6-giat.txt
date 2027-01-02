@@ -1,0 +1,38 @@
+# pertanyaan tentang yang sedang dikerjakannya: jenis pertanyaan, atau jenis_kegiatan bila jawabannya khusus
+=== _giatq
+untuk_olahraga ¦ Supaya naik tangga tidak perlu berhenti di tengah, pura-pura melihat pemandangan. ¦ So I don't have to stop halfway up the stairs and pretend to admire the view. ¦ Supaya naik tangga kada parlu ampih di tangah, pura-pura malihat pamandangan.
+lama ¦ Kalau sudah mulai, sebentar. Yang lama itu mulainya. ¦ Once I've started, not long. It's the starting that takes time. ¦ Amun sudah mulai, satumat. Nang lawas itu mulainya.
+lama_anyam ¦ Satu bakul dua hari, kalau tidak ada yang mengajak mengobrol. Jadi biasanya empat. ¦ Two days a basket, if nobody stops to chat. So usually four. ¦ Sabuting bakul dua hari, amun kadada nang maajak bapandir. Jadi biasanya ampat.
+lama_kue ¦ Setengah jam. Ditambah sepuluh menit mencari tutup panci. ¦ Half an hour. Plus ten minutes looking for the lid. ¦ Satangah jam. Ditambah sapuluh manit mancari tutup panci.
+lama_masak ¦ Setengah jam. Ditambah sepuluh menit mencari tutup panci. ¦ Half an hour. Plus ten minutes looking for the lid. ¦ Satangah jam. Ditambah sapuluh manit mancari tutup panci.
+siapa ¦ Punya bersama. Yang jelas pemiliknya cuma yang rusak. ¦ It's shared. Only the broken things have a clear owner. ¦ Ampun basamaan. Nang jalas ampunnya nang rusak haja.
+siapa_setrika ¦ Punya serumah. Yang bajunya paling banyak itu yang paling jarang menyetrika. ¦ Everyone's. Whoever owns the most shirts irons the least. ¦ Ampun sarumahan. Nang bajunya paling banyak itu nang paling jarang manyatrika.
+siapa_jahit ¦ Punya pelanggan. Kalau punyaku sendiri, sudah dua tahun menunggu kancing. ¦ A customer's. My own have been waiting two years for a button. ¦ Ampun palanggan. Amun ampunku saurang, sudah dua tahun mahadangi kancing.
+untuk ¦ Untuk dipakai sendiri. Kalau bagus, baru kupamerkan. ¦ For myself. If it turns out well, I'll show it off. ¦ Gasan dipakai saurang. Amun bagus, hanyar kupamirakan.
+untuk_kue ¦ Pesanan orang, untuk selamatan. Yang gosong-gosong untuk kita. ¦ An order, for a thanksgiving meal. The burnt ones are for us. ¦ Pasanan urang, gasan salamatan. Nang hangit-hangit gasan kita.
+untuk_jahit ¦ Untuk kawinan minggu depan. Pengantinnya tenang, penjahitnya yang berdebar. ¦ For a wedding next week. The bride's calm, it's the tailor who's nervous. ¦ Gasan pangantinan minggu hadap. Pangantinnya tanang, panjahitnya nang badabar.
+untuk_anyam ¦ Untuk wadah beras. Yang bagus dijual, yang miring kupakai sendiri. ¦ For keeping rice. The good ones are sold, the crooked ones I use myself. ¦ Gasan wadah baras. Nang bagus dijual, nang hiring kupakai saurang.
+untuk_masak ¦ Untuk orang rumah. Kalau ada tamu, airnya ditambah sedikit. ¦ For the family. If a guest turns up, I add a little water. ¦ Gasan urang rumah. Amun ada tamu, banyunya ditambah sadikit.
+bahan ¦ Yang ada di rumah saja. Itu namanya kreatif, bahasa halusnya hemat. ¦ Whatever's in the house. That's called creative, or thrifty if you're polite. ¦ Nang ada di rumah haja. Itu ngarannya kriatip, bahasa halusnya himat.
+bahan_anyam ¦ Purun, rumput rawa. Dijemur, ditumbuk, diwarnai, baru dianyam. ¦ Purun, a swamp reed. Dried, pounded, dyed, then woven. ¦ Purun, kumpai rawa. Dijamur, ditumbuk, diwarnai, hanyar dianyam.
+bahan_kue ¦ Telur, gula, santan, tepung. Sabarnya tidak dijual di warung. ¦ Eggs, sugar, coconut milk, flour. The patience isn't sold in shops. ¦ Hintalu, gula, santan, tapung. Sabarnya kada dijual di warung.
+bahan_jahit ¦ Kain katun. Dingin di badan, cerewet di setrika. ¦ Cotton. Cool to wear, fussy to iron. ¦ Kain katun. Dingin di awak, cariwit di satrikaan.
+jual ¦ Kadang. Kalau ada yang mau, berarti matanya bagus. ¦ Sometimes. If someone wants it, they've got good eyes. ¦ Kadang. Amun ada nang handak, baarti matanya bagus.
+jual_anyam ¦ Dijual, di pasar hari Minggu. Untuk tetangga, bayarnya boleh pakai pisang. ¦ Yes, at the Sunday market. Neighbours may pay in bananas. ¦ Dijual, di pasar hari Ahad. Gasan tatangga, bayarnya bulih pakai pisang.
+jual_kue ¦ Kutitip di warung, sebelum jam enam. Jam tujuh tinggal remahnya. ¦ I leave them at the stall before six. By seven there are only crumbs. ¦ Kutitip di warung, sabalum jam anam. Jam pitu tinggal ramahnya.
+modal ¦ Mulai dari yang ada. Yang paling susah itu rasa malunya, harus dibuang dulu. ¦ Start with what you have. The hard part is the shyness, that has to go first. ¦ Mulai matan nang ada. Nang paling ngalih itu rasa supannya, musti dibuang dahulu.
+modal_kue ¦ Telur satu rak dan alarm jam dua pagi. Yang mahal itu alarmnya. ¦ A tray of eggs and an alarm at two in the morning. It's the alarm that costs. ¦ Hintalu sarak wan alarm jam dua dini hari. Nang larang itu alarmnya.
+biaya ¦ Murah. Yang mahal itu kalau aku mencobanya sendiri dulu. ¦ Cheap. It gets expensive when I try it myself first. ¦ Murah. Nang larang itu amun aku mancubanya saurang dahulu.
+untung ¦ Cukup. Untung paling besar itu kalau orangnya datang lagi. ¦ Enough. The biggest profit is when they come back. ¦ Cukup. Untung paling ganal itu amun urangnya datang pulang.
+banyak ¦ Kelihatannya saja. Kalau dikerjakan sambil mengobrol, tahu-tahu habis. ¦ It only looks that way. Talk while you work and suddenly it's done. ¦ Kalihatannya haja. Amun digawi sambil bapandir, tahu-tahu habis.
+banyak_setrika ¦ Ini baru separuh. Yang separuh lagi sembunyi di balik pintu. ¦ This is only half. The other half is hiding behind the door. ¦ Ini hanyar satangah. Nang satangah lagi basambunyi di balik lawang.
+selesai ¦ Sedikit lagi. Sudah sedikit lagi sejak tadi pagi. ¦ Nearly done. It's been nearly done since this morning. ¦ Sadikit lagi. Sudah sadikit lagi matan baisukan tadi.
+selesai_laptop ¦ Kemarin. Makanya hari ini mengetiknya sambil berdoa. ¦ Yesterday. That's why I'm typing and praying today. ¦ Samalam. Makanya hari ini mangatiknya sambil badua.
+selesai_masak ¦ Sebentar lagi. Kalau wanginya sampai pagar, berarti matang. ¦ Soon. When you can smell it at the fence, it's done. ¦ Satumat lagi. Amun harumnya sampai pagar, baarti masak.
+selesai_kue ¦ Sebentar lagi. Kalau wanginya sampai pagar, berarti matang. ¦ Soon. When you can smell it at the fence, it's done. ¦ Satumat lagi. Amun harumnya sampai pagar, baarti masak.
+sakit ¦ Sudah biasa. Badannya protes sebentar, lalu lupa. ¦ I'm used to it. The body complains for a bit, then forgets. ¦ Sudah biasa. Awaknya prutis satumat, habis tu lupa.
+sakit_anyam ¦ Tangannya sudah kapalan duluan, jadi tidak sempat protes. ¦ My hands grew calluses before they could complain. ¦ Tangannya sudah kapalan badahulu, jadi kada sampat prutis.
+sakit_setrika ¦ Panas. Makanya kipasnya menghadap aku, bajunya belakangan. ¦ It is hot. That's why the fan faces me and the shirts come second. ¦ Panas. Makanya kipasnya mahadap aku, bajunya tadudi.
+sakit_masak ¦ Panas. Tapi dapur dingin itu lebih menyedihkan. ¦ It is hot. But a cold kitchen is sadder. ¦ Panas. Tapi padapuran dingin itu labih manyadihakan.
+tiap ¦ Hampir tiap hari. Yang libur cuma kalendernya. ¦ Almost every day. Only the calendar gets holidays. ¦ Hampir saban hari. Nang libur kalindirnya haja.
+sejak ¦ Sejak belum pandai mengeluh. Sekarang dua-duanya sudah pandai. ¦ Since before I learned to complain. Now I'm good at both. ¦ Matan balum pintar mangaluh. Wayah ini kadua-duanya sudah pintar.
