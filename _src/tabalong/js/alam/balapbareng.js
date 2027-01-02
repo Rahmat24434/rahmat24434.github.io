@@ -29,7 +29,7 @@ export class BalapBareng {
   // ---------- letak yang dikirim ----------
   sk(r) { return [round(this.G.waktu()) % PS, round(r.prog * 100), round(r.d * 100), round(r.v * 100), round(sudut(titik(r.s)[2], r.h) * 1000), round(r.phi * 1000), (r.gas > .5 ? 1 : 0) + (r.rem > .5 ? 2 : 0) + (r.st !== 'jalan' ? 4 : 0), round(r.ang * 1000), round(r.nd * 100), r.lap, r.fn ? round(r.fn * 1000) : 0]; }
   lawanku() { const D = this.D; if (!this.main || D.fase !== 'main' && D.fase !== 'selesai') return null; return D.R.filter(r => r.m.visible && !r.aku && !r.jauh).map(r => [10 + r.i, ...this.sk(r)]); }
-  simpan(i, s) { const r = this.D.R[i]; if (!r || r.aku || !r.jauh || s.length < 11) return; r.sj = s; if (s[10] && !r.fn) { r.fn = s[10] / 1000; if (i < 4 && this.ps.has(i)) { const k = this.G.kw.get(i); k && this.kabar(k, 'sudah finis.'); } } r.lap = s[9]; }
+  simpan(i, s) { const r = this.D.R[i]; if (!r || r.aku || !r.jauh || s.length < 11) return; const lm = r.sj ? ((s[0] - r.sj[0]) % PS + PS * 1.5) % PS - PS / 2 : 1; if (lm < 0 && lm > -4000) return; /* paket yang terlambat datang */ r.sj = s; if (s[10] && !r.fn) { r.fn = s[10] / 1000; if (i < 4 && this.ps.has(i)) { const k = this.G.kw.get(i); k && this.kabar(k, 'sudah finis.'); } } r.lap = s[9]; }
   /** motor teman: letaknya dihitung maju menurut lajunya sejak paket dikirim, lalu dihaluskan */
   ikuti(r, dt) {
     const D = this.D, a = r.sj; if (!a) { r.rp = 4200; return D.sikap(r, dt); } const jt = a[6] & 4; if (r.st !== 'jalan') { if (!jt && r.jtT > .7) { r.st = 'jalan'; r.aman = 0; D.kembaliNaik(r); r.ada_ = 0; } else return D.jatuhMaju(r, dt); } else if (jt && !r.fn) { D.jatuh(r); return D.jatuhMaju(r, dt); }
