@@ -8748,8 +8748,8 @@
 "Tanaga ikam habis. Makan atau istirahat dahulu."
 ],
 "Juara satu!": [
-"First place!",
-"Juara asa!"
+"Winner!",
+"Juara satu!"
 ],
 "Naik podium": [
 "On the podium",
@@ -9284,7 +9284,7 @@
 "Katuk pas garisnya di bagian hijau."
 ],
 "Angkat": [
-"Lift",
+"Wheelie",
 "Angkat"
 ],
 "Bagus, buang napas.": [
@@ -21081,7 +21081,7 @@
 ],
 "Balapan lagi": [
 "Race again",
-"Balapan lagi"
+"Balapan pulang"
 ],
 "Tidak bisa. Denda dibayar ke negara lewat bank atau aplikasi, bukan ke petugas.": [
 "No. Fines go to the state through a bank or the app, never to an officer.",
@@ -44126,5 +44126,221 @@
 "Ketik apa saja, dari sapaan sampai curhat. Warga mengerti kalimat sehari-hari, ingat yang kamu ceritakan, dan balik bertanya.": [
 "Type anything, from a hello to what's on your mind. People understand everyday sentences, remember what you tell them, and ask you things back.",
 "Katik napa haja, matan manyapa sampai curhat. Warga paham kalimat sahari-hari, ingat nang ikam kisahakan, wan babulik batakun."
+],
+"Balap motor bebek di Sirkuit Marido": [
+"Underbone bike racing at Marido Circuit",
+"Balapan mutur bebek di Sirkuit Marido"
+],
+"Lawan tujuh pembalap dalam 3D, atau berlatih mengejar waktu. Datang ke Sirkuit Marido atau buka Olahraga di HP.": [
+"Race seven riders in 3D, or practise against the clock. Go to Marido Circuit or open Sports on your phone.",
+"Lawan tujuh pambalap dalam 3D, atawa balatih mangajar waktu. Datang ka Sirkuit Marido atawa buka Olahraga di HP."
+],
+"HELM ITU GAGAH": [
+"HELMETS ARE COOL",
+"BAHELM NGITU GAGAH"
+],
+"BALAP DI SIRKUIT, BUKAN DI JALAN": [
+"RACE ON THE TRACK, NOT THE ROAD",
+"BALAPAN DI SIRKUIT, KADA DI JALAN"
+],
+"IKAT TALI HELMMU": [
+"FASTEN YOUR HELMET",
+"IKATI TALI HELM IKAM"
+],
+"TETAP SANTUN DI LINTASAN": [
+"RACE WITH RESPECT",
+"TATAP SANTUN DI LINTASAN"
+],
+"SELAMAT DATANG DI KASIAU": [
+"WELCOME TO KASIAU",
+"SALAMAT DATANG DI KASIAU"
+],
+"AYO TABALONG!": [
+"GO TABALONG!",
+"AYU TABALONG!"
+],
+"Hadiah {}": [
+"Prize {}",
+"Hadiah {}"
+],
+"Jago": [
+"Expert",
+"Harat"
+],
+"Mau lanjut balapan atau kembali ke peta?": [
+"Keep racing or go back to the map?",
+"Handak tarus balapan atawa bulik ka peta?"
+],
+"Balap motor bebek": [
+"Underbone bike race",
+"Balapan mutur bebek"
+],
+"Balap Motor Bebek": [
+"Underbone Bike Race",
+"Balapan Mutur Bebek"
+],
+"Balap Motor Bebek Tabalong": [
+"Tabalong Underbone Race",
+"Balapan Mutur Bebek Tabalong"
+],
+"Motor bebek 3D": [
+"3D bike race",
+"Mutur bebek 3D"
+],
+"Gas": [
+"Throttle",
+"Gas"
+],
+"Putaran": [
+"Laps",
+"Putaran"
+],
+"Terbaik": [
+"Best",
+"Paling laju"
+],
+"Putaran terbaikmu:": [
+"Your best lap:",
+"Putaran ikam nang paling laju:"
+],
+"Putaran tercepatmu:": [
+"Your fastest lap:",
+"Putaran ikam nang paling laju:"
+],
+"Tujuh lawan, mulai dari baris ketiga. Susul satu per satu sampai bendera kotak-kotak.": [
+"Seven rivals, and you start from the third row. Pass them one by one before the chequered flag.",
+"Tujuh lawan, mulai matan baris katiga. Lalui saikungan-saikungan sampai bandira kotak-kotak."
+],
+"Lintasan kosong untukmu sendiri. Hafalkan tikungannya dan kejar waktu terbaik.": [
+"The track is all yours. Learn the corners and chase your best time.",
+"Lintasan puang gasan ikam saurang. Hapali tikungannya wan kajar waktu nang paling laju."
+],
+"Jenis": [
+"Mode",
+"Macam"
+],
+"Lomba": [
+"Race",
+"Lumba"
+],
+"Latihan": [
+"Practice",
+"Latihan"
+],
+"Sendiri": [
+"Manual",
+"Saurang"
+],
+"Garis bantu": [
+"Racing line",
+"Garis bantu"
+],
+"Ada": [
+"On",
+"Ada"
+],
+"Tidak": [
+"Off",
+"Kada"
+],
+"Hasil terbaik:": [
+"Best result:",
+"Hasil paling baik:"
+],
+"posisi {}": [
+"position {}",
+"posisi {}"
+],
+"Geser lingkaran untuk rebah ke kiri dan kanan. Tahan Rem sebelum tikungan. Geser layar untuk melihat dari samping.": [
+"Move the circle to lean left and right. Hold Brake before a corner. Drag the screen to look around.",
+"Gisir lingkaran gasan raba ka kiwa wan ka kanan. Tahan Rem sabalum tikungan. Gisir layar gasan malihat matan samping."
+],
+"rebah, {}": [
+"lean, {}",
+"raba, {}"
+],
+"rem,": [
+"brake,",
+"rem,"
+],
+"angkat roda,": [
+"wheelie,",
+"angkat ruda,"
+],
+"ganti kamera.": [
+"change camera.",
+"ganti kamera."
+],
+"gas,": [
+"throttle,",
+"gas,"
+],
+"Selamat berlatih!": [
+"Enjoy your practice!",
+"Salamat balatih!"
+],
+"Angkat roda {} detik": [
+"Wheelie for {} seconds",
+"Angkat ruda {} detik"
+],
+"Terjengkang!": [
+"Flipped over!",
+"Tajungkang!"
+],
+"Tergelincir!": [
+"Lost grip!",
+"Talinsar!"
+],
+"Menabrak pagar ban!": [
+"Hit the tyre wall!",
+"Manabrak pagar ban!"
+],
+"Kamu berbalik arah": [
+"Wrong way",
+"Ikam tabalik arah"
+],
+"Putaran {}{}": [
+"Lap {}{}",
+"Putaran {}{}"
+],
+"Putaran terakhir!": [
+"Final lap!",
+"Putaran pahabisan!"
+],
+"Bersenggolan!": [
+"Contact!",
+"Basinggulan!"
+],
+"Jatuh!": [
+"Crash!",
+"Gugur!"
+],
+"{} terjatuh": [
+"{} has crashed",
+"{} tagugur"
+],
+"Naik podium, posisi {}!": [
+"On the podium, position {}!",
+"Naik podium, posisi {}!"
+],
+"Naik podium!": [
+"On the podium!",
+"Naik podium!"
+],
+"Selesai di posisi {}": [
+"Finished in position {}",
+"Tuntung di posisi {}"
+],
+"Atur": [
+"Settings",
+"Atur"
+],
+"Posisi": [
+"Position",
+"Posisi"
+],
+"Tujuh lawan di Sirkuit Marido": [
+"Seven rivals at Marido Circuit",
+"Tujuh lawan di Sirkuit Marido"
 ]
 }
